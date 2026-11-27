@@ -1,0 +1,31 @@
+# Общие правила. Специфичные для приложений — в backend/, mobile/, admin/.
+
+# Секреты и локальные окружения — никогда не коммитим
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+google-services.json
+service-account*.json
+
+# Оригинал ТЗ хранится у заказчика; версионируемая копия — docs/PRODUCT_SPEC.md
+/Fishing_Assistant_TZ_v1.docx
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Локальные настройки Claude Code
+.claude/settings.local.json
+
+# Логи и временные файлы
+*.log
+tmp/
