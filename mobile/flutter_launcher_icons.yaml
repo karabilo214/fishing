@@ -1,0 +1,13 @@
+# Launcher icons: run `dart run flutter_launcher_icons` from mobile/.
+# Source of truth: docs/FishTactix_Brand_Android_Pack (paths relative to mobile/).
+# The adaptive foreground/monochrome layers are already centred inside the
+# 66/108 dp safe zone, so the generator must not add its own inset.
+flutter_launcher_icons:
+  android: true
+  ios: false
+  min_sdk_android: 26
+  image_path: "../docs/FishTactix_Brand_Android_Pack/play_store/icon_1024.png"
+  adaptive_icon_background: "../docs/FishTactix_Brand_Android_Pack/android/adaptive/ic_launcher_background.png"
+  adaptive_icon_foreground: "../docs/FishTactix_Brand_Android_Pack/android/adaptive/ic_launcher_foreground.png"
+  adaptive_icon_monochrome: "../docs/FishTactix_Brand_Android_Pack/android/adaptive/ic_launcher_monochrome.png"
+  adaptive_icon_foreground_inset: 0
