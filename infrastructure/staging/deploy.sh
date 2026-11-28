@@ -21,4 +21,16 @@ compose build --pull
 compose up -d --wait postgres redis
 compose run --rm --no-deps app php artisan migrate --force
 compose up -d --remove-orphans --wait
+
+# End-to-end check through nginx to php-fpm (container health alone misses a stale upstream).
+for _ in $(seq 1 12); do
+    # shellcheck disable=SC2016 # $API_HOST expands inside the web container.
+    if compose exec -T web sh -c 'wget -qO- --header "Host: $API_HOST" http://127.0.0.1/up' >/dev/null 2>&1; then
+        compose ps
+        exit 0
+    fi
+    sleep 5
+done
+echo "API is not answering through nginx after deploy." >&2
 compose ps
+exit 1
