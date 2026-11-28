@@ -6,7 +6,7 @@ export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check hooks
+.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks
 
 help: ## Show available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -60,6 +60,9 @@ analyse: ## Run static analysis
 
 check: ## Run everything CI runs: style, static analysis, tests
 	$(EXEC) composer check
+
+openapi: ## Regenerate backend/openapi.json from the code
+	$(EXEC) composer openapi
 
 hooks: ## Install git hooks
 	git config core.hooksPath .githooks

@@ -27,7 +27,8 @@ services:
 
   queue:
     <<: *php
-    command: ["php", "artisan", "queue:work", "redis", "--sleep=1", "--tries=3", "--max-time=3600"]
+    # Queues in priority order; see docs/ARCHITECTURE.md ("Очереди").
+    command: ["php", "artisan", "queue:work", "redis", "--queue=critical,sync,default,media,ai", "--sleep=1", "--tries=3", "--max-time=3600"]
 
   scheduler:
     <<: *php

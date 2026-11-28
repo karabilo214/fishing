@@ -33,4 +33,6 @@ tmp/
 # Visual Studio
 .vs/
 *.sln
-flutter/
+
+# Flutter SDK, установленный локально в корень проекта
+/flutter/

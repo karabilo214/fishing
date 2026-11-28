@@ -79,3 +79,8 @@ jobs:
 
       - name: Tests
         run: composer test
+
+      - name: OpenAPI document is up to date
+        run: |
+          composer openapi
+          git diff --exit-code -- openapi.json || (echo "::error::openapi.json is outdated, run 'make openapi' and commit it" && exit 1)

@@ -7,7 +7,9 @@
     "license": "proprietary",
     "require": {
         "php": "^8.3",
+        "dedoc/scramble": "^0.13.55",
         "laravel/framework": "^13.17",
+        "laravel/pennant": "^1.28",
         "laravel/tinker": "^3.0"
     },
     "require-dev": {
@@ -56,7 +58,8 @@
             "@lint",
             "@analyse",
             "@test"
-        ]
+        ],
+        "openapi": "@php artisan scramble:export"
     },
     "extra": {
         "laravel": {

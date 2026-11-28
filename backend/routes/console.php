@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function (): void {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Idempotency marks are only needed while an event can still be retried.
+Schedule::call(static function (): void {
+    DB::table('processed_events')->where('processed_at', '<', now('UTC')->subDays(30))->delete();
+})->name('prune-processed-events')->daily()->onOneServer();

@@ -14,15 +14,17 @@ _Обновлено: 28.11.2026_
 - Backend: Laravel 13, API-only, модульный монолит (`app/Modules`, `app/Shared`), базовый `ModuleServiceProvider`, модуль User (пока модель из скелета), диски медиа.
 - Качество: Pint, Larastan на уровне max, Pest с архитектурными тестами. Тесты идут на PostgreSQL + PostGIS.
 - CI: GitHub Actions для backend, gitleaks, Dependabot. Pre-commit хук для PHP.
+- Общее ядро API: ошибки RFC 9457, `X-Request-Id`, идемпотентность, rate limiting, доменные события с обработкой ровно один раз, журнал аудита, health-check, feature flags (Pennant), OpenAPI (Scramble).
+- Аудит сервера Business Watchdog (только чтение), выводы в `docs/DEPLOYMENT.md`.
 
 ## Следующие шаги
 
-1. 1.3.2–1.3.8: формат ошибок API, OpenAPI, идемпотентность, rate limiting, события и очереди, асинхронные операции, health и аудит, feature flags.
-2. 1.4: Auth и User. Таблица `users` переводится на UUID, модель User получает профиль и настройки.
+1. 1.4: Auth и User. Таблица `users` переводится на UUID, модель User получает профиль и настройки.
+2. 1.3.6: асинхронные операции (после 1.4).
 3. 1.5: синхронизация на сервере.
+4. 1.6: каркас Flutter (SDK установлен локально: `/flutter`, версия 3.50.1).
 
 ## Блокеры и ожидания
 
-- Flutter SDK не установлен на машине разработки. Нужен до 1.6.1.
 - До 1.8.2 нужно решение: домен для API и публикация через Caddy проекта Business Watchdog.
 - Лицензия кода для публичного репозитория не выбрана.
