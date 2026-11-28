@@ -53,6 +53,10 @@ services:
     build:
       context: ../..
       dockerfile: infrastructure/docker/web.Dockerfile
+      args:
+        VITE_SENTRY_DSN: ${SENTRY_ADMIN_DSN:-}
+        VITE_SENTRY_ENVIRONMENT: staging
+        VITE_SENTRY_RELEASE: ${ADMIN_SENTRY_RELEASE:-}
     image: fishtactix/web:staging
     environment:
       API_HOST: ${API_HOST}

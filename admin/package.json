@@ -19,6 +19,7 @@
     "fix": "oxlint . --fix && eslint . --fix --cache && prettier --write src/"
   },
   "dependencies": {
+    "@sentry/vue": "^11.20.0",
     "axios": "^1.21.1",
     "pinia": "^4.0.3",
     "qrcode": "^1.5.4",

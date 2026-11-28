@@ -8,7 +8,12 @@ WORKDIR /app
 COPY admin/package.json admin/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY admin/ ./
-RUN npm run build-only
+# Error reporting (admin/src/observability.ts); empty DSN disables it. Never committed.
+ARG VITE_SENTRY_DSN=""
+ARG VITE_SENTRY_ENVIRONMENT=""
+ARG VITE_SENTRY_RELEASE=""
+RUN VITE_SENTRY_DSN="$VITE_SENTRY_DSN" VITE_SENTRY_ENVIRONMENT="$VITE_SENTRY_ENVIRONMENT" \
+    VITE_SENTRY_RELEASE="$VITE_SENTRY_RELEASE" npm run build-only
 
 FROM nginx:stable-alpine
 
