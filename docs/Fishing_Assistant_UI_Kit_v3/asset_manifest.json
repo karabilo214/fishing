@@ -1,0 +1,692 @@
+[
+  {
+    "path": "assets/backgrounds/coast.png",
+    "width": 103,
+    "height": 51,
+    "transparent": false
+  },
+  {
+    "path": "assets/backgrounds/lake_boat.png",
+    "width": 102,
+    "height": 51,
+    "transparent": false
+  },
+  {
+    "path": "assets/backgrounds/lake_sunrise.png",
+    "width": 99,
+    "height": 51,
+    "transparent": false
+  },
+  {
+    "path": "assets/backgrounds/underwater.png",
+    "width": 99,
+    "height": 51,
+    "transparent": false
+  },
+  {
+    "path": "assets/backgrounds/winter.png",
+    "width": 103,
+    "height": 51,
+    "transparent": false
+  },
+  {
+    "path": "assets/branding/carp_logo_reference.png",
+    "width": 54,
+    "height": 48,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/bottom_navigation.png",
+    "width": 211,
+    "height": 33,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/checkbox_checked.png",
+    "width": 18,
+    "height": 19,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/checkbox_empty.png",
+    "width": 18,
+    "height": 19,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/chip.png",
+    "width": 45,
+    "height": 21,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/chip_active.png",
+    "width": 77,
+    "height": 21,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/icon_round.png",
+    "width": 23,
+    "height": 23,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/period_selector.png",
+    "width": 215,
+    "height": 21,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/primary.png",
+    "width": 97,
+    "height": 23,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/progress.png",
+    "width": 215,
+    "height": 14,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/radio_empty.png",
+    "width": 18,
+    "height": 19,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/radio_selected.png",
+    "width": 18,
+    "height": 19,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/search.png",
+    "width": 215,
+    "height": 22,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/secondary.png",
+    "width": 88,
+    "height": 23,
+    "transparent": false
+  },
+  {
+    "path": "assets/buttons/switch_on.png",
+    "width": 34,
+    "height": 20,
+    "transparent": false
+  },
+  {
+    "path": "assets/fish/silhouette_01.png",
+    "width": 38,
+    "height": 20,
+    "transparent": true
+  },
+  {
+    "path": "assets/fish/silhouette_02.png",
+    "width": 40,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/fish/silhouette_03.png",
+    "width": 42,
+    "height": 15,
+    "transparent": true
+  },
+  {
+    "path": "assets/fish/silhouette_04.png",
+    "width": 44,
+    "height": 16,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/float.png",
+    "width": 17,
+    "height": 43,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/hook_single.png",
+    "width": 24,
+    "height": 35,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/hook_treble_1.png",
+    "width": 30,
+    "height": 35,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/hook_treble_2.png",
+    "width": 30,
+    "height": 35,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/line_green.png",
+    "width": 57,
+    "height": 48,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/line_red.png",
+    "width": 46,
+    "height": 48,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/lure_green.png",
+    "width": 52,
+    "height": 29,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/lure_orange.png",
+    "width": 50,
+    "height": 34,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/reel_baitcasting.png",
+    "width": 74,
+    "height": 60,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/reel_spinning.png",
+    "width": 63,
+    "height": 58,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/sinker_long.png",
+    "width": 16,
+    "height": 40,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/sinker_oval.png",
+    "width": 17,
+    "height": 38,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/sinker_teardrop.png",
+    "width": 19,
+    "height": 37,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/soft_bait.png",
+    "width": 64,
+    "height": 28,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/spinner_gold.png",
+    "width": 30,
+    "height": 30,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/spinnerbait.png",
+    "width": 59,
+    "height": 28,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/swivel.png",
+    "width": 11,
+    "height": 36,
+    "transparent": true
+  },
+  {
+    "path": "assets/fishing/types/bottom.png",
+    "width": 38,
+    "height": 38,
+    "transparent": false
+  },
+  {
+    "path": "assets/fishing/types/carp.png",
+    "width": 38,
+    "height": 38,
+    "transparent": false
+  },
+  {
+    "path": "assets/fishing/types/feeder.png",
+    "width": 38,
+    "height": 38,
+    "transparent": false
+  },
+  {
+    "path": "assets/fishing/types/float.png",
+    "width": 38,
+    "height": 38,
+    "transparent": false
+  },
+  {
+    "path": "assets/fishing/types/fly.png",
+    "width": 38,
+    "height": 38,
+    "transparent": false
+  },
+  {
+    "path": "assets/fishing/types/ice.png",
+    "width": 38,
+    "height": 38,
+    "transparent": false
+  },
+  {
+    "path": "assets/fishing/types/sea.png",
+    "width": 38,
+    "height": 38,
+    "transparent": false
+  },
+  {
+    "path": "assets/fishing/types/spinning.png",
+    "width": 38,
+    "height": 38,
+    "transparent": false
+  },
+  {
+    "path": "assets/icons/bell.png",
+    "width": 16,
+    "height": 19,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/book.png",
+    "width": 19,
+    "height": 15,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/calendar.png",
+    "width": 17,
+    "height": 18,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/cloud.png",
+    "width": 17,
+    "height": 14,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/compass.png",
+    "width": 17,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/delete.png",
+    "width": 16,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/download.png",
+    "width": 16,
+    "height": 18,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/droplet.png",
+    "width": 13,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/edit.png",
+    "width": 16,
+    "height": 16,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/fish.png",
+    "width": 18,
+    "height": 11,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/gauge.png",
+    "width": 19,
+    "height": 14,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/home.png",
+    "width": 17,
+    "height": 15,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/hook.png",
+    "width": 9,
+    "height": 16,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/layers.png",
+    "width": 17,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/link.png",
+    "width": 17,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/location.png",
+    "width": 16,
+    "height": 18,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/map.png",
+    "width": 19,
+    "height": 15,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/moon.png",
+    "width": 16,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/offline.png",
+    "width": 17,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/pencil.png",
+    "width": 16,
+    "height": 16,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/plus.png",
+    "width": 15,
+    "height": 14,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/settings.png",
+    "width": 17,
+    "height": 19,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/star.png",
+    "width": 18,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/sun.png",
+    "width": 16,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/sun_alt.png",
+    "width": 17,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/sync.png",
+    "width": 17,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/trash.png",
+    "width": 16,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/wifi.png",
+    "width": 17,
+    "height": 16,
+    "transparent": true
+  },
+  {
+    "path": "assets/icons/wind.png",
+    "width": 17,
+    "height": 17,
+    "transparent": true
+  },
+  {
+    "path": "assets/maps/flag.png",
+    "width": 16,
+    "height": 24,
+    "transparent": true
+  },
+  {
+    "path": "assets/maps/layers.png",
+    "width": 29,
+    "height": 30,
+    "transparent": true
+  },
+  {
+    "path": "assets/maps/pin_favorite.png",
+    "width": 28,
+    "height": 28,
+    "transparent": true
+  },
+  {
+    "path": "assets/maps/pin_fish.png",
+    "width": 24,
+    "height": 29,
+    "transparent": true
+  },
+  {
+    "path": "assets/maps/pin_home.png",
+    "width": 23,
+    "height": 28,
+    "transparent": true
+  },
+  {
+    "path": "assets/maps/pin_location.png",
+    "width": 26,
+    "height": 28,
+    "transparent": true
+  },
+  {
+    "path": "assets/maps/pin_purple.png",
+    "width": 24,
+    "height": 29,
+    "transparent": true
+  },
+  {
+    "path": "assets/maps/route.png",
+    "width": 111,
+    "height": 23,
+    "transparent": true
+  },
+  {
+    "path": "assets/moon/crescent.png",
+    "width": 17,
+    "height": 22,
+    "transparent": true
+  },
+  {
+    "path": "assets/moon/dark_gibbous.png",
+    "width": 24,
+    "height": 23,
+    "transparent": true
+  },
+  {
+    "path": "assets/moon/full.png",
+    "width": 25,
+    "height": 24,
+    "transparent": true
+  },
+  {
+    "path": "assets/moon/gibbous.png",
+    "width": 22,
+    "height": 22,
+    "transparent": true
+  },
+  {
+    "path": "assets/moon/quarter.png",
+    "width": 19,
+    "height": 22,
+    "transparent": true
+  },
+  {
+    "path": "assets/screens/01_splash.png",
+    "width": 131,
+    "height": 298,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/02_onboarding_forecast.png",
+    "width": 128,
+    "height": 298,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/03_onboarding_maps.png",
+    "width": 127,
+    "height": 298,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/04_onboarding_history.png",
+    "width": 129,
+    "height": 298,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/05_registration.png",
+    "width": 128,
+    "height": 298,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/06_login.png",
+    "width": 130,
+    "height": 298,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/07_home.png",
+    "width": 133,
+    "height": 298,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/08_map.png",
+    "width": 132,
+    "height": 298,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/09_depth_map.png",
+    "width": 133,
+    "height": 298,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/10_bite_forecast.png",
+    "width": 131,
+    "height": 298,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/11_weather.png",
+    "width": 173,
+    "height": 327,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/12_moon.png",
+    "width": 164,
+    "height": 327,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/13_history.png",
+    "width": 164,
+    "height": 327,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/14_history_entry.png",
+    "width": 164,
+    "height": 327,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/15_my_tackle.png",
+    "width": 162,
+    "height": 327,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/16_fish_species.png",
+    "width": 160,
+    "height": 327,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/17_recommendations.png",
+    "width": 163,
+    "height": 327,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/18_offline.png",
+    "width": 162,
+    "height": 327,
+    "transparent": false
+  },
+  {
+    "path": "assets/screens/19_settings.png",
+    "width": 156,
+    "height": 327,
+    "transparent": false
+  },
+  {
+    "path": "assets/weather/partly_cloudy.png",
+    "width": 35,
+    "height": 26,
+    "transparent": true
+  },
+  {
+    "path": "assets/weather/rain.png",
+    "width": 28,
+    "height": 30,
+    "transparent": true
+  },
+  {
+    "path": "assets/weather/snow.png",
+    "width": 26,
+    "height": 27,
+    "transparent": true
+  },
+  {
+    "path": "assets/weather/sunny.png",
+    "width": 28,
+    "height": 28,
+    "transparent": true
+  },
+  {
+    "path": "assets/weather/thunderstorm.png",
+    "width": 29,
+    "height": 28,
+    "transparent": true
+  }
+]

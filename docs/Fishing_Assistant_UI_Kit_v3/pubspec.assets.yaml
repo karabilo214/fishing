@@ -1,0 +1,13 @@
+flutter:
+  assets:
+    - assets/backgrounds/
+    - assets/branding/
+    - assets/buttons/
+    - assets/fish/
+    - assets/fishing/
+    - assets/fishing/types/
+    - assets/icons/
+    - assets/maps/
+    - assets/moon/
+    - assets/screens/
+    - assets/weather/

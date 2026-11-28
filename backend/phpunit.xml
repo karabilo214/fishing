@@ -31,7 +31,7 @@
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="AUTH_CHECK_BREACHED_PASSWORDS" value="false"/>
-        <env name="GOOGLE_CLIENT_IDS" value="test-client-id.apps.googleusercontent.com"/>
+        <env name="GOOGLE_WEB_OAUTH_CLIENT_ID" value="test-client-id.apps.googleusercontent.com" force="true"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
         <env name="MAIL_MAILER" value="array"/>

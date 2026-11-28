@@ -38,9 +38,10 @@ return [
     ],
 
 
-    // Google Sign-In: OAuth client IDs (comma separated) accepted as the ID token audience.
+    // Google Sign-In (ADR-0004): ID tokens must be issued for the Web OAuth client
+    // (the app passes it as serverClientId). Only the client ID is needed, never the secret.
     'google' => [
-        'client_ids' => array_values(array_filter(explode(',', (string) env('GOOGLE_CLIENT_IDS', '')))),
+        'client_ids' => array_values(array_filter([(string) env('GOOGLE_WEB_OAUTH_CLIENT_ID', '')])),
     ],
 
 ];
