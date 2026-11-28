@@ -69,6 +69,14 @@ Git-хук `pre-commit` (ставится `make hooks`) проверяет фо�
 
 **Секреты** лежат только на сервере: `/opt/fishtactix/staging/.env`, образец — `infrastructure/staging/.env.staging.example`.
 
+**Автодеплой.** Workflow `.github/workflows/deploy-staging.yml` выкатывает `main` на staging, когда на этом коммите проходят проверки Backend или Admin. Его можно запустить и вручную (Run workflow).
+
+- **Доступ.** CI подключается отдельным ключом `fishtactix-staging-ci`. В `authorized_keys` он записан с `restrict` и forced command `/opt/fishtactix/staging/ci-deploy.sh`. Этот скрипт лежит вне рабочей копии, владелец — root, исходник в `infrastructure/staging/ci-deploy.sh`.
+- **Что может ключ.** Только передать полный SHA коммита из `origin/main`. Коммит старше развёрнутого пропускается, параллельные деплои блокируются `flock`. Сборка идёт с пониженным приоритетом, потому что на хосте работает BW.
+- **Секреты** хранятся в GitHub Environment `staging`: `STAGING_SSH_KEY`, `STAGING_SSH_HOST`, `STAGING_SSH_KNOWN_HOSTS`.
+- **Обновить скрипт на сервере:** `install -m 700 infrastructure/staging/ci-deploy.sh /opt/fishtactix/staging/ci-deploy.sh` из рабочей копии.
+- **Отозвать доступ:** удалить строку `fishtactix-staging-ci` из `/root/.ssh/authorized_keys`.
+
 **Почта.** Письма уходят через почтовый сервер Business Watchdog на этом же хосте (решение заказчика от 28.11.2026: один почтовый сервер на оба домена).
 
 - **Отправка.** FishTactix подключается к нему как обычный почтовый клиент: `mail.business-watchdog.com:587`, STARTTLS, авторизация ящиком `no-reply@fishtactix.com`. Docker-сети проектов не связаны.

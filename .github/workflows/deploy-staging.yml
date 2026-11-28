@@ -1,0 +1,47 @@
+name: Deploy staging
+
+# Deploys main to staging after the Backend or Admin checks pass on it, or on demand.
+# The SSH key may only run infrastructure/staging/ci-deploy.sh on the server (forced command).
+on:
+  workflow_run:
+    workflows: [Backend, Admin]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to staging
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: staging
+      url: https://admin-staging.fishtactix.com
+    steps:
+      - name: Deploy
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
+          SSH_KNOWN_HOSTS: ${{ secrets.STAGING_SSH_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "root@$SSH_HOST" "$SHA"
+
+      - name: Smoke test
+        run: |
+          curl --fail --silent --show-error --max-time 30 https://api-staging.fishtactix.com/up -o /dev/null
+          curl --fail --silent --show-error --max-time 30 https://admin-staging.fishtactix.com/ -o /dev/null
