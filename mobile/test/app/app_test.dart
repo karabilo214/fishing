@@ -8,6 +8,7 @@ import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/session/account.dart';
+import 'package:fishtactix/core/sync/background_sync.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -60,6 +61,7 @@ void main() {
       ),
       appDatabaseProvider.overrideWithValue(db),
       tokenStoreProvider.overrideWithValue(tokens),
+      backgroundSyncProvider.overrideWithValue(_NoBackgroundSync()),
       // Offline: every request fails with a connection error (AC-001).
       apiClientProvider.overrideWith(
         (ref) => buildApiClient(
@@ -119,4 +121,18 @@ void main() {
       findsOneWidget,
     );
   });
+}
+
+class _NoBackgroundSync implements BackgroundSync {
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<void> schedulePeriodic() async {}
+
+  @override
+  Future<void> requestOnce() async {}
+
+  @override
+  Future<void> cancel() async {}
 }

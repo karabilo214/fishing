@@ -4,33 +4,34 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/session/session_controller.dart';
 import 'package:fishtactix/core/session/session_state.dart';
-import 'package:fishtactix/core/sync/sync_api.dart';
+import 'package:fishtactix/core/sync/background_sync.dart';
 import 'package:fishtactix/core/sync/sync_engine.dart';
+import 'package:fishtactix/core/sync/sync_engine_factory.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
-import 'package:fishtactix/features/profile/data/profile_sync_handler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final syncQueueProvider = Provider<SyncQueue>(
   (ref) => SyncQueue(ref.watch(appDatabaseProvider)),
 );
 
-final syncEngineProvider = Provider<SyncEngine>((ref) {
-  final db = ref.watch(appDatabaseProvider);
-  return SyncEngine(
-    db: db,
-    api: SyncApi(ref.watch(apiClientProvider)),
-    queue: ref.watch(syncQueueProvider),
-    handlers: [ProfileSyncHandler(db), PreferencesSyncHandler(db)],
-  );
-});
+final syncEngineProvider = Provider<SyncEngine>(
+  (ref) => buildSyncEngine(
+    ref.watch(appDatabaseProvider),
+    ref.watch(apiClientProvider),
+  ),
+);
 
 /// Starts synchronisation when it makes sense: after sign-in, when the app
-/// returns to the foreground and shortly after local changes.
+/// returns to the foreground and shortly after local changes. Background
+/// work (WorkManager) covers the time when the app is closed.
 class SyncCoordinator {
   new(this._ref) {
     _ref.listen(sessionControllerProvider, (previous, next) {
       if (next is SignedIn && previous is! SignedIn) {
         unawaited(syncNow());
+        unawaited(_background.schedulePeriodic());
+      } else if (next is SignedOut) {
+        unawaited(_background.cancel());
       }
     }, fireImmediately: true);
   }
@@ -47,10 +48,15 @@ class SyncCoordinator {
     await _ref.read(syncEngineProvider).sync();
   }
 
-  /// Coalesces bursts of local edits into one sync run.
+  BackgroundSync get _background => _ref.read(backgroundSyncProvider);
+
+  /// Coalesces bursts of local edits into one sync run. The background task
+  /// is queued too, so the change is sent even if the app is closed or
+  /// offline right now.
   void requestSync() {
     _timer?.cancel();
     _timer = Timer(_debounce, () => unawaited(syncNow()));
+    unawaited(_background.requestOnce());
   }
 
   void dispose() => _timer?.cancel();

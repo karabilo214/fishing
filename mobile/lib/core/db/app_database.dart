@@ -13,7 +13,14 @@ part 'app_database.g.dart';
 @DriftDatabase(tables: [SyncState, Outbox, Profiles, Preferences])
 class AppDatabase extends _$AppDatabase {
   new([QueryExecutor? executor])
-    : super(executor ?? driftDatabase(name: 'fishtactix'));
+    : super(
+        executor ??
+            driftDatabase(
+              name: 'fishtactix',
+              // The background sync task may run while the app is open.
+              native: const DriftNativeOptions(shareAcrossIsolates: true),
+            ),
+      );
 
   @override
   int get schemaVersion => 1;
