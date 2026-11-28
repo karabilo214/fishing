@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace App\Modules\Auth;
 
+use App\Modules\Auth\Application\AccountsService;
 use App\Modules\Auth\Application\GoogleIdTokenVerifier;
+use App\Modules\Auth\Contracts\Accounts;
 use App\Modules\Auth\Domain\Models\AccessToken;
 use App\Modules\Auth\Domain\Models\OneTimeCode;
 use App\Modules\Auth\Domain\Models\RefreshToken;
+use App\Modules\Auth\Http\AccountBootstrapSection;
 use App\Modules\Auth\Http\Middleware\EnsureAccountIsActive;
 use App\Modules\Auth\Infrastructure\Google\GoogleJwksIdTokenVerifier;
+use App\Shared\Contracts\Bootstrap\BootstrapSection;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use App\Shared\Security\ActorKey;
 use Carbon\CarbonImmutable;
@@ -27,6 +31,9 @@ final class AuthServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(Accounts::class, AccountsService::class);
+        $this->app->tag([AccountBootstrapSection::class], BootstrapSection::TAG);
+
         $this->app->singleton(GoogleIdTokenVerifier::class, function (): GoogleIdTokenVerifier {
             /** @var list<string> $clientIds */
             $clientIds = config('services.google.client_ids', []);

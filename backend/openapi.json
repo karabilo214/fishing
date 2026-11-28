@@ -11,6 +11,38 @@
         }
     ],
     "paths": {
+        "/bootstrap": {
+            "get": {
+                "operationId": "bootstrap.bootstrap",
+                "summary": "Everything the app needs after start in one request (spec \u00a75): account, profile,\nfeature flags, server time. Later phases add subscription, quota and recommendations",
+                "tags": [
+                    "Bootstrap"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/auth/devices": {
             "get": {
                 "operationId": "device.index",
@@ -409,6 +441,80 @@
                 "security": []
             }
         },
+        "/profile": {
+            "get": {
+                "operationId": "profile.show",
+                "summary": "Own profile and display preferences",
+                "tags": [
+                    "Profile"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`ProfileResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ProfileResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "profile.update",
+                "summary": "Update the profile partially. All fields are optional; null clears an optional field",
+                "tags": [
+                    "Profile"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateProfileRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`ProfileResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ProfileResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/auth/token/refresh": {
             "post": {
                 "operationId": "auth.refreshToken",
@@ -608,6 +714,36 @@
                 ],
                 "title": "DeviceResource"
             },
+            "DistanceUnit": {
+                "type": "string",
+                "description": "Distances (spec \u00a730).\n",
+                "enum": [
+                    "km",
+                    "mi"
+                ],
+                "title": "DistanceUnit"
+            },
+            "Experience": {
+                "type": "string",
+                "description": "Self-assessed angling experience (decision of 28.11.2026).\n",
+                "enum": [
+                    "beginner",
+                    "amateur",
+                    "experienced",
+                    "professional"
+                ],
+                "title": "Experience"
+            },
+            "FishingFrom": {
+                "type": "string",
+                "description": "Where the user usually fishes from (spec \u00a77).\n",
+                "enum": [
+                    "shore",
+                    "boat",
+                    "both"
+                ],
+                "title": "FishingFrom"
+            },
             "ForgotPasswordRequest": {
                 "type": "object",
                 "properties": {
@@ -675,6 +811,15 @@
                 ],
                 "title": "GoogleLoginRequest"
             },
+            "LengthUnit": {
+                "type": "string",
+                "description": "Lengths and depths (spec \u00a730).\n",
+                "enum": [
+                    "m",
+                    "ft"
+                ],
+                "title": "LengthUnit"
+            },
             "LoginRequest": {
                 "type": "object",
                 "properties": {
@@ -719,6 +864,132 @@
                     "device"
                 ],
                 "title": "LoginRequest"
+            },
+            "PressureUnit": {
+                "type": "string",
+                "description": "Atmospheric pressure (spec \u00a730).\n",
+                "enum": [
+                    "hpa",
+                    "mmhg",
+                    "inhg"
+                ],
+                "title": "PressureUnit"
+            },
+            "ProfileResource": {
+                "type": "object",
+                "properties": {
+                    "public_id": {
+                        "type": "string"
+                    },
+                    "nickname": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "country_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "experience": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "beginner",
+                            "amateur",
+                            "experienced",
+                            "professional",
+                            null
+                        ]
+                    },
+                    "fishing_from": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "enum": [
+                            "shore",
+                            "boat",
+                            "both",
+                            null
+                        ]
+                    },
+                    "locale": {
+                        "type": "string"
+                    },
+                    "units": {
+                        "type": "object",
+                        "properties": {
+                            "length": {
+                                "type": "string",
+                                "enum": [
+                                    "m",
+                                    "ft"
+                                ]
+                            },
+                            "distance": {
+                                "type": "string",
+                                "enum": [
+                                    "km",
+                                    "mi"
+                                ]
+                            },
+                            "weight": {
+                                "type": "string",
+                                "enum": [
+                                    "kg",
+                                    "lb"
+                                ]
+                            },
+                            "temperature": {
+                                "type": "string",
+                                "enum": [
+                                    "c",
+                                    "f"
+                                ]
+                            },
+                            "speed": {
+                                "type": "string",
+                                "enum": [
+                                    "m_s",
+                                    "km_h",
+                                    "mph",
+                                    "kn"
+                                ]
+                            },
+                            "pressure": {
+                                "type": "string",
+                                "enum": [
+                                    "hpa",
+                                    "mmhg",
+                                    "inhg"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "length",
+                            "distance",
+                            "weight",
+                            "temperature",
+                            "speed",
+                            "pressure"
+                        ]
+                    }
+                },
+                "required": [
+                    "public_id",
+                    "nickname",
+                    "country_code",
+                    "experience",
+                    "fishing_from",
+                    "locale",
+                    "units"
+                ],
+                "title": "ProfileResource"
             },
             "RefreshTokenRequest": {
                 "type": "object",
@@ -851,6 +1122,103 @@
                 ],
                 "title": "SessionResource"
             },
+            "SpeedUnit": {
+                "type": "string",
+                "description": "Wind and current speed (spec \u00a730).\n",
+                "enum": [
+                    "m_s",
+                    "km_h",
+                    "mph",
+                    "kn"
+                ],
+                "title": "SpeedUnit"
+            },
+            "TemperatureUnit": {
+                "type": "string",
+                "description": "Temperatures (spec \u00a730).\n",
+                "enum": [
+                    "c",
+                    "f"
+                ],
+                "title": "TemperatureUnit"
+            },
+            "UpdateProfileRequest": {
+                "type": "object",
+                "description": "Partial update: send only the fields that change; null clears an optional field.",
+                "properties": {
+                    "nickname": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[\\pL\\pN][\\pL\\pN ._-]*$",
+                        "minLength": 2,
+                        "maxLength": 32
+                    },
+                    "country_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[A-Z]{2}$",
+                        "minLength": 2,
+                        "maxLength": 2
+                    },
+                    "experience": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/Experience"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "fishing_from": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/FishingFrom"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "locale": {
+                        "type": "string",
+                        "enum": [
+                            "en",
+                            "de",
+                            "ru",
+                            "uk"
+                        ]
+                    },
+                    "units": {
+                        "type": "object",
+                        "properties": {
+                            "length": {
+                                "$ref": "#/components/schemas/LengthUnit"
+                            },
+                            "distance": {
+                                "$ref": "#/components/schemas/DistanceUnit"
+                            },
+                            "weight": {
+                                "$ref": "#/components/schemas/WeightUnit"
+                            },
+                            "temperature": {
+                                "$ref": "#/components/schemas/TemperatureUnit"
+                            },
+                            "speed": {
+                                "$ref": "#/components/schemas/SpeedUnit"
+                            },
+                            "pressure": {
+                                "$ref": "#/components/schemas/PressureUnit"
+                            }
+                        }
+                    }
+                },
+                "title": "UpdateProfileRequest"
+            },
             "VerifyEmailRequest": {
                 "type": "object",
                 "properties": {
@@ -862,9 +1230,37 @@
                     "code"
                 ],
                 "title": "VerifyEmailRequest"
+            },
+            "WeightUnit": {
+                "type": "string",
+                "description": "Weights; g/kg and oz/lb are chosen by magnitude when displayed (spec \u00a730).\n",
+                "enum": [
+                    "kg",
+                    "lb"
+                ],
+                "title": "WeightUnit"
             }
         },
         "responses": {
+            "AuthenticationException": {
+                "description": "Unauthenticated",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Error overview."
+                                }
+                            },
+                            "required": [
+                                "message"
+                            ]
+                        }
+                    }
+                }
+            },
             "ValidationException": {
                 "description": "Validation error",
                 "content": {
@@ -890,25 +1286,6 @@
                             "required": [
                                 "message",
                                 "errors"
-                            ]
-                        }
-                    }
-                }
-            },
-            "AuthenticationException": {
-                "description": "Unauthenticated",
-                "content": {
-                    "application/json": {
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "message": {
-                                    "type": "string",
-                                    "description": "Error overview."
-                                }
-                            },
-                            "required": [
-                                "message"
                             ]
                         }
                     }

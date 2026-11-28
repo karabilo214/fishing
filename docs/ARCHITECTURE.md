@@ -38,9 +38,14 @@ app/Modules/<Module>/
 
 Кроме того, все классы обязаны объявлять `declare(strict_types=1)`, а на весь код применяются пресеты Pest `php` и `security`.
 
+**Связи между модулями.** Модули знают друг о друге только через `Contracts`. Пример: модуль `User` меняет язык аккаунта через интерфейс `Auth\Contracts\Accounts` и реагирует на событие `Auth\Contracts\Events\UserRegistered`. О пользователе другие модули знают только его UUID. Связь по внешнему ключу на уровне БД допустима, зависимость в коде — нет.
+
 **Регистрация.** Провайдер модуля добавляется в `bootstrap/providers.php`. Базовый `ModuleServiceProvider` подключает по соглашению:
 - `Http/routes.php` — под префиксом `/api/v1` с группой middleware `api`;
-- `Infrastructure/Database/Migrations` — миграции модуля.
+- `Infrastructure/Database/Migrations` — миграции модуля;
+- `Resources/lang` — переводы модуля (`auth::messages.key`).
+
+**Точки расширения общего ядра** (теги контейнера): `HealthCheck::TAG` — проверки для `/up`, `BootstrapSection::TAG` — секции ответа `/bootstrap`.
 
 ## Доменные события
 

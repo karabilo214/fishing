@@ -4,17 +4,16 @@ declare(strict_types=1);
 
 namespace App\Modules\Auth\Http\Requests;
 
+use App\Modules\Auth\Contracts\Accounts;
+
 trait LocaleRules
 {
-    /** Interface languages of V1 (spec §30). */
-    public const array LOCALES = ['en', 'de', 'ru', 'uk'];
-
     /**
      * @return array<string, list<string>>
      */
     protected function localeRules(): array
     {
-        return ['locale' => ['nullable', 'string', 'in:' . implode(',', self::LOCALES)]];
+        return ['locale' => ['nullable', 'string', 'in:' . implode(',', Accounts::LOCALES)]];
     }
 
     public function locale(): string

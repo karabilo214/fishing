@@ -133,6 +133,54 @@
 
 Ключи изолированы по пользователю. Для денежных и квотных операций ключ обязателен (`idempotent:required`). Без него сервер вернёт `400 idempotency_key_required`.
 
+## Профиль
+
+`GET /profile`, `PATCH /profile` (Bearer, подтверждённый email). `PATCH` частичный: передаются только меняющиеся поля, `null` или пустая строка очищает необязательное поле.
+
+```json
+{ "data": {
+  "public_id": "K7Q2MZ",
+  "nickname": "Щука_42",
+  "country_code": "DE",
+  "experience": "amateur",
+  "fishing_from": "boat",
+  "locale": "ru",
+  "units": { "length": "m", "distance": "km", "weight": "kg", "temperature": "c", "speed": "m_s", "pressure": "hpa" }
+} }
+```
+
+| Поле | Значения |
+|---|---|
+| `public_id` | 6 символов без похожих (`0/O`, `1/I/L`). Показывается как `#K7Q2MZ`, по нему добавляют в друзья. Не меняется |
+| `nickname` | 2–32 символа: буквы любого алфавита, цифры, пробел, `.`, `_`, `-` |
+| `country_code` | ISO 3166-1 alpha-2 |
+| `experience` | `beginner`, `amateur`, `experienced`, `professional` |
+| `fishing_from` | `shore`, `boat`, `both` |
+| `locale` | `en`, `de`, `ru`, `uk`. Язык интерфейса и писем |
+| `units.length` | `m`, `ft` (длина, глубина) |
+| `units.distance` | `km`, `mi` |
+| `units.weight` | `kg`, `lb` (граммы и унции клиент выбирает по величине) |
+| `units.temperature` | `c`, `f` |
+| `units.speed` | `m_s`, `km_h`, `mph`, `kn` |
+| `units.pressure` | `hpa`, `mmhg`, `inhg` |
+
+По умолчанию для всех — метрические единицы. Сервер всегда хранит и отдаёт величины в СИ, единицы влияют только на отображение (§30).
+
+## Bootstrap
+
+`GET /bootstrap` (Bearer, подтверждённый email) — всё, что нужно приложению после запуска, одним запросом (§5):
+
+```json
+{ "data": {
+  "account": { "id": "…", "email": "…", "email_verified": true, "has_password": true, "locale": "ru" },
+  "profile": { …как в GET /profile… },
+  "features": { "ar-overlay": true },
+  "server": { "time": "2026-11-28T07:30:00+00:00", "api_version": "v1" }
+} }
+```
+
+`server.time` нужен, чтобы заметить неверные часы на устройстве. Модули добавляют свои секции через контракт `BootstrapSection`: в следующих фазах здесь появятся подписка, квота и рекомендации.
+
 ## Асинхронные операции
 
 Будет реализовано в пункте 1.3.6 после появления авторизации (1.4). Контракт: долгая операция возвращает `202 Accepted` с id операции и заголовком `Location: /api/v1/operations/{id}`. Клиент узнаёт результат опросом (polling) или по push-уведомлению. Закрытие приложения не отменяет принятую сервером операцию (§27).
