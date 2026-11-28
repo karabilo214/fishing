@@ -12,6 +12,8 @@ cd "$ROOT/repo"
 git fetch --quiet origin
 git checkout --quiet --detach "$REF"
 echo "Deploying $(git log --oneline -1)"
+SENTRY_RELEASE="fishtactix-backend@$(git rev-parse --short=12 HEAD)"
+export SENTRY_RELEASE
 
 compose() {
     docker compose --env-file "$FISHTACTIX_ENV_FILE" -f infrastructure/staging/compose.yaml "$@"

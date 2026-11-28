@@ -15,6 +15,7 @@ use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Sentry\Laravel\Integration;
 
 // API-only application: module routes are registered by module service providers.
 return Application::configure(basePath: dirname(__DIR__))
@@ -48,4 +49,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Expected client errors are part of normal operation and are not reported.
         $exceptions->report(fn(ApiException $e): ?bool => $e->status < 500 ? false : null);
+
+        // Reported exceptions go to Sentry when SENTRY_LARAVEL_DSN is set (config/sentry.php).
+        Integration::handles($exceptions);
     })->create();

@@ -17,6 +17,9 @@ x-backend: &backend
     dockerfile: infrastructure/docker/backend.Dockerfile
   image: fishtactix/backend:staging
   env_file: ${FISHTACTIX_ENV_FILE:-/opt/fishtactix/staging/.env}
+  environment:
+    # Deployed commit, set by deploy.sh: groups Sentry events by release.
+    SENTRY_RELEASE: ${SENTRY_RELEASE:-}
   volumes:
     - media:/var/www/html/storage/app/media
   depends_on:
