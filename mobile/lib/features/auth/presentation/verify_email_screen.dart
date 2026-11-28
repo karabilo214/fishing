@@ -25,6 +25,10 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
   static const _resendDelay = 60;
 
   final _form = GlobalKey<FormState>();
+
+  /// Off until the first submit, then errors follow the input and
+  /// disappear as soon as a field is fixed.
+  AutovalidateMode _autovalidate = AutovalidateMode.disabled;
   final _code = TextEditingController();
   bool _busy = false;
   String? _error;
@@ -57,6 +61,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) {
+      setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
       return;
     }
     final l10n = AppLocalizations.of(context);
@@ -100,6 +105,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
       subtitle: l10n.verifyEmailBody(email),
       children: [
         Form(
+          autovalidateMode: _autovalidate,
           key: _form,
           child: CodeField(
             controller: _code,

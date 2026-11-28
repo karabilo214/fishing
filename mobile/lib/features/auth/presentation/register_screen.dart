@@ -22,6 +22,10 @@ class RegisterScreen extends ConsumerStatefulWidget {
 
 class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _form = GlobalKey<FormState>();
+
+  /// Off until the first submit, then errors follow the input and
+  /// disappear as soon as a field is fixed.
+  AutovalidateMode _autovalidate = AutovalidateMode.disabled;
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
@@ -45,6 +49,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       _error = null;
     });
     if (!_form.currentState!.validate()) {
+      setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
       return;
     }
     final l10n = AppLocalizations.of(context);
@@ -78,6 +83,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           _error = l10n.errorUnknown;
         }
       });
+      _autovalidate = AutovalidateMode.onUserInteraction;
       _form.currentState!.validate();
     } on Object catch (e) {
       setState(() => _error = failureMessage(l10n, e));
@@ -98,6 +104,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         const GoogleButton(),
         OrDivider(label: l10n.orDivider),
         Form(
+          autovalidateMode: _autovalidate,
           key: _form,
           child: AutofillGroup(
             child: Column(
@@ -109,6 +116,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   autofillHints: const [AutofillHints.email],
                   textInputAction: TextInputAction.next,
                   decoration: InputDecoration(labelText: l10n.emailLabel),
+                  // A server answer ("taken") is stale once the email changes.
+                  onChanged: (_) => _emailError = null,
                   validator: (v) =>
                       AuthValidators.email(l10n, v) ?? _emailError,
                 ),
@@ -118,6 +127,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   label: l10n.passwordLabel,
                   autofillHints: const [AutofillHints.newPassword],
                   textInputAction: TextInputAction.next,
+                  onChanged: (_) => _passwordError = null,
                   validator: (v) =>
                       AuthValidators.newPassword(l10n, v) ?? _passwordError,
                 ),

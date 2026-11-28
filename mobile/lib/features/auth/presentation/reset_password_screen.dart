@@ -22,6 +22,10 @@ class ResetPasswordScreen extends ConsumerStatefulWidget {
 
 class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
   final _form = GlobalKey<FormState>();
+
+  /// Off until the first submit, then errors follow the input and
+  /// disappear as soon as a field is fixed.
+  AutovalidateMode _autovalidate = AutovalidateMode.disabled;
   final _code = TextEditingController();
   final _password = TextEditingController();
   bool _busy = false;
@@ -36,6 +40,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) {
+      setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
       return;
     }
     final l10n = AppLocalizations.of(context);
@@ -73,6 +78,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
       subtitle: l10n.resetPasswordBody(widget.email),
       children: [
         Form(
+          autovalidateMode: _autovalidate,
           key: _form,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

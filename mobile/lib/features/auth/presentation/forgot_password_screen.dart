@@ -18,6 +18,10 @@ class ForgotPasswordScreen extends ConsumerStatefulWidget {
 
 class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   final _form = GlobalKey<FormState>();
+
+  /// Off until the first submit, then errors follow the input and
+  /// disappear as soon as a field is fixed.
+  AutovalidateMode _autovalidate = AutovalidateMode.disabled;
   final _email = TextEditingController();
   bool _busy = false;
   String? _error;
@@ -30,6 +34,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) {
+      setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
       return;
     }
     final l10n = AppLocalizations.of(context);
@@ -66,6 +71,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       subtitle: l10n.forgotPasswordBody,
       children: [
         Form(
+          autovalidateMode: _autovalidate,
           key: _form,
           child: TextFormField(
             controller: _email,

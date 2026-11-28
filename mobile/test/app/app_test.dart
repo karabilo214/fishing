@@ -142,6 +142,33 @@ void main() {
     });
   });
 
+  testWidgets('a form error disappears as soon as the field is fixed', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Sign up with email'));
+    await tester.tap(find.text('Sign up with email'));
+    await tester.pumpAndSettle();
+
+    // Typing before the first submit shows no errors.
+    final email = find.byType(TextFormField).first;
+    await tester.enterText(email, 'angler');
+    await tester.pump();
+    expect(find.text('Enter a valid email'), findsNothing);
+
+    await tester.ensureVisible(find.text('Create account'));
+    await tester.tap(find.text('Create account'));
+    await tester.pump();
+    expect(find.text('Enter a valid email'), findsOneWidget);
+    expect(find.text('At least 8 characters'), findsOneWidget);
+
+    await tester.enterText(email, 'angler@example.com');
+    await tester.pump();
+    expect(find.text('Enter a valid email'), findsNothing);
+    expect(find.text('At least 8 characters'), findsOneWidget);
+  });
+
   testWidgets('the welcome screen is translated into Russian', (tester) async {
     tester.platformDispatcher.localesTestValue = const [Locale('ru')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);

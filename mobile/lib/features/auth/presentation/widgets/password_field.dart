@@ -8,6 +8,7 @@ class PasswordField extends StatefulWidget {
     this.validator,
     this.autofillHints = const [AutofillHints.password],
     this.textInputAction = TextInputAction.done,
+    this.onChanged,
     this.onSubmitted,
     super.key,
   });
@@ -17,6 +18,7 @@ class PasswordField extends StatefulWidget {
   final FormFieldValidator<String>? validator;
   final Iterable<String> autofillHints;
   final TextInputAction textInputAction;
+  final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
 
   @override
@@ -35,6 +37,7 @@ class _PasswordFieldState extends State<PasswordField> {
       obscureText: _obscured,
       autofillHints: widget.autofillHints,
       textInputAction: widget.textInputAction,
+      onChanged: widget.onChanged,
       onFieldSubmitted: widget.onSubmitted,
       validator: widget.validator,
       decoration: InputDecoration(

@@ -21,6 +21,10 @@ class LoginScreen extends ConsumerStatefulWidget {
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _form = GlobalKey<FormState>();
+
+  /// Off until the first submit, then errors follow the input and
+  /// disappear as soon as a field is fixed.
+  AutovalidateMode _autovalidate = AutovalidateMode.disabled;
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _busy = false;
@@ -35,6 +39,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) {
+      setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
       return;
     }
     final l10n = AppLocalizations.of(context);
@@ -69,6 +74,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         const GoogleButton(),
         OrDivider(label: l10n.orDivider),
         Form(
+          autovalidateMode: _autovalidate,
           key: _form,
           child: AutofillGroup(
             child: Column(
