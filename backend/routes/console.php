@@ -14,3 +14,8 @@ Schedule::call(static function (): void {
 Schedule::call(static function (): void {
     DB::table('operations')->where('finished_at', '<', now('UTC')->subDays(30))->delete();
 })->name('prune-operations')->daily()->onOneServer();
+
+// Push results are kept long enough for any device to re-send a queued operation.
+Schedule::call(static function (): void {
+    DB::table('sync_operations')->where('created_at', '<', now('UTC')->subDays(30))->delete();
+})->name('prune-sync-operations')->daily()->onOneServer();

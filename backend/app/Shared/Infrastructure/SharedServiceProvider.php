@@ -19,6 +19,8 @@ use App\Shared\Infrastructure\Http\ProblemDetailsRenderer;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use App\Shared\Infrastructure\Operations\OperationController;
 use App\Shared\Infrastructure\Operations\OperationService;
+use App\Shared\Infrastructure\Sync\SyncController;
+use App\Shared\Infrastructure\Sync\SyncService;
 use App\Shared\Security\ActorKey;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Events\DiagnosingHealth;
@@ -39,6 +41,7 @@ final class SharedServiceProvider extends ServiceProvider
         $this->app->scoped(AuditTrail::class, DatabaseAuditTrail::class);
         $this->app->singleton(OperationService::class);
         $this->app->alias(OperationService::class, Operations::class);
+        $this->app->singleton(SyncService::class);
 
         $this->app->singleton(ProblemDetailsRenderer::class, fn(): ProblemDetailsRenderer => new ProblemDetailsRenderer(
             $this->app->make(ContextRepository::class),
@@ -59,6 +62,8 @@ final class SharedServiceProvider extends ServiceProvider
                 ->group(function (): void {
                     Route::get('bootstrap', BootstrapController::class);
                     Route::get('operations/{operation}', [OperationController::class, 'show'])->whereUuid('operation');
+                    Route::post('sync/push', [SyncController::class, 'push']);
+                    Route::get('sync/pull', [SyncController::class, 'pull']);
                 });
         }
 

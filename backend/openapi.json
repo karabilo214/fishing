@@ -683,6 +683,203 @@
                 },
                 "security": []
             }
+        },
+        "/sync/push": {
+            "post": {
+                "operationId": "sync.push",
+                "description": "Each operation is applied independently and is idempotent by `op_id`: re-sending returns\nthe stored result. A `conflict` result carries the current server record; nothing is overwritten.",
+                "summary": "Push local changes",
+                "tags": [
+                    "Sync"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "operations": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "op_id": {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                },
+                                                "entity": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "profile",
+                                                        "preferences"
+                                                    ]
+                                                },
+                                                "id": {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                },
+                                                "action": {
+                                                    "$ref": "#/components/schemas/SyncAction"
+                                                },
+                                                "base_version": {
+                                                    "type": [
+                                                        "integer",
+                                                        "null"
+                                                    ],
+                                                    "minimum": 1
+                                                },
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "op_id",
+                                                "entity",
+                                                "id",
+                                                "action"
+                                            ]
+                                        },
+                                        "minItems": 1,
+                                        "maxItems": 100,
+                                        "uniqueItems": true
+                                    }
+                                },
+                                "required": [
+                                    "operations"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "results": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "op_id": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "op_id"
+                                                        ],
+                                                        "additionalProperties": {}
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "results"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/sync/pull": {
+            "get": {
+                "operationId": "sync.pull",
+                "description": "Start with cursor 0, store the returned cursor after applying the page, repeat while has_more.",
+                "summary": "Pull server changes after the cursor",
+                "tags": [
+                    "Sync"
+                ],
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "integer",
+                                "null"
+                            ],
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "integer",
+                                "null"
+                            ],
+                            "minimum": 1,
+                            "maximum": 500
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "changes": {
+                                                    "type": "array",
+                                                    "items": {}
+                                                },
+                                                "cursor": {
+                                                    "type": "string"
+                                                },
+                                                "has_more": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "changes",
+                                                "cursor",
+                                                "has_more"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1272,6 +1469,14 @@
                 ],
                 "title": "SpeedUnit"
             },
+            "SyncAction": {
+                "type": "string",
+                "enum": [
+                    "upsert",
+                    "delete"
+                ],
+                "title": "SyncAction"
+            },
             "TemperatureUnit": {
                 "type": "string",
                 "description": "Temperatures (spec \u00a730).\n",
@@ -1290,6 +1495,7 @@
                             "string",
                             "null"
                         ],
+                        "description": "Letters of any script, digits, spaces, dot, underscore and hyphen.",
                         "pattern": "^[\\pL\\pN][\\pL\\pN ._-]*$",
                         "minLength": 2,
                         "maxLength": 32

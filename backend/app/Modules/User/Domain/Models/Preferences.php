@@ -24,6 +24,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property TemperatureUnit $temperature_unit
  * @property SpeedUnit $speed_unit
  * @property PressureUnit $pressure_unit
+ * @property int $version
+ * @property int $sync_seq
  */
 #[Fillable(['user_id', 'length_unit', 'distance_unit', 'weight_unit', 'temperature_unit', 'speed_unit', 'pressure_unit'])]
 final class Preferences extends Model

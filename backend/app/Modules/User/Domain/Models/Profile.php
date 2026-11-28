@@ -23,6 +23,8 @@ use Illuminate\Support\Collection;
  * @property ?Experience $experience
  * @property ?FishingFrom $fishing_from
  * @property Collection<int, FishingMethod> $fishing_methods
+ * @property int $version
+ * @property int $sync_seq
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable $updated_at
  */
