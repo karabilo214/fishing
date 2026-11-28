@@ -1,6 +1,8 @@
 # Developer entry point. Run `make help` to list commands.
 
 COMPOSE := docker compose -f infrastructure/docker/compose.yaml
+EMULATOR := $(HOME)/Library/Android/sdk/emulator/emulator
+AVD      ?= FishTactix_API_31
 ADB     := $(if $(wildcard $(HOME)/Library/Android/sdk/platform-tools/adb),$(HOME)/Library/Android/sdk/platform-tools/adb,adb)
 # Flutter SDK: the copy in ./flutter if present, otherwise the one on PATH.
 FLUTTER := $(if $(wildcard flutter/bin/flutter),$(CURDIR)/flutter/bin/flutter,flutter)
@@ -10,7 +12,7 @@ export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-run mobile-run-device admin-npm admin-check
+.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-run mobile-run-device mobile-emulator admin-npm admin-check
 
 help: ## Show available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -78,6 +80,10 @@ mobile-check: ## Mobile: everything CI runs (format, analysis, tests)
 	cd mobile && $(DART) format --output=none --set-exit-if-changed lib test
 	cd mobile && $(FLUTTER) analyze
 	cd mobile && $(FLUTTER) test
+
+mobile-emulator: ## Mobile: start the Android emulator (AVD, default FishTactix_API_31)
+	$(EMULATOR) -avd $(AVD) -no-boot-anim >/dev/null 2>&1 &
+	$(ADB) wait-for-device shell 'while [ "$$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
 
 mobile-run: ## Mobile: run the dev build on an emulator (API at 10.0.2.2)
 	cd mobile && $(FLUTTER) run --dart-define-from-file=config/dev.json

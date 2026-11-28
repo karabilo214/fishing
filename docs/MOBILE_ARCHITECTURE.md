@@ -26,7 +26,9 @@ mobile/lib/
 
 **Окружения.** dev, staging и prod отличаются только конфигурацией сборки (`config/<env>.json`, передаётся через `--dart-define-from-file`), имя пакета у всех одно. Так один OAuth-клиент Google нужен на каждый ключ подписи, а не на каждое окружение. dev обращается к локальному backend: `http://10.0.2.2:8080/api/v1` — адрес хоста из эмулятора Android. Сборки staging и prod без `API_BASE_URL` не запускаются.
 
-**Команды** (из корня репозитория): `make mobile-get`, `make mobile-check` (то же, что CI), `make mobile-run` (эмулятор, API на `10.0.2.2`), `make mobile-run-device` (телефон по USB: порт 8080 пробрасывается через `adb reverse`, конфигурация `config/dev-device.json`). На Xiaomi для установки по USB нужно включить «Установка через USB» в настройках разработчика.
+**Команды** (из корня репозитория): `make mobile-get`, `make mobile-check` (то же, что CI), `make mobile-emulator` (запустить эмулятор и дождаться загрузки), `make mobile-run` (эмулятор, API на `10.0.2.2`), `make mobile-run-device` (телефон по USB: порт 8080 пробрасывается через `adb reverse`, конфигурация `config/dev-device.json`). На Xiaomi для установки по USB нужно включить «Установка через USB» в настройках разработчика.
+
+**Эмулятор для повседневной проверки:** AVD `FishTactix_API_31` — Pixel 6, Android 12 с Google Play (как у тестового телефона), arm64, 4 ГБ ОЗУ. Нужен нативный arm64-эмулятор (пакет `emulator` версии 33 и выше), старые версии на Apple Silicon не запускают arm64-образы. Создание: `avdmanager create avd -n FishTactix_API_31 -k "system-images;android-31;google_apis_playstore;arm64-v8a" -d pixel_6`. Ключевые этапы проверяются на реальном телефоне.
 
 **Локальная сборка Android** требует Android SDK с компонентом `cmdline-tools` и принятыми лицензиями (`flutter doctor --android-licenses`). CI собирает debug APK на каждый push.
 
