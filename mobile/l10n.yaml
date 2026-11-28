@@ -1,0 +1,6 @@
+# Interface languages of V1 (spec §30). English is the template and the fallback.
+arb-dir: lib/l10n
+output-dir: lib/l10n/generated
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+nullable-getter: false

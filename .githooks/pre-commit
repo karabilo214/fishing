@@ -17,3 +17,15 @@ if [ -n "$php_files" ]; then
         exit 1
     }
 fi
+
+dart_files=$(git diff --cached --name-only --diff-filter=ACMR -- 'mobile/*.dart' | grep -v '/generated/' | sed 's#^mobile/##' || true)
+
+if [ -n "$dart_files" ]; then
+    dart_bin="dart"
+    [ -x flutter/bin/dart ] && dart_bin="$(pwd)/flutter/bin/dart"
+    # shellcheck disable=SC2086
+    (cd mobile && "$dart_bin" format --output=none --set-exit-if-changed $dart_files) || {
+        echo "pre-commit: Dart formatting issues found, run 'cd mobile && dart format lib test'." >&2
+        exit 1
+    }
+fi

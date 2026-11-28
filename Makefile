@@ -1,12 +1,15 @@
 # Developer entry point. Run `make help` to list commands.
 
 COMPOSE := docker compose -f infrastructure/docker/compose.yaml
+# Flutter SDK: the copy in ./flutter if present, otherwise the one on PATH.
+FLUTTER := $(if $(wildcard flutter/bin/flutter),$(CURDIR)/flutter/bin/flutter,flutter)
+DART    := $(if $(wildcard flutter/bin/dart),$(CURDIR)/flutter/bin/dart,dart)
 EXEC    := $(COMPOSE) exec app
 export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks
+.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-check mobile-run
 
 help: ## Show available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -63,6 +66,17 @@ check: ## Run everything CI runs: style, static analysis, tests
 
 openapi: ## Regenerate backend/openapi.json from the code
 	$(EXEC) composer openapi
+
+mobile-get: ## Mobile: fetch dependencies and generate localizations
+	cd mobile && $(FLUTTER) pub get
+
+mobile-check: ## Mobile: everything CI runs (format, analysis, tests)
+	cd mobile && $(DART) format --output=none --set-exit-if-changed lib test
+	cd mobile && $(FLUTTER) analyze
+	cd mobile && $(FLUTTER) test
+
+mobile-run: ## Mobile: run the dev build on a connected device or emulator
+	cd mobile && $(FLUTTER) run --dart-define-from-file=config/dev.json
 
 hooks: ## Install git hooks
 	git config core.hooksPath .githooks

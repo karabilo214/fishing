@@ -1,0 +1,24 @@
+# Strict static analysis for the mobile app (roadmap 1.1.6).
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # Treat every lint as a build-breaking problem in CI.
+    todo: ignore
+  exclude:
+    - lib/l10n/generated/**
+    - "**/*.g.dart"
+    - build/**
+    - android/**
+
+linter:
+  rules:
+    # Public API docs are required for packages, not for an application.
+    public_member_api_docs: false
+
+plugins:
+  riverpod_lint: ^3.2.0
