@@ -33,3 +33,4 @@ tmp/
 # Visual Studio
 .vs/
 *.sln
+flutter/
