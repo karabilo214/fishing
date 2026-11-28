@@ -18,6 +18,7 @@ enum ErrorCode: string
     case NotFound = 'not_found';
     case MethodNotAllowed = 'method_not_allowed';
     case Conflict = 'conflict';
+    case CsrfTokenMismatch = 'csrf_token_mismatch';
     case ValidationFailed = 'validation_failed';
     case TooManyRequests = 'too_many_requests';
     case InternalError = 'internal_error';
@@ -37,6 +38,7 @@ enum ErrorCode: string
             self::NotFound => 404,
             self::MethodNotAllowed => 405,
             self::Conflict, self::IdempotencyKeyInFlight => 409,
+            self::CsrfTokenMismatch => 419,
             self::ValidationFailed, self::IdempotencyKeyReused => 422,
             self::TooManyRequests => 429,
             self::InternalError => 500,
@@ -56,6 +58,7 @@ enum ErrorCode: string
             self::NotFound => 'Resource not found',
             self::MethodNotAllowed => 'Method not allowed',
             self::Conflict => 'Conflict',
+            self::CsrfTokenMismatch => 'CSRF token mismatch, reload and try again',
             self::ValidationFailed => 'Validation failed',
             self::TooManyRequests => 'Too many requests',
             self::InternalError => 'Internal server error',

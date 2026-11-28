@@ -44,9 +44,25 @@ abstract class ModuleServiceProvider extends ServiceProvider
             return;
         }
 
-        Route::middleware('api')
-            ->prefix(self::API_PREFIX)
+        Route::middleware($this->routeMiddleware())
+            ->prefix($this->routePrefix())
             ->group($routes);
+    }
+
+    /**
+     * URL prefix of the module's routes. The admin panel uses its own API.
+     */
+    protected function routePrefix(): string
+    {
+        return self::API_PREFIX;
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function routeMiddleware(): array
+    {
+        return ['api'];
     }
 
     private function bootTranslations(): void

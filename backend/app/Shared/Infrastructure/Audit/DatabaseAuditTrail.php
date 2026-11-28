@@ -7,6 +7,7 @@ namespace App\Shared\Infrastructure\Audit;
 use App\Shared\Contracts\Audit\AuditTrail;
 use App\Shared\Security\ActorKey;
 use Illuminate\Contracts\Auth\Factory as AuthFactory;
+use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Http\Request;
 use Illuminate\Log\Context\Repository as ContextRepository;
@@ -18,7 +19,7 @@ final readonly class DatabaseAuditTrail implements AuditTrail
         private ConnectionInterface $db,
         private AuthFactory $auth,
         private ContextRepository $context,
-        private Request $request,
+        private Container $container,
     ) {}
 
     public function record(
@@ -27,7 +28,12 @@ final readonly class DatabaseAuditTrail implements AuditTrail
         ?string $subjectId = null,
         array $context = [],
     ): void {
-        $actor = $this->auth->guard()->user();
+        // Resolved at write time: a long-lived instance must never see a stale request.
+        $request = $this->container->make(Request::class);
+
+        // Admin panel requests have a session; their actor is the admin, not an app user.
+        $actor = ($request->hasSession() ? $this->auth->guard('admin')->user() : null)
+            ?? $this->auth->guard()->user();
         $requestId = $this->context->get('request_id');
 
         $this->db->table('audit_logs')->insert([
@@ -38,7 +44,7 @@ final readonly class DatabaseAuditTrail implements AuditTrail
             'subject_type' => $subjectType,
             'subject_id' => $subjectId,
             'context' => json_encode($context, JSON_THROW_ON_ERROR),
-            'ip_address' => $this->request->ip(),
+            'ip_address' => $request->ip(),
             'request_id' => is_string($requestId) ? $requestId : null,
             'created_at' => now('UTC'),
         ]);

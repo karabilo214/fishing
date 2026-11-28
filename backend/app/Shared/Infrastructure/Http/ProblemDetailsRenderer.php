@@ -35,7 +35,7 @@ final readonly class ProblemDetailsRenderer
 
     public function __invoke(Throwable $e, Request $request): ?JsonResponse
     {
-        if (! $request->is('api/*') && ! $request->expectsJson()) {
+        if (! $request->is('api/*', 'admin-api/*') && ! $request->expectsJson()) {
             return null;
         }
 
@@ -93,6 +93,7 @@ final readonly class ProblemDetailsRenderer
             404 => ErrorCode::NotFound,
             405 => ErrorCode::MethodNotAllowed,
             409 => ErrorCode::Conflict,
+            419 => ErrorCode::CsrfTokenMismatch,
             422 => ErrorCode::ValidationFailed,
             429 => ErrorCode::TooManyRequests,
             503 => ErrorCode::ServiceUnavailable,

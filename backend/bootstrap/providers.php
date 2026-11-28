@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Admin\AdminServiceProvider;
 use App\Modules\Auth\AuthServiceProvider;
 use App\Modules\User\UserServiceProvider;
 use App\Providers\AppServiceProvider;
@@ -14,4 +15,5 @@ return [
     // Modules
     AuthServiceProvider::class,
     UserServiceProvider::class,
+    AdminServiceProvider::class,
 ];

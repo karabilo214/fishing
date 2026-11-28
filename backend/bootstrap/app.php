@@ -6,10 +6,15 @@ use App\Shared\Exceptions\ApiException;
 use App\Shared\Infrastructure\Http\Middleware\AssignRequestId;
 use App\Shared\Infrastructure\Http\Middleware\EnsureIdempotency;
 use App\Shared\Infrastructure\Http\ProblemDetailsRenderer;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Session\Middleware\StartSession;
 
 // API-only application: module routes are registered by module service providers.
 return Application::configure(basePath: dirname(__DIR__))
@@ -23,10 +28,18 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'idempotent' => EnsureIdempotency::class,
         ]);
+        // Admin panel API: cookie session + CSRF (X-XSRF-TOKEN header), same origin as the panel.
+        $middleware->group('admin', [
+            EncryptCookies::class,
+            AddQueuedCookiesToResponse::class,
+            StartSession::class,
+            ValidateCsrfToken::class,
+            SubstituteBindings::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
-            fn(Request $request): bool => $request->is('api/*') || $request->expectsJson(),
+            fn(Request $request): bool => $request->is('api/*', 'admin-api/*') || $request->expectsJson(),
         );
 
         $exceptions->render(

@@ -32,7 +32,7 @@ final class AuthServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
-        $this->app->singleton(Accounts::class, AccountsService::class);
+        $this->app->scoped(Accounts::class, AccountsService::class);
         $this->app->tag([AccountBootstrapSection::class], BootstrapSection::TAG);
 
         $this->app->singleton(GoogleIdTokenVerifier::class, function (): GoogleIdTokenVerifier {
