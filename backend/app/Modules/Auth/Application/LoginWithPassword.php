@@ -15,6 +15,7 @@ final readonly class LoginWithPassword
     public function __construct(
         private SessionManager $sessions,
         private Hasher $hasher,
+        private AccountDeletion $deletion,
     ) {}
 
     public function __invoke(string $email, string $password, DeviceInfo $device): IssuedSession
@@ -36,6 +37,8 @@ final readonly class LoginWithPassword
             throw AuthErrorCode::AccountBlocked->exception();
         }
 
-        return $this->sessions->start($user, $device);
+        $cancelled = $this->deletion->cancelIfPending($user);
+
+        return $this->sessions->start($user, $device)->withDeletionCancelled($cancelled);
     }
 }

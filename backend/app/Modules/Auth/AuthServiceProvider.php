@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Auth;
 
+use App\Modules\Auth\Application\AccountDeletion;
 use App\Modules\Auth\Application\AccountsService;
 use App\Modules\Auth\Application\GoogleIdTokenVerifier;
 use App\Modules\Auth\Contracts\Accounts;
@@ -74,6 +75,9 @@ final class AuthServiceProvider extends ModuleServiceProvider
     private function schedule(Schedule $schedule): void
     {
         $schedule->command('sanctum:prune-expired', ['--hours' => 24])->daily()->onOneServer();
+
+        $schedule->call(fn() => $this->app->make(AccountDeletion::class)->purgeDue())
+            ->name('auth-purge-deleted-accounts')->hourly()->onOneServer();
 
         $schedule->call(static function (): void {
             $cutoff = CarbonImmutable::now()->subDay();

@@ -29,6 +29,7 @@ final class AccountResource extends JsonResource
             'email_verified' => $this->resource->hasVerifiedEmail(),
             'has_password' => $this->resource->password !== null,
             'locale' => $this->resource->locale,
+            'deletion_scheduled_for' => $this->resource->deletion_scheduled_for?->toAtomString(),
         ];
     }
 }

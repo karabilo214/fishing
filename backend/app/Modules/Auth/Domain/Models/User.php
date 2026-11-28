@@ -26,6 +26,8 @@ use Laravel\Sanctum\HasApiTokens;
  * @property ?string $password
  * @property string $locale
  * @property ?CarbonImmutable $blocked_at
+ * @property ?CarbonImmutable $deletion_requested_at
+ * @property ?CarbonImmutable $deletion_scheduled_for
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable $updated_at
  */
@@ -60,6 +62,11 @@ final class User extends Authenticatable implements HasLocalePreference
         return $this->email_verified_at !== null;
     }
 
+    public function isDeletionPending(): bool
+    {
+        return $this->deletion_scheduled_for !== null;
+    }
+
     public function isBlocked(): bool
     {
         return $this->blocked_at !== null;
@@ -89,6 +96,8 @@ final class User extends Authenticatable implements HasLocalePreference
         return [
             'email_verified_at' => 'immutable_datetime',
             'blocked_at' => 'immutable_datetime',
+            'deletion_requested_at' => 'immutable_datetime',
+            'deletion_scheduled_for' => 'immutable_datetime',
             'password' => 'hashed',
         ];
     }

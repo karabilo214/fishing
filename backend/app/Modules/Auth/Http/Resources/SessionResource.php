@@ -32,6 +32,8 @@ final class SessionResource extends JsonResource
             'refresh_token' => $session->refreshToken,
             'refresh_token_expires_at' => $session->refreshTokenExpiresAt->format(DATE_ATOM),
             'device_id' => $session->device->id,
+            // True when signing in cancelled a pending account deletion: tell the user.
+            'account_deletion_cancelled' => $session->deletionCancelled,
             'user' => new AccountResource($session->user),
         ];
     }

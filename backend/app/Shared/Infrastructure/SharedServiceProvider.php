@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Shared\Infrastructure;
 
 use App\Shared\Contracts\Audit\AuditTrail;
+use App\Shared\Contracts\Billing\SubscriptionHistory;
 use App\Shared\Contracts\Bootstrap\BootstrapSection;
 use App\Shared\Contracts\Health\HealthCheck;
 use App\Shared\Contracts\Operations\Operations;
 use App\Shared\Infrastructure\Audit\DatabaseAuditTrail;
+use App\Shared\Infrastructure\Billing\NoSubscriptionHistory;
 use App\Shared\Infrastructure\Bootstrap\BootstrapController;
 use App\Shared\Infrastructure\Bootstrap\FeatureFlagsSection;
 use App\Shared\Infrastructure\Bootstrap\ServerSection;
@@ -42,6 +44,8 @@ final class SharedServiceProvider extends ServiceProvider
         $this->app->singleton(OperationService::class);
         $this->app->alias(OperationService::class, Operations::class);
         $this->app->singleton(SyncService::class);
+        // Replaced by the Billing module (phase 9).
+        $this->app->bindIf(SubscriptionHistory::class, NoSubscriptionHistory::class);
 
         $this->app->singleton(ProblemDetailsRenderer::class, fn(): ProblemDetailsRenderer => new ProblemDetailsRenderer(
             $this->app->make(ContextRepository::class),

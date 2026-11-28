@@ -34,6 +34,7 @@ final readonly class LoginWithGoogle
         private SessionManager $sessions,
         private ConnectionInterface $db,
         private Dispatcher $events,
+        private AccountDeletion $deletion,
     ) {}
 
     public function __invoke(string $idToken, string $locale, DeviceInfo $device): IssuedSession
@@ -50,7 +51,9 @@ final readonly class LoginWithGoogle
             throw AuthErrorCode::AccountBlocked->exception();
         }
 
-        return $this->sessions->start($user, $device);
+        $cancelled = $this->deletion->cancelIfPending($user);
+
+        return $this->sessions->start($user, $device)->withDeletionCancelled($cancelled);
     }
 
     private function resolveUser(GoogleIdentity $identity, string $locale): User

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Auth\Http\Controllers\AccountDeletionController;
 use App\Modules\Auth\Http\Controllers\DeviceController;
 use App\Modules\Auth\Http\Controllers\EmailVerificationController;
 use App\Modules\Auth\Http\Controllers\GoogleLoginController;
@@ -30,5 +31,8 @@ Route::prefix('auth')->group(function (): void {
 
         Route::get('devices', [DeviceController::class, 'index']);
         Route::delete('devices/{device}', [DeviceController::class, 'destroy'])->whereUuid('device');
+
+        Route::post('account/deletion/code', [AccountDeletionController::class, 'code'])->middleware('throttle:auth.code-request');
+        Route::post('account/deletion', [AccountDeletionController::class, 'confirm'])->middleware('throttle:auth.code-verify');
     });
 });

@@ -98,6 +98,8 @@
 | `POST /auth/logout` | Bearer | Выход с текущего устройства |
 | `GET /auth/devices` | Bearer | Активные устройства (`current: true` — текущее) |
 | `DELETE /auth/devices/{id}` | Bearer | Отзыв устройства |
+| `POST /auth/account/deletion/code` | Bearer | Код для подтверждения удаления аккаунта |
+| `POST /auth/account/deletion` | Bearer | Подтверждение удаления кодом, в ответе `scheduled_for` (ADR-0005) |
 
 Каждый запрос на вход содержит устройство: `"device": {"name": "Pixel 9", "platform": "android", "app_version": "1.0.0"}`.
 
@@ -118,6 +120,7 @@
 - Refresh-токен одноразовый: новый сохраняется сразу (в Android Keystore). Обновление выполняется строго последовательно. Повторное использование старого токена отзывает сессию устройства.
 - `401 auth_invalid_refresh_token` означает, что сессия завершена: показать экран входа.
 - Пока `email_verified: false`, бизнес-endpoint отвечают `403 auth_email_not_verified`: показать экран ввода кода.
+- После подтверждения удаления аккаунта все сессии завершаются. Если при следующем входе `account_deletion_cancelled: true`, показать сообщение «Удаление аккаунта отменено». Пока удаление назначено, `user.deletion_scheduled_for` содержит дату.
 
 ## Идемпотентность
 

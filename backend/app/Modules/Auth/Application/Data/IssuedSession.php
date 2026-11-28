@@ -20,5 +20,19 @@ final readonly class IssuedSession
         public DateTimeImmutable $accessTokenExpiresAt,
         public string $refreshToken,
         public DateTimeImmutable $refreshTokenExpiresAt,
+        public bool $deletionCancelled = false,
     ) {}
+
+    public function withDeletionCancelled(bool $cancelled): self
+    {
+        return new self(
+            $this->user,
+            $this->device,
+            $this->accessToken,
+            $this->accessTokenExpiresAt,
+            $this->refreshToken,
+            $this->refreshTokenExpiresAt,
+            $cancelled,
+        );
+    }
 }

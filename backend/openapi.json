@@ -11,6 +11,115 @@
         }
     ],
     "paths": {
+        "/auth/account/deletion/code": {
+            "post": {
+                "operationId": "accountDeletion.code",
+                "summary": "Send a six-digit code to confirm account deletion",
+                "tags": [
+                    "AccountDeletion"
+                ],
+                "responses": {
+                    "202": {
+                        "description": ""
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/auth/account/deletion": {
+            "post": {
+                "operationId": "accountDeletion.confirm",
+                "description": "The account is signed out on all devices and deleted at `scheduled_for`.\nSigning in again before that date cancels the deletion.",
+                "summary": "Confirm account deletion with the code",
+                "tags": [
+                    "AccountDeletion"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConfirmDeletionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "scheduled_for": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "scheduled_for"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview."
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/bootstrap": {
             "get": {
                 "operationId": "bootstrap.bootstrap",
@@ -901,6 +1010,12 @@
                     },
                     "locale": {
                         "type": "string"
+                    },
+                    "deletion_scheduled_for": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
                     }
                 },
                 "required": [
@@ -908,9 +1023,22 @@
                     "email",
                     "email_verified",
                     "has_password",
-                    "locale"
+                    "locale",
+                    "deletion_scheduled_for"
                 ],
                 "title": "AccountResource"
+            },
+            "ConfirmDeletionRequest": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "code"
+                ],
+                "title": "ConfirmDeletionRequest"
             },
             "DeviceResource": {
                 "type": "object",
@@ -1443,6 +1571,10 @@
                     "device_id": {
                         "type": "string"
                     },
+                    "account_deletion_cancelled": {
+                        "type": "boolean",
+                        "description": "True when signing in cancelled a pending account deletion: tell the user."
+                    },
                     "user": {
                         "$ref": "#/components/schemas/AccountResource"
                     }
@@ -1454,6 +1586,7 @@
                     "refresh_token",
                     "refresh_token_expires_at",
                     "device_id",
+                    "account_deletion_cancelled",
                     "user"
                 ],
                 "title": "SessionResource"
