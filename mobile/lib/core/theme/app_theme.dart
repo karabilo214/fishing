@@ -57,7 +57,8 @@ abstract final class AppTheme {
       onSurfaceVariant: AppPalette.lightText,
       surfaceContainerLowest: AppPalette.lightBackground,
       surfaceContainerHighest: AppPalette.lightBorder,
-      outline: AppPalette.lightMuted,
+      // Kit greys are too light for borders (WCAG 1.4.11 needs 3:1).
+      outline: AppPalette.lightText,
       outlineVariant: AppPalette.lightBorder,
     ),
     background: AppPalette.lightBackground,
@@ -148,8 +149,12 @@ abstract final class AppTheme {
       filledButtonTheme: const FilledButtonThemeData(
         style: ButtonStyle(minimumSize: WidgetStatePropertyAll(buttonSize)),
       ),
-      outlinedButtonTheme: const OutlinedButtonThemeData(
-        style: ButtonStyle(minimumSize: WidgetStatePropertyAll(buttonSize)),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(buttonSize),
+          foregroundColor: WidgetStatePropertyAll(textAction),
+          side: WidgetStatePropertyAll(BorderSide(color: scheme.outline)),
+        ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(

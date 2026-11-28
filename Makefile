@@ -1,6 +1,7 @@
 # Developer entry point. Run `make help` to list commands.
 
 COMPOSE := docker compose -f infrastructure/docker/compose.yaml
+ADB     := $(if $(wildcard $(HOME)/Library/Android/sdk/platform-tools/adb),$(HOME)/Library/Android/sdk/platform-tools/adb,adb)
 # Flutter SDK: the copy in ./flutter if present, otherwise the one on PATH.
 FLUTTER := $(if $(wildcard flutter/bin/flutter),$(CURDIR)/flutter/bin/flutter,flutter)
 DART    := $(if $(wildcard flutter/bin/dart),$(CURDIR)/flutter/bin/dart,dart)
@@ -9,7 +10,7 @@ export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-run
+.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-run mobile-run-device
 
 help: ## Show available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -78,8 +79,12 @@ mobile-check: ## Mobile: everything CI runs (format, analysis, tests)
 	cd mobile && $(FLUTTER) analyze
 	cd mobile && $(FLUTTER) test
 
-mobile-run: ## Mobile: run the dev build on a connected device or emulator
+mobile-run: ## Mobile: run the dev build on an emulator (API at 10.0.2.2)
 	cd mobile && $(FLUTTER) run --dart-define-from-file=config/dev.json
+
+mobile-run-device: ## Mobile: run the dev build on a USB phone (API via adb reverse)
+	$(ADB) reverse tcp:8080 tcp:8080
+	cd mobile && $(FLUTTER) run --dart-define-from-file=config/dev-device.json
 
 hooks: ## Install git hooks
 	git config core.hooksPath .githooks

@@ -61,9 +61,12 @@ class _GoogleButtonState extends ConsumerState<GoogleButton> {
     final l10n = AppLocalizations.of(context);
 
     return FilledButton(
+      // Google's light button (branding guidelines): white fill, #747775
+      // outline, #1F1F1F text — visible on light and dark backgrounds.
       style: FilledButton.styleFrom(
         backgroundColor: Colors.white,
-        foregroundColor: const Color(0xFF1E293B),
+        foregroundColor: const Color(0xFF1F1F1F),
+        side: const BorderSide(color: Color(0xFF747775)),
       ),
       onPressed: _busy ? null : _signIn,
       child: _busy
@@ -71,7 +74,20 @@ class _GoogleButtonState extends ConsumerState<GoogleButton> {
               dimension: 24,
               child: CircularProgressIndicator(strokeWidth: 3),
             )
-          : Text(l10n.continueWithGoogle),
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Official logo, see assets/google/README.md.
+                Image.asset(
+                  'assets/google/g_logo.png',
+                  width: 20,
+                  height: 20,
+                  excludeFromSemantics: true,
+                ),
+                const SizedBox(width: 10),
+                Flexible(child: Text(l10n.continueWithGoogle)),
+              ],
+            ),
     );
   }
 }

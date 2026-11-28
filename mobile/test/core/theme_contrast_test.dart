@@ -27,6 +27,8 @@ void main() {
       final textAction = theme.textButtonTheme.style!.foregroundColor!.resolve(
         <WidgetState>{},
       )!;
+      final outlinedAction = theme.outlinedButtonTheme.style!.foregroundColor!
+          .resolve(<WidgetState>{})!;
       final minimum = name.startsWith('high-contrast') ? 7.0 : 4.5;
 
       final pairs = <String, (Color, Color)>{
@@ -36,6 +38,10 @@ void main() {
         'muted text on surface': (colors.muted, scheme.surface),
         'text buttons on background': (
           textAction,
+          theme.scaffoldBackgroundColor,
+        ),
+        'outlined buttons on background': (
+          outlinedAction,
           theme.scaffoldBackgroundColor,
         ),
         'text on primary': (scheme.onPrimary, scheme.primary),
@@ -48,6 +54,14 @@ void main() {
           expect(_contrast(fg, bg), greaterThanOrEqualTo(minimum));
         });
       }
+
+      // WCAG 1.4.11: borders of interactive elements need 3:1.
+      test('borders of buttons and fields', () {
+        expect(
+          _contrast(scheme.outline, theme.scaffoldBackgroundColor),
+          greaterThanOrEqualTo(3),
+        );
+      });
 
       // Red is darker: text on it meets the large-text / UI threshold (3:1).
       test('text on danger', () {
