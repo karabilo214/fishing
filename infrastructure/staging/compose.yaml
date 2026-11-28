@@ -16,7 +16,7 @@ x-backend: &backend
     context: ../..
     dockerfile: infrastructure/docker/backend.Dockerfile
   image: fishtactix/backend:staging
-  env_file: ${FISHTACTIX_ENV_FILE}
+  env_file: ${FISHTACTIX_ENV_FILE:-/opt/fishtactix/staging/.env}
   volumes:
     - media:/var/www/html/storage/app/media
   depends_on:
