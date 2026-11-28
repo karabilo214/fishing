@@ -69,6 +69,21 @@ Git-хук `pre-commit` (ставится `make hooks`) проверяет фо�
 
 **Секреты** лежат только на сервере: `/opt/fishtactix/staging/.env`, образец — `infrastructure/staging/.env.staging.example`.
 
+**Почта.** Письма уходят через почтовый сервер Business Watchdog на этом же хосте (решение заказчика от 28.11.2026: один почтовый сервер на оба домена).
+
+- **Отправка.** FishTactix подключается к нему как обычный почтовый клиент: `mail.business-watchdog.com:587`, STARTTLS, авторизация ящиком `no-reply@fishtactix.com`. Docker-сети проектов не связаны.
+- **Подпись.** rspamd подписывает письма DKIM для `fishtactix.com`: ключ и селектор `bw1` общие с BW, публичная часть опубликована в DNS обоих доменов.
+- **Приём.** Входящая почта `fishtactix.com` идёт на тот же сервер (MX).
+- **Ящики** создаются командой `docker compose exec mail mailbox add <адрес>@fishtactix.com` в проекте BW.
+- **Настройка в BW:** `MAIL_EXTRA_DOMAINS` (PR karabilo214/BussinesWatchdog#6).
+
+| Запись DNS `fishtactix.com` | Значение |
+|---|---|
+| `MX @` | `10 mail.business-watchdog.com` |
+| `TXT @` (SPF) | `v=spf1 ip4:<IPv4 сервера> ip6:<IPv6 сервера> -all` |
+| `TXT bw1._domainkey` (DKIM) | та же публичная часть, что у `bw1._domainkey.business-watchdog.com` |
+| `TXT _dmarc` | `v=DMARC1; p=quarantine; adkim=r; aspf=r` |
+
 **Деплой:** `/opt/fishtactix/staging/repo/infrastructure/staging/deploy.sh [git-ref]`. Скрипт забирает коммит, собирает образы, применяет миграции и перезапускает сервисы с ожиданием health-check.
 
 ## Сервер Business Watchdog
