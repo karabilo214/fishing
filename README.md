@@ -25,4 +25,13 @@
 
 ## Быстрый старт
 
-Инструкции появятся вместе с окружением разработки (пункт плана 1.2).
+Нужны Docker и `make`.
+
+```bash
+make setup   # первый запуск
+make up      # запустить окружение (API: http://localhost:8080)
+make check   # стиль, статанализ, тесты — то же, что CI
+make help    # все команды
+```
+
+Подробнее — в [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

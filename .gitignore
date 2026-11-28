@@ -29,3 +29,7 @@ Thumbs.db
 # Логи и временные файлы
 *.log
 tmp/
+
+# Visual Studio
+.vs/
+*.sln

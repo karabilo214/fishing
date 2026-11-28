@@ -1,0 +1,65 @@
+# Developer entry point. Run `make help` to list commands.
+
+COMPOSE := docker compose -f infrastructure/docker/compose.yaml
+EXEC    := $(COMPOSE) exec app
+export HOST_UID := $(shell id -u)
+export HOST_GID := $(shell id -g)
+
+.DEFAULT_GOAL := help
+.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check hooks
+
+help: ## Show available commands
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
+
+setup: hooks ## First-time setup: build images, install dependencies, migrate
+	$(COMPOSE) build --pull
+	$(COMPOSE) up -d
+	test -f backend/.env || cp backend/.env.example backend/.env
+	$(EXEC) composer install
+	$(EXEC) php artisan key:generate
+	$(EXEC) php artisan migrate
+
+up: ## Start the environment
+	$(COMPOSE) up -d
+
+down: ## Stop the environment
+	$(COMPOSE) down
+
+restart: ## Restart all services
+	$(COMPOSE) restart
+
+logs: ## Follow logs of all services
+	$(COMPOSE) logs -f
+
+sh: ## Shell inside the PHP container
+	$(EXEC) bash
+
+composer: ## Run Composer: make composer c="require foo/bar"
+	$(EXEC) composer $(c)
+
+artisan: ## Run Artisan: make artisan c="route:list"
+	$(EXEC) php artisan $(c)
+
+migrate: ## Apply database migrations
+	$(EXEC) php artisan migrate
+
+fresh: ## Recreate the database from scratch
+	$(EXEC) php artisan migrate:fresh --seed
+
+test: ## Run the test suite
+	$(EXEC) composer test
+
+lint: ## Check code style
+	$(EXEC) composer lint
+
+fix: ## Fix code style
+	$(EXEC) composer fix
+
+analyse: ## Run static analysis
+	$(EXEC) composer analyse
+
+check: ## Run everything CI runs: style, static analysis, tests
+	$(EXEC) composer check
+
+hooks: ## Install git hooks
+	git config core.hooksPath .githooks

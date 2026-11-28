@@ -1,0 +1,81 @@
+name: Backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  quality:
+    name: Style, static analysis, tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      # Same PostgreSQL / PostGIS versions as infrastructure/docker/postgres.
+      postgres:
+        image: postgis/postgis:18-3.7
+        env:
+          POSTGRES_DB: fishing_testing
+          POSTGRES_USER: fishing
+          POSTGRES_PASSWORD: fishing
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fishing -d fishing_testing"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:8-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      DB_HOST: 127.0.0.1
+      REDIS_HOST: 127.0.0.1
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: bcmath, exif, intl, pcntl, pdo_pgsql, redis, zip
+          coverage: none
+
+      - uses: ramsey/composer-install@v4
+        with:
+          working-directory: backend
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --ansi
+
+      - name: Code style
+        run: composer lint
+
+      - name: Static analysis
+        run: composer analyse
+
+      - name: Tests
+        run: composer test

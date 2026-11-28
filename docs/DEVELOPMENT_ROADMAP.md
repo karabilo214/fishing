@@ -99,18 +99,18 @@
 - [x] 1.1.2 `AGENTS.md`, `CLAUDE.md` (только компактные обязательные правила), `PROJECT_STATE.md`, `README.md`
 - [x] 1.1.3 Каркасы документов `docs/*.md` по списку §36 (на русском), каталог `docs/adr/`, ADR-0001…0003
 - [x] 1.1.4 Соглашения: Conventional Commits, стратегия веток, шаблон PR, `.editorconfig` (`CONTRIBUTING.md`)
-- [ ] 1.1.5 (вместе с 1.3.1) PHP: Laravel Pint (PER-CS), Larastan на максимальном уровне, архитектурные тесты Pest (границы модулей)
+- [x] 1.1.5 PHP: Laravel Pint (PER-CS + строгие правила), Larastan на уровне max, архитектурные тесты Pest (границы модулей и слоёв)
 - [ ] 1.1.6 (вместе с 1.6.1) Dart: строгий `analysis_options` и `dart format`, `riverpod_lint`, запрет `dynamic` без явной причины
 - [ ] 1.1.7 (вместе с 1.7.1) TypeScript: `strict`, ESLint и Prettier, `vue-tsc` в CI
-- [ ] 1.1.8 Pre-commit хуки (формат и линт изменённых файлов)
+- [~] 1.1.8 Pre-commit хуки: PHP готов (`make hooks`), Dart и TS добавятся вместе с каркасами
 
 ### 1.2 Инфраструктура разработки
-- [ ] 1.2.1 Docker Compose: PHP-FPM, Nginx, PostgreSQL + PostGIS, Redis, queue worker, scheduler, локальная почта
-- [ ] 1.2.2 Локальное хранилище файлов (по решению 0.1.10)
+- [x] 1.2.1 Docker Compose (`infrastructure/docker`, команды через `Makefile`): PHP-FPM, Nginx, PostgreSQL + PostGIS, Redis, queue worker, scheduler, локальная почта
+- [x] 1.2.2 Диски `media-private` и `media-public` (ADR-0003)
 - [ ] 1.2.3 Окружения Development → Tests → Staging → Production, управление секретами (§34)
 
 ### 1.3 Backend: каркас
-- [ ] 1.3.1 Laravel-проект, модульная структура, `Shared` (Contracts, DTO, Exceptions, Security, Infrastructure)
+- [x] 1.3.1 Laravel 13 / PHP 8.5, API-only, модульная структура, `Shared` (Contracts, DTO, Exceptions, Security, Infrastructure)
 - [ ] 1.3.2 Префикс `/api/v1`, единый формат структурированных ошибок, пагинация
 - [ ] 1.3.3 OpenAPI-спецификация как контракт и проверка соответствия ответов в тестах
 - [ ] 1.3.4 Middleware идемпотентности (`Idempotency-Key`), rate limiting, correlation-id в логах
@@ -152,7 +152,7 @@
 - [ ] 1.7.4 Управление пользователями и блокировками, feature flags
 
 ### 1.8 CI/CD и эксплуатация (§34)
-- [ ] 1.8.1 CI на GitHub Actions: линт, статанализ и тесты для всех трёх приложений. PostGIS — настоящий PostgreSQL (§33)
+- [~] 1.8.1 CI на GitHub Actions (backend и сканирование секретов готовы, mobile и admin — с каркасами): линт, статанализ и тесты для всех трёх приложений. PostGIS — настоящий PostgreSQL (§33)
 - [ ] 1.8.2 Сборка AAB, автодеплой на staging
 - [ ] 1.8.3 Трекинг ошибок и централизованные логи (backend, mobile, admin)
 - [ ] 1.8.4 Аудит сервера Business Watchdog: CPU, RAM, диск, сеть, нагрузка, что уже установлено. План изоляции: отдельные БД, роли, секреты, очереди, лимиты, контейнеры (§25)
@@ -359,6 +359,7 @@
 | 27.11.2026 | Ядро квот переносится из фазы 9 в фазу 3 (3.1.10) |
 | 27.11.2026 | Репозиторий: github.com/karabilo214/fishing, пока публичный |
 | 27.11.2026 | min SDK 26 (ADR-0002), хранилище файлов — каталог на сервере (ADR-0003), анимация заставки — позже |
+| 28.11.2026 | Версии: Laravel 13, PHP 8.5, PostgreSQL 18 + PostGIS 3.7, Redis 8 |
 | 27.11.2026 | Прототипы фазы 0 не делаем, разработка сразу. Принятый риск: точность AR, датчиков и распознавания проверяется уже на реализации (6.8, 10.6) |
 
 ## Открытые вопросы (нужны до старта указанных пунктов)

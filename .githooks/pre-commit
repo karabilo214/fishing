@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Checks code style of staged files. Installed by `make hooks`.
+set -euo pipefail
+
+compose="docker compose -f infrastructure/docker/compose.yaml"
+
+php_files=$(git diff --cached --name-only --diff-filter=ACMR -- 'backend/*.php' | sed 's#^backend/##')
+
+if [ -n "$php_files" ]; then
+    if ! $compose ps --status running --services 2>/dev/null | grep -qx app; then
+        echo "pre-commit: environment is not running, start it with 'make up'." >&2
+        exit 1
+    fi
+    # shellcheck disable=SC2086
+    $compose exec -T app vendor/bin/pint --test $php_files || {
+        echo "pre-commit: code style issues found, run 'make fix'." >&2
+        exit 1
+    }
+fi
