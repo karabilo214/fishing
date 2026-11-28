@@ -11,6 +11,7 @@ class AppEnvironment {
     required this.env,
     required this.apiBaseUrl,
     this.googleServerClientId = '',
+    this.sentryDsn = '',
   });
 
   factory fromDefines() {
@@ -19,6 +20,7 @@ class AppEnvironment {
     const googleServerClientId = String.fromEnvironment(
       'GOOGLE_SERVER_CLIENT_ID',
     );
+    const sentryDsn = String.fromEnvironment('SENTRY_DSN');
 
     final env = AppEnv.values.firstWhere(
       (value) => value.name == envName,
@@ -35,6 +37,9 @@ class AppEnvironment {
       // Empty during analysis, set by --dart-define-from-file in builds.
       // ignore: avoid_redundant_argument_values
       googleServerClientId: googleServerClientId,
+      // Not in the committed config: --dart-define=SENTRY_DSN=...
+      // ignore: avoid_redundant_argument_values
+      sentryDsn: sentryDsn,
     );
   }
 
@@ -48,7 +53,13 @@ class AppEnvironment {
   /// backend verifies ID tokens against it (docs/adr/0004-authentication.md).
   final String googleServerClientId;
 
+  /// Sentry DSN; empty disables error reporting. Kept out of the public
+  /// repository and passed by the release build.
+  final String sentryDsn;
+
   bool get isProduction => env == AppEnv.prod;
+
+  bool get errorReportingEnabled => sentryDsn.isNotEmpty;
 }
 
 /// Overridden in `main()` with the real configuration

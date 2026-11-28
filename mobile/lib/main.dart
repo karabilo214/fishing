@@ -1,5 +1,6 @@
 import 'package:fishtactix/app/app.dart';
 import 'package:fishtactix/core/config/app_environment.dart';
+import 'package:fishtactix/core/observability/error_reporting.dart';
 import 'package:fishtactix/core/sync/background_sync.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,13 +8,16 @@ import 'package:material_ui/material_ui.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await const WorkManagerBackgroundSync().initialize();
+  final environment = AppEnvironment.fromDefines();
 
-  runApp(
-    ProviderScope(
-      overrides: [
-        appEnvironmentProvider.overrideWithValue(AppEnvironment.fromDefines()),
-      ],
-      child: const FishTactixApp(),
+  await runWithErrorReporting(
+    environment,
+    () => runApp(
+      ProviderScope(
+        observers: const [ErrorReportingObserver()],
+        overrides: [appEnvironmentProvider.overrideWithValue(environment)],
+        child: const FishTactixApp(),
+      ),
     ),
   );
 }

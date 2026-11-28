@@ -127,7 +127,21 @@ Git-хук `pre-commit` (ставится `make hooks`) проверяет фо�
 
 ## Мониторинг
 
-_Не заполнено._
+### Ошибки и логи
+
+**Sentry, регион ЕС.** Два проекта: Laravel (backend) и Flutter (приложение). Отправляются только ошибки, трассировка выключена: её включает `SENTRY_TRACES_SAMPLE_RATE`.
+
+- **Backend.** DSN задаётся в `SENTRY_LARAVEL_DSN` в `.env` сервера, локально пусто.
+  - В Sentry уходят только неожиданные исключения. Ожидаемые ошибки клиента (4xx `ApiException`) не отправляются.
+  - Релиз — развёрнутый коммит (`SENTRY_RELEASE` из `deploy.sh`).
+  - Событие помечено `request_id`, тем же, что в `X-Request-Id` ответа и в строках лога.
+- **Приватность** (Private by Default).
+  - Отключены PII и тело запроса, параметры SQL и URL внешних поставщиков: в них могут быть координаты.
+  - `SentryEventScrubber` оставляет от запроса только метод, URL без query string и короткий список безопасных заголовков. Пользователь не передаётся совсем, даже ID.
+- **Приложение.** DSN передаётся при сборке через `--dart-define=SENTRY_DSN=...`. В публичный репозиторий он не попадает: в CI это секрет `SENTRY_DSN_FLUTTER`, его нужно добавить. Без DSN отправка выключена.
+  - Подробности — в `docs/MOBILE_ARCHITECTURE.md`.
+- **Логи.** Backend пишет на stderr по одному JSON-объекту на строку (`LOG_STDERR_FORMATTER`), `request_id` есть в каждой строке. Docker хранит логи с ротацией 10 МБ × 3 на контейнер.
+  - Просмотр: `docker compose --env-file ../.env -f infrastructure/staging/compose.yaml logs -f app queue`.
 
 ## Резервное копирование, RPO/RTO
 
