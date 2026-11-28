@@ -1,8 +1,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The app talks to its own API (the template declares this only for debug builds). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Backups are disabled: tokens are bound to this device's Keystore and the
+         data is restored from the server by synchronisation. -->
     <application
         android:label="FishTactix"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules">
         <activity
             android:name=".MainActivity"
             android:exported="true"
