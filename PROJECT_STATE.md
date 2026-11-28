@@ -1,4 +1,4 @@
-# Состояние проекта
+# Состояние проекта — FishTactix
 
 _Обновлено: 28.11.2026_
 
@@ -17,7 +17,7 @@ _Обновлено: 28.11.2026_
 - Общее ядро API: ошибки RFC 9457, `X-Request-Id`, идемпотентность, rate limiting, доменные события с обработкой ровно один раз, журнал аудита, health-check, feature flags (Pennant), OpenAPI (Scramble).
 - Модуль Auth: регистрация, вход, Google Sign-In, коды из письма (EN/DE/RU/UK), ротация токенов, устройства, сброс пароля (ADR-0004). 88 тестов.
 - Модуль User: профиль с публичным ID, единицы измерения (по умолчанию метрика). `GET /bootstrap`. 118 тестов.
-- Mobile: каркас Flutter (`com.fishingassistant.app`, minSdk 26), окружения, локализация EN/DE/RU/UK, темы, строгий анализ, CI со сборкой APK.
+- Mobile: каркас Flutter (`com.fishtactix.app`, minSdk 26), окружения, локализация EN/DE/RU/UK, темы, строгий анализ, CI со сборкой APK.
 - Аудит сервера Business Watchdog (только чтение), выводы в `docs/DEPLOYMENT.md`.
 
 ## Следующие шаги
@@ -30,6 +30,6 @@ _Обновлено: 28.11.2026_
 ## Блокеры и ожидания
 
 - До 1.8.2 нужно решение: домен для API и публикация через Caddy проекта Business Watchdog.
-- Android OAuth-клиент Google: package `com.fishingassistant.app`, SHA-1 debug-ключа передан заказчику.
+- Android OAuth-клиент Google: package `com.fishtactix.app`, SHA-1 debug-ключа передан заказчику.
 - Локальная сборка Android: в Android SDK нужны cmdline-tools и принятые лицензии.
 - Лицензия кода для публичного репозитория не выбрана.

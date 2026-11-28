@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.fishingassistant.app"
+    namespace = "com.fishtactix.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -18,7 +18,7 @@ android {
         // Google Play package name: permanent once published (decision of 28.11.2026).
         // Environments differ by build configuration (--dart-define-from-file), not by application id,
         // so one Google OAuth client per signing key is enough.
-        applicationId = "com.fishingassistant.app"
+        applicationId = "com.fishtactix.app"
         // Android 8.0, see docs/adr/0002-android-min-sdk.md.
         minSdk = 26
         targetSdk = flutter.targetSdkVersion

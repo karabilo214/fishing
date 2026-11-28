@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
-  "appTitle": "Fishing Assistant",
-  "@appTitle": {"description": "Application name (working title)."},
+  "appTitle": "FishTactix",
+  "@appTitle": {"description": "Application name (brand, not translated)."},
   "homePlaceholder": "Your fishing assistant is getting ready.",
   "@homePlaceholder": {"description": "Temporary text on the home screen until the real screens are built."}
 }

@@ -1,4 +1,4 @@
-import 'package:fishing_assistant/core/config/app_environment.dart';
+import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

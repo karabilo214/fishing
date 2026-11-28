@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'code' => [
         'greeting' => 'Вітаємо!',
-        'salutation' => 'Fishing Assistant',
+        'salutation' => 'FishTactix',
         'verify_email' => [
             'subject' => 'Код підтвердження: :code',
             'intro' => 'Введіть цей код у застосунку, щоб підтвердити адресу електронної пошти:',

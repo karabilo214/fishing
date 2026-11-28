@@ -1,5 +1,5 @@
-import 'package:fishing_assistant/app/app.dart';
-import 'package:fishing_assistant/core/config/app_environment.dart';
+import 'package:fishtactix/app/app.dart';
+import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,7 +13,7 @@ Widget _app() => ProviderScope(
       ),
     ),
   ],
-  child: const FishingApp(),
+  child: const FishTactixApp(),
 );
 
 void main() {
@@ -21,7 +21,7 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
 
-    expect(find.text('Fishing Assistant'), findsOneWidget);
+    expect(find.text('FishTactix'), findsOneWidget);
     expect(
       find.text('Your fishing assistant is getting ready.'),
       findsOneWidget,

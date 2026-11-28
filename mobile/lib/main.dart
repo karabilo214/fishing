@@ -1,5 +1,5 @@
-import 'package:fishing_assistant/app/app.dart';
-import 'package:fishing_assistant/core/config/app_environment.dart';
+import 'package:fishtactix/app/app.dart';
+import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,7 +11,7 @@ void main() {
       overrides: [
         appEnvironmentProvider.overrideWithValue(AppEnvironment.fromDefines()),
       ],
-      child: const FishingApp(),
+      child: const FishTactixApp(),
     ),
   );
 }

@@ -57,7 +57,7 @@ return [
         /*
          * Description rendered on the home page of the API documentation (`/docs/api`).
          */
-        'description' => 'Fishing Assistant mobile API. Errors follow RFC 9457 (application/problem+json) with a stable `code` member.',
+        'description' => 'FishTactix mobile API. Errors follow RFC 9457 (application/problem+json) with a stable `code` member.',
     ],
 
     'ui' => [

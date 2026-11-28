@@ -1,4 +1,4 @@
-import 'package:fishing_assistant/l10n/generated/app_localizations.dart';
+import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Temporary home screen; replaced by the real one

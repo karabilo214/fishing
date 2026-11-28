@@ -1,10 +1,10 @@
-import 'package:fishing_assistant/app/router.dart';
-import 'package:fishing_assistant/core/theme/app_theme.dart';
-import 'package:fishing_assistant/l10n/generated/app_localizations.dart';
+import 'package:fishtactix/app/router.dart';
+import 'package:fishtactix/core/theme/app_theme.dart';
+import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-class FishingApp extends ConsumerWidget {
+class FishTactixApp extends ConsumerWidget {
   const new({super.key});
 
   @override

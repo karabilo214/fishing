@@ -5,7 +5,7 @@ declare(strict_types=1);
 return [
     'code' => [
         'greeting' => 'Hallo!',
-        'salutation' => 'Fishing Assistant',
+        'salutation' => 'FishTactix',
         'verify_email' => [
             'subject' => 'Ihr Bestätigungscode: :code',
             'intro' => 'Geben Sie diesen Code in der App ein, um Ihre E-Mail-Adresse zu bestätigen:',

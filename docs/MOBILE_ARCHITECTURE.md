@@ -8,7 +8,7 @@
 
 ## Структура (feature-first)
 
-Flutter 3.50, Dart 3.14, только Android: `applicationId = com.fishingassistant.app`, minSdk 26 (ADR-0002).
+Flutter 3.50, Dart 3.14, только Android: `applicationId = com.fishtactix.app`, minSdk 26 (ADR-0002).
 
 ```
 mobile/lib/
