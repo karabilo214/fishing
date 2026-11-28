@@ -13,6 +13,12 @@ return [
     ],
 
     /*
+     * Reverse proxies (Caddy, nginx) whose X-Forwarded-* headers are trusted for the client IP
+     * and scheme. Comma-separated CIDRs; empty in local development.
+     */
+    'trusted_proxies' => array_values(array_filter(array_map(trim(...), explode(',', (string) env('TRUSTED_PROXIES', ''))))),
+
+    /*
      * Idempotency-Key handling (spec §24, §27).
      * Responses are kept for "ttl" seconds; a concurrent duplicate waits for "lock_seconds" at most.
      */

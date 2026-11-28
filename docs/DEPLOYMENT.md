@@ -47,6 +47,30 @@ GitHub Actions (`.github/workflows/`):
 
 Git-хук `pre-commit` (ставится `make hooks`) проверяет формат изменённых PHP-, Dart- и TS/Vue-файлов до коммита.
 
+## Staging
+
+| Адрес | Что |
+|---|---|
+| `https://api-staging.fishtactix.com` | API мобильного приложения |
+| `https://admin-staging.fishtactix.com` | админ-панель и её API (`/admin-api`) |
+
+**Устройство.** Отдельный compose-проект `fishtactix-staging` (`infrastructure/staging/compose.yaml`):
+- **backend** — `app` (php-fpm), `queue` и `scheduler` на одном образе;
+- **web** — nginx: API по FastCGI и собранная админка;
+- **данные** — свои PostgreSQL + PostGIS и Redis.
+
+У каждого контейнера есть лимиты памяти и CPU, логи ротируются (3 × 10 МБ). Наружу смотрит только `web`: через внешнюю сеть `fishtactix-edge` к нему обращается общий Caddy, который выпускает TLS-сертификаты. Чужие имена хостов nginx отбрасывает.
+
+**Образы:**
+- `infrastructure/docker/backend.Dockerfile` — PHP 8.5, зависимости без dev-пакетов, OPcache без проверки файлов, процесс от `www-data`. При старте кешируются конфигурация, маршруты и события.
+- `infrastructure/docker/web.Dockerfile` — сборка админки (Node 24) и nginx.
+
+Контекст сборки ограничен через `.dockerignore`.
+
+**Секреты** лежат только на сервере: `/opt/fishtactix/staging/.env`, образец — `infrastructure/staging/.env.staging.example`.
+
+**Деплой:** `/opt/fishtactix/staging/repo/infrastructure/staging/deploy.sh [git-ref]`. Скрипт забирает коммит, собирает образы, применяет миграции и перезапускает сервисы с ожиданием health-check.
+
 ## Сервер Business Watchdog
 
 Аудит проведён 28.11.2026 в режиме только чтения (пункт плана 1.8.4). Сетевые адреса, пути и детали защиты сервера намеренно не публикуются: репозиторий публичный.

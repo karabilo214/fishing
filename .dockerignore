@@ -1,0 +1,27 @@
+# Build context for production images (repository root). Keep it minimal.
+.git
+.github
+.githooks
+.vs
+flutter
+mobile
+docs
+tests
+**/.DS_Store
+
+backend/vendor
+backend/.env
+backend/.env.*
+!backend/.env.example
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/media/*
+backend/bootstrap/cache/*.php
+backend/.phpunit.cache
+backend/tests
+
+admin/node_modules
+admin/dist
+admin/.eslintcache

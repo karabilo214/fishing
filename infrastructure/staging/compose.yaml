@@ -1,0 +1,119 @@
+# Staging on the shared server (docs/DEPLOYMENT.md). Isolated from Business Watchdog:
+# own project, networks, database, Redis, volumes and resource limits. Only "web" joins the
+# external network "fishtactix-edge", through which the shared Caddy reaches it.
+#
+# Usage on the server: infrastructure/staging/deploy.sh
+name: fishtactix-staging
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-backend: &backend
+  build:
+    context: ../..
+    dockerfile: infrastructure/docker/backend.Dockerfile
+  image: fishtactix/backend:staging
+  env_file: ${FISHTACTIX_ENV_FILE}
+  volumes:
+    - media:/var/www/html/storage/app/media
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  networks: [internal]
+  logging: *logging
+  restart: unless-stopped
+
+services:
+  app:
+    <<: *backend
+    mem_limit: 512m
+    cpus: 1.5
+
+  queue:
+    <<: *backend
+    command: ["php", "artisan", "queue:work", "redis", "--queue=critical,sync,default,media,ai", "--sleep=1", "--tries=3", "--max-time=3600"]
+    mem_limit: 384m
+    cpus: 1.0
+
+  scheduler:
+    <<: *backend
+    command: ["php", "artisan", "schedule:work"]
+    mem_limit: 256m
+    cpus: 0.5
+
+  web:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/web.Dockerfile
+    image: fishtactix/web:staging
+    environment:
+      API_HOST: ${API_HOST}
+      ADMIN_HOST: ${ADMIN_HOST}
+    depends_on:
+      - app
+    networks:
+      internal: {}
+      edge:
+        aliases: [fishtactix-staging-web]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- --header \"Host: ${API_HOST}\" http://127.0.0.1/up >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    mem_limit: 128m
+    cpus: 0.5
+    logging: *logging
+    restart: unless-stopped
+
+  postgres:
+    image: postgis/postgis:18-3.7
+    # The official PostGIS image is amd64-only (the server is amd64; elsewhere it is emulated).
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [internal]
+    mem_limit: 1g
+    cpus: 1.5
+    logging: *logging
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "200mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [internal]
+    mem_limit: 256m
+    cpus: 0.5
+    logging: *logging
+    restart: unless-stopped
+
+networks:
+  internal: {}
+  edge:
+    external: true
+    name: fishtactix-edge
+
+volumes:
+  postgres-data:
+  redis-data:
+  media:
