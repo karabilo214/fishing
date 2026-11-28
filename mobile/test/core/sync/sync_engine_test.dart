@@ -209,6 +209,29 @@ void main() {
     });
   });
 
+  test('merges nested objects of pending edits key by key', () async {
+    await queue.enqueueUpsert(
+      entity: 'preferences',
+      recordId: userId,
+      baseVersion: 1,
+      data: {
+        'units': {'length': 'ft'},
+      },
+    );
+    await queue.enqueueUpsert(
+      entity: 'preferences',
+      recordId: userId,
+      baseVersion: 1,
+      data: {
+        'units': {'pressure': 'mmhg'},
+      },
+    );
+
+    expect(jsonDecode((await outbox()).single.data), {
+      'units': {'length': 'ft', 'pressure': 'mmhg'},
+    });
+  });
+
   test('on conflict keeps the server state, re-applies local fields '
       'and re-sends them (AC-024)', () async {
     await queue.enqueueUpsert(

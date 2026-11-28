@@ -38,10 +38,10 @@ class SyncQueue {
             .getSingleOrNull();
 
     if (pending != null) {
-      final merged = {
-        ...jsonDecode(pending.data) as Map<String, Object?>,
-        ...data,
-      };
+      final merged = mergeChanges(
+        jsonDecode(pending.data) as Map<String, Object?>,
+        data,
+      );
       await (_db.update(
         _db.outbox,
       )..where((o) => o.id.equals(pending.id))).write(
@@ -151,3 +151,16 @@ class SyncQueue {
         OutboxCompanion(status: Value(status), updatedAt: Value(_clock())),
       );
 }
+
+/// Merges a newer partial change into an older one. Nested objects (e.g.
+/// `units`) are merged key by key, so earlier edits of other keys survive.
+Map<String, Object?> mergeChanges(
+  Map<String, Object?> older,
+  Map<String, Object?> newer,
+) => {
+  ...older,
+  for (final MapEntry(:key, :value) in newer.entries)
+    key: value is Map<String, Object?> && older[key] is Map<String, Object?>
+        ? mergeChanges(older[key]! as Map<String, Object?>, value)
+        : value,
+};

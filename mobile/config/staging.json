@@ -1,4 +1,5 @@
 {
   "APP_ENV": "staging",
-  "API_BASE_URL": ""
+  "API_BASE_URL": "",
+  "GOOGLE_SERVER_CLIENT_ID": "141213809691-hfra5han6d9q1upaevlcigbs2heaotnu.apps.googleusercontent.com"
 }

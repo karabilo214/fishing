@@ -7,11 +7,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 enum AppEnv { dev, staging, prod }
 
 class AppEnvironment {
-  const new({required this.env, required this.apiBaseUrl});
+  const new({
+    required this.env,
+    required this.apiBaseUrl,
+    this.googleServerClientId = '',
+  });
 
   factory fromDefines() {
     const envName = String.fromEnvironment('APP_ENV', defaultValue: 'dev');
     const apiBaseUrl = String.fromEnvironment('API_BASE_URL');
+    const googleServerClientId = String.fromEnvironment(
+      'GOOGLE_SERVER_CLIENT_ID',
+    );
 
     final env = AppEnv.values.firstWhere(
       (value) => value.name == envName,
@@ -22,7 +29,13 @@ class AppEnvironment {
       throw StateError('API_BASE_URL must be set for the ${env.name} build.');
     }
 
-    return AppEnvironment(env: env, apiBaseUrl: apiBaseUrl);
+    return AppEnvironment(
+      env: env,
+      apiBaseUrl: apiBaseUrl,
+      // Empty during analysis, set by --dart-define-from-file in builds.
+      // ignore: avoid_redundant_argument_values
+      googleServerClientId: googleServerClientId,
+    );
   }
 
   final AppEnv env;
@@ -30,6 +43,10 @@ class AppEnvironment {
   /// Base URL of the backend API including the version prefix,
   /// e.g. `https://host/api/v1`.
   final String apiBaseUrl;
+
+  /// Web OAuth client ID passed to Google Sign-In as serverClientId; the
+  /// backend verifies ID tokens against it (docs/adr/0004-authentication.md).
+  final String googleServerClientId;
 
   bool get isProduction => env == AppEnv.prod;
 }
