@@ -37,4 +37,10 @@ return [
         ],
     ],
 
+
+    // Google Sign-In: OAuth client IDs (comma separated) accepted as the ID token audience.
+    'google' => [
+        'client_ids' => array_values(array_filter(explode(',', (string) env('GOOGLE_CLIENT_IDS', '')))),
+    ],
+
 ];

@@ -51,6 +51,20 @@
 | `idempotency_key_reused` | 422 | Ключ уже использован с другим телом запроса |
 | `idempotency_key_in_flight` | 409 | Запрос с этим ключом ещё выполняется |
 
+**Auth** (`auth_*`):
+
+| Код | HTTP | Когда |
+|---|---|---|
+| `auth_invalid_credentials` | 401 | Неверный email или пароль |
+| `auth_account_blocked` | 403 | Аккаунт заблокирован |
+| `auth_email_not_verified` | 403 | Email не подтверждён |
+| `auth_email_already_verified` | 409 | Email уже подтверждён |
+| `auth_invalid_code` | 422 | Код неверный или истёк |
+| `auth_code_attempts_exceeded` | 429 | Исчерпаны попытки — запросить новый код |
+| `auth_invalid_refresh_token` | 401 | Сессия завершена — войти заново |
+| `auth_invalid_google_token` | 401 | Токен Google недействителен или email в Google не подтверждён |
+| `auth_google_not_configured` | 503 | Вход через Google ещё не настроен |
+
 Коды конкретных модулей объявляются в модуле с префиксом модуля (например, `quota_exhausted`) и добавляются в эту таблицу.
 
 ### Пагинация
@@ -69,7 +83,41 @@
 
 ## Авторизация
 
-_Не заполнено._
+Подробности и обоснование — в [ADR-0004](adr/0004-authentication.md).
+
+| Метод и путь | Авторизация | Назначение |
+|---|---|---|
+| `POST /auth/register` | — | Регистрация по email и паролю, возвращает сессию и отправляет код |
+| `POST /auth/login` | — | Вход по email и паролю |
+| `POST /auth/google` | — | Вход или регистрация по Google ID token |
+| `POST /auth/token/refresh` | — | Обмен refresh-токена на новую пару |
+| `POST /auth/password/forgot` | — | Запрос кода сброса пароля (всегда `202`) |
+| `POST /auth/password/reset` | — | Новый пароль по коду, выход на всех устройствах |
+| `POST /auth/email/verify` | Bearer | Подтверждение email кодом |
+| `POST /auth/email/resend` | Bearer | Новый код подтверждения |
+| `POST /auth/logout` | Bearer | Выход с текущего устройства |
+| `GET /auth/devices` | Bearer | Активные устройства (`current: true` — текущее) |
+| `DELETE /auth/devices/{id}` | Bearer | Отзыв устройства |
+
+Каждый запрос на вход содержит устройство: `"device": {"name": "Pixel 9", "platform": "android", "app_version": "1.0.0"}`.
+
+Ответ при входе:
+
+```json
+{ "data": {
+  "token_type": "Bearer",
+  "access_token": "17|…", "access_token_expires_at": "2026-11-28T08:00:00+00:00",
+  "refresh_token": "…64 символа…", "refresh_token_expires_at": "2027-01-27T07:30:00+00:00",
+  "device_id": "…uuid…",
+  "user": { "id": "…uuid…", "email": "angler@example.com", "email_verified": false, "has_password": true, "locale": "ru" }
+} }
+```
+
+**Правила для клиента:**
+- Access token отправляется в заголовке `Authorization: Bearer <token>`. При `401 unauthenticated` клиент один раз обновляет пару через `/auth/token/refresh` и повторяет запрос.
+- Refresh-токен одноразовый: новый сохраняется сразу (в Android Keystore). Обновление выполняется строго последовательно. Повторное использование старого токена отзывает сессию устройства.
+- `401 auth_invalid_refresh_token` означает, что сессия завершена: показать экран входа.
+- Пока `email_verified: false`, бизнес-endpoint отвечают `403 auth_email_not_verified`: показать экран ввода кода.
 
 ## Идемпотентность
 

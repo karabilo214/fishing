@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Modules\User\Domain\Models\User;
+use App\Modules\Auth\Domain\Models\User;
 use Illuminate\Support\Facades\DB;
 use Laravel\Pennant\Feature;
 

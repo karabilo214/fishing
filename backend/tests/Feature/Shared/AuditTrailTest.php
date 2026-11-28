@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Modules\User\Domain\Models\User;
+use App\Modules\Auth\Domain\Models\User;
 use App\Shared\Contracts\Audit\AuditTrail;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Context;

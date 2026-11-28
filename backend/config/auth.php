@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Modules\User\Domain\Models\User;
+use App\Modules\Auth\Domain\Models\User;
 
 return [
 
@@ -115,5 +115,27 @@ return [
     */
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Mobile sessions (ADR-0004)
+    |--------------------------------------------------------------------------
+    |
+    | Access tokens are short-lived; refresh tokens rotate on every use and
+    | expire after the given period of inactivity.
+    |
+    */
+
+    'mobile' => [
+        'access_ttl_minutes' => (int) env('AUTH_ACCESS_TTL_MINUTES', 30),
+        'refresh_ttl_days' => (int) env('AUTH_REFRESH_TTL_DAYS', 60),
+        // A refresh token reused within this window (parallel requests) is rejected without revoking the device.
+        'refresh_reuse_grace_seconds' => 10,
+        'code_ttl_minutes' => 15,
+        'code_max_attempts' => 5,
+        // Reject passwords found in public breaches (HIBP k-anonymity API: only a hash prefix leaves the server).
+        'check_breached_passwords' => (bool) env('AUTH_CHECK_BREACHED_PASSWORDS', true),
+    ],
 
 ];

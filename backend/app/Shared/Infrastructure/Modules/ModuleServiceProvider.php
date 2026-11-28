@@ -6,6 +6,7 @@ namespace App\Shared\Infrastructure\Modules;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use ReflectionClass;
 
 /**
@@ -14,7 +15,8 @@ use ReflectionClass;
  * A module provider lives in the module root (app/Modules/<Module>/<Module>ServiceProvider.php)
  * and picks up resources by convention:
  *  - Http/routes.php                       — API routes, mounted under /api/v1 with the "api" middleware group;
- *  - Infrastructure/Database/Migrations    — database migrations.
+ *  - Infrastructure/Database/Migrations    — database migrations;
+ *  - Resources/lang                        — translations, namespace = snake_case module name ("auth::messages.key").
  */
 abstract class ModuleServiceProvider extends ServiceProvider
 {
@@ -24,6 +26,7 @@ abstract class ModuleServiceProvider extends ServiceProvider
     {
         $this->bootRoutes();
         $this->bootMigrations();
+        $this->bootTranslations();
     }
 
     protected function modulePath(string $path = ''): string
@@ -44,6 +47,15 @@ abstract class ModuleServiceProvider extends ServiceProvider
         Route::middleware('api')
             ->prefix(self::API_PREFIX)
             ->group($routes);
+    }
+
+    private function bootTranslations(): void
+    {
+        $translations = $this->modulePath('Resources/lang');
+
+        if (is_dir($translations)) {
+            $this->loadTranslationsFrom($translations, Str::snake(basename($this->modulePath())));
+        }
     }
 
     private function bootMigrations(): void

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Modules\User\UserServiceProvider;
+use App\Modules\Auth\AuthServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Shared\Infrastructure\SharedServiceProvider;
 
@@ -11,5 +11,5 @@ return [
     SharedServiceProvider::class,
 
     // Modules
-    UserServiceProvider::class,
+    AuthServiceProvider::class,
 ];
