@@ -44,6 +44,7 @@ it('returns the own profile with metric units by default', function (): void {
             'length' => 'm', 'distance' => 'km', 'weight' => 'kg',
             'temperature' => 'c', 'speed' => 'm_s', 'pressure' => 'hpa',
         ])
+        ->assertJsonPath('data.fishing_methods', [])
         ->assertJsonStructure(['data' => ['public_id', 'country_code', 'experience', 'fishing_from']]);
 });
 
@@ -77,6 +78,16 @@ it('updates only the given fields', function (): void {
         ->assertJsonPath('data.experience', 'experienced');
 });
 
+it('stores the preferred fishing methods', function (): void {
+    $this->patchJson('/api/v1/profile', ['fishing_methods' => ['spinning', 'ice']], $this->headers)
+        ->assertOk()
+        ->assertJsonPath('data.fishing_methods', ['spinning', 'ice']);
+
+    $this->patchJson('/api/v1/profile', ['fishing_methods' => []], $this->headers)
+        ->assertOk()
+        ->assertJsonPath('data.fishing_methods', []);
+});
+
 it('clears optional fields with null or an empty string', function (): void {
     $this->patchJson('/api/v1/profile', ['nickname' => 'Pike', 'country_code' => 'NO'], $this->headers);
 
@@ -106,6 +117,8 @@ it('validates the update', function (array $payload, string $field): void {
     'unknown experience' => [['experience' => 'guru'], 'experience'],
     'unknown fishing place' => [['fishing_from' => 'pier'], 'fishing_from'],
     'unsupported locale' => [['locale' => 'fr'], 'locale'],
+    'unknown fishing method' => [['fishing_methods' => ['dynamite']], 'fishing_methods.0'],
+    'duplicate fishing method' => [['fishing_methods' => ['fly', 'fly']], 'fishing_methods.0'],
     'unknown unit' => [['units' => ['length' => 'yard']], 'units.length'],
     'unknown unit kind' => [['units' => ['volume' => 'l']], 'units'],
 ]);

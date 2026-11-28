@@ -17,7 +17,7 @@ final readonly class ProfileService
     private const int PUBLIC_ID_ATTEMPTS = 10;
 
     /** Profile fields that may be changed through the API. */
-    public const array PROFILE_FIELDS = ['nickname', 'country_code', 'experience', 'fishing_from'];
+    public const array PROFILE_FIELDS = ['nickname', 'country_code', 'experience', 'fishing_from', 'fishing_methods'];
 
     public function __construct(
         private ConnectionInterface $db,
@@ -30,6 +30,8 @@ final readonly class ProfileService
     public function ensure(string $userId): ProfileData
     {
         $profile = Profile::query()->find($userId) ?? $this->createProfile($userId);
+        // Database defaults (e.g. fishing_methods = []) are not hydrated on insert.
+        $profile->refresh();
 
         $preferences = Preferences::query()->firstOrCreate(['user_id' => $userId], Preferences::DEFAULTS);
 

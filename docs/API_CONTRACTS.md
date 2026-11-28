@@ -144,6 +144,7 @@
   "country_code": "DE",
   "experience": "amateur",
   "fishing_from": "boat",
+  "fishing_methods": ["spinning", "ice"],
   "locale": "ru",
   "units": { "length": "m", "distance": "km", "weight": "kg", "temperature": "c", "speed": "m_s", "pressure": "hpa" }
 } }
@@ -156,6 +157,7 @@
 | `country_code` | ISO 3166-1 alpha-2 |
 | `experience` | `beginner`, `amateur`, `experienced`, `professional` |
 | `fishing_from` | `shore`, `boat`, `both` |
+| `fishing_methods` | Массив без повторов из `spinning`, `float`, `feeder`, `fly`, `carp`, `trolling`, `ice`, `sea` (временный список, утверждён 28.11.2026) |
 | `locale` | `en`, `de`, `ru`, `uk`. Язык интерфейса и писем |
 | `units.length` | `m`, `ft` (длина, глубина) |
 | `units.distance` | `km`, `mi` |

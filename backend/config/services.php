@@ -44,4 +44,10 @@ return [
         'client_ids' => array_filter([(string) env('GOOGLE_WEB_OAUTH_CLIENT_ID', '')]),
     ],
 
+
+    // Android application id; also used to verify Google Play purchases (phase 9).
+    'google_play' => [
+        'package_name' => env('ANDROID_PACKAGE_NAME', 'com.fishingassistant.app'),
+    ],
+
 ];

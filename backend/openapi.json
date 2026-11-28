@@ -744,6 +744,21 @@
                 ],
                 "title": "FishingFrom"
             },
+            "FishingMethod": {
+                "type": "string",
+                "description": "Preferred fishing methods (spec \u00a77). Interim list approved on 28.11.2026; may be extended.\n",
+                "enum": [
+                    "spinning",
+                    "float",
+                    "feeder",
+                    "fly",
+                    "carp",
+                    "trolling",
+                    "ice",
+                    "sea"
+                ],
+                "title": "FishingMethod"
+            },
             "ForgotPasswordRequest": {
                 "type": "object",
                 "properties": {
@@ -918,6 +933,22 @@
                             null
                         ]
                     },
+                    "fishing_methods": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "spinning",
+                                "float",
+                                "feeder",
+                                "fly",
+                                "carp",
+                                "trolling",
+                                "ice",
+                                "sea"
+                            ]
+                        }
+                    },
                     "locale": {
                         "type": "string"
                     },
@@ -986,6 +1017,7 @@
                     "country_code",
                     "experience",
                     "fishing_from",
+                    "fishing_methods",
                     "locale",
                     "units"
                 ],
@@ -1183,6 +1215,14 @@
                                 "type": "null"
                             }
                         ]
+                    },
+                    "fishing_methods": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/FishingMethod"
+                        },
+                        "maxItems": 8,
+                        "uniqueItems": true
                     },
                     "locale": {
                         "type": "string",

@@ -9,6 +9,7 @@ use App\Modules\User\Application\ProfileService;
 use App\Modules\User\Domain\Enums\DistanceUnit;
 use App\Modules\User\Domain\Enums\Experience;
 use App\Modules\User\Domain\Enums\FishingFrom;
+use App\Modules\User\Domain\Enums\FishingMethod;
 use App\Modules\User\Domain\Enums\LengthUnit;
 use App\Modules\User\Domain\Enums\PressureUnit;
 use App\Modules\User\Domain\Enums\SpeedUnit;
@@ -45,6 +46,8 @@ final class UpdateProfileRequest extends FormRequest
             'country_code' => ['sometimes', 'nullable', 'string', 'size:2', 'regex:/^[A-Z]{2}$/'],
             'experience' => ['sometimes', 'nullable', Rule::enum(Experience::class)],
             'fishing_from' => ['sometimes', 'nullable', Rule::enum(FishingFrom::class)],
+            'fishing_methods' => ['sometimes', 'array', 'max:' . count(FishingMethod::cases())],
+            'fishing_methods.*' => ['distinct', Rule::enum(FishingMethod::class)],
             'locale' => ['sometimes', 'string', Rule::in(Accounts::LOCALES)],
             'units' => ['sometimes', 'array:' . implode(',', array_keys(self::UNITS))],
         ];
