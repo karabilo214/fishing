@@ -30,6 +30,27 @@ void main() {
     expect(redirectFor(const SignedOut(), AppRoutes.resetPassword), isNull);
   });
 
+  test('lets a guest use the app and reach the sign-in screens', () {
+    const session = Guest();
+    expect(redirectFor(session, AppRoutes.home), isNull);
+    expect(redirectFor(session, AppRoutes.profile), isNull);
+    expect(redirectFor(session, AppRoutes.login), isNull);
+    expect(redirectFor(session, AppRoutes.register), isNull);
+    expect(redirectFor(session, AppRoutes.welcome), AppRoutes.home);
+    expect(redirectFor(session, AppRoutes.splash), AppRoutes.home);
+    expect(redirectFor(session, AppRoutes.verifyEmail), AppRoutes.home);
+  });
+
+  test('asks about guest data before anything else', () {
+    const session = ConfirmGuestData(_account);
+    expect(redirectFor(session, AppRoutes.home), AppRoutes.guestData);
+    expect(redirectFor(session, AppRoutes.guestData), isNull);
+    expect(
+      redirectFor(const SignedIn(_account), AppRoutes.guestData),
+      AppRoutes.home,
+    );
+  });
+
   test('sends unverified accounts to the code screen only', () {
     const session = AwaitingVerification(_account);
     expect(redirectFor(session, AppRoutes.home), AppRoutes.verifyEmail);

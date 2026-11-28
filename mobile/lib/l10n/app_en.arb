@@ -133,5 +133,20 @@
   "languageSystem": "As on the phone",
   "signOut": "Sign out",
   "notSpecified": "Not specified",
-  "loading": "Loading…"
+  "loading": "Loading…",
+  "startAsGuest": "Start without an account",
+  "welcomeAccountHint": "An account is needed for AI analysis, cloud sync and the anglers' ranking. You can sign in later.",
+  "guestProfileTitle": "You are using the app without an account",
+  "guestProfileBody": "Everything is stored only on this phone. Sign in to keep your data in the cloud, use AI analysis, add friends and take part in the anglers' ranking.",
+  "guestDataTitle": "Move data from this phone?",
+  "guestDataBody": "You signed in as {email}. The data you saved without an account can be moved into the account and synchronised. If you decline, it will be deleted from this phone.",
+  "@guestDataBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "guestDataTransfer": "Move to my account",
+  "guestDataDiscard": "Start from a clean slate"
 }

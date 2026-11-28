@@ -1,18 +1,21 @@
 import 'package:fishtactix/app/router.dart';
 import 'package:fishtactix/app/widgets/language_menu.dart';
+import 'package:fishtactix/core/session/session_controller.dart';
 import 'package:fishtactix/features/auth/presentation/google_button.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// First screen for signed-out users: what the app does and how to start.
+/// First screen: what the app does and how to start. Registration is
+/// optional (roadmap 1.6.11), so starting right away is the main action.
 /// Illustrations from the mock-ups come later (the kit has only low-res
 /// references).
-class WelcomeScreen extends StatelessWidget {
+class WelcomeScreen extends ConsumerWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
 
@@ -67,6 +70,19 @@ class WelcomeScreen extends StatelessWidget {
                     body: l10n.welcomeDiaryBody,
                   ),
                   const SizedBox(height: 28),
+                  FilledButton(
+                    onPressed: () => ref
+                        .read(sessionControllerProvider.notifier)
+                        .continueAsGuest(),
+                    child: Text(l10n.startAsGuest),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    l10n.welcomeAccountHint,
+                    style: theme.textTheme.bodyMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 12),
                   const GoogleButton(),
                   const SizedBox(height: 12),
                   OutlinedButton(

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:fishtactix/app/app.dart';
 import 'package:fishtactix/core/auth/session_tokens.dart';
@@ -9,6 +10,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/session/account.dart';
 import 'package:fishtactix/core/sync/background_sync.dart';
+import 'package:fishtactix/features/profile/data/preferences_guest_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -81,6 +83,63 @@ void main() {
 
     expect(find.text('Your smart fishing assistant'), findsOneWidget);
     expect(find.text('Continue with Google'), findsOneWidget);
+  });
+
+  testWidgets('a new user starts without an account in one tap', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Start without an account'));
+    await tester.tap(find.text('Start without an account'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Your fishing assistant is getting ready.'),
+      findsOneWidget,
+    );
+
+    // The guest stays a guest after a restart.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Your fishing assistant is getting ready.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('signing in with guest data asks whether to move it', (
+    tester,
+  ) async {
+    await db
+        .into(db.syncState)
+        .insert(SyncStateCompanion.insert(key: 'guest_mode', value: '1'));
+    await PreferencesGuestData(db).prepare();
+    await db
+        .update(db.preferences)
+        .write(const PreferencesCompanion(temperatureUnit: Value('f')));
+    await signIn(verified: true);
+
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Move data from this phone?'), findsOneWidget);
+
+    await tester.tap(find.text('Move to my account'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Your fishing assistant is getting ready.'),
+      findsOneWidget,
+    );
+    final ops = await db.select(db.outbox).get();
+    expect(ops.single.entity, 'preferences');
+    expect(ops.single.recordId, _account.id);
+    expect(jsonDecode(ops.single.data), {
+      'units': {'temperature': 'f'},
+    });
   });
 
   testWidgets('the welcome screen is translated into Russian', (tester) async {

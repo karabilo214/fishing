@@ -1,14 +1,18 @@
 import 'package:fishtactix/app/messenger.dart';
+import 'package:fishtactix/app/router.dart';
 import 'package:fishtactix/app/widgets/language_menu.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/locale/locale_controller.dart';
+import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/core/session/session_controller.dart';
 import 'package:fishtactix/core/session/session_state.dart';
+import 'package:fishtactix/features/auth/presentation/google_button.dart';
 import 'package:fishtactix/features/profile/data/profile_repository.dart';
 import 'package:fishtactix/features/profile/presentation/profile_labels.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 final StreamProvider<ProfileView?> _profileProvider =
@@ -20,14 +24,29 @@ final StreamProvider<ProfileView?> _profileProvider =
       return ref.watch(profileRepositoryProvider).watch(session.account.id);
     });
 
+final StreamProvider<Preference?> _guestPreferencesProvider =
+    StreamProvider.autoDispose<Preference?>(
+      (ref) =>
+          ref.watch(profileRepositoryProvider).watchPreferences(guestUserId),
+    );
+
 /// Profile and settings. Every change is saved locally at once and synced
-/// in the background, so it works without a connection.
+/// in the background, so it works without a connection. A guest sees the
+/// local settings and an invitation to sign in.
 class ProfileScreen extends ConsumerWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+
+    if (ref.watch(sessionControllerProvider) is Guest) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.profileTitle)),
+        body: const _GuestProfile(),
+      );
+    }
+
     final profile = ref.watch(_profileProvider);
 
     return Scaffold(
@@ -55,7 +74,6 @@ class _ProfileForm extends ConsumerWidget {
     final repo = ref.read(profileRepositoryProvider);
     final userId = view.profile.userId;
     final methods = view.fishingMethods.toSet();
-    final locale = ref.watch(localeControllerProvider);
 
     Future<void> update(Map<String, Object?> changes) =>
         repo.updateProfile(userId, changes);
@@ -115,28 +133,9 @@ class _ProfileForm extends ConsumerWidget {
               ),
           ],
         ),
-        _Section(l10n.unitsTitle),
         if (view.preferences case final Preference prefs)
-          for (final MapEntry(key: kind, value: (title, options))
-              in ProfileLabels.units(l10n).entries)
-            _UnitRow(
-              title: title,
-              options: options,
-              value: _unitValue(prefs, kind),
-              onChanged: (value) => repo.updateUnit(userId, kind, value),
-            ),
-        _Section(l10n.languageLabel),
-        DropdownButtonFormField<String>(
-          initialValue: locale?.languageCode ?? '',
-          items: [
-            DropdownMenuItem(value: '', child: Text(l10n.languageSystem)),
-            for (final code in supportedLanguageCodes)
-              DropdownMenuItem(value: code, child: Text(languageNames[code]!)),
-          ],
-          onChanged: (code) => ref
-              .read(localeControllerProvider.notifier)
-              .select(code == null || code.isEmpty ? null : Locale(code)),
-        ),
+          _UnitsSection(prefs: prefs),
+        const _LanguageSection(),
         const SizedBox(height: 32),
         OutlinedButton.icon(
           icon: const Icon(Icons.logout),
@@ -144,6 +143,79 @@ class _ProfileForm extends ConsumerWidget {
           onPressed: () =>
               ref.read(sessionControllerProvider.notifier).signOut(),
         ),
+      ],
+    );
+  }
+}
+
+class _GuestProfile extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final prefs = ref.watch(_guestPreferencesProvider).value;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l10n.guestProfileTitle,
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
+                Text(l10n.guestProfileBody, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: 16),
+                const GoogleButton(),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () => context.push(AppRoutes.login),
+                  child: Text(l10n.signInWithEmail),
+                ),
+                TextButton(
+                  onPressed: () => context.push(AppRoutes.register),
+                  child: Text(l10n.registerWithEmail),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (prefs != null) _UnitsSection(prefs: prefs),
+        const _LanguageSection(),
+      ],
+    );
+  }
+}
+
+class _UnitsSection extends ConsumerWidget {
+  const new({required this.prefs});
+
+  final Preference prefs;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final repo = ref.read(profileRepositoryProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Section(l10n.unitsTitle),
+        for (final MapEntry(key: kind, value: (title, options))
+            in ProfileLabels.units(l10n).entries)
+          _UnitRow(
+            title: title,
+            options: options,
+            value: _unitValue(prefs, kind),
+            onChanged: (value) => repo.updateUnit(prefs.userId, kind, value),
+          ),
       ],
     );
   }
@@ -156,6 +228,34 @@ class _ProfileForm extends ConsumerWidget {
     'speed' => p.speedUnit,
     _ => p.pressureUnit,
   };
+}
+
+class _LanguageSection extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final locale = ref.watch(localeControllerProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Section(l10n.languageLabel),
+        DropdownButtonFormField<String>(
+          initialValue: locale?.languageCode ?? '',
+          items: [
+            DropdownMenuItem(value: '', child: Text(l10n.languageSystem)),
+            for (final code in supportedLanguageCodes)
+              DropdownMenuItem(value: code, child: Text(languageNames[code]!)),
+          ],
+          onChanged: (code) => ref
+              .read(localeControllerProvider.notifier)
+              .select(code == null || code.isEmpty ? null : Locale(code)),
+        ),
+      ],
+    );
+  }
 }
 
 class _Section extends StatelessWidget {

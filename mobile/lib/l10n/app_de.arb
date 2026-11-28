@@ -109,5 +109,13 @@
   "languageSystem": "Wie auf dem Telefon",
   "signOut": "Abmelden",
   "notSpecified": "Nicht angegeben",
-  "loading": "Wird geladen…"
+  "loading": "Wird geladen…",
+  "startAsGuest": "Ohne Konto starten",
+  "welcomeAccountHint": "Ein Konto brauchst du für die KI-Analyse, die Cloud-Synchronisierung und die Anglerrangliste. Du kannst dich später anmelden.",
+  "guestProfileTitle": "Du nutzt die App ohne Konto",
+  "guestProfileBody": "Alles wird nur auf diesem Telefon gespeichert. Melde dich an, um deine Daten in der Cloud zu sichern, die KI-Analyse zu nutzen, Freunde hinzuzufügen und an der Anglerrangliste teilzunehmen.",
+  "guestDataTitle": "Daten von diesem Telefon übernehmen?",
+  "guestDataBody": "Du bist als {email} angemeldet. Die Daten, die du ohne Konto gespeichert hast, können in das Konto übernommen und synchronisiert werden. Wenn du ablehnst, werden sie von diesem Telefon gelöscht.",
+  "guestDataTransfer": "In mein Konto übernehmen",
+  "guestDataDiscard": "Neu anfangen"
 }

@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/core/sync/sync_providers.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,6 +45,11 @@ class ProfileRepository {
             ),
     );
   }
+
+  /// Units only (a guest has no profile).
+  Stream<Preference?> watchPreferences(String userId) => (_db.select(
+    _db.preferences,
+  )..where((p) => p.userId.equals(userId))).watchSingleOrNull();
 
   /// Fields use the API names: nickname, experience, fishing_from,
   /// fishing_methods.
@@ -106,6 +112,10 @@ class ProfileRepository {
         _db.preferences,
       )..where((p) => p.userId.equals(userId))).write(companion);
 
+      // A guest's data stays on the phone (moved on sign-in with consent).
+      if (userId == guestUserId) {
+        return;
+      }
       await _queue.enqueueUpsert(
         entity: 'preferences',
         recordId: userId,
@@ -115,7 +125,9 @@ class ProfileRepository {
         },
       );
     });
-    _onChanged();
+    if (userId != guestUserId) {
+      _onChanged();
+    }
   }
 }
 

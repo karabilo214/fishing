@@ -6,6 +6,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/core/session/account.dart';
+import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/features/auth/data/auth_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// offline, AC-001), refreshes the account in the background, signs out.
 class SessionController extends Notifier<SessionState> {
   static const _accountKey = 'account';
+  static const _guestKey = 'guest_mode';
 
   @override
   SessionState build() {
@@ -25,6 +27,37 @@ class SessionController extends Notifier<SessionState> {
   AppDatabase get _db => ref.read(appDatabaseProvider);
   TokenStore get _tokens => ref.read(tokenStoreProvider);
   AuthRepository get _auth => ref.read(authRepositoryProvider);
+  List<GuestDataHandler> get _guestData => ref.read(guestDataHandlersProvider);
+
+  /// Starts using the app without an account.
+  Future<void> continueAsGuest() async {
+    for (final handler in _guestData) {
+      await handler.prepare();
+    }
+    await _db
+        .into(_db.syncState)
+        .insertOnConflictUpdate(
+          SyncStateCompanion.insert(key: _guestKey, value: '1'),
+        );
+    state = const Guest();
+  }
+
+  /// The answer to "move the data from this phone into the account?".
+  /// Without consent the guest data is deleted (clean slate).
+  Future<void> resolveGuestData({required bool transfer}) async {
+    final current = state;
+    if (current is! ConfirmGuestData) {
+      return;
+    }
+    final userId = current.account.id;
+    await _db.transaction(() async {
+      for (final handler in _guestData) {
+        await (transfer ? handler.transferTo(userId) : handler.discard());
+      }
+    });
+    await _leaveGuestMode();
+    state = SignedIn(current.account);
+  }
 
   /// Stores the new session after sign-in or registration.
   Future<void> signedIn(AuthResult result) async {
@@ -48,13 +81,13 @@ class SessionController extends Notifier<SessionState> {
   Future<void> _restore() async {
     final tokens = await _tokens.read();
     if (tokens == null) {
-      state = const SignedOut();
+      state = await _isGuest() ? const Guest() : const SignedOut();
       return;
     }
 
     final cached = await _readCachedAccount();
     if (cached != null) {
-      state = _stateFor(cached);
+      state = await _stateFor(cached);
       unawaited(_refreshAccount());
       return;
     }
@@ -84,7 +117,32 @@ class SessionController extends Notifier<SessionState> {
             value: jsonEncode(account.toJson()),
           ),
         );
-    state = _stateFor(account);
+    state = await _stateFor(account);
+  }
+
+  Future<bool> _isGuest() async =>
+      await (_db.select(
+        _db.syncState,
+      )..where((s) => s.key.equals(_guestKey))).getSingleOrNull() !=
+      null;
+
+  Future<bool> _hasGuestData() async {
+    for (final handler in _guestData) {
+      if (await handler.hasData()) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Signed in without guest data worth asking about: leftovers go.
+  Future<void> _leaveGuestMode() async {
+    for (final handler in _guestData) {
+      await handler.discard();
+    }
+    await (_db.delete(
+      _db.syncState,
+    )..where((s) => s.key.equals(_guestKey))).go();
   }
 
   Future<Account?> _readCachedAccount() async {
@@ -103,8 +161,18 @@ class SessionController extends Notifier<SessionState> {
     state = const SignedOut();
   }
 
-  SessionState _stateFor(Account account) =>
-      account.emailVerified ? SignedIn(account) : AwaitingVerification(account);
+  Future<SessionState> _stateFor(Account account) async {
+    if (!account.emailVerified) {
+      return AwaitingVerification(account);
+    }
+    if (await _hasGuestData()) {
+      return ConfirmGuestData(account);
+    }
+    if (await _isGuest()) {
+      await _leaveGuestMode();
+    }
+    return SignedIn(account);
+  }
 }
 
 final sessionControllerProvider =
