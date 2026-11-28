@@ -9,3 +9,8 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::call(static function (): void {
     DB::table('processed_events')->where('processed_at', '<', now('UTC')->subDays(30))->delete();
 })->name('prune-processed-events')->daily()->onOneServer();
+
+// Finished operations are only needed while the app may still poll for them.
+Schedule::call(static function (): void {
+    DB::table('operations')->where('finished_at', '<', now('UTC')->subDays(30))->delete();
+})->name('prune-operations')->daily()->onOneServer();

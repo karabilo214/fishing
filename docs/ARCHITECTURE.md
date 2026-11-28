@@ -45,7 +45,7 @@ app/Modules/<Module>/
 - `Infrastructure/Database/Migrations` — миграции модуля;
 - `Resources/lang` — переводы модуля (`auth::messages.key`).
 
-**Точки расширения общего ядра** (теги контейнера): `HealthCheck::TAG` — проверки для `/up`, `BootstrapSection::TAG` — секции ответа `/bootstrap`.
+**Точки расширения общего ядра** (теги контейнера): `HealthCheck::TAG` — проверки для `/up`, `BootstrapSection::TAG` — секции ответа `/bootstrap`, `OperationHandler::TAG` — обработчики асинхронных операций. Модуль запускает операцию через `Shared\Contracts\Operations\Operations::start()` и отвечает `OperationResource::accepted()`.
 
 ## Доменные события
 

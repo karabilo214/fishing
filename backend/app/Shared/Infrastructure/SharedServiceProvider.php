@@ -7,6 +7,7 @@ namespace App\Shared\Infrastructure;
 use App\Shared\Contracts\Audit\AuditTrail;
 use App\Shared\Contracts\Bootstrap\BootstrapSection;
 use App\Shared\Contracts\Health\HealthCheck;
+use App\Shared\Contracts\Operations\Operations;
 use App\Shared\Infrastructure\Audit\DatabaseAuditTrail;
 use App\Shared\Infrastructure\Bootstrap\BootstrapController;
 use App\Shared\Infrastructure\Bootstrap\FeatureFlagsSection;
@@ -16,6 +17,8 @@ use App\Shared\Infrastructure\Health\RedisHealthCheck;
 use App\Shared\Infrastructure\Health\RunHealthChecks;
 use App\Shared\Infrastructure\Http\ProblemDetailsRenderer;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
+use App\Shared\Infrastructure\Operations\OperationController;
+use App\Shared\Infrastructure\Operations\OperationService;
 use App\Shared\Security\ActorKey;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Events\DiagnosingHealth;
@@ -34,6 +37,8 @@ final class SharedServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->scoped(AuditTrail::class, DatabaseAuditTrail::class);
+        $this->app->singleton(OperationService::class);
+        $this->app->alias(OperationService::class, Operations::class);
 
         $this->app->singleton(ProblemDetailsRenderer::class, fn(): ProblemDetailsRenderer => new ProblemDetailsRenderer(
             $this->app->make(ContextRepository::class),
@@ -51,7 +56,10 @@ final class SharedServiceProvider extends ServiceProvider
         if (! $this->app->routesAreCached()) {
             Route::middleware(['api', 'auth:sanctum', 'account.active'])
                 ->prefix(ModuleServiceProvider::API_PREFIX)
-                ->get('bootstrap', BootstrapController::class);
+                ->group(function (): void {
+                    Route::get('bootstrap', BootstrapController::class);
+                    Route::get('operations/{operation}', [OperationController::class, 'show'])->whereUuid('operation');
+                });
         }
 
         RateLimiter::for('api', static function (Request $request): Limit {
