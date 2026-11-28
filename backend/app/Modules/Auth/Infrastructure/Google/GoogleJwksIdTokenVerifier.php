@@ -14,7 +14,8 @@ use Illuminate\Http\Client\Factory as Http;
 use Throwable;
 
 /**
- * Verifies Google ID tokens locally against Google's published signing keys (JWKS).
+ * Verifies Google ID tokens locally against Google's published signing keys (JWKS):
+ * signature, issuer, audience (Web client), authorised party (Android client), expiry.
  * Keys are cached according to Google's Cache-Control header.
  *
  * @see https://developers.google.com/identity/sign-in/android/backend-auth
@@ -28,12 +29,14 @@ final readonly class GoogleJwksIdTokenVerifier implements GoogleIdTokenVerifier
     private const string CACHE_KEY = 'auth:google:jwks';
 
     /**
-     * @param  list<string>  $clientIds
+     * @param  list<string>  $clientIds  accepted audiences (Web OAuth client used as serverClientId)
+     * @param  list<string>  $androidClientIds  accepted authorised parties; empty disables the check
      */
     public function __construct(
         private array $clientIds,
         private Http $http,
         private Cache $cache,
+        private array $androidClientIds = [],
     ) {}
 
     public function verify(string $idToken): GoogleIdentity
@@ -58,6 +61,11 @@ final readonly class GoogleJwksIdTokenVerifier implements GoogleIdTokenVerifier
             || ! in_array($audience, $this->clientIds, true)
             || ! is_string($subject) || $subject === ''
             || ! is_string($email) || $email === '') {
+            throw AuthErrorCode::InvalidGoogleToken->exception();
+        }
+
+        // The token must have been requested by our Android app, not by another app using our Web client ID.
+        if ($this->androidClientIds !== [] && ! in_array($claims['azp'] ?? null, $this->androidClientIds, true)) {
             throw AuthErrorCode::InvalidGoogleToken->exception();
         }
 

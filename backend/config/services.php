@@ -42,6 +42,9 @@ return [
     // (the app passes it as serverClientId). Only the client ID is needed, never the secret.
     'google' => [
         'client_ids' => array_filter([(string) env('GOOGLE_WEB_OAUTH_CLIENT_ID', '')]),
+        // Android OAuth clients (one per signing key: debug, upload, Play App Signing), comma separated.
+        // The token's "azp" (authorised party) must be one of them.
+        'android_client_ids' => array_filter(array_map(trim(...), explode(',', (string) env('GOOGLE_ANDROID_CLIENT_ID', '')))),
     ],
 
 

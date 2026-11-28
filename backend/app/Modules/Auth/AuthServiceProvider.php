@@ -36,12 +36,15 @@ final class AuthServiceProvider extends ModuleServiceProvider
 
         $this->app->singleton(GoogleIdTokenVerifier::class, function (): GoogleIdTokenVerifier {
             /** @var list<string> $clientIds */
-            $clientIds = config('services.google.client_ids', []);
+            $clientIds = array_values((array) config('services.google.client_ids', []));
+            /** @var list<string> $androidClientIds */
+            $androidClientIds = array_values((array) config('services.google.android_client_ids', []));
 
             return new GoogleJwksIdTokenVerifier(
                 $clientIds,
                 $this->app->make(Http::class),
                 $this->app->make(Cache::class),
+                $androidClientIds,
             );
         });
     }

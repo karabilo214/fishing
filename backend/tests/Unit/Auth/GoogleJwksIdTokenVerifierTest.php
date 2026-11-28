@@ -12,6 +12,7 @@ use Tests\TestCase;
 uses(TestCase::class);
 
 const CLIENT_ID = 'test-client-id.apps.googleusercontent.com';
+const ANDROID_CLIENT_ID = 'android-client-id.apps.googleusercontent.com';
 
 beforeEach(function (): void {
     $key = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
@@ -34,6 +35,7 @@ beforeEach(function (): void {
     $this->token = fn(array $overrides = [], ?string $privateKey = null): string => JWT::encode([
         'iss' => 'https://accounts.google.com',
         'aud' => CLIENT_ID,
+        'azp' => ANDROID_CLIENT_ID,
         'sub' => '1234567890',
         'email' => 'angler@gmail.com',
         'email_verified' => true,
@@ -42,10 +44,11 @@ beforeEach(function (): void {
         ...$overrides,
     ], $privateKey ?? $this->privateKey, 'RS256', 'test-key');
 
-    $this->verifier = fn(array $clientIds = [CLIENT_ID]): GoogleJwksIdTokenVerifier => new GoogleJwksIdTokenVerifier(
+    $this->verifier = fn(array $clientIds = [CLIENT_ID], array $androidClientIds = [ANDROID_CLIENT_ID]): GoogleJwksIdTokenVerifier => new GoogleJwksIdTokenVerifier(
         $clientIds,
         app(Illuminate\Http\Client\Factory::class),
         app(Illuminate\Contracts\Cache\Repository::class),
+        $androidClientIds,
     );
 });
 
@@ -72,7 +75,15 @@ it('rejects invalid tokens', function (array $overrides): void {
     'foreign issuer' => [['iss' => 'https://evil.example.com']],
     'expired' => [['exp' => time() - 3600, 'iat' => time() - 7200]],
     'missing email' => [['email' => null]],
+    'requested by another app' => [['azp' => 'other-app.apps.googleusercontent.com']],
+    'no authorised party' => [['azp' => null]],
 ]);
+
+it('skips the authorised party check when no Android client is configured', function (): void {
+    $identity = ($this->verifier)([CLIENT_ID], [])->verify(($this->token)(['azp' => 'anything']));
+
+    expect($identity->subject)->toBe('1234567890');
+});
 
 it('rejects a token signed with another key', function (): void {
     $other = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
