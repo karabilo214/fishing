@@ -26,6 +26,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(AssignRequestId::class);
         $middleware->throttleApi();
+        // API only: there is no login page, a guest gets 401 problem details whatever it accepts.
+        $middleware->redirectGuestsTo(null);
         $middleware->alias([
             'idempotent' => EnsureIdempotency::class,
         ]);
