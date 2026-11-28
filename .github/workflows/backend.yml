@@ -81,6 +81,10 @@ jobs:
         run: composer test
 
       - name: OpenAPI document is up to date
+        # Scramble introspects the schema (e.g. unique rules), so it needs a migrated database.
+        env:
+          DB_DATABASE: fishing_testing
         run: |
+          php artisan migrate --force --no-interaction
           composer openapi
           git diff --exit-code -- openapi.json || (echo "::error::openapi.json is outdated, run 'make openapi' and commit it" && exit 1)
