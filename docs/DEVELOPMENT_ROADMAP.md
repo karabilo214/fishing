@@ -153,7 +153,7 @@
 
 ### 1.8 CI/CD и эксплуатация (§34)
 - [x] 1.8.1 CI на GitHub Actions (backend, mobile, admin, сканирование секретов): линт, статанализ и тесты для всех трёх приложений. PostGIS — настоящий PostgreSQL (§33)
-- [ ] 1.8.2 Сборка AAB, автодеплой на staging
+- [~] 1.8.2 Staging развёрнут на сервере (отдельный compose-проект, сеть `fishtactix-edge`, образы production, деплой `deploy.sh`). Осталось: публикация через Caddy BW (PR karabilo214/BussinesWatchdog#5), автодеплой из CI, сборка AAB
 - [ ] 1.8.3 Трекинг ошибок (Sentry) и централизованные логи (backend, mobile, admin)
 - [x] 1.8.4 Аудит сервера Business Watchdog (итоги в `docs/DEPLOYMENT.md`): CPU, RAM, диск, сеть, нагрузка, что уже установлено. План изоляции: отдельные БД, роли, секреты, очереди, лимиты, контейнеры (§25)
 
