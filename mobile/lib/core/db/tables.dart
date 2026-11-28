@@ -1,0 +1,68 @@
+import 'package:drift/drift.dart';
+
+/// Status of a queued local change (docs/OFFLINE_SYNC.md).
+enum OutboxStatus { pending, processing, synced, retry, conflict, failed }
+
+/// Key-value state of the sync engine (e.g. the pull cursor).
+class SyncState extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}
+
+/// Persistent queue of local changes waiting to be pushed.
+class Outbox extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// Generated once when queued; re-sending the same op is safe on the server.
+  TextColumn get opId => text().unique()();
+  TextColumn get entity => text()();
+  TextColumn get recordId => text()();
+  TextColumn get action => text()();
+  IntColumn get baseVersion => integer().nullable()();
+
+  /// JSON object with the changed fields.
+  TextColumn get data => text()();
+  TextColumn get status => textEnum<OutboxStatus>()();
+  IntColumn get attempts => integer().withDefault(const Constant(0))();
+  DateTimeColumn get nextAttemptAt => dateTime().nullable()();
+  TextColumn get lastError => text().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+}
+
+/// Local copy of the user's profile (server entity "profile").
+class Profiles extends Table {
+  TextColumn get userId => text()();
+  TextColumn get publicId => text()();
+  TextColumn get nickname => text().nullable()();
+  TextColumn get countryCode => text().nullable()();
+  TextColumn get experience => text().nullable()();
+  TextColumn get fishingFrom => text().nullable()();
+
+  /// JSON array of method codes.
+  TextColumn get fishingMethods => text().withDefault(const Constant('[]'))();
+
+  /// Server version this copy is based on.
+  IntColumn get version => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {userId};
+}
+
+/// Local copy of display units (server entity "preferences").
+class Preferences extends Table {
+  TextColumn get userId => text()();
+  TextColumn get lengthUnit => text()();
+  TextColumn get distanceUnit => text()();
+  TextColumn get weightUnit => text()();
+  TextColumn get temperatureUnit => text()();
+  TextColumn get speedUnit => text()();
+  TextColumn get pressureUnit => text()();
+  IntColumn get version => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {userId};
+}

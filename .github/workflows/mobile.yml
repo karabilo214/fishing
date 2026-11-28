@@ -45,6 +45,11 @@ jobs:
       - name: Dependencies
         run: flutter pub get
 
+      - name: Generated code is up to date
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          git diff --exit-code -- lib || (echo "::error::Generated code is outdated, run 'make mobile-gen' and commit it" && exit 1)
+
       - name: Format
         run: dart format --output=none --set-exit-if-changed lib test
 
