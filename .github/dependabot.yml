@@ -21,6 +21,14 @@ updates:
     schedule:
       interval: weekly
 
+  - package-ecosystem: npm
+    directory: /admin
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor:
+        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

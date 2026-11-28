@@ -29,3 +29,17 @@ if [ -n "$dart_files" ]; then
         exit 1
     }
 fi
+
+admin_files=$(git diff --cached --name-only --diff-filter=ACMR -- 'admin/src/*.ts' 'admin/src/*.vue' | sed 's#^admin/##' || true)
+
+if [ -n "$admin_files" ]; then
+    if ! $compose ps --status running --services 2>/dev/null | grep -qx admin; then
+        echo "pre-commit: environment is not running, start it with 'make up'." >&2
+        exit 1
+    fi
+    # shellcheck disable=SC2086
+    $compose exec -T admin npx prettier --check $admin_files >/dev/null || {
+        echo "pre-commit: admin formatting issues found, run 'make admin-npm c=\"run fix\"'." >&2
+        exit 1
+    }
+fi

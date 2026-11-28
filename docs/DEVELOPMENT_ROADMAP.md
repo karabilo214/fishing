@@ -101,8 +101,8 @@
 - [x] 1.1.4 Соглашения: Conventional Commits, стратегия веток, шаблон PR, `.editorconfig` (`CONTRIBUTING.md`)
 - [x] 1.1.5 PHP: Laravel Pint (PER-CS + строгие правила), Larastan на уровне max, архитектурные тесты Pest (границы модулей и слоёв)
 - [x] 1.1.6 Dart: `very_good_analysis` + strict-casts / strict-inference / strict-raw-types, `dart format`, `riverpod_lint`
-- [ ] 1.1.7 (вместе с 1.7.1) TypeScript: `strict`, ESLint и Prettier, `vue-tsc` в CI
-- [~] 1.1.8 Pre-commit хуки: PHP и Dart готовы (`make hooks`), TS добавится с каркасом админки
+- [x] 1.1.7 TypeScript: `strict` + `noUncheckedIndexedAccess`, oxlint + ESLint (`flat/recommended`, `vueTsConfigs.strict`), Prettier, `vue-tsc` в CI
+- [x] 1.1.8 Pre-commit хуки (`make hooks`): формат PHP, Dart, TS/Vue
 
 ### 1.2 Инфраструктура разработки
 - [x] 1.2.1 Docker Compose (`infrastructure/docker`, команды через `Makefile`): PHP-FPM, Nginx, PostgreSQL + PostGIS, Redis, queue worker, scheduler, локальная почта
@@ -146,13 +146,13 @@
 - [ ] 1.6.11 Навигация по разделам: Главная, Карта, Рыбалка, Мой ящик, Профиль, Зал славы, Галерея (§6)
 
 ### 1.7 Админ-панель: каркас (§28)
-- [ ] 1.7.1 Vue 3 + TypeScript + Tailwind, роутинг, состояние, API-клиент
+- [x] 1.7.1 Vue 3 + TypeScript + Tailwind, Pinia, роутер с проверкой прав, vue-i18n (RU/EN), API-клиент на cookie-сессии с CSRF; экраны: вход и 2FA с QR, пользователи, администраторы, журнал аудита, смена пароля; dev-сервер в Docker
 - [x] 1.7.2 Вход администратора (отдельные учётные записи, пароль + обязательная TOTP-2FA, cookie-сессия с CSRF), роли и права §28, консольные команды (ADR-0006). Таблица прав ждёт подтверждения
 - [x] 1.7.3 Аудит доступа к приватным данным и действий администраторов, просмотр журнала с фильтрами
-- [~] 1.7.4 Пользователи (поиск, карточка, блокировка с причиной и отзывом сессий) и администраторы — backend готов; интерфейс — 1.7.1; feature flags — с первыми флагами
+- [~] 1.7.4 Пользователи (поиск, карточка, блокировка с причиной и отзывом сессий) и администраторы — готово; feature flags — вместе с первыми флагами
 
 ### 1.8 CI/CD и эксплуатация (§34)
-- [~] 1.8.1 CI на GitHub Actions (backend, mobile и сканирование секретов готовы, admin — с каркасом): линт, статанализ и тесты для всех трёх приложений. PostGIS — настоящий PostgreSQL (§33)
+- [x] 1.8.1 CI на GitHub Actions (backend, mobile, admin, сканирование секретов): линт, статанализ и тесты для всех трёх приложений. PostGIS — настоящий PostgreSQL (§33)
 - [ ] 1.8.2 Сборка AAB, автодеплой на staging
 - [ ] 1.8.3 Трекинг ошибок (Sentry) и централизованные логи (backend, mobile, admin)
 - [x] 1.8.4 Аудит сервера Business Watchdog (итоги в `docs/DEPLOYMENT.md`): CPU, RAM, диск, сеть, нагрузка, что уже установлено. План изоляции: отдельные БД, роли, секреты, очереди, лимиты, контейнеры (§25)

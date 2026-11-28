@@ -27,6 +27,7 @@ make help    # список команд
 | `postgres` | PostgreSQL 18 + PostGIS 3.7; базы `fishing` и `fishing_testing` | localhost:5432 |
 | `redis` | кеш, очереди, сессии | localhost:6379 |
 | `mailpit` | перехват почты | http://localhost:8025 |
+| `admin` | админ-панель (Vite, Node 24), `/admin-api` проксируется на backend | http://localhost:5173 |
 
 Порты переопределяются переменными `APP_PORT`, `DB_PORT`, `REDIS_PORT`, `MAILPIT_UI_PORT`.
 
@@ -39,10 +40,12 @@ make help    # список команд
 GitHub Actions (`.github/workflows/`):
 
 - `backend.yml` — Pint (стиль), Larastan на уровне max (статанализ), Pest (архитектурные, unit и feature тесты) на PostgreSQL + PostGIS и Redis. Запускается при изменениях в `backend/`.
+- `mobile.yml` — формат, анализ, тесты, проверка сгенерированного кода, сборка debug APK.
+- `admin.yml` — формат, линтеры (oxlint, ESLint), проверка типов (vue-tsc), тесты (Vitest), сборка.
 - `security.yml` — поиск секретов в истории git (gitleaks) на каждый push и PR.
 - `dependabot.yml` — еженедельные обновления зависимостей Composer, GitHub Actions и Docker-образов.
 
-Git-хук `pre-commit` (ставится `make hooks`) проверяет стиль изменённых PHP-файлов до коммита.
+Git-хук `pre-commit` (ставится `make hooks`) проверяет формат изменённых PHP-, Dart- и TS/Vue-файлов до коммита.
 
 ## Сервер Business Watchdog
 

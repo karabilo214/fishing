@@ -45,6 +45,23 @@ services:
       - app
     restart: unless-stopped
 
+  # Admin panel dev server (Vite). /admin-api is proxied to nginx: same origin as in production.
+  admin:
+    image: node:24-alpine
+    working_dir: /app
+    command: ["sh", "-c", "npm install --no-audit --no-fund && npm run dev -- --host 0.0.0.0 --port 5173"]
+    environment:
+      ADMIN_API_TARGET: http://nginx
+    ports:
+      - "${ADMIN_PORT:-5173}:5173"
+    volumes:
+      - ../../admin:/app
+      # Linux-specific dependencies stay inside the container.
+      - admin-node-modules:/app/node_modules
+    depends_on:
+      - nginx
+    restart: unless-stopped
+
   postgres:
     build: ./postgres
     image: fishing/postgres-postgis:18
@@ -85,3 +102,4 @@ services:
 volumes:
   postgres-data:
   redis-data:
+  admin-node-modules:

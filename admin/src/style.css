@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+/* Palette of the approved UI kit v3 (docs/Fishing_Assistant_UI_Kit_v3/tokens). */
+@theme {
+  --color-brand: #22b3c6;
+  --color-ink: #1e293b;
+  --color-surface: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-success: #3fd38c;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-night: #0b1f2a;
+  --color-night-surface: #0f2e3a;
+}
+
+body {
+  @apply bg-surface text-ink antialiased;
+}

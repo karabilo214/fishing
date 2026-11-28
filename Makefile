@@ -10,7 +10,7 @@ export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-run mobile-run-device
+.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-run mobile-run-device admin-npm admin-check
 
 help: ## Show available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -85,6 +85,12 @@ mobile-run: ## Mobile: run the dev build on an emulator (API at 10.0.2.2)
 mobile-run-device: ## Mobile: run the dev build on a USB phone (API via adb reverse)
 	$(ADB) reverse tcp:8080 tcp:8080
 	cd mobile && $(FLUTTER) run --dart-define-from-file=config/dev-device.json
+
+admin-npm: ## Admin: run npm in the container: make admin-npm c="install foo"
+	$(COMPOSE) run --rm --no-deps admin npm $(c)
+
+admin-check: ## Admin: everything CI runs (format, lint, types, tests, build)
+	$(COMPOSE) run --rm --no-deps admin sh -c "npm install --no-audit --no-fund && npm run format:check && npm run lint && npm run type-check && npm run test:unit && npm run build-only"
 
 hooks: ## Install git hooks
 	git config core.hooksPath .githooks
