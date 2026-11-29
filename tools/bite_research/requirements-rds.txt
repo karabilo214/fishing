@@ -1,0 +1,2 @@
+# Optional reader for pinned OSF RDS datasets; not required by core offline tests.
+rdata==1.1.0
