@@ -29,6 +29,7 @@ from pathlib import Path
 if __package__:
     from .extractor import extract_claims
     from .knowledge import compile_reviewed, distill, write_json
+    from .merge_species import build_catalog
     from .species import (
         collect_col_base,
         collect_fishbase,
@@ -39,6 +40,7 @@ if __package__:
 else:
     from extractor import extract_claims
     from knowledge import compile_reviewed, distill, write_json
+    from merge_species import build_catalog
     from species import (
         collect_col_base,
         collect_fishbase,
@@ -977,6 +979,11 @@ def main(argv=None):
     )
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("sources")
+    merge = sub.add_parser("merge-species")
+    merge.add_argument("--fishbase-db", required=True)
+    merge.add_argument("--output", required=True)
+    merge.add_argument("--report")
+    merge.add_argument("--permission-reference", required=True)
     species = sub.add_parser("species")
     species.add_argument("--name", action="append", default=[])
     species.add_argument("--names-file")
@@ -1100,7 +1107,22 @@ def main(argv=None):
                 args.query.extend(queries)
             if not 1 <= args.limit <= 100:
                 raise ValueError("Result limit must be between 1 and 100")
-        if args.command == "species":
+        if args.command == "merge-species":
+            if args.report and Path(args.report).resolve() in {
+                store.path,
+                Path(args.fishbase_db).resolve(),
+                Path(args.output).resolve(),
+            }:
+                raise ValueError("Species report must not overwrite a database")
+            report = build_catalog(store, args.fishbase_db, args.output, args.permission_reference)
+            if args.report:
+                write_json(args.report, report, store.path)
+            count = {
+                "statistics": report["statistics"],
+                "catalog_sha256": report["catalog_sha256"],
+                "output": args.output,
+            }
+        elif args.command == "species":
             if not 0 <= args.offset <= 50000 or not 1 <= args.limit <= 1000:
                 raise ValueError("Species batch requires offset 0..50000 and limit 1..1000")
             names = names_from_args(args)[args.offset : args.offset + args.limit]

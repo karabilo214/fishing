@@ -8,7 +8,7 @@
       "snapshot": "26.06",
       "coverage": "global species table: environment and selected biological fields; not all FishBase tables",
       "access": "available",
-      "release": "noncommercial source; permission required before commercial release",
+      "release": "project owner confirmed FishTactix permission on 2026-11-29; merge retains authorization and attribution, no general relicensing",
       "documentation": "https://github.com/ropensci/rfishbase/blob/master/R/fb_tbl.R",
       "license": "https://fishbaseapi.readme.io/reference/license"
     },
