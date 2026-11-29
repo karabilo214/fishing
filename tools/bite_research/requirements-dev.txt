@@ -1,1 +1,2 @@
 ruff==0.14.6
+-r requirements-geo.txt
