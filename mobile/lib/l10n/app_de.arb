@@ -117,5 +117,8 @@
   "guestDataTitle": "Daten von diesem Telefon übernehmen?",
   "guestDataBody": "Du bist als {email} angemeldet. Die Daten, die du ohne Konto gespeichert hast, können in das Konto übernommen und synchronisiert werden. Wenn du ablehnst, werden sie von diesem Telefon gelöscht.",
   "guestDataTransfer": "In mein Konto übernehmen",
-  "guestDataDiscard": "Neu anfangen"
+  "guestDataDiscard": "Neu anfangen",
+  "unitG": "g",
+  "unitOz": "oz",
+  "noData": "Keine Daten"
 }

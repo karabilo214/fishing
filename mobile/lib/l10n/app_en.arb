@@ -148,5 +148,8 @@
     }
   },
   "guestDataTransfer": "Move to my account",
-  "guestDataDiscard": "Start from a clean slate"
+  "guestDataDiscard": "Start from a clean slate",
+  "unitG": "g",
+  "unitOz": "oz",
+  "noData": "No data"
 }
