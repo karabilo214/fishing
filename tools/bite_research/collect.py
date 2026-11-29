@@ -27,6 +27,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 if __package__:
+    from .audit import audit_biology
     from .batch import run_fishbase_batch
     from .bulk import TABLES, collect_bulk
     from .extractor import extract_claims
@@ -41,6 +42,7 @@ if __package__:
         species_catalog,
     )
 else:
+    from audit import audit_biology
     from batch import run_fishbase_batch
     from bulk import TABLES, collect_bulk
     from extractor import extract_claims
@@ -986,6 +988,10 @@ def main(argv=None):
     )
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("sources")
+    audit = sub.add_parser("audit-biology")
+    audit.add_argument("--snapshot", required=True)
+    audit.add_argument("--output", required=True)
+    audit.add_argument("--report", required=True)
     packed = sub.add_parser("packed-fishbase")
     packed.add_argument("--catalog", required=True)
     packed.add_argument("--snapshot", required=True)
@@ -1153,7 +1159,20 @@ def main(argv=None):
                 args.query.extend(queries)
             if not 1 <= args.limit <= 100:
                 raise ValueError("Result limit must be between 1 and 100")
-        if args.command == "packed-fishbase":
+        if args.command == "audit-biology":
+            report = audit_biology(store, Http(), args)
+            write_json(args.report, report, store.path)
+            count = {
+                key: report[key]
+                for key in (
+                    "records",
+                    "normalization_status",
+                    "candidate_kinds",
+                    "candidate_status",
+                    "ai_calls",
+                )
+            }
+        elif args.command == "packed-fishbase":
             report = run_packed(store, Http(), args, validate_claim)
             count = {
                 key: report[key]
