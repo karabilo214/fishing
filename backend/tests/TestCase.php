@@ -6,6 +6,7 @@ namespace Tests;
 
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Testing\TestResponse;
+use Tests\Support\OpenApiContract;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -24,6 +25,12 @@ abstract class TestCase extends BaseTestCase
     {
         $this->app?->make('auth')->forgetGuards();
 
-        return parent::call($method, $uri, $parameters, $cookies, $files, $server, $content);
+        $response = parent::call($method, $uri, $parameters, $cookies, $files, $server, $content);
+        $route = $this->app?->make('router')->current();
+        if ($route !== null && str_starts_with($route->uri(), 'api/v1/') && ! str_starts_with($route->uri(), 'api/v1/_test/')) {
+            OpenApiContract::assertResponse($response, $method, '/' . substr($route->uri(), strlen('api/v1/')));
+        }
+
+        return $response;
     }
 }

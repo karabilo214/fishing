@@ -17,6 +17,7 @@ use App\Shared\Infrastructure\Bootstrap\ServerSection;
 use App\Shared\Infrastructure\Health\DatabaseHealthCheck;
 use App\Shared\Infrastructure\Health\RedisHealthCheck;
 use App\Shared\Infrastructure\Health\RunHealthChecks;
+use App\Shared\Infrastructure\Http\ProblemDetailsDocumentation;
 use App\Shared\Infrastructure\Http\ProblemDetailsRenderer;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use App\Shared\Infrastructure\Operations\OperationController;
@@ -24,6 +25,7 @@ use App\Shared\Infrastructure\Operations\OperationService;
 use App\Shared\Infrastructure\Sync\SyncController;
 use App\Shared\Infrastructure\Sync\SyncService;
 use App\Shared\Security\ActorKey;
+use Dedoc\Scramble\Scramble;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Http\Request;
@@ -58,6 +60,7 @@ final class SharedServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Scramble::afterOpenApiGenerated(new ProblemDetailsDocumentation());
         Event::listen(DiagnosingHealth::class, RunHealthChecks::class);
 
         if (! $this->app->routesAreCached()) {

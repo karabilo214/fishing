@@ -19,6 +19,8 @@ final readonly class BootstrapController
     /**
      * Everything the app needs after start in one request (spec §5): account, profile,
      * feature flags, server time. Later phases add subscription, quota and recommendations.
+     *
+     * @response array{data: array<string, mixed>}
      */
     public function __invoke(Request $request): JsonResponse
     {
