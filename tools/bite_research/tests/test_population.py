@@ -130,11 +130,11 @@ class PopulationTests(unittest.TestCase):
 
             with patch("tools.bite_research.population.download", side_effect=fake_download) as get:
                 fetch(root)
-                self.assertEqual(get.call_count, 8)
+                self.assertEqual(get.call_count, 9)
                 fetch(root)
-                self.assertEqual(get.call_count, 8)
+                self.assertEqual(get.call_count, 9)
                 fetch(root, refresh=True)
-                self.assertEqual(get.call_count, 16)
+                self.assertEqual(get.call_count, 18)
 
     def test_two_country_build_is_repeatable_and_keeps_zero_as_evidence(self):
         with tempfile.TemporaryDirectory() as directory:

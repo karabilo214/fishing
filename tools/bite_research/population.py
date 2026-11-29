@@ -107,6 +107,7 @@ def fetch(directory, limit=64 * 1024 * 1024, refresh=False):
         "se-swagger.json": "/swagger/v1/swagger.json",
         "se-nors.json": "/api/V1/nors/fangst-per-anstrangning/rapport-as-json",
         "se-nors-sites.csv": "/api/V1/nors/data-aggregerad/rapport?rapportNamn=FishTactix",
+        "se-nors-metadata.csv": "/api/V1/nors/metadata/rapport?rapportNamn=FishTactix",
         "se-sers-sites.csv": "/api/V1/sers/data-aggregerad/rapport?rapportNamn=FishTactix",
     }.items():
         asset(name, SE_API + endpoint, "se-slu", "public access; reuse terms require review")
