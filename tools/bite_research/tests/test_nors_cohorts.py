@@ -45,6 +45,15 @@ class NorsCohortTests(unittest.TestCase):
         self.assertNotIn(target["evidence_id"], result["peer_evidence_ids"])
         self.assertEqual(result["relative_catch_class"], 3)
 
+    def test_corrected_metrics_cannot_inflate_uncorrected_peer_group(self):
+        target = record("target", 1)
+        corrected = [
+            {**record(str(i), i + 1), "correction_regime": "source_corrected"} for i in range(20)
+        ]
+        result = compare(target, corrected, 2, load_policy(POLICY))
+        self.assertEqual(result["peer_lakes"], 0)
+        self.assertIsNone(result["relative_catch_class"])
+
     def test_small_samples_and_tied_thresholds_do_not_force_five_levels(self):
         target = record("target", 0)
         small = compare(target, [record(str(i), i) for i in range(19)], 1.5, load_policy(POLICY))
@@ -129,3 +138,16 @@ class NorsCohortTests(unittest.TestCase):
             self.assertEqual(records[0]["observed_date"], "2025-08-01")
             self.assertEqual(report["not_latest_source_survey_year"], 1)
             self.assertEqual(report["outside_reference_period"], 1)
+            corrected = [{**base, "datum": "20250801", "korrigerat": "Ja"}]
+            (root / "se-nors.json").write_text(json.dumps(corrected))
+            policy = load_policy(POLICY)
+            excluded, _ = prepare_records(root, {1: "id"}, policy)
+            self.assertEqual(excluded, [])
+            policy["correction_mode"] = "separate"
+            kept, _ = prepare_records(root, {1: "id"}, policy)
+            self.assertEqual(kept[0]["correction_regime"], "source_corrected")
+            corrected[0]["korrigerat"] = "Unknown"
+            (root / "se-nors.json").write_text(json.dumps(corrected))
+            rejected, report = prepare_records(root, {1: "id"}, policy)
+            self.assertEqual(rejected, [])
+            self.assertEqual(report["unknown_correction_code"], 1)

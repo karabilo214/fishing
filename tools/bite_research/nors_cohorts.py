@@ -45,6 +45,8 @@ def compare(target, candidates, ratio, policy):
             or other["scientific_name"] != target["scientific_name"]
             or other["region"] != target["region"]
             or other["month"] != target["month"]
+            or other.get("correction_regime", "unadjusted")
+            != target.get("correction_regime", "unadjusted")
         ):
             continue
         if all(
@@ -109,7 +111,11 @@ def prepare_records(directory, evidence_ids, policy):
         ):
             report["different_or_unknown_method"] += 1
             continue
-        if (row.get("korrigerat") or "").strip():
+        correction = (row.get("korrigerat") or "").strip()
+        if correction not in ("", "Ja"):
+            report["unknown_correction_code"] += 1
+            continue
+        if correction and policy.get("correction_mode", "exclude") == "exclude":
             report["corrected_metric_requires_review"] += 1
             continue
         try:
@@ -141,6 +147,7 @@ def prepare_records(directory, evidence_ids, policy):
                 "value": value,
                 "source_method": survey["SenasteMetod"],
                 "source_net_type": survey["BNätTyp"],
+                "correction_regime": "source_corrected" if correction else "unadjusted",
             }
         )
     # Multiple sites/dates per lake are not independent peers; retain none until reconciled.
@@ -158,6 +165,8 @@ def prepare_records(directory, evidence_ids, policy):
 
 def load_policy(path):
     policy = json.loads(path.read_text())
+    if policy.get("correction_mode", "exclude") not in ("exclude", "separate"):
+        raise ValueError("Correction regimes must be excluded or kept separate")
     if (
         policy["species"] != ["Perca fluviatilis", "Rutilus rutilus"]
         or policy["metric"] != "npueBo"
@@ -213,6 +222,16 @@ def run(directory, population_db, policy_path):
             }
         )
     report["profiles"] = len(profiles)
+    report["source_corrected_profiles"] = sum(
+        p["correction_regime"] == "source_corrected" for p in profiles
+    )
+    corrected = [p for p in profiles if p["correction_regime"] == "source_corrected"]
+    report["source_corrected_max_peer_lakes"] = max(
+        (p["comparisons"][1]["peer_lakes"] for p in corrected), default=0
+    )
+    report["source_corrected_comparisons_with_class"] = sum(
+        p["comparisons"][1]["relative_catch_class"] is not None for p in corrected
+    )
     report["broad_comparisons_with_class"] = sum(
         p["comparisons"][1]["relative_catch_class"] is not None for p in profiles
     )
@@ -241,6 +260,9 @@ def markdown(result):
         f"Подходящих обследований: {summary['profiles']}; расширенных сравнений "
         f"с классом: {summary['broad_comparisons_with_class']}; совпадающих классов "
         f"при двух настройках сходства: {summary['stable_review_candidates']}.",
+        f"Профилей с исходным флагом коррекции: {summary['source_corrected_profiles']}; "
+        "они сравниваются только внутри своей группы, без смешивания с показателями "
+        "без флага. Общая формула коррекции по одному флагу не предполагается.",
         "",
         "Минимум 20 других озёр и отношения размеров 1,5/2 — рабочие параметры "
         "эксперимента, не утверждённая продуктовая методика. Большинство строгих "

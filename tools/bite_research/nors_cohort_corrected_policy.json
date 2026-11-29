@@ -1,0 +1,36 @@
+{
+  "version": "nors-relative-catch-separated-corrections-research-v1",
+  "status": "research_only_requires_review",
+  "as_of": "2026-11-29",
+  "reference_start": "2020-01-01",
+  "species": [
+    "Perca fluviatilis",
+    "Rutilus rutilus"
+  ],
+  "source_method": "Stand",
+  "source_net_type": "Bnord12",
+  "metric": "npueBo",
+  "min_peer_lakes": 20,
+  "similarity_ratios": [
+    1.5,
+    2.0
+  ],
+  "same_source_region": true,
+  "same_calendar_month": true,
+  "percentile_cuts": [
+    0.1,
+    0.25,
+    0.75,
+    0.9
+  ],
+  "method_reference": "https://pub.epsilon.slu.se/10919/11/kinnerback_a_131205.pdf",
+  "reference_access": "Indexed section 2.3 checked; full PDF link redirects. Not a reproduction of published reference tables.",
+  "limitations": [
+    "Similarity ratios, date window and minimum sample size are research settings, not validated product policy.",
+    "Relative catch classes among sampled lakes with species recorded are not absolute population estimates.",
+    "Other species require method suitability review; pike is not classified from these gillnet data.",
+    "No product population levels or bite-index weights are activated.",
+    "Correction flag Ja is not a verified common transformation. Its group is exploratory only; weights and formula are unavailable."
+  ],
+  "correction_mode": "separate"
+}

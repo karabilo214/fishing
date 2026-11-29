@@ -1,0 +1,28 @@
+{
+  "assets": [
+    {
+      "file": "orsjon-catches.csv",
+      "url": "https://aqua.slu.se/api/V1/nors/fangst/rapport?rapportNamn=FishTactix&lan=Blekinge+L%C3%A4n&vatten=624038-143063+%C3%96rsj%C3%B6n",
+      "sha256": "d8aa40510677685c975f5142195100188622d99f7ad9b0969f7d401dfdb5addb",
+      "bytes": 40574,
+      "waterbody_key": "624038-143063 Örsjön",
+      "observed_date": "2025-07-22"
+    },
+    {
+      "file": "skifsen-catches.csv",
+      "url": "https://aqua.slu.se/api/V1/nors/fangst/rapport?rapportNamn=FishTactix&lan=Dalarnas+L%C3%A4n&vatten=666268-142230+Skifsen",
+      "sha256": "9d8540746a17c4a3feed28689a1f03891746ea1b88c03c45e950e7ee89311762",
+      "bytes": 175939,
+      "waterbody_key": "666268-142230 Skifsen",
+      "observed_date": "2024-08-25"
+    },
+    {
+      "file": "control-catches.csv",
+      "url": "https://aqua.slu.se/api/V1/nors/fangst/rapport?rapportNamn=FishTactix&lan=Blekinge+L%C3%A4n&vatten=623401-144131+L%C3%A5ngasj%C3%B6n",
+      "sha256": "a483d9e574f238813b7c6ee7929c0ea9e09b9734da01cb645da1ee1c680e9904",
+      "bytes": 104074,
+      "waterbody_key": "623401-144131 Långasjön",
+      "observed_date": "2023-09-04"
+    }
+  ]
+}
