@@ -1,0 +1,653 @@
+{
+  "format": "fishtactix.evidence-registry-plan/v1",
+  "version": "0.1.0",
+  "artifacts": {
+    "pike-baseline.json": "fa2e8df2d077871772589115316fa82031f21b0f10a92bdd0ac51537c6b6b516",
+    "pike-temperature.json": "90d6b78c1a59b5990485ad49b0a5ab5ac1adaa8a73949f3f14b3f75095d5129e",
+    "byviken-audit.json": "31658c79fac665ec5cbad5aeebcd9eeb3c94baccb76c2a3711b45ebda2732219",
+    "byviken-temperature.json": "4c32db80a58915d800b6487cea4cbffab497625633397fc4b41066d894b20f46",
+    "perch-factor-screen.json": "fc8b9304510eb8d0583690fe78117b9c3fb2eac3605f440537c1db650af034cc",
+    "perch_study_notes.json": "a92b2d6b912fffa984955fdf5edba1badf50655cd13804d708d999782537a9c5"
+  },
+  "entries": [
+    {
+      "id": "pike-density-fi",
+      "species_id": "43f63685-68c0-5df2-9a77-e56d42d82765",
+      "scientific_name": "Esox lucius",
+      "factor": "density",
+      "outcome": "angling_catch_rate",
+      "direction": "increase",
+      "disposition": "contextual_candidate",
+      "scope": {
+        "country": "FI",
+        "context": "small boreal lakes, source survey subset; not all seasons"
+      },
+      "conclusion": "Density improves lake-held-out fit under both effort definitions.",
+      "limitations": [
+        "Study density is not a five-level population score.",
+        "Distance and angler confounding remain."
+      ],
+      "next_requirement": "Review conversion to qualitative stock levels and index scale.",
+      "evidence": [
+        {
+          "artifact": "pike-baseline.json",
+          "selector": [
+            "models",
+            0,
+            "full_fit"
+          ]
+        },
+        {
+          "artifact": "pike-baseline.json",
+          "selector": [
+            "models",
+            0,
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "pike-baseline.json",
+          "selector": [
+            "models",
+            0,
+            "leave_one_lake_out_exponent_range"
+          ]
+        },
+        {
+          "artifact": "pike-baseline.json",
+          "selector": [
+            "models",
+            1,
+            "full_fit"
+          ]
+        },
+        {
+          "artifact": "pike-baseline.json",
+          "selector": [
+            "models",
+            1,
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "pike-baseline.json",
+          "selector": [
+            "models",
+            1,
+            "leave_one_lake_out_exponent_range"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pike-temperature-fi",
+      "species_id": "43f63685-68c0-5df2-9a77-e56d42d82765",
+      "scientific_name": "Esox lucius",
+      "factor": "water_temperature",
+      "outcome": "angling_catch_rate",
+      "direction": "unknown",
+      "disposition": "transfer_not_supported",
+      "scope": {
+        "country": "FI",
+        "context": "small boreal lakes, source survey subset; not all seasons"
+      },
+      "conclusion": "Incremental temperature worsens held-out loss and has unstable signs.",
+      "limitations": [
+        "This does not establish absence of a biological temperature effect."
+      ],
+      "next_requirement": "Do not transfer this pilot coefficient.",
+      "evidence": [
+        {
+          "artifact": "pike-temperature.json",
+          "selector": [
+            "models",
+            0,
+            "full_fit"
+          ]
+        },
+        {
+          "artifact": "pike-temperature.json",
+          "selector": [
+            "models",
+            0,
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "pike-temperature.json",
+          "selector": [
+            "models",
+            0,
+            "temperature_sensitivity_range"
+          ]
+        },
+        {
+          "artifact": "pike-temperature.json",
+          "selector": [
+            "models",
+            1,
+            "full_fit"
+          ]
+        },
+        {
+          "artifact": "pike-temperature.json",
+          "selector": [
+            "models",
+            1,
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "pike-temperature.json",
+          "selector": [
+            "models",
+            1,
+            "temperature_sensitivity_range"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pike-temperature-byviken",
+      "species_id": "43f63685-68c0-5df2-9a77-e56d42d82765",
+      "scientific_name": "Esox lucius",
+      "factor": "water_temperature",
+      "outcome": "angling_catch_rate",
+      "direction": "decrease",
+      "disposition": "transfer_not_supported",
+      "scope": {
+        "country": "SE",
+        "context": "Byviken Baltic spawning bay, spring 2017-2022, one waterbody"
+      },
+      "conclusion": "Negative full-fit association is not stable across year exclusions.",
+      "limitations": [
+        "Occasion-count model does not reproduce individual spatial capture probabilities.",
+        "Spawning stage, year and team can confound transfer."
+      ],
+      "next_requirement": "Retain scoped evidence; do not activate a general temperature penalty.",
+      "evidence": [
+        {
+          "artifact": "byviken-temperature.json",
+          "selector": [
+            "all_occasions",
+            "full_year_adjusted_fit"
+          ]
+        },
+        {
+          "artifact": "byviken-temperature.json",
+          "selector": [
+            "all_occasions",
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "byviken-temperature.json",
+          "selector": [
+            "all_occasions",
+            "year_adjusted_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "byviken-temperature.json",
+          "selector": [
+            "without_first_extended_occasion",
+            "full_year_adjusted_fit"
+          ]
+        },
+        {
+          "artifact": "byviken-temperature.json",
+          "selector": [
+            "without_first_extended_occasion",
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "byviken-temperature.json",
+          "selector": [
+            "without_first_extended_occasion",
+            "year_adjusted_exclusion_range"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pike-recapture-byviken",
+      "species_id": "43f63685-68c0-5df2-9a77-e56d42d82765",
+      "scientific_name": "Esox lucius",
+      "factor": "previous_capture",
+      "outcome": "individual_recapture_probability",
+      "direction": "increase",
+      "disposition": "association_only",
+      "scope": {
+        "country": "SE",
+        "context": "Byviken Baltic spawning bay, spring 2017-2022, one waterbody"
+      },
+      "conclusion": "Published positive recapture association does not justify a causal release bonus or fixed penalty.",
+      "limitations": [
+        "Observed vulnerability differs between individual fish."
+      ],
+      "next_requirement": "Review source SCR model and behavioral context before any pressure rule.",
+      "evidence": [
+        {
+          "artifact": "byviken-audit.json",
+          "selector": [
+            "study_doi"
+          ]
+        },
+        {
+          "artifact": "byviken-audit.json",
+          "selector": [
+            "limitations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perch-autumn-food",
+      "species_id": "c6a7af30-b042-55a1-9e26-ab81a244a4a2",
+      "scientific_name": "Perca fluviatilis",
+      "factor": "season_and_food_availability",
+      "outcome": "angling_catch_rate",
+      "direction": "increase",
+      "disposition": "contextual_candidate",
+      "scope": {
+        "country": "DE",
+        "context": "source diary lakes and gravel-pit fishery; autumn food limitation"
+      },
+      "conclusion": "Autumn catchability increase is conditional on the source food-limitation context.",
+      "limitations": [
+        "Primary institutional abstract reviewed; numerical effect not established.",
+        "Season alone does not establish local food limitation."
+      ],
+      "next_requirement": "Review bounded machine conditions and strength rationale.",
+      "evidence": [
+        {
+          "artifact": "perch_study_notes.json",
+          "selector": [
+            "notes",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perch-ice-time_midpoint",
+      "species_id": "c6a7af30-b042-55a1-9e26-ab81a244a4a2",
+      "scientific_name": "Perca fluviatilis",
+      "factor": "time_midpoint",
+      "outcome": "angling_catch_rate",
+      "direction": "decrease",
+      "disposition": "contextual_candidate",
+      "scope": {
+        "country": "FI",
+        "context": "Eastern Finland ice angling, April 2021",
+        "midpoint_local_minutes": [
+          540,
+          990
+        ]
+      },
+      "conclusion": "Later intervals show lower within-lake catch rate but do not improve lake transfer.",
+      "limitations": [
+        "Clock midpoint is not a causal hourly catch curve or solar time.",
+        "Angler, date and lake selection remain possible confounders."
+      ],
+      "next_requirement": "Keep as scoped evidence; review independent transfer before index weighting.",
+      "evidence": [
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "time_midpoint",
+            "within_cluster_fit"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "time_midpoint",
+            "within_cluster_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "time_midpoint",
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "time_midpoint",
+            "within_cluster_fit"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "time_midpoint",
+            "within_cluster_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "time_midpoint",
+            "held_out_deviance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perch-ice-oxygen_saturation",
+      "species_id": "c6a7af30-b042-55a1-9e26-ab81a244a4a2",
+      "scientific_name": "Perca fluviatilis",
+      "factor": "oxygen_saturation",
+      "outcome": "angling_catch_rate",
+      "direction": "unknown",
+      "disposition": "not_identifiable",
+      "scope": {
+        "country": "FI",
+        "context": "Eastern Finland ice angling, April 2021"
+      },
+      "conclusion": "Oxygen is constant within each lake, preventing within-lake identification.",
+      "limitations": [
+        "Bottom saturation is not dissolved oxygen concentration in mg/L.",
+        "Angler, date and lake selection remain possible confounders."
+      ],
+      "next_requirement": "Keep as scoped evidence; review independent transfer before index weighting.",
+      "evidence": [
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "oxygen_saturation",
+            "within_cluster_fit"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "oxygen_saturation",
+            "within_cluster_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "oxygen_saturation",
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "oxygen_saturation",
+            "within_cluster_fit"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "oxygen_saturation",
+            "within_cluster_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "oxygen_saturation",
+            "held_out_deviance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perch-ice-secchi_depth",
+      "species_id": "c6a7af30-b042-55a1-9e26-ab81a244a4a2",
+      "scientific_name": "Perca fluviatilis",
+      "factor": "secchi_depth",
+      "outcome": "angling_catch_rate",
+      "direction": "unknown",
+      "disposition": "not_identifiable",
+      "scope": {
+        "country": "FI",
+        "context": "Eastern Finland ice angling, April 2021"
+      },
+      "conclusion": "Secchi is constant within each lake, preventing within-lake identification.",
+      "limitations": [
+        "Some source values are summer observations, not winter measurements.",
+        "Angler, date and lake selection remain possible confounders."
+      ],
+      "next_requirement": "Keep as scoped evidence; review independent transfer before index weighting.",
+      "evidence": [
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "secchi_depth",
+            "within_cluster_fit"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "secchi_depth",
+            "within_cluster_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "secchi_depth",
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "secchi_depth",
+            "within_cluster_fit"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "secchi_depth",
+            "within_cluster_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "secchi_depth",
+            "held_out_deviance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perch-ice-snow_thickness",
+      "species_id": "c6a7af30-b042-55a1-9e26-ab81a244a4a2",
+      "scientific_name": "Perca fluviatilis",
+      "factor": "snow_thickness",
+      "outcome": "angling_catch_rate",
+      "direction": "unknown",
+      "disposition": "sensitive_to_exclusions",
+      "scope": {
+        "country": "FI",
+        "context": "Eastern Finland ice angling, April 2021"
+      },
+      "conclusion": "Snow direction depends on excluded lakes and observation provenance.",
+      "limitations": [
+        "Snow thickness does not measure underwater illumination.",
+        "Angler, date and lake selection remain possible confounders."
+      ],
+      "next_requirement": "Keep as scoped evidence; review independent transfer before index weighting.",
+      "evidence": [
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "snow_thickness",
+            "within_cluster_fit"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "snow_thickness",
+            "within_cluster_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "snow_thickness",
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "snow_thickness",
+            "within_cluster_fit"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "snow_thickness",
+            "within_cluster_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "snow_thickness",
+            "held_out_deviance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perch-ice-ice_thickness",
+      "species_id": "c6a7af30-b042-55a1-9e26-ab81a244a4a2",
+      "scientific_name": "Perca fluviatilis",
+      "factor": "ice_thickness",
+      "outcome": "angling_catch_rate",
+      "direction": "unknown",
+      "disposition": "sensitive_to_exclusions",
+      "scope": {
+        "country": "FI",
+        "context": "Eastern Finland ice angling, April 2021"
+      },
+      "conclusion": "Ice direction changes under lake exclusions.",
+      "limitations": [
+        "Ice thickness does not measure underwater illumination.",
+        "Angler, date and lake selection remain possible confounders."
+      ],
+      "next_requirement": "Keep as scoped evidence; review independent transfer before index weighting.",
+      "evidence": [
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "ice_thickness",
+            "within_cluster_fit"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "ice_thickness",
+            "within_cluster_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "all_observations",
+            "factors",
+            "ice_thickness",
+            "held_out_deviance"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "ice_thickness",
+            "within_cluster_fit"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "ice_thickness",
+            "within_cluster_exclusion_range"
+          ]
+        },
+        {
+          "artifact": "perch-factor-screen.json",
+          "selector": [
+            "without_estimated_conditions",
+            "factors",
+            "ice_thickness",
+            "held_out_deviance"
+          ]
+        }
+      ]
+    }
+  ]
+}

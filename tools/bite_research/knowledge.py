@@ -97,6 +97,8 @@ def distill(store):
 
 
 def compile_reviewed(report, decisions, version):
+    if report.get("format") != "fishtactix.knowledge-review/v1":
+        raise ValueError("Only knowledge-review reports can be compiled into index rules")
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("Rule version must be semantic (e.g. 0.1.0)")
     by_id = {group["group_id"]: group for group in report["groups"]}
