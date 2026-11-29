@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - 'tools/bite_research/**'
+      - 'backend/tests/Fixtures/bite-conditions.json'
       - '.github/workflows/research.yml'
   pull_request:
     paths:
       - 'tools/bite_research/**'
+      - 'backend/tests/Fixtures/bite-conditions.json'
       - '.github/workflows/research.yml'
 
 permissions:

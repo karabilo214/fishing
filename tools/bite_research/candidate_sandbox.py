@@ -153,17 +153,41 @@ def number(value):
     return value
 
 
-def evaluate(rule, facts, gain, baseline=None):
-    gain = number(gain)
-    baseline = number(baseline) if baseline is not None else None
-    if not 0 < gain <= 100 or (baseline is not None and not 0 <= baseline <= 100):
-        raise ValueError("Invalid explicit gain or baseline")
+def match_conditions(conditions, facts):
+    if not conditions:
+        raise ValueError("Rule conditions cannot be empty")
     missing = []
     mismatches = []
-    for condition in rule["conditions"]:
+    for condition in conditions:
         field = condition["field"]
+        if not isinstance(field, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", field):
+            raise ValueError("Invalid fact field")
+        operator, expected = condition["operator"], condition["value"]
+        values = [expected] if operator == "eq" else expected
+        if operator not in ("eq", "in", "between") or not isinstance(values, list) or not values:
+            raise ValueError("Invalid condition values")
+        if any(
+            type(v) not in (str, int, float, bool) or isinstance(v, float) and not math.isfinite(v)
+            for v in values
+        ):
+            raise ValueError("Condition values must be finite scalars")
+        if operator == "between":
+            if len(values) != 2 or number(values[0]) > number(values[1]):
+                raise ValueError("Invalid fact bounds")
+        if (
+            field in facts
+            and facts[field] is not None
+            and type(facts[field]) not in (str, int, float, bool)
+        ):
+            raise ValueError("Fact must be scalar")
         if field not in facts or facts[field] is None:
             missing.append(field)
+        elif isinstance(facts[field], float) and not math.isfinite(facts[field]):
+            raise ValueError("Facts must be finite")
+        elif condition["operator"] == "between":
+            value = number(facts[field])
+            if not condition["value"][0] <= value <= condition["value"][1]:
+                mismatches.append(field)
         elif condition["operator"] == "in":
             if not any(
                 type(facts[field]) is type(v) and facts[field] == v for v in condition["value"]
@@ -175,6 +199,22 @@ def evaluate(rule, facts, gain, baseline=None):
             type(facts[field]) is not type(condition["value"]) or facts[field] != condition["value"]
         ):
             mismatches.append(field)
+    missing, mismatches = sorted(set(missing)), sorted(set(mismatches))
+    return {
+        "status": "out_of_scope" if mismatches else "missing_facts" if missing else "matched",
+        "missing_fields": missing,
+        "mismatched_fields": mismatches,
+    }
+
+
+def evaluate(rule, facts, gain, baseline=None):
+    gain = number(gain)
+    baseline = number(baseline) if baseline is not None else None
+    if not 0 < gain <= 100 or (baseline is not None and not 0 <= baseline <= 100):
+        raise ValueError("Invalid explicit gain or baseline")
+    matched = match_conditions(rule["conditions"], facts)
+    missing = matched["missing_fields"]
+    mismatches = matched["mismatched_fields"]
     signal = rule["signal"]
     value = None
     if signal["mode"] != "direction_only":
