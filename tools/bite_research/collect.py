@@ -27,6 +27,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 if __package__:
+    from .batch import run_fishbase_batch
     from .extractor import extract_claims
     from .knowledge import compile_reviewed, distill, write_json
     from .merge_species import build_catalog
@@ -38,6 +39,7 @@ if __package__:
         species_catalog,
     )
 else:
+    from batch import run_fishbase_batch
     from extractor import extract_claims
     from knowledge import compile_reviewed, distill, write_json
     from merge_species import build_catalog
@@ -238,6 +240,7 @@ class Store:
                 "rights_url",
                 "research_consent",
                 "attribution",
+                "permission_reference",
                 "license",
                 "version",
                 "doi",
@@ -979,6 +982,16 @@ def main(argv=None):
     )
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("sources")
+    batch = sub.add_parser("batch-fishbase-claims")
+    batch.add_argument("--catalog", required=True)
+    batch.add_argument("--snapshot", required=True)
+    batch.add_argument("--limit", type=int, default=1000)
+    batch.add_argument("--offset", type=int, default=0)
+    batch.add_argument("--progress", required=True)
+    batch.add_argument("--stop-file", required=True)
+    batch.add_argument("--permission-reference", required=True)
+    batch.add_argument("--model", default="gpt-6.2-sol")
+    batch.add_argument("--cli-timeout", type=int, default=180)
     merge = sub.add_parser("merge-species")
     merge.add_argument("--fishbase-db", required=True)
     merge.add_argument("--output", required=True)
@@ -1107,7 +1120,9 @@ def main(argv=None):
                 args.query.extend(queries)
             if not 1 <= args.limit <= 100:
                 raise ValueError("Result limit must be between 1 and 100")
-        if args.command == "merge-species":
+        if args.command == "batch-fishbase-claims":
+            count = run_fishbase_batch(store, Http(), args, validate_claim)
+        elif args.command == "merge-species":
             if args.report and Path(args.report).resolve() in {
                 store.path,
                 Path(args.fishbase_db).resolve(),

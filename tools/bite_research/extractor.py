@@ -301,6 +301,7 @@ class CodexClient:
             root = Path(directory)
             schema = root / "schema.json"
             output = root / "result.json"
+            events = root / "events.jsonl"
             schema.write_text(json.dumps(output_schema()))
             command = [
                 executable,
@@ -318,6 +319,7 @@ class CodexClient:
                 str(output),
                 "--color",
                 "never",
+                "--json",
                 "-c",
                 'web_search="disabled"',
                 "-c",
@@ -339,17 +341,18 @@ class CodexClient:
                 command.extend(["--model", self.model])
             command.append("-")
             try:
-                result = self.runner(
-                    command,
-                    input=PROMPT + "\nSOURCE TEXT:\n" + text,
-                    text=True,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                    cwd=directory,
-                    env=environment,
-                    timeout=self.timeout,
-                    check=False,
-                )
+                with events.open("w") as event_stream:
+                    result = self.runner(
+                        command,
+                        input=PROMPT + "\nSOURCE TEXT:\n" + text,
+                        text=True,
+                        stdout=event_stream,
+                        stderr=subprocess.DEVNULL,
+                        cwd=directory,
+                        env=environment,
+                        timeout=self.timeout,
+                        check=False,
+                    )
             except (OSError, subprocess.TimeoutExpired):
                 raise ValueError(
                     "AI Codex CLI failed or timed out; automatic retry disabled"
@@ -358,7 +361,21 @@ class CodexClient:
                 raise ValueError("AI Codex CLI failed; automatic retry disabled")
             if output.stat().st_size > 8 * 1024 * 1024:
                 raise ValueError("AI response exceeds size limit")
-            return without_null_properties(json.loads(output.read_text())), {}
+            usage = {}
+            if events.stat().st_size > 8 * 1024 * 1024:
+                raise ValueError("AI event stream exceeds size limit")
+            for line in events.read_text().splitlines():
+                event = json.loads(line)
+                if event.get("type") == "turn.completed":
+                    raw = event.get("usage", {})
+                    for key in ("input_tokens", "cached_input_tokens", "output_tokens"):
+                        value = raw.get(key)
+                        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+                            usage[key] = value
+            if "input_tokens" in usage and "output_tokens" in usage:
+                usage["total_tokens"] = usage["input_tokens"] + usage["output_tokens"]
+            self.last_usage = usage
+            return without_null_properties(json.loads(output.read_text())), usage
 
 
 def grounded_records(result, text, source_url, source_category, model, validate_claim):
@@ -413,7 +430,7 @@ def extract_claims(store, http, args, validate_claim, client=None):
         raise ValueError("Text extraction requires a source with documented usage rights")
     if source.get("category") in {"fishtactix", "illustrative_example"}:
         raise ValueError("This extractor handles public evidence, not private or illustrative data")
-    source_url = args.url or source["url"]
+    source_url = args.url or getattr(args, "source_locator", None) or source["url"]
     parsed = urllib.parse.urlsplit(source_url)
     if (
         parsed.scheme != "https"

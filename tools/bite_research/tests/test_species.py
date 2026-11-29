@@ -272,6 +272,47 @@ class CodexTests(unittest.TestCase):
         self.assertFalse(Path(directories[0]).exists())
 
     @patch("tools.bite_research.extractor.shutil.which", return_value="/usr/bin/codex")
+    def test_cli_usage_comes_only_from_completed_turn_events(self, _which):
+        def run(command, **options):
+            self.assertIn("--json", command)
+            options["stdout"].write(
+                json.dumps(
+                    {
+                        "type": "item.completed",
+                        "item": {"text": "text must not escape the temporary event file"},
+                    }
+                )
+                + "\n"
+            )
+            options["stdout"].write(
+                json.dumps(
+                    {
+                        "type": "turn.completed",
+                        "usage": {
+                            "input_tokens": 100,
+                            "cached_input_tokens": 80,
+                            "output_tokens": 10,
+                        },
+                    }
+                )
+                + "\n"
+            )
+            Path(command[command.index("--output-last-message") + 1]).write_text('{"claims":[]}')
+            return SimpleNamespace(returncode=0)
+
+        result, usage = CodexClient(runner=run).complete("source", 8000)
+        self.assertEqual(result, {"claims": []})
+        self.assertEqual(
+            usage,
+            {
+                "input_tokens": 100,
+                "cached_input_tokens": 80,
+                "output_tokens": 10,
+                "total_tokens": 110,
+            },
+        )
+
+    @patch("tools.bite_research.extractor.shutil.which", return_value="/usr/bin/codex")
     def test_timeout_or_nonzero_exit_never_retries(self, _which):
         for failure in ("timeout", "nonzero"):
             calls = []
