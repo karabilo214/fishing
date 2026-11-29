@@ -1,0 +1,2 @@
+# Optional reader for versioned FishBase Parquet snapshots; not used by the application.
+pyarrow==22.0.0

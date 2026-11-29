@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "fishbase",
+      "url": "https://www.fishbase.se/",
+      "adapter": "versioned_parquet",
+      "snapshot": "26.06",
+      "coverage": "global species table: environment and selected biological fields; not all FishBase tables",
+      "access": "available",
+      "release": "noncommercial source; permission required before commercial release",
+      "documentation": "https://github.com/ropensci/rfishbase/blob/master/R/fb_tbl.R",
+      "license": "https://fishbaseapi.readme.io/reference/license"
+    },
+    {
+      "id": "col",
+      "url": "https://www.catalogueoflife.org/",
+      "adapter": "checklistbank_paged_fish_foundation_and_exact_name_search",
+      "coverage": "independent CC BY foundation across six fish clades; classification, available vernacular names and environment",
+      "access": "available",
+      "release": "review attribution and upstream source requirements",
+      "documentation": "https://www.catalogueoflife.org/tools/api"
+    },
+    {
+      "id": "eschmeyer",
+      "url": "https://www.calacademy.org/scientists/projects/eschmeyers-catalog-of-fishes",
+      "adapter": null,
+      "coverage": "manual taxonomic verification; direct bulk adapter not implemented",
+      "access": "website available; bulk format and redistribution rights require verification",
+      "release": "not collected directly"
+    },
+    {
+      "id": "gbif",
+      "url": "https://www.gbif.org/",
+      "adapter": "exact_species_match",
+      "coverage": "classification and accepted-name identifiers; occurrence geography not imported yet",
+      "access": "available",
+      "release": "review source dataset license; do not confuse occurrence with native range",
+      "documentation": "https://techdocs.gbif.org/en/openapi/v1/species"
+    },
+    {
+      "id": "worms",
+      "url": "https://www.marinespecies.org/",
+      "adapter": "aphia_exact_name",
+      "coverage": "classification and marine/freshwater/brackish flags, including nonmarine records",
+      "access": "available",
+      "release": "review attribution and source record requirements",
+      "documentation": "https://www.marinespecies.org/rest/"
+    }
+  ]
+}

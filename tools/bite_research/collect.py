@@ -29,9 +29,23 @@ from pathlib import Path
 if __package__:
     from .extractor import extract_claims
     from .knowledge import compile_reviewed, distill, write_json
+    from .species import (
+        collect_col_base,
+        collect_fishbase,
+        collect_species,
+        names_from_args,
+        species_catalog,
+    )
 else:
     from extractor import extract_claims
     from knowledge import compile_reviewed, distill, write_json
+    from species import (
+        collect_col_base,
+        collect_fishbase,
+        collect_species,
+        names_from_args,
+        species_catalog,
+    )
 
 VERSION = 1
 NOAA_BASE = "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/"
@@ -205,6 +219,7 @@ class Store:
             "permission",
             "consented",
             "metadata_only",
+            "research_only",
         }:
             raise ValueError("Source usage rights must be documented")
         if category == "fishtactix" and (
@@ -213,7 +228,18 @@ class Store:
             raise ValueError("FishTactix research export requires explicit research consent")
         source = {
             key: source[key]
-            for key in ("id", "category", "url", "rights", "rights_url", "research_consent")
+            for key in (
+                "id",
+                "category",
+                "url",
+                "rights",
+                "rights_url",
+                "research_consent",
+                "attribution",
+                "license",
+                "version",
+                "doi",
+            )
             if key in source
         }
         asset_id = digest(source["id"] + "|" + url)
@@ -951,6 +977,36 @@ def main(argv=None):
     )
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("sources")
+    species = sub.add_parser("species")
+    species.add_argument("--name", action="append", default=[])
+    species.add_argument("--names-file")
+    species.add_argument("--offset", type=int, default=0)
+    species.add_argument("--limit", type=int, default=100)
+    species.add_argument("--refresh", action="store_true")
+    species.add_argument("--provider", choices=["gbif", "worms", "col"], action="append")
+    species.add_argument("--col-dataset", default="3LR")
+    col_base = sub.add_parser("col-species")
+    col_base.add_argument("--dataset", default="3LR")
+    col_base.add_argument("--pages", type=int, default=100)
+    col_base.add_argument("--page-size", type=int, default=1000)
+    col_base.add_argument(
+        "--root",
+        choices=[
+            "Actinopterygii",
+            "Chondrichthyes",
+            "Myxini",
+            "Petromyzonti",
+            "Dipnoi",
+            "Actinistia",
+        ],
+        action="append",
+    )
+    fishbase = sub.add_parser("fishbase-species")
+    fishbase.add_argument("--snapshot", required=True, help="Pinned FishBase snapshot YY.MM")
+    catalog = sub.add_parser("species-catalog")
+    catalog.add_argument("--output", required=True)
+    names = sub.add_parser("species-names")
+    names.add_argument("--output", required=True)
     noaa = sub.add_parser("noaa")
     noaa.add_argument("--year", type=int, required=True)
     papers = sub.add_parser("papers")
@@ -972,6 +1028,8 @@ def main(argv=None):
     extract.add_argument("--content-class")
     extract.add_argument("--content-id", action="append", default=[])
     extract.add_argument("--encoding", default="utf-8")
+    extract.add_argument("--provider", choices=["codex-cli", "api"], default="codex-cli")
+    extract.add_argument("--cli-timeout", type=int, default=180)
     extract.add_argument("--model")
     extract.add_argument("--api-base")
     extract.add_argument("--max-chars", type=int, default=20000)
@@ -989,7 +1047,7 @@ def main(argv=None):
     export = sub.add_parser("export")
     export.add_argument(
         "--kind",
-        choices=["observation", "finding", "publication", "dataset", "claim"],
+        choices=["observation", "finding", "publication", "dataset", "claim", "species"],
         required=True,
     )
     export.add_argument("--output", required=True)
@@ -997,7 +1055,18 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "sources":
         candidates = json.loads(Path(__file__).with_name("source_candidates.json").read_text())
-        print(json.dumps({**REGISTRY, "candidates": candidates}, ensure_ascii=False, indent=2))
+        species_sources = json.loads(Path(__file__).with_name("species_sources.json").read_text())
+        print(
+            json.dumps(
+                {
+                    **REGISTRY,
+                    "candidates": candidates,
+                    "species_sources": species_sources["sources"],
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
         return 0
     store = None
     try:
@@ -1031,7 +1100,37 @@ def main(argv=None):
                 args.query.extend(queries)
             if not 1 <= args.limit <= 100:
                 raise ValueError("Result limit must be between 1 and 100")
-        if args.command == "noaa":
+        if args.command == "species":
+            if not 0 <= args.offset <= 50000 or not 1 <= args.limit <= 1000:
+                raise ValueError("Species batch requires offset 0..50000 and limit 1..1000")
+            names = names_from_args(args)[args.offset : args.offset + args.limit]
+            count = collect_species(
+                store,
+                Http(),
+                names,
+                list(dict.fromkeys(args.provider or ["gbif", "worms", "col"])),
+                args.col_dataset,
+                args.refresh,
+            )
+        elif args.command == "col-species":
+            count = collect_col_base(
+                store, Http(), args.dataset, args.pages, args.page_size, args.root
+            )
+        elif args.command == "fishbase-species":
+            count = collect_fishbase(store, Http(), args.snapshot)
+        elif args.command == "species-names":
+            names = sorted(
+                {
+                    json.loads(row[0])["query_name"]
+                    for row in store.db.execute("SELECT payload FROM records WHERE kind='species'")
+                }
+            )
+            write_json(args.output, names, store.path)
+            count = None
+        elif args.command == "species-catalog":
+            write_json(args.output, species_catalog(store), store.path)
+            count = None
+        elif args.command == "noaa":
             count = collect_noaa(store, Http(), args.year)
         elif args.command == "extract":
             count = extract_claims(store, Http(), args, validate_claim)
