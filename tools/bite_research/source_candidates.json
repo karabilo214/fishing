@@ -1,0 +1,794 @@
+[
+  {
+    "section": "1. Научные и государственные базы данных",
+    "name": "NOAA Recreational Fishing Data",
+    "address_hint": "США",
+    "description_or_region": "Морская рыбалка, уловы, виды, интенсивность ловли",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "1. Научные и государственные базы данных",
+    "name": "NOAA Data Downloads",
+    "address_hint": "США",
+    "description_or_region": "Наборы данных для скачивания",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "1. Научные и государственные базы данных",
+    "name": "CreelCat",
+    "address_hint": "США",
+    "description_or_region": "Пресноводная рыбалка, уловы, водоёмы, продолжительность ловли",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "1. Научные и государственные базы данных",
+    "name": "DTU Fangstjournalen",
+    "address_hint": "Дания",
+    "description_or_region": "Реальные рыбалки, включая неудачные",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "1. Научные и государственные базы данных",
+    "name": "Swedish Recreational Fisheries Dataset",
+    "address_hint": "Швеция",
+    "description_or_region": "Исследование более 200 000 отчётов рыбаков",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "1. Научные и государственные базы данных",
+    "name": "DFO Freshwater Fisheries",
+    "address_hint": "Канада",
+    "description_or_region": "Статистика пресноводной рыбалки, CSV",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "1. Научные и государственные базы данных",
+    "name": "European Recreational Fishing Study",
+    "address_hint": "Германия, Дания, Литва, Чехия",
+    "description_or_region": "Исследования реальных рыболовных сессий",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "2. Украина — рыболовные отчёты",
+    "name": "Viskaart",
+    "address_hint": "Отчёты пользователей",
+    "description_or_region": "Структурированные отчёты, фотографии, снасти",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "2. Украина — рыболовные отчёты",
+    "name": "Дом рыбака",
+    "address_hint": "fishing.kiev.ua",
+    "description_or_region": "Многолетний архив рыбалок",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "2. Украина — рыболовные отчёты",
+    "name": "Rybalka.com",
+    "address_hint": "rybalka.com/forum",
+    "description_or_region": "Отчёты по областям и водоёмам",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "2. Украина — рыболовные отчёты",
+    "name": "Харьковский рыболовный форум",
+    "address_hint": "ribalkaforum.com",
+    "description_or_region": "Региональные отчёты",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "2. Украина — рыболовные отчёты",
+    "name": "Харьковский спиннинг",
+    "address_hint": "Отчёты",
+    "description_or_region": "Водоёмы, рыба, снасти",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "2. Украина — рыболовные отчёты",
+    "name": "Рыбалка Life",
+    "address_hint": "Отчёты",
+    "description_or_region": "Региональные наблюдения",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "2. Украина — рыболовные отчёты",
+    "name": "Fishing My",
+    "address_hint": "fishing-my.com",
+    "description_or_region": "Архивы по областям Украины",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "3. Германия",
+    "name": "Fisch Hitparade",
+    "address_hint": "fisch-hitparade.de",
+    "description_or_region": "База уловов, виды рыб, водоёмы",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "3. Германия",
+    "name": "Fisch & Fang",
+    "address_hint": "Fangberichte",
+    "description_or_region": "Архив отчётов рыбаков",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "3. Германия",
+    "name": "Rybolov.de",
+    "address_hint": "rybolov.de",
+    "description_or_region": "Русскоязычные отчёты из Германии",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "3. Германия",
+    "name": "Fisch Hitparade Angelalltag",
+    "address_hint": "Отчёты о рыбалках",
+    "description_or_region": "Повседневные рыбалки, включая неудачные",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "4. Великобритания и Франция",
+    "name": "UK Sea Angling Diary",
+    "address_hint": "data.gov.uk",
+    "description_or_region": "Статистические данные морской рыбалки",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "4. Великобритания и Франция",
+    "name": "Environment Agency",
+    "address_hint": "Salmonid and freshwater fisheries",
+    "description_or_region": "Статистика уловов",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "4. Великобритания и Франция",
+    "name": "Fishery UK",
+    "address_hint": "Catch Reports",
+    "description_or_region": "Пользовательские отчёты",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "4. Великобритания и Франция",
+    "name": "UK Fisherman",
+    "address_hint": "Catch Reports",
+    "description_or_region": "Рыба, водоёмы, приманки, условия",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "4. Великобритания и Франция",
+    "name": "Carp.com",
+    "address_hint": "Catch Reports",
+    "description_or_region": "Карповая рыбалка",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "4. Великобритания и Франция",
+    "name": "A Fishing Diary",
+    "address_hint": "afishingdiary.wordpress.com",
+    "description_or_region": "Дневник пресноводных и морских рыбалок",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "4. Великобритания и Франция",
+    "name": "Archipelago Carp Fishing",
+    "address_hint": "Catch Reports",
+    "description_or_region": "Регулярные отчёты с французского водоёма",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "5. Австралия, Новая Зеландия, Канада и международные форумы",
+    "name": "Fishraider",
+    "address_hint": "Fishing Reports",
+    "description_or_region": "Австралия",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "5. Австралия, Новая Зеландия, Канада и международные форумы",
+    "name": "Fishing Victoria",
+    "address_hint": "fishing-victoria.com",
+    "description_or_region": "Австралия",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "5. Австралия, Новая Зеландия, Канада и международные форумы",
+    "name": "The Fishing Website",
+    "address_hint": "fishing.net.nz",
+    "description_or_region": "Новая Зеландия",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "5. Австралия, Новая Зеландия, Канада и международные форумы",
+    "name": "SportFishing BC",
+    "address_hint": "sportfishingbc.com",
+    "description_or_region": "Канада",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "5. Австралия, Новая Зеландия, Канада и международные форумы",
+    "name": "Bloodydecks",
+    "address_hint": "Fishing Reports",
+    "description_or_region": "Международный",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "5. Австралия, Новая Зеландия, Канада и международные форумы",
+    "name": "Fishing Stage",
+    "address_hint": "fishingstage.com",
+    "description_or_region": "Северная Америка",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "5. Австралия, Новая Зеландия, Канада и международные форумы",
+    "name": "Outdoors911",
+    "address_hint": "Fishing Reports",
+    "description_or_region": "США, Канада",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "5. Австралия, Новая Зеландия, Канада и международные форумы",
+    "name": "Fishing Reminder Forum",
+    "address_hint": "Fishing Talk",
+    "description_or_region": "Международный",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "6. Международные рыболовные платформы",
+    "name": "Fishbrain",
+    "address_hint": "fishbrain.com",
+    "description_or_region": "Уловы, погода, виды рыб, водоёмы",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "6. Международные рыболовные платформы",
+    "name": "FishAngler",
+    "address_hint": "app.fishangler.com",
+    "description_or_region": "Уловы, фотографии, условия",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "6. Международные рыболовные платформы",
+    "name": "FishingBooker",
+    "address_hint": "fishingbooker.com",
+    "description_or_region": "Отчёты рыболовных гидов и организованных рыбалок",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "6. Международные рыболовные платформы",
+    "name": "Catchalarm",
+    "address_hint": "catchalarm.com",
+    "description_or_region": "Документированные уловы из публичных источников",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "6. Международные рыболовные платформы",
+    "name": "Fishing World Guide",
+    "address_hint": "Catch Map",
+    "description_or_region": "Международная карта зарегистрированных уловов",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "6. Международные рыболовные платформы",
+    "name": "Fångstrapport",
+    "address_hint": "fangstrapport.se",
+    "description_or_region": "Шведские отчёты об уловах и поклёвках",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "6. Международные рыболовные платформы",
+    "name": "Pesca Channel",
+    "address_hint": "Report di Pesca",
+    "description_or_region": "Итальянские отчёты о рыбалках",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "6. Международные рыболовные платформы",
+    "name": "Rybolov.com",
+    "address_hint": "rybolov.com",
+    "description_or_region": "Чешские отчёты о рыболовных путешествиях",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "7. Рыболовные соревнования",
+    "name": "Bassmaster",
+    "address_hint": "Tournament Results",
+    "description_or_region": "Результаты соревнований",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "7. Рыболовные соревнования",
+    "name": "Major League Fishing",
+    "address_hint": "majorleaguefishing.com",
+    "description_or_region": "Результаты профессиональных турниров",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "7. Рыболовные соревнования",
+    "name": "M2 Fishing",
+    "address_hint": "m2fishing.net",
+    "description_or_region": "Агрегатор исторических результатов",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "7. Рыболовные соревнования",
+    "name": "IntlBass",
+    "address_hint": "Tournament Standings",
+    "description_or_region": "Международные соревнования",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "7. Рыболовные соревнования",
+    "name": "FIPSed",
+    "address_hint": "fips-ed.cips-fips.com",
+    "description_or_region": "Чемпионаты мира по пресноводной спортивной рыбалке",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "7. Рыболовные соревнования",
+    "name": "FIPS-Mouche",
+    "address_hint": "fips-mouche.com",
+    "description_or_region": "Международные соревнования по нахлысту",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "7. Рыболовные соревнования",
+    "name": "USAngling",
+    "address_hint": "usangling.org",
+    "description_or_region": "Соревнования по различным дисциплинам",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "7. Рыболовные соревнования",
+    "name": "Team England Fly Fishing",
+    "address_hint": "World Championships",
+    "description_or_region": "Результаты международных соревнований",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "7. Рыболовные соревнования",
+    "name": "Fishing Report Network",
+    "address_hint": "Tournaments",
+    "description_or_region": "Каталог соревнований и результатов",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Statistics Norway — River Catch",
+    "address_hint": "Норвегия",
+    "description_or_region": "Уловы по рекам с 1993 года",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Inatur Laksebørs",
+    "address_hint": "Норвегия",
+    "description_or_region": "Отдельные зарегистрированные уловы лосося и форели",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Elveguiden",
+    "address_hint": "Норвегия",
+    "description_or_region": "Рыболовные отчёты и статистика по рекам",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Queensland Fishing Survey",
+    "address_hint": "Австралия",
+    "description_or_region": "Уловы и интенсивность рыбалки",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "NSW Fishing Research Surveys",
+    "address_hint": "Австралия",
+    "description_or_region": "Рыболовные дневники и статистика",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Northern Territory Fishing Surveys",
+    "address_hint": "Австралия",
+    "description_or_region": "Продолжительность рыбалок, виды и размеры рыбы",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Texas Parks & Wildlife",
+    "address_hint": "США",
+    "description_or_region": "Архив регулярных отчётов по водоёмам",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "NOAA State Fishing Websites",
+    "address_hint": "США",
+    "description_or_region": "Каталог государственных рыболовных ресурсов",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Fishing Report Network",
+    "address_hint": "США",
+    "description_or_region": "Агрегатор государственных отчётов",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Fish Swami",
+    "address_hint": "США",
+    "description_or_region": "Публичные рыболовные дневники",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "CyberAngler",
+    "address_hint": "Международный",
+    "description_or_region": "Архив отчётов рыбаков",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Orvis Fishing Reports",
+    "address_hint": "США",
+    "description_or_region": "Нахлыст, отчёты по водоёмам",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Virtual Angling",
+    "address_hint": "США",
+    "description_or_region": "База рыболовных отчётов",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "8. Государственные и региональные источники",
+    "name": "Jerkbait.pl",
+    "address_hint": "Польша",
+    "description_or_region": "Отчёты, спиннинг, нахлыст",
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "Dryad",
+    "address_hint": "datadryad.org",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "Zenodo",
+    "address_hint": "zenodo.org",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "PANGAEA",
+    "address_hint": "pangaea.de",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "Figshare",
+    "address_hint": "figshare.com",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "Harvard Dataverse",
+    "address_hint": "dataverse.harvard.edu",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "USGS ScienceBase",
+    "address_hint": "sciencebase.gov",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "European Open Data",
+    "address_hint": "data.europa.eu",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "US Open Data",
+    "address_hint": "data.gov",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "Canada Open Data",
+    "address_hint": "open.canada.ca",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "Australia Open Data",
+    "address_hint": "data.gov.au",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "Google Dataset Search",
+    "address_hint": "datasetsearch.research.google.com",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "Kaggle Datasets",
+    "address_hint": "kaggle.com/datasets",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "OpenAlex",
+    "address_hint": "openalex.org",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "9. Репозитории научных данных",
+    "name": "DataCite",
+    "address_hint": "commons.datacite.org",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "10. Биологические данные",
+    "name": "FishBase",
+    "address_hint": "Биология видов рыб",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "10. Биологические данные",
+    "name": "SeaLifeBase",
+    "address_hint": "Морские организмы",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "10. Биологические данные",
+    "name": "GBIF",
+    "address_hint": "Географическое распространение видов",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "10. Биологические данные",
+    "name": "OBIS",
+    "address_hint": "Морское биоразнообразие",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "10. Биологические данные",
+    "name": "WoRMS",
+    "address_hint": "Таксономия морских видов",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "10. Биологические данные",
+    "name": "ITIS",
+    "address_hint": "Таксономическая классификация",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "10. Биологические данные",
+    "name": "FAO Fisheries",
+    "address_hint": "Научные и биологические сведения",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "10. Биологические данные",
+    "name": "ICES",
+    "address_hint": "Исследования морских экосистем",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "10. Биологические данные",
+    "name": "PubMed",
+    "address_hint": "Научные исследования",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "10. Биологические данные",
+    "name": "Google Scholar",
+    "address_hint": "Поиск научных публикаций",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "Open-Meteo Historical API",
+    "address_hint": "Историческая погода с 1940 года",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "Copernicus Climate Data Store",
+    "address_hint": "ERA5, климатические данные",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "Meteostat",
+    "address_hint": "Архивы метеостанций",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "NOAA NCEI",
+    "address_hint": "Исторические наблюдения",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "OpenWeather History",
+    "address_hint": "Историческая погода",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "DWD Open Data",
+    "address_hint": "Метеорологические данные Германии",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "Copernicus Marine",
+    "address_hint": "Морская гидрология",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "USGS Water Data",
+    "address_hint": "Уровни воды, течение, температура",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "GloFAS",
+    "address_hint": "Глобальная речная гидрология",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "NOAA Tides and Currents",
+    "address_hint": "Приливы, течения",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  },
+  {
+    "section": "11. Историческая погода и гидрология",
+    "name": "JPL Horizons",
+    "address_hint": "Исторические астрономические данные",
+    "description_or_region": null,
+    "status": "requires_source_review",
+    "automated_adapter": null
+  }
+]

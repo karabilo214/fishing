@@ -21,6 +21,7 @@
 - [План реализации и статусы](docs/DEVELOPMENT_ROADMAP.md)
 - [Текущее состояние](PROJECT_STATE.md)
 - [Архитектурные решения (ADR)](docs/adr/)
+- [Подготовка базы закономерностей клёва](docs/BITE_RESEARCH.md)
 - [Правила разработки](CONTRIBUTING.md)
 
 ## Быстрый старт

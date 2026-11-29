@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "categories": {
+    "government_study": "critical",
+    "scientific_publication": "critical",
+    "angler_diary": "high",
+    "fishing_forum": "high",
+    "competition": "high",
+    "fishing_blog": "medium",
+    "youtube": "medium",
+    "fishtactix": "critical",
+    "illustrative_example": "excluded"
+  },
+  "sources": [
+    {
+      "id": "noaa_mrip",
+      "category": "government_study",
+      "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+      "adapter": "noaa",
+      "status": "available",
+      "rights": "public_use",
+      "codebook_url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/MRIP_Survey_Variables_CAL2026.xls"
+    },
+    {
+      "id": "crossref",
+      "category": "scientific_publication",
+      "url": "https://api.crossref.org/works",
+      "adapter": "crossref",
+      "status": "metadata_only",
+      "rights": "metadata_only"
+    },
+    {
+      "id": "mycatch_comparison",
+      "category": "scientific_publication",
+      "url": "https://doi.org/10.1139/cjfas-2021-0026",
+      "doi": "10.1139/cjfas-2021-0026",
+      "adapter": "crossref",
+      "status": "raw_data_access_unverified",
+      "rights": "metadata_only"
+    },
+    {
+      "id": "app_reliability",
+      "category": "scientific_publication",
+      "url": "https://doi.org/10.1016/j.fishres.2025.107502",
+      "doi": "10.1016/j.fishres.2025.107502",
+      "adapter": "crossref",
+      "status": "raw_data_access_unverified",
+      "rights": "metadata_only"
+    },
+    {
+      "id": "datacite",
+      "category": "scientific_publication",
+      "url": "https://api.datacite.org/dois",
+      "adapter": "datacite",
+      "status": "metadata_only",
+      "rights": "metadata_only"
+    },
+    {
+      "id": "creelcat",
+      "category": "government_study",
+      "url": "https://doi.org/10.5066/P132IRSM",
+      "doi": "10.5066/P132IRSM",
+      "adapter": "datacite",
+      "status": "metadata_available_download_endpoint_403",
+      "rights": "metadata_only"
+    },
+    {
+      "id": "fangstjournalen",
+      "category": "government_study",
+      "url": "https://orbit.dtu.dk/en/datasets/database-from-citizen-science-project-fangstjournalen/",
+      "doi": "10.11583/dtu.13795928.v1",
+      "adapter": "datacite",
+      "status": "individual_data_requires_agreement",
+      "rights": "metadata_only"
+    },
+    {
+      "id": "swedish_ifiske_dryad",
+      "category": "scientific_publication",
+      "url": "https://datadryad.org/dataset/doi%3A10.5061/dryad.3ffbg79z0",
+      "doi": "10.5061/dryad.3ffbg79z0",
+      "adapter": "datacite",
+      "status": "filtered_dataset_excludes_zero_catch",
+      "rights": "metadata_only"
+    }
+  ]
+}

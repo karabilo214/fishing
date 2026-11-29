@@ -7,12 +7,13 @@ ADB     := $(if $(wildcard $(HOME)/Library/Android/sdk/platform-tools/adb),$(HOM
 # Flutter SDK: the copy in ./flutter if present, otherwise the one on PATH.
 FLUTTER := $(if $(wildcard flutter/bin/flutter),$(CURDIR)/flutter/bin/flutter,flutter)
 DART    := $(if $(wildcard flutter/bin/dart),$(CURDIR)/flutter/bin/dart,dart)
+RESEARCH_PYTHON ?= python3
 EXEC    := $(COMPOSE) exec app
 export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-aab mobile-run mobile-run-device mobile-emulator admin-npm admin-check
+.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-aab mobile-run mobile-run-device mobile-emulator admin-npm admin-check research-check
 
 help: ## Show available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -103,3 +104,8 @@ admin-check: ## Admin: everything CI runs (format, lint, types, tests, build)
 
 hooks: ## Install git hooks
 	git config core.hooksPath .githooks
+
+research-check: ## Research: lint, format and offline tests (install tools/bite_research/requirements-dev.txt first)
+	$(RESEARCH_PYTHON) -m ruff check tools/bite_research
+	$(RESEARCH_PYTHON) -m ruff format --check tools/bite_research
+	$(RESEARCH_PYTHON) -m unittest discover -s tools/bite_research/tests -v

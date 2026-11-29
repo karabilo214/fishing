@@ -37,3 +37,8 @@ tmp/
 
 # Flutter SDK, установленный локально в корень проекта
 /flutter/
+
+# Local research datasets and Python caches
+/research-data/
+__pycache__/
+.ruff_cache/
