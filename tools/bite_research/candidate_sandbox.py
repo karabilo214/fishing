@@ -243,13 +243,14 @@ def evaluate(rule, facts, gain, baseline=None):
         raw = None
     else:
         predictor = (
-            math.log(value / signal["reference"])
+            math.log(value) - math.log(signal["reference"])
             if signal["mode"] == "log_ratio"
             else value - signal["reference"]
         )
-        raw = signal["coefficient"] * predictor
+        predictor = number(predictor)
+        raw = number(signal["coefficient"] * predictor)
         endpoints = [
-            gain * max(-1, min(1, coefficient * predictor))
+            gain * max(-1, min(1, number(coefficient * predictor)))
             for coefficient in signal["coefficient_sensitivity_range"]
         ]
         low, high = min(endpoints), max(endpoints)

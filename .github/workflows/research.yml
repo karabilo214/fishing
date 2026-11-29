@@ -6,11 +6,13 @@ on:
     paths:
       - 'tools/bite_research/**'
       - 'backend/tests/Fixtures/bite-conditions.json'
+      - 'backend/tests/Fixtures/bite-research-signals.json'
       - '.github/workflows/research.yml'
   pull_request:
     paths:
       - 'tools/bite_research/**'
       - 'backend/tests/Fixtures/bite-conditions.json'
+      - 'backend/tests/Fixtures/bite-research-signals.json'
       - '.github/workflows/research.yml'
 
 permissions:
