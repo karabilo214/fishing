@@ -153,9 +153,10 @@ def number(value):
     return value
 
 
-def evaluate(rule, facts, gain, baseline):
-    gain, baseline = number(gain), number(baseline)
-    if not 0 < gain <= 100 or not 0 <= baseline <= 100:
+def evaluate(rule, facts, gain, baseline=None):
+    gain = number(gain)
+    baseline = number(baseline) if baseline is not None else None
+    if not 0 < gain <= 100 or (baseline is not None and not 0 <= baseline <= 100):
         raise ValueError("Invalid explicit gain or baseline")
     missing = []
     mismatches = []
@@ -217,7 +218,9 @@ def evaluate(rule, facts, gain, baseline):
         "status": "applicable_in_sandbox",
         "raw_signal": raw,
         "delta_interval": [low, high],
-        "preview_interval": [max(0, min(100, baseline + v)) for v in (low, high)],
+        "preview_interval": [max(0, min(100, baseline + v)) for v in (low, high)]
+        if baseline is not None
+        else None,
     }
 
 

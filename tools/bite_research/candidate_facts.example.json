@@ -1,0 +1,10 @@
+{
+  "example_only": true,
+  "species_id": "43f63685-68c0-5df2-9a77-e56d42d82765",
+  "country": "FI",
+  "water_type": "freshwater_lake",
+  "method": "survey_angling",
+  "evidence_context": "fi-pike-density-study",
+  "calendar_month": 6,
+  "density_per_m2": null
+}
