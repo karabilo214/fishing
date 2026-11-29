@@ -28,9 +28,11 @@ from pathlib import Path
 
 if __package__:
     from .batch import run_fishbase_batch
+    from .bulk import TABLES, collect_bulk
     from .extractor import extract_claims
     from .knowledge import compile_reviewed, distill, write_json
     from .merge_species import build_catalog
+    from .packed import run_packed
     from .species import (
         collect_col_base,
         collect_fishbase,
@@ -40,9 +42,11 @@ if __package__:
     )
 else:
     from batch import run_fishbase_batch
+    from bulk import TABLES, collect_bulk
     from extractor import extract_claims
     from knowledge import compile_reviewed, distill, write_json
     from merge_species import build_catalog
+    from packed import run_packed
     from species import (
         collect_col_base,
         collect_fishbase,
@@ -982,6 +986,27 @@ def main(argv=None):
     )
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("sources")
+    packed = sub.add_parser("packed-fishbase")
+    packed.add_argument("--catalog", required=True)
+    packed.add_argument("--snapshot", required=True)
+    packed.add_argument("--limit", type=int, default=1000)
+    packed.add_argument("--offset", type=int, default=0)
+    packed.add_argument("--batch-size", type=int, default=10)
+    packed.add_argument("--max-chars", type=int, default=12000)
+    packed.add_argument("--execute", action="store_true")
+    packed.add_argument("--max-calls", type=int, default=1)
+    packed.add_argument("--max-total-tokens", type=int, default=40000)
+    packed.add_argument("--report", required=True)
+    packed.add_argument("--stop-file", required=True)
+    packed.add_argument("--model", default="gpt-6.2-sol")
+    packed.add_argument("--cli-timeout", type=int, default=180)
+    packed.add_argument("--permission-reference", required=True)
+    bulk = sub.add_parser("bulk-fishbase")
+    bulk.add_argument("--catalog", required=True)
+    bulk.add_argument("--snapshot", required=True)
+    bulk.add_argument("--table", choices=list(TABLES), action="append")
+    bulk.add_argument("--permission-reference", required=True)
+    bulk.add_argument("--report", required=True)
     batch = sub.add_parser("batch-fishbase-claims")
     batch.add_argument("--catalog", required=True)
     batch.add_argument("--snapshot", required=True)
@@ -1067,7 +1092,15 @@ def main(argv=None):
     export = sub.add_parser("export")
     export.add_argument(
         "--kind",
-        choices=["observation", "finding", "publication", "dataset", "claim", "species"],
+        choices=[
+            "observation",
+            "finding",
+            "publication",
+            "dataset",
+            "claim",
+            "species",
+            "biological_fact",
+        ],
         required=True,
     )
     export.add_argument("--output", required=True)
@@ -1120,7 +1153,26 @@ def main(argv=None):
                 args.query.extend(queries)
             if not 1 <= args.limit <= 100:
                 raise ValueError("Result limit must be between 1 and 100")
-        if args.command == "batch-fishbase-claims":
+        if args.command == "packed-fishbase":
+            report = run_packed(store, Http(), args, validate_claim)
+            count = {
+                key: report[key]
+                for key in (
+                    "status",
+                    "selected",
+                    "reused",
+                    "pending",
+                    "planned_calls",
+                    "token_usage",
+                )
+            }
+        elif args.command == "bulk-fishbase":
+            if Path(args.report).resolve() in {store.path, Path(args.catalog).resolve()}:
+                raise ValueError("Bulk report must not overwrite a database")
+            report = collect_bulk(store, Http(), args)
+            write_json(args.report, report, store.path)
+            count = report
+        elif args.command == "batch-fishbase-claims":
             count = run_fishbase_batch(store, Http(), args, validate_claim)
         elif args.command == "merge-species":
             if args.report and Path(args.report).resolve() in {

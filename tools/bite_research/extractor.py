@@ -280,12 +280,14 @@ class ResponsesClient:
 class CodexClient:
     """Run a fresh, ephemeral CLI extraction without project files or inherited secrets."""
 
-    def __init__(self, model="", timeout=180, runner=None):
+    def __init__(self, model="", timeout=180, runner=None, prompt=None, schema=None):
         if not 1 <= timeout <= 1800:
             raise ValueError("AI CLI timeout must be between 1 and 1800 seconds")
         self.model = model
         self.timeout = timeout
         self.runner = runner or subprocess.run
+        self.prompt = prompt if prompt is not None else PROMPT
+        self.schema = schema if schema is not None else output_schema()
 
     def complete(self, text, max_output_tokens):
         executable = shutil.which("codex")
@@ -302,7 +304,7 @@ class CodexClient:
             schema = root / "schema.json"
             output = root / "result.json"
             events = root / "events.jsonl"
-            schema.write_text(json.dumps(output_schema()))
+            schema.write_text(json.dumps(self.schema))
             command = [
                 executable,
                 "exec",
@@ -344,7 +346,7 @@ class CodexClient:
                 with events.open("w") as event_stream:
                     result = self.runner(
                         command,
-                        input=PROMPT + "\nSOURCE TEXT:\n" + text,
+                        input=self.prompt + "\nSOURCE TEXT:\n" + text,
                         text=True,
                         stdout=event_stream,
                         stderr=subprocess.DEVNULL,

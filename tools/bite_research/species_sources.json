@@ -6,7 +6,7 @@
       "url": "https://www.fishbase.se/",
       "adapter": "versioned_parquet",
       "snapshot": "26.06",
-      "coverage": "global species table: environment and selected biological fields; not all FishBase tables",
+      "coverage": "global species table plus nine structured biological tables; remaining tables and unit normalization pending",
       "access": "available",
       "release": "project owner confirmed FishTactix permission on 2026-11-29; merge retains authorization and attribution, no general relicensing",
       "documentation": "https://github.com/ropensci/rfishbase/blob/master/R/fb_tbl.R",
