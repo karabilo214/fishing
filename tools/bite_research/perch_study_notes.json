@@ -1,0 +1,33 @@
+{
+  "format": "fishtactix.study-notes/v1",
+  "scientific_name": "Perca fluviatilis",
+  "species_id": "c6a7af30-b042-55a1-9e26-ab81a244a4a2",
+  "notes": [
+    {
+      "id": "heermann2013-autumn-food-limitation",
+      "study_doi": "10.1111/fme.12000",
+      "source_url": "https://research.slu.se/en/publications/explaining-recreational-angling-catch-rates-of-eurasian-perch-per/",
+      "source_locator": "Abstract, final two sentences",
+      "checked_at": "2026-11-29",
+      "review_depth": "primary_institution_abstract",
+      "supporting_quote": "which in turn facilitated high catch rates and female-biased exploitation in autumn.",
+      "factor": "season_and_food_availability",
+      "outcome": "angling_catch_rate",
+      "direction": "increase",
+      "scope": {
+        "country": "DE",
+        "design": "21-lake diary study 2006/2007 and gravel-pit experimental fishery 2008",
+        "season_label": "autumn",
+        "biological_context": "food limitation linked to seasonal prey availability"
+      },
+      "limitations": [
+        "Season alone does not establish the same food limitation at another lake.",
+        "Abstract does not justify numerical index weights or exact calendar cutoffs.",
+        "Angler experience, bait, lake conditions and retained-catch reporting can confound transfer."
+      ],
+      "status": "contextual_candidate",
+      "index_delta": null,
+      "eligible_for_index": false
+    }
+  ]
+}
