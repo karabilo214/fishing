@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Admin\AdminServiceProvider;
 use App\Modules\Auth\AuthServiceProvider;
+use App\Modules\Recommendation\RecommendationServiceProvider;
 use App\Modules\User\UserServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Shared\Infrastructure\SharedServiceProvider;
@@ -16,4 +17,5 @@ return [
     AuthServiceProvider::class,
     UserServiceProvider::class,
     AdminServiceProvider::class,
+    RecommendationServiceProvider::class,
 ];
