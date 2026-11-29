@@ -1,0 +1,12 @@
+[
+  {"scientific_name":"Scardinius erythrophthalmus","label_ru":"Краснопёрка"},
+  {"scientific_name":"Rutilus rutilus","label_ru":"Плотва"},
+  {"scientific_name":"Carassius carassius","label_ru":"Карась обыкновенный"},
+  {"scientific_name":"Cyprinus carpio","label_ru":"Карп"},
+  {"scientific_name":"Abramis brama","label_ru":"Лещ"},
+  {"scientific_name":"Perca fluviatilis","label_ru":"Окунь речной"},
+  {"scientific_name":"Esox lucius","label_ru":"Щука обыкновенная"},
+  {"scientific_name":"Sander lucioperca","label_ru":"Судак обыкновенный"},
+  {"scientific_name":"Tinca tinca","label_ru":"Линь"},
+  {"scientific_name":"Silurus glanis","label_ru":"Сом обыкновенный"}
+]

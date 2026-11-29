@@ -34,6 +34,7 @@ if __package__:
     from .knowledge import compile_reviewed, distill, write_json
     from .merge_species import build_catalog
     from .packed import run_packed
+    from .pilot import generate_pilot
     from .species import (
         collect_col_base,
         collect_fishbase,
@@ -49,6 +50,7 @@ else:
     from knowledge import compile_reviewed, distill, write_json
     from merge_species import build_catalog
     from packed import run_packed
+    from pilot import generate_pilot
     from species import (
         collect_col_base,
         collect_fishbase,
@@ -988,6 +990,11 @@ def main(argv=None):
     )
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("sources")
+    pilot = sub.add_parser("pilot-cards")
+    pilot.add_argument("--catalog", required=True)
+    pilot.add_argument("--audit", required=True)
+    pilot.add_argument("--output-dir", required=True)
+    pilot.add_argument("--pilot-file")
     audit = sub.add_parser("audit-biology")
     audit.add_argument("--snapshot", required=True)
     audit.add_argument("--output", required=True)
@@ -1106,6 +1113,7 @@ def main(argv=None):
             "claim",
             "species",
             "biological_fact",
+            "pilot_note",
         ],
         required=True,
     )
@@ -1159,7 +1167,9 @@ def main(argv=None):
                 args.query.extend(queries)
             if not 1 <= args.limit <= 100:
                 raise ValueError("Result limit must be between 1 and 100")
-        if args.command == "audit-biology":
+        if args.command == "pilot-cards":
+            count = generate_pilot(store, args)
+        elif args.command == "audit-biology":
             report = audit_biology(store, Http(), args)
             write_json(args.report, report, store.path)
             count = {
