@@ -1,7 +1,20 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+val signingPropertiesFile = rootProject.file("key.properties")
+val signingProperties = Properties()
+if (signingPropertiesFile.exists()) {
+    signingPropertiesFile.inputStream().use { signingProperties.load(it) }
+    for (key in listOf("storeFile", "storePassword", "keyAlias", "keyPassword")) {
+        require(!signingProperties.getProperty(key).isNullOrBlank()) {
+            "Missing $key in android/key.properties"
+        }
+    }
 }
 
 android {
@@ -30,11 +43,21 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (signingPropertiesFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(signingProperties.getProperty("storeFile"))
+                storePassword = signingProperties.getProperty("storePassword")
+                keyAlias = signingProperties.getProperty("keyAlias")
+                keyPassword = signingProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Release signing (upload key) is configured with the Play Console setup (roadmap 1.8.2).
-            // Until then local release builds are signed with the debug key and are not publishable.
-            signingConfig = signingConfigs.getByName("debug")
+            // CI builds an unsigned bundle; publishing requires a private upload key.
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 }

@@ -155,7 +155,7 @@
 
 ### 1.8 CI/CD и эксплуатация (§34)
 - [x] 1.8.1 CI на GitHub Actions (backend, mobile, admin, сканирование секретов): линт, статанализ и тесты для всех трёх приложений. PostGIS — настоящий PostgreSQL (§33)
-- [~] 1.8.2 Staging развёрнут на сервере (отдельный compose-проект, сеть `fishtactix-edge`, образы production, деплой `deploy.sh`). Опубликован через Caddy BW (`api-staging`/`admin-staging.fishtactix.com`, TLS Let's Encrypt); почта через почтовый сервер BW (SPF, DKIM, DMARC проходят). автодеплой из CI после зелёных проверок (ключ с forced command). Осталось: сборка AAB
+- [x] 1.8.2 Staging развёрнут на сервере (отдельный compose-проект, сеть `fishtactix-edge`, образы production, деплой `deploy.sh`). Опубликован через Caddy BW (`api-staging`/`admin-staging.fishtactix.com`, TLS Let's Encrypt); почта через почтовый сервер BW (SPF, DKIM, DMARC проходят). Автодеплой из CI после зелёных проверок (ключ с forced command). Release AAB для staging: `make mobile-aab`, CI сохраняет артефакт на 14 дней; локальная сборка проверена 29.11.2026. Без upload key AAB не подписан, настройка подписи описана в `docs/DEPLOYMENT.md`; подготовка к публикации Google Play — 10.8
 - [x] 1.8.3 Трекинг ошибок (Sentry: backend, mobile, админка; без персональных данных) и централизованные JSON-логи с `request_id`
 - [x] 1.8.4 Аудит сервера Business Watchdog (итоги в `docs/DEPLOYMENT.md`): CPU, RAM, диск, сеть, нагрузка, что уже установлено. План изоляции: отдельные БД, роли, секреты, очереди, лимиты, контейнеры (§25)
 

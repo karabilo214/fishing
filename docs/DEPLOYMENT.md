@@ -40,12 +40,27 @@ make help    # список команд
 GitHub Actions (`.github/workflows/`):
 
 - `backend.yml` — Pint (стиль), Larastan на уровне max (статанализ), Pest (архитектурные, unit и feature тесты) на PostgreSQL + PostGIS и Redis. Запускается при изменениях в `backend/`.
-- `mobile.yml` — формат, анализ, тесты, проверка сгенерированного кода, сборка debug APK.
+- `mobile.yml` — формат, анализ, тесты, проверка сгенерированного кода, сборка debug APK и release AAB для staging. AAB сохраняется в артефактах запуска на 14 дней.
 - `admin.yml` — формат, линтеры (oxlint, ESLint), проверка типов (vue-tsc), тесты (Vitest), сборка.
 - `security.yml` — поиск секретов в истории git (gitleaks) на каждый push и PR.
 - `dependabot.yml` — еженедельные обновления зависимостей Composer, GitHub Actions и Docker-образов.
 
 Git-хук `pre-commit` (ставится `make hooks`) проверяет формат изменённых PHP-, Dart- и TS/Vue-файлов до коммита.
+
+### Android App Bundle
+
+`make mobile-aab` собирает release AAB с `mobile/config/staging.json`. Результат:
+`mobile/build/app/outputs/bundle/release/app-release.aab`.
+В GitHub Actions это артефакт `fishtactix-staging-unsigned-<SHA>`.
+
+Без `mobile/android/key.properties` bundle **не подписан**: он проверяет сборку release, но не готов к загрузке в Google Play. Debug-ключ для release не используется.
+
+Для подписания скопировать `mobile/android/key.properties.example` в `mobile/android/key.properties` и заполнить четыре поля. `storeFile` — абсолютный путь к upload keystore либо путь относительно `mobile/android/`. Файл настроек и keystore исключены из Git; пустые обязательные поля останавливают сборку. Сам ключ создаётся и сохраняется отдельно при подготовке Google Play (10.8), в CI пока не передаётся.
+
+Для production после настройки адреса API:
+`cd mobile && ../flutter/bin/flutter build appbundle --release --dart-define-from-file=config/prod.json`.
+Параметр `--dart-define=SENTRY_DSN=...` передаётся отдельно из секретов окружения.
+Для Google Sign-In требуется Android OAuth-клиент с отпечатком сертификата подписи установленного приложения; при Play App Signing это сертификат Google Play, а не upload key.
 
 ## Staging
 

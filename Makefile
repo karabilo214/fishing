@@ -12,7 +12,7 @@ export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-run mobile-run-device mobile-emulator admin-npm admin-check
+.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-aab mobile-run mobile-run-device mobile-emulator admin-npm admin-check
 
 help: ## Show available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -80,6 +80,9 @@ mobile-check: ## Mobile: everything CI runs (format, analysis, tests)
 	cd mobile && $(DART) format --output=none --set-exit-if-changed lib test
 	cd mobile && $(FLUTTER) analyze
 	cd mobile && $(FLUTTER) test
+
+mobile-aab: ## Mobile: release AAB for staging (unsigned without android/key.properties)
+	cd mobile && $(FLUTTER) build appbundle --release --dart-define-from-file=config/staging.json
 
 mobile-emulator: ## Mobile: start the Android emulator (AVD, default FishTactix_API_31)
 	$(EMULATOR) -avd $(AVD) -no-boot-anim >/dev/null 2>&1 &

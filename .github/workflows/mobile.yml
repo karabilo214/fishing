@@ -61,3 +61,14 @@ jobs:
 
       - name: Android debug build
         run: flutter build apk --debug --dart-define-from-file=config/dev.json
+
+      - name: Android release bundle (unsigned, staging)
+        run: flutter build appbundle --release --dart-define-from-file=config/staging.json
+
+      - name: Upload staging bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: fishtactix-staging-unsigned-${{ github.sha }}
+          path: mobile/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14

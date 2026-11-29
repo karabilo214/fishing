@@ -1,0 +1,6 @@
+# Copy to key.properties (ignored by Git). Never commit passwords or the keystore.
+# storeFile is absolute or relative to mobile/android/.
+storeFile=
+storePassword=
+keyAlias=
+keyPassword=
