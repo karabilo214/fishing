@@ -43,7 +43,10 @@ from .japan_scope_batch2 import REVIEW as JAPAN_SCOPE_BATCH2_REVIEW
 from .japan_scope_batch2 import review_batch as review_japan_scope_batch2
 from .japan_scope_batch3 import REVIEW as JAPAN_SCOPE_BATCH3_REVIEW
 from .japan_scope_batch3 import review_batch as review_japan_scope_batch3
+from .japan_scope_batch4 import REVIEW as JAPAN_SCOPE_BATCH4_REVIEW
+from .japan_scope_batch4 import review_batch as review_japan_scope_batch4
 from .japan_waterbody_anchors import validate as validate_japan_anchors
+from .kishinami_targets import load_batch as load_kishinami_targets
 from .lure_trials import load_batch as load_lure_trials
 from .marukyu_competitions import load_batch as load_marukyu_pilot
 from .nies_fish import load_batch as load_nies_fish
@@ -1025,6 +1028,24 @@ def main(argv=None):
         if annotation["report_id"] in scope_by_id:
             raise ValueError("Japanese third scope batch overlaps prior review")
         scope_by_id[annotation["report_id"]] = annotation
+    scope_batch4_records, japan_scope_batch4_audit = review_japan_scope_batch4(
+        japan_root,
+        json.loads(JAPAN_SCOPE_BATCH4_REVIEW.read_text()),
+        {
+            "reports": scope_records
+            + scope_batch2_records
+            + scope_batch3_records
+            + json.loads(JAPAN_SCOPE_BATCH3_REVIEW.read_text()).get(
+                "supplemental_unmapped_target_reports", []
+            )
+        },
+        json.loads(JAPAN_CATALOGUE.read_text()),
+        json.loads(JAPAN_REVIEW.read_text()),
+    )
+    for annotation in scope_batch4_records:
+        if annotation["report_id"] in scope_by_id:
+            raise ValueError("Japanese fourth scope batch overlaps prior review")
+        scope_by_id[annotation["report_id"]] = annotation
     for row in japan_records:
         if row["unit_key"] in scope_by_id:
             row["context"]["scope_review"] = scope_by_id[row["unit_key"]]
@@ -1136,6 +1157,14 @@ def main(argv=None):
     inventory += [
         {**asset, "root": str(targets_root.relative_to(args.data))} for asset in targets_assets
     ]
+    kishinami_root = args.data / "plank-herb-new-20261130"
+    kishinami_records, kishinami_audit, kishinami_assets = load_kishinami_targets(
+        kishinami_root, unit
+    )
+    records += kishinami_records
+    inventory += [
+        {**asset, "root": str(kishinami_root.relative_to(args.data))} for asset in kishinami_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -1187,6 +1216,10 @@ def main(argv=None):
             "japan_scope": japan_scope_audit,
             "japan_scope_batch2": japan_scope_batch2_audit,
             "japan_scope_batch3": japan_scope_batch3_audit,
+            "japan_scope_batch4": japan_scope_batch4_audit,
+            "japan_scope_batch4_review_sha256": hashlib.sha256(
+                JAPAN_SCOPE_BATCH4_REVIEW.read_bytes()
+            ).hexdigest(),
             "japan_scope_batch3_review_sha256": hashlib.sha256(
                 JAPAN_SCOPE_BATCH3_REVIEW.read_bytes()
             ).hexdigest(),
@@ -1205,6 +1238,7 @@ def main(argv=None):
             ).hexdigest(),
             "marukyu_pilot": marukyu_audit,
             "ru_ua_target_reports": targets_audit,
+            "kishinami_target_reports": kishinami_audit,
             "ukraine_additional_review_sha256": hashlib.sha256(
                 (HERE / "ukraine_facts_batch2.json").read_bytes()
             ).hexdigest(),

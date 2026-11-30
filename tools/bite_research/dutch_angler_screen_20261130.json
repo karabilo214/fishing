@@ -1,0 +1,46 @@
+{
+  "reviewed_on": "2026-11-30",
+  "source_id": "dutch_angler_occurrence_screen",
+  "title": "Dutch angler fish catches 1994-2024",
+  "doi": "10.15468/4jkwnw",
+  "dataset_key": "3297cb0b-d149-464a-91f2-2359a1d37b6e",
+  "publisher_metadata_url": "https://api.gbif.org/v1/dataset/3297cb0b-d149-464a-91f2-2359a1d37b6e",
+  "licence": "CC BY-NC 4.0",
+  "product_export_allowed": false,
+  "available_occurrences_at_review": 208601,
+  "reviewed_sample_records": 20,
+  "sample_selection": "First 20 API results, not random; field coverage below applies only to this sample.",
+  "sample_field_availability": {
+    "eventID": 0,
+    "parentEventID": 0,
+    "samplingEffort": 0,
+    "samplingProtocol": 0,
+    "eventDate": 20,
+    "individualCount": 20,
+    "coordinateUncertaintyInMeters": 20,
+    "waterBody": 0
+  },
+  "observed_measurement_types": [
+    "Total length"
+  ],
+  "sample_statuses": [
+    "DETECTED"
+  ],
+  "interpretation": "Occurrence records of observations/catches, not complete fishing trips. No event identifier, effort or protocol in reviewed sample. Do not infer zeros or group records into outings from date and coordinates. Positive occurrence counts cannot establish fish population density.",
+  "independent_quota_added": 0,
+  "bulk_download_performed": false,
+  "assets": [
+    {
+      "path": "metadata.json",
+      "url": "https://api.gbif.org/v1/dataset/3297cb0b-d149-464a-91f2-2359a1d37b6e",
+      "bytes": 5073,
+      "sha256": "bf8507dd0136ce35e07929aef91c226e143c14e48084e7c7ad4d404f82a5b404"
+    },
+    {
+      "path": "occurrence-sample.json",
+      "url": "https://api.gbif.org/v1/occurrence/search?datasetKey=3297cb0b-d149-464a-91f2-2359a1d37b6e&limit=20",
+      "bytes": 97950,
+      "sha256": "9e87aad97eb1a73a33b25a742a642de04403ae60a77e483232f9032799e333c5"
+    }
+  ]
+}

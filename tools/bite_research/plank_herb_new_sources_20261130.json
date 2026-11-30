@@ -1,0 +1,270 @@
+{
+  "version": "0.1.0",
+  "reviewed_on": "2026-11-30",
+  "download_budget_bytes": 5000000,
+  "assets": [
+    {
+      "path": "kishinami-robots.html",
+      "url": "https://kishinami.jp/robots.txt",
+      "bytes": 163,
+      "sha256": "b1052312c08acee66a4ac6f701b7f8aafb7e114002f9f62dead8e088e3c55371",
+      "role": "source_context"
+    },
+    {
+      "path": "kishinami-home.html",
+      "url": "https://kishinami.jp/",
+      "bytes": 57892,
+      "sha256": "ba488a6321f090ac968885462ca79e32671cac4a34db92b202189b448ee7a20c",
+      "role": "source_context"
+    },
+    {
+      "path": "kishinami-privacy.html",
+      "url": "https://kishinami.jp/privacypolicy/",
+      "bytes": 39593,
+      "sha256": "ce065553ccac494f042e2332f9419424bc3eb3ecfe50fccb9253c0df9aa007c4",
+      "role": "source_terms"
+    },
+    {
+      "path": "kishinami-wakasagi-index.html",
+      "url": "https://kishinami.jp/resultcat/%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE%E9%87%A3%E3%82%8A/",
+      "bytes": 71724,
+      "sha256": "36fcd0b348a3d983adf96824c49bf073506c1c3be00d07b24a4f76dbad9c93be",
+      "role": "source_index"
+    },
+    {
+      "path": "kishinami-ayu-index.html",
+      "url": "https://kishinami.jp/resultfish/%E3%82%A2%E3%83%A6/",
+      "bytes": 71351,
+      "sha256": "5897a021f1aea7a652b9539b1f644f8a6efd082896455de0e143cd65fd000802",
+      "role": "source_index"
+    },
+    {
+      "path": "kishinami-result-14989.html",
+      "url": "https://kishinami.jp/result/result-14989/",
+      "bytes": 68939,
+      "sha256": "afbeddc8ebf59257f7bbdb92a9925fdb821a96bc062f0906b27a445dd83d5527",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14863.html",
+      "url": "https://kishinami.jp/result/result-14863/",
+      "bytes": 68947,
+      "sha256": "65b13af4b203728db48e1808e652354509b106385474b5a08ecb55c3c4c528f7",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14843.html",
+      "url": "https://kishinami.jp/result/result-14843/",
+      "bytes": 66454,
+      "sha256": "3c3edfef1671bb5e12fb7f6b186a5e41433eb79168490c4be91bedcfff431c88",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14835.html",
+      "url": "https://kishinami.jp/result/result-14835/",
+      "bytes": 70686,
+      "sha256": "2a214155cdc240aee067592c07fea00ead3165e61f56f154ecc64abc0566acc0",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-13314.html",
+      "url": "https://kishinami.jp/result/result-13314/",
+      "bytes": 69675,
+      "sha256": "79f9a96f8e2145f1d4680fdca13e96069b093133fe8be985d1335d11134b784b",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-13302.html",
+      "url": "https://kishinami.jp/result/result-13302/",
+      "bytes": 70047,
+      "sha256": "8a36f48f49b934d9b978b4912f7edab6774ee690d19c997dd889426da2160852",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-13279.html",
+      "url": "https://kishinami.jp/result/result-13279/",
+      "bytes": 68832,
+      "sha256": "dd619d70aa193fbd137a6f2d99932617b9a9677cfedfdc0b3bbd8f9ce2784cbc",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-13264.html",
+      "url": "https://kishinami.jp/result/result-13264/",
+      "bytes": 68406,
+      "sha256": "ef94c3e7dfb9b4cda31c6c6cacc9b59e7d79b58c1ce01e860f9dc018d7d1c7da",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-13252.html",
+      "url": "https://kishinami.jp/result/result-13252/",
+      "bytes": 68932,
+      "sha256": "04ca75eb8c1f9843e23ce5d07b2c685a66151b7caf48711fe941a3f65a4969dd",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-13244.html",
+      "url": "https://kishinami.jp/result/result-13244/",
+      "bytes": 69086,
+      "sha256": "72c4e358762e768df06ba1738ad8631e02a44093454f0a709d086dd0d4dc515c",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14639.html",
+      "url": "https://kishinami.jp/result/result-14639/",
+      "bytes": 67556,
+      "sha256": "05143072e12f0e5e7d54dda5d98c4970b638f51d7405fe31fab40b888e115e0c",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14616.html",
+      "url": "https://kishinami.jp/result/result-14616/",
+      "bytes": 68491,
+      "sha256": "1b5e95d0932385df540a74578a87e93352fbb2398b371b5e55322537d708b99c",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14582.html",
+      "url": "https://kishinami.jp/result/result-14582/",
+      "bytes": 67218,
+      "sha256": "efea5792fb692d6c4a3727d4ebd9961fee3101a7d1df4e40d08d041266d4ae3a",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14567.html",
+      "url": "https://kishinami.jp/result/result-14567/",
+      "bytes": 68890,
+      "sha256": "59a81e889134d54bda12bca63aeb4a6c2780e6be29da1d7dac620b8ef999ca62",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14566.html",
+      "url": "https://kishinami.jp/result/result-14566/",
+      "bytes": 67720,
+      "sha256": "16ce0ad97f28ff456f3a057a1e4308eb325ceff1c264987db3a4fb515ca4b34f",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14502.html",
+      "url": "https://kishinami.jp/result/result-14502/",
+      "bytes": 69084,
+      "sha256": "7b38bf90e3f818bcca561d0339494e5cd53474c4b2544eec75eb59500585aa85",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14471.html",
+      "url": "https://kishinami.jp/result/result-14471/",
+      "bytes": 69060,
+      "sha256": "1c6880bfed097532c5690264307db4f9cc99a5f0ecddf256b672eb671258a540",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14453.html",
+      "url": "https://kishinami.jp/result/result-14453/",
+      "bytes": 67558,
+      "sha256": "40fd5a2dee4a9ad5c1e833c1e127ed4752346efb3178b65b5d3a8138333ff1a7",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14443.html",
+      "url": "https://kishinami.jp/result/result-14443/",
+      "bytes": 68899,
+      "sha256": "2a4b832d36243309b6ca83ad16b3119c582eab7204a5701420e43244af383640",
+      "role": "primary_staff_report"
+    },
+    {
+      "path": "kishinami-result-14399.html",
+      "url": "https://kishinami.jp/result/result-14399/",
+      "bytes": 68059,
+      "sha256": "a83430585ae63d3ec6e82aba081bffe4cbd0b4441b1b417d63a49122ad1ef720",
+      "role": "primary_staff_report"
+    }
+  ],
+  "annotations": {
+    "path": "reviewed-facts.json",
+    "bytes": 15831,
+    "sha256": "97a0aaf0c570e2528106be4bddd444644fca5e8fbd387c0724bd654a0192fd5c",
+    "role": "private_manual_reviewed_facts"
+  },
+  "source": {
+    "id": "kishinami_target_reports",
+    "url": "https://kishinami.jp/",
+    "robots_asset": "kishinami-robots.html",
+    "terms_asset": "kishinami-privacy.html",
+    "robots_status": "public_result_paths_allowed_admin_disallowed",
+    "terms_status": "privacy_and_disclaimer_checked_no_explicit_factual_extraction_prohibition_located_copyright_reserved_no_open_data_licence",
+    "rights_status": "facts_only_research_quarantine_no_product_export",
+    "unit": "firsthand_staff_outing_report_personal_catch_distinguished_from_shared_boat_party",
+    "attribution": "アングラーズプラザ岸波 / Kishinami; per-report source URL and snapshot SHA retained",
+    "biases": [
+      "self_selected_staff_and_customer_reports",
+      "commercial_tackle_site",
+      "repeat_staff_and_waterbodies",
+      "some_tournament_and_territorial_capture_methods",
+      "clock_windows_are_not_verified_active_rod_hours"
+    ]
+  },
+  "target_profiles": {
+    "wakasagi": {
+      "source_labels": [
+        "ワカサギ"
+      ],
+      "taxon": "Hypomesus nipponensis",
+      "taxon_status": "reviewed_common_name_mapping_not_genetic_identification",
+      "group": "planktivores",
+      "profile_status": "conditional_habitat_and_stage",
+      "taxonomy_sources": [
+        "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=392&genusname=Hypomesus&speciesname=nipponensis"
+      ],
+      "diet_sources": [
+        "https://www.pref.fukushima.lg.jp/uploaded/attachment/328127.pdf",
+        "https://www.pref.fukushima.lg.jp/uploaded/life/245374_576811_misc.pdf"
+      ],
+      "caveat": "Zooplankton-feeding lake populations; bait intake does not establish natural diet or universal lunar effect."
+    },
+    "ayu": {
+      "source_labels": [
+        "アユ"
+      ],
+      "taxon": "Plecoglossus altivelis",
+      "taxon_status": "reviewed_common_name_mapping_subspecies_not_assigned",
+      "group": "herbivores",
+      "profile_status": "conditional_river_growth_stage",
+      "taxonomy_sources": [
+        "https://fishbase.se/summary/Plecoglossus_altivelis.html"
+      ],
+      "diet_sources": [
+        "https://www.fao.org/4/e7995e/e7995e10.htm",
+        "https://www.pref.fukushima.lg.jp/uploaded/life/245374_576811_misc.pdf"
+      ],
+      "caveat": "River growth-stage fish graze attached algae; larval/early juvenile diet differs. Lure and decoy captures can reflect territorial behaviour rather than feeding; must model gear and stage separately."
+    }
+  },
+  "reviewed_reports": 20,
+  "quota_added": 0,
+  "other_new_sources_checked": [
+    {
+      "id": "guam_shore_creel",
+      "url": "https://www.fisheries.noaa.gov/inport/item/5621",
+      "status": "not_acquired_confidential_owner_approval_and_NDA_required",
+      "finding": "Primary NOAA metadata explicitly lists sensitive data and no distributions; no request or bypass attempted."
+    },
+    {
+      "id": "hawaii_dar_roving_creel2024",
+      "url": "https://www.usgs.gov/publications/analysis-and-review-fishery-dependent-data-hawaiian-nearshore-noncommercial-fisheries",
+      "status": "primary_report_checked_raw_not_obtained",
+      "finding": "Only Maui interviews associate catch:186 interviews/310fishers/42species. Other island records include observed fishing activity, not caught-fish sessions; no raw download exposed on checked report landing page."
+    },
+    {
+      "id": "zimapan_tilapia_logs",
+      "url": "https://datadryad.org/dataset/doi%3A10.5061/dryad.gxd2547xg",
+      "status": "metadata_checked_not_acquired_for_angler_quota",
+      "finding": "Primary dataset describes7541commercial Tilapia fisher-day biomass log records, not verified angling sessions or person-hour effort; no fish/session count claimed."
+    }
+  ],
+  "notes": [
+    "Only HTML downloaded; no photographs, videos or linked PDF duplicates.",
+    "Private fact annotations contain no names, contacts, full prose or exact personal positions. Public coarse river/lake identities only.",
+    "Personal customer ranges and boat totals are retained as separate outcomes and are not divided into synthetic individual trips.",
+    "Ayu river profiles are relevant to Eurasian herbivores but cannot be transferred unchanged to grass carp."
+  ]
+}
