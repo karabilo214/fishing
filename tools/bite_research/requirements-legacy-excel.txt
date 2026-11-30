@@ -1,0 +1,2 @@
+# Optional reader for SHA-256-pinned legacy scientific XLS workbooks.
+xlrd==2.0.1

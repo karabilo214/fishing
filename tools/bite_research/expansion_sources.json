@@ -1,0 +1,1152 @@
+{
+  "version": "0.2.0",
+  "download_budget_bytes": 50000000,
+  "assets": [
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-001.html",
+      "url": "https://www.fishingsib.ru/tidings/",
+      "bytes": 268205,
+      "sha256": "5d56944490605dc1d51a648c1628fef43b1a335e7ef9de303d8000f69782a0de"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-002.html",
+      "url": "https://www.fishingsib.ru/tidings/page2/",
+      "bytes": 284076,
+      "sha256": "cf70efcf3535854984276ec435092948f921c94e1292f0b7db55e0c0edf68e51"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-003.html",
+      "url": "https://www.fishingsib.ru/tidings/page3/",
+      "bytes": 264591,
+      "sha256": "baee9515c72f007b2ed83768481c80cd4a8f56ccae84568eb165d98da0507018"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-004.html",
+      "url": "https://www.fishingsib.ru/tidings/page4/",
+      "bytes": 289866,
+      "sha256": "ec5504c2bb6e17e631c175885cbc74901a34b64d967735963b9268d77ba4ba85"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-005.html",
+      "url": "https://www.fishingsib.ru/tidings/page5/",
+      "bytes": 300888,
+      "sha256": "873bb8dc8768f5296fcc413bb25f973cb9ac5f267cd55f2545931ec202cb15a0"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-006.html",
+      "url": "https://www.fishingsib.ru/tidings/page6/",
+      "bytes": 269922,
+      "sha256": "71bcab236032d5e427a31f25489c71d163ea2c0929037c71956533198c08b67c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-007.html",
+      "url": "https://www.fishingsib.ru/tidings/page7/",
+      "bytes": 291563,
+      "sha256": "d590b4f07a6a2b9f1c4170ec3f16f07912edd91d1db903b56cc282db2de19fb6"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-008.html",
+      "url": "https://www.fishingsib.ru/tidings/page8/",
+      "bytes": 245005,
+      "sha256": "2f94cc17654ddda80e11b7da644737bb52889b4b4714e6b3b0b5b80ff827cbfd"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-009.html",
+      "url": "https://www.fishingsib.ru/tidings/page9/",
+      "bytes": 279130,
+      "sha256": "dda6d6162f84f9f6500a8a631b27ac262f7179a8fd3eaf26a81511265ea965fe"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-010.html",
+      "url": "https://www.fishingsib.ru/tidings/page10/",
+      "bytes": 287719,
+      "sha256": "e77e2d6462653c7e67fdff72c5d697f27b4609868033c5d2031e4f814ccaf13b"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-011.html",
+      "url": "https://www.fishingsib.ru/tidings/page11/",
+      "bytes": 291279,
+      "sha256": "0a70b33c7c21b4b29aac5ef388de5df314c348388f649c4386a04dfd24ede8b9"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-012.html",
+      "url": "https://www.fishingsib.ru/tidings/page12/",
+      "bytes": 324944,
+      "sha256": "ef676f5cfb88669bb9f7b059bb61f3d57819fd8161d23f7ea51defef3b108c46"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-013.html",
+      "url": "https://www.fishingsib.ru/tidings/page13/",
+      "bytes": 298978,
+      "sha256": "40b4391f301742cbd9ca3987c7cdac43d760b4d03d648b26e64eccccd3143723"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-014.html",
+      "url": "https://www.fishingsib.ru/tidings/page14/",
+      "bytes": 294513,
+      "sha256": "6c226df7547e773f76620a092d66c84615d255b9f26c9d69eef879a7a7d0eaec"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-015.html",
+      "url": "https://www.fishingsib.ru/tidings/page15/",
+      "bytes": 302762,
+      "sha256": "029eded1c04fb6ee8bedcd9dc4dccac2c985b4709eb1696473d378381e953248"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-016.html",
+      "url": "https://www.fishingsib.ru/tidings/page16/",
+      "bytes": 259160,
+      "sha256": "570c7df0cf864429acea1f2adccdc58fbffab7e704da390c9d83dadab7faed4f"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-017.html",
+      "url": "https://www.fishingsib.ru/tidings/page17/",
+      "bytes": 310174,
+      "sha256": "dd8a5c91e49ec8e38badcd76e34377a7970606569e2070f5ed965a94eb3adb61"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-018.html",
+      "url": "https://www.fishingsib.ru/tidings/page18/",
+      "bytes": 278730,
+      "sha256": "274363b34ff599ed6e5601f58049c6fb0387240206c17eba20c504afdcc3ec59"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-019.html",
+      "url": "https://www.fishingsib.ru/tidings/page19/",
+      "bytes": 264864,
+      "sha256": "f9c289a6ae1e63e2cd815586c8c9a2a1e5ae4f81d9d3863dbe1dcb78eda35987"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-020.html",
+      "url": "https://www.fishingsib.ru/tidings/page20/",
+      "bytes": 293723,
+      "sha256": "e336573ec75cd3125b5f97f3bc4c6c362bd006158969c62c27ef769413048e93"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-021.html",
+      "url": "https://www.fishingsib.ru/tidings/page21/",
+      "bytes": 274153,
+      "sha256": "a94a96baa06cc923fdd125348dd5ac5d89dd578186547ba77c6fcb4b11b65d24"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-022.html",
+      "url": "https://www.fishingsib.ru/tidings/page22/",
+      "bytes": 280649,
+      "sha256": "167ee33b3fec8c330d0e33fcdf8e924e5475d5bee4846b4c01ec880107ca0d1b"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-023.html",
+      "url": "https://www.fishingsib.ru/tidings/page23/",
+      "bytes": 302362,
+      "sha256": "538ebb24125257b815aa16cb5eae353697050e5ff4f2316c12aec21dc7346255"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-024.html",
+      "url": "https://www.fishingsib.ru/tidings/page24/",
+      "bytes": 283784,
+      "sha256": "1d8c03e5985c151a5c40042bee07cdbcc5bfa0ff3024ecbbb1d7cde9bc7520cd"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-025.html",
+      "url": "https://www.fishingsib.ru/tidings/page25/",
+      "bytes": 275597,
+      "sha256": "af4fb6cfa73fb6486f5a7b6c64b95309bbb40ce2b632a72c4eab470bd9de6af5"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-026.html",
+      "url": "https://www.fishingsib.ru/tidings/page26/",
+      "bytes": 278378,
+      "sha256": "c7a8004821275b798dff810c7770446cc9bca63b26880a7c18594340dde5ebf1"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-027.html",
+      "url": "https://www.fishingsib.ru/tidings/page27/",
+      "bytes": 302955,
+      "sha256": "810e39f37e6a94cc24c9525657b72ecdd4e35d2de7581e7b39ea27e0d3c4d276"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-028.html",
+      "url": "https://www.fishingsib.ru/tidings/page28/",
+      "bytes": 290846,
+      "sha256": "57699ab5cbbcacc469a75870a61fe12e2e8624a2677be84d1cc54b963f0db37a"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-029.html",
+      "url": "https://www.fishingsib.ru/tidings/page29/",
+      "bytes": 277093,
+      "sha256": "d0f6268d7680549046f27b6aa9f7748cbf02b8bacad3d6729333c88e62ef2fb1"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-030.html",
+      "url": "https://www.fishingsib.ru/tidings/page30/",
+      "bytes": 251489,
+      "sha256": "b07abbc674b3487fb2209fa5d96825fdc8dfef37b1c6552c94aae0c69420915a"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-031.html",
+      "url": "https://www.fishingsib.ru/tidings/page31/",
+      "bytes": 291653,
+      "sha256": "3f5f0fd6e1e5f8e11c9b0b6f24931a46c1a6902770b736e5d51f47523044e833"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-032.html",
+      "url": "https://www.fishingsib.ru/tidings/page32/",
+      "bytes": 284704,
+      "sha256": "802be2e4d9a805262c916d2e8c44a6c3aa9a0fa6a69d9a171769e740e1772b19"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-033.html",
+      "url": "https://www.fishingsib.ru/tidings/page33/",
+      "bytes": 288753,
+      "sha256": "35991f681a15f9bed3dee61d23cbee718aa6b6021dd1c52363c3b8e37e4dfe6c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-034.html",
+      "url": "https://www.fishingsib.ru/tidings/page34/",
+      "bytes": 271331,
+      "sha256": "b74e5a83a811db7183e383ad0f0bb72440ee99ed9c609ccb6d6213060b3b79e2"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-035.html",
+      "url": "https://www.fishingsib.ru/tidings/page35/",
+      "bytes": 293067,
+      "sha256": "678a75edb8913a1fd89ac97bf780ed4ff2e8c14cedbdf4e77413a466598113c0"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-036.html",
+      "url": "https://www.fishingsib.ru/tidings/page36/",
+      "bytes": 266297,
+      "sha256": "78c92b0e42e8cff23d2d629eaaf24324995cef840519a72611cc65d22e295f4a"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-037.html",
+      "url": "https://www.fishingsib.ru/tidings/page37/",
+      "bytes": 280654,
+      "sha256": "a978acd4c469960220757faf7b064bedb5f2faaf752e2a96674d8e5fa5ac1293"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-038.html",
+      "url": "https://www.fishingsib.ru/tidings/page38/",
+      "bytes": 281803,
+      "sha256": "cd5b46d133c186b84c33d2baf5dbb5b6dd9d79d54c4ecc81ce46fdf42db91f5c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-039.html",
+      "url": "https://www.fishingsib.ru/tidings/page39/",
+      "bytes": 268243,
+      "sha256": "7b44cd61db5383d8ffd587ad5a4f088ce3c44a58f2b2ac7b908f73af23a875dc"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-040.html",
+      "url": "https://www.fishingsib.ru/tidings/page40/",
+      "bytes": 242616,
+      "sha256": "0b52b1fe420a9ccee88f4baac795db140c1f2cd117c89534d428af7603a00e9c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-041.html",
+      "url": "https://www.fishingsib.ru/tidings/page41/",
+      "bytes": 245726,
+      "sha256": "d4e1844820327a8146622bb25b3f0b90ccb80ade07da8dc92c6e8f9e05cce2c2"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-042.html",
+      "url": "https://www.fishingsib.ru/tidings/page42/",
+      "bytes": 282349,
+      "sha256": "0aa8a01eb18ab96cd52f6a8cad29089985220f96a6d9289007f75b5bd568033e"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-043.html",
+      "url": "https://www.fishingsib.ru/tidings/page43/",
+      "bytes": 311060,
+      "sha256": "b8b09e42fccf3317e9cf341341a36cd752928633467fb4dda1d10d2149a253f3"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-044.html",
+      "url": "https://www.fishingsib.ru/tidings/page44/",
+      "bytes": 279411,
+      "sha256": "b209964eb2efde5811f23f1b890b4c0471bebec99579c8f6004c88523e880234"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-045.html",
+      "url": "https://www.fishingsib.ru/tidings/page45/",
+      "bytes": 299044,
+      "sha256": "676229c068b003cdafd6a24bfdcad9df128e2bbe03d7a7294e8bedb102ea9685"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-046.html",
+      "url": "https://www.fishingsib.ru/tidings/page46/",
+      "bytes": 314480,
+      "sha256": "df4a7a677ce79bf3693ffd97676b7b59976c47129a5e3cdf6e426bcbd2515c63"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-047.html",
+      "url": "https://www.fishingsib.ru/tidings/page47/",
+      "bytes": 284037,
+      "sha256": "c722deac879426ab1939a85faa3a7bf1651a096f1fd2d6e151fb04ffbbf99c50"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-048.html",
+      "url": "https://www.fishingsib.ru/tidings/page48/",
+      "bytes": 271688,
+      "sha256": "370e66336aa60a8bb08737d7d839aa9811d2bbac66c403cda9b5e3f482a496e7"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-049.html",
+      "url": "https://www.fishingsib.ru/tidings/page49/",
+      "bytes": 274445,
+      "sha256": "02a90164ddd4cf6f5b8494619f0be4fd30fca36f416df5a29f4c9c4543742c41"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-050.html",
+      "url": "https://www.fishingsib.ru/tidings/page50/",
+      "bytes": 283674,
+      "sha256": "10390d629af9b39047172f6a33c63bf89276942e99960c5b0991e884003c77c4"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-051.html",
+      "url": "https://www.fishingsib.ru/tidings/page51/",
+      "bytes": 294399,
+      "sha256": "f949cd8be764c22a13acbc3b0aa456da94ab309c9ba31fef69a585d7b59cdd44"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-052.html",
+      "url": "https://www.fishingsib.ru/tidings/page52/",
+      "bytes": 305794,
+      "sha256": "e4088d9b449404a8fe8f2fa42743286b46f43bbabcbaa4bcbe3e62fab6a42c00"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-053.html",
+      "url": "https://www.fishingsib.ru/tidings/page53/",
+      "bytes": 282154,
+      "sha256": "f2df599e3bfb0e80d1e14d51406a04446b93b5bbd4f16c6a43f2322702833407"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-054.html",
+      "url": "https://www.fishingsib.ru/tidings/page54/",
+      "bytes": 316395,
+      "sha256": "9f1f9c904856abc0beec41738d149ba0988ce1b9bd89ca2c2073251a8d241405"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-055.html",
+      "url": "https://www.fishingsib.ru/tidings/page55/",
+      "bytes": 309721,
+      "sha256": "eabe9869ca436308d8423de18d33adf6554219806f446e5a3e83929b1de3f1e8"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-056.html",
+      "url": "https://www.fishingsib.ru/tidings/page56/",
+      "bytes": 278210,
+      "sha256": "95056e3185dfc8fdb1be355918ed6e19f20b4eabe986418a0db2ff2af8b9b1c9"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-057.html",
+      "url": "https://www.fishingsib.ru/tidings/page57/",
+      "bytes": 270599,
+      "sha256": "5feee70edbe5d9a914a00f9dd6c34f57cf720d26b5a9f10cf520ad7624b02971"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-058.html",
+      "url": "https://www.fishingsib.ru/tidings/page58/",
+      "bytes": 278254,
+      "sha256": "d2be2d2e6ed4e6cec763ba45281c53b0d9c2d8157ef3dab12d09ef7103fd455d"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-059.html",
+      "url": "https://www.fishingsib.ru/tidings/page59/",
+      "bytes": 267973,
+      "sha256": "e0160ad7544ea3dd938c389749dd04fb4bced1523b5d19b3fe3a1ca59058e21a"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-060.html",
+      "url": "https://www.fishingsib.ru/tidings/page60/",
+      "bytes": 270820,
+      "sha256": "fb72302dbefb62dfa1e0f6620ed28934cb45e79a0adcc1d7734bd7080b40269c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-061.html",
+      "url": "https://www.fishingsib.ru/tidings/page61/",
+      "bytes": 260572,
+      "sha256": "11083c063b89dd40a87b68d693c367cbf4e3b555b5b1714d577088f2a56e6260"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-062.html",
+      "url": "https://www.fishingsib.ru/tidings/page62/",
+      "bytes": 291707,
+      "sha256": "aac64e57aa6d9953bb640d774eda3d2cba8a17f626395790f0fff0e8a3573a2f"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-063.html",
+      "url": "https://www.fishingsib.ru/tidings/page63/",
+      "bytes": 290966,
+      "sha256": "72ca7eaf293f78ae3fb45a4e7fab52b0911c93135554a98e6dab2be234315546"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-064.html",
+      "url": "https://www.fishingsib.ru/tidings/page64/",
+      "bytes": 287491,
+      "sha256": "3ceaeecae946d4fe71b1ebcfc9c870e3731bebd3fe45e9fcffac50cbc5eadbea"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-065.html",
+      "url": "https://www.fishingsib.ru/tidings/page65/",
+      "bytes": 304208,
+      "sha256": "779e21748bcb49a5c433c0243303769d05484636c18939ae56425119c3f8bf4c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-066.html",
+      "url": "https://www.fishingsib.ru/tidings/page66/",
+      "bytes": 295338,
+      "sha256": "d120d33767d8f3a50f567fdb6d3967c1d181ab8f9b93e450b8b5d60367563462"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-067.html",
+      "url": "https://www.fishingsib.ru/tidings/page67/",
+      "bytes": 255957,
+      "sha256": "987ac7a2980a6e4c39ba6a9c96118ddc1997287b678b1a79fcf75a26f3083b2e"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-068.html",
+      "url": "https://www.fishingsib.ru/tidings/page68/",
+      "bytes": 297422,
+      "sha256": "07801375d025fa92ab44071a3d7c4b0207f61ba2411f5edec6afdadd0cdb1e7f"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-069.html",
+      "url": "https://www.fishingsib.ru/tidings/page69/",
+      "bytes": 287476,
+      "sha256": "225fad0c51ae14741c77e844341a6fc1296500dd7a3b8dd0f3ab5550d095ae40"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-070.html",
+      "url": "https://www.fishingsib.ru/tidings/page70/",
+      "bytes": 277582,
+      "sha256": "ea8a3431e041325d443a20c736f26bbfbd1555210f356abe68582a13d5602544"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-071.html",
+      "url": "https://www.fishingsib.ru/tidings/page71/",
+      "bytes": 281977,
+      "sha256": "0870dbd361a69015d7f43fd31d264208de5d357a45771d9a12e16a0f58f3f087"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-072.html",
+      "url": "https://www.fishingsib.ru/tidings/page72/",
+      "bytes": 288794,
+      "sha256": "271f5441a120bbc64de31c602e94fedf864998df4238c53dd47ab9dc71f29b1a"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-073.html",
+      "url": "https://www.fishingsib.ru/tidings/page73/",
+      "bytes": 282773,
+      "sha256": "07bf59b47bbfa1c3e6bbf2ad7e62fb403cc15ca131ec8cda6d6bcdfa51a57f0f"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-074.html",
+      "url": "https://www.fishingsib.ru/tidings/page74/",
+      "bytes": 298941,
+      "sha256": "d99d1d4f50527a4e0d9d9fa924edcdcd79b69d8162c3977c8d1b8b7611adf8e8"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-075.html",
+      "url": "https://www.fishingsib.ru/tidings/page75/",
+      "bytes": 281869,
+      "sha256": "762bcd8100d405608e33af6a3752b3e80bc104e1e5fdb6fb2d3d296fb3a0d5e8"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-076.html",
+      "url": "https://www.fishingsib.ru/tidings/page76/",
+      "bytes": 266458,
+      "sha256": "21c7428dc20433e44a8a686e625dce4143b18cce687cae531f06f747be702b27"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-077.html",
+      "url": "https://www.fishingsib.ru/tidings/page77/",
+      "bytes": 275643,
+      "sha256": "285239bd464cf6f089b5431e442d1af94ef591406c498c4fb355bd7fa747ec6b"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-078.html",
+      "url": "https://www.fishingsib.ru/tidings/page78/",
+      "bytes": 256502,
+      "sha256": "62af28c287b2ac8f0654825c5c8424c96c51b2dfb409a3a8612ef550ba992716"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-079.html",
+      "url": "https://www.fishingsib.ru/tidings/page79/",
+      "bytes": 273446,
+      "sha256": "1ccda612eec6a4a431993f18526a784aea01028e2ab74503041aa59a4724749f"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-080.html",
+      "url": "https://www.fishingsib.ru/tidings/page80/",
+      "bytes": 305719,
+      "sha256": "a1d4693044ccce5e056f1aaa0a7c3e8290960af53f0544cd4c0791f26b9be069"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-081.html",
+      "url": "https://www.fishingsib.ru/tidings/page81/",
+      "bytes": 270313,
+      "sha256": "849771564591877ae711cb6709211a536a590f8e507cf14a650c5ae3a3e62127"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-082.html",
+      "url": "https://www.fishingsib.ru/tidings/page82/",
+      "bytes": 274800,
+      "sha256": "df4a140eded7ecef6f4ad5202f30e6021e2c8e7e42b0ba68a2c317f45924d7d5"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-083.html",
+      "url": "https://www.fishingsib.ru/tidings/page83/",
+      "bytes": 275501,
+      "sha256": "97d815beaa2db2262f98f4bd83ac9b0b508de5d6437277fd672fb3e23cec90e3"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-084.html",
+      "url": "https://www.fishingsib.ru/tidings/page84/",
+      "bytes": 247546,
+      "sha256": "12fdf96c6e9e6486954216f4f60cf8ccee91e1fc9a23e80fd0116bb01b26777a"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-085.html",
+      "url": "https://www.fishingsib.ru/tidings/page85/",
+      "bytes": 255212,
+      "sha256": "83d086dbc2e85c0a8435c50b9342f7b45330e0f05b1fc1b4f3e2740ddfe5fd6e"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-086.html",
+      "url": "https://www.fishingsib.ru/tidings/page86/",
+      "bytes": 255803,
+      "sha256": "042f476b09e53dec3ae1a863b2adfeff36e67461f27931fed9cc14d9b3654b29"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-087.html",
+      "url": "https://www.fishingsib.ru/tidings/page87/",
+      "bytes": 275600,
+      "sha256": "c5ead8916771a069fb05741b7bc44465233d16bed4953f443da90dc8cb3520b6"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-088.html",
+      "url": "https://www.fishingsib.ru/tidings/page88/",
+      "bytes": 279631,
+      "sha256": "db89fc14351a7e35bc26f80c8f5f4b62d02d0efa5b3471f313ca588effd0b5b4"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-089.html",
+      "url": "https://www.fishingsib.ru/tidings/page89/",
+      "bytes": 247958,
+      "sha256": "e7c90f67503c030d2cb45cbe96591b36fc4ceef2944ff6ea5f584b958aeeeadf"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-090.html",
+      "url": "https://www.fishingsib.ru/tidings/page90/",
+      "bytes": 245598,
+      "sha256": "a603ed0a510289bd44f661faaa62a4ec4de05d950cffeebdae58ce70d8e0f2a6"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-091.html",
+      "url": "https://www.fishingsib.ru/tidings/page91/",
+      "bytes": 270019,
+      "sha256": "cd47ba104e79204ce08c7ad25744b10f21a396352fd972ad2a630e08f8eef70c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-092.html",
+      "url": "https://www.fishingsib.ru/tidings/page92/",
+      "bytes": 284186,
+      "sha256": "d2fac6a250e924cd3f376930d7c204c2f51322ebd7b1d9d43d56bdfbcc403a52"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-093.html",
+      "url": "https://www.fishingsib.ru/tidings/page93/",
+      "bytes": 286830,
+      "sha256": "4f20ed0b6b1bc0da543f7b65cf361b4df8a958b579e68dfc99a1b61ce4177a2c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-094.html",
+      "url": "https://www.fishingsib.ru/tidings/page94/",
+      "bytes": 272150,
+      "sha256": "1e206fa4d56c6d7c43a518b08887937224857dc5d97ae286bf0fdc591fb89138"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-095.html",
+      "url": "https://www.fishingsib.ru/tidings/page95/",
+      "bytes": 286633,
+      "sha256": "72d04906a0fa19e805f20f89a5f7f1500bf6a4b9b0bc6a8d3997dd403b16ed93"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-096.html",
+      "url": "https://www.fishingsib.ru/tidings/page96/",
+      "bytes": 280839,
+      "sha256": "9926e47c3aa1ad7d4d17755a38e263dad92762eee0f2c1a8ce24c0ad93bb98d7"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-097.html",
+      "url": "https://www.fishingsib.ru/tidings/page97/",
+      "bytes": 265423,
+      "sha256": "85538e93e1e16ecaa93c0794e44bc63c987ae4c765c799195ae79cec1d52259c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-098.html",
+      "url": "https://www.fishingsib.ru/tidings/page98/",
+      "bytes": 288879,
+      "sha256": "0638a0e0acba949b59418451423ea3c304b3c82b6d163caefedeecea38519e0d"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-099.html",
+      "url": "https://www.fishingsib.ru/tidings/page99/",
+      "bytes": 308321,
+      "sha256": "01612aa95420b365019f03955ea0c1193f783a5dfce1b8fa1811a336fc233db6"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-100.html",
+      "url": "https://www.fishingsib.ru/tidings/page100/",
+      "bytes": 258962,
+      "sha256": "0de13f567ca7261996646db086b794a5b93a125d59e3cc56aa7c9a125e9a4b64"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-101.html",
+      "url": "https://www.fishingsib.ru/tidings/page101/",
+      "bytes": 304782,
+      "sha256": "f9006dc5131a14ed350b79678ae37e5a62add81a4eab72291054a6f7f23a4d66"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-102.html",
+      "url": "https://www.fishingsib.ru/tidings/page102/",
+      "bytes": 296451,
+      "sha256": "9829d90468b8e0f844937105d957d8adba0f0a21a9007a45da660c06116390a0"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-103.html",
+      "url": "https://www.fishingsib.ru/tidings/page103/",
+      "bytes": 296946,
+      "sha256": "fc56dcb059f416774d4deb2de4f93cdcfc5c8578f7593372b76ed7e4507e11bf"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-104.html",
+      "url": "https://www.fishingsib.ru/tidings/page104/",
+      "bytes": 266528,
+      "sha256": "732dd006a883411e9ec2b2da016bb70c77050ca85d5807f808ac39a9e2064b01"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-105.html",
+      "url": "https://www.fishingsib.ru/tidings/page105/",
+      "bytes": 286615,
+      "sha256": "12ed31965af8c9f16690d1ba8195681c56bf1872ef3c50f82d0f01c1600294d8"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-106.html",
+      "url": "https://www.fishingsib.ru/tidings/page106/",
+      "bytes": 242214,
+      "sha256": "af800c79603ffc460b6f04d943c03ed765543dd1ec3c26bc51dea2137e1d47ee"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-107.html",
+      "url": "https://www.fishingsib.ru/tidings/page107/",
+      "bytes": 254169,
+      "sha256": "c6498fd987051cd023d421a8b85e70ad5b6dd25c30dafd079641dab4c7e25cfe"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-108.html",
+      "url": "https://www.fishingsib.ru/tidings/page108/",
+      "bytes": 278297,
+      "sha256": "cb6e16f869ad047398af53c58504f3a19039490cd5734327c50b7ace5c9cbf9c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-109.html",
+      "url": "https://www.fishingsib.ru/tidings/page109/",
+      "bytes": 294142,
+      "sha256": "1004a652b6d2484146f0cb893e335ee4eefb3fa45c744316f565beba68b1c200"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-110.html",
+      "url": "https://www.fishingsib.ru/tidings/page110/",
+      "bytes": 286207,
+      "sha256": "30942497a3e796b65bf7853da85c47fe4a69c9058d218d659af45f58c92b6702"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-111.html",
+      "url": "https://www.fishingsib.ru/tidings/page111/",
+      "bytes": 295647,
+      "sha256": "35cc0f870c78e634102e4b375bcfed72ac878fb7e0575c7974b182c0ff7b7018"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-112.html",
+      "url": "https://www.fishingsib.ru/tidings/page112/",
+      "bytes": 272561,
+      "sha256": "0c2dc9587e19b7b6bce688385ee8faac10a77a64341e5d9d9c5234225d17ab17"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-113.html",
+      "url": "https://www.fishingsib.ru/tidings/page113/",
+      "bytes": 304865,
+      "sha256": "379db57ff8730054edbb7d97e9b92b255d3f35e14717178131834a08b329c9bb"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-114.html",
+      "url": "https://www.fishingsib.ru/tidings/page114/",
+      "bytes": 270832,
+      "sha256": "e6ef2808922cc92c93b7b8184ac307fef1877882ee55bed6dfb26ed33921adb4"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-115.html",
+      "url": "https://www.fishingsib.ru/tidings/page115/",
+      "bytes": 291425,
+      "sha256": "89533fa2a0069c7af563f8e009927598f87fb1419806c4e57aa4eec84417bb59"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-116.html",
+      "url": "https://www.fishingsib.ru/tidings/page116/",
+      "bytes": 308315,
+      "sha256": "4c85eeb3e006997777cd0a07d2151580409a55d64599e7bec4a60680d6f9a23c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-117.html",
+      "url": "https://www.fishingsib.ru/tidings/page117/",
+      "bytes": 276564,
+      "sha256": "548e6c1ebe0f89076f19e67a31a29ee5420dab9739d563e7a0d6d43f51b9f762"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-118.html",
+      "url": "https://www.fishingsib.ru/tidings/page118/",
+      "bytes": 246449,
+      "sha256": "1b29750c66a8758464f1a51abe6a9166fc98b9cbc1367cbcfcb89e6ecd0c1d18"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-119.html",
+      "url": "https://www.fishingsib.ru/tidings/page119/",
+      "bytes": 279806,
+      "sha256": "0172765ff597a23ea6032197750d88a7a70fa81bd62c312648c17919d991a6df"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-120.html",
+      "url": "https://www.fishingsib.ru/tidings/page120/",
+      "bytes": 298570,
+      "sha256": "225ebbe52034bb7ffd3800c3ca6d89640404d37439bcf122a43ccec643274ca5"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-121.html",
+      "url": "https://www.fishingsib.ru/tidings/page121/",
+      "bytes": 280708,
+      "sha256": "c5dd2ca3030ff6c14646efa8d5ccf6cf0f1ac7ad8df7f598c3cd5e4d5f95c2a8"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-122.html",
+      "url": "https://www.fishingsib.ru/tidings/page122/",
+      "bytes": 277376,
+      "sha256": "2229a597ca053d888e981cbbe91408eddc11c09b020954241393eaf4caadf9b5"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-123.html",
+      "url": "https://www.fishingsib.ru/tidings/page123/",
+      "bytes": 307328,
+      "sha256": "4663a067f6f426cb74f42c4152ec86b273d9023a55e1ba40c9deb2f5db966fc0"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-124.html",
+      "url": "https://www.fishingsib.ru/tidings/page124/",
+      "bytes": 285014,
+      "sha256": "7c24524f1916b28ab851bf5668ccd971c5ffc2293dfc18fc6493f5a987ab9da4"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-125.html",
+      "url": "https://www.fishingsib.ru/tidings/page125/",
+      "bytes": 289740,
+      "sha256": "830d864ba54f142f8b419ff43bfac4c00b5cc01da3a9f5ce98bf5f23650df535"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-126.html",
+      "url": "https://www.fishingsib.ru/tidings/page126/",
+      "bytes": 288476,
+      "sha256": "afc763d7837b3e8e1d4a42caf7a8b075b754541f5bacab03920408d4008751d4"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-127.html",
+      "url": "https://www.fishingsib.ru/tidings/page127/",
+      "bytes": 274754,
+      "sha256": "d61ccd0dcf7f8b36aa58dff536ce83ab36d2c60e664c5f5e3690886176a60031"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-128.html",
+      "url": "https://www.fishingsib.ru/tidings/page128/",
+      "bytes": 257707,
+      "sha256": "5da20e0e19359629816177bb52c01f29f2fb52ed8933ffc17e997b83dfceaa30"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-129.html",
+      "url": "https://www.fishingsib.ru/tidings/page129/",
+      "bytes": 263113,
+      "sha256": "a8add88837d4aae784f3e8efc0bf43cdba0bde9d56b846217545e3c0a3e016d5"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-130.html",
+      "url": "https://www.fishingsib.ru/tidings/page130/",
+      "bytes": 281907,
+      "sha256": "f146ff7b9d658b1425c73ddbfda78d1383fefba134a27416391acff8440f66a9"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-131.html",
+      "url": "https://www.fishingsib.ru/tidings/page131/",
+      "bytes": 265476,
+      "sha256": "8627fce8943ee1092a286bc571c9e60301c3f48eb21fed8c3791596c9cbb733e"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-132.html",
+      "url": "https://www.fishingsib.ru/tidings/page132/",
+      "bytes": 294760,
+      "sha256": "22f8a841759ad993681d512512e5ee3e23c8ea01c87f1ab9048acb6e3083c711"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-133.html",
+      "url": "https://www.fishingsib.ru/tidings/page133/",
+      "bytes": 273000,
+      "sha256": "88a8fda0f73607e344e17b410e9db7ad1e0cf7a0fef0b1ff2145060ba2f47c23"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-134.html",
+      "url": "https://www.fishingsib.ru/tidings/page134/",
+      "bytes": 275810,
+      "sha256": "a1881e09b0b70082bae4d459b6cab3712eb028ab25c9133f0bf9e3d0cd60c352"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-135.html",
+      "url": "https://www.fishingsib.ru/tidings/page135/",
+      "bytes": 301323,
+      "sha256": "9020fb5cbb5034b3be4fb90dc492a114d99373bea57839e572cf0d1bb8957a40"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-136.html",
+      "url": "https://www.fishingsib.ru/tidings/page136/",
+      "bytes": 288594,
+      "sha256": "c621b85a4f6e9dad1c96558a0e713399a495fc0a1470007f5630568dbb54a4c8"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-137.html",
+      "url": "https://www.fishingsib.ru/tidings/page137/",
+      "bytes": 261146,
+      "sha256": "cb9e95aeb3be700abc33ca2383a3719154aa876d71d7a8e8b5ebd6f1356236fe"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-138.html",
+      "url": "https://www.fishingsib.ru/tidings/page138/",
+      "bytes": 294390,
+      "sha256": "e6f4ae626b8b4cadd8ea553ec28a3056ee830bae5386ff15446384364def8464"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-139.html",
+      "url": "https://www.fishingsib.ru/tidings/page139/",
+      "bytes": 288611,
+      "sha256": "29b9bfc478a28199a99c35abf0cf35fd7dd33262729bd4b3a166deae37d86a96"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-140.html",
+      "url": "https://www.fishingsib.ru/tidings/page140/",
+      "bytes": 289864,
+      "sha256": "9a62a09d0c3244b62558f46f62f962a50d112b9b584c585c8bced1e7564f726a"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-141.html",
+      "url": "https://www.fishingsib.ru/tidings/page141/",
+      "bytes": 313029,
+      "sha256": "559c799d1f49aada2ca154ccbc88757caeae2f4746a144498a38e1962690654f"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-142.html",
+      "url": "https://www.fishingsib.ru/tidings/page142/",
+      "bytes": 283639,
+      "sha256": "5af694fee50efaf4443218361c55ab78a416c8ee3d88c0399c15880b6d8dd02b"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-143.html",
+      "url": "https://www.fishingsib.ru/tidings/page143/",
+      "bytes": 309184,
+      "sha256": "ab0232228a996b6815baa6a0d7ef26445e9db846c377c6a49e958f1dc722b80a"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-144.html",
+      "url": "https://www.fishingsib.ru/tidings/page144/",
+      "bytes": 272392,
+      "sha256": "c94ac3af176b49311350ad2214266f1c4ddfcfaaced525af8c2d573bffc93f54"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-145.html",
+      "url": "https://www.fishingsib.ru/tidings/page145/",
+      "bytes": 280910,
+      "sha256": "803f07d9adb8b7ea04f3940cc63048371aaebd24357a877adb3677f78676c3be"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-146.html",
+      "url": "https://www.fishingsib.ru/tidings/page146/",
+      "bytes": 290027,
+      "sha256": "90f8bc83ac0f8df1c30430dd5db55f6aa6835f59e2bbcfe68cb527c6f0e4c251"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-147.html",
+      "url": "https://www.fishingsib.ru/tidings/page147/",
+      "bytes": 274756,
+      "sha256": "e1707be2b5f2ea0683f2750f2528659e89bfe06c90855835d240ed473e2ccac6"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-148.html",
+      "url": "https://www.fishingsib.ru/tidings/page148/",
+      "bytes": 294906,
+      "sha256": "029e81d4ca6e5d6c74f83f7db69176b1223adfc573078e652fa67310ec25163c"
+    },
+    {
+      "source": "fishingsib2026",
+      "path": "fishingsib/page-149.html",
+      "url": "https://www.fishingsib.ru/tidings/page149/",
+      "bytes": 279014,
+      "sha256": "58ea5140aa98a4ee5c8036a95073249d5c8e380bc137ea7af14e5ff03d540879"
+    },
+    {
+      "source": "alos2015",
+      "path": "alos2015-data.xls",
+      "url": "https://zenodo.org/api/records/4984817/files/Alos%20et%20al%202015%20data.xls/content",
+      "bytes": 53760,
+      "sha256": "a848d818857f64190480abc8ad7dbb1c0bccfa0a7e753a1199df1cefce3f8b43"
+    },
+    {
+      "source": "ct_occurrences2021",
+      "path": "ct-occurrences.csv",
+      "url": "https://zenodo.org/api/records/5532551/files/CTFishReportOccurrencesData.csv/content",
+      "bytes": 2799608,
+      "sha256": "f01be3453ec2694a1b2ccfda9465bf49299987a31d345bd84077002f033b4a95"
+    },
+    {
+      "source": "ct_occurrences2021",
+      "path": "ct-README.txt",
+      "url": "https://zenodo.org/api/records/5532551/files/CTFishReportOccurrencesReadme.txt/content",
+      "bytes": 3634,
+      "sha256": "8d15c68b05ef443bca2ed0fea7c378741cab3eda3444827141b115fb7c7b0b69"
+    },
+    {
+      "source": "ua_dnipro2020",
+      "path": "ua-dnipro2020.pdf",
+      "url": "https://dspace.dsau.dp.ua/server/api/core/bitstreams/80722f18-ab24-4c09-8522-d9d1128617ad/content",
+      "bytes": 1171669,
+      "sha256": "0905b39b8524cea90eb56ce06f35c9339c456ec176408665392fa71784da02ff"
+    }
+  ],
+  "sources": [
+    {
+      "id": "fishingsib2026",
+      "url": "https://www.fishingsib.ru/tidings/",
+      "language": "ru",
+      "license": null,
+      "terms_url": "https://www.fishingsib.ru/rules/",
+      "robots_url": "https://www.fishingsib.ru/robots.txt",
+      "role": "self_reported_candidates_with_explicit_missingness",
+      "attribution": "Fishingsib.ru; each candidate retains the canonical report URL. No author profiles, photographs or comments collected into the corpus."
+    },
+    {
+      "id": "alos2015",
+      "url": "https://zenodo.org/records/4984817",
+      "doi": "10.5061/dryad.3b17f",
+      "license": "CC0-1.0",
+      "role": "censored_bait_ingestion_trials_not_trip_cpue"
+    },
+    {
+      "id": "ct_occurrences2021",
+      "url": "https://zenodo.org/records/5532551",
+      "license": "CC-BY-4.0",
+      "attribution": "Hedreen R and Grace S. 2021, CT Fish Report Occurrences, doi:10.5281/zenodo.5532551",
+      "role": "positive_occurrences_not_sessions_or_counts"
+    },
+    {
+      "id": "ua_dnipro2020",
+      "url": "https://dspace.dsau.dp.ua/server/api/core/bitstreams/80722f18-ab24-4c09-8522-d9d1128617ad/content",
+      "language": "uk",
+      "license": null,
+      "role": "downloaded_thesis_methods_and_aggregate_context_no_raw_trip_journal"
+    }
+  ],
+  "queue": [
+    {
+      "id": "cefas21673",
+      "url": "https://data.cefas.co.uk/view/21673",
+      "metadata_api": "https://data-api.cefas.co.uk/api/holdings/21673",
+      "finding": "Public API metadata inspected with Accept application/json. All 14 recordsets are raised/modelled estimates or README/economic outputs; raw diary sessions are not present in this holding. The paper reports over 48000 sessions, not imported here.",
+      "paper": "https://doi.org/10.1111/faf.70101"
+    },
+    {
+      "id": "fr_samarch_diaries",
+      "url": "https://www.observatoire-poissons-migrateurs-bretagne.fr/les-donnees-poissons-migrateurs/1593-synthese-des-analyses-des-carnets-de-peche-entre-1995-et-2018-pecheurs-de-salmonides-migrateurs-en-bretagne-et-en-normandie-occidentale",
+      "finding": "Official summary page reports over 500 diaries for 1995-2018; linked synthesis returned 404. No raw trip data obtained."
+    },
+    {
+      "id": "fishing_report_ru",
+      "url": "https://fishing-report.ru/",
+      "finding": "Social-media aggregator mixes historic narratives with current predicted bite/weather; report date and inferred location need original-source validation. Current forecast excluded; no outcome data imported."
+    },
+    {
+      "id": "rf4_stat",
+      "url": "https://www.rf4-stat.ru/posts/",
+      "finding": "Explicitly a fishing-video-game dataset. Excluded from real fishing observations."
+    }
+  ],
+  "harvest": {
+    "requested_listing_pages": 150,
+    "downloaded_listing_pages": 149,
+    "next_listing_page": 150,
+    "stop_reason": "TLS handshake timeouts while requesting the next page; cached snapshots retained, no access-control bypass."
+  },
+  "taxonomy_exclusions": [
+    {
+      "scientific_name": "Callinectes sapidus",
+      "kind": "crustacean",
+      "source": "https://www.fisheries.noaa.gov/species/blue-crab"
+    },
+    {
+      "scientific_name": "Doryteuthis pealeii",
+      "kind": "cephalopod",
+      "source": "https://www.fisheries.noaa.gov/species/longfin-squid"
+    }
+  ]
+}
