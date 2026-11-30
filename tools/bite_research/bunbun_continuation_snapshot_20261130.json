@@ -1,0 +1,852 @@
+{
+  "format": "bunbun-continuation-candidate-snapshot-v1",
+  "reviewed_on": "2026-11-30",
+  "source_id": "bunbun_targets",
+  "job_id": "bunbun-continuation-20261130-job1",
+  "collector": "tools/bite_research/bunbun_continuation.py",
+  "collector_sha256": "8ba5953105ad5178d5f4b109e6c2242579ff4d30955ef3ad28ca8bc80be31ebe",
+  "status": "bounded_job_complete_candidates_require_personal_target_protocol_review",
+  "rights_status": "private_facts_only_research_quarantine_no_open_data_license",
+  "product_export": false,
+  "quota_added": 0,
+  "bounds": {
+    "max_new_html": 100,
+    "max_new_bytes": 10000000,
+    "sequential_delay_seconds": 1.0,
+    "max_single_response_bytes": 400000,
+    "network_scope": "Only literal 144 previously listed report URLs; no new discovery/pagination/app/API/media."
+  },
+  "policy": {
+    "basis": "Verified same-day previously reviewed cache; no new permissions or fresh policy download claimed.",
+    "interpretation": "Website-only factual research. App terms explicitly apply to downloaded app users; no app access. Website privacy and public robots checked. Visible terms identical to reviewed pilot; differing raw HTML SHA is retained and never presented as an unchanged raw snapshot. No open-data licence; private quarantine, no product export.",
+    "verified_policy": {
+      "/robots.txt": {
+        "raw_sha256": "da4d8a6afd304b702e9bea66bcf9f0113fc0e03bbbf74187a0d75fb2f0472b9f",
+        "visible_sha256": "2a6525eee7bf6eaa1841781c713398b42449a86711118c6f5592a49e1fd77c7a",
+        "same_reviewed_policy_text": true
+      },
+      "/privacy/": {
+        "raw_sha256": "814f890f22a4d2ad4ab4d4b96ab627b16aecde19fc3e33993a0e149886d07c0c",
+        "visible_sha256": "79ee48f098ffcbe305fc3b96232a900ce475d9d0ddfbce3c49f1747fe3a03573",
+        "same_reviewed_policy_text": true
+      },
+      "/terms_of_use/": {
+        "raw_sha256": "e3adc9d16d06f349cdc8573008fa0a4a0f0a445a3ec0d1517add4a3711fe6a61",
+        "visible_sha256": "52623519e927c0534e32440e7fa3d8fe6f6774a8f499250d835d3059649b6d36",
+        "same_reviewed_policy_text": true
+      }
+    }
+  },
+  "lineage": {
+    "input_plan": "tools/bite_research/bunbun_continuation_plan_20261130.json",
+    "input_plan_sha256": "e1be1981325e6ab7331f385b57066749be1c19d82bf69bbd3600cf8b3e71edac",
+    "ancestor_pins": [
+      {
+        "path": "tools/bite_research/bunbun_candidate_snapshot_20261130.json",
+        "sha256": "dca1791054a9a774f43581494a1ea932df7e849f6fac8424413e557d152eabc3"
+      },
+      {
+        "path": "research-data/bunbun-expansion-20261130/collector-state.json",
+        "sha256": "51c958ea3a0b30a672e37f298cbfa1173448cbb82eea6ada31197aa91dbdb84a"
+      },
+      {
+        "path": "research-data/bunbun-expansion-20261130/candidate-cards.json",
+        "sha256": "4dad597350462d99d214d12d87037999f059bd98645e8359c9024a74f596e1f4"
+      },
+      {
+        "path": "tools/bite_research/retailer_target_pilot_20261130.json",
+        "sha256": "cffe7aae6e09e8d6ae523430a82d0875dbbc7c7477b96af124c367f73670291d"
+      },
+      {
+        "path": "tools/bite_research/bunbun_collector.py",
+        "sha256": "80e0d3287ea6df8f35597863577f7d74efa7edf2756f50ef7a3b058591ba2005"
+      },
+      {
+        "path": "tools/bite_research/bunbun_targets.py",
+        "sha256": "c7e28222ebe8e855b48aab275d5304f0586f27366b3dd540ff17fdeb248f9567"
+      }
+    ],
+    "continuation_plan": "research-data/bunbun-continuation-20261130-job1/continuation-plan.json",
+    "continuation_plan_sha256": "2dd2f36576d89ac9bb05acb5a0e168c28224d55c8baf1c1c2db542dcdf0eee55",
+    "ancestors_read_only": true,
+    "no_prior_url_downloads": true,
+    "old_counters_unchanged": true
+  },
+  "collection_audit": {
+    "new_html": 100,
+    "new_bytes": 4336273,
+    "candidate_cards": 100,
+    "by_category": {
+      "herabuna": 25,
+      "wakasagi": 25,
+      "ayu": 25,
+      "common_carp": 25
+    },
+    "quantity_time_cooccurrences": 19,
+    "halted": "Authorized HTML/byte limit reached",
+    "failures": {},
+    "ancestor_pins_unchanged": true,
+    "quota_added": 0,
+    "product_export": false
+  },
+  "coverage": {
+    "parsed_fishing_dates": 100,
+    "quantity_component_cards": 74,
+    "mass_component_cards": 4,
+    "literal_clock_expression_cards": 0,
+    "duration_expression_cards": 26,
+    "quantity_time_by_category": {
+      "wakasagi": 4,
+      "herabuna": 5,
+      "common_carp": 4,
+      "ayu": 6
+    },
+    "source_common_fish_label_cards": 100,
+    "method_label_cards": 67,
+    "outcome_shapes": {
+      "single_component_personal_scope_unreviewed": 57,
+      "quantity_unresolved": 26,
+      "mixed_or_group_components": 17
+    },
+    "ambiguous_structured_cards": 0,
+    "possible_numeric_zero_components": 1,
+    "remaining_known_urls": 44,
+    "remaining_by_category": {
+      "herabuna": 8,
+      "wakasagi": 5,
+      "ayu": 13,
+      "common_carp": 18
+    },
+    "cumulative_candidate_views": 184,
+    "known_queue_urls": 228,
+    "known_queue_cached_urls": 184,
+    "all_cached_primary_report_urls": 185,
+    "independent_session_quota_added": 0
+  },
+  "verified_offline_resume": true,
+  "readonly_api": "tools.bite_research.bunbun_continuation.load_job_cache(Path(job_root)) -> (candidate_cards,audit,own_assets)",
+  "source_assets": [
+    {
+      "path": "3d9a9293b5832aba2c6ec7db6b33336ab55b6bf6268d170df05aba441558cdae.html",
+      "url": "https://bunbun-fishing.com/fishing/7430/",
+      "bytes": 38215,
+      "sha256": "5128b59ac286adaaf1076d8b37e89d91f522f101a866fecbec086edbc04f6220",
+      "role": "report"
+    },
+    {
+      "path": "d6aa6b574bfaf4db301af23f4146c7b1ae5a9357d3ae5c1f7a42ed5ea439e148.html",
+      "url": "https://bunbun-fishing.com/fishing/122177/",
+      "bytes": 47611,
+      "sha256": "a445f1da3289cb3e6dd82ed23489937a9e1c896b0d7936e7be2804833e9f5c20",
+      "role": "report"
+    },
+    {
+      "path": "6b9eb32199de7c966a10edcbced43ee9bc526119cdb3fc3cda8bed1f6f78c5ae.html",
+      "url": "https://bunbun-fishing.com/fishing/4168/",
+      "bytes": 44104,
+      "sha256": "e9421060c0d9fab8f69c15cc1d05369ca09bf30ba0f24e8ae581ee9de572db5b",
+      "role": "report"
+    },
+    {
+      "path": "f80381bbde1e65336247648566add0336dd1ef157a6428b166da7ffeafeb7c30.html",
+      "url": "https://bunbun-fishing.com/fishing/6074/",
+      "bytes": 42331,
+      "sha256": "306053c26c2afd4f3ca66f648d1905e48f8f33d85bf1049cfdd12e8f635386c5",
+      "role": "report"
+    },
+    {
+      "path": "17b3f9bb64119e9abf01c859b3ad032da0512e2e0152505de9923509ea98dbb1.html",
+      "url": "https://bunbun-fishing.com/fishing/217605/",
+      "bytes": 40701,
+      "sha256": "43a01fa6279a9c513e9619a2c6b0c3a33f68100cf2ec615dd91d7ae12b41ac28",
+      "role": "report"
+    },
+    {
+      "path": "32efb19ca2d0c35dcec8b9af487455bf7634709ad4704362e9a26d6edca3792e.html",
+      "url": "https://bunbun-fishing.com/fishing/119276/",
+      "bytes": 47106,
+      "sha256": "149387d2db85d9d84f5330b9c2985d3d19c13b2d4518ab95736d8f307e504079",
+      "role": "report"
+    },
+    {
+      "path": "7806ec8841a5031afdc0a6ed12ff573f7e6368e3533aec27bcfaf39aeb9c7b88.html",
+      "url": "https://bunbun-fishing.com/fishing/2681/",
+      "bytes": 42591,
+      "sha256": "6f9123c266044e356392dd2202ec1a3ceb1280e9fa7ab3239573ff0e6160ff32",
+      "role": "report"
+    },
+    {
+      "path": "d756e99d476df9633eec1dfb7d6f59f7a31d456372fab937f7130194c0cffc5f.html",
+      "url": "https://bunbun-fishing.com/fishing/6063/",
+      "bytes": 42406,
+      "sha256": "8f11a868e2c4733622ff852cd7a9fa9579fcb5e415341d971b1fe8efe7d56d4c",
+      "role": "report"
+    },
+    {
+      "path": "a2884be2b379d0ae92d30c65d7e8495d5fcfab35a3f99261eb39c484c438f3ae.html",
+      "url": "https://bunbun-fishing.com/fishing/216213/",
+      "bytes": 39797,
+      "sha256": "9538d47a282af0cf434fb9e383f7d8dc587fa3fb60a3d348e5d73d4153f96506",
+      "role": "report"
+    },
+    {
+      "path": "f5f77d5e1bdd03e01e326610e355aea05608f3d11e96e921a928ef2a5575dfe1.html",
+      "url": "https://bunbun-fishing.com/fishing/118684/",
+      "bytes": 54847,
+      "sha256": "a8aa04aa6b2e0721a0fb348b9f2d375f142b8054093caa3620d490da340e829c",
+      "role": "report"
+    },
+    {
+      "path": "27760f434fc1b42622eec947d59abcc85d0e0a1b9f11ff73678e94e5f0cb0e22.html",
+      "url": "https://bunbun-fishing.com/fishing/4161/",
+      "bytes": 40300,
+      "sha256": "07490371d8a5afa74f0a50f75d08d3aa5480719df887171130907853bf2b0b59",
+      "role": "report"
+    },
+    {
+      "path": "7439bdbe21a7491c11dc1815843a5a4815c84282ba0cb20dc2a421be6ca048ed.html",
+      "url": "https://bunbun-fishing.com/fishing/4310/",
+      "bytes": 40961,
+      "sha256": "ae9a78e703fe2ce413707b26ccc0c88ac396f931ab0b451e85f4cb7745159685",
+      "role": "report"
+    },
+    {
+      "path": "b5b4958ed7418328c4fbed8f39003cf34cb5c9529c9ff51c6a41dc54d26928da.html",
+      "url": "https://bunbun-fishing.com/fishing/215217/",
+      "bytes": 40133,
+      "sha256": "74159f8a63c84e852fe9139baff9019fcfdfadbbe46e0a1ca1146e04225c0f3d",
+      "role": "report"
+    },
+    {
+      "path": "ea1ce93f396426941a2c1b2c4352aa025d2b1852472c336db9f12d3b9b098bba.html",
+      "url": "https://bunbun-fishing.com/fishing/118172/",
+      "bytes": 52409,
+      "sha256": "28d8621ce46224d6e938f9221db989ce3e2133686b5038f77db0517525c7a7ad",
+      "role": "report"
+    },
+    {
+      "path": "ce84bb2f85b3cc56b6d49f4133a662b7b2e719c69acea7c325c8aeb56c145b2d.html",
+      "url": "https://bunbun-fishing.com/fishing/4220/",
+      "bytes": 41007,
+      "sha256": "7f9c21554a6ce7245b8a6e7ff0a39c4908c05fdb3282476e793578a900de443b",
+      "role": "report"
+    },
+    {
+      "path": "b2a0275d002bcbf43b5992c82d145a7039f9742050d3bd191da34aab4ccd91d2.html",
+      "url": "https://bunbun-fishing.com/fishing/4537/",
+      "bytes": 40563,
+      "sha256": "1d1b69eedadfda0548bebc8092d751f5cf97d11fb5282ea5b5f70bc060ed495d",
+      "role": "report"
+    },
+    {
+      "path": "ce77322e2ae718de4704347548f4181741cf60ef15b673c0d233da939163872d.html",
+      "url": "https://bunbun-fishing.com/fishing/215154/",
+      "bytes": 40586,
+      "sha256": "d9a48223345913a008b87adbeadcb200bfe562260a58a0e18882ebc8f543724c",
+      "role": "report"
+    },
+    {
+      "path": "aa617a8f5b77024897fee16a24e33a019a91844403e29ef9301b4af57cd651b8.html",
+      "url": "https://bunbun-fishing.com/fishing/118123/",
+      "bytes": 45401,
+      "sha256": "87e0a93eb21212b0304bf07cd0eece5a23039a8dce51667ef3357b8509a0313d",
+      "role": "report"
+    },
+    {
+      "path": "3bf3ab54fba3646aa3d030aa75dcbb7d3fc891ddf7da37401d20b2b552311b94.html",
+      "url": "https://bunbun-fishing.com/fishing/4273/",
+      "bytes": 41127,
+      "sha256": "7d4b12bd72063e67ffa4b787f8219dfd10934c574640155d86dd987ccbe833db",
+      "role": "report"
+    },
+    {
+      "path": "20e7af2e5a212215e13123efae57fc4985ceb293bc3b462aef66a7b6302cca6e.html",
+      "url": "https://bunbun-fishing.com/fishing/4599/",
+      "bytes": 39970,
+      "sha256": "5a47dee8d10bb26153dcd694c1bb99921a9d692ce7fbbf4ac3cadfc74a9a9e0e",
+      "role": "report"
+    },
+    {
+      "path": "7a56ce493b42b42a48f47282dcf3583a46b0236815c44a183635c0bc9b68b84c.html",
+      "url": "https://bunbun-fishing.com/fishing/215148/",
+      "bytes": 40709,
+      "sha256": "f3b6578252d66b2d2eb21051858f86a2513bacd417cd08e41a88831ca98792f2",
+      "role": "report"
+    },
+    {
+      "path": "efbd8e9db120eeb81260402136d1a353f522e6e39c97aae30012b32bfd7161b0.html",
+      "url": "https://bunbun-fishing.com/fishing/117840/",
+      "bytes": 54185,
+      "sha256": "856ad16ac0dcb97d4641d9054f141c30e2c1790ff9f16135b037df136c1add66",
+      "role": "report"
+    },
+    {
+      "path": "81a33d64c51e754498c91e72189f86e1bda4f7c86377930f82da289345cdfe44.html",
+      "url": "https://bunbun-fishing.com/fishing/2951/",
+      "bytes": 39240,
+      "sha256": "d122efc216add601af4680cf9d594e0a8f7aa2f691c9a4e434604353b11d82ba",
+      "role": "report"
+    },
+    {
+      "path": "ae16b8bc49dcf2a1b441457926b53ac25638a8d394e71bfec2783b2b5ca934e8.html",
+      "url": "https://bunbun-fishing.com/fishing/3579/",
+      "bytes": 41809,
+      "sha256": "a667999febd603f02d7d28a8a5f81417e253e8aaa2b715c38ac3c288e7a8db2a",
+      "role": "report"
+    },
+    {
+      "path": "054987883ae525842d03983a2ef995495bbd0f8f9503064183d6e670f120f0f0.html",
+      "url": "https://bunbun-fishing.com/fishing/214931/",
+      "bytes": 40200,
+      "sha256": "e51acef54ba26ecd44cac23882f0eb7a34abf2fbf8138c469131776416db5d63",
+      "role": "report"
+    },
+    {
+      "path": "27f3eb63b132d382c18a39ff71d499fa7e232af8bf0a69894f23cab8f298d991.html",
+      "url": "https://bunbun-fishing.com/fishing/117806/",
+      "bytes": 52229,
+      "sha256": "4e74d7da26e8f56919c0dd6219dcdbe0198009ef4de80971f9ae701148b0cd7c",
+      "role": "report"
+    },
+    {
+      "path": "2a0ac036422ace769fb30e0b4199646d72044f5416277d18c282fdf9f07e26c6.html",
+      "url": "https://bunbun-fishing.com/fishing/217984/",
+      "bytes": 40738,
+      "sha256": "1612fe717e715c68a9afa5c377ae254286742c3791cead67ee4631716de63119",
+      "role": "report"
+    },
+    {
+      "path": "23fdc1c9eb18df68f0181aa31887545c8b9a20444a752d2957d4e7198b2475cb.html",
+      "url": "https://bunbun-fishing.com/fishing/4637/",
+      "bytes": 39262,
+      "sha256": "32c3724d0200b44ccab2577b5fb67eb3b6bd91af9c9670995bb8bdc89e29c4fe",
+      "role": "report"
+    },
+    {
+      "path": "28b291596046c1de597d084cfb25157f9e30e52b4be85b4e8c7516d59abee825.html",
+      "url": "https://bunbun-fishing.com/fishing/214813/",
+      "bytes": 40333,
+      "sha256": "c4d75645e0dff870770518a514702bcaf21c3cd005d75bdf912888033b002b2a",
+      "role": "report"
+    },
+    {
+      "path": "1fc88be21cf071f4d9a021a976c59d36dd831524d025753a9c9903cf6a6e4c54.html",
+      "url": "https://bunbun-fishing.com/fishing/117489/",
+      "bytes": 54016,
+      "sha256": "89df853f0c7676ff6cc6c5ff537fa2b38c21092a7bbb48271bbcb200fb285b6b",
+      "role": "report"
+    },
+    {
+      "path": "db0557379517e025a39452035042423147850ce9f594fccc0a4124cc49b4491e.html",
+      "url": "https://bunbun-fishing.com/fishing/217490/",
+      "bytes": 40472,
+      "sha256": "0213581515f7002f279d922c23b9f1d7b6739d6372aae6cd67da9c84b1dce965",
+      "role": "report"
+    },
+    {
+      "path": "51b6317a2af177014b0e44508c189096fb5fd817f2503a14102eaf8bf47ca6ad.html",
+      "url": "https://bunbun-fishing.com/fishing/4646/",
+      "bytes": 40421,
+      "sha256": "3a2e5909d1702f843e352afeb0a2666b80ceeb86e6dbeb520d3c31e6c287a012",
+      "role": "report"
+    },
+    {
+      "path": "a0983f0312c293b8c2d9b70bc5fa969bd800fa7fcd3b977129c6b5e16e0e3c8c.html",
+      "url": "https://bunbun-fishing.com/fishing/214332/",
+      "bytes": 40503,
+      "sha256": "173b907801289352e4fdcb18cadf3556d7ff8e873c9b63efd16c3625e1c52ec2",
+      "role": "report"
+    },
+    {
+      "path": "38e7f5989ad7ebe6ec7f51743037cf68ee9cf7023e2def4c340f7e4708fc0718.html",
+      "url": "https://bunbun-fishing.com/fishing/117321/",
+      "bytes": 46009,
+      "sha256": "20aba714a6fbe491d8824e8fb2b1ac666433cd11e868307f4fa3073ec65c5fed",
+      "role": "report"
+    },
+    {
+      "path": "48899da170a7c22184be9a303fceed74864ebb6c1b737de23ffba966067d941f.html",
+      "url": "https://bunbun-fishing.com/fishing/217293/",
+      "bytes": 40460,
+      "sha256": "673d973c88fe596791934fdc7caf776fe3a513d651da87b2d3513c86fbc79630",
+      "role": "report"
+    },
+    {
+      "path": "f0b6601f644ed1cd71c87fab831cf551bf9842228a18b4d58313afe4625f341a.html",
+      "url": "https://bunbun-fishing.com/fishing/7155/",
+      "bytes": 41594,
+      "sha256": "263040c02d94678c47ed49cfd11d77d5716af10bba65e294d931c7018f47e7eb",
+      "role": "report"
+    },
+    {
+      "path": "1c6f3a56a1b667cc4186eb5d6ec564e21cff4f6ea391fc44e4f025db898c3dc9.html",
+      "url": "https://bunbun-fishing.com/fishing/213682/",
+      "bytes": 41464,
+      "sha256": "9935386243a62bcf960be24d44b43161ec76e508c4c42db48098c1cdad4876c5",
+      "role": "report"
+    },
+    {
+      "path": "a7e1362e669deb10cbc138265798c6d045e1374815545aebba07b36a13dea6dc.html",
+      "url": "https://bunbun-fishing.com/fishing/116436/",
+      "bytes": 49153,
+      "sha256": "ac99cb13e60a9cc4f37a7382a0643859d90ebc26cda154570cdfe09b34abe829",
+      "role": "report"
+    },
+    {
+      "path": "7271947071df14bbcc4b083995305d09c095702135497e96e023f905d16949e5.html",
+      "url": "https://bunbun-fishing.com/fishing/217185/",
+      "bytes": 44426,
+      "sha256": "121124e0418643d821a9bb9ed23010e9abd6b6d3656fc6132c5773507c22a83b",
+      "role": "report"
+    },
+    {
+      "path": "18fc174899a0c90dbd3174f83b722065165332e18e16f59a9516687e02fe1b1f.html",
+      "url": "https://bunbun-fishing.com/fishing/7166/",
+      "bytes": 39986,
+      "sha256": "56a2fadb2e9e389ff60733393bea0bdd605cdefcd2a18812ee8934d5e2481885",
+      "role": "report"
+    },
+    {
+      "path": "f85ddf64e3281e27d4e60dffb143070a671d86f8017a3948dca74192a7ddc926.html",
+      "url": "https://bunbun-fishing.com/fishing/213557/",
+      "bytes": 41857,
+      "sha256": "b7ea351194ed6c2fcda0ad668ad4b245bfadb742e0eed5ec73ce300ad22ee2fb",
+      "role": "report"
+    },
+    {
+      "path": "5dd320904642dba7b041af45195248c02f7bbea64b5d154878b37f5af3983b58.html",
+      "url": "https://bunbun-fishing.com/fishing/115840/",
+      "bytes": 43943,
+      "sha256": "8ec8058af8617086fc8817f2f717bea8c7f73712e684fa43ee322392da1da8b7",
+      "role": "report"
+    },
+    {
+      "path": "af88d31a07626b986767e9a7946c25efa965119707fe009cfadf732028bb6118.html",
+      "url": "https://bunbun-fishing.com/fishing/217196/",
+      "bytes": 47465,
+      "sha256": "cf5bd2c77eb49d62c0d5685a030e7ad5bc3febf3df98e2ec74c3a8818d4fe846",
+      "role": "report"
+    },
+    {
+      "path": "8b10a8d283f96e8ab3c7acc3af4c708bbfd2b4ccc716b30f4ca3bad33a119be1.html",
+      "url": "https://bunbun-fishing.com/fishing/7176/",
+      "bytes": 39573,
+      "sha256": "a2d18ccb86a739405f62d92071966e3449ab4b9712178bbe1bde438979fd5144",
+      "role": "report"
+    },
+    {
+      "path": "88994f8aeb4c5a5a7c480825de7dbe8b95a5558115daf2992864b3d13b62c5a5.html",
+      "url": "https://bunbun-fishing.com/fishing/213468/",
+      "bytes": 40523,
+      "sha256": "2972131ad5695f36450bf8eba8a7c592647b9185810a11d031626ea462b8c147",
+      "role": "report"
+    },
+    {
+      "path": "1f5442c151fa46deae8f3a2b5afd1701276ca92adffbdfed187f45fe321618b4.html",
+      "url": "https://bunbun-fishing.com/fishing/114569/",
+      "bytes": 50677,
+      "sha256": "47761a8474a2d4f517a2aa5e5611c2a9a18dc646351ba4f8856c3bcba399f93d",
+      "role": "report"
+    },
+    {
+      "path": "a83e6bd730834837ca88210fb84adc1d6859d2987d308258e606766ab66e7006.html",
+      "url": "https://bunbun-fishing.com/fishing/216867/",
+      "bytes": 38877,
+      "sha256": "8462ef77231c9addd7d8be929720c581391e233bd5ecae51a5a60cd75dc012fd",
+      "role": "report"
+    },
+    {
+      "path": "463ed46395d6fb65666e963a046c864065d7427b0230ec9486f41a9898e1c5fd.html",
+      "url": "https://bunbun-fishing.com/fishing/156184/",
+      "bytes": 40403,
+      "sha256": "5f22607c71e8c89a082aaa3c4efca68dd14180db4a46dcb185fc44aeb49ce3b0",
+      "role": "report"
+    },
+    {
+      "path": "8e97308869f45f85bb181c446dcbfe81cf233c68b071bd9dcd2a554d95d8653c.html",
+      "url": "https://bunbun-fishing.com/fishing/213128/",
+      "bytes": 42307,
+      "sha256": "e9d7b7ecbe9de7e72499e9e58196e3259a5904a0867047055ee5804a0e3a3a21",
+      "role": "report"
+    },
+    {
+      "path": "b595403f2f64b5e3c715163eab0b2195a788adaa7909628db8f4eb729a8e83ce.html",
+      "url": "https://bunbun-fishing.com/fishing/102901/",
+      "bytes": 44812,
+      "sha256": "f317ee1cfb42f4c5423092ee63ba4b607def9bfbb1d0f7c7562c44f9b8fc5025",
+      "role": "report"
+    },
+    {
+      "path": "280cd720f7af2da413daf08993ce68c364123efe4611a0636e7b80d4411cb2a5.html",
+      "url": "https://bunbun-fishing.com/fishing/216651/",
+      "bytes": 47889,
+      "sha256": "9f38fcf711e09ff750d1f1190b8d63d2913750f1334bb78a1d862f23efeadcb8",
+      "role": "report"
+    },
+    {
+      "path": "baf70aca03b11846be1fa8b14e3200bcfb576e71a197d512d7917ce556381c5e.html",
+      "url": "https://bunbun-fishing.com/fishing/155456/",
+      "bytes": 42751,
+      "sha256": "092cd85d2619e9b243ffb83bc8876af6e897982da3f046ea16e40cbebf37fdb1",
+      "role": "report"
+    },
+    {
+      "path": "972e16dbe04873b15b5394a52bc116bfdfb898a3d2d10c5e4143da9fcc52eaed.html",
+      "url": "https://bunbun-fishing.com/fishing/213082/",
+      "bytes": 41145,
+      "sha256": "04db29adf984d6ee6dd9ddbaf8d9a23ca92379ad4b1c8412d122fc2e60b230da",
+      "role": "report"
+    },
+    {
+      "path": "746de7d524cea44864c5062954796fbdcd829bb6f4ff95ff0366e8792550c064.html",
+      "url": "https://bunbun-fishing.com/fishing/99550/",
+      "bytes": 43397,
+      "sha256": "69c3b93d0bbba06d653270dcf069298d460f707c4b4dc485bfe94d6bed187b31",
+      "role": "report"
+    },
+    {
+      "path": "db3cb5fe04a674d9a488b1afbf7a168c690ebc1f0541b93cf2a6f0fd56dac757.html",
+      "url": "https://bunbun-fishing.com/fishing/216598/",
+      "bytes": 42711,
+      "sha256": "1943a180d3c14a96b629b80550c882dbf8cb213e79a7401d762e29ec32e94bf5",
+      "role": "report"
+    },
+    {
+      "path": "f5ff6c67679726a1977b5dc3dd77d6e28a7ec400920ff7ef69e853d4e5ef189b.html",
+      "url": "https://bunbun-fishing.com/fishing/155445/",
+      "bytes": 45459,
+      "sha256": "d63162aacd70518ba8b293ce6e6fb7ccc85e1d5068b5d373893ed368da628924",
+      "role": "report"
+    },
+    {
+      "path": "2711345701939228d34db2da1e0fd153a79a2f8eee4d7f39b4475c3c29a761cd.html",
+      "url": "https://bunbun-fishing.com/fishing/212987/",
+      "bytes": 41773,
+      "sha256": "4b75b5e00eea6623aad3e31b328b7305c80a0c1ab4ef644be6d9c1558b5b7a9d",
+      "role": "report"
+    },
+    {
+      "path": "2f79b3fe0f258227751e1987f93e7f5fe405aef3935f1afd0c3612c3a423a5b6.html",
+      "url": "https://bunbun-fishing.com/fishing/97076/",
+      "bytes": 54746,
+      "sha256": "5990cdfb6e908204c5d7df15d6a6acfccb71db57845d4e6f439474bfb84622ab",
+      "role": "report"
+    },
+    {
+      "path": "3728707b237fc2670f3f689b1ed155e95d94739bf265965b3b6a0b484432676a.html",
+      "url": "https://bunbun-fishing.com/fishing/216589/",
+      "bytes": 43127,
+      "sha256": "bd6deaaa934481f457a80006b04c05f26502ceb90cacb31f0edf8a419aeb922f",
+      "role": "report"
+    },
+    {
+      "path": "605b08b0dffc66f325a815e3fe50a5a4ca9b68edc781805f6b41004f46b264ff.html",
+      "url": "https://bunbun-fishing.com/fishing/155351/",
+      "bytes": 43332,
+      "sha256": "b498f8c53136f671703d41f770530d06c9105404a5a7dd7c673f338d85a85719",
+      "role": "report"
+    },
+    {
+      "path": "58a78bcd8e0f6c5ea6ba35e31a06d911b9bf2aebcb9a734fd5a551808ddf9a3d.html",
+      "url": "https://bunbun-fishing.com/fishing/213040/",
+      "bytes": 42286,
+      "sha256": "83eeb8f561eef2d70a501d01d8a2fd652a305910081cca0b9de0d1ed542f43ab",
+      "role": "report"
+    },
+    {
+      "path": "fe4789fcbe3ce4588fb4a6af9c8151622b8900c1fcf5331b60c8a0f9bcd3a7c7.html",
+      "url": "https://bunbun-fishing.com/fishing/95369/",
+      "bytes": 45098,
+      "sha256": "6cffaa6b0503ee6e8693f940fcdb37c94e80a3cffa29a8ebface7b27d257ce67",
+      "role": "report"
+    },
+    {
+      "path": "97a72dc48b7607b1ede9e82baf739632148a482dbc2e40230c3e6096e7a13c0b.html",
+      "url": "https://bunbun-fishing.com/fishing/216483/",
+      "bytes": 44143,
+      "sha256": "7292491ccd5d6fabbd400f93907dc30536981e1c127cf92899fec105549ea109",
+      "role": "report"
+    },
+    {
+      "path": "19c198b9270494c45b131feb5b06f36fb5944d40ed5985d307366f24f2ab0930.html",
+      "url": "https://bunbun-fishing.com/fishing/155288/",
+      "bytes": 47229,
+      "sha256": "e2b20d69a0f705b11801b2dd5f03042d1f3805c6d724721c3616f9f4132cab22",
+      "role": "report"
+    },
+    {
+      "path": "5f2e814ab1defbd00032b00227df274079b680503b0f997b9fdbe5e78045237e.html",
+      "url": "https://bunbun-fishing.com/fishing/213030/",
+      "bytes": 43997,
+      "sha256": "a9f64e0a4d546d1c9bc04a9d1f9f403b103b7749b86d470848720577cc9565b6",
+      "role": "report"
+    },
+    {
+      "path": "9d0d3e3195ec9882097924a900e4149797359e9f92d799e2f26b2e885fdf5255.html",
+      "url": "https://bunbun-fishing.com/fishing/93837/",
+      "bytes": 47074,
+      "sha256": "3cd33cdad912f1d917add620701fd65d4cea6e95e0e2db7301a760380ab4fe30",
+      "role": "report"
+    },
+    {
+      "path": "eccbafdf35d216df20bdb7e0b0bb136811d8c58e835337ccff163be39b092bbc.html",
+      "url": "https://bunbun-fishing.com/fishing/216267/",
+      "bytes": 41216,
+      "sha256": "baaa820ec753006be6977ebf1766b0efa58215d5a6fb01e752893bb10ea7eae1",
+      "role": "report"
+    },
+    {
+      "path": "c292db5644d82fdf8f7f73b7385a8ba9486b3d97fe078f43b0239e5fb438c146.html",
+      "url": "https://bunbun-fishing.com/fishing/155284/",
+      "bytes": 42673,
+      "sha256": "f6571660fce0519ea1e6590bc3dcbb99e05d15c69b3f66103f81295b9946d864",
+      "role": "report"
+    },
+    {
+      "path": "f43fdb8ed95c3037fac7322c977dfea93b83359de7698a73eee0fb4b00df1923.html",
+      "url": "https://bunbun-fishing.com/fishing/212973/",
+      "bytes": 40121,
+      "sha256": "fe40cf3dc64b2e167f5d671720905ee9f31a10b2972fb799ac0ff39b5f2fbaee",
+      "role": "report"
+    },
+    {
+      "path": "6ebed0a2e34527d7330a706e0613933a6e1a27079a9fc1b2d92fc0acb7b0b9f9.html",
+      "url": "https://bunbun-fishing.com/fishing/82677/",
+      "bytes": 44751,
+      "sha256": "3a4e1b5b2a56147d784b2dfb2a1b72356bae0558560b4dc3c70dc56aa9f52794",
+      "role": "report"
+    },
+    {
+      "path": "68105d83752eb2e898f2d93de8960af5c6e8129bdca76085a2746fcb7fde89af.html",
+      "url": "https://bunbun-fishing.com/fishing/215860/",
+      "bytes": 39620,
+      "sha256": "b3659aa3109626cf95c69e0b92372da86fb964ff688af07d5b96eeb89aca6af9",
+      "role": "report"
+    },
+    {
+      "path": "8bb54362a27c4fb38e66e34264231f5dcebb41e21f57cf884130cbb1d1adc04e.html",
+      "url": "https://bunbun-fishing.com/fishing/136201/",
+      "bytes": 41808,
+      "sha256": "ecc7ae81c192c67d21bf4f75b281dd80445af1715483e4a3ff99e4c671dc0bdd",
+      "role": "report"
+    },
+    {
+      "path": "030165d348ebd98fd3bd00e4c92f161eeb46b87e112ccb46e5bfc3e9a9106eec.html",
+      "url": "https://bunbun-fishing.com/fishing/212955/",
+      "bytes": 40475,
+      "sha256": "23a8bddf54fe420b202ca11d198bbcd6fc48038c6d8f957f9a14f5e0c28fdc93",
+      "role": "report"
+    },
+    {
+      "path": "7082f9fbead9d6f20bdb44aaec58c2f15ba67e5b23901e6faf1220727e4b8b4b.html",
+      "url": "https://bunbun-fishing.com/fishing/81487/",
+      "bytes": 48063,
+      "sha256": "6bd24ca130b2a5dc2a3a8f353d63d2b49081e2a2864bf7b9eef5741140b25652",
+      "role": "report"
+    },
+    {
+      "path": "d854597d2ac4eed39721604451a779eea89c2705ca54e354408945904eadfef3.html",
+      "url": "https://bunbun-fishing.com/fishing/216139/",
+      "bytes": 47858,
+      "sha256": "1c35eb966417c20f65bcfaec3729af3ac43927dc0b36d4804388e2b23fa4a8e6",
+      "role": "report"
+    },
+    {
+      "path": "7a28aa9b1b7e9bad38e4b5c9842e258aec3e24fd0771058d784811f29d0aee07.html",
+      "url": "https://bunbun-fishing.com/fishing/130664/",
+      "bytes": 42672,
+      "sha256": "408ee920b003f19d118b866aef4ce2c610ec10e303565c511a056dc5dd84dd21",
+      "role": "report"
+    },
+    {
+      "path": "1b3f9145d3771ecdac80cf4edd392bfbdca052fe74ddbf8a7b182862dd7d7b5e.html",
+      "url": "https://bunbun-fishing.com/fishing/213019/",
+      "bytes": 42991,
+      "sha256": "be935ec6c1805090f1984f02e6dd45bca24eb552c86e5f8eb01c8c931e0b99a2",
+      "role": "report"
+    },
+    {
+      "path": "9ed13d3c4973ea731034c76a026fa6916495f8d125821e7d5622063cb1564bab.html",
+      "url": "https://bunbun-fishing.com/fishing/77362/",
+      "bytes": 41732,
+      "sha256": "6b8e4be31d2f7eb6b1eaf26e9981d2c3268723f3a50d14f09bc162e08358628e",
+      "role": "report"
+    },
+    {
+      "path": "23aafe27e26d03a7956fc1f1b513919eea0def83a5bbf3b4f4123b062aa0130b.html",
+      "url": "https://bunbun-fishing.com/fishing/215867/",
+      "bytes": 39143,
+      "sha256": "c8902b7fa505de12981c1600ad6441351790ad80759a3c8764e2aea77c680b75",
+      "role": "report"
+    },
+    {
+      "path": "34fb21cf02f2ee6b22989f90e7d9e8617710cdca4a7ee6675e1c7acdaf4f7208.html",
+      "url": "https://bunbun-fishing.com/fishing/127347/",
+      "bytes": 41267,
+      "sha256": "8b4a88b6c84c44069a1d69c6aaac3c07be4099e6e7f21ca6275f9dd7203587c0",
+      "role": "report"
+    },
+    {
+      "path": "4146a88dabc9ee3ae1d746d1a9664f44b509444013468839a1dbb70cf2c590c7.html",
+      "url": "https://bunbun-fishing.com/fishing/211378/",
+      "bytes": 40107,
+      "sha256": "e862a8ce7a0a0cf5810f46335d124ba1bac4b7812507a68e80e10727638782b1",
+      "role": "report"
+    },
+    {
+      "path": "9c9b19327862561ab178ff3fc097fff770bb8fc6649c02f5e0fffd5f9834d3ca.html",
+      "url": "https://bunbun-fishing.com/fishing/75464/",
+      "bytes": 44391,
+      "sha256": "0fdcac1a773e9890b22fad52130ecf86a5fe6f34989aa7bc599125db0f28b091",
+      "role": "report"
+    },
+    {
+      "path": "7b241603c6061117bb6682ca91b4f243a5d29c63f3039ac648c8437ba23e12ae.html",
+      "url": "https://bunbun-fishing.com/fishing/215962/",
+      "bytes": 40739,
+      "sha256": "cd7ef0cd6447900a30f618cc1f99cd56cebacea7a10761d6ea3593e0fccbf185",
+      "role": "report"
+    },
+    {
+      "path": "3ce0abbdc856653562dc50b54d4f70626ea29d2fd924d206ee2a28abb8d9ae94.html",
+      "url": "https://bunbun-fishing.com/fishing/124802/",
+      "bytes": 42767,
+      "sha256": "68bf290c71b5ee2933456a2599be0692a7f1c34248b656193da4f6315ad6e199",
+      "role": "report"
+    },
+    {
+      "path": "4455b42453cfba78cf811966f3b30cbe234441b02e8186bcd837b121ebb588f8.html",
+      "url": "https://bunbun-fishing.com/fishing/211300/",
+      "bytes": 39290,
+      "sha256": "dd8d89b934af432ea001a33c4ee964f637452bc977cae0e269fd9ba982197d71",
+      "role": "report"
+    },
+    {
+      "path": "a732056c153843e0fe9b48dd69da0a598adcd4870bd40285866013480749c15c.html",
+      "url": "https://bunbun-fishing.com/fishing/73453/",
+      "bytes": 46394,
+      "sha256": "7cef1b6974536ab13c2e707d10f6c70aa4b88fa7b06e66270d56de901d5989a5",
+      "role": "report"
+    },
+    {
+      "path": "f2d7be53fa845e5f292c95c9f2288a002cc9a87a62ac341da5cb950b043e43b6.html",
+      "url": "https://bunbun-fishing.com/fishing/215882/",
+      "bytes": 39935,
+      "sha256": "428f5a54a205da3246075ffd9e14061fee058c5b2d4abb02c0b20d99e8d27bd2",
+      "role": "report"
+    },
+    {
+      "path": "b8819e640f8874d1c19de8a2a04cd62ed25921d8ee9930c086eb10a01e06a8b8.html",
+      "url": "https://bunbun-fishing.com/fishing/119983/",
+      "bytes": 51246,
+      "sha256": "3f915e2339f3a7d3f52dc231d2c6808e6bfa923baca24e602f2d0cc99d46c670",
+      "role": "report"
+    },
+    {
+      "path": "1cd1fd24348f9bca7be60b8e79703562bdc22749e107c293fc837e49b9902d14.html",
+      "url": "https://bunbun-fishing.com/fishing/211295/",
+      "bytes": 40351,
+      "sha256": "e0e43e50fa27c171458e0969edda35a4ae1cd554e8614f88df1479fa904fbe20",
+      "role": "report"
+    },
+    {
+      "path": "35b915f00277a50d6f9e1d9658c9fc27bf8352dab103615d7cb42054ea2abe0a.html",
+      "url": "https://bunbun-fishing.com/fishing/57524/",
+      "bytes": 43538,
+      "sha256": "f5ce23597a03c89480ece012e09f5ca2ea4cc44b2e2960ab378e3766632fe091",
+      "role": "report"
+    },
+    {
+      "path": "f9d443b3fc911ba3e34d3d2ad613ba8ebbae442baf2580df8c3f6801441136a2.html",
+      "url": "https://bunbun-fishing.com/fishing/215731/",
+      "bytes": 52227,
+      "sha256": "0f4f0b3a80c77a705784886c199a40c7ef8c70ae769f3dac4f91e8de84fe3748",
+      "role": "report"
+    },
+    {
+      "path": "a558f3eb9e082dfc550e65061c0fbab387ce81f50d1aff0874745e2c6be1b33c.html",
+      "url": "https://bunbun-fishing.com/fishing/102466/",
+      "bytes": 43252,
+      "sha256": "52d1227e0bfd02a768b9d5a497d4896f01fea1bdde8be25aa162b2d8e6a95eb0",
+      "role": "report"
+    },
+    {
+      "path": "0fc49f1cb43f7c730f3629a7f78e4349e05286e2b92a595c2716536743f5b1e3.html",
+      "url": "https://bunbun-fishing.com/fishing/210804/",
+      "bytes": 40650,
+      "sha256": "9674f97e65df1a69cd0511b992fbbf6138bcebd0409b286027188c87fc706ca1",
+      "role": "report"
+    },
+    {
+      "path": "4d9a98fdf274c444b90376598a53bb78e06338629912e45fa379289a81c99306.html",
+      "url": "https://bunbun-fishing.com/fishing/57507/",
+      "bytes": 43990,
+      "sha256": "4b9415724e1dead00b0326c85614d69d72917e648013bb31cc2f11daa5ef30fb",
+      "role": "report"
+    },
+    {
+      "path": "3b4704b2c5a9ac8d56b9e4ea1de16d25a8496725513c3fb33702854d0917bacf.html",
+      "url": "https://bunbun-fishing.com/fishing/215764/",
+      "bytes": 46441,
+      "sha256": "76c96ebfc644994ef0f5211bbf0630f19d32950ce86862df7dbdb1c738efb907",
+      "role": "report"
+    },
+    {
+      "path": "99e8ae9e388074176283dbd8768051ca8d061f1d2b13c9cd5d3178393392ed36.html",
+      "url": "https://bunbun-fishing.com/fishing/92558/",
+      "bytes": 42948,
+      "sha256": "6cae09cf055688aac032706ea025d47a22a797f535a570c7fd16cd798246f780",
+      "role": "report"
+    },
+    {
+      "path": "6c69e13179292ba6053e8a1f16855587e54aa1b4ae24d87933221b0781fd16a2.html",
+      "url": "https://bunbun-fishing.com/fishing/210792/",
+      "bytes": 40147,
+      "sha256": "414a5c95e2178d40c2f8ee4b392334866a1b6bd90039a7cb851eb9d62acb903f",
+      "role": "report"
+    },
+    {
+      "path": "53814cb130443d1eab9ddababa31d25fe2d08e6c5e9f929cef89f0193bdf9fb9.html",
+      "url": "https://bunbun-fishing.com/fishing/56985/",
+      "bytes": 43656,
+      "sha256": "3bddf824c67a7959dd7c7c8ed84b9d0589c30ba367a4e2e7584f10875fbf3562",
+      "role": "report"
+    },
+    {
+      "path": "219b21bdb01b249990e7f579006d82320b789d3473c9aa5660b24ae02dabe48f.html",
+      "url": "https://bunbun-fishing.com/fishing/215817/",
+      "bytes": 39619,
+      "sha256": "85cef84e242ebddbebeea2981c0ee5a875a39c3ed8a5a09098840efab8afa4b4",
+      "role": "report"
+    },
+    {
+      "path": "d21ebb757942c117b26f9a8b327c8bb14f561cb349f0adc60c0efea54cf47694.html",
+      "url": "https://bunbun-fishing.com/fishing/90391/",
+      "bytes": 44226,
+      "sha256": "586d6d860c077b7b719f28c7ae8fc5e3b0b4986e9e5267eeffa158b14eaa57ab",
+      "role": "report"
+    }
+  ],
+  "private_outputs": {
+    "candidate-cards.json": {
+      "path": "research-data/bunbun-continuation-20261130-job1/candidate-cards.json",
+      "sha256": "3b4f0de7f922a343c4d1ca616b33611364762fb5ee62fe4f2d45f1d7ccce8e88"
+    },
+    "candidate-audit.json": {
+      "path": "research-data/bunbun-continuation-20261130-job1/candidate-audit.json",
+      "sha256": "4c4b283a1570da2ab23240356adeb8238518e48aa554a8f2565dfef2d02c5a68"
+    },
+    "collector-state.json": {
+      "path": "research-data/bunbun-continuation-20261130-job1/collector-state.json",
+      "sha256": "184cbe20b40b7875910718902998e33f8cfcb4142301cc4d13e91544454b4cba"
+    }
+  },
+  "interpretation": [
+    "Report cards are candidates, not automatically independent personal sessions. All quota and product masks remain false.",
+    "Species/category and caught fish labels do not prove target intention. No automatic feeding-group training promotion.",
+    "Time/duration expressions may describe part of an outing or another person; no active rod-hours or clock intervals inferred.",
+    "Quantities, ranges, bounds, approximate values, masses and possible zero components remain distinct; numeric zero is not confirmed whole-session zero.",
+    "Shared outings, staff identity, personal versus group outcome and fishing protocol require primary review.",
+    "Known archive coverage is partial:228 enumerated report URLs, not full site completeness. One earlier manually reviewed pilot report lies outside that enumerated queue."
+  ]
+}

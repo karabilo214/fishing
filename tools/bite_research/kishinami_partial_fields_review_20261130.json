@@ -1,0 +1,84 @@
+{
+  "version": "kishinami-partial-fields/1",
+  "status": "offline_sidecar_not_merged_or_qualified",
+  "private_results_sha256": "a389981a324de6454f3388fbc8f47e103dd99546f13a7bd6361ca1ec5ff3caf6",
+  "cards": 5,
+  "unambiguous_date_fields": 5,
+  "unambiguous_clock_fields": 2,
+  "reports": [
+    {
+      "report_id": "10639",
+      "source_sha256": "a25de963ea463c4cc903536638a4d5bcb3e5dcd1efd3f67796725a81018d7a65",
+      "label_occurrences": {
+        "釣行日": 1,
+        "場所": 1,
+        "釣り人": 1,
+        "釣種": 1,
+        "釣果": 1,
+        "タックル": 2
+      },
+      "repeated_labels": [
+        "タックル"
+      ]
+    },
+    {
+      "report_id": "10374",
+      "source_sha256": "9fbae818732a01bac3aca9ca8e0973bafd62492d1019e84dcbc1153a8b4947a5",
+      "label_occurrences": {
+        "釣行日": 1,
+        "場所": 1,
+        "釣り人": 1,
+        "釣種": 1,
+        "釣果": 1,
+        "タックル": 2
+      },
+      "repeated_labels": [
+        "タックル"
+      ]
+    },
+    {
+      "report_id": "2155",
+      "source_sha256": "4f91aaeec5cf5cca73a01c9acdb59562a722e851014f4bd89e90b82d257a013d",
+      "label_occurrences": {
+        "釣行日": 1,
+        "場所": 1,
+        "釣り人": 1,
+        "釣果": 2
+      },
+      "repeated_labels": [
+        "釣果"
+      ]
+    },
+    {
+      "report_id": "10109",
+      "source_sha256": "37e3895844f033953e3c2418b64a8c7919201d749b7a6d5c1900d41e29b218c5",
+      "label_occurrences": {
+        "釣行日": 1,
+        "場所": 1,
+        "釣り人": 1,
+        "釣種": 1,
+        "釣果": 1,
+        "タックル": 2
+      },
+      "repeated_labels": [
+        "タックル"
+      ]
+    },
+    {
+      "report_id": "5077",
+      "source_sha256": "649873b2ca883b51e299ff6bc9b15922d0166b5c6aff5c41a6e6a24eaea09667",
+      "label_occurrences": {
+        "釣行日": 1,
+        "場所": 1,
+        "釣り人": 1,
+        "釣種": 1,
+        "釣果": 2
+      },
+      "repeated_labels": [
+        "釣果"
+      ]
+    }
+  ],
+  "quota_added": 0,
+  "product_export": false
+}

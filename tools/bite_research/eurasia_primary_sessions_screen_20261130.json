@@ -1,0 +1,324 @@
+{
+  "version": "eurasia-primary-session-leads/1",
+  "reviewed_on": "2026-11-30",
+  "search_goal": "New individual freshwater angling trips with exposure, intended target and observed zero frame for herb/plank/mixed research.",
+  "registry_checks": [
+    {
+      "path": "tools/bite_research/source_candidates.json",
+      "sha256": "d7c58b90cbe69a2eb3841bddafa2b5462a3f147c9ed7f4816efbca4f3d307cd1"
+    },
+    {
+      "path": "tools/bite_research/sources.json",
+      "sha256": "4507f735389f4ccf5f3d0a212d0d2a75b8a2840f6076f2c46bce17045cdbc884"
+    },
+    {
+      "path": "tools/bite_research/session_sources.json",
+      "sha256": "db2a1414c936898952a3402ba4f1adc5ed9d7ebd619644d99451a96fa1f8145d"
+    },
+    {
+      "path": "tools/bite_research/group_sources.json",
+      "sha256": "0151485dae58174c15cbaabb95f32eed3dc4dc5478f0ca1c2e6401431bbfe9f2"
+    },
+    {
+      "path": "tools/bite_research/field_survey_sources.json",
+      "sha256": "427e56aa942ff15254ab0ece4a15e06a69379dc88462bcf8b4f683506806b8e3"
+    },
+    {
+      "path": "tools/bite_research/ru_ua_herb_plank_candidates.json",
+      "sha256": "4c933a5b6267b6e01edb50ef76c9462717509f0728adef90f47a604c3e401f24"
+    },
+    {
+      "path": "tools/bite_research/asia_diary_screen_20261130.json",
+      "sha256": "b052601b7d191dba353d704a4ebbfca13f71e1c022d7eaf5e4d4ddb63b54a271"
+    },
+    {
+      "path": "tools/bite_research/independent_diary_candidates_20261130.json",
+      "sha256": "d7a97566576ee4e768fb33ef56c5816f7c25930e5af38ed1dbd0caefd335e6f5"
+    },
+    {
+      "path": "tools/bite_research/open_diary_candidates_20261130.json",
+      "sha256": "440d759a181f8611e8b17af5414b197e32521c2903e78481f6bc5f8aa82d9ff1"
+    }
+  ],
+  "new_leads": [
+    {
+      "id": "fi_omakala_private_trip_frame",
+      "country": "FI",
+      "source_provider": "Natural Resources Institute Finland (Luke)",
+      "status": "promising_trip_zero_frame_but_no_open_individual_rows",
+      "provider_counts": {
+        "as_of": "2025-06-17",
+        "fishing_events_more_than": 41400,
+        "blank_events_approximate": 8700,
+        "individual_fish_more_than": 50000
+      },
+      "relevant_source_common_labels": [
+        "särki (roach)",
+        "lahna (bream)",
+        "siika (whitefish)"
+      ],
+      "observed_public_record_structure": "Official news summarises events, blanks, gear mix and fish counts; no downloadable individual-record schema or rows on checked pages.",
+      "denominator": "The provider distinguishes fishing events and fish individuals, and explicitly recognises blank events. Event-to-person/party and effort fields were not supplied.",
+      "missing": [
+        "individual source rows",
+        "verified exposure units",
+        "target intention",
+        "individual/party scope",
+        "row-level dates and rights"
+      ],
+      "access": "Official provider says each angler sees only their own data; research and policy receive summary information. Login required for personal diary.",
+      "rights": "No open microdata licence established; public summaries do not grant access to private trips.",
+      "zero_status": "provider_reports_blank_events_but_not_received_as_rows",
+      "quota_added": 0,
+      "assets": [
+        {
+          "path": "fi-omakala-summary.html",
+          "url": "https://www.luke.fi/fi/uutiset/yli-50-000-kalayksiloa-jo-tallennettu-tutustu-omakalan-tilastoihin",
+          "bytes": 257417,
+          "sha256": "52920d1beb16666f1d337c1914e54479c439ea7033daad01ce8adf6a2d83984b"
+        },
+        {
+          "path": "fi-omakala-access.html",
+          "url": "https://www.luke.fi/fi/uutiset/luke-suosittelee-omakalan-kayttoa-pakollisissa-saalisilmoituksissa",
+          "bytes": 252842,
+          "sha256": "7b3fa7a3dc0f4362084274e7c9b46feb5296f9e40d6f510ed3470b47dd3cdfa1"
+        }
+      ]
+    },
+    {
+      "id": "cz_crs_esumar_daily_records",
+      "country": "CZ",
+      "source_provider": "Czech Anglers Union system documentation",
+      "status": "primary_protocol_present_microdata_role_restricted",
+      "relevant_source_common_labels": [],
+      "observed_public_record_structure": "Documentation describes annual licence-level daily visits and catches, waterbody/section identifiers, pieces and kilograms by 25 species; public text is a system description, not a row export.",
+      "denominator": "A visit is not verified active angler-hours; visit without a retained catch is not proven zero total catch, especially where release recording is unspecified.",
+      "missing": [
+        "public anonymised daily CSV",
+        "actual effort start/end",
+        "target intention",
+        "zero and C&R completeness"
+      ],
+      "access": "Documentation assigns access to administrators and relevant regional/local organisations. No access-controlled endpoint was called.",
+      "rights": "No open row licence established.",
+      "zero_status": "visit_vs_harvest_semantics_unresolved",
+      "quota_added": 0,
+      "assets": [
+        {
+          "path": "czech-system-documentation.html",
+          "url": "https://www.mocrs.cz/main/dokumentace_systemu.php",
+          "sha256": "5053befe5f60138ee09ff9320b3cfb0cd2a5a65f3fcf32ef4af7bef1e1f5b3c7",
+          "bytes": 214340
+        }
+      ],
+      "species_mapping_status": "System describes 25 species categories but checked documentation does not supply the carp/bream/roach/crucian dictionary; no species rows assumed."
+    },
+    {
+      "id": "ua_forest_steppe_khalturyn2022",
+      "country": "UA",
+      "source_provider": "Fisheries Science of Ukraine, primary journal",
+      "doi": "10.15407/fsu2022.02.003",
+      "status": "open_primary_species_tables_not_angler_sessions",
+      "observed_public_record_structure": "PDF Table 1 is species composition by river ecosystem; Table 2 similarity; Table 3 richness/typicality. Methods combine 2010–2017 net/fry-seine sampling and route visits/interviews of anglers.",
+      "relevant_source_common_labels": [
+        "bream",
+        "bleak",
+        "gibel_carp",
+        "roach"
+      ],
+      "denominator": "No supplied person-trip record table with a catch/effort join. Survey net catches and angler reports cannot be pooled as rod sessions.",
+      "missing": [
+        "individual interview observations",
+        "trip dates",
+        "effort",
+        "target",
+        "confirmed zero coverage"
+      ],
+      "access": "Primary HTML and full 13-page PDF obtained; no raw CSV/diary attachment identified on the primary article page.",
+      "rights": "Open article access verified; separate raw-data licence not established.",
+      "zero_status": "not_supplied",
+      "quota_added": 0,
+      "assets": [
+        {
+          "path": "ua-forest-steppe.html",
+          "url": "https://fsu.ua/index.php/uk/2022/2-2022-60/2022-02-003-015-khalturyn",
+          "sha256": "e4b7826e48b7b6ec02b7a096d1d19be247655338142eb94a6a959cc396d2590f",
+          "bytes": 39474
+        },
+        {
+          "path": "ua-forest-steppe.pdf",
+          "url": "https://fsu.ua/images/jurnal/2022_02-v60/2022_02-003_015-Khalturyn.pdf",
+          "bytes": 552781,
+          "sha256": "edfcaa7eecd5a304f288dbfad0c7b2cce3dcbb297f8418e783bfd71bb6a7ab3e"
+        }
+      ]
+    },
+    {
+      "id": "ru_veselov_reservoir_bragi2016",
+      "country": "RU",
+      "source_host_country": "KZ",
+      "source_provider": "KazNU geography journal, original authors",
+      "status": "open_primary_recreational_monitoring_summaries_not_rows",
+      "observed_public_record_structure": "Study explicitly concerns Veselovskoye Reservoir, Rostov region, Russia. Publication reports angler visitation and seasonal fish size/mass/composition, not a session spreadsheet.",
+      "provider_statistics": {
+        "example_year": 2015,
+        "mean_catch_kg_per_angler_day": 3.4
+      },
+      "relevant_source_common_labels": [
+        "silver_crucian",
+        "bream",
+        "roach_local_taran_label",
+        "rudd",
+        "common_carp",
+        "grass_carp",
+        "silver_carps"
+      ],
+      "denominator": "Published kg/angler/day average cannot create individual trips, exposures or zero observations. Day is not a measured number of active hours.",
+      "missing": [
+        "original interviews",
+        "date/angler/party keys",
+        "duration",
+        "target",
+        "individual catches and blanks"
+      ],
+      "access": "Full primary PDF obtained and text/tables inspected; no downloadable row attachment advertised in inspected PDF.",
+      "rights": "No open raw-data licence established; article accessibility alone is insufficient.",
+      "zero_status": "not_supplied",
+      "quota_added": 0,
+      "assets": [
+        {
+          "path": "ru-veselov2016.pdf",
+          "url": "https://bulletin-geography.kaznu.kz/index.php/1-geo/ru/article/download/542/454/1088",
+          "sha256": "de9d9a3fd7d293b6ea19230a651c10a7d2617809820f24536afce337d232aab1",
+          "bytes": 229872
+        }
+      ]
+    },
+    {
+      "id": "uk_norfolk_bream_telemetry_6436",
+      "country": "GB",
+      "source_provider": "European Tracking Network / VLIZ IMIS metadata",
+      "status": "open_telemetry_metadata_not_catch_effort_frame",
+      "provider_counts": {
+        "tagged_bream": 181,
+        "tagged_pike": 45
+      },
+      "observed_public_record_structure": "Metadata describes fish sampled by rod and line and tagged November 2017–September 2018; resource is an acoustic telemetry field experiment, linked to an ETN data viewer. Direct downloadURL in metadata is null.",
+      "denominator": "A tagged fish, receiver detection or movement position is not an independent angler trip. No effort/blank-trip frame supplied.",
+      "relevant_source_common_labels": [
+        "bream"
+      ],
+      "missing": [
+        "actual session records",
+        "effort denominator",
+        "zero-trip sampling",
+        "target link"
+      ],
+      "access": "Metadata obtained; no telemetry bulk or portal sessions downloaded because they cannot supply the needed denominator.",
+      "rights": "Provider metadata advertises CC BY 4.0 for dataset, attribution to Winter ER, Hindes AM, Lane S, Britton JR (2020).",
+      "zero_status": "not_applicable_to_telemetry_detections",
+      "quota_added": 0,
+      "assets": [
+        {
+          "path": "uk-norfolk-metadata.html",
+          "url": "https://compendiumcoastandsea.be/en/imis-mog?dasid=6436&module=dataset",
+          "sha256": "582ab8ee274918c861a77df3bd5a92be53d2ea068d06f6b3c1ec19b479cc0cc8",
+          "bytes": 43196
+        }
+      ]
+    }
+  ],
+  "excluded_existing_or_related": [
+    {
+      "id": "monk2017",
+      "reason": "Already imported; Dryad/Zenodo mirrors are the same cohort."
+    },
+    {
+      "id": "fangstjournalen_ifiske_kaunas",
+      "reason": "Existing registry and audit cover Fangstjournalen, iFiske and 929 Kaunas interviews; not counted again."
+    },
+    {
+      "id": "lithuania_zenodo18162824",
+      "status": "new_archive_url_checked_but_annual_derived_tables_not_new_trips",
+      "assets": [
+        {
+          "path": "lithuania-zenodo.json",
+          "url": "https://zenodo.org/api/records/18162824",
+          "sha256": "0468a39e539eccca5aff5659cee6f68b4f3b745d7cc75fcc7c0d5ac5e85bafc7",
+          "bytes": 4099
+        },
+        {
+          "path": "lithuania-trends.zip",
+          "url": "https://zenodo.org/api/records/18162825/files/eglejak/Curonian-BLtrends.zip/content",
+          "bytes": 41366,
+          "sha256": "b5b57f3729da35a000cb666c317f95b20008a2f63960a3e888694fc2508c5457"
+        }
+      ],
+      "observed_schemas": [
+        {
+          "member": "eglejak-Curonian-e9df91f/CL_allCatchCPUE_2023.csv",
+          "sha256": "75bcc854f4eb18fecc5b050006662a0b1dcfcd2bbd6d6bc7431eb18ca009ba20",
+          "rows": 385,
+          "columns": [
+            "Year",
+            "Species",
+            "Catch_total_com",
+            "Catch_local_com",
+            "cpue",
+            "se"
+          ]
+        },
+        {
+          "member": "eglejak-Curonian-e9df91f/Kaunas_allCatchCPUE_2023.csv",
+          "sha256": "dc1eb6f7e6067114f8052f0477a9bf4b5fa5a90b019464cef413b5f038b3d1cc",
+          "rows": 165,
+          "columns": [
+            "Year",
+            "Species",
+            "Catch_com",
+            "Catch_recreat",
+            "cpue",
+            "cpue_SE"
+          ]
+        },
+        {
+          "member": "eglejak-Curonian-e9df91f/fish_length.csv",
+          "sha256": "b9e23b1808c1a92761e805eda0fc2c5ff6d3d4b57d5c9bc33c808b6af5c83091",
+          "rows": 834,
+          "columns": [
+            "year",
+            "fit",
+            "se",
+            "lower",
+            "upper",
+            "species",
+            "area",
+            "indic"
+          ]
+        }
+      ],
+      "reason": "165 Kaunas year-species rows,385 Curonian year-species rows,834 fitted length summary rows. Annual extrapolated recreational catch is not a new individual diary and may reuse the already known Kaunas surveys."
+    }
+  ],
+  "audit": {
+    "new_primary_leads": 5,
+    "obtained_individual_trip_rows": 0,
+    "quota_added": 0,
+    "downloads": 9,
+    "download_bytes": 1635387,
+    "maximum_screen_download_bytes": 3000000,
+    "raw_data_bulk": false,
+    "contacts_sent": 0,
+    "model_calls": 0,
+    "core_changed": false
+  },
+  "result": "No new verified open individual session dataset from these five leads. Omakala is a promising documented zero-trip frame but private; the other sources lack the required supplied session denominator.",
+  "raw_root": "research-data/eurasia-primary-leads-20261130",
+  "limitations": [
+    "Species mentions do not establish target intention or an exclusive feeding profile.",
+    "No zero inferred from missing catches or missing rows.",
+    "No 24-hour exposure inferred from daily aggregate units.",
+    "No source host/language used as fishing country.",
+    "No login, permission or HTTP restriction bypassed."
+  ]
+}
