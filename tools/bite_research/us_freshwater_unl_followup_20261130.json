@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-30",
+  "scope": "Published no-auth UNL URI bounded metadata followup; independent schema-first USGS/EDI/BC leads",
+  "product_export_enabled": false,
+  "quota_added": 0,
+  "trip_rows_downloaded": 0,
+  "assets": [
+    {
+      "path": "research-data/us-unl-followup-20261130/primary_book.html",
+      "url": "https://modern-creel-surveys.netlify.app/chapters/creel-connect",
+      "bytes": 146026,
+      "sha256": "92314ba2d5a7999b059e7d4d196fecb197db7dda7b7ebbbdec944c172d12ad6a"
+    },
+    {
+      "path": "research-data/us-unl-followup-20261130/requests.json",
+      "bytes": 695,
+      "sha256": "a2bc87237e8cd44f8a5d21fab208d74aaa2a02d7276750de0917315df0a4a73e",
+      "role": "local request observation, not remote body"
+    }
+  ],
+  "unl": {
+    "published_source": "https://modern-creel-surveys.netlify.app/chapters/creel-connect",
+    "published_no_auth_base": "http://creelsurvey.unl.edu/api/",
+    "published_named_endpoint": "GetCatchData",
+    "named_endpoint_requested": false,
+    "reason_not_requested": "No published verified query parameter or server-side <=5-row limit located; survey-wide download not authorized in this pilot. Base404 does not establish endpoint closure.",
+    "published_companion_repo": "https://github.com/chrischizinski/tidycreel",
+    "companion_path": "tidycreel.connect/R",
+    "companion_path_observation": "GitHub contents404; current root directory listing lacks companion directory. Book installation comment says after package is published.",
+    "unl_get_budget": 3,
+    "unl_requests": [
+      {
+        "label": "robots",
+        "url": "https://creelsurvey.unl.edu/robots.txt",
+        "credentials": false,
+        "redirect_followed": false,
+        "status": 404,
+        "location": null,
+        "result": "http_stop"
+      },
+      {
+        "label": "published_api_base",
+        "url": "http://creelsurvey.unl.edu/api/",
+        "credentials": false,
+        "redirect_followed": false,
+        "status": 301,
+        "location": "https://creelsurvey.unl.edu/api/",
+        "result": "redirect_stop"
+      },
+      {
+        "label": "published_api_https_redirect_target",
+        "url": "https://creelsurvey.unl.edu/api/",
+        "credentials": false,
+        "redirect_followed": false,
+        "status": 404,
+        "location": null,
+        "result": "http_stop"
+      }
+    ],
+    "observed_schema": null,
+    "date_fields_documented_only": [
+      "cd_Date"
+    ],
+    "event_id_documented_only": "ii_UID",
+    "trip_status_documented_only": "ii_TripType",
+    "effort_units": null,
+    "zeros": null,
+    "target_species": null,
+    "license": "No UNL data license established; software license does not license agency rows.",
+    "access_conclusion": "Published base URI currently404. Precise no-auth data endpoint accessibility remains unresolved; no login/auth bypass or guessed endpoint."
+  },
+  "new_leads": [
+    {
+      "id": "usgs_bugflows_2019",
+      "url": "https://data.usgs.gov/datacatalog/data/USGS%3A5d962e20e4b0c4f70d110ece",
+      "unit_evidence": "Metadata explicitly describes paired anglers fishing Friday/Saturday and/or Sunday/Monday during June and August2019; independence requires paired-angler clustering.",
+      "schema_obtained": false,
+      "blocker": "Direct metadata web403; stop no bypass. Search-index primary extract pairs BugFlows title with DOI P94N7GI9, while USGS primary page assigns that DOI to insect-only Hydropsyche data. Resolve canonical release before downloading.",
+      "conflicting_primary": "https://www.usgs.gov/data/adult-net-spinning-caddisfly-hydropsyche-spp-catch-rates-and-morphology-large-rivers",
+      "alternative_doi_documented_secondary_government": "https://doi.org/10.5066/P9WA8D0G",
+      "quota_added": 0
+    },
+    {
+      "id": "edi_sagehen_1953_1961",
+      "publisher": "University of California Berkeley Sagehen Creek Field Station",
+      "source_url": "https://sagehen.ucnature.org/sagehen-datasets/",
+      "published_dataset_url": "https://doi.org/10.6073/pasta/7b6ddfc376fc341b1362e9ee3b1883e2",
+      "title": "Sagehen Creek Creel Census",
+      "years": "1953–1961",
+      "schema_obtained": false,
+      "blocker": "Published DOI ordinary web request403; no underlying service URI guessed or alternate route used. Index does not establish trip vs aggregate rows.",
+      "license": "Not established for underlying data.",
+      "quota_added": 0,
+      "direct_index_cache_observation": "Ordinary urllib GET returned HTTPError; no alternate transport attempted. University index evidence is primary web-rendered extract only, not a locally pinned body."
+    },
+    {
+      "id": "bc_arrow_1998_1999",
+      "url": "https://a100.gov.bc.ca/pub/acat/public/viewReport.do?reportId=90",
+      "title": "Arrow Lakes Reservoir Creel Survey and Contribution of Hatchery Production in1998 and1999",
+      "unit": "Published report summarizes and extrapolates access-point creel survey; not individual trip microdata.",
+      "schema_obtained": false,
+      "blocker": "Primary catalogue explicitly Data Files: No files of this type available. Report exists, but microdata not published in this catalogue entry.",
+      "kokanee_target_intention_proven": false,
+      "quota_added": 0
+    }
+  ],
+  "excluded_repeats": [
+    "Stampede handled by another agent",
+    "Lake Roosevelt DSA handled by another agent",
+    "CreelCat aggregates already screened",
+    "WDFW/NOAA/NPS existing sources"
+  ],
+  "next_steps": [
+    "UNL needs published endpoint implementation and verified server-side sample cap; do not infer access denial from homepage login or API base404.",
+    "Sagehen remains potential real historical creel source but unit/schema/license not yet verified.",
+    "BugFlows requires DOI provenance reconciliation before data acquisition.",
+    "BC Arrow report aggregates cannot substitute for raw individual interview rows."
+  ]
+}

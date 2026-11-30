@@ -1,0 +1,1020 @@
+{
+  "format": "fishtactix.japan-himemasu-bounded-source-review/v1",
+  "reviewed_on": "2026-11-30",
+  "status": "New sidecar pilot only. No core/profile/old manifest/old gold/quotas/weights changed.",
+  "audit": {
+    "format": "fishtactix.japan-himemasu-bounded-pilot-audit/v1",
+    "unique_source_reports_seen": 14,
+    "pilot_reports": 14,
+    "previously_cached_reports": 9,
+    "new_report_identities_in_pilot": 5,
+    "target_kinds": {
+      "single_explicit_target": 2,
+      "not_explicitly_reviewed_himemasu_target": 9,
+      "sequential_target_unsplit": 2,
+      "mixed_target_not_separated": 1
+    },
+    "masks": {
+      "explicit_himemasu_target": 5,
+      "reported_himemasu_count_or_range": 14,
+      "compound_target_with_reported_clock_unsplit": 3
+    },
+    "quantity_scope": "All source quantities preserved; table or search presence does not establish individual ownership or intent.",
+    "cross_region_validation_performed": false,
+    "verified_sessions_created": 0,
+    "quota_added": 0,
+    "model_calls": 0,
+    "discovery_html_responses": 6,
+    "discovery_bytes": 682549,
+    "actual_new_report_identities_seen": 5,
+    "source_cache_rows_checked": 8922,
+    "source_cache_sha256": "2c045b05369419d70adcc40c139b835b3f90d281228b56634fad6d2bd55a37e7",
+    "historical_query_response_conflicts": 3
+  },
+  "existing8922_findings": {
+    "catch_mentions": 9,
+    "explicit_target_mentions": 2,
+    "target_kind": "Both existing declarations are sequential Himemasu-to-Wakasagi, not isolated full-trip Himemasu exposure.",
+    "report_ids_with_catch_mentions": [
+      "2479100",
+      "2809131",
+      "4036459",
+      "5082919",
+      "5087019",
+      "5110308",
+      "5175361",
+      "5280332",
+      "5333351"
+    ],
+    "explicit_sequential_target_ids": [
+      "5110308",
+      "5333351"
+    ],
+    "not_promoted": "Wakasagi, Native Trout, missing and generic targets are not changed by a caught Himemasu row."
+  },
+  "discovery": {
+    "max_html": 6,
+    "max_total_bytes": 1000000,
+    "actual_html": 6,
+    "actual_bytes": 682549,
+    "ordinary_published_form": "GET https://castingnet.jp/choka/search.php with the existing form fish/choko_ys/choko_ms/pref fields and observed pagination link. No hidden endpoint or all-site search.",
+    "provider_robots": {
+      "path": "research-data/casting-prefecture-review-20261130/robots.txt",
+      "sha256": "8247c571e1cadaade59efdb0da6208d734f57b74385a79b535082c69c9264ebb",
+      "new_request": false
+    },
+    "new_report_host": false,
+    "assets": [
+      {
+        "label": "himemasu-page1",
+        "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9",
+        "bytes": 124865,
+        "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+      },
+      {
+        "label": "chip-page1",
+        "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%81%E3%83%83%E3%83%97",
+        "bytes": 124853,
+        "sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d"
+      },
+      {
+        "label": "himemasu-page2",
+        "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=&choko_ms=&page=2",
+        "bytes": 58236,
+        "sha256": "3c1a49f45935eb831eb538bc2394cbd4017a72e48c2f1e02fa727c1bb1d54521"
+      },
+      {
+        "label": "himemasu-2025",
+        "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025",
+        "bytes": 124865,
+        "sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0"
+      },
+      {
+        "label": "himemasu-2024",
+        "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024",
+        "bytes": 124865,
+        "sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12"
+      },
+      {
+        "label": "himemasu-2025-fullform",
+        "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=",
+        "bytes": 124865,
+        "sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc"
+      }
+    ],
+    "response_period_checks": [
+      {
+        "label": "himemasu-page1",
+        "source_sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe",
+        "reports_returned": 8,
+        "requested_year": null,
+        "returned_source_years": [
+          "2026"
+        ],
+        "requested_year_conflicts_with_returned_dates": false,
+        "historical_filter_success_not_assumed": true
+      },
+      {
+        "label": "chip-page1",
+        "source_sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d",
+        "reports_returned": 8,
+        "requested_year": null,
+        "returned_source_years": [
+          "2026"
+        ],
+        "requested_year_conflicts_with_returned_dates": false,
+        "historical_filter_success_not_assumed": true
+      },
+      {
+        "label": "himemasu-page2",
+        "source_sha256": "3c1a49f45935eb831eb538bc2394cbd4017a72e48c2f1e02fa727c1bb1d54521",
+        "reports_returned": 0,
+        "requested_year": null,
+        "returned_source_years": [],
+        "requested_year_conflicts_with_returned_dates": false,
+        "historical_filter_success_not_assumed": true
+      },
+      {
+        "label": "himemasu-2025",
+        "source_sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0",
+        "reports_returned": 8,
+        "requested_year": "2025",
+        "returned_source_years": [
+          "2026"
+        ],
+        "requested_year_conflicts_with_returned_dates": true,
+        "historical_filter_success_not_assumed": true
+      },
+      {
+        "label": "himemasu-2024",
+        "source_sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12",
+        "reports_returned": 8,
+        "requested_year": "2024",
+        "returned_source_years": [
+          "2026"
+        ],
+        "requested_year_conflicts_with_returned_dates": true,
+        "historical_filter_success_not_assumed": true
+      },
+      {
+        "label": "himemasu-2025-fullform",
+        "source_sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc",
+        "reports_returned": 8,
+        "requested_year": "2025",
+        "returned_source_years": [
+          "2026"
+        ],
+        "requested_year_conflicts_with_returned_dates": true,
+        "historical_filter_success_not_assumed": true
+      }
+    ],
+    "duplicate_response_limit": "Chip and year variants returned the same current IDs; historical queries were not assumed to work. Three explicit requested-year mismatches are recorded. Page2 returned no parseable reports; no cap increase or retries followed.",
+    "complete_source_cohort_claimed": false
+  },
+  "primary_profile_evidence": [
+    {
+      "id": "aomori-fisheries-institute",
+      "url": "https://www.aomori-itc.or.jp/soshiki/suisan_naisuimen/naisuimen/himemasu.html",
+      "locator": "和名/学名/英名/特徴/生態",
+      "short_quote": "特徴：ベニザケの陸封型",
+      "finding": "Official fisheries institute maps Himemasu to Oncorhynchus nerka/Kokanee and the landlocked form. Towada lake juveniles grow on crustacean zooplankton and mature after lake residence before autumn reproduction.",
+      "scope": "Typical life-form profile, not a direct dietary observation or fixed adult age of every angling fish. Lake growth-phase feeding and spawning response remain distinct."
+    },
+    {
+      "id": "nies-himemasu",
+      "url": "https://www.nies.go.jp/biodiversity/invasive/DB/detail/50160.html",
+      "locator": "Scientific name, morphology/life-form, food and remarks",
+      "short_quote": "陸封型をヒメマス",
+      "finding": "NIES distinguishes landlocked Himemasu from anadromous Benizake, lists Kokanee as an English name and crustacean zooplankton as food with insect/benthic prey variation.",
+      "scope": "The same page combines life histories; its marine migration paragraph is not applied to landlocked angling fish. The remarks explicitly distinguish coexisting Kunimasu Oncorhynchus kawamurae in Saiko; generic trout/unidentified salmonids are not silently renamed."
+    },
+    {
+      "id": "chitose-official-alias",
+      "url": "https://www.city.chitose.lg.jp/c70/1002771/1002773/1002774/1004577.html",
+      "locator": "市の魚/ヒメマス",
+      "short_quote": "ヒメマスは「チップ」と呼ばれ",
+      "finding": "Chitose city identifies Chip as a local name for freshwater landlocked Himemasu and describes introduction from Akan to Shikotsu.",
+      "scope": "Name/life-form evidence only; no claim that the pilot contains Shikotsu trips and no new regulations/season coefficient is inferred."
+    }
+  ],
+  "biological_bridge": {
+    "same_species_candidate": "Oncorhynchus nerka",
+    "same_life_form_candidate": "Landlocked Kokanee/Himemasu/Chip",
+    "typical_group_candidate": "planktivores",
+    "not_anadromous_spawning_sockeye": true,
+    "individual_diet_assay_required": false,
+    "constraints": [
+      "Keep lake, seasonal/thermal phase, life-stage and capture method; do not equate a lure strike with ingestion.",
+      "Explicit Himemasu is usable declared identity; unknown generic trout or Kunimasu is not promoted. Genetic testing of every named fish is not required for the typical profile.",
+      "Saiko and Shikotsu are not automatically interchangeable with US reservoirs. Compare thermal regime, mixing, productivity/prey base, stocking/pressure and method when sourced.",
+      "No US individual Kokanee microdata have been acquired in this branch; this Japanese pilot is preparation for a future transfer check, not evidence of successful transfer."
+    ]
+  },
+  "pilot_records": [
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5345173",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/chip-page1.html",
+          "sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2024.html",
+          "sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025-fullform.html",
+          "sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025.html",
+          "sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page1.html",
+          "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+        }
+      ],
+      "already_in_existing8922": false,
+      "local_date": "2026-10-28",
+      "source_target_label": "ヒメマス",
+      "target_kind": "single_explicit_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "30 - 40 cm",
+          "source_count": "合計 40 匹",
+          "reported_total": 40,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "aac10480f94c8e6cb0efad89",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [],
+      "source_place_fingerprint": "6ece3f7f49944cfe2159fe34c081e4a57859bed80167d0a850a672d6c9d872a1",
+      "masks": {
+        "explicit_himemasu_target": true,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5345057",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/chip-page1.html",
+          "sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2024.html",
+          "sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025-fullform.html",
+          "sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025.html",
+          "sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page1.html",
+          "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+        }
+      ],
+      "already_in_existing8922": false,
+      "local_date": "2026-10-28",
+      "source_target_label": null,
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "30 - 40 cm",
+          "source_count": "合計 40 匹",
+          "reported_total": 40,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "b5db0343165364c7a353db7f",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [],
+      "source_place_fingerprint": "6ece3f7f49944cfe2159fe34c081e4a57859bed80167d0a850a672d6c9d872a1",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5333351",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/chip-page1.html",
+          "sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2024.html",
+          "sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025-fullform.html",
+          "sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025.html",
+          "sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page1.html",
+          "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+        },
+        {
+          "path": "research-data/japan-reports-20261130/wakasagi-2026-10/page-0002.html",
+          "sha256": "17733a9e1b569a11ac3a8bde351f54d5c3b64ebd7f7764870000e66cbb88e055"
+        }
+      ],
+      "already_in_existing8922": true,
+      "local_date": "2026-10-09",
+      "source_target_label": "ヒメマス～ワカサギ",
+      "target_kind": "sequential_target_unsplit",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "20 cm",
+          "source_count": "合計 1 匹",
+          "reported_total": 1,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": "6：30～14：30",
+      "reported_window_seconds": 28800,
+      "author_pseudonym_hash": "2f3e4bf17606f8ef2f99fad0",
+      "companions_status": "not_reported",
+      "public_waterbody_name_candidates": [
+        "西湖"
+      ],
+      "source_place_fingerprint": "af85e1b5ccaaf1f95618e33d082a8ed5dcd0613679f64064a2f11722b00981b5",
+      "masks": {
+        "explicit_himemasu_target": true,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": true,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5328130",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/chip-page1.html",
+          "sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2024.html",
+          "sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025-fullform.html",
+          "sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025.html",
+          "sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page1.html",
+          "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+        }
+      ],
+      "already_in_existing8922": false,
+      "local_date": "2026-09-26",
+      "source_target_label": null,
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "31 - 32 cm",
+          "source_count": "合計 2 匹",
+          "reported_total": 2,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "eec0899ad56e918696e752f4",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [
+        "芦ノ湖"
+      ],
+      "source_place_fingerprint": "61b1c15a2a26ef7f9f709061aea28cc2972e0625f27ffe9bdf6082abdbf0007a",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5311507",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/chip-page1.html",
+          "sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2024.html",
+          "sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025-fullform.html",
+          "sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025.html",
+          "sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page1.html",
+          "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+        }
+      ],
+      "already_in_existing8922": false,
+      "local_date": "2026-09-02",
+      "source_target_label": "ヒメマス、ホンマス",
+      "target_kind": "mixed_target_not_separated",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "25 cm",
+          "source_count": "合計 1 匹",
+          "reported_total": 1,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": "７時～１７時",
+      "reported_window_seconds": 36000,
+      "author_pseudonym_hash": "c8ca82e5be1f5db9da913dd8",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [
+        "湯ノ湖"
+      ],
+      "source_place_fingerprint": "1e1a5643809930fe407ab9ca539c6ae437bbdfaaf0659402878dbe977e0c91e3",
+      "masks": {
+        "explicit_himemasu_target": true,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": true,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5291084",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/chip-page1.html",
+          "sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2024.html",
+          "sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025-fullform.html",
+          "sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025.html",
+          "sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page1.html",
+          "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+        }
+      ],
+      "already_in_existing8922": false,
+      "local_date": "2026-08-02",
+      "source_target_label": "ヒメマス",
+      "target_kind": "single_explicit_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "25 cm",
+          "source_count": "合計 1 匹",
+          "reported_total": 1,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "ee8bf185fef59308ff54d04a",
+      "companions_status": "not_reported",
+      "public_waterbody_name_candidates": [
+        "芦ノ湖"
+      ],
+      "source_place_fingerprint": "61b1c15a2a26ef7f9f709061aea28cc2972e0625f27ffe9bdf6082abdbf0007a",
+      "masks": {
+        "explicit_himemasu_target": true,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5280332",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/chip-page1.html",
+          "sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2024.html",
+          "sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025-fullform.html",
+          "sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025.html",
+          "sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page1.html",
+          "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+        },
+        {
+          "path": "research-data/japan-reports-20261130/wakasagi-2026-07/page-0001.html",
+          "sha256": "68cbb9b0fec5d1f19b3c3cd3bcabc7efcc5c2a6b9b2eb3e66fc7d343035120d4"
+        }
+      ],
+      "already_in_existing8922": true,
+      "local_date": "2026-07-19",
+      "source_target_label": "ワカサギ",
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "29 cm",
+          "source_count": "合計 1 匹",
+          "reported_total": 1,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "ee8bf185fef59308ff54d04a",
+      "companions_status": "not_reported",
+      "public_waterbody_name_candidates": [
+        "芦ノ湖"
+      ],
+      "source_place_fingerprint": "61b1c15a2a26ef7f9f709061aea28cc2972e0625f27ffe9bdf6082abdbf0007a",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5175361",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/chip-page1.html",
+          "sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2024.html",
+          "sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025-fullform.html",
+          "sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025.html",
+          "sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0"
+        },
+        {
+          "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page1.html",
+          "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+        },
+        {
+          "path": "research-data/japan-reports-20261130/wakasagi-2026-02/page-0005.html",
+          "sha256": "806c2c715eaa53a6a705aa2f0f1ab8e03d955b1c9a9fbd739030c404429306c6"
+        }
+      ],
+      "already_in_existing8922": true,
+      "local_date": "2026-02-10",
+      "source_target_label": "氷上ワカサギ",
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "15 cm",
+          "source_count": "合計 1 匹",
+          "reported_total": 1,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "c7e51b03a49880b133de0053",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [
+        "岩洞湖"
+      ],
+      "source_place_fingerprint": "baca655ab65b82912b6f8c03055fba125df9d79f456ae27d9d56bcb1f28ff97c",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5110308",
+      "source_instances": [
+        {
+          "path": "research-data/japan-reports-20261130/wakasagi-2025-11/page-0004.html",
+          "sha256": "0c0970a4e1d56587505c84aac8c7c352928004e8528633a14647a8231d7e7aaf"
+        }
+      ],
+      "already_in_existing8922": true,
+      "local_date": "2025-11-06",
+      "source_target_label": "ヒメマスからのワカサギ",
+      "target_kind": "sequential_target_unsplit",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "20 - 20 cm",
+          "source_count": "合計 2 匹",
+          "reported_total": 2,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": "7：00～15：00",
+      "reported_window_seconds": 28800,
+      "author_pseudonym_hash": "2f3e4bf17606f8ef2f99fad0",
+      "companions_status": "not_reported",
+      "public_waterbody_name_candidates": [
+        "西湖"
+      ],
+      "source_place_fingerprint": "af85e1b5ccaaf1f95618e33d082a8ed5dcd0613679f64064a2f11722b00981b5",
+      "masks": {
+        "explicit_himemasu_target": true,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": true,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5087019",
+      "source_instances": [
+        {
+          "path": "research-data/japan-reports-20261130/wakasagi-2025-09/page-0001.html",
+          "sha256": "b419f32fc1a9e8b7865cbedc2bf35f5f29b0159ddaaca71f2959cff44e35db1f"
+        }
+      ],
+      "already_in_existing8922": true,
+      "local_date": "2025-09-27",
+      "source_target_label": null,
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "28 - 28 cm",
+          "source_count": "合計 2 匹",
+          "reported_total": 2,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "eec0899ad56e918696e752f4",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [
+        "芦ノ湖"
+      ],
+      "source_place_fingerprint": "61b1c15a2a26ef7f9f709061aea28cc2972e0625f27ffe9bdf6082abdbf0007a",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "5082919",
+      "source_instances": [
+        {
+          "path": "research-data/japan-reports-20261130/wakasagi-2025-09/page-0001.html",
+          "sha256": "b419f32fc1a9e8b7865cbedc2bf35f5f29b0159ddaaca71f2959cff44e35db1f"
+        }
+      ],
+      "already_in_existing8922": true,
+      "local_date": "2025-09-27",
+      "source_target_label": "ネイティブトラウト",
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "27 - 29 cm",
+          "source_count": "合計 5 匹",
+          "reported_total": 5,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": "6:00～16:00",
+      "reported_window_seconds": 36000,
+      "author_pseudonym_hash": "c913063f02ef9e0d780621fe",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [
+        "芦ノ湖"
+      ],
+      "source_place_fingerprint": "61b1c15a2a26ef7f9f709061aea28cc2972e0625f27ffe9bdf6082abdbf0007a",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "4036459",
+      "source_instances": [
+        {
+          "path": "research-data/japan-reports-20261130/wakasagi-2022-01/page-0003.html",
+          "sha256": "b99183c60402f5f1b35e22d33b431f6c4d00b0faa8732cd01db9ff368960d3f9"
+        }
+      ],
+      "already_in_existing8922": true,
+      "local_date": "2022-01-20",
+      "source_target_label": "氷上ワカサギ",
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "20 - 20 cm",
+          "source_count": "合計 4 匹",
+          "reported_total": 4,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "11fdd2885bab3b44aac95acb",
+      "companions_status": "not_reported",
+      "public_waterbody_name_candidates": [
+        "岩洞湖"
+      ],
+      "source_place_fingerprint": "baca655ab65b82912b6f8c03055fba125df9d79f456ae27d9d56bcb1f28ff97c",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "2809131",
+      "source_instances": [
+        {
+          "path": "research-data/japan-reports-20261130/wakasagi-2018-01/page-0001.html",
+          "sha256": "3c31e63aa352341805dd153ef92a180811ba4967c7987135660d947c2f819e65"
+        }
+      ],
+      "already_in_existing8922": true,
+      "local_date": "2018-01-31",
+      "source_target_label": "氷上ワカサギ",
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "35 cm",
+          "source_count": "合計 1 匹",
+          "reported_total": 1,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": "7：30～14：40",
+      "reported_window_seconds": 25800,
+      "author_pseudonym_hash": "3830b2baab8fd125203ab9db",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [
+        "岩洞湖"
+      ],
+      "source_place_fingerprint": "902defadd0d6f49f1ff1893125a39cf9b5b807d271736eda618fc43d79ffd242",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "2479100",
+      "source_instances": [
+        {
+          "path": "research-data/japan-reports-20261130/wakasagi-2017-01/page-0001.html",
+          "sha256": "3702e55edf4a09fb190d321e340d89c933d7cdb78907fd0b36ff86376ef5032b"
+        }
+      ],
+      "already_in_existing8922": true,
+      "local_date": "2017-01-26",
+      "source_target_label": "氷上ワカサギ",
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "20 - 25 cm",
+          "source_count": "合計 4 匹",
+          "reported_total": 4,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": "9：30～15：30",
+      "reported_window_seconds": 21600,
+      "author_pseudonym_hash": "47dad9982db84ce7ad144574",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [
+        "岩洞湖"
+      ],
+      "source_place_fingerprint": "ce5336412ccaede07b9f07f39edbefb6b1f45bbe96bdf10eea809f3deee6ded8",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    }
+  ],
+  "remaining_work": [
+    "Review actor and endpoint ownership without assigning each table total to the reporter.",
+    "Resolve sequential/mixed target periods before using the whole reported clock as Himemasu exposure.",
+    "Recover explicitly sourced method/clock facts if present; unknown values do not erase partial quantities.",
+    "If a historical provider query is later pursued, verify actual returned years/IDs before any larger source plan.",
+    "A future independently authorized source pilot may use another already reviewed provider filter; do not extend this six-HTML cap."
+  ],
+  "new_model_calls": 0,
+  "quota_added": 0,
+  "verified_sessions_created": 0,
+  "weights_changed": false
+}

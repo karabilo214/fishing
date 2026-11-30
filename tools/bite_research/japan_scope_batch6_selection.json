@@ -1,0 +1,178 @@
+{
+  "format": "fishtactix.japan-scope-batch6-selection/v1",
+  "selected_before_source_reading": true,
+  "seed": "fishtactix:japan-scope-batch6:offline:20261130:v1",
+  "queue_sha256": "c88aa7daff40aea1d4f48590f747cf6c7feeea2df625b7c2f740d376b6cb4c3c",
+  "excluded_gold_ids": 168,
+  "selection_rule": "Eight per declared candidate feeding group. Prefer clock+explicit solo declaration, then clock+eligible ending count, clock+ending cue, clock+numeric cue, clock, remaining. Ties SHA256(seed:report_id). Catch magnitude and success are not used.",
+  "selected_source_assets": [
+    {
+      "report_id": "3343439",
+      "group_candidate": "herbivores",
+      "selection_tier": 0,
+      "source_asset_path": "ayu-2019-09/page-0003.html",
+      "source_asset_sha256": "4469d568e2475b37bbc9bf5741ea143d9b2d1be6750a6833c1e797c97c54f25f"
+    },
+    {
+      "report_id": "4191670",
+      "group_candidate": "herbivores",
+      "selection_tier": 1,
+      "source_asset_path": "ayu-2022-07/page-0001.html",
+      "source_asset_sha256": "96979b8b95b2b6d656e73495ba63c9bd1119d924cb88d5b785f0c8b3a4ae1912"
+    },
+    {
+      "report_id": "5055292",
+      "group_candidate": "herbivores",
+      "selection_tier": 1,
+      "source_asset_path": "ayu-2025-08/page-0005.html",
+      "source_asset_sha256": "9d98ac511d1f9d17068e77056ecd1f15d750ff9c9b6dd448be30384961c5a513"
+    },
+    {
+      "report_id": "2620523",
+      "group_candidate": "herbivores",
+      "selection_tier": 1,
+      "source_asset_path": "ayu-2017-07/page-0010.html",
+      "source_asset_sha256": "bd7cae357d6736b4626a6ed424a664cf6f88788cf8269ff363c2b97e2584b2d8"
+    },
+    {
+      "report_id": "4788221",
+      "group_candidate": "herbivores",
+      "selection_tier": 1,
+      "source_asset_path": "ayu-2024-08/page-0006.html",
+      "source_asset_sha256": "976b19d114c2803357350865ef88a26237ab76d0e222a4905ba5025e9a5dd429"
+    },
+    {
+      "report_id": "3895777",
+      "group_candidate": "herbivores",
+      "selection_tier": 1,
+      "source_asset_path": "ayu-2021-08/page-0003.html",
+      "source_asset_sha256": "520c48d93d68e0a7542ea5b87435520f90cbf04da0f25f6168831dfd170fbcb5"
+    },
+    {
+      "report_id": "3899893",
+      "group_candidate": "herbivores",
+      "selection_tier": 1,
+      "source_asset_path": "ayu-2021-08/page-0001.html",
+      "source_asset_sha256": "e8f1c43a01bff956c80111a438ce7c8ad48918926b73a0c1bce4042bdaa5767f"
+    },
+    {
+      "report_id": "2689346",
+      "group_candidate": "herbivores",
+      "selection_tier": 1,
+      "source_asset_path": "ayu-2017-09/page-0005.html",
+      "source_asset_sha256": "4ad809b3bc650de61e00ec55ffb1ca00d6e36f618a6a336a24ed4c9e7a10c9ef"
+    },
+    {
+      "report_id": "4284424",
+      "group_candidate": "planktivores",
+      "selection_tier": 0,
+      "source_asset_path": "wakasagi-2022-11/page-0002.html",
+      "source_asset_sha256": "7f838958109de55258d29c53fd651dd36c6643360dd65183cdf77a75b201d729"
+    },
+    {
+      "report_id": "4354084",
+      "group_candidate": "planktivores",
+      "selection_tier": 0,
+      "source_asset_path": "wakasagi-2023-02/page-0004.html",
+      "source_asset_sha256": "5a86f2c635dd9f0112b3bddc8b3bfa105a73a38f8435c71f87069355cf90d279"
+    },
+    {
+      "report_id": "4260762",
+      "group_candidate": "planktivores",
+      "selection_tier": 0,
+      "source_asset_path": "wakasagi-2022-10/page-0002.html",
+      "source_asset_sha256": "bb5052bae8d5ff1b8bed40ecb4ae438526981fb433a1702753fe555f42694fc5"
+    },
+    {
+      "report_id": "3457632",
+      "group_candidate": "planktivores",
+      "selection_tier": 1,
+      "source_asset_path": "wakasagi-2020-01/page-0001.html",
+      "source_asset_sha256": "4d56b09f4e5fd96a0fd958bbcee8f66cda85fc0490d2f71e23cdd2d2522df8aa"
+    },
+    {
+      "report_id": "5135454",
+      "group_candidate": "planktivores",
+      "selection_tier": 1,
+      "source_asset_path": "wakasagi-2025-12/page-0006.html",
+      "source_asset_sha256": "553953e1455705f6df48ba3c58a6a5c8f92cb5c6ef3bf90acfe771a8cdcc1016"
+    },
+    {
+      "report_id": "3945278",
+      "group_candidate": "planktivores",
+      "selection_tier": 1,
+      "source_asset_path": "herabuna-2021-10/page-0003.html",
+      "source_asset_sha256": "9f40ce0cd0f6e35619272d2193cc881c2e9430a29f481f12a104175a0b611b28"
+    },
+    {
+      "report_id": "2984762",
+      "group_candidate": "planktivores",
+      "selection_tier": 1,
+      "source_asset_path": "herabuna-2018-08/page-0002.html",
+      "source_asset_sha256": "e508a43985c0fc4deb14f765cb767c9c5ba0ab73b4cf7b7babd53b465ec1f9ee"
+    },
+    {
+      "report_id": "3439693",
+      "group_candidate": "planktivores",
+      "selection_tier": 1,
+      "source_asset_path": "herabuna-2020-01/page-0003.html",
+      "source_asset_sha256": "86a7f4cc53ddb5c15896085fa1b51681ca40a65aafbe70dc8994879122cb1f33"
+    },
+    {
+      "report_id": "2582317",
+      "group_candidate": "mixed_feeders",
+      "selection_tier": 2,
+      "source_asset_path": "carp-2017-05/page-0001.html",
+      "source_asset_sha256": "0935739ceff792a7bb31fcd31c98ae86d321138b91b2ea3a871f7c8461d8faa5"
+    },
+    {
+      "report_id": "5247756",
+      "group_candidate": "mixed_feeders",
+      "selection_tier": 2,
+      "source_asset_path": "carp-2026-06/page-0001.html",
+      "source_asset_sha256": "ca6a7e782acf50596bc56dff24b48c1a70f6c79000c237f23732b3a9f23747cb"
+    },
+    {
+      "report_id": "5328983",
+      "group_candidate": "mixed_feeders",
+      "selection_tier": 2,
+      "source_asset_path": "carp-2026-10/page-0001.html",
+      "source_asset_sha256": "448e6b96b3543ac61eeb59d1603296d9fe37c68c41a40ef82ac94926103bf311"
+    },
+    {
+      "report_id": "3774608",
+      "group_candidate": "mixed_feeders",
+      "selection_tier": 2,
+      "source_asset_path": "carp-2021-03/page-0001.html",
+      "source_asset_sha256": "268bf1de934f1ba35272a748ec6c65b508ce51b337e150046ab6c0af632410c3"
+    },
+    {
+      "report_id": "2894774",
+      "group_candidate": "mixed_feeders",
+      "selection_tier": 2,
+      "source_asset_path": "carp-2018-05/page-0001.html",
+      "source_asset_sha256": "48ee16610aa741e906ca8c269cb9425bbfdee6fa0522549104044bb4349c7db0"
+    },
+    {
+      "report_id": "5074482",
+      "group_candidate": "mixed_feeders",
+      "selection_tier": 4,
+      "source_asset_path": "carp-2025-09/page-0001.html",
+      "source_asset_sha256": "1ab2e8f9017268156b01449d98095d21fff9bf68139f04182a6a74f012594474"
+    },
+    {
+      "report_id": "3213216",
+      "group_candidate": "mixed_feeders",
+      "selection_tier": 4,
+      "source_asset_path": "carp-2019-05/page-0001.html",
+      "source_asset_sha256": "d6a9628cb25a522d16651f09565b20ed9421956b21abe4b54174317994e89b66"
+    },
+    {
+      "report_id": "2654182",
+      "group_candidate": "mixed_feeders",
+      "selection_tier": 4,
+      "source_asset_path": "carp-2017-08/page-0001.html",
+      "source_asset_sha256": "b1866046b23e323603bb20f8df0e3cd645293f5b4d32d5cbac89c7cb81b5a6fc"
+    }
+  ]
+}

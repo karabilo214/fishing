@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.3.0",
   "meaning": "Typical feeding profiles, not observations of diet or universal species membership.",
   "profiles": [
     {
@@ -121,6 +121,24 @@
         "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1987/854/oneil.pdf"
       ],
       "scope": "Typical non-larval angling-sized bottom-invertebrate feeding in western Atlantic coastal/estuarine waters. Not an observed diet for each catch; detritus, small fish, prey availability and life-stage differences remain relevant."
+    },
+    {
+      "scientific_name": "Clupea harengus",
+      "group": "planktivores",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.fisheries.noaa.gov/species/atlantic-herring",
+      "source_asset_sha256": "fe75ef89140f1fdfb55440f1bbd9489ea3261c775f7a57f31f147d446eba9b27",
+      "review_evidence_file": "noaa_herring_profile_review_20261130.json",
+      "scope": "Typical plankton-feeding profile for angling-sized Atlantic herring. Fish larvae are ichthyoplankton. This does not assign a diet to each captured fish or resolve other herring-family and river-herring labels."
+    },
+    {
+      "scientific_name": "Ictalurus punctatus",
+      "group": "mixed_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://mdc.mo.gov/discover-nature/field-guide/channel-catfish",
+      "source_asset_sha256": "e755b9fac2799a9f3e2b7816046582d52b8a2457b6497a6d45e29c232ceff437",
+      "review_evidence_file": "noaa_channel_profile_review_20261130.json",
+      "scope": "Typical angling-sized omnivorous profile, not observed individual diet or confirmed adulthood. Known early juveniles below 4 inches feed mainly on small insects and require a separate stage-specific interpretation. Unknown age remains unknown; a single measured catch does not establish the life stage of the whole targeted population."
     }
   ],
   "study_overrides": [

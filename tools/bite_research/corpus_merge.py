@@ -51,6 +51,10 @@ from .japan_scope_batch4 import review_batch as review_japan_scope_batch4
 from .japan_scope_batch5 import REVIEW as JAPAN_SCOPE_BATCH5_REVIEW
 from .japan_scope_batch5 import SELECTION as JAPAN_SCOPE_BATCH5_SELECTION
 from .japan_scope_batch5 import review_batch as review_japan_scope_batch5
+from .japan_scope_batch6 import REVIEW as JAPAN_SCOPE_BATCH6_REVIEW
+from .japan_scope_batch6 import SELECTION as JAPAN_SCOPE_BATCH6_SELECTION
+from .japan_scope_batch6 import review_batch as review_japan_scope_batch6
+from .japan_scope_batch6 import verify_queue_selection as verify_japan_scope_batch6_queue
 from .japan_waterbody_anchors import validate as validate_japan_anchors
 from .kishinami_collector import load_candidate_cache
 from .kishinami_scope_review import load_review as load_kishinami_scope_review
@@ -1254,6 +1258,30 @@ def main(argv=None):
         if annotation["report_id"] in scope_by_id:
             raise ValueError("Japanese fifth scope batch overlaps prior review")
         scope_by_id[annotation["report_id"]] = annotation
+    japan_scope_batch6_selection = json.loads(JAPAN_SCOPE_BATCH6_SELECTION.read_text())
+    verify_japan_scope_batch6_queue(
+        (
+            args.data / "japan-scope-candidates-v2-20261130/new-priority-candidates.json"
+        ).read_bytes(),
+        japan_scope_batch6_selection,
+    )
+    scope_batch6_records, japan_scope_batch6_audit = review_japan_scope_batch6(
+        japan_root,
+        json.loads(JAPAN_SCOPE_BATCH6_REVIEW.read_text()),
+        {
+            "reports": list(scope_by_id.values())
+            + json.loads(JAPAN_SCOPE_BATCH3_REVIEW.read_text()).get(
+                "supplemental_unmapped_target_reports", []
+            )
+        },
+        json.loads(JAPAN_CATALOGUE.read_text()),
+        json.loads(JAPAN_REVIEW.read_text()),
+        japan_scope_batch6_selection,
+    )
+    for annotation in scope_batch6_records:
+        if annotation["report_id"] in scope_by_id:
+            raise ValueError("Japanese sixth scope batch overlaps prior review")
+        scope_by_id[annotation["report_id"]] = annotation
     for row in japan_records:
         if row["unit_key"] in scope_by_id:
             row["context"]["scope_review"] = scope_by_id[row["unit_key"]]
@@ -1479,6 +1507,29 @@ def main(argv=None):
             }
             for asset in job_assets
         ]
+    from .swac_competitions import load_batch as load_swac_competitions
+
+    swac_root = args.data / "saffron-walden-pilot-20261130"
+    swac_rows, swac_audit, swac_assets = load_swac_competitions(
+        swac_root, unit, repo_root=HERE.parents[1], data_root=args.data
+    )
+    records += swac_rows
+    for asset in swac_assets:
+        path = Path(asset["path"])
+        if path.parts[0] == "research-data":
+            relative = Path(*path.parts[1:])
+            asset_root, asset_path = str(relative.parent), relative.name
+        else:
+            asset_root, asset_path = str(swac_root.relative_to(args.data)), asset["path"]
+        inventory.append(
+            {
+                **asset,
+                "source": "swac_match_pilot",
+                "path": asset_path,
+                "root": asset_root,
+                "license": "unresolved_research_quarantine_no_product_export",
+            }
+        )
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -1495,6 +1546,18 @@ def main(argv=None):
         records,
         args.data / "session-expansion/escanaba2021/incidental.csv",
         args.data / "escanaba-covariates-20261130/article.html",
+    )
+    from .bunbun_scope_batch2 import apply_overlay as apply_bunbun_scope_batch2
+    from .bunbun_scope_batch2 import load_overlay as load_bunbun_scope_batch2
+
+    bunbun_scope_rows, bunbun_scope_audit, bunbun_scope_assets = load_bunbun_scope_batch2(
+        HERE.parents[1]
+    )
+    inventory_sha256 = {asset.get("sha256") for asset in inventory}
+    if any(asset["sha256"] not in inventory_sha256 for asset in bunbun_scope_assets):
+        raise ValueError("Bunbun scope review must reuse existing source assets")
+    bunbun_scope_audit["attached_to_original_reports"] = apply_bunbun_scope_batch2(
+        records, bunbun_scope_rows
     )
     kishinami_scope_rows, kishinami_scope_audit = load_kishinami_scope_review(
         kishinami_candidate_root
@@ -1520,6 +1583,22 @@ def main(argv=None):
 
     cross_source_lake_audit = attach_reviewed_lake_references(
         records, HERE.parents[1], data_root=args.data
+    )
+    from .retailer_lake_overlay_v2 import attach as attach_retailer_lake_references_v2
+
+    retailer_lake_v2_audit = attach_retailer_lake_references_v2(
+        records, HERE.parents[1], data_root=args.data
+    )
+    from .retailer_geography_review import apply as apply_retailer_geography_review
+
+    retailer_geography_audit = apply_retailer_geography_review(records)
+    from .casting_prefecture_review import attach as attach_casting_prefecture_countries
+
+    casting_prefecture_audit = attach_casting_prefecture_countries(records, HERE.parents[1])
+    from .retailer_weather_overlay_v2 import attach_weather as attach_retailer_weather_v2
+
+    retailer_weather_v2_audit = attach_retailer_weather_v2(
+        records, args.data / "retailer-weather-v2-20261130"
     )
     anchors_path = HERE / "enrichment_anchors.json"
     anchor_count = apply_anchors(records, json.loads(anchors_path.read_text())["anchors"])
@@ -1557,6 +1636,12 @@ def main(argv=None):
                 (HERE / "fishingsib_narrative_review.json").read_bytes()
             ).hexdigest(),
             "cross_source_lake_references": cross_source_lake_audit,
+            "retailer_lake_references_v2": retailer_lake_v2_audit,
+            "retailer_geography_review": retailer_geography_audit,
+            "casting_prefecture_countries": casting_prefecture_audit,
+            "retailer_weather_v2": retailer_weather_v2_audit,
+            "bunbun_scope_batch2": bunbun_scope_audit,
+            "swac_competitions": swac_audit,
             "japan_waterbody_anchors": japan_anchor_audit,
             "japan_waterbody_anchors_sha256": hashlib.sha256(
                 japan_anchor_path.read_bytes()
@@ -1566,6 +1651,13 @@ def main(argv=None):
             "japan_scope_batch3": japan_scope_batch3_audit,
             "japan_scope_batch4": japan_scope_batch4_audit,
             "japan_scope_batch5": japan_scope_batch5_audit,
+            "japan_scope_batch6": japan_scope_batch6_audit,
+            "japan_scope_batch6_review_sha256": hashlib.sha256(
+                JAPAN_SCOPE_BATCH6_REVIEW.read_bytes()
+            ).hexdigest(),
+            "japan_scope_batch6_selection_sha256": hashlib.sha256(
+                JAPAN_SCOPE_BATCH6_SELECTION.read_bytes()
+            ).hexdigest(),
             "japan_scope_batch5_review_sha256": hashlib.sha256(
                 JAPAN_SCOPE_BATCH5_REVIEW.read_bytes()
             ).hexdigest(),

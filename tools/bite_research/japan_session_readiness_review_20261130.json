@@ -1,0 +1,153 @@
+{
+  "automatic_quota_increase": 0,
+  "distinct_anonymous_authors": 96,
+  "distinct_source_location_day_contexts": 189,
+  "format": "fishtactix.japan-session-readiness-evidence/v1",
+  "groups": {
+    "benthic_invertebrate_feeders": {
+      "existing_closed_personal_quantity_clock_mask": 6,
+      "existing_personal_quantity_clock_mask": 6,
+      "feeding_group_explicitly_reviewed": 10,
+      "reported_clock_present_not_net_active": 10,
+      "reported_count_rate_research_mask_endpoint_review_required": 6,
+      "reviewed_party_exact_quantity": 3,
+      "reviewed_personal_quantity_present_including_conflicts": 6,
+      "source_table_count_present_owner_not_assumed": 10
+    },
+    "herbivores": {
+      "existing_closed_personal_quantity_clock_mask": 28,
+      "existing_personal_quantity_clock_mask": 40,
+      "feeding_group_explicitly_reviewed": 70,
+      "inventory_endpoint_separate_unit": 1,
+      "participant_clock_alignment_blocked": 6,
+      "reported_clock_present_not_net_active": 65,
+      "reported_count_rate_research_mask_endpoint_review_required": 27,
+      "reviewed_decoy_inclusive_personal_score": 3,
+      "reviewed_explicit_natural_capture_count": 11,
+      "reviewed_personal_approximate_point": 1,
+      "reviewed_personal_conflicting_quantity": 1,
+      "reviewed_personal_quantity_present_including_conflicts": 50,
+      "reviewed_stage_or_partial_outcome": 9,
+      "source_table_count_present_owner_not_assumed": 55,
+      "source_table_range_present_owner_not_assumed": 15
+    },
+    "mixed_feeders": {
+      "existing_bounded_personal_quantity_clock_mask": 2,
+      "existing_closed_personal_quantity_clock_mask": 4,
+      "existing_personal_quantity_clock_mask": 6,
+      "explicit_personal_zero": 1,
+      "feeding_group_explicitly_reviewed": 16,
+      "participant_clock_alignment_blocked": 3,
+      "reported_clock_present_not_net_active": 16,
+      "reported_count_rate_research_mask_endpoint_review_required": 6,
+      "reviewed_party_exact_quantity": 1,
+      "reviewed_personal_conflicting_quantity": 1,
+      "reviewed_personal_quantity_present_including_conflicts": 9,
+      "reviewed_personal_weight_kg": 1,
+      "source_table_count_present_owner_not_assumed": 15,
+      "source_table_range_present_owner_not_assumed": 1
+    },
+    "piscivores": {},
+    "planktivores": {
+      "accepted_tally_endpoint_separate_unit": 1,
+      "existing_closed_personal_quantity_clock_mask": 37,
+      "existing_personal_quantity_clock_mask": 49,
+      "feeding_group_explicitly_reviewed": 94,
+      "participant_clock_alignment_blocked": 6,
+      "reported_clock_present_not_net_active": 83,
+      "reported_count_rate_research_mask_endpoint_review_required": 36,
+      "reviewed_party_approximate_point": 1,
+      "reviewed_party_exact_quantity": 1,
+      "reviewed_personal_conflicting_quantity": 1,
+      "reviewed_personal_quantity_present_including_conflicts": 66,
+      "reviewed_stage_or_partial_outcome": 2,
+      "source_table_count_present_owner_not_assumed": 70,
+      "source_table_range_present_owner_not_assumed": 24
+    },
+    "unmapped": {
+      "reviewed_stage_or_partial_outcome": 2
+    }
+  },
+  "groups_are_candidates_not_final_taxon_or_life_stage_approval": true,
+  "independence": "Source keys deduplicated; context links are not proven independent outings. Retain participant outcomes, cluster probable shared parties and unresolved venue/day peers before quota or validation splits; repeated authors remain dependent across dates.",
+  "input_manifests": [
+    {
+      "derived_sha256": "06da520774a2b2a97aaa34daa91500e6f8ff8506198be1d6b57d4d1abc4825f2",
+      "review": "japan_scope_review.json",
+      "review_sha256": "f1541e87da024c25577ab4b1f750c42a434f060747a50c18e5b85d36d977d0fd"
+    },
+    {
+      "derived_sha256": "e117882b476378d0af96ec831a5666d6b6fc597fa89fdbd51ddf38dcdc30089b",
+      "review": "japan_scope_batch2.json",
+      "review_sha256": "18177e8dff5f23d11ebba67a2148ba24246ec749a9a4c3225810bc904da3a537"
+    },
+    {
+      "derived_sha256": "4a6d329ae539a7949f8f85fc7215bccbe0243c96e4cc657afd9d58f4bf151b9f",
+      "review": "japan_scope_batch3.json",
+      "review_sha256": "2d5bea98790f1dd56a8794dbfb72f0155bd3bb28c49f7c5b905bdc641d73db77"
+    },
+    {
+      "derived_sha256": "a4973d455ec3bd3bfcd818c07846c791669d03548bfdb5d548335179a5898290",
+      "review": "japan_scope_batch4.json",
+      "review_sha256": "8594e2847b21b517ee4121461625ba72d8a96d3a5f2af575983d1faf34b7f7f8"
+    },
+    {
+      "derived_sha256": "4db3841b5b6c97871ebbeee4484f7b73e675bc068d5c7dced053809abd37f2e4",
+      "review": "japan_scope_batch5.json",
+      "review_sha256": "3e4b508055826f860ed2c3b335a107f8fbf9582509f869d504d1551e3991d7d9"
+    },
+    {
+      "derived_sha256": "3be2b11cc3e57d3fe15ec6258ef33ad8d92474bde40d2993208729bd7042fdac",
+      "review": "japan_scope_batch6.json",
+      "review_sha256": "3e5de0a8cb4f24721fa8ddfbb134dc49932fa5fe4f455705beec7e312f356643"
+    }
+  ],
+  "mask_counts": {
+    "accepted_tally_endpoint_separate_unit": 1,
+    "existing_bounded_personal_quantity_clock_mask": 2,
+    "existing_closed_personal_quantity_clock_mask": 75,
+    "existing_personal_quantity_clock_mask": 101,
+    "explicit_personal_zero": 1,
+    "feeding_group_explicitly_reviewed": 190,
+    "inventory_endpoint_separate_unit": 1,
+    "participant_clock_alignment_blocked": 15,
+    "reported_clock_present_not_net_active": 174,
+    "reported_count_rate_research_mask_endpoint_review_required": 75,
+    "reviewed_decoy_inclusive_personal_score": 3,
+    "reviewed_explicit_natural_capture_count": 11,
+    "reviewed_party_approximate_point": 1,
+    "reviewed_party_exact_quantity": 5,
+    "reviewed_personal_approximate_point": 1,
+    "reviewed_personal_conflicting_quantity": 3,
+    "reviewed_personal_quantity_present_including_conflicts": 131,
+    "reviewed_personal_weight_kg": 1,
+    "reviewed_stage_or_partial_outcome": 13,
+    "source_table_count_present_owner_not_assumed": 150,
+    "source_table_range_present_owner_not_assumed": 40
+  },
+  "metadata_cache_sha256": "2c045b05369419d70adcc40c139b835b3f90d281228b56634fad6d2bd55a37e7",
+  "model_calls": 0,
+  "network_calls": 0,
+  "next_validation": "Freeze endpoint/actor/clock/dependency policy, select unread source-hashed reports before reading outcomes, blind dual-review and adjudicate; report tuple precision and coverage separately. Split by party, waterbody/day and author; use another source family for transfer. These 192 are development evidence, not a held-out test.",
+  "peer_search_scope": "All 8922 cached source metadata rows; selected 192 independently SHA-checked against pinned HTML. External peer matches require their own source review before collapsing observations.",
+  "probability_limit": "Published staff reports omit an unknown number of trips. Their conditional counts/rates do not identify unconditional trip success or bite probability. Zero landed fish is not zero bites. No representative trip denominator is established.",
+  "qualification": "Masks describe reviewed evidence, not automatic qualification. Unknown depth/oxygen/vegetation do not erase an outcome. Older covariate masks are unknown, not false.",
+  "reports_with_duplicate_candidates": 0,
+  "reports_with_fragment_day_candidates": 35,
+  "reports_with_same_location_day_candidates": 25,
+  "reviewed_reports": 192,
+  "reviewed_scope_statuses": {
+    "individual": 128,
+    "individual_conflict": 3,
+    "individual_mid_session": 1,
+    "individual_setting": 2,
+    "not_recorded": 2,
+    "party": 3,
+    "party_approximate": 3,
+    "unresolved": 46,
+    "unresolved_ayu_count_basis": 4
+  },
+  "unit": "Reported elapsed clock is valid only for the bound endpoint/actor; not net rod time. Inventory, accepted tally, weight, approximate point, score and stage are distinct units.",
+  "verified_sessions_created": 0,
+  "private_audit_sha256": "6498f4a5837dea81be7ac31158416bec38427616d7cd720f69d550c4da9eaaa8"
+}

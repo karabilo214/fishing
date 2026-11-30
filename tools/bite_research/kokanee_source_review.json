@@ -1,0 +1,295 @@
+{
+  "format": "fishtactix.kokanee-source-sidecar-review/v1",
+  "reviewed_on": "2026-11-30",
+  "status": "Source/profile feasibility review only; no core/profile/quota/weight changes.",
+  "candidate_profile": {
+    "scientific_name": "Oncorhynchus nerka",
+    "life_form": "landlocked Kokanee",
+    "group_candidate": "planktivores",
+    "evidence_ids": [
+      "cdfw-kokanee",
+      "ndow-kokanee"
+    ],
+    "typical_scope": "Lake/reservoir growth and feeding phase, generally open-water zooplankton feeding.",
+    "required_source_identity": "Explicit Kokanee declaration, or independently verified source life-form mapping; Oncorhynchus nerka or Sockeye alone is insufficient.",
+    "meaningful_constraints": [
+      "Anadromous marine phase and freshwater spawning sockeye are not substituted for landlocked feeding-phase Kokanee.",
+      "Kokanee also stop feeding during spawning while sometimes striking lures; retain spawning/response-method context.",
+      "Source local habitat/date/stage matter; there is no universal calendar cutoff or depth/temperature coefficient for all reservoirs.",
+      "Stocking, density, zooplankton, thermocline and oxygen can shape distribution; unknown measurements remain unknown, not invented optima."
+    ],
+    "individual_diet_assay_required": false,
+    "active_profile_changed": false
+  },
+  "existing_cache": {
+    "source_id": "wdfw_inland",
+    "catalogue_sha256": "f3e584b22ca8ba6b076b168f9317c73276aaebfe22a8af402ff515c201ae8c24",
+    "source_scope": "R5 Inland Fish selected project, not all Washington creel surveys.",
+    "assets": [
+      {
+        "path": "interviews.json",
+        "bytes": 6970000,
+        "sha256": "797003538ea61402c12f64211f105b1bb83c9854091d113719aed2bd5a93b086"
+      },
+      {
+        "path": "catches.json",
+        "bytes": 6058282,
+        "sha256": "31c8b374a376b8bcb0f0c0d03512982e70d74716bd65570b2006c86810b3d4ec"
+      },
+      {
+        "path": "gear.json",
+        "bytes": 3615039,
+        "sha256": "2105f8b789a5f87bb42b9211ded4e67ba4b12d6e065aafe7b77a2e9f9551c53b"
+      }
+    ],
+    "recomputed_audit": {
+      "format": "fishtactix.kokanee-cached-target-audit/v1",
+      "cached_party_interviews": 19774,
+      "cached_existing_count_exposure_party_interviews": 8955,
+      "explicit_kokanee_target_interviews": 0,
+      "explicit_kokanee_existing_count_exposure_interviews": 0,
+      "unique_explicit_kokanee_party_interview_keys": 0,
+      "targeted_complete_view_whole_party_zero_interviews": 0,
+      "kokanee_catch_detail_interviews_without_explicit_target": 0,
+      "selected_method_detail_rows": {},
+      "selected_gear_detail_rows": {},
+      "selected_local_date_range": null,
+      "units": "One source interview is a party record, not one fish or one angler. Interview identity is not proof of independent waterbody/day exposure.",
+      "target_rule": "Only the exact reviewed Kokanee declaration; Trout, Salmon, Oncorhynchus nerka alone, lake presence and caught-species rows are insufficient.",
+      "profile_scope": "Landlocked lake feeding-phase typical zooplanktivory; spawning and anadromous sockeye require separate life-form/response context.",
+      "quota_added": 0,
+      "cached_catch_rows": 23750,
+      "cached_gear_rows": 19655,
+      "kokanee_catch_rows": 0,
+      "generic_trout_target_interviews": 16790,
+      "angling_method_nonmissing_gear_rows": 1,
+      "angling_gear_nonmissing_rows": 19649,
+      "all_cached_method_values": {
+        "not_reported": 19654,
+        "Cast-Retrieve": 1
+      },
+      "all_cached_gear_values": {
+        "Fly": 825,
+        "Bait-Lure": 1748,
+        "Bait": 13215,
+        "Jig": 332,
+        "Lure": 3450,
+        "Multiple gear types": 36,
+        "Bait-Jig": 39,
+        "not_reported": 6,
+        "Unknown": 4
+      },
+      "previous_interview_status_unreported": 19212
+    },
+    "cached_audit_sha256": "78603e62710d441b4ba1a43a26a33ceea22ea56ba9cb4af6e992482acc16fb2f",
+    "critical_result": "No explicit Kokanee target and no Kokanee catch rows in this cohort. Generic Trout cannot become Kokanee by expectation or lake occurrence.8955count/exposure party interviews are not8955Kokanee sessions.",
+    "method_limit": "Specific angling_method is present in only1of19655gear rows, although broad Bait/Lure/Fly/Jig gear information is largely present. Do not equate broad gear with trolling or feeding ingestion.",
+    "independence_limit": "Interview IDs denote party records; creel_event_id denotes a survey event, not a party identity. Repeat interview status is mostly unreported; distinct interviews alone do not prove independent angler histories."
+  },
+  "bounded_live_probe": {
+    "dataset_id": "rpax-ahqm",
+    "cutoff_exclusive": "2026-11-30",
+    "max_response_bytes_each": 102400,
+    "max_requested_schema_rows": 5,
+    "actual_response_bytes": 446,
+    "aggregate_target_project_rows": [
+      {
+        "project_name": "R5 Steelhead",
+        "target_species": "Kokanee",
+        "interviews": "1"
+      }
+    ],
+    "actual_schema_rows": 1,
+    "assets": [
+      {
+        "id": "target-project-counts",
+        "url": "https://data.wa.gov/resource/rpax-ahqm.json?%24select=project_name%2Ctarget_species%2Ccount%28%2A%29+as+interviews&%24where=upper%28target_species%29+like+%27%25KOKANEE%25%27+AND+event_date+%3C+%272026-11-30%27&%24group=project_name%2Ctarget_species&%24order=interviews+DESC&%24limit=100",
+        "status": "obtained",
+        "bytes": 78,
+        "sha256": "a69ed59a094304bd4f395f0071284c2db3594dd48c8e136845cbe7e1c3545c09"
+      },
+      {
+        "id": "kokanee-interview-schema5",
+        "url": "https://data.wa.gov/resource/rpax-ahqm.json?%24select=interview_id%2Ccreel_event_id%2Cevent_date%2Cwater_body%2Cfishery_name%2Cangler_count%2Cpole_count%2Ctrip_status%2Cfishing_start_time%2Cfishing_end_time%2Cinterview_time%2Ctarget_species%2Cpreviously_interviewed%2Cfish_from_boat%2Cproject_name&%24where=upper%28target_species%29+like+%27%25KOKANEE%25%27+AND+event_date+%3C+%272026-11-30%27&%24order=interview_id&%24limit=5",
+        "status": "obtained",
+        "bytes": 368,
+        "sha256": "a573d828f6263696b88c7923c58d0fb408077476380d2878139d3693697fec31"
+      }
+    ],
+    "single_schema_row_public_summary": {
+      "source_interview_key_sha256": "27287846cbbdf99252f50b6f90bece193fc690cfb3f6cc16ddfca7e77ceda930",
+      "project": "R5 Steelhead",
+      "target_label": "Kokanee",
+      "local_date": "2015-09-19",
+      "waterbody": "East Fork Lewis River",
+      "source_angler_count": 2,
+      "trip_status": "Complete",
+      "source_start_clock": "13:15:00",
+      "source_end_clock": "15:00:00",
+      "interpretation": "River interview in September under a Steelhead project. Not a verified lake feeding-phase Kokanee session; catch/allocation/life-stage/method not acquired or inferred.",
+      "imported_to_corpus": false
+    },
+    "decision": "No further bulk of this view justified for Kokanee: only1explicit target across projects under this query. Broad target labels may conceal unresolvable taxa, not permission to infer them."
+  },
+  "primary_sources": [
+    {
+      "id": "cdfw-kokanee",
+      "url": "https://wildlife.ca.gov/Fishing/Inland/Kokanee",
+      "type": "official_fisheries_species_and_method_profile",
+      "locator": "Background; Identification; Angling",
+      "short_quote": "Kokanee feed almost exclusively on zooplankton.",
+      "finding": "CDFW identifies Kokanee as the landlocked form of Oncorhynchus nerka, maturing in lakes/reservoirs, with typical zooplankton feeding. The profile distinguishes non-spawning and spawning phases and describes spring/summer trolling fisheries, downriggers and lures.",
+      "scope": "The form and lake growth/feeding context support a typical plankton guild without an individual diet assay. Do not copy a universal age, temperature optimum, trolling depth or lure response coefficient to every waterbody.",
+      "reviewed_on": "2026-11-30",
+      "local_fulltext_downloaded": false
+    },
+    {
+      "id": "ndow-kokanee",
+      "url": "https://www.ndow.org/species/kokanee-salmon/",
+      "type": "official_state_species_profile",
+      "locator": "Habitat and Range",
+      "short_quote": "typically will not feed during the spawning process",
+      "finding": "NDOW confirms landlocked sockeye and zooplankton preference, but explicitly distinguishes spawning fish, which can strike a lure despite not normally feeding then.",
+      "scope": "A source catch during spawning is not a measurement of ingestion. Spawning stage and method can limit a feeding-response analysis without invalidating a genuine capture record.",
+      "reviewed_on": "2026-11-30",
+      "local_fulltext_downloaded": false
+    },
+    {
+      "id": "wdfw-kokanee",
+      "url": "https://wdfw.wa.gov/species-habitats/species/oncorhynchus-nerka-kokanee",
+      "type": "official_state_profile_lead",
+      "status": "direct_open_HTTP403_not_retried_no_bypass",
+      "finding": "Search index identifies open-water plankton feeding and trolling/still-fishing/jigging; direct page fetch was blocked. New conclusions rely on fully read CDFW/NDOW instead of treating an inaccessible page as fully verified.",
+      "reviewed_on": "2026-11-30",
+      "local_fulltext_downloaded": false
+    },
+    {
+      "id": "cdfw-stampede2024",
+      "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=232654&inline=",
+      "type": "primary_creel_survey_report",
+      "locator": "Printed pages4–5 Methods/Overview;Table1;printed pages7–9 fish/environmental results",
+      "short_quote": "Anglers were surveyed once they finished fishing for the day",
+      "finding": "CDFW sampled completed trips at a boat launch during June6–September28,2024. It reports254angler groups/477anglers, including412Kokanee-target anglers and1768.3reported fishing hours for that target; kept/released counts and start-of-survey surface temperature were collected.",
+      "scope": "The PDF supplies aggregate results, not412separate session records. Kokanee-target party count and zero-trip distribution are not provided. Total2344caughtKokanee are fish, not sessions; surface survey temperature is not temperature at fish depth.",
+      "reviewed_on": "2026-11-30",
+      "local_fulltext_downloaded": false
+    },
+    {
+      "id": "roosevelt-protocol2017",
+      "url": "https://spokanetribalfisheries.com/wp-content/uploads/2017/01/STOICreelProtocol2017.pdf",
+      "type": "primary_survey_protocol_and_data_dictionary",
+      "locator": "Table5 printed pages26–28;AppendixB example pp45–47;interview protocol pp2–7",
+      "short_quote": "2=kokanee",
+      "finding": "The dictionary separates primary/secondary target codes, party/angler identifiers, start/end, completion, caught species and disposition. AppendixB contains worked example rows and explains different exposure windows within parties.",
+      "scope": "Worked examples are not newly observed sessions. Source party numbers are local to site and need survey/date/reach/site keys. Incomplete etime is interview time, not a full-trip end. Published protocol does not itself provide an open complete microdata file.",
+      "reviewed_on": "2026-11-30",
+      "local_fulltext_downloaded": false
+    },
+    {
+      "id": "roosevelt-data-policy",
+      "url": "https://spokanetribalfisheries.com/data/data-requests/",
+      "type": "primary_data_access_policy",
+      "locator": "Data Sharing Agreement checkbox and release note",
+      "short_quote": "execute the Data Sharing Agreement prior to the release",
+      "finding": "The provider describes release through a reviewed data request and sharing agreement. No request was submitted.",
+      "scope": "Access is not presumed from the existence of annual reports. No form submission, personal contact details or agreement acceptance were sent.",
+      "reviewed_on": "2026-11-30",
+      "local_fulltext_downloaded": false
+    },
+    {
+      "id": "idaho-anderson-ranch-method-lead",
+      "url": "https://idahodocs.contentdm.oclc.org/digital/api/collection/p16293coll7/id/252488/download",
+      "type": "primary_agency_technical_report_lead",
+      "locator": "Angler Survey – Check Station, Anderson Ranch Reservoir2020",
+      "finding": "Indexed primary report methods describe completed-trip interviews with target species, anglers, duration, catch and harvest at Curlew boat ramp during6randomly chosen June2020dates.",
+      "scope": "Search-index methods lead only; no interview microdata/row count or usable session count is claimed and no report bulk download was made.",
+      "reviewed_on": "2026-11-30",
+      "local_fulltext_downloaded": false
+    },
+    {
+      "id": "utah-report-index",
+      "url": "https://wildlife.utah.gov/fishing/reports",
+      "type": "official_agency_report_index",
+      "locator": "Technical reports list: Moon Lake Creel Survey Final",
+      "finding": "Official report index contains creel reports suitable for targeted metadata review.",
+      "scope": "An index entry is not proof of Kokanee targeting or a row-level dataset. No Utah records counted.",
+      "reviewed_on": "2026-11-30",
+      "local_fulltext_downloaded": false
+    },
+    {
+      "id": "cdfw-open-data-scope-check",
+      "url": "https://data.ca.gov/@california-department-of-fish-and-wildlife/creel-surveys-klamath-river",
+      "type": "official_open_data_catalogue",
+      "finding": "A public creel microdata package exists for Klamath River salmon monitoring, but that is a different fishery.",
+      "scope": "Do not download a large Chinook/spawning-salmon archive and relabel it Kokanee; no Kokanee dataset value is established by this package title.",
+      "reviewed_on": "2026-11-30",
+      "local_fulltext_downloaded": false
+    }
+  ],
+  "existing_registry_deduplication": {
+    "checked": [
+      "wdfw_inland_sources.json",
+      "sources.json",
+      "session_sources.json",
+      "group_sources.json"
+    ],
+    "creelcat_already_registered": true,
+    "creelcat_interpretation": "Survey catalogue and compiled aggregates are leads to original microdata, not thousands of newly independent angler sessions.",
+    "new_aggregate_imports": 0
+  },
+  "bounded_next_source_plan": [
+    {
+      "priority": 1,
+      "source": "CDFW Stampede Reservoir access-point survey",
+      "verified_value": "Primary2024report confirms direct Kokanee targeting, completed trips, angler/rod counts, hours, species-specific kept/released counts and survey-date temperature;412target anglers among254all-target party groups.",
+      "current_availability": "Aggregate PDF only; no public interview microdata endpoint established in this bounded search.",
+      "next_gate": "Find a publicly linked source table/data dictionary and up to20deidentified interview keys before any annual bulk. If data require a request, do not send it without authorization.",
+      "sample_contract": [
+        "Stable party/interview key; source date, actual lake/launch context, completed-trip status.",
+        "Explicit target independent of catch, including unsuccessful trips.",
+        "Party versus individual catch and effort; anglers and rods separately.",
+        "Fully enumerated species/disposition outcomes for selected keys; missing is not zero.",
+        "Actual method, life-form/stage/season when reported; no spawning-response inference as feeding."
+      ],
+      "pilot_budget": {
+        "max_interview_keys": 20,
+        "max_total_bytes": 500000,
+        "max_detail_rows": 200,
+        "on_cap": "Stop and mark incomplete; never truncate catch details then infer zero."
+      },
+      "bulk_only_after": "Usable source tuples and rights established; existing aggregate publication not counted again."
+    },
+    {
+      "priority": 2,
+      "source": "Lake Roosevelt cooperative creel survey",
+      "verified_value": "2017primary schema distinguishes target.sp.1/.2=2Kokanee from sp.caught codes4/5/6 for hatchery/unknown/wild Kokanee, with party/angler clocks and completion.",
+      "current_availability": "Public protocol and annual aggregates; provider data-release policy requires reviewed sharing agreement. No open microdata endpoint verified.",
+      "next_gate": "Check a publicly released deidentified raw table/schema sample if one exists; do not contact provider or accept agreement here.",
+      "dedup_keys": [
+        "survey/date/reach/site/party.no",
+        "angler.no where truly individual",
+        "species/disposition detail rows nested under actor/session"
+      ],
+      "exclusions": [
+        "No-angler survey rows are survey zeros, not fishing sessions.",
+        "AppendixB example rows are demonstrations, not observations.",
+        "WDFW/Spokane/Colville reach reports may overlap cooperative summaries; preserve shared source lineage."
+      ]
+    },
+    {
+      "priority": 3,
+      "source": "Idaho Anderson Ranch Reservoir/Pend Oreille and Utah reservoir creels",
+      "verified_value": "Idaho methods lead describes explicit target, completed duration, party size and catch/harvest; Utah official report index offers further bounded leads.",
+      "current_availability": "No interview microdata endpoint or quantity verified in this review.",
+      "next_gate": "At most one schema/metadata sample per source, with source dates/targets and true session unit established before annual downloads."
+    }
+  ],
+  "new_bulk_downloads": 0,
+  "new_local_fulltext_downloads": 0,
+  "bounded_metadata_requests": 2,
+  "bounded_metadata_response_bytes": 446,
+  "new_observed_sessions_imported": 0,
+  "quota_added": 0,
+  "weights_changed": false,
+  "model_calls": 0
+}

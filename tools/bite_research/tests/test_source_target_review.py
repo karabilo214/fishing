@@ -40,6 +40,63 @@ class SourceTargetReviewTests(unittest.TestCase):
         self.assertEqual(record["outcomes"], {"reported_catch": 0})
         self.assertEqual(apply_noaa_target_review([record], self.sha), audit)
 
+    def test_exact_atlantic_herring_target_keeps_zero_and_uses_plankton_profile(self):
+        record = row(
+            ["noaa_sp_code:8747010201"],
+            ["ATLANTIC HERRING"],
+            effort=7200,
+            rate_ready=True,
+            outcomes={"reported_catch": 0},
+        )
+        apply_noaa_target_review([record], self.sha)
+        self.assertEqual(record["target_taxa"], ["Clupea harengus"])
+        self.assertEqual(record["outcomes"], {"reported_catch": 0})
+        self.assertEqual(record["effort"], 7200)
+        profiles = json.loads(NOAA_REVIEW.with_name("feeding_profiles.json").read_text())[
+            "profiles"
+        ]
+        found = [p for p in profiles if p["scientific_name"] == "Clupea harengus"]
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["group"], "planktivores")
+        self.assertEqual(found[0]["status"], "reviewed_typical_profile")
+
+    def test_exact_channel_and_carp_targets_use_reviewed_mixed_profiles(self):
+        cases = [
+            ("8777020105", "CHANNEL CATFISH", "Ictalurus punctatus"),
+            ("8776010101", "COMMON CARP", "Cyprinus carpio"),
+        ]
+        profiles = json.loads(NOAA_REVIEW.with_name("feeding_profiles.json").read_text())[
+            "profiles"
+        ]
+        for code, label, name in cases:
+            with self.subTest(code=code):
+                record = row(
+                    [code], [label], effort=3600, rate_ready=True, outcomes={"reported_catch": 0}
+                )
+                apply_noaa_target_review([record], self.sha)
+                self.assertEqual(record["target_taxa"], [name])
+                self.assertEqual(record["effort"], 3600)
+                self.assertEqual(record["outcomes"], {"reported_catch": 0})
+                profile = next(p for p in profiles if p["scientific_name"] == name)
+                self.assertEqual(profile["group"], "mixed_feeders")
+                self.assertEqual(profile["status"], "reviewed_typical_profile")
+
+    def test_other_catfish_and_carp_bycatch_do_not_resolve_target(self):
+        records = [
+            row(["8777020104"], ["BLUE CATFISH"]),
+            row(["unknown"], ["UNIDENTIFIED CATFISH"]),
+            row(["unknown"], ["ANYTHING"], outcomes={"Cyprinus carpio": 3}),
+        ]
+        apply_noaa_target_review(records, self.sha)
+        self.assertTrue(all(r["target_taxa"] == [] for r in records))
+
+    def test_herring_family_and_incidental_herring_do_not_resolve_target(self):
+        family = row(["noaa_sp_code:8747010000"], ["HERRING FAMILY"])
+        incidental = row(["unknown"], ["ANYTHING"], outcomes={"Clupea harengus": 5})
+        apply_noaa_target_review([family, incidental], self.sha)
+        self.assertEqual(family["target_taxa"], [])
+        self.assertEqual(incidental["target_taxa"], [])
+
     def test_bycatch_does_not_resolve_unknown_target(self):
         record = row(["unknown"], ["PORGY FAMILY"], outcomes={"Stenotomus chrysops": 12})
         audit = apply_noaa_target_review([record], self.sha)

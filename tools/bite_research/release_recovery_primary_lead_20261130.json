@@ -1,0 +1,48 @@
+{
+  "format": "fishtactix.primary-source-screen/v1",
+  "reviewed_on": "2026-11-30",
+  "doi": "10.5061/dryad.80gb5mm5q",
+  "primary_url": "https://datadryad.org/dataset/doi:10.5061/dryad.80gb5mm5q",
+  "publication_date": "2026-08-27",
+  "reported_data_license": "CC0",
+  "region": "Eurasia",
+  "country": "DE",
+  "waterbody": "Kleiner Doellnsee",
+  "scope": "Catch-and-release recovery experiment, not independent angler trips.",
+  "metadata_reported_capture_events": {
+    "carp": 11,
+    "perch": 20
+  },
+  "metadata_reported_distinct_captured_fish": {
+    "carp": 9,
+    "perch": 14
+  },
+  "potential_overlap": "Same lake and 2014–2016 period as existing Monk studies; verify fish/event lineage before merging.",
+  "useful_context": [
+    "capture timestamp",
+    "size",
+    "bait or lure",
+    "water temperature",
+    "dissolved oxygen",
+    "post-release movement and mortality"
+  ],
+  "limits": [
+    "Movement recovery does not establish a biting-probability penalty.",
+    "Clock timezone and some units remain uncertain.",
+    "Repeat captures and control fish are not independent fishing sessions."
+  ],
+  "archive_size_reported": "1.26 GB",
+  "file_access": [
+    {
+      "url": "https://datadryad.org/downloads/file_stream/4930562",
+      "status": 403
+    },
+    {
+      "url": "https://datadryad.org/downloads/file_stream/4930587",
+      "status": 403
+    }
+  ],
+  "retrieval": "Stopped after explicit file-access barriers; no archive, mirror or range download.",
+  "downloaded_raw_records": 0,
+  "quota_added": 0
+}

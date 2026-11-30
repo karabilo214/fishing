@@ -1,0 +1,67 @@
+{
+  "format": "fishtactix.himemasu-policy-erratum/v1",
+  "issued_on": "2026-11-30",
+  "status": "Explicit superseding policy-provenance correction; frozen source observations are unchanged.",
+  "affected_frozen_artifacts": [
+    {
+      "path": "tools/bite_research/japan_himemasu_pilot.json",
+      "sha256": "2f65589a544347b2efa5374b1fc558b26425f0fca4cffa65fbc650cb584f18a9"
+    },
+    {
+      "path": "tools/bite_research/japan_himemasu_monthly.json",
+      "sha256": "8bda9ebb8e93530606d58eb00871b283c8dc135f79a84aad8b5754161140ccb1"
+    }
+  ],
+  "incorrect_reference": {
+    "path": "research-data/casting-prefecture-review-20261130/robots.txt",
+    "sha256": "8247c571e1cadaade59efdb0da6208d734f57b74385a79b535082c69c9264ebb",
+    "actual_origin_url": "https://saigai.gsi.go.jp/robots.txt",
+    "reference_manifest": {
+      "path": "research-data/casting-prefecture-review-20261130/reference-assets.json",
+      "sha256": "cebfb68576bb46432469e49bd594d65b8daa4bcf7fda16bed3cd863cd017b070"
+    },
+    "correction": "This is GSI robots context. It is not the Casting provider robots policy and must not support a claim of Casting permission."
+  },
+  "correct_casting_prior_evidence": {
+    "url": "https://castingnet.jp/robots.txt",
+    "expected_prior_http_status": 404,
+    "ancestor": {
+      "path": "research-data/japan-reports-20261130/herabuna-2010-01/harvest.json",
+      "sha256": "86064f956ac9b49b7d1485f3c68ef8d4b75b18772d522e074673e26cc3d0b1e6"
+    },
+    "collector_source": {
+      "path": "tools/bite_research/japan_reports.py",
+      "sha256": "e461f3107446a25ec896ec36e758a64cee4159898803a9b48f8a481c0f90f24f"
+    },
+    "locator": "harvest.json robots_http_status404; collector harvest checks BASE=https://castingnet.jp plus /robots.txt, treating404 as absent robots file."
+  },
+  "fresh_check": {
+    "status": "completed",
+    "url": "https://castingnet.jp/robots.txt",
+    "max_requests": 1,
+    "max_response_bytes": 50000,
+    "budget": "Separate full monthly job: bytes count within30MB; one policy request plus at most240HTML pages total. At least1second between requests. No retries or redirects.",
+    "decision": "Expected404 permits continued public factual collection within this job. Status200/changedpolicy or401/403/429 halts for review; no broader permission or licence is inferred.",
+    "http_status": 404,
+    "actual_response_bytes_read": 0,
+    "final_url": "https://castingnet.jp/robots.txt",
+    "provider_policy_outcome": "expected_absent_robots404",
+    "response_bytes_read_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hash_scope": "SHA of bytes actually read; HTTP404 body was not downloaded. The status is the provider policy observation."
+  },
+  "affected_scope": [
+    "Previous attribution of a GSI robots file as Casting policy was wrong.",
+    "The old monthly driver used that unrelated robots text; it must not be represented as the provider policy check."
+  ],
+  "unaffected_data_facts": [
+    "Pinned sourceHTML bytes/SHA, reportIDs, source dates, quantities and labels are not altered.",
+    "The paired year/month response checks remain separately reproducible.",
+    "No old catalogue, ledger, raw file, reportflag, quota or weight is rewritten."
+  ],
+  "licence": "No new reuse licence or retrospective access authorization is claimed.",
+  "original_source_catalogue_context": {
+    "path": "tools/bite_research/japan_report_sources.json",
+    "sha256": "d36eb1e6317cabe3e66106711a1aaf8bdd28a6f25d5299107ec233c79c11ff39",
+    "meaning": "Original8922-report catalogue context; no policy permission is inferred from this checksum."
+  }
+}

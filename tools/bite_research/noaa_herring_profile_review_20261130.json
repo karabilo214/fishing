@@ -1,0 +1,16 @@
+{
+  "reviewed_on": "2026-11-30",
+  "scientific_name": "Clupea harengus",
+  "source_code": "8747010201",
+  "expected_source_label": "ATLANTIC HERRING",
+  "source_url": "https://www.fisheries.noaa.gov/species/atlantic-herring",
+  "source_asset_path": "research-data/noaa-herring-profile-20261130/species.html",
+  "source_asset_sha256": "fe75ef89140f1fdfb55440f1bbd9489ea3261c775f7a57f31f147d446eba9b27",
+  "source_bytes": 252120,
+  "feeding_group": "planktivores",
+  "status": "reviewed_typical_profile",
+  "short_quote": "feed on zooplankton (tiny floating animals), krill, and fish larvae",
+  "scope": "Typical plankton-feeding profile for angling-sized Atlantic herring. Fish larvae are ichthyoplankton. This does not assign a diet to each captured fish or resolve other herring-family and river-herring labels.",
+  "meaning": "Only an explicitly reported target with this exact archived code is resolved. No target inferred from catches, no new trips, no changes to effort or outcomes.",
+  "coefficients_trained": false
+}

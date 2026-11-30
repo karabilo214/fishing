@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.4.0",
   "reviewed_on": "2026-11-30",
   "source_id": "noaa_mrip2024",
   "source_archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
@@ -40,6 +40,33 @@
         "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1987/854/oneil.pdf"
       ],
       "review_status": "reviewed_typical_profile"
+    },
+    {
+      "source_code": "8747010201",
+      "expected_source_label": "ATLANTIC HERRING",
+      "scientific_name": "Clupea harengus",
+      "identity_source": "https://www.fisheries.noaa.gov/species/atlantic-herring",
+      "feeding_source": "https://www.fisheries.noaa.gov/species/atlantic-herring",
+      "review_status": "reviewed_typical_profile",
+      "review_evidence_file": "noaa_herring_profile_review_20261130.json"
+    },
+    {
+      "source_code": "8777020105",
+      "expected_source_label": "CHANNEL CATFISH",
+      "scientific_name": "Ictalurus punctatus",
+      "identity_source": "https://mdc.mo.gov/discover-nature/field-guide/channel-catfish",
+      "feeding_source": "https://mdc.mo.gov/discover-nature/field-guide/channel-catfish",
+      "review_status": "reviewed_typical_profile",
+      "review_evidence_file": "noaa_channel_profile_review_20261130.json"
+    },
+    {
+      "source_code": "8776010101",
+      "expected_source_label": "COMMON CARP",
+      "scientific_name": "Cyprinus carpio",
+      "identity_source": "https://www.fishbase.org/Ecology/Cyprinus_carpio",
+      "feeding_source": "https://www.fishbase.org/Ecology/Cyprinus_carpio",
+      "review_status": "reviewed_typical_profile",
+      "review_evidence_file": "noaa_channel_profile_review_20261130.json"
     }
   ],
   "not_force_assigned": [

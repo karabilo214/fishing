@@ -1,0 +1,790 @@
+{
+  "format": "fishtactix.noaa-missing-guild-sidecar-review/v1",
+  "reviewed_on": "2026-11-30",
+  "status": "Sidecar only: primary diet review and cached cohort recount. No active taxonomy/profile/mapper/core/database/quota/weights changed.",
+  "source_id": "noaa_mrip2024",
+  "archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+  "existing_session_audit_sha256": "345cf2cddfe1c103b5c72613becac2040f2fb69970ec1f0da035119520586a34",
+  "cached_recount_sha256": "53d9ba394e90d1d4bb3409739a4e3ddd30e8b3036712a37866060cf0dd74d63a",
+  "existing_noaa_target_review_sha256": "016e9ec2fcde9f1aff3ec44b2df047087ab31393d862e81d2f1eb44b2a3893c9",
+  "existing_additional_candidates_sha256": "e12b2f0998565a04e4b28affa4b71097ebc1556f45331e1544ed5d6047cde1ea",
+  "existing_feeding_profiles_sha256": "8653bf6fb20a63f552add0aafe1cd385eba54597cb1f4b264b7289e385920ab9",
+  "existing_adr0015_sha256": "d09a6442ffb9efd2ae0b3675a56deb00dd3f92a87ee1b3e0602c47072395a76b",
+  "group_semantics": {
+    "existing_decision": "ADR0015 names five feeding groups and requires contextual source review; it does not define mixed feeding as obligate plant-plus-animal omnivory.",
+    "proposal": "Use mixed_feeders for a source-supported typical profile materially spanning prey/foraging compartments, including animal-only generalists when appropriate. Preserve diet emphasis and conditional strata.",
+    "not_a_rule": "An occasional alternative prey item alone is not a sufficient reason to dissolve every other guild into mixed feeders. No new percentage threshold is invented.",
+    "activation": "Operational mapping awaits parent review. No active species profile or group override is changed."
+  },
+  "sources": [
+    {
+      "id": "noaa-atlantic-mackerel",
+      "url": "https://www.fisheries.noaa.gov/species/atlantic-mackerel",
+      "source_kind": "official_NOAA_species_profile",
+      "locator": "Biology, feeding bullet",
+      "short_quote": "They also eat squid, as well as some fish",
+      "finding": "NOAA identifies Scomber scombrus and describes a crustacean-heavy diet including copepods, krill and shrimp, plus squid, fish and ascidians.",
+      "scope_limits": "Typical species profile, not a diet ratio for an MRIP respondent, a proof of plant consumption, or a universal exclusively plankton/piscivore assignment.",
+      "doi": null,
+      "accessed_on": "2026-11-30",
+      "access_mode": "Read-only web source verification; no new local full-text or dataset download.",
+      "local_source_sha256": null,
+      "licence_note": "Bibliographic/factual review with a short excerpt. No open training-data licence is inferred from hosting."
+    },
+    {
+      "id": "suca2018",
+      "url": "https://repository.library.noaa.gov/view/noaa/57267",
+      "source_kind": "primary_peer_reviewed_field_diet_and_isotope_study_NOAA_repository",
+      "locator": "Abstract; field-method summary; Progress in Oceanography165:52–62",
+      "short_quote": "Diet analyses revealed strong seasonal differences in most species.",
+      "finding": "The study examines Atlantic mackerel, Atlantic herring and other small pelagics on the northeast US shelf. Spring2013/2014 and autumn2014/2015 trawl collections show seasonal dietary variation; mackerel and herring also vary with depth and region. Copepods, krill and hyperiid amphipods are important prey in the examined seasonal assemblages.",
+      "scope_limits": "Primary evidence supports zooplankton-focused pelagic feeding with contextual variability. The study does not establish an angling response coefficient, a universal diet mixture, or a European transfer function. Primary field collection is trawl sampling, not recreational line fishing.",
+      "doi": "10.1016/j.pocean.2018.04.014",
+      "accessed_on": "2026-11-30",
+      "access_mode": "Read-only web source verification; no new local full-text or dataset download.",
+      "local_source_sha256": null,
+      "licence_note": "Bibliographic/factual review with a short excerpt. No open training-data licence is inferred from hosting."
+    },
+    {
+      "id": "gosch2010",
+      "url": "https://www.usgs.gov/publications/food-habits-stunted-and-non-stunted-white-perch-morone-americana",
+      "source_kind": "primary_peer_reviewed_diet_study_USGS_publication_record",
+      "locator": "Abstract; USGS publication record and DOI",
+      "short_quote": "White perch diets were dominated by cladocerans and dipterans",
+      "finding": "The study compares stunted Branched Oak and non-stunted Pawnee Lake white perch in Nebraska across spring, summer and autumn. Cladocerans and dipterans dominate, with rare fish consumption in both reservoirs.",
+      "scope_limits": "Freshwater reservoir evidence cannot establish the diet of every coastal/estuarine white perch in MRIP. It demonstrates a real invertebrate/plankton-dominated context and refutes universal adult piscivory.",
+      "doi": "10.1080/02705060.2010.9664354",
+      "accessed_on": "2026-11-30",
+      "access_mode": "Read-only web source verification; no new local full-text or dataset download.",
+      "local_source_sha256": null,
+      "licence_note": "Bibliographic/factual review with a short excerpt. No open training-data licence is inferred from hosting."
+    },
+    {
+      "id": "jones-able2015",
+      "url": "https://www.researchwithrutgers.org/en/publications/abundance-and-diet-of-predatory-fishes-in-phragmites-treated-phra/",
+      "source_kind": "primary_peer_reviewed_diet_study_author_institution_record",
+      "locator": "Abstract; Estuaries and Coasts38:1350–1364",
+      "short_quote": "lower percent piscivory and gut fullness",
+      "finding": "Delaware Bay marsh-creek comparisons sampled larger predatory fishes with gillnets in June–November2001 and May–November2002. White perch dominated the catch and its piscivory and gut fullness differed among marsh habitats.",
+      "scope_limits": "Estuarine evidence demonstrates piscivory and habitat effects, but is not an MRIP angling study or a universal piscivore/planktivore classification. Only metadata and a short factual quotation are retained, not a full abstract corpus.",
+      "doi": "10.1007/s12237-014-9883-5",
+      "accessed_on": "2026-11-30",
+      "access_mode": "Read-only web source verification; no new local full-text or dataset download.",
+      "local_source_sha256": null,
+      "licence_note": "Bibliographic/factual review with a short excerpt. No open training-data licence is inferred from hosting."
+    },
+    {
+      "id": "usgs-white-perch-profile",
+      "url": "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=777",
+      "source_kind": "official_USGS_species_assessment",
+      "locator": "Ecology and scientific-name heading",
+      "short_quote": "a generalist diet, including macroinvertebrates, crustaceans and fish",
+      "finding": "USGS identifies Morone americana as White Perch and describes an opportunistic aquatic-animal generalist in fresh, brackish and coastal waters, with fish eggs important in some seasons/populations.",
+      "scope_limits": "Agency synthesis supports broad profile breadth. White Perch is Morone americana, not a species of Perca; it cannot inherit European perch coefficients merely through the English common name.",
+      "doi": null,
+      "accessed_on": "2026-11-30",
+      "access_mode": "Read-only web source verification; no new local full-text or dataset download.",
+      "local_source_sha256": null,
+      "licence_note": "Bibliographic/factual review with a short excerpt. No open training-data licence is inferred from hosting."
+    },
+    {
+      "id": "epa-ecoregions",
+      "url": "https://www.epa.gov/eco-research/ecoregions",
+      "source_kind": "primary_US_EPA_framework_documentation",
+      "locator": "Background, environmental phenomena and scope paragraphs",
+      "short_quote": "geology, landforms, soils, vegetation, climate, land use, wildlife, and hydrology",
+      "finding": "EPA defines ecoregions from multiple environmental components, including terrestrial and aquatic components, for ecosystem assessment and management. The documented hierarchy is a North American/US spatial framework.",
+      "scope_limits": "This is a useful source-side catchment/ecoregion stratification concept, not an existing Eurasian crosswalk and not an offshore marine-waterbody classifier. Intercept state or site is not the fishing position; no EPA polygon join is justified by state alone.",
+      "doi": null,
+      "accessed_on": "2026-11-30",
+      "access_mode": "Read-only web source verification; no new local full-text or dataset download.",
+      "local_source_sha256": null,
+      "licence_note": "Bibliographic/factual review with a short excerpt. No open training-data licence is inferred from hosting."
+    }
+  ],
+  "reused_existing_cached_primary_assets": [
+    {
+      "id": "menhaden-noaa",
+      "url": "https://www.fisheries.noaa.gov/species/atlantic-menhaden",
+      "path": "menhaden-noaa.html",
+      "bytes": 172934,
+      "sha256": "fe84af834b161ad99c1671d98ae25c852a027e14860fa4db632daacc225d5586"
+    },
+    {
+      "id": "pinfish-vims",
+      "url": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/pinfish.php",
+      "path": "pinfish-vims.html",
+      "bytes": 88601,
+      "sha256": "1cae9af89c69ced25ed1f6f832e0c12d0c68aaad589832d5c12c98babc3ead24"
+    },
+    {
+      "id": "pinfish-stoner1980",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1980/782/stoner.pdf",
+      "path": "pinfish-stoner1980.pdf",
+      "bytes": 1167504,
+      "sha256": "743982caa6a34ad2a919e9091bf39439abed2569df30224ba0c2ebdb973580b1"
+    },
+    {
+      "id": "striped-mullet-scdnr",
+      "url": "https://dnr.sc.gov/marine/mrri/acechar/speciesgallery/Fish/StripedMullet/index.html",
+      "path": "striped-mullet-scdnr.html",
+      "bytes": 12178,
+      "sha256": "66f9cd108534ad3a8910f3d0b68d47463989c76ac3bd75608342a9f556f1eb88"
+    }
+  ],
+  "candidates": [
+    {
+      "source_label": "ATLANTIC MACKEREL",
+      "source_code": "noaa_sp_code:8850030302",
+      "scientific_name": "Scomber scombrus",
+      "candidate_group": "mixed_feeders",
+      "profile_status": "reviewed_typical_pelagic_animal_generalist_candidate_operational_mapping_not_applied",
+      "evidence_ids": [
+        "noaa-atlantic-mackerel",
+        "suca2018"
+      ],
+      "typical_profile": "Zooplankton-focused pelagic opportunistic carnivory with material diet breadth across crustaceans, fish and squid. Broad mixed animal-feeding is a defensible description; plants are not scientifically required for mixed prey-compartment feeding.",
+      "scope_constraints": [
+        "Do not label it universally exclusive planktivore or force a herbivore/omnivore claim.",
+        "Mixed_feeders is an operational group proposal based on material diet breadth, not a rule that every incidental alternative prey changes a species group. ADR0015 does not define a numerical threshold or require plant food.",
+        "Retain shelf/estuarine context, size/stage, season, depth and prey availability. No individual stomach or genetic assay is required for a typical profile.",
+        "Source primary diet samples are mostly trawl-derived; MRIP sessions use hook-and-line. Natural feeding ecology and bait/gear catchability are separate.",
+        "Use source-specific interview hours and party clustering; do not multiply fish, anglers or mixed targets into independent sessions."
+      ],
+      "priority": "Highest new mixed-profile value in the cached cohort:1349 usable individual count/hours interviews in723 linked party clusters, without any new annual download.",
+      "cached_counts": {
+        "source_label": "ATLANTIC MACKEREL",
+        "source_code": "noaa_sp_code:8850030302",
+        "raw_explicit_target_interviews": 1520,
+        "existing_loader_individual_count_hours_interviews": 1349,
+        "existing_loader_ready_party_clusters": 723,
+        "whole_interview_catch_zero": 273,
+        "explicit_positive_same_source_taxon": 912,
+        "raw_gear_codes": {
+          "1": 1520
+        },
+        "ready_states": {
+          "25": 454,
+          "44": 4,
+          "23": 601,
+          "33": 285,
+          "9": 4,
+          "10": 1
+        },
+        "ready_months": {
+          "2024-04": 2,
+          "2024-05": 97,
+          "2024-06": 385,
+          "2024-07": 412,
+          "2024-08": 294,
+          "2024-09": 117,
+          "2024-10": 24,
+          "2024-11": 18
+        },
+        "ready_modes": {
+          "3": 132,
+          "4": 117,
+          "5": 120,
+          "7": 980
+        },
+        "ready_areas": {
+          "5": 506,
+          "1": 752,
+          "2": 91
+        },
+        "ready_completion_bases": {
+          "shore_no_additional_hours_reported": 61,
+          "complete_only_source_cell": 1076,
+          "completed_boat_access_intercept_protocol": 212
+        },
+        "party_missing": 0,
+        "effort_protocol": [
+          "respondent_hours_at_intercept"
+        ],
+        "source_month_date_meaning": "Interview date/month; fishing-start time and individual catch timestamps unknown.",
+        "quota_added": 0
+      },
+      "measured_individual_diet_required": false,
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_label": "WHITE PERCH",
+      "source_code": "noaa_sp_code:8835020101",
+      "scientific_name": "Morone americana",
+      "candidate_group": "mixed_feeders",
+      "profile_status": "reviewed_context_dependent_aquatic_animal_generalist_candidate_not_applied",
+      "evidence_ids": [
+        "usgs-white-perch-profile",
+        "gosch2010",
+        "jones-able2015"
+      ],
+      "typical_profile": "A broad aquatic-animal generalist spanning plankton/macroinvertebrates, fish and fish eggs, with strong population, size, habitat and seasonal variation.",
+      "scope_constraints": [
+        "Do not classify all adults or all317 MRIP ready interviews as planktivores.",
+        "All317 MRIP ready records have AREA_X5 (Inland); this is not proof of freshwater, a named lake, salinity or a reservoir diet.",
+        "Freshwater Nebraska reservoirs and Delaware Bay marsh studies are complementary contexts, not measurements of the MRIP fish diets.",
+        "Exact White Perch source label maps to Morone americana, not European Perca fluviatilis. Cross-species transfer remains a hypothesis requiring validation.",
+        "Keep salt/fresh/brackish habitat, seasonal fish-egg pulses, body size, prey base and capture method as separate constraints; do not invent missing parameters."
+      ],
+      "priority": "Useful second cached mixed-profile candidate:317 interviews/231party clusters, largely Maryland but not a precisely located set of231 waterbodies.",
+      "cached_counts": {
+        "source_label": "WHITE PERCH",
+        "source_code": "noaa_sp_code:8835020101",
+        "raw_explicit_target_interviews": 448,
+        "existing_loader_individual_count_hours_interviews": 317,
+        "existing_loader_ready_party_clusters": 231,
+        "whole_interview_catch_zero": 101,
+        "explicit_positive_same_source_taxon": 138,
+        "raw_gear_codes": {
+          "1": 448
+        },
+        "ready_states": {
+          "25": 9,
+          "44": 1,
+          "10": 25,
+          "24": 246,
+          "34": 12,
+          "36": 4,
+          "51": 10,
+          "37": 7,
+          "9": 3
+        },
+        "ready_months": {
+          "2024-03": 23,
+          "2024-04": 32,
+          "2024-05": 38,
+          "2024-06": 60,
+          "2024-07": 49,
+          "2024-08": 41,
+          "2024-09": 27,
+          "2024-10": 29,
+          "2024-11": 14,
+          "2024-12": 4
+        },
+        "ready_modes": {
+          "3": 107,
+          "7": 200,
+          "5": 10
+        },
+        "ready_areas": {
+          "5": 317
+        },
+        "ready_completion_bases": {
+          "complete_only_source_cell": 216,
+          "shore_no_additional_hours_reported": 52,
+          "completed_boat_access_intercept_protocol": 49
+        },
+        "party_missing": 0,
+        "effort_protocol": [
+          "respondent_hours_at_intercept"
+        ],
+        "source_month_date_meaning": "Interview date/month; fishing-start time and individual catch timestamps unknown.",
+        "quota_added": 0
+      },
+      "measured_individual_diet_required": false,
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_label": "ATLANTIC HERRING",
+      "source_code": "noaa_sp_code:8747010201",
+      "scientific_name": "Clupea harengus",
+      "candidate_group": "planktivores",
+      "profile_status": "reviewed_typical_zooplankton_profile_candidate_not_applied",
+      "evidence_ids": [
+        "suca2018"
+      ],
+      "typical_profile": "Typical pelagic zooplankton feeding with seasonal and depth/region variation; not an exclusive zero-piscivory claim.",
+      "scope_constraints": [
+        "Twenty-three of29ready interviews have zero total individual catch; preserve them by explicit target, not positive catches.",
+        "Hook-and-line does not by itself establish ingestion of bait or the exact jig/snag/feeding mechanism.",
+        "Winter-heavy New York shore observations must not be pooled as representative all-season North Atlantic offshore sessions."
+      ],
+      "priority": "Small but clearly source-identifiable plankton target:29interviews/29party clusters; no new archive needed.",
+      "cached_counts": {
+        "source_label": "ATLANTIC HERRING",
+        "source_code": "noaa_sp_code:8747010201",
+        "raw_explicit_target_interviews": 29,
+        "existing_loader_individual_count_hours_interviews": 29,
+        "existing_loader_ready_party_clusters": 29,
+        "whole_interview_catch_zero": 23,
+        "explicit_positive_same_source_taxon": 5,
+        "raw_gear_codes": {
+          "1": 29
+        },
+        "ready_states": {
+          "36": 28,
+          "33": 1
+        },
+        "ready_months": {
+          "2024-03": 5,
+          "2024-04": 1,
+          "2024-06": 1,
+          "2024-12": 22
+        },
+        "ready_modes": {
+          "3": 28,
+          "7": 1
+        },
+        "ready_areas": {
+          "1": 1,
+          "5": 28
+        },
+        "ready_completion_bases": {
+          "shore_no_additional_hours_reported": 23,
+          "complete_only_source_cell": 6
+        },
+        "party_missing": 0,
+        "effort_protocol": [
+          "respondent_hours_at_intercept"
+        ],
+        "source_month_date_meaning": "Interview date/month; fishing-start time and individual catch timestamps unknown.",
+        "quota_added": 0
+      },
+      "measured_individual_diet_required": false,
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_label": "ATLANTIC MENHADEN",
+      "source_code": "noaa_sp_code:8747010401",
+      "scientific_name": "Brevoortia tyrannus",
+      "candidate_group": "planktivores",
+      "profile_status": "reuse_existing_reviewed_typical_profile_capture_method_unresolved",
+      "evidence_ids": [
+        "existing:menhaden_noaa"
+      ],
+      "typical_profile": "Typical filter feeding on both zoo- and phytoplankton, using the already pinned NOAA evidence.",
+      "scope_constraints": [
+        "No new scientific uncertainty requires an individual diet assay.",
+        "Existing documented snagging-method concern remains: line-and-hook is not necessarily a feeding strike. Preserve counts/hours for method-specific research, not an unconditional bite response."
+      ],
+      "priority": "Existing reviewed candidate:120interviews/73party clusters; avoid repeating acquisition.",
+      "cached_counts": {
+        "source_label": "ATLANTIC MENHADEN",
+        "source_code": "noaa_sp_code:8747010401",
+        "raw_explicit_target_interviews": 129,
+        "existing_loader_individual_count_hours_interviews": 120,
+        "existing_loader_ready_party_clusters": 73,
+        "whole_interview_catch_zero": 22,
+        "explicit_positive_same_source_taxon": 81,
+        "raw_gear_codes": {
+          "1": 128,
+          "3": 1
+        },
+        "ready_states": {
+          "44": 1,
+          "34": 9,
+          "36": 7,
+          "23": 18,
+          "25": 35,
+          "9": 6,
+          "33": 43,
+          "37": 1
+        },
+        "ready_months": {
+          "2024-03": 2,
+          "2024-04": 5,
+          "2024-05": 2,
+          "2024-06": 20,
+          "2024-07": 60,
+          "2024-08": 9,
+          "2024-09": 15,
+          "2024-10": 7
+        },
+        "ready_modes": {
+          "3": 14,
+          "7": 103,
+          "5": 3
+        },
+        "ready_areas": {
+          "5": 69,
+          "1": 47,
+          "2": 4
+        },
+        "ready_completion_bases": {
+          "shore_no_additional_hours_reported": 7,
+          "completed_boat_access_intercept_protocol": 15,
+          "complete_only_source_cell": 98
+        },
+        "party_missing": 0,
+        "effort_protocol": [
+          "respondent_hours_at_intercept"
+        ],
+        "source_month_date_meaning": "Interview date/month; fishing-start time and individual catch timestamps unknown.",
+        "quota_added": 0
+      },
+      "measured_individual_diet_required": false,
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_label": "PINFISH",
+      "source_code": "noaa_sp_code:8835430201",
+      "scientific_name": "Lagodon rhomboides",
+      "candidate_group": "mixed_feeders",
+      "profile_status": "reuse_existing_conditional_size_season_habitat_profile",
+      "evidence_ids": [
+        "existing:pinfish_vims",
+        "existing:pinfish_stoner1980"
+      ],
+      "typical_profile": "The already pinned primary study documents transitions among plankton, animal, mixed and plant feeding with size, season and locality.",
+      "scope_constraints": [
+        "Do not relabel all30ready records herbivores because some larger populations eat plants.",
+        "Missing individual diet alone does not delete these observations; retain a conditional mixed/generalist stratum with size/habitat uncertainty."
+      ],
+      "priority": "Low incremental volume:30interviews/25party clusters; no new archive needed.",
+      "cached_counts": {
+        "source_label": "PINFISH",
+        "source_code": "noaa_sp_code:8835430201",
+        "raw_explicit_target_interviews": 34,
+        "existing_loader_individual_count_hours_interviews": 30,
+        "existing_loader_ready_party_clusters": 25,
+        "whole_interview_catch_zero": 4,
+        "explicit_positive_same_source_taxon": 21,
+        "raw_gear_codes": {
+          "1": 30,
+          "3": 4
+        },
+        "ready_states": {
+          "1": 4,
+          "12": 19,
+          "37": 7
+        },
+        "ready_months": {
+          "2024-03": 2,
+          "2024-04": 2,
+          "2024-05": 5,
+          "2024-06": 4,
+          "2024-07": 8,
+          "2024-08": 5,
+          "2024-09": 3,
+          "2024-11": 1
+        },
+        "ready_modes": {
+          "3": 19,
+          "7": 11
+        },
+        "ready_areas": {
+          "1": 6,
+          "5": 23,
+          "3": 1
+        },
+        "ready_completion_bases": {
+          "complete_only_source_cell": 26,
+          "shore_no_additional_hours_reported": 4
+        },
+        "party_missing": 0,
+        "effort_protocol": [
+          "respondent_hours_at_intercept"
+        ],
+        "source_month_date_meaning": "Interview date/month; fishing-start time and individual catch timestamps unknown.",
+        "quota_added": 0
+      },
+      "measured_individual_diet_required": false,
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_label": "STRIPED MULLET",
+      "source_code": "noaa_sp_code:8836010101",
+      "scientific_name": "Mugil cephalus",
+      "candidate_group": "mixed_feeders",
+      "profile_status": "reuse_existing_conditional_benthic_microphagous_profile_method_unresolved",
+      "evidence_ids": [
+        "existing:mullet_scdnr"
+      ],
+      "typical_profile": "Older fish commonly consume detritus, algae, microorganisms and animal material; early stages use zooplankton. This is not universal exclusive herbivory.",
+      "scope_constraints": [
+        "Retain stage, local food base and method; cast-net records do not become line-fishing bite sessions.",
+        "25ready line-and-hook observations comprise22North America and3Hawaii/Oceania in the prior audit. Region is not a guessed Eurasian analogue."
+      ],
+      "priority": "Only25party clusters in the already cached ready subset; not a reason for a huge new archive.",
+      "cached_counts": {
+        "source_label": "STRIPED MULLET",
+        "source_code": "noaa_sp_code:8836010101",
+        "raw_explicit_target_interviews": 56,
+        "existing_loader_individual_count_hours_interviews": 25,
+        "existing_loader_ready_party_clusters": 25,
+        "whole_interview_catch_zero": 4,
+        "explicit_positive_same_source_taxon": 12,
+        "raw_gear_codes": {
+          "1": 30,
+          "3": 25,
+          "2": 1
+        },
+        "ready_states": {
+          "12": 19,
+          "13": 1,
+          "15": 3,
+          "28": 1,
+          "37": 1
+        },
+        "ready_months": {
+          "2024-01": 4,
+          "2024-03": 1,
+          "2024-04": 2,
+          "2024-05": 6,
+          "2024-06": 3,
+          "2024-08": 2,
+          "2024-09": 1,
+          "2024-10": 1,
+          "2024-11": 4,
+          "2024-12": 1
+        },
+        "ready_modes": {
+          "3": 22,
+          "7": 3
+        },
+        "ready_areas": {
+          "5": 23,
+          "1": 1,
+          "3": 1
+        },
+        "ready_completion_bases": {
+          "complete_only_source_cell": 21,
+          "shore_no_additional_hours_reported": 3,
+          "completed_boat_access_intercept_protocol": 1
+        },
+        "party_missing": 0,
+        "effort_protocol": [
+          "respondent_hours_at_intercept"
+        ],
+        "source_month_date_meaning": "Interview date/month; fishing-start time and individual catch timestamps unknown.",
+        "quota_added": 0
+      },
+      "measured_individual_diet_required": false,
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_label": "COMMON CARP",
+      "source_code": "noaa_sp_code:8776010101",
+      "scientific_name": "Cyprinus carpio",
+      "candidate_group": "mixed_feeders",
+      "profile_status": "existing_active_typical_profile_no_change",
+      "evidence_ids": [
+        "existing:feeding_profiles:Cyprinus carpio"
+      ],
+      "typical_profile": "Existing mixed-feeding profile; no new profile evidence or mapping change is proposed here.",
+      "scope_constraints": [
+        "Native/stocked/domestic identity, method, salinity and venue context remain separate.",
+        "Only4ready interviews/clusters in this marine-recreational cohort; a freshwater survey source is a better next target."
+      ],
+      "priority": "Very low cached volume; retain rather than inflate.",
+      "cached_counts": {
+        "source_label": "COMMON CARP",
+        "source_code": "noaa_sp_code:8776010101",
+        "raw_explicit_target_interviews": 6,
+        "existing_loader_individual_count_hours_interviews": 4,
+        "existing_loader_ready_party_clusters": 4,
+        "whole_interview_catch_zero": 1,
+        "explicit_positive_same_source_taxon": 2,
+        "raw_gear_codes": {
+          "1": 4,
+          "10": 2
+        },
+        "ready_states": {
+          "24": 1,
+          "9": 1,
+          "36": 2
+        },
+        "ready_months": {
+          "2024-03": 1,
+          "2024-05": 1,
+          "2024-07": 2
+        },
+        "ready_modes": {
+          "3": 3,
+          "7": 1
+        },
+        "ready_areas": {
+          "5": 4
+        },
+        "ready_completion_bases": {
+          "shore_no_additional_hours_reported": 1,
+          "complete_only_source_cell": 3
+        },
+        "party_missing": 0,
+        "effort_protocol": [
+          "respondent_hours_at_intercept"
+        ],
+        "source_month_date_meaning": "Interview date/month; fishing-start time and individual catch timestamps unknown.",
+        "quota_added": 0
+      },
+      "measured_individual_diet_required": false,
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    }
+  ],
+  "other_cached_targets_not_promoted": [
+    {
+      "source_label": "GRAY CHUB",
+      "source_code": "noaa_sp_code:8835510104",
+      "ready_individual_interviews": 5,
+      "ready_party_clusters": 5,
+      "reason": "Preserved as a small lead; no new species/life-stage/method feeding mapping is asserted."
+    },
+    {
+      "source_label": "BERMUDA CHUB",
+      "source_code": "noaa_sp_code:8835510102",
+      "ready_individual_interviews": 0,
+      "ready_party_clusters": 0,
+      "reason": "Preserved as a small lead; no new species/life-stage/method feeding mapping is asserted."
+    },
+    {
+      "source_label": "ATLANTIC THREAD HERRING",
+      "source_code": "noaa_sp_code:8747010701",
+      "ready_individual_interviews": 4,
+      "ready_party_clusters": 4,
+      "reason": "Preserved as a small lead; no new species/life-stage/method feeding mapping is asserted."
+    },
+    {
+      "source_label": "SCALED SARDINE",
+      "source_code": "noaa_sp_code:8747010804",
+      "ready_individual_interviews": 4,
+      "ready_party_clusters": 3,
+      "reason": "Preserved as a small lead; no new species/life-stage/method feeding mapping is asserted."
+    },
+    {
+      "source_label": "GOLDSPOT HERRING",
+      "source_code": "noaa_sp_code:8747013301",
+      "ready_individual_interviews": 3,
+      "ready_party_clusters": 3,
+      "reason": "Preserved as a small lead; no new species/life-stage/method feeding mapping is asserted."
+    },
+    {
+      "source_label": "AMERICAN SHAD",
+      "source_code": "noaa_sp_code:8747010101",
+      "ready_individual_interviews": 7,
+      "ready_party_clusters": 7,
+      "reason": "Preserved as a small lead; no new species/life-stage/method feeding mapping is asserted."
+    },
+    {
+      "source_label": "HICKORY SHAD",
+      "source_code": "noaa_sp_code:8747010103",
+      "ready_individual_interviews": 11,
+      "ready_party_clusters": 11,
+      "reason": "Preserved as a small lead; no new species/life-stage/method feeding mapping is asserted."
+    }
+  ],
+  "herbivore_gap_assessment": {
+    "finding": "The cached cohort does not presently provide thousands of clearly reviewed herbivore target sessions. Do not relabel mackerel as herbivore or variable mullet/pinfish as universally plant-feeding to fill the gap.",
+    "small_unreviewed_leads_from_existing_session_audit": [
+      {
+        "source_code": "noaa_sp_code:8839030000",
+        "source_label": "PARROTFISH FAMILY",
+        "raw_target_interviews": 11,
+        "existing_ready_interviews": 3,
+        "existing_ready_party_clusters": 3,
+        "feeding_group": null,
+        "counts_basis": "Existing source audit only; not part of the14-target independent recount."
+      },
+      {
+        "source_code": "noaa_sp_code:8849010108",
+        "source_label": "EYESTRIPED SURGEONFISH",
+        "raw_target_interviews": 18,
+        "existing_ready_interviews": 15,
+        "existing_ready_party_clusters": 15,
+        "feeding_group": null,
+        "counts_basis": "Existing source audit only; not part of the14-target independent recount."
+      },
+      {
+        "source_code": "noaa_sp_code:8849010200",
+        "source_label": "UNICORN SURGEONFISH GENUS",
+        "raw_target_interviews": 2,
+        "existing_ready_interviews": 2,
+        "existing_ready_party_clusters": 2,
+        "feeding_group": null,
+        "counts_basis": "Existing source audit only; not part of the14-target independent recount."
+      }
+    ],
+    "limit": "Species identity, diet/size, regional transfer and capture method require a separate source review. Family/genus targets are not forced to species or herbivory."
+  },
+  "prospective_cached_unions_not_quotas": [
+    {
+      "source_labels": [
+        "ATLANTIC MACKEREL",
+        "WHITE PERCH"
+      ],
+      "ready_interview_union": 1666,
+      "ready_party_cluster_union": 954,
+      "not_active_quota": true
+    },
+    {
+      "source_labels": [
+        "ATLANTIC MACKEREL",
+        "WHITE PERCH",
+        "PINFISH",
+        "COMMON CARP"
+      ],
+      "ready_interview_union": 1700,
+      "ready_party_cluster_union": 983,
+      "not_active_quota": true
+    },
+    {
+      "source_labels": [
+        "ATLANTIC MENHADEN",
+        "ATLANTIC HERRING"
+      ],
+      "ready_interview_union": 149,
+      "ready_party_cluster_union": 102,
+      "not_active_quota": true
+    },
+    {
+      "source_labels": [
+        "ATLANTIC MENHADEN",
+        "ATLANTIC HERRING",
+        "ATLANTIC THREAD HERRING",
+        "SCALED SARDINE",
+        "GOLDSPOT HERRING"
+      ],
+      "ready_interview_union": 160,
+      "ready_party_cluster_union": 112,
+      "not_active_quota": true
+    }
+  ],
+  "actual_recount_checks": {
+    "cohort_interviews": 96220,
+    "candidate_counts_recomputed": 14,
+    "matches_existing_source_audit": true,
+    "target_selection": "Exact explicit PRIM1/PRIM2 codes and aligned source labels, never caught-species inference.",
+    "count_hours_definition": "Existing loader: completed, observed, individually allocated unadjusted catch, positive finite respondent HRSF, hook-and-line. HRSF is reported to nearest half-hour; not a timestamped per-rod exposure.",
+    "zero_definition": "Explicit whole-interview individual total zero, not absent target species interpreted as zero.",
+    "independence": "Party hashes deduplicate shared outings; repeated anglers across days remain unidentifiable. Union counts are not automatically independent study/environment replications."
+  },
+  "eurasia_analogue_framework": {
+    "primary_source_id": "epa-ecoregions",
+    "use": "Source-side ecoregion/catchment strata and multifactor comparability checks, not a ready global equivalence map.",
+    "hard_domain_separation": [
+      "Marine shelf/coast versus estuary versus freshwater lake/river",
+      "Target taxon, life stage and capture response/method",
+      "Capture count/elapsed effort versus survey gear abundance or inventory"
+    ],
+    "comparison_features": [
+      "Temperature distributions and seasonal thermal/phenological stage",
+      "Climate and hydrologic regime/flow and mixing",
+      "Salinity, lake/river/coastal setting and morphometry",
+      "Depth habitat, oxygen regime, trophic state and prey/vegetation context when sourced",
+      "Stocking/management and fishing pressure",
+      "Gear, bait, shore/boat mode, exposure and catch-allocation protocol"
+    ],
+    "geography_limit": "NOAA interview state, hashed intercept site and coarse AREA_X do not identify fishing coordinates or a unique waterbody. No EPA polygon or Eurasian lake match is made here.",
+    "marine_limit": "EPA terrestrial/aquatic ecoregions are not an offshore marine equivalence system; Atlantic mackerel needs marine hydrographic/seasonal comparison.",
+    "validation": "Source-domain patterns can become hypotheses or conditional priors only after independent source/region/time validation with party/author/day leakage controls; no coefficients are transferred in this review."
+  },
+  "next_bounded_step": [
+    "Parent review of the two new typical mixed/generalist candidates and Atlantic herring profile evidence.",
+    "Prepare typed source-target-specific count/hours views from the existing cohort; preserve zeros, party links and unknown factors.",
+    "Choose one small US freshwater survey/data source only after verified target-species and usable session value; no nationwide giant download from a title alone.",
+    "Use a small, documented environmental-analogue pilot after actual waterbody anchors are available."
+  ],
+  "new_archive_downloads": 0,
+  "new_local_fulltext_downloads": 0,
+  "read_only_web_primary_verification": true,
+  "new_model_calls": 0,
+  "new_independent_sessions_added": 0,
+  "quota_added": 0,
+  "weights_changed": false
+}

@@ -1,0 +1,2760 @@
+{
+  "version": "retailer-lake-v2-selection/1",
+  "method": "all_243_new_Kishinami_and_144_new_Bunbun_continuation_cards_no_sampling",
+  "pins": [
+    {
+      "job": "retailer-continuation-20261130-job1",
+      "manifest_path": "tools/bite_research/retailer_continuation_snapshot_20261130.json",
+      "manifest_sha256": "c91c250fffa60cba4c2c8daa5763b1306b218f27e2a8d77d1f109d026bcf1fb6",
+      "candidate_export_sha256": "76784bae06ab433862875b523372fe5bf008b21ba328905ebb0672d6c0ef5f60"
+    },
+    {
+      "job": "retailer-continuation-20261130-job2",
+      "manifest_path": "tools/bite_research/retailer_continuation_job2_snapshot_20261130.json",
+      "manifest_sha256": "ae183a41d68adf2a3055c913157e063f6eb87d4d9edec22504210962f3e971d4",
+      "candidate_export_sha256": "c9a52ee84db124249e7cc2b26d97dc87ee055b4a62c40693232eaf1d9cb54604"
+    },
+    {
+      "job": "retailer-continuation-20261130-job3",
+      "manifest_path": "tools/bite_research/retailer_continuation_job3_snapshot_20261130.json",
+      "manifest_sha256": "2b46f418cf412d91598e19bcc7b503e6593c54f547ae20a2e0e37e25517fcf54",
+      "candidate_export_sha256": "1a8463b48c7a75b07f96f7d876db450f828060b59d638494941f76b6b6ba8693"
+    },
+    {
+      "job": "bunbun-continuation-20261130-job1",
+      "manifest_path": "tools/bite_research/bunbun_continuation_snapshot_20261130.json",
+      "manifest_sha256": "d265f4afda193800f76b2f5fc071b5d9cd898319fbb2d17da05c758d2d10052e",
+      "candidate_export_sha256": "3b4f0de7f922a343c4d1ca616b33611364762fb5ee62fe4f2d45f1d7ccce8e88"
+    },
+    {
+      "job": "bunbun-continuation-20261130-job2",
+      "manifest_path": "tools/bite_research/bunbun_continuation_job2_snapshot_20261130.json",
+      "manifest_sha256": "f9ce617f8146695f24d1c0709f842ee13480b8032aaf2c01d1f1240d685d379f",
+      "candidate_export_sha256": "ce91386c80e371578331f69acaff75052fa66a92944569a9b59fcabb47e54085"
+    }
+  ],
+  "base_export_pins": [
+    {
+      "source_id": "kishinami",
+      "path": "research-data/kishinami-expansion-20261130/candidate-cards.json",
+      "sha256": "9414c864c75079599f4559ad96b2ea1496a9a2c76948f34720d11e83de79ccee"
+    },
+    {
+      "source_id": "bunbun",
+      "path": "research-data/bunbun-expansion-20261130/candidate-cards.json",
+      "sha256": "4dad597350462d99d214d12d87037999f059bd98645e8359c9024a74f596e1f4"
+    }
+  ],
+  "excluded_base_reports": 217,
+  "selected": [
+    {
+      "source_id": "kishinami",
+      "report_id": "304",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-304/",
+      "source_asset_sha256": "10c4206fcec6c4e69890fd69e49ccc7cbc07beca6834df7851bfa5ff48fb4a28"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3326",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3326/",
+      "source_asset_sha256": "08ff421016756c8d12445e692a0e516fa48e2966ae3268f675b17afc690eaf81"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "292",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-292/",
+      "source_asset_sha256": "1eec34d292e70beef7b95060b8aaf2288a259bed5d1deed06fc97c0127716f4e"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3316",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3316/",
+      "source_asset_sha256": "28ea86074eb092deb334c2165f21baf6cb3f582d95a6641e7fe821ab7b553944"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "517",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-517/",
+      "source_asset_sha256": "ebecdf406f4c381658214c791aef9752cadaa85a9e622aa766f1d575517bd6ee"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3185",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3185/",
+      "source_asset_sha256": "29bd15175aa0e645bcd494103a33c3331b2a491290a971a062c24d8a2315483d"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "523",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-523/",
+      "source_asset_sha256": "a348f0cd677fd580163991ad04fc20ce91c0c25a4d0556d2c39090d53a24d7a0"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "1768",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-1768/",
+      "source_asset_sha256": "3470ded82b41fd2a2cd228f7d85a0bdf994382cf10545e31391d1dff72291ecf"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "529",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-529/",
+      "source_asset_sha256": "5d21ab02f5e92cfcf4482369939a145ceeae1fbab3c68f6d8e7a0d6f25e89f70"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "1722",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-1722/",
+      "source_asset_sha256": "ee926f2f6e7416b14c6efa495684c86ef02911993646e0709921efcd821f2e98"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "311",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-311/",
+      "source_asset_sha256": "c4a274de4277ddd5dff4a1df21736e14f2be2803f0d03bc6436d9c8ad053ce04"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "1692",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-1692/",
+      "source_asset_sha256": "7652e0db101ff860d659cd1ce949a9ffe61ccfa379816cadb10e4b41372a16bd"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "334",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-334/",
+      "source_asset_sha256": "013cf24b98aa01d77029ddc4d4f15bbfd3b1a429bb1ce28d73047622a9e112b5"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "1684",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-1684/",
+      "source_asset_sha256": "237c71a6955d1715b6bd4b0976f4134707be0fce4b4a145a78e4736043a0a9df"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "328",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-328/",
+      "source_asset_sha256": "fe143810ef3bd731ffbf89df111c3d3c1c076ece8e8273a19c9642ff77c5d38f"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "11605",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-11605/",
+      "source_asset_sha256": "aeac4b525a6eea2b09a4587ba526623f95eb59cabf5fc49fe3e54e99056c1b9a"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "342",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-342/",
+      "source_asset_sha256": "ae02e5eaa3f9e82a5464491b83652a071c6297822e049baa5038051b9e5a8274"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "11535",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-11535/",
+      "source_asset_sha256": "179052e9ca0804a81251be69a37846d305ea6f70365befb1550332187111f393"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "348",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-348/",
+      "source_asset_sha256": "8b7d49a1a3c58b264a388d227e53faf8b0461825deed0d7418ff105907f3fee6"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "11329",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-11329/",
+      "source_asset_sha256": "d3faafd83dce8f472190e50f934b57f71d2fe0098d5c4abd01498a0d720aaa18"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "366",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-366/",
+      "source_asset_sha256": "c60231f60e3bf1c4464c42375a49a2d1b18935946d17781ba0ec8d7b217179f4"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "11291",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-11291/",
+      "source_asset_sha256": "eaeec328843bc4f2c3d93558beac9992efa2a84299727f66308fea4d8bb938a0"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "373",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-373/",
+      "source_asset_sha256": "42a857081fc2d30aa5e61a6e77a8e00b3c5eca1049abf064f746ce3277c73850"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9718",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9718/",
+      "source_asset_sha256": "5d1a426b131d67130245d85d8d14d56c08136e524f023c36ff5cb0b3c6ca0b05"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10672",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10672/",
+      "source_asset_sha256": "96351f0c5029f7cbda2868b38b4896dde144012b7fc0fd156f2cd9dee71cd32e"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9684",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9684/",
+      "source_asset_sha256": "7fbec9701098d2e6d54bbc604eab51fd250cdf0db41fc5e5b90bfb2c8f5115d5"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10656",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10656/",
+      "source_asset_sha256": "c5b638d5c4a4ecc25b7a83675a7583451dd10a7d1d097540c887fd0e608920a6"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9703",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9703/",
+      "source_asset_sha256": "6f1462e4c4afaea30b34766a2aeff621258ecac1ac96cf00bb44f4b91f47f330"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10645",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10645/",
+      "source_asset_sha256": "f1024ec9e8665344409e30c55f982316cb2187d7418f013275a72443c3dc2704"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9669",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9669/",
+      "source_asset_sha256": "23150919cf36e79d07e8433cd11c23c761e7fc8b2342307fbaa41dd12c8862b4"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10639",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10639/",
+      "source_asset_sha256": "a25de963ea463c4cc903536638a4d5bcb3e5dcd1efd3f67796725a81018d7a65"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9660",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9660/",
+      "source_asset_sha256": "8ed840124fdd43fe8739024eaab9602527e1dd21473b1f304255a1aac4460aba"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10629",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10629/",
+      "source_asset_sha256": "69fce187cec78a7f4b79e62badda55727d908bcd4149d0217bc95dc4d6178560"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9698",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9698/",
+      "source_asset_sha256": "eda6d0904744079470ac3c9ee4b8775611aa28b8ea1824daa1a8bd58c6d23e78"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10619",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10619/",
+      "source_asset_sha256": "c852ca3973fed8467153bcbb9a4fa5e46642ac4b4aea4fef7627d2230f0113f8"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9611",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9611/",
+      "source_asset_sha256": "34e0e620b4876e87d8bddc45d107ea132d6780816160ee7ae29b847568aaf126"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10577",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10577/",
+      "source_asset_sha256": "f7897ea12c4375ffe76e94ef9de63a68140cc7e4babcb9cb5d1f8b051ae041cf"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9584",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9584/",
+      "source_asset_sha256": "134e957212af6c55b1c581069840328188094fc98268d077b8555145bca76ced"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10559",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10559/",
+      "source_asset_sha256": "ecb105fba4a03c08b1ac1d9df158f9d1d7460e671de1191c9f4a5f1e0bb89dfe"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9549",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9549/",
+      "source_asset_sha256": "84b6113d4214bde6697067ae95a39d5ab6d14386776575c7c73f82eb88c21e69"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10551",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10551/",
+      "source_asset_sha256": "ee217b5fad6e580096c4b8e89fb8041427a21637430de5825763ab5ea6fdd40f"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9538",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9538/",
+      "source_asset_sha256": "f401197ebefef5d5b8a61d4be4375fc3e5ead205a7b9355c532de963d8955098"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10530",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10530/",
+      "source_asset_sha256": "e4aa4f9624428aedfdb43b250ea30af9711237731c6dde8b9c02fc4911174fa7"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9523",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9523/",
+      "source_asset_sha256": "8c0bb0d9b73fdbaf0c7890949c9225e457a334e2380a918c8528c467155feb49"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10521",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10521/",
+      "source_asset_sha256": "163fbcab7645cd4c604eafb98767827e67f23805f0873908266d20dfb9a21a5f"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9514",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9514/",
+      "source_asset_sha256": "b042c78ac0a753471f4a850dceba3dbea2e536bcc55d60528d37614af30670b6"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10439",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10439/",
+      "source_asset_sha256": "e1760dc7898505e2b1f4f976e0a734d6589838e585ce703bf242962e3fbb7e2d"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9459",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9459/",
+      "source_asset_sha256": "7fa715e9d74563d5f5115afd4e933afe427e816869a3e2c58c0b84e3ceb6929f"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10413",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10413/",
+      "source_asset_sha256": "2bdd307e7ce35f3ef6744b0f7c045a11e50dbe2495dae8bce12e841b5b99c48f"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9433",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9433/",
+      "source_asset_sha256": "685593e01cc1fbb0cde870b664c468312da61aa99d36ec1d1e01b75c875e5994"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10392",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10392/",
+      "source_asset_sha256": "68380a4a0b320c4cbabf3bd0f6a08252772bfa6e5a584c597655860bfe3e99fc"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9413",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9413/",
+      "source_asset_sha256": "2668eae3f284cc7f7195ac1f44e5ad26b0c7d5abff05ea99bab9c3d47cd05986"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10379",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10379/",
+      "source_asset_sha256": "fb52965eb0f793b8ae67d4f2f4125706056a3e9c4ed9c63d823f4737b4bd3ab1"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9275",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9275/",
+      "source_asset_sha256": "76949f6d582f4ccd7755b81f708b3158b22d815dbf9a4b7d71c31185b33283a8"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10374",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10374/",
+      "source_asset_sha256": "9fbae818732a01bac3aca9ca8e0973bafd62492d1019e84dcbc1153a8b4947a5"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3873",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3873/",
+      "source_asset_sha256": "8d1fa9693b9819c9265b1bd800ce5bc519f467cc0cd166896424caa6c3105a33"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10214",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10214/",
+      "source_asset_sha256": "701df104e4bbbd0983ffa115e83c63558e838750c18145e0624b628f1b71ef31"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3838",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3838/",
+      "source_asset_sha256": "2e1f80fac999b9df3f4e21ee73465581e777fd783f4645cfedcde13dfcef7b06"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10177",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10177/",
+      "source_asset_sha256": "130a6a610d762fc31471e39b054afd158f48bdc3dbc93cc6f3e740d232223c64"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3831",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3831/",
+      "source_asset_sha256": "085b382af4b081ad778250397e1f32f8cfe886c9d60e4770066a01ac7d78436b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10172",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10172/",
+      "source_asset_sha256": "8cd1f37a80fc9b164c50becd6dfc58fe5a5744891c1c74ad0cefcef5684623c2"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3672",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3672/",
+      "source_asset_sha256": "1ca1da6bd5cb0df6728d864f27b06035d8fed330bf7dc8ff566a46727ce0fc8d"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10159",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-10159/",
+      "source_asset_sha256": "ea505835de9274c5bae4996e4ae42c1d7ac55a3c8148fd97653ced3698a17407"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3665",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3665/",
+      "source_asset_sha256": "1ebbc0de81dd011f2a3d9b70206e9a4c5daca57e5efddc102a68e2dcdea50aca"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2155",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2155/",
+      "source_asset_sha256": "4f91aaeec5cf5cca73a01c9acdb59562a722e851014f4bd89e90b82d257a013d"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3654",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3654/",
+      "source_asset_sha256": "198af6008e1d8cb8c31d347b796f7f5c8ec8714485ddf6f758baa3eaa682ef06"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2107",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2107/",
+      "source_asset_sha256": "574c9fcdf73693d3cb67c20df3a7a1227b0d79685a60851a384ece9be882ca37"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3419",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3419/",
+      "source_asset_sha256": "1f13ea19152ac49e75cbb549bceb61c6bafdcf1116e37763aa8b84cede6f795c"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2099",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2099/",
+      "source_asset_sha256": "a6d24f1b630021a1d439c4dd8e3bc689f85f4b21ff75724d17d91171341ecebb"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3413",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3413/",
+      "source_asset_sha256": "4f38ef624dbf7730bc18f2a3ffec9793568647d8ef667d583e41447d4583a3a5"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2090",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2090/",
+      "source_asset_sha256": "d264d74f45d28ef1c6f47805daea5afa668a59f18de56bd48e88fbdef59aeb8e"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3405",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3405/",
+      "source_asset_sha256": "b4b9cda7b95f3dc3a6ad5a5ef16689b93ee4f7881a3a3d11f61a7d056453932c"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "1987",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-1987/",
+      "source_asset_sha256": "cfed26b701ab38da87fb566d7c0c5879c802e94e5f69fe1002fe3d74a8752f44"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3334",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3334/",
+      "source_asset_sha256": "cbcc1a7a4a93411928e12d2e3e4400582fcb167501d51940cfe197658a0e2a2b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "1997",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-1997/",
+      "source_asset_sha256": "77ab5890116ac272d3c47c792305ff8a6e64755baa8915ce5821d0fad2270b3b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5627",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-5627/",
+      "source_asset_sha256": "45d520d3b24849b8cb14d5a800e9e786b54c93d125aa9d880d00156c91e7f865"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "425",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-425/",
+      "source_asset_sha256": "375f736c2c691c53937c7b9933ca3ced1a2289a147992255e8b0e0d7c5d6cdc4"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4138",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-4138/",
+      "source_asset_sha256": "31442419fa8c6f5a64311752185e1906d17b1bac52e9aa167e0d47a80603ed3f"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "430",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-430/",
+      "source_asset_sha256": "7f9a91278a1feca027cf38eef04bd8c77206e3c05a039e25515e62af25578622"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4070",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-4070/",
+      "source_asset_sha256": "ae5064eff253c859ab1de0955ea4eb689c5dae1a18e873296da90c58e72c7985"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "466",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-466/",
+      "source_asset_sha256": "fcfbc509088c695948c0b6f933c9ccb3b37cc128c402f9c704ec0d0fea826aa5"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4030",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-4030/",
+      "source_asset_sha256": "f911e6d6d076b9025a11739de1421f889c0f8beb220d639fbfaac78b74d2a6fb"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "512",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-512/",
+      "source_asset_sha256": "d7f001d23a7738c7918b4675ff972f10f697a703178934e4ff0384442c021e75"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3988",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3988/",
+      "source_asset_sha256": "3f0f6e4dc4e31b215f2021a19a6253ddac923af093ec35e9f9eb79b646b7dfc0"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2245",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2245/",
+      "source_asset_sha256": "16126c749472091711ad31e00e9ecc3cbdfcefd1244ce19c4f27776a8a140364"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3978",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3978/",
+      "source_asset_sha256": "e7515a8b4fa66d7d31b7ab43d1d4365b6a486491f5f66c4bf55d2403a7ed2cbf"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2214",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2214/",
+      "source_asset_sha256": "0e488a865c560fcd92e625a6f120bee4146650e0c65c60c951030050962ac0ff"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3966",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3966/",
+      "source_asset_sha256": "0b37090583b25b5535aaa9513e5a30b0cf8a7a6ed7550842517a83b33b8bd2b2"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2207",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2207/",
+      "source_asset_sha256": "7c1474deda74666622a2fbf7de09561cbfc13332647c0377c3e21577c9550a76"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3948",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3948/",
+      "source_asset_sha256": "c437305cc5ae7bfd222ba1cb368f4e948b5d5d9797c0871cf9ca0e48618f7559"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2199",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2199/",
+      "source_asset_sha256": "cf68b30e1495239c7b7f76819150efcf87e5a72c0810ac5a619dfa79c02981ce"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3897",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3897/",
+      "source_asset_sha256": "be21336dc1a39696f7a8fce2a8266636e749c59d43c1249f37e5c5a44342f3ba"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2196",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2196/",
+      "source_asset_sha256": "e2270e74ae1595f41b9d5f1d13e308baf0e60e5109ee45782a785ea0cfe88d1a"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "3886",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-3886/",
+      "source_asset_sha256": "e919f94b3f1468ecdac28c08d193db8df4ce768b48580b3e0c0d5d3f8adcf5dc"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2184",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2184/",
+      "source_asset_sha256": "98eedbb8260bbc2387f62e9b582a43bf87472f8945b17a14e22c053adf4b980b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9254",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9254/",
+      "source_asset_sha256": "8f50a8d5460f2d2e1e65ed3945403919588e1ce88861817532c4350f3a4e60f5"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2174",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2174/",
+      "source_asset_sha256": "c2296fea6bcef0fd0e61b9f265f432fc2623fe0a35346a49256cfd2a43497b13"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9081",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9081/",
+      "source_asset_sha256": "3d167bd9269edf8fcc796fc118cd6db2dd63355464b185088383a14b389e92d2"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2142",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-2142/",
+      "source_asset_sha256": "9b1679f6e7895c8aaa083b26cc5d332683d52ad61921b932c23feb68ae5fcf2b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9074",
+      "job": "retailer-continuation-20261130-job1",
+      "source_url": "https://kishinami.jp/result/result-9074/",
+      "source_asset_sha256": "aa96f5899be09fa0220694a45b3ca457a96ee6feed9e865df1ebe3b952be125b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2131",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2131/",
+      "source_asset_sha256": "05de25876b93dc7cef429024c182b76dbe831d2906e9cd2cf75e7a333d9569d3"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9066",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-9066/",
+      "source_asset_sha256": "ee733c360053b8be1f203be57e10d574877e6029d3563f7064b2cbefc2055b62"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10109",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-10109/",
+      "source_asset_sha256": "37e3895844f033953e3c2418b64a8c7919201d749b7a6d5c1900d41e29b218c5"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9025",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-9025/",
+      "source_asset_sha256": "684a9400933d70592877bedad4a5302f5e733ffd2793a43c886f9f071bd059e3"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10102",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-10102/",
+      "source_asset_sha256": "6d25af133fcc4cd609b076a2c430db22e3aa133b974bc5e68ed055140138ea4f"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8989",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8989/",
+      "source_asset_sha256": "7ccb404fae56414d8c5d97fd8625e5616a1d595dd929d4bcdd193da89cb19109"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10073",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-10073/",
+      "source_asset_sha256": "4295c0042a25a068fe2c002cf6d68d89f19ff919e7c114b64b6a29a389945e43"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8977",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8977/",
+      "source_asset_sha256": "1eb6dfedbb0e135336fc015b149fddc457e394f7c8f48550a740cf5e412e789a"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10052",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-10052/",
+      "source_asset_sha256": "5e7cc7dee3803d6853f54305f26e0ccb477a4a36f6961a0c495e9b267ef55393"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8949",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8949/",
+      "source_asset_sha256": "547d174cd0c0b08f4f9b656562aaf0528fff13cb9f544d90612d34d14c9483b8"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10014",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-10014/",
+      "source_asset_sha256": "c92f0d38add0726ea8988d35f518040d6b335dce45a1db8376a2aea060a58bac"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8932",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8932/",
+      "source_asset_sha256": "058aecb19e1a4875708b0c5efbf9f4c8dca04a2a271f94cff7d6ac9e62a6eb67"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "10004",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-10004/",
+      "source_asset_sha256": "000757d43bd322320f72de7bbcfafcef9c46df34ca53fd85d2f8ef2ebb538fda"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8925",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8925/",
+      "source_asset_sha256": "767e3b73361ddc5fc7e2acbb757bfad99187f53bdcc23f97190f19fc58045c4f"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9996",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-9996/",
+      "source_asset_sha256": "6df337a73229001715f0d142fdc4fe38a7c80e58a126b9ae2b5b938c7a80dffa"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8883",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8883/",
+      "source_asset_sha256": "06681be20c6c0aeb2ed8618d7f443af3795bd3f10b2ac5b1303aec1f274b54ea"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9981",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-9981/",
+      "source_asset_sha256": "74b4324529e7326f865a225d341714ce15df9cedecaaeff768e41e4fcb38d3e6"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8876",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8876/",
+      "source_asset_sha256": "b18c6ee1fe65870e4a6153ee41e8609c9651f17a5f5299e79f0f060e0f2d7829"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9967",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-9967/",
+      "source_asset_sha256": "1b66f67b1e6044cf9e533b48ae6c507313d83a3ffc712c8c9ff4aa3cbda35e2d"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8896",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8896/",
+      "source_asset_sha256": "6a1b8c282d4a3fc33040ce7ac4795050c12c6544629758b1714ccb41d35b1355"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9960",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-9960/",
+      "source_asset_sha256": "7daf9fdca708d2590f86c077fd9751fa955648b2e25cffd21a4e2838b3f5f3e0"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8783",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8783/",
+      "source_asset_sha256": "37ce99df33c8d2649fa1bd78c59e6c8f4d56dec8bad135aa4d9935459d2027c7"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9932",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-9932/",
+      "source_asset_sha256": "0fbbfc7447647f27d3ecc8dd3594eea91aa6664805d174771ae754e476265bb4"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8652",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8652/",
+      "source_asset_sha256": "ecf15b965abc4ee56971cc6c1b77da7dbf284cf2928262970d0616b3a4214eae"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "9788",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-9788/",
+      "source_asset_sha256": "c6efb36f81300f39ac12a5f03dceab6c29ced65e77b5d39eebd482ad2d46d4a7"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8597",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8597/",
+      "source_asset_sha256": "db3d79df99e5712f0ebd895df1e42f165aed8a2cb323d62e261300b039e24134"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "8005",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-8005/",
+      "source_asset_sha256": "9e57c3e0a50df696a36a8171cc10aed02036ce0146f573974fa0ab77b374a7cc"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6811",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6811/",
+      "source_asset_sha256": "c7fc3bf5d9b26e1f437bd7a5c4588dca5022b5e2b604cc8a34afda4763766c95"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7887",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7887/",
+      "source_asset_sha256": "6f84ecbee8596255138f35aa362176aef51be4ab3b430599d29408220d188c68"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6774",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6774/",
+      "source_asset_sha256": "495213536898cc56c974cea762e23f796808b5ce230d7e1ce116892270368c22"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7773",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7773/",
+      "source_asset_sha256": "16509a15a116bb37c34e0a27a39b1e4e971af0cfa26db7d4fa996f01e476142d"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6765",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6765/",
+      "source_asset_sha256": "caed1f96f531e247ffd7c0a6f4341c088b1ed63b5c07f070e00bef4b0d3454f4"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7721",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7721/",
+      "source_asset_sha256": "75b6f143645bab1005aa4157ca00df162109fec2a901f3e21bdfca3bebfb8226"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6745",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6745/",
+      "source_asset_sha256": "c83bfbac6a76b367b0c4d8fd8ef957cb885e7ed307b3e960b37493b6f8e79c82"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7741",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7741/",
+      "source_asset_sha256": "ef965fff74c40a9c9bf60ae8faf2168d1d945faadb8d07e915c3f5935c661d46"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6434",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6434/",
+      "source_asset_sha256": "918d4939e0bd807ec73116949e0ef028e27fe0d60c62a7ebf094769c6f5f459e"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7729",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7729/",
+      "source_asset_sha256": "870c3fb3186fcd7053e1e39c1fe61f70871366b7efbefc5d20515c2867f31fbe"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6410",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6410/",
+      "source_asset_sha256": "f908abd615b490e0044dc24d865340a2c697f0f4d99894829f0118988d8a55d3"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7706",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7706/",
+      "source_asset_sha256": "8fa3def9de86a58d8606916deae677cd5c0a897f892d6460ba0fa4f3a3eee978"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6384",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6384/",
+      "source_asset_sha256": "b948fc78cae1c0ca56b3e33072d12ce1440456e87f16e5fd3155e26cca096bee"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7692",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7692/",
+      "source_asset_sha256": "ea2c04c6ac938a2c3fefc694f8f37b9015dc89245fe7c1a4833abdc0690184d7"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6357",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6357/",
+      "source_asset_sha256": "8c21745e996e3ded4715302b8921761ff9a055a1ae9ee3237af4e83bd7bc6567"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2384",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2384/",
+      "source_asset_sha256": "bdde391a834f7525531dff74c03c7b30cdc238b90196b140ec81a1bc35d570b8"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6314",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6314/",
+      "source_asset_sha256": "9ba9d044ecf69610cd9a735f525be7143eccf2ea725c0ab1acd4fe78e715340b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2379",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2379/",
+      "source_asset_sha256": "95bd22266725295b4816dc74969431f05e1d4efe6dc9894451b97b56883d4eef"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6030",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6030/",
+      "source_asset_sha256": "01053af87e7b14505d38814656ba3b34d16916ae3b239ab36fb4493a6c7fa1bd"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2352",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2352/",
+      "source_asset_sha256": "86773390ecb96e4917091d43a9ef7f2a92e389a8f61e2711950d00c562d841f5"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5989",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-5989/",
+      "source_asset_sha256": "f0641c8fc0212c5cb0f67388c8173eb56cd843a9246f415c16a811433d074a2c"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2363",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2363/",
+      "source_asset_sha256": "d93d658ba38769f7071d12498fef28d140cbfbe61686c2ffc025be7c0c6234f0"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5939",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-5939/",
+      "source_asset_sha256": "5e9b57a63ccba183cfdedba5dd82ae85f94a6639e6d11b96f5cee99d3e301b21"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2340",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2340/",
+      "source_asset_sha256": "f0bad81fcc1bf10b252a678dbbe923b915b8bb62f744511127aa53a2bd43969c"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5927",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-5927/",
+      "source_asset_sha256": "c3ced5993c5acd8bd89c80287bc258f75f4473f593f3b93df4c847aa06c49197"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2333",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2333/",
+      "source_asset_sha256": "cbff95292551b9689e97fbe5965d54835f9f15cbdfcaf405758e227819f4f786"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5816",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-5816/",
+      "source_asset_sha256": "8e3fc15969d1b7b56fb4e23c23e053bda0bbf61521198403b2d0cc07326b5927"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2305",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2305/",
+      "source_asset_sha256": "fb29d60ff4071e25f90400ec0ae03600545ce32b29ddcda999b489f88f047818"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6692",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6692/",
+      "source_asset_sha256": "e62afecc96f2bd60a05fce160a3f6a45e28ad93db1f505c3facc823157e23621"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2270",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2270/",
+      "source_asset_sha256": "3a2e432e123ddb107ba745a101e6cc0f6a66cb733ce9947d61a51148a574d37b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6649",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6649/",
+      "source_asset_sha256": "5d2e59a8c8b0bdc0c95097b057d044b5250f70d3f6044676426af1bc1b0cbb56"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2260",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2260/",
+      "source_asset_sha256": "81de0e1e8ad79ae65b3a16e3d14f7e1de388c29d27e8f4f974bbc5e7a5fdc49e"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6624",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6624/",
+      "source_asset_sha256": "0dc1d7f32022e350ad05a37ba98431d77d464fccb074afb1bfd6b2183036889c"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2469",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2469/",
+      "source_asset_sha256": "6ec7287fa82c99ac442a1df43a76ee30b5227766e97848c768b84a97c068336c"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6611",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6611/",
+      "source_asset_sha256": "fe55f1e538c73ef2958c10e1797c9cf9055ae09d92d8f1f156bee848b18d73a2"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2451",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2451/",
+      "source_asset_sha256": "b352754ed03e7b0bf8943a1e89a5000016aa3284a0a16847fcce1c4eb2f08995"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6585",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6585/",
+      "source_asset_sha256": "2b9024883fa18454ff4b1bb74fb799dbeeb9d1702cd1240a4343c3fc8c59dd5a"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2445",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2445/",
+      "source_asset_sha256": "1de773e34ea1a61443ba25dc72f9cf0aecbd7bd2e0a36b1270aa6f4555ea9d8d"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6550",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6550/",
+      "source_asset_sha256": "5b63ec5eed65907efdd652934174811f4d1eeb10a408bc85f663813aaff20a98"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2431",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2431/",
+      "source_asset_sha256": "d89ba528972656050e5a4be46b2b738859eed576f392e87c58dbf998f1554af1"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6542",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6542/",
+      "source_asset_sha256": "bf534338e2f74f3ccc38971f8e83d00f854e295f90c619451b568f08ed5c78e1"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2438",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2438/",
+      "source_asset_sha256": "6ba2d131796d593c6d6ce492c2849c6b70409e91e9dae2d58260d3267616846a"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6500",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6500/",
+      "source_asset_sha256": "beae82cc49060f3d47bafb466c3b1bc73bb28d35402c5a403dde104e5a8983a9"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2425",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2425/",
+      "source_asset_sha256": "1136d3b956023adead0a6ab1e5191989f3505f0ecbcd04bd5c02829224f44b54"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6477",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6477/",
+      "source_asset_sha256": "144e8ae08aeaefa165fffd9a99fb7429a0017ac407619926f98ac37e61ea9149"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2401",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2401/",
+      "source_asset_sha256": "78715528c01852d83e759b5388b8eb173a0ffa9da8f410cfd2600fd2b0e994b2"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "6456",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-6456/",
+      "source_asset_sha256": "842a053a3f30cea05a3594c25fe19d64561631aa4859739f31fd8c7087cc41a7"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2391",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2391/",
+      "source_asset_sha256": "995fa246236c12834e1cec67c9830eeb23a7c93d6765c883764157e0ef64f8bd"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7681",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7681/",
+      "source_asset_sha256": "0e6fbd3c8d4888c42aa7236a1a6aae72719e547c51c457509feb464281b8b10a"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7657",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7657/",
+      "source_asset_sha256": "f73a33d36cf34432b8ea710620bbbe7027d4023ac32212f57be7c0de481774eb"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7632",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7632/",
+      "source_asset_sha256": "e0422f8704ad818b89a1e99a71844ecbffbc395b5a4a7737c406f8955a493a09"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7597",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7597/",
+      "source_asset_sha256": "cc50d19858eb8ad58675a875d3431b5379abed845eee68da83a2255da6020c34"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7588",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7588/",
+      "source_asset_sha256": "e5fbcea25d445c316a7bdf6196591f097369be458594e7f309526c9b3a56f73b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7580",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7580/",
+      "source_asset_sha256": "8396db7d97c5c3daee850e62958221aca03a9e444265964e837f146e151503eb"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7566",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7566/",
+      "source_asset_sha256": "e552bf72105e2e65908cf74b8c4ac7a5ff376b200ed4c8feef545d359d167c7b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7532",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7532/",
+      "source_asset_sha256": "15612aa3eed098660429dc0667f7842c363169ea7b90540ec0e2b7d94b3e22b1"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7486",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7486/",
+      "source_asset_sha256": "cbc2f5c81f08a36a80aae3bb13f9146c5255becd36e912790b9b10061475dfa7"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7477",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7477/",
+      "source_asset_sha256": "6b95b3df4669e8dd89cb10e2e96480deefc24c5617f70e804ac28c343693d5a3"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7441",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7441/",
+      "source_asset_sha256": "0910a9c5bcd2ace40b818d89d76740bf5367addb352dc5b3c5762c2ea69b4c54"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7410",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7410/",
+      "source_asset_sha256": "e572634d8b4b5a65ebf8f4af1b837b9a6d91cc8b96af3d84eaebd8baa8fd5cb4"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7339",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7339/",
+      "source_asset_sha256": "4fae145c45af935148165cb5133ce8c2331d0bd61e22b2f1b37329f7deee3725"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7321",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7321/",
+      "source_asset_sha256": "951dd59fc025ead35c839ba37fbcbfc54a8febea3c75d50c9778cf0a9149b717"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7249",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7249/",
+      "source_asset_sha256": "480f0a803852b1349f4384c5991af32811e22322cd283f52b153d8a42bab4946"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7228",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7228/",
+      "source_asset_sha256": "fbc0c8e170bf422298af116c189ea678edd9b1206204e76074953d4869fd072c"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7168",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7168/",
+      "source_asset_sha256": "d623c1f060b6d6a341bdf45259d28fa65303644ac61b29be1aa75dd8dd540cda"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7158",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7158/",
+      "source_asset_sha256": "1407e12e82818c2a206dc69a4a598f296e9101077a69a482410c00d1e44f1d09"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7139",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7139/",
+      "source_asset_sha256": "69ff4c67505851971b03baf008f18f2a7b0830baeff52ed28310b001e997d1a5"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7104",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-7104/",
+      "source_asset_sha256": "ac30a656f7048dbaf3609256efbb6b1884cb7946a3cfdf1ccaef8d687f812ade"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2573",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2573/",
+      "source_asset_sha256": "670e781745b4b4c9269991f8fa00c6c69fc6afbc60fdc0d5faebe782dcd1a434"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2532",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2532/",
+      "source_asset_sha256": "5b9f4f6f72c7ff82bd183dcaf2bb87531c94f6d5b7a691ed5879cf2cebcb0d5b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2543",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2543/",
+      "source_asset_sha256": "b4b1259929b9b11c3246aa04065ee09e56b71d9baa45acc1ffa1060c8de910ec"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2527",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2527/",
+      "source_asset_sha256": "5791a093d56fbf70e045e199e4bdaca7a0c67861a7660a5d5d960a0a1076546f"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2521",
+      "job": "retailer-continuation-20261130-job2",
+      "source_url": "https://kishinami.jp/result/result-2521/",
+      "source_asset_sha256": "09b12cc71f04470591fe91e20c828396dfebd27a6a6ad9e6ce8c0c630b590c92"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2505",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-2505/",
+      "source_asset_sha256": "cd0743c0b850bca46fe6f525717d9e8a5a4d327e3d4f10703bebefb9e4cecd13"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2490",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-2490/",
+      "source_asset_sha256": "06e1e826b2afd92b7d9dc8a9dc64a8fed9d91d647b6a429cae89cd0b2cd1d1b5"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2496",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-2496/",
+      "source_asset_sha256": "fc7173ff2e293038a1a6818092fce53f052eb1ef84a807f94afcce960b4abbf1"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2479",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-2479/",
+      "source_asset_sha256": "6320df4287819ef0de0f3dcbdb13dfcb94461f8f5e9f215184bdb7a5fa9c5c78"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4367",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4367/",
+      "source_asset_sha256": "c76bf7c4080ce74bac8dcb1bef857c76c4f3b3aac20ef1cc1f7cb62155037896"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4381",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4381/",
+      "source_asset_sha256": "ccefb581a0a638cb707ed9a2e4e8540135b55ce4e7a796512a28bd32d1cd55d3"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4352",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4352/",
+      "source_asset_sha256": "78707f8a23fbcfd528a6b13f3b9f25678527db6a2102f55cf0340bbcfce456c8"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4290",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4290/",
+      "source_asset_sha256": "d1b8ec070df65dcf4ba3425ed0c29af7fdaade8b2a4de51e10c13f4debe0bcd0"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4273",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4273/",
+      "source_asset_sha256": "40522c4ded2fc357bb957d37890563341489e9d397a23ceaf2a1c26960e4a4e2"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2639",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-2639/",
+      "source_asset_sha256": "4249c4695dcdcab6eacdd6aab72fe8e58a2466cd142163e411cd7383a3cb9fb4"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2623",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-2623/",
+      "source_asset_sha256": "e17deac7c4a4dc09e8841675cd9306f0ff307b336c1194cb97261cbd34a578b1"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2602",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-2602/",
+      "source_asset_sha256": "e24ca3b2bc7c4f657624c0e3d1ce643857415746b0526e826e19b78e0dab08f8"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "2618",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-2618/",
+      "source_asset_sha256": "d4c93df4f0ed1b68667379ac616d5ccc998ce80d2ef7465b439f1ffd51533407"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7099",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-7099/",
+      "source_asset_sha256": "8617a719c603a112ed0e314a82ceca01c0c784a41964fef9a61a7125996ff21c"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "7017",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-7017/",
+      "source_asset_sha256": "ff327c3d86d0586c7de74ae4a4854a65a23706756e42b0a455ae74dec61e0809"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5209",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-5209/",
+      "source_asset_sha256": "1d36f2e7e56a76d6dd1db2a25b352635dda51355a2922e665743e01265840a83"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5120",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-5120/",
+      "source_asset_sha256": "5a2dd628fc88dc2143d1b0dc8a10455dff70a0ba282b44422853d242ab434aa0"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5097",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-5097/",
+      "source_asset_sha256": "2b46b1032308af2e63865f708101a318361788d854540dde919f0b2fb43ac47f"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5077",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-5077/",
+      "source_asset_sha256": "649873b2ca883b51e299ff6bc9b15922d0166b5c6aff5c41a6e6a24eaea09667"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5067",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-5067/",
+      "source_asset_sha256": "6ec45d1f8b3d37406726ca09169f97971539f8f0dbff6283e547a4471a69e458"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5037",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-5037/",
+      "source_asset_sha256": "f8af62cc7fc0d15b350e5d26ccb6285c7d233d978d9a0682571dd2461359e89e"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5023",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-5023/",
+      "source_asset_sha256": "02a71b85c57e6ba5b880a318af2445eb9ad5d7cf538d76f732646feb31d64c65"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5010",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-5010/",
+      "source_asset_sha256": "57fe5d551e57a4c19625c87ae9b5f5f813cc99b6403a2ce89d524e38f6c672d2"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "5004",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-5004/",
+      "source_asset_sha256": "d0efca05c488c362ae7ed70206df197718e3d2f238147b85e38c34801ac7c70c"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4986",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4986/",
+      "source_asset_sha256": "73e36802c88cdcb36e70c655f8f2eb76539789dd34ee2a475d5df397fd672316"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4966",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4966/",
+      "source_asset_sha256": "57b43e08412a98b2a68153f60757c381c2919d3ee44b57293b0d279c1525c2f0"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4954",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4954/",
+      "source_asset_sha256": "9bed5dad941769140a43e8096b74168d4d2e0bc1184d621346a40cc2312a3901"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4947",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4947/",
+      "source_asset_sha256": "9abe77065f41a417ed97169dbb351ce6397069368ee17a0e464be0fc319b7d8d"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4937",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4937/",
+      "source_asset_sha256": "9c528ae01238e4a8170957260526fc31827c95c62f552f98db8ed0f9259a9fd0"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4931",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4931/",
+      "source_asset_sha256": "2da5c03f90af83981f28225fd5fb684f0e0e03b443b3802339149c035b8ae037"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4907",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4907/",
+      "source_asset_sha256": "89fc685fe18c7c1ffd56f0527d36acccf0cc9442df365519e64699ad7076a0a4"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4891",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4891/",
+      "source_asset_sha256": "08c9324a6c350636659eb27d1f6e6acfcef8159f479999b5aa6a35cf9f0b2c86"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4875",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4875/",
+      "source_asset_sha256": "2b3b2477cde46f44d8fa7346aca7ee73b66ae4e58b0aec4711de89b4c076b293"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4865",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4865/",
+      "source_asset_sha256": "b850c105f3df3a82cf7b912972708a1d8a3334c42d9080505d5e8dd07a0e06af"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4858",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4858/",
+      "source_asset_sha256": "cdf668e010e67304e2f8cb14a570404878a2c7b97e8e0576944c6b8297bf593a"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4833",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4833/",
+      "source_asset_sha256": "64bf103593ab4b791400e39ec5481fd1b4dcc1c56e18071e18d4670d0ebe24dc"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4823",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4823/",
+      "source_asset_sha256": "8342518ba44a9ff4392eb7ed39f05adcd006722d4bcb7e68854b117f27d74cfd"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4800",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4800/",
+      "source_asset_sha256": "dc62b517b0f4aade7daf66ffdaa3d3c66062b6abd47c2b9cadc8ee025044a91e"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4743",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4743/",
+      "source_asset_sha256": "32a9cd4ec6bd1e88e5183ce047eaef4c85b6659496a5c2706b11f7f9bc5d2661"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4707",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4707/",
+      "source_asset_sha256": "bb3ab16504b226bf642092f94a4b2837bc1cf1fce997d3fd3babfad2c4e8038b"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4701",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4701/",
+      "source_asset_sha256": "c3696c5b8d1c236592f7b5a7daafff98b24aa629f29a83cc71bfd684221ef2f6"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4668",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4668/",
+      "source_asset_sha256": "be35f9bbefb83251f0bbe337f814ae380c6f012a39fdc4cf6b09161242cbdbb8"
+    },
+    {
+      "source_id": "kishinami",
+      "report_id": "4661",
+      "job": "retailer-continuation-20261130-job3",
+      "source_url": "https://kishinami.jp/result/result-4661/",
+      "source_asset_sha256": "5c55862595b1d518a2a7bec9b897e2a08fc0bb1519a4417d98d0d02838e668d2"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "7430",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/7430/",
+      "source_asset_sha256": "5128b59ac286adaaf1076d8b37e89d91f522f101a866fecbec086edbc04f6220"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "122177",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/122177/",
+      "source_asset_sha256": "a445f1da3289cb3e6dd82ed23489937a9e1c896b0d7936e7be2804833e9f5c20"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "4168",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/4168/",
+      "source_asset_sha256": "e9421060c0d9fab8f69c15cc1d05369ca09bf30ba0f24e8ae581ee9de572db5b"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "6074",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/6074/",
+      "source_asset_sha256": "306053c26c2afd4f3ca66f648d1905e48f8f33d85bf1049cfdd12e8f635386c5"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "217605",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/217605/",
+      "source_asset_sha256": "43a01fa6279a9c513e9619a2c6b0c3a33f68100cf2ec615dd91d7ae12b41ac28"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "119276",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/119276/",
+      "source_asset_sha256": "149387d2db85d9d84f5330b9c2985d3d19c13b2d4518ab95736d8f307e504079"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "2681",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/2681/",
+      "source_asset_sha256": "6f9123c266044e356392dd2202ec1a3ceb1280e9fa7ab3239573ff0e6160ff32"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "6063",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/6063/",
+      "source_asset_sha256": "8f11a868e2c4733622ff852cd7a9fa9579fcb5e415341d971b1fe8efe7d56d4c"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "216213",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/216213/",
+      "source_asset_sha256": "9538d47a282af0cf434fb9e383f7d8dc587fa3fb60a3d348e5d73d4153f96506"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "118684",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/118684/",
+      "source_asset_sha256": "a8aa04aa6b2e0721a0fb348b9f2d375f142b8054093caa3620d490da340e829c"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "4161",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/4161/",
+      "source_asset_sha256": "07490371d8a5afa74f0a50f75d08d3aa5480719df887171130907853bf2b0b59"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "4310",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/4310/",
+      "source_asset_sha256": "ae9a78e703fe2ce413707b26ccc0c88ac396f931ab0b451e85f4cb7745159685"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215217",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/215217/",
+      "source_asset_sha256": "74159f8a63c84e852fe9139baff9019fcfdfadbbe46e0a1ca1146e04225c0f3d"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "118172",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/118172/",
+      "source_asset_sha256": "28d8621ce46224d6e938f9221db989ce3e2133686b5038f77db0517525c7a7ad"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "4220",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/4220/",
+      "source_asset_sha256": "7f9c21554a6ce7245b8a6e7ff0a39c4908c05fdb3282476e793578a900de443b"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "4537",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/4537/",
+      "source_asset_sha256": "1d1b69eedadfda0548bebc8092d751f5cf97d11fb5282ea5b5f70bc060ed495d"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215154",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/215154/",
+      "source_asset_sha256": "d9a48223345913a008b87adbeadcb200bfe562260a58a0e18882ebc8f543724c"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "118123",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/118123/",
+      "source_asset_sha256": "87e0a93eb21212b0304bf07cd0eece5a23039a8dce51667ef3357b8509a0313d"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "4273",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/4273/",
+      "source_asset_sha256": "7d4b12bd72063e67ffa4b787f8219dfd10934c574640155d86dd987ccbe833db"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "4599",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/4599/",
+      "source_asset_sha256": "5a47dee8d10bb26153dcd694c1bb99921a9d692ce7fbbf4ac3cadfc74a9a9e0e"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215148",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/215148/",
+      "source_asset_sha256": "f3b6578252d66b2d2eb21051858f86a2513bacd417cd08e41a88831ca98792f2"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "117840",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/117840/",
+      "source_asset_sha256": "856ad16ac0dcb97d4641d9054f141c30e2c1790ff9f16135b037df136c1add66"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "2951",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/2951/",
+      "source_asset_sha256": "d122efc216add601af4680cf9d594e0a8f7aa2f691c9a4e434604353b11d82ba"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "3579",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/3579/",
+      "source_asset_sha256": "a667999febd603f02d7d28a8a5f81417e253e8aaa2b715c38ac3c288e7a8db2a"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "214931",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/214931/",
+      "source_asset_sha256": "e51acef54ba26ecd44cac23882f0eb7a34abf2fbf8138c469131776416db5d63"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "117806",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/117806/",
+      "source_asset_sha256": "4e74d7da26e8f56919c0dd6219dcdbe0198009ef4de80971f9ae701148b0cd7c"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "217984",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/217984/",
+      "source_asset_sha256": "1612fe717e715c68a9afa5c377ae254286742c3791cead67ee4631716de63119"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "4637",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/4637/",
+      "source_asset_sha256": "32c3724d0200b44ccab2577b5fb67eb3b6bd91af9c9670995bb8bdc89e29c4fe"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "214813",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/214813/",
+      "source_asset_sha256": "c4d75645e0dff870770518a514702bcaf21c3cd005d75bdf912888033b002b2a"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "117489",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/117489/",
+      "source_asset_sha256": "89df853f0c7676ff6cc6c5ff537fa2b38c21092a7bbb48271bbcb200fb285b6b"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "217490",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/217490/",
+      "source_asset_sha256": "0213581515f7002f279d922c23b9f1d7b6739d6372aae6cd67da9c84b1dce965"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "4646",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/4646/",
+      "source_asset_sha256": "3a2e5909d1702f843e352afeb0a2666b80ceeb86e6dbeb520d3c31e6c287a012"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "214332",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/214332/",
+      "source_asset_sha256": "173b907801289352e4fdcb18cadf3556d7ff8e873c9b63efd16c3625e1c52ec2"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "117321",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/117321/",
+      "source_asset_sha256": "20aba714a6fbe491d8824e8fb2b1ac666433cd11e868307f4fa3073ec65c5fed"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "217293",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/217293/",
+      "source_asset_sha256": "673d973c88fe596791934fdc7caf776fe3a513d651da87b2d3513c86fbc79630"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "7155",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/7155/",
+      "source_asset_sha256": "263040c02d94678c47ed49cfd11d77d5716af10bba65e294d931c7018f47e7eb"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "213682",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/213682/",
+      "source_asset_sha256": "9935386243a62bcf960be24d44b43161ec76e508c4c42db48098c1cdad4876c5"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "116436",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/116436/",
+      "source_asset_sha256": "ac99cb13e60a9cc4f37a7382a0643859d90ebc26cda154570cdfe09b34abe829"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "217185",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/217185/",
+      "source_asset_sha256": "121124e0418643d821a9bb9ed23010e9abd6b6d3656fc6132c5773507c22a83b"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "7166",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/7166/",
+      "source_asset_sha256": "56a2fadb2e9e389ff60733393bea0bdd605cdefcd2a18812ee8934d5e2481885"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "213557",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/213557/",
+      "source_asset_sha256": "b7ea351194ed6c2fcda0ad668ad4b245bfadb742e0eed5ec73ce300ad22ee2fb"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "115840",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/115840/",
+      "source_asset_sha256": "8ec8058af8617086fc8817f2f717bea8c7f73712e684fa43ee322392da1da8b7"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "217196",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/217196/",
+      "source_asset_sha256": "cf5bd2c77eb49d62c0d5685a030e7ad5bc3febf3df98e2ec74c3a8818d4fe846"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "7176",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/7176/",
+      "source_asset_sha256": "a2d18ccb86a739405f62d92071966e3449ab4b9712178bbe1bde438979fd5144"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "213468",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/213468/",
+      "source_asset_sha256": "2972131ad5695f36450bf8eba8a7c592647b9185810a11d031626ea462b8c147"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "114569",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/114569/",
+      "source_asset_sha256": "47761a8474a2d4f517a2aa5e5611c2a9a18dc646351ba4f8856c3bcba399f93d"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "216867",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/216867/",
+      "source_asset_sha256": "8462ef77231c9addd7d8be929720c581391e233bd5ecae51a5a60cd75dc012fd"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "156184",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/156184/",
+      "source_asset_sha256": "5f22607c71e8c89a082aaa3c4efca68dd14180db4a46dcb185fc44aeb49ce3b0"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "213128",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/213128/",
+      "source_asset_sha256": "e9d7b7ecbe9de7e72499e9e58196e3259a5904a0867047055ee5804a0e3a3a21"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "102901",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/102901/",
+      "source_asset_sha256": "f317ee1cfb42f4c5423092ee63ba4b607def9bfbb1d0f7c7562c44f9b8fc5025"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "216651",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/216651/",
+      "source_asset_sha256": "9f38fcf711e09ff750d1f1190b8d63d2913750f1334bb78a1d862f23efeadcb8"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "155456",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/155456/",
+      "source_asset_sha256": "092cd85d2619e9b243ffb83bc8876af6e897982da3f046ea16e40cbebf37fdb1"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "213082",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/213082/",
+      "source_asset_sha256": "04db29adf984d6ee6dd9ddbaf8d9a23ca92379ad4b1c8412d122fc2e60b230da"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "99550",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/99550/",
+      "source_asset_sha256": "69c3b93d0bbba06d653270dcf069298d460f707c4b4dc485bfe94d6bed187b31"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "216598",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/216598/",
+      "source_asset_sha256": "1943a180d3c14a96b629b80550c882dbf8cb213e79a7401d762e29ec32e94bf5"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "155445",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/155445/",
+      "source_asset_sha256": "d63162aacd70518ba8b293ce6e6fb7ccc85e1d5068b5d373893ed368da628924"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "212987",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/212987/",
+      "source_asset_sha256": "4b75b5e00eea6623aad3e31b328b7305c80a0c1ab4ef644be6d9c1558b5b7a9d"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "97076",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/97076/",
+      "source_asset_sha256": "5990cdfb6e908204c5d7df15d6a6acfccb71db57845d4e6f439474bfb84622ab"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "216589",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/216589/",
+      "source_asset_sha256": "bd6deaaa934481f457a80006b04c05f26502ceb90cacb31f0edf8a419aeb922f"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "155351",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/155351/",
+      "source_asset_sha256": "b498f8c53136f671703d41f770530d06c9105404a5a7dd7c673f338d85a85719"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "213040",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/213040/",
+      "source_asset_sha256": "83eeb8f561eef2d70a501d01d8a2fd652a305910081cca0b9de0d1ed542f43ab"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "95369",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/95369/",
+      "source_asset_sha256": "6cffaa6b0503ee6e8693f940fcdb37c94e80a3cffa29a8ebface7b27d257ce67"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "216483",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/216483/",
+      "source_asset_sha256": "7292491ccd5d6fabbd400f93907dc30536981e1c127cf92899fec105549ea109"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "155288",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/155288/",
+      "source_asset_sha256": "e2b20d69a0f705b11801b2dd5f03042d1f3805c6d724721c3616f9f4132cab22"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "213030",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/213030/",
+      "source_asset_sha256": "a9f64e0a4d546d1c9bc04a9d1f9f403b103b7749b86d470848720577cc9565b6"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "93837",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/93837/",
+      "source_asset_sha256": "3cd33cdad912f1d917add620701fd65d4cea6e95e0e2db7301a760380ab4fe30"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "216267",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/216267/",
+      "source_asset_sha256": "baaa820ec753006be6977ebf1766b0efa58215d5a6fb01e752893bb10ea7eae1"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "155284",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/155284/",
+      "source_asset_sha256": "f6571660fce0519ea1e6590bc3dcbb99e05d15c69b3f66103f81295b9946d864"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "212973",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/212973/",
+      "source_asset_sha256": "fe40cf3dc64b2e167f5d671720905ee9f31a10b2972fb799ac0ff39b5f2fbaee"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "82677",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/82677/",
+      "source_asset_sha256": "3a4e1b5b2a56147d784b2dfb2a1b72356bae0558560b4dc3c70dc56aa9f52794"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215860",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/215860/",
+      "source_asset_sha256": "b3659aa3109626cf95c69e0b92372da86fb964ff688af07d5b96eeb89aca6af9"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "136201",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/136201/",
+      "source_asset_sha256": "ecc7ae81c192c67d21bf4f75b281dd80445af1715483e4a3ff99e4c671dc0bdd"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "212955",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/212955/",
+      "source_asset_sha256": "23a8bddf54fe420b202ca11d198bbcd6fc48038c6d8f957f9a14f5e0c28fdc93"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "81487",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/81487/",
+      "source_asset_sha256": "6bd24ca130b2a5dc2a3a8f353d63d2b49081e2a2864bf7b9eef5741140b25652"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "216139",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/216139/",
+      "source_asset_sha256": "1c35eb966417c20f65bcfaec3729af3ac43927dc0b36d4804388e2b23fa4a8e6"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "130664",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/130664/",
+      "source_asset_sha256": "408ee920b003f19d118b866aef4ce2c610ec10e303565c511a056dc5dd84dd21"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "213019",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/213019/",
+      "source_asset_sha256": "be935ec6c1805090f1984f02e6dd45bca24eb552c86e5f8eb01c8c931e0b99a2"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "77362",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/77362/",
+      "source_asset_sha256": "6b8e4be31d2f7eb6b1eaf26e9981d2c3268723f3a50d14f09bc162e08358628e"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215867",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/215867/",
+      "source_asset_sha256": "c8902b7fa505de12981c1600ad6441351790ad80759a3c8764e2aea77c680b75"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "127347",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/127347/",
+      "source_asset_sha256": "8b4a88b6c84c44069a1d69c6aaac3c07be4099e6e7f21ca6275f9dd7203587c0"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "211378",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/211378/",
+      "source_asset_sha256": "e862a8ce7a0a0cf5810f46335d124ba1bac4b7812507a68e80e10727638782b1"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "75464",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/75464/",
+      "source_asset_sha256": "0fdcac1a773e9890b22fad52130ecf86a5fe6f34989aa7bc599125db0f28b091"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215962",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/215962/",
+      "source_asset_sha256": "cd7ef0cd6447900a30f618cc1f99cd56cebacea7a10761d6ea3593e0fccbf185"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "124802",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/124802/",
+      "source_asset_sha256": "68bf290c71b5ee2933456a2599be0692a7f1c34248b656193da4f6315ad6e199"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "211300",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/211300/",
+      "source_asset_sha256": "dd8d89b934af432ea001a33c4ee964f637452bc977cae0e269fd9ba982197d71"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "73453",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/73453/",
+      "source_asset_sha256": "7cef1b6974536ab13c2e707d10f6c70aa4b88fa7b06e66270d56de901d5989a5"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215882",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/215882/",
+      "source_asset_sha256": "428f5a54a205da3246075ffd9e14061fee058c5b2d4abb02c0b20d99e8d27bd2"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "119983",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/119983/",
+      "source_asset_sha256": "3f915e2339f3a7d3f52dc231d2c6808e6bfa923baca24e602f2d0cc99d46c670"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "211295",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/211295/",
+      "source_asset_sha256": "e0e43e50fa27c171458e0969edda35a4ae1cd554e8614f88df1479fa904fbe20"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "57524",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/57524/",
+      "source_asset_sha256": "f5ce23597a03c89480ece012e09f5ca2ea4cc44b2e2960ab378e3766632fe091"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215731",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/215731/",
+      "source_asset_sha256": "0f4f0b3a80c77a705784886c199a40c7ef8c70ae769f3dac4f91e8de84fe3748"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "102466",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/102466/",
+      "source_asset_sha256": "52d1227e0bfd02a768b9d5a497d4896f01fea1bdde8be25aa162b2d8e6a95eb0"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "210804",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/210804/",
+      "source_asset_sha256": "9674f97e65df1a69cd0511b992fbbf6138bcebd0409b286027188c87fc706ca1"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "57507",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/57507/",
+      "source_asset_sha256": "4b9415724e1dead00b0326c85614d69d72917e648013bb31cc2f11daa5ef30fb"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215764",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/215764/",
+      "source_asset_sha256": "76c96ebfc644994ef0f5211bbf0630f19d32950ce86862df7dbdb1c738efb907"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "92558",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/92558/",
+      "source_asset_sha256": "6cae09cf055688aac032706ea025d47a22a797f535a570c7fd16cd798246f780"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "210792",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/210792/",
+      "source_asset_sha256": "414a5c95e2178d40c2f8ee4b392334866a1b6bd90039a7cb851eb9d62acb903f"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "56985",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/56985/",
+      "source_asset_sha256": "3bddf824c67a7959dd7c7c8ed84b9d0589c30ba367a4e2e7584f10875fbf3562"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215817",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/215817/",
+      "source_asset_sha256": "85cef84e242ebddbebeea2981c0ee5a875a39c3ed8a5a09098840efab8afa4b4"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "90391",
+      "job": "bunbun-continuation-20261130-job1",
+      "source_url": "https://bunbun-fishing.com/fishing/90391/",
+      "source_asset_sha256": "586d6d860c077b7b719f28c7ae8fc5e3b0b4986e9e5267eeffa158b14eaa57ab"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "210324",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/210324/",
+      "source_asset_sha256": "f8ce07eba3a9e14fdc01a7bdec239df1ffcf48ce15c56c12cf35704b0f9b6950"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "56032",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/56032/",
+      "source_asset_sha256": "d6d034e41ff31bb8cfee19ad1088b2130a012c3027b7bdd7d00e07f590a01d0d"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215832",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/215832/",
+      "source_asset_sha256": "52e663048d421c70b8aab35dde5ad6c968ccf3e3f968a4d299ef6014c78c6a6b"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "88973",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/88973/",
+      "source_asset_sha256": "5ccb350e420a8a66f07c611a7ffba97eb703cedb62e035a5f11cfeefa6ec7177"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "210191",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/210191/",
+      "source_asset_sha256": "63b51ffb4e5f72e08152a498795b4903346890ed8512dc62e975dd2c8e55a620"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "56050",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/56050/",
+      "source_asset_sha256": "2104d2f35e8e38859d39103b8e9c6ec41d00f999affa52aaa83f8512468438e4"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215575",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/215575/",
+      "source_asset_sha256": "82465ee12902e97adf619ab09409f5db2d8a5baba1e410758a314e80c7bbcae7"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "82529",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/82529/",
+      "source_asset_sha256": "e07db549d116db82c35d35d538e37becbc5d336abd14f2f656e61b2824a3a2b1"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "210178",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/210178/",
+      "source_asset_sha256": "4514cc531d78ed507d60a6a19b2d5ab39d1c5ef34b6011577e37bf638bbd6d39"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "55116",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/55116/",
+      "source_asset_sha256": "4115b46b3b2aaf40db555518386d1cc2752c4b29b40dedbf05829a8cc9934988"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215189",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/215189/",
+      "source_asset_sha256": "8ed7e7a0a9603612dc11b05d299c0d8350492de5837d862a667462902590c1c7"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "82097",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/82097/",
+      "source_asset_sha256": "bd6e0a8174a915ca11dad009dbefccbf3ba653c454414001e97fba071a3e7209"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "209757",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/209757/",
+      "source_asset_sha256": "cefde931b0f4423c7cdb2a9af91a0c3acc6ce7c9a375fef654c8d983c44c77a9"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "53581",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/53581/",
+      "source_asset_sha256": "ad236a61923cf1faa5f5f56948f53521d5fa8acace10a801cb4c432d8394c248"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215442",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/215442/",
+      "source_asset_sha256": "64e3499cf0cfc5406cc825e83bb795545aecb77ff8d7aabd8758a7ce712fb48e"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "79818",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/79818/",
+      "source_asset_sha256": "055211dbeac58c2ed71d1a0d1368f620db147b88efb398fa9568193a8b10545e"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "209387",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/209387/",
+      "source_asset_sha256": "e301f8345a748f4bb8ca48fc6848af3a113859255f0b71ea82d309f52ea5916d"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "52537",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/52537/",
+      "source_asset_sha256": "a9bafef897680b3e1468144a0a3581259c4ac7b8ba6d65403435049241d9c0c3"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215277",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/215277/",
+      "source_asset_sha256": "81474d9cc6386727d186e7fbe18c48281292809946e7fe9db729ffa9ef729655"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "77063",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/77063/",
+      "source_asset_sha256": "a5cc2ad0a87a39d4c9317310795a71b54a349efd428f0d2866a9f45850fce798"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "208466",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/208466/",
+      "source_asset_sha256": "86a426fb387c6ab31b7173cedee806c238ee96ea4d1c182d30d365cf5c6bc275"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215381",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/215381/",
+      "source_asset_sha256": "a7864ae5d1263f3b536c87ad33c6af2d9150c9eee51c8866e5b038b6c69db991"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "74301",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/74301/",
+      "source_asset_sha256": "c21f6bc3e1d72779bd7ff9da322db4588dc4fe6a2977c231677b8d33fb611ed5"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "208049",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/208049/",
+      "source_asset_sha256": "aee97cd565c0e8d2ca0976e1a011f5ef9276fadf8db12e35ecbb2ae7c51a3728"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215193",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/215193/",
+      "source_asset_sha256": "80acb988ddb73076047c41fd9ad1735948889bff6cab9e175ec46e38ad737aa7"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "69950",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/69950/",
+      "source_asset_sha256": "afad2101b44bba4ff8b1177d5a0fabcfcc9dc7b784526cd3c8122334f0ec80ca"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "207874",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/207874/",
+      "source_asset_sha256": "53da238272d4927a4e8d0afce3a66ac5786f3a053fade8d3b64ddf0a78654be6"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215183",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/215183/",
+      "source_asset_sha256": "f88ca4220ddad09e0182b4b1067705aeae6acd8c304d2b7a516522ea76b07b7c"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "64280",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/64280/",
+      "source_asset_sha256": "561ecae22e15f1a768c3d8fa542e05d284879818b8bcc32baad7c6d04f460089"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215226",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/215226/",
+      "source_asset_sha256": "a08b72c3019bbc156b8d6bb671d75829f02ba80710f757157df097a667ea5eb2"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "63331",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/63331/",
+      "source_asset_sha256": "30f69f9ec954445f4b5240809209cb968200a3a73a7b441bf8a4695996690c29"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "214926",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/214926/",
+      "source_asset_sha256": "1b444f884766b4788e263013d37cdce82b2423dcb0c5ffa3771a0adf903b1f59"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "62483",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/62483/",
+      "source_asset_sha256": "4c76cfe0a3a18193b9206acbecd928e0f7091195aeea7b8e853701bfb490f10e"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "215169",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/215169/",
+      "source_asset_sha256": "5645464b13e927ec64f90250901b179a5ae8bfb856863d39db8b36a45ff93b79"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "61424",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/61424/",
+      "source_asset_sha256": "8ccada3b71f7d65068437e39441918c3a3cdcc63054a288126ba0bcb18dd9561"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "214921",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/214921/",
+      "source_asset_sha256": "e797f78d812a36efe24b4ece7f43d01031409780c85c7017dd53b4b74b1e407b"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "61165",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/61165/",
+      "source_asset_sha256": "d7b454cf673d826f9d19d5d7af59b04a5d3ec691b12ba7825f3a3e3e60837e95"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "214943",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/214943/",
+      "source_asset_sha256": "18d4998425c11b6ad9f325f3a50dec74e5118772d8c221c6e5916626e49098bf"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "60511",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/60511/",
+      "source_asset_sha256": "d34c9bd2d37d63ba93689fa51a0ca20155ebe4148d4a650a79b92540be3f8b44"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "60336",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/60336/",
+      "source_asset_sha256": "940f0e4040c339e08ebe8fba79c8063b895ae2d1f6f9c992b5054924effec916"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "59993",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/59993/",
+      "source_asset_sha256": "5b52fa0522abc18d2232eb6f46d39488894c7c02f5f9e417d316919924aaf0b6"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "59661",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/59661/",
+      "source_asset_sha256": "d73cbe627746e6d0ed001866258be80b9257bb73326c6fd41bbf39f1be0bb4be"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "59332",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/59332/",
+      "source_asset_sha256": "8ed40e4a516668a105781fe2467b6faa94c99580d78df2f2e86235096476a5f2"
+    },
+    {
+      "source_id": "bunbun",
+      "report_id": "58943",
+      "job": "bunbun-continuation-20261130-job2",
+      "source_url": "https://bunbun-fishing.com/fishing/58943/",
+      "source_asset_sha256": "67e80bc8f1a8e2a0eddff87b6688ec6acdadfc37411768c0693adce4e0b61452"
+    }
+  ]
+}

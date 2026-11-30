@@ -1,0 +1,266 @@
+{
+  "format": "fishtactix.us-freshwater-creel-source-screen/v1",
+  "reviewed_on": "2026-11-30",
+  "scope": "Texas/Kansas/Missouri/Indiana individual freshwater trips, prioritizing explicit channel catfish/common carp/grass carp targets. Metadata-first screen, not statewide proof of data absence.",
+  "budget": {
+    "max_new_response_bytes": 5000000,
+    "cached_response_bytes": 208721,
+    "successful_cached_gets": 10,
+    "bulk_data_downloaded": false
+  },
+  "result": {
+    "individual_trip_rows_obtained": 0,
+    "party_intercepts_obtained": 0,
+    "quota_added": 0,
+    "model_calls": 0,
+    "adapter_created": false,
+    "reason": "No newly obtained table was verified as open individual freshwater creel trip microdata. Metadata, form schema and aggregate estimates are not trips."
+  },
+  "assets": [
+    {
+      "path": "research-data/us-freshwater-screen-20261130/odwc-service.json",
+      "url": "https://services1.arcgis.com/jRf8jjFwxedITdFe/ArcGIS/rest/services/service_0f99fc6edfc9465582deb2fa861c1aa3_form/FeatureServer?f=pjson",
+      "bytes": 4832,
+      "sha256": "7725c8b10b61d0a66580febc6eff7ce58d1e359402fd4471c8d48b260b7f9922"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/odwc-layer.json",
+      "url": "https://services1.arcgis.com/jRf8jjFwxedITdFe/ArcGIS/rest/services/service_0f99fc6edfc9465582deb2fa861c1aa3_form/FeatureServer/0?f=pjson",
+      "bytes": 33047,
+      "sha256": "03db1da450c56afb1621e16b1ab187c810bde776d3438c0684c47d0b991b190b"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/odwc-item.json",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/51f01a463b3648aaa4db5e4f6eff6393?f=pjson",
+      "bytes": 1693,
+      "sha256": "e0c5cc1108091928bf7cc9fcc37630ed73fc118b2162205e8945e5d0861ec4f7"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/tx-catalog-creel.json",
+      "url": "https://api.us.socrata.com/api/catalog/v1?domains=data.texas.gov&q=creel&limit=10",
+      "bytes": 129,
+      "sha256": "908360d9c3c31d44b1e1a5d7323467909ead1c88a9c788961fed62caf6f9a0ab"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/mo-catfish-metadata.html",
+      "url": "https://research.mdc.mo.gov/metadata/catfish-creel",
+      "bytes": 33033,
+      "sha256": "782cfacd837cc0d17618c2dde74c12717c225e868e65585deb69054d6805e797"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/mo-channel-biology.html",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/channel-catfish",
+      "bytes": 88232,
+      "sha256": "e755b9fac2799a9f3e2b7816046582d52b8a2457b6497a6d45e29c232ceff437"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/anglerarchive-home.html",
+      "url": "https://www.anglerarchive.org/",
+      "bytes": 11511,
+      "sha256": "cc56f427a632939ad9dbf835e542f5b2e0bc4db217112caa82fc5b7fdd0fb713"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/anglerarchive-robots.txt",
+      "url": "https://www.anglerarchive.org/robots.txt",
+      "bytes": 2855,
+      "sha256": "2fd6e2f953ac7afecf3088265ef0a73a47be55645391ce96efee00a1f7726ec7"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/anglerarchive-about.html",
+      "url": "https://www.anglerarchive.org/about.php",
+      "bytes": 12210,
+      "sha256": "0c99425207ce6b20b7fee63357b75d1c913c67a5a4554a7d46df6f286f1169f2"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/anglerarchive-stream-cpue.html",
+      "url": "https://www.anglerarchive.org/IN_S_CPUE.php",
+      "bytes": 21179,
+      "sha256": "4f343387a045530a1be338c90f1414139dd1f6d3e967f8e6ce3ce17440c7ab99"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/unl-head-observation.json",
+      "url": "https://creelsurvey.unl.edu/",
+      "bytes": 227,
+      "sha256": "e18659a1a14b5729fc685b6d9e7169bae8518d1a3f8573b27dcd43f3d1196cd8",
+      "role": "local_observation_of_redirect_not_a_microdata_response"
+    }
+  ],
+  "access_failures": [
+    {
+      "url": "https://tpwd.texas.gov/huntwild/wild/species/ccf/",
+      "reason": "URLError",
+      "status": null,
+      "automatic_retry": false
+    },
+    {
+      "url": "https://creelsurvey.unl.edu/",
+      "reason": "HaltCollection",
+      "status": null,
+      "automatic_retry": false
+    },
+    {
+      "url": "https://hub.mph.in.gov/api/3/action/package_search?q=creel&rows=10",
+      "reason": "HTTPError",
+      "status": 403,
+      "automatic_retry": false
+    },
+    {
+      "url": "https://kgi.contentdm.oclc.org/digital/api/singleitem/collection/p16884coll14/id/612",
+      "reason": "HTTPError",
+      "status": 403,
+      "automatic_retry": false
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "texas_open_catalog_creel",
+      "region": "US-TX",
+      "source_url": "https://api.us.socrata.com/api/catalog/v1?domains=data.texas.gov&q=creel&limit=10",
+      "publisher": "Texas Open Data Portal / Socrata",
+      "status": "no_matching_dataset_in_targeted_catalog_query",
+      "asset_sha256": "908360d9c3c31d44b1e1a5d7323467909ead1c88a9c788961fed62caf6f9a0ab",
+      "results": 0,
+      "observation_unit": null,
+      "note": "Exact creel catalog search returned zero. This does not establish that TPWD holds no creel data or that no other public archive exists. Coastal surveys and freshwater annual lake reports do not themselves establish an open individual-trip file.",
+      "individual_trip_rows_obtained": 0
+    },
+    {
+      "candidate_id": "kansas_fish_survey_manual",
+      "region": "US-KS",
+      "source_url": "https://kgi.contentdm.oclc.org/digital/api/collection/p16884coll14/id/612/download",
+      "metadata_probe_url": "https://kgi.contentdm.oclc.org/digital/api/singleitem/collection/p16884coll14/id/612",
+      "publisher": "State Library of Kansas government-document collection; Kansas fisheries manual",
+      "status": "metadata_endpoint_403_no_retry_or_bypass",
+      "primary_index_evidence": "Manual describes staff uploading monthly impoundment Access database files to a creel system. This is an operational data-management workflow, not a downloaded public interview dataset.",
+      "observation_unit": "method_manual_not_observations",
+      "individual_trip_rows_obtained": 0,
+      "bulk_pdf_downloaded": false
+    },
+    {
+      "candidate_id": "missouri_catfish_creel_metadata",
+      "region": "US-MO",
+      "source_url": "https://research.mdc.mo.gov/metadata/catfish-creel",
+      "publisher": "Missouri Department of Conservation Research Portal",
+      "status": "agency_internal_raw_paths_no_public_microdata_file_obtained",
+      "asset_sha256": "782cfacd837cc0d17618c2dde74c12717c225e868e65585deb69054d6805e797",
+      "evidence": "Metadata names Access/txt raw data on an institutional network share; no public file link was present. Definitions mention lake and days fields, so a dated individual-trip/catch/effort unit is not established either. Internal paths and address databases were not accessed.",
+      "observation_unit": "metadata_only_trip_unit_unverified",
+      "individual_trip_rows_obtained": 0
+    },
+    {
+      "candidate_id": "indiana_state_catalog",
+      "region": "US-IN",
+      "source_url": "https://hub.mph.in.gov/api/3/action/package_search?q=creel&rows=10",
+      "publisher": "Indiana Management Performance Hub",
+      "status": "403_no_retry_or_bypass",
+      "individual_trip_rows_obtained": 0
+    },
+    {
+      "candidate_id": "indiana_angler_archive",
+      "region": "US-IN/IL",
+      "source_url": "https://www.anglerarchive.org/",
+      "publisher": "Purdue University / Illinois-Indiana Sea Grant; data supplied by IDNR/INHS",
+      "status": "public_aggregate_estimates_not_individual_trips",
+      "metadata_assets": {
+        "anglerarchive-home.html": "cc56f427a632939ad9dbf835e542f5b2e0bc4db217112caa82fc5b7fdd0fb713",
+        "anglerarchive-about.html": "0c99425207ce6b20b7fee63357b75d1c913c67a5a4554a7d46df6f286f1169f2",
+        "anglerarchive-stream-cpue.html": "4f343387a045530a1be338c90f1414139dd1f6d3e967f8e6ce3ce17440c7ab99",
+        "anglerarchive-robots.txt": "2fd6e2f953ac7afecf3088265ef0a73a47be55645391ce96efee00a1f7726ec7"
+      },
+      "primary_evidence": "About page explicitly states the website displays scaled estimates for each fishery. Stream CPUE page filters years/months/sites/species, with no interview/trip identifier. No raw interview export was obtained or queried.",
+      "observation_unit": "scaled_fishery_estimates",
+      "rights_status": "Copyright Purdue University; no open licence established; reference-only factual screen",
+      "robots_crawl_delay_seconds": 3,
+      "future_automated_request_delay_seconds_minimum": 3,
+      "individual_trip_rows_obtained": 0,
+      "note": "The separately hosted published data website was accessible. The IISG informational publisher page returned403 via web search; no attempt was made to bypass that page."
+    },
+    {
+      "candidate_id": "oklahoma_thunderbird_survey_schema",
+      "region": "US-OK",
+      "source_url": "https://services1.arcgis.com/jRf8jjFwxedITdFe/ArcGIS/rest/services/service_0f99fc6edfc9465582deb2fa861c1aa3_form/FeatureServer?f=pjson",
+      "publisher": "Oklahoma Department of Wildlife Conservation; agency stated in form introduction and organization metadata",
+      "item_id": "51f01a463b3648aaa4db5e4f6eff6393",
+      "organization_id": "jRf8jjFwxedITdFe",
+      "item_title": "Thunderbird Lake Angler Survey_form",
+      "status": "public_form_schema_query_not_advertised_no_results_requested",
+      "metadata_public_access": "public",
+      "service_capabilities": "Create,Editing",
+      "layer_capabilities": "Create,Editing",
+      "license_info": null,
+      "observation_unit": "party_questionnaire_schema_only",
+      "potential_fields": [
+        "date_of_the_creel",
+        "party_size",
+        "creel_lake",
+        "how_long_have_you_been_fishing",
+        "what_type_of_fish_are_you_fishi",
+        "have_you_kept_any_fish_today",
+        "have_you_released_any_fish_toda"
+      ],
+      "evidence": "Public schema has appropriate trip fields, but service/layer advertise Create,Editing and not Query. No data query or underlying/non-view-service guess was attempted. Public metadata is not proof that response records are open.",
+      "privacy": "No response values, names, licence numbers, email addresses, ZIP codes or geometry were requested.",
+      "individual_trip_rows_obtained": 0,
+      "future_schema_checks": [
+        "Party questionnaire must not be split into individuals without protocol evidence.",
+        "Free-text target and string effort duration require a codebook/units before interpretation.",
+        "Trip completion and caught-species/retained/released child-table semantics remain unverified without a published read interface."
+      ]
+    },
+    {
+      "candidate_id": "unl_ngpc_creel_api_lead",
+      "region": "US-NE",
+      "source_url": "https://creelsurvey.unl.edu/",
+      "published_api_base": "http://creelsurvey.unl.edu/api/",
+      "discovery_source": "https://modern-creel-surveys.netlify.app/chapters/creel-connect",
+      "status": "published_no_auth_api_claim_not_currently_verified_ui_redirects_login",
+      "evidence": "Author documentation describes a no-auth NGPC API connection. The actual HTTPS homepage redirected to Account/Login. No interview endpoint was probed, so API access remains unverified rather than proven closed. No credentials, hidden endpoints or raw responses were requested.",
+      "observation_unit": "not_obtained",
+      "individual_trip_rows_obtained": 0
+    },
+    {
+      "candidate_id": "harlan_teaching_case_existing_exclusion",
+      "source_url": "https://modern-creel-surveys.netlify.app/chapters/18-case-study-harlan-reservoir",
+      "status": "already_screened_do_not_repeat_or_count_as_field_trips",
+      "existing_registry": "tools/bite_research/independent_diary_candidates_20261130.json#harlan_teaching_case",
+      "note": "Existing registry records unresolved real-field provenance and an explicit data-generation seed. No example RDS files were downloaded.",
+      "individual_trip_rows_obtained": 0
+    }
+  ],
+  "biology_review": {
+    "taxon": "Ictalurus punctatus",
+    "common_name": "Channel catfish",
+    "candidate_group": "mixed_feeders",
+    "profile_scope": "Adult typical trait, not observed diet of every fish, population or unknown life stage.",
+    "primary_sources": [
+      {
+        "url": "https://mdc.mo.gov/discover-nature/field-guide/channel-catfish",
+        "asset_sha256": "e755b9fac2799a9f3e2b7816046582d52b8a2457b6497a6d45e29c232ceff437",
+        "publisher": "Missouri Department of Conservation",
+        "basis": "State field guide identifies omnivory and lists both animal and plant material. It explicitly states that diet varies strongly with size; fish under 4 inches primarily consume small insects."
+      },
+      {
+        "url": "https://tpwd.texas.gov/huntwild/wild/species/ccf/",
+        "publisher": "Texas Parks and Wildlife Department",
+        "basis": "Primary indexed Life History text describes adults as largely omnivorous and young fish below 4 inches as mainly insect-feeding.",
+        "raw_cache_status": "Direct local HTTPS retrieval returned URLError; no security override or retry. Primary web review corroborates cached MDC source."
+      }
+    ],
+    "limits": [
+      "Generic catfish target labels do not identify channel catfish; blue/flathead catfish and hybrids must not be silently mapped to Ictalurus punctatus.",
+      "Missing size/life stage does not justify claiming observed adult diet or moving every catfish record into mixed feeders.",
+      "No feeding_profiles/core files or model weights changed. Biological support alone adds no sessions or quota."
+    ]
+  },
+  "excluded_units": [
+    "electrofishing/netting surveys",
+    "occurrence/telemetry records",
+    "annual or expanded creel estimates",
+    "fish-level records without a demonstrated trip key",
+    "synthetic teaching examples",
+    "ingestion-only form schema"
+  ],
+  "product_export": false,
+  "quota_added": 0,
+  "interpretation": "This is a bounded source-access and unit audit. It reports concrete inaccessible or wrong-unit candidates, not a claim that the internet contains no suitable freshwater microdata."
+}

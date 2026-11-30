@@ -1,0 +1,288 @@
+{
+  "format": "fishtactix.japan-himemasu-monthly-sidecar/v1",
+  "reviewed_on": "2026-11-30",
+  "plan": {
+    "format": "fishtactix.himemasu-monthly-bounded-plan/v1",
+    "months": [
+      "2025-06",
+      "2024-10"
+    ],
+    "initial_urls": [
+      "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=06",
+      "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=10"
+    ],
+    "selection": "First pages of both paired months, then only their published next links; at most20new source report identities outside8922+oldpilot14.",
+    "max_html": 4,
+    "max_response_bytes_total": 600000,
+    "max_new_unique_reports": 20,
+    "form_source_sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe",
+    "old_pilot_sha256_before": "2f65589a544347b2efa5374b1fc558b26425f0fca4cffa65fbc650cb584f18a9"
+  },
+  "assets": [
+    {
+      "path": "research-data/japan-himemasu-monthly-20261130/2025-06-page1.html",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=06",
+      "bytes": 58259,
+      "sha256": "a267fd9d7566a283f83a01f0eea7f2120ce3582010f64b43e142ffc7d991ba05"
+    },
+    {
+      "path": "research-data/japan-himemasu-monthly-20261130/2024-10-page1.html",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=10",
+      "bytes": 90366,
+      "sha256": "5b44770db7348451d9d61faf00e760744eeb63f3f5374e9b15c2d5251a0c2bc4"
+    },
+    {
+      "path": "research-data/japan-himemasu-monthly-20261130/2025-06-page2.html",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=06&page=2",
+      "bytes": 58259,
+      "sha256": "f5ad0cd68a9e34cd56879ac897819e70cb37a98237572fa300a8f5fcac1a8dc7"
+    },
+    {
+      "path": "research-data/japan-himemasu-monthly-20261130/2024-10-page2.html",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=10&page=2",
+      "bytes": 58260,
+      "sha256": "818c539374f61c656686907a23cfe4d9929057428d0baa8b955f857dbe8abe30"
+    }
+  ],
+  "audit": {
+    "format": "fishtactix.japan-himemasu-monthly-audit/v1",
+    "unique_source_reports_seen": 3,
+    "pilot_reports": 3,
+    "previously_cached_reports": 0,
+    "new_report_identities_in_pilot": 3,
+    "target_kinds": {
+      "single_explicit_target": 1,
+      "not_explicitly_reviewed_himemasu_target": 2
+    },
+    "masks": {
+      "explicit_himemasu_target": 1,
+      "reported_himemasu_count_or_range": 3
+    },
+    "quantity_scope": "All source quantities preserved; table or search presence does not establish individual ownership or intent.",
+    "cross_region_validation_performed": false,
+    "verified_sessions_created": 0,
+    "quota_added": 0,
+    "model_calls": 0,
+    "source_checks": [
+      {
+        "source_sha256": "a267fd9d7566a283f83a01f0eea7f2120ce3582010f64b43e142ffc7d991ba05",
+        "requested_month": "2025-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      },
+      {
+        "source_sha256": "5b44770db7348451d9d61faf00e760744eeb63f3f5374e9b15c2d5251a0c2bc4",
+        "requested_month": "2024-10",
+        "source_report_count": 3,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    ],
+    "status": "offline_verified_paired_month_filters_with_recorded_superfluous_terminal_requests",
+    "requested_months": [
+      "2025-06",
+      "2024-10"
+    ],
+    "completed_month_filters": [
+      "2024-10",
+      "2025-06"
+    ],
+    "html_responses": 4,
+    "download_bytes": 265144,
+    "max_html": 4,
+    "max_bytes": 600000,
+    "existing_source_identities_excluded": 8927,
+    "old_pilot_sha256_before": "2f65589a544347b2efa5374b1fc558b26425f0fca4cffa65fbc650cb584f18a9",
+    "old_pilot_sha256_after": "2f65589a544347b2efa5374b1fc558b26425f0fca4cffa65fbc650cb584f18a9",
+    "source_filters_verified_nonempty": [
+      "2024-10"
+    ],
+    "pending_pagination_urls_at_budget": [],
+    "earlier_pilot_interpretation": "Previous year-only variants were not valid paired monthly-filter tests; this separate job does not alter their recorded responses or flags.",
+    "execution_errors_before_terminal_guard_fix": [
+      {
+        "requested_month": "2024-10",
+        "page": 2,
+        "error_type": "ValueError",
+        "error": "No reports without the provider confirmed-empty marker"
+      }
+    ],
+    "regression_fix": {
+      "case": "Rendered next-page anchor is present even when last_pages marks an empty/terminal response.",
+      "failing_synthetic_test_observed": true,
+      "fixed_module": "japan_himemasu_monthly.py",
+      "test_count": 8,
+      "additional_http_requests": 0
+    },
+    "superfluous_terminal_requests": [
+      {
+        "path": "research-data/japan-himemasu-monthly-20261130/2025-06-page2.html",
+        "source_sha256": "f5ad0cd68a9e34cd56879ac897819e70cb37a98237572fa300a8f5fcac1a8dc7",
+        "reason": "Request made beyond the provider terminal-page marker before the regression fix; not additional month/pagination evidence."
+      },
+      {
+        "path": "research-data/japan-himemasu-monthly-20261130/2024-10-page2.html",
+        "source_sha256": "818c539374f61c656686907a23cfe4d9929057428d0baa8b955f857dbe8abe30",
+        "reason": "Request made beyond the provider terminal-page marker before the regression fix; not additional month/pagination evidence."
+      }
+    ],
+    "paired_filter_conclusion": "2024-10 is verified on3source-dated reports.2025-06 is source-confirmed empty. Earlier year-only variants do not establish failure of historical paired monthly filters.",
+    "corrected_pagination_checks": "Rendered hrefs preserve species/year/month and increment the page; source last-page markers make both month-first-pages terminal, so no follow-up pagination is needed."
+  },
+  "pilot_records": [
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "4850561",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-monthly-20261130/2024-10-page1.html",
+          "sha256": "5b44770db7348451d9d61faf00e760744eeb63f3f5374e9b15c2d5251a0c2bc4"
+        }
+      ],
+      "already_in_existing8922": false,
+      "local_date": "2024-10-29",
+      "source_target_label": "ヒメマス",
+      "target_kind": "single_explicit_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "30 - 40 cm",
+          "source_count": "合計 100 匹",
+          "reported_total": 100,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": "２９日半日、３０日、３１日半日",
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "7ad74ff795c62c7515a8c277",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [],
+      "source_place_fingerprint": "800953e13eb760b1e68dc61b52667fbf9c1ebeae77d297357c87e37ac11bd3dc",
+      "masks": {
+        "explicit_himemasu_target": true,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "4849941",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-monthly-20261130/2024-10-page1.html",
+          "sha256": "5b44770db7348451d9d61faf00e760744eeb63f3f5374e9b15c2d5251a0c2bc4"
+        }
+      ],
+      "already_in_existing8922": false,
+      "local_date": "2024-10-29",
+      "source_target_label": "ネイティブトラウト",
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "30 - 40 cm",
+          "source_count": "合計 100 匹",
+          "reported_total": 100,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": "２９日半日、３０日、３１日半日",
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "f749897d19e3868fb8567240",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [],
+      "source_place_fingerprint": "800953e13eb760b1e68dc61b52667fbf9c1ebeae77d297357c87e37ac11bd3dc",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    },
+    {
+      "source_id": "casting_staff_reports",
+      "report_id": "4849872",
+      "source_instances": [
+        {
+          "path": "research-data/japan-himemasu-monthly-20261130/2024-10-page1.html",
+          "sha256": "5b44770db7348451d9d61faf00e760744eeb63f3f5374e9b15c2d5251a0c2bc4"
+        }
+      ],
+      "already_in_existing8922": false,
+      "local_date": "2024-10-29",
+      "source_target_label": "ネイティブトラウト",
+      "target_kind": "not_explicitly_reviewed_himemasu_target",
+      "himemasu_catches": [
+        {
+          "source_taxon": "ヒメマス",
+          "source_size": "30 - 40 cm",
+          "source_count": "合計 100 匹",
+          "reported_total": 100,
+          "reported_range": null
+        }
+      ],
+      "source_time_label": "２９日半日、３０日、３１日半日",
+      "reported_window_seconds": null,
+      "author_pseudonym_hash": "b90241a4de3f74f0604dc65b",
+      "companions_status": "nonempty_declaration",
+      "public_waterbody_name_candidates": [],
+      "source_place_fingerprint": "800953e13eb760b1e68dc61b52667fbf9c1ebeae77d297357c87e37ac11bd3dc",
+      "masks": {
+        "explicit_himemasu_target": false,
+        "single_target_with_reported_clock": false,
+        "compound_target_with_reported_clock_unsplit": false,
+        "reported_himemasu_count_or_range": true
+      },
+      "quantity_owner": "unreviewed_not_inferred_from_table_or_companions",
+      "clock_scope": "whole_source_report_window_not_assigned_to_each_target",
+      "individual_diet_observed": false,
+      "spawning_state": null,
+      "method": null,
+      "oxygen": null,
+      "fishing_depth": null,
+      "verified_fishing_coordinates": null,
+      "licence_status": "existing_provider_review_no_new_reuse_right_inferred",
+      "quota_added": 0
+    }
+  ],
+  "privacy": "Only source metadata/quantities, anonymous author hashes and public waterbody candidates; no source prose/names/contacts/angler coordinates.",
+  "source_scope": "Published species-filter results are source reports, not a complete sampled fishing-trip frame. Explicit target and capture scope remain separate.",
+  "activation": "No core/profile/old parser/old manifest/old gold/old pilot/quota/weights changed.",
+  "collector_semantics": "Uses existing japan_reports.allowed and date checks with year+month as a pair, plus source terminal-page markers. No parser/state edits."
+}

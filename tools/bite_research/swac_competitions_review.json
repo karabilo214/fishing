@@ -1,0 +1,395 @@
+{
+  "version": "swac-competition-pilot/1",
+  "reviewed_on": "2026-11-30",
+  "raw_root": "research-data/saffron-walden-pilot-20261130",
+  "assets": [
+    {
+      "path": "robots.txt",
+      "url": "https://saffronwaldenanglingclub.org/robots.txt",
+      "kind": "policy",
+      "bytes": 656,
+      "sha256": "1c8164f6cec0b76841c6dc81cfb2dace86192e6a795cf76e0f45c9d05af79855"
+    },
+    {
+      "path": "legal.html",
+      "url": "https://saffronwaldenanglingclub.org/legal/",
+      "kind": "policy",
+      "bytes": 93109,
+      "sha256": "1f8be4fc6b1b05c739ea5a0c11a7d0bc7291bcc6653e4d23f75c42ebe97290aa"
+    },
+    {
+      "path": "match-rules.html",
+      "url": "https://saffronwaldenanglingclub.org/match-fishing-rules/",
+      "kind": "protocol",
+      "bytes": 102006,
+      "sha256": "563dc6053342650e1cff2719ae336c94755db3bb5c9e400177f32dfa3d727d52"
+    },
+    {
+      "path": "bordeaux20260517-results.jpg",
+      "url": "https://saffronwaldenanglingclub.org/wp-content/uploads/2026/05/results-1.jpg",
+      "kind": "results_sheet",
+      "bytes": 331780,
+      "sha256": "0c4fa293903a485cb54b2beb270cebeadae85c4eb85c7e80f3853caf1c94a148"
+    },
+    {
+      "path": "lawn20251116-results.jpg",
+      "url": "https://saffronwaldenanglingclub.org/wp-content/uploads/2025/11/results-1.jpg",
+      "kind": "results_sheet",
+      "bytes": 169816,
+      "sha256": "b215eeb67f75be66d8c28b8e9257c69d86ba7921b5daddcda8fb7a179b7ba7bd"
+    },
+    {
+      "path": "research-data/flemish-ea-screen-20261130/swac-bordeaux20260517.html",
+      "url": "https://saffronwaldenanglingclub.org/2026/05/17/match-result-bordeaux-pit-sunday-17th-may/",
+      "kind": "reused_primary_event",
+      "bytes": 137920,
+      "sha256": "2263def6f474cbd7cf52432c0ab4d125e2a662cfc770cae6dd844b146ed3c992"
+    },
+    {
+      "path": "research-data/flemish-ea-screen-20261130/swac-silvers20251116.html",
+      "url": "https://saffronwaldenanglingclub.org/2025/11/16/match-result-lawn-farm-2/",
+      "kind": "reused_primary_event",
+      "bytes": 142986,
+      "sha256": "b0af84bbf53338b5cf76e2836e6b7a308504a41c31246af03e34fcc8e1eee8a8"
+    }
+  ],
+  "manual_transcription_sha256": "d1253f61f59edc2d2ee44b804770b260a3ae89680123507a1976c92ab4835daa",
+  "participant_salt_sha256": "db801d9d3f99bbb041dd983edf07f805a3014025ebca0e54af95583d0efe3763",
+  "events": [
+    {
+      "event_id": "swac20260517_bordeaux",
+      "rows": [
+        {
+          "row_ordinal": 1,
+          "peg": 14,
+          "source_weight": "12.12",
+          "rank": 3,
+          "reported_participant_sha256": "f590c674367b693c03c1d39df41d229a6254b21f8f3a5181682fb157a89b8bd2"
+        },
+        {
+          "row_ordinal": 2,
+          "peg": 12,
+          "source_weight": "3.09",
+          "rank": 10,
+          "reported_participant_sha256": "6b7b1bd319891ad235b32cc07094ebf404393cd723c7c72a6748c9966fe011a5"
+        },
+        {
+          "row_ordinal": 3,
+          "peg": 11,
+          "source_weight": "21.06",
+          "rank": 1,
+          "reported_participant_sha256": "a030da5bdb67ebd10919ef1be77ea7ff615dfad1a48ea1ccc11c8fc8bb3d4108"
+        },
+        {
+          "row_ordinal": 4,
+          "peg": 9,
+          "source_weight": "6.2",
+          "rank": 6,
+          "reported_participant_sha256": "99ffd99f088b5e16d0135bccf6f8d1b534744fe3ff41e62063694988aec695df"
+        },
+        {
+          "row_ordinal": 5,
+          "peg": 7,
+          "source_weight": "6.10",
+          "rank": 5,
+          "reported_participant_sha256": "e178e285605765278e2839619748d80d447f908557eda41de86cdabdb1d6b75a"
+        },
+        {
+          "row_ordinal": 6,
+          "peg": 8,
+          "source_weight": "8.14",
+          "rank": 4,
+          "reported_participant_sha256": "de59fa56edcfef116b59009eac10a707af715940ca6ff41f5e6b8bbde8f72759"
+        },
+        {
+          "row_ordinal": 7,
+          "peg": 6,
+          "source_weight": "DNW",
+          "rank": null,
+          "reported_participant_sha256": "1a89493ab2dbbd4b8a4b424de87e5038891acd7f355d3ccd9c9d3e68416f3d85"
+        },
+        {
+          "row_ordinal": 8,
+          "peg": 4,
+          "source_weight": "3.12",
+          "rank": 9,
+          "reported_participant_sha256": "89d58eb4dd42da0e57a1e3a0002c5ae875beaf323a758878a3d6aaa63301d302"
+        },
+        {
+          "row_ordinal": 9,
+          "peg": 5,
+          "source_weight": "DNW",
+          "rank": null,
+          "reported_participant_sha256": "a5db3adf0ace055e9d14ede707fa76595d8313ed3670eaa62f48737717bb441a"
+        },
+        {
+          "row_ordinal": 10,
+          "peg": 3,
+          "source_weight": "4.10",
+          "rank": 8,
+          "reported_participant_sha256": "14506cc4b1ce27453d7aced39761c421d76a78ab8e0650cb1775901c0081f614"
+        },
+        {
+          "row_ordinal": 11,
+          "peg": 10,
+          "source_weight": "DNW",
+          "rank": null,
+          "reported_participant_sha256": "3117a3ffb96d0eb00c873bbd3a32afb2c58ec1ddfe5a014c4cc71b3ed5d441f5"
+        },
+        {
+          "row_ordinal": 12,
+          "peg": 13,
+          "source_weight": "2.03",
+          "rank": null,
+          "reported_participant_sha256": "53b0e998d608b185605021058ebca6b436f50e6e2ba58616f9bfbb47f2c80d8b"
+        },
+        {
+          "row_ordinal": 13,
+          "peg": 1,
+          "source_weight": "6.0",
+          "rank": 7,
+          "reported_participant_sha256": "3e6b09b5f3e9670998b6609aac4d8a3e300c2755c1568976eabdc00a3a781d7b"
+        },
+        {
+          "row_ordinal": 14,
+          "peg": 2,
+          "source_weight": "16.10",
+          "rank": 2,
+          "reported_participant_sha256": "68a28db1788182dcd558cef673f650b4daa62379ce7f4eb22388b77d0a26d37e"
+        }
+      ],
+      "excluded_rows": [],
+      "local_date": "2026-05-17",
+      "waterbody_source_label": "Bordeaux Pit",
+      "declared_participants": 14,
+      "sheet_asset": "bordeaux20260517-results.jpg",
+      "event_asset": "research-data/flemish-ea-screen-20261130/swac-bordeaux20260517.html",
+      "score_semantics": "reported_competition_weight_score_historical_capping_unresolved",
+      "printed_source_date": "17-5-26",
+      "units_basis": "Four sheet podium values match explicit lb/oz primary event summary; dot in weight is pounds/ounces separator, not decimal pounds.",
+      "full_roster_verified": true,
+      "reported_window_seconds": null,
+      "explicit_method": null,
+      "fate_observed": null,
+      "source_broad_scoring_rule": null
+    },
+    {
+      "event_id": "swac20251116_lawn",
+      "rows": [
+        {
+          "row_ordinal": 1,
+          "peg": 34,
+          "source_weight": "4.10",
+          "reported_participant_sha256": "865a97eda9886abdba98cff21aa9bea654cdb71d1f05c8ece3d2a7f2ef866bfd"
+        },
+        {
+          "row_ordinal": 2,
+          "peg": 35,
+          "source_weight": "7.03",
+          "reported_participant_sha256": "bc899e18036b9561f4f1b0062326fa91046ed2bb0e58f95bfc94878b956e4fe6"
+        },
+        {
+          "row_ordinal": 3,
+          "peg": 27,
+          "source_weight": "4.15",
+          "reported_participant_sha256": "53b0e998d608b185605021058ebca6b436f50e6e2ba58616f9bfbb47f2c80d8b"
+        },
+        {
+          "row_ordinal": 4,
+          "peg": 37,
+          "source_weight": "8.06",
+          "reported_participant_sha256": "14506cc4b1ce27453d7aced39761c421d76a78ab8e0650cb1775901c0081f614"
+        },
+        {
+          "row_ordinal": 5,
+          "peg": 6,
+          "source_weight": "10.05",
+          "reported_participant_sha256": "f590c674367b693c03c1d39df41d229a6254b21f8f3a5181682fb157a89b8bd2"
+        },
+        {
+          "row_ordinal": 6,
+          "peg": 8,
+          "source_weight": "13.08",
+          "reported_participant_sha256": "4391978763d06963f1af6a778ec36eefa560d21fddaed4c6bbf0ff07b796e68a"
+        },
+        {
+          "row_ordinal": 7,
+          "peg": 36,
+          "source_weight": "14.01",
+          "reported_participant_sha256": "4120989d714c5c19f1c7108e487b4cf5f3e9cfd74d8f1b5739d825ad164f9ad5"
+        },
+        {
+          "row_ordinal": 8,
+          "peg": 15,
+          "source_weight": "12.03",
+          "reported_participant_sha256": "2e273ef36dfe4f91b3667e984c3ad7157f546fa4a7366fda4fe41059c4d1f4cc"
+        },
+        {
+          "row_ordinal": 9,
+          "peg": 26,
+          "source_weight": "7.03",
+          "reported_participant_sha256": "6b7b1bd319891ad235b32cc07094ebf404393cd723c7c72a6748c9966fe011a5"
+        },
+        {
+          "row_ordinal": 10,
+          "peg": 28,
+          "source_weight": "14.00",
+          "reported_participant_sha256": "dd7ccfbff424de686b87a9ae21aa47502d0ec88e76c0f2194d8a460a082d4856"
+        },
+        {
+          "row_ordinal": 11,
+          "peg": 33,
+          "source_weight": "12.15",
+          "reported_participant_sha256": "de59fa56edcfef116b59009eac10a707af715940ca6ff41f5e6b8bbde8f72759"
+        },
+        {
+          "row_ordinal": 12,
+          "peg": 21,
+          "source_weight": "9.00",
+          "reported_participant_sha256": "c8d53d5e77da6db68e3933722c37745a2dfa6e0abdbf1f7614dd7c4ec5281770"
+        },
+        {
+          "row_ordinal": 13,
+          "peg": 29,
+          "source_weight": "12.08",
+          "reported_participant_sha256": "89de99f44431eb5f26cc478ddd3ef5405b70bd834a0fa74d3ac69d1b7a3f0aa9",
+          "reported_name_ambiguous": true
+        },
+        {
+          "row_ordinal": 14,
+          "peg": 20,
+          "source_weight": "4.04",
+          "reported_participant_sha256": "e8b794bc160d0fd72132f0a0b001cb5211b76f036b2a226be6e05ba545e7e258"
+        },
+        {
+          "row_ordinal": 15,
+          "peg": 4,
+          "source_weight": "9.07",
+          "reported_participant_sha256": "89d58eb4dd42da0e57a1e3a0002c5ae875beaf323a758878a3d6aaa63301d302"
+        },
+        {
+          "row_ordinal": 16,
+          "peg": 13,
+          "source_weight": "5.01",
+          "reported_participant_sha256": "9ab6c38825ffa2e5403003310c4078444b82f16710fc82a2bb3a239d6e3bb2f7"
+        },
+        {
+          "row_ordinal": 17,
+          "peg": 30,
+          "source_weight": "24.03",
+          "reported_participant_sha256": "2b122d1d77a94dfc85501d88673c98e1c78c8c9bda31f00cf987a73bf8bf0c4b"
+        },
+        {
+          "row_ordinal": 18,
+          "peg": 12,
+          "source_weight": "8.13",
+          "reported_participant_sha256": "5bd5894b1b2fa7e5c36cf2c2605780f2a5abd6080ba5cc7b6aeee75e9ab12003"
+        },
+        {
+          "row_ordinal": 19,
+          "peg": 3,
+          "source_weight": "10.14",
+          "reported_participant_sha256": "e178e285605765278e2839619748d80d447f908557eda41de86cdabdb1d6b75a"
+        },
+        {
+          "row_ordinal": 20,
+          "peg": 22,
+          "source_weight": "19.01",
+          "reported_participant_sha256": "7d824ef0043fddd38637ce47d6285e89a4577520314c03269a687b4f4f3472de"
+        },
+        {
+          "row_ordinal": 21,
+          "peg": 32,
+          "source_weight": "19.02",
+          "reported_participant_sha256": "3c6474f18f02e530ddd02efc13d137e402f2b30e954abecd88e7066f0c59f012"
+        },
+        {
+          "row_ordinal": 22,
+          "peg": 7,
+          "source_weight": "8.09",
+          "reported_participant_sha256": "7787262a5640b6ac5f4dc979d3485b193df5958c8a6ac7cb087224217bb80d15"
+        },
+        {
+          "row_ordinal": 23,
+          "peg": 5,
+          "source_weight": "17.07",
+          "reported_participant_sha256": "cdad4f86ceb44e0c7a58d22108f34d4f6e38fb00cb991ec0e6fc4718bd2269f3"
+        }
+      ],
+      "excluded_rows": [
+        {
+          "row_ordinal": 24,
+          "status": "crossed_out_not_a_fished_entry"
+        }
+      ],
+      "local_date": "2025-11-16",
+      "waterbody_source_label": "Lawn Farm - Willow Lake",
+      "declared_participants": 23,
+      "sheet_asset": "lawn20251116-results.jpg",
+      "event_asset": "research-data/flemish-ea-screen-20261130/swac-silvers20251116.html",
+      "score_semantics": "reported_competition_weight_score_not_fish_count",
+      "printed_source_date": "16/11/25",
+      "units_basis": "Two handwritten weight subcolumns and four explicit lb/oz podium values in primary event summary agree.",
+      "full_roster_verified": true,
+      "reported_window_seconds": null,
+      "explicit_method": null,
+      "fate_observed": null,
+      "source_broad_scoring_rule": "SILVERS ONLY",
+      "conflicts": [
+        {
+          "row_ordinal": 17,
+          "field": "weight",
+          "sheet_value": "24.03",
+          "summary_value": "24lb03oz",
+          "prose_value": "23lb03oz",
+          "decision": "retain_original_sheet_score_and_explicit_conflict"
+        },
+        {
+          "row_ordinal": 20,
+          "field": "peg",
+          "sheet_value": 22,
+          "summary_value": 22,
+          "prose_value": 32,
+          "decision": "retain_original_sheet_peg_not_precise_coordinate"
+        }
+      ]
+    }
+  ],
+  "policy_review": {
+    "robots": "Published score URLs permitted; disallowed admin/login/API paths not accessed.",
+    "site_legal": "No explicit collection prohibition found in primary legal/privacy page.",
+    "platform_terms_url": "https://automattic.com/tos/",
+    "platform_terms_retrieval": "Read through primary web tool; terms cover visitors; no scraping/automated-collection ban located. This is not a reuse licence.",
+    "licence": "No open score/image reuse licence located; private factual research quarantine, no product export."
+  },
+  "protocol_review": {
+    "asset": "match-rules.html",
+    "version_label": "Updated May 2026",
+    "historical_event_applicability_verified": false,
+    "permitted_tackle": "One rod or pole, one line, one single hook; actual participant method unknown.",
+    "return_policy": "Current rules require careful return after weighing; not observed fate of these participants.",
+    "bordeaux_capping": "Current rules score non-F1 carp over2lb as2lb; individual score cannot automatically be interpreted as uncapped physical mass.",
+    "duration": "Current rolling calendar lists later 2026 matches10–15:30, not the two pilot dates; no duration assigned.",
+    "weighing_resolution": "Current rules nearest quarter ounce or10grams rounded up; pilot sheets record integer ounces. Measurement accuracy unverified."
+  },
+  "audit": {
+    "result_images": 2,
+    "result_image_bytes": 501596,
+    "policy_bytes": 93765,
+    "protocol_bytes": 102006,
+    "participant_rows": 37,
+    "positive_score_rows": 34,
+    "dnw_rows": 3,
+    "explicit_zero_score_rows": 0,
+    "crossed_out_rows_excluded": 1,
+    "independent_event_clusters": 2,
+    "quota_added": 0,
+    "model_calls": 0
+  },
+  "interpretation": [
+    "Names pseudonymised using a private HMAC salt; matching reported-name hashes do not prove personal identity or independent trips.",
+    "Source mass is a competition score; no fish counts or feeding guilds inferred.",
+    "DNW is unknown catch, not zero; crossed-out entries are not sessions.",
+    "Missing duration, species and method do not erase otherwise useful source score observations."
+  ]
+}

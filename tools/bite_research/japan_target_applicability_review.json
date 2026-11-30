@@ -1,0 +1,2256 @@
+{
+  "format": "fishtactix.japan-target-applicability-review/v1",
+  "reviewed_on": "2026-11-30",
+  "status": "Primary-source sidecar evidence only. No profile/gold/core/weight/quota changes.",
+  "existing_profile_review_sha256": "f0b853d077f72dea3447f63252b1e47783e54e3184731206e857dc70514baab7",
+  "readiness_records_sha256": "81f79313d3c5735b973e04f434fc5ad05c16b21ed93338c533e3815b3388c12b",
+  "review_manifests": [
+    {
+      "path": "tools/bite_research/japan_scope_review.json",
+      "sha256": "f1541e87da024c25577ab4b1f750c42a434f060747a50c18e5b85d36d977d0fd"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch2.json",
+      "sha256": "18177e8dff5f23d11ebba67a2148ba24246ec749a9a4c3225810bc904da3a537"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch3.json",
+      "sha256": "2d5bea98790f1dd56a8794dbfb72f0155bd3bb28c49f7c5b905bdc641d73db77"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch4.json",
+      "sha256": "8594e2847b21b517ee4121461625ba72d8a96d3a5f2af575983d1faf34b7f7f8"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch5.json",
+      "sha256": "3e4b508055826f860ed2c3b335a107f8fbf9582509f869d504d1551e3991d7d9"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch6.json",
+      "sha256": "3e5de0a8cb4f24721fa8ddfbb134dc49932fa5fe4f455705beec7e312f356643"
+    }
+  ],
+  "question": "Which taxon/life-stage uncertainties materially limit typical feeding-guild interpretation of101 reviewed personal quantity/clock records?",
+  "conclusion": "No individual stomach-content or genetic assay is needed for a typical guild profile. The95 records covered by these four explicit-target profiles have usable typical-profile evidence. This is not automatic qualification of all101 sessions, nor empirical confirmation of individual diets.",
+  "reviewed_personal_quantity_clock_records": 101,
+  "covered_by_requested_four_profiles": 95,
+  "profile_counts": {
+    "wakasagi": 31,
+    "herabuna": 18,
+    "ayu": 40,
+    "carp": 6
+  },
+  "taxonomy_conclusion_for_covered95": "No new blanket taxon/life-stage exclusion is justified for these95 typical-profile assignments. Retain cultivar/stocked context and Ayu capture-method strata; session endpoint/clock/dependency qualification remains a separate decision.",
+  "outside_this_review": {
+    "profile_id": "shirogisu",
+    "records": 6,
+    "reason": "Existing conditional size/habitat profile remains unchanged; not part of the four-profile request."
+  },
+  "sources": [
+    {
+      "id": "osaka-cultivar",
+      "title": "Osaka institute: Gengorobuna/Kawachibuna",
+      "url": "https://www.knsk-osaka.jp/zukan/zukan_database/tansui/2150b2c26b1c855/4050b5a0e04cf39.html",
+      "source_kind": "official_fisheries_institute_species_account",
+      "source_asset_sha256": "93b5666e4a1ac141bd2f817012d2ef50fa4251442e21ad1e9505e1aa94abff17",
+      "source_bytes": 40311,
+      "locator": "ゲンゴロウブナ（カワチブナ）, cultivar and ecology paragraph",
+      "short_quote": "カワチブナ（ヘラブナ）はゲンゴロウブナから作",
+      "meaning": "The institute identifies C.cuvieri, describes herabuna as its selected cultivated variety, describes nationwide distribution for angling and typical plankton consumption mainly of plant origin.",
+      "scope_limits": "Cultivated variety is not proof that each catch is genetically pure; no evidence here that every managed herabuna is an unresolved interspecific hybrid. Typical feeding is not exclusive diet.",
+      "reuse_scope": "Bibliographic and factual source review with short quotation; no image/text dataset redistribution licence inferred."
+    },
+    {
+      "id": "osaka-feed-experiment",
+      "title": "Osaka institute: feeding stimulant experiment in cultured Kawachibuna",
+      "url": "https://www.knsk-osaka.jp/kankyo/gijutsu/seika/kase.html",
+      "source_kind": "primary_institute_experiment",
+      "source_asset_sha256": "4fa3b41e9f49807cd046347eee6d5ee715bc45dfb362110a3e374c899bb464cf",
+      "source_bytes": 34456,
+      "locator": "Methods: 0–1-year fish, tanks and larger culture pond",
+      "short_quote": "カワチブナ０～１年魚を使用",
+      "meaning": "The institute used cultured age0–1 fish, formulated pellet/crumble feed plus phytoplankton water for a three-month tank experiment with unfed control, and a211-day larger-pond comparison. Cultured herabuna can consume supplemental feeds.",
+      "scope_limits": "Aquaculture experiment, not a survey of the18 reviewed angling venues. It cannot quantify their real diet, stocking density, feed input or probability of capture.",
+      "reuse_scope": "Bibliographic and factual source review with short quotation; no image/text dataset redistribution licence inferred."
+    },
+    {
+      "id": "nies-herabuna",
+      "title": "NIES invasive database: Gengorobuna",
+      "url": "https://www.nies.go.jp/biodiversity/invasive/DB/detail/50540.html",
+      "source_kind": "official_research_database",
+      "source_asset_sha256": "12582f1b627ea4ab41dd8e65d27cf153aab0cccd8bbc08e82bee1a537b3d2362",
+      "source_bytes": 6672,
+      "locator": "Basic information: Japanese/scientific names and ecological diet row",
+      "short_quote": "食性：動物プランクトンや植物プランクトン",
+      "meaning": "NIES directly maps Gengorobuna/Herabuna/Kawachibuna to Carassius cuvieri and identifies both zoo- and phytoplankton as food.",
+      "scope_limits": "Broad profile supports the combined plankton guild, not exclusive phytoplankton in all habitats or ages.",
+      "reuse_scope": "Bibliographic and factual source review with short quotation; no image/text dataset redistribution licence inferred."
+    },
+    {
+      "id": "fukuoka-herabuna",
+      "title": "Fukuoka biodiversity platform: Gengorobuna",
+      "url": "https://biodiversity.pref.fukuoka.lg.jp/invasives/detail/2fcc8378-1eaa-45af-b323-8346f66edc3c",
+      "source_kind": "official_prefectural_species_assessment",
+      "source_asset_sha256": "d4b366bb596d5c1263a5393a9ed4f093e40c5c274f534003ead064d15758d6f1",
+      "source_bytes": 18609,
+      "locator": "Ecological characteristics and introduction history",
+      "short_quote": "放流されたものは底生動植物も食べているものと考えられる",
+      "meaning": "The assessment reports plankton as main food in the native range but explicitly presents benthic plant/animal use by stocked fish as a consideration, and mentions potential competition/hybridization with native crucian carps.",
+      "scope_limits": "The stocked-fish diet statement is a qualified assessment, not a measured ratio for each managed venue. Potential hybridization is not evidence that each named herabuna catch is hybrid.",
+      "reuse_scope": "Bibliographic and factual source review with short quotation; no image/text dataset redistribution licence inferred."
+    },
+    {
+      "id": "mie-ayu",
+      "title": "Mie fisheries institute: Ayu",
+      "url": "https://www.pref.mie.lg.jp/suigi/hp/16181017494.htm",
+      "source_kind": "official_fisheries_institute_species_account",
+      "source_asset_sha256": "8ce0fe85256022b7c71acac385b7fa5f68afdd3cdb3d4f3190cc537605110c6c",
+      "source_bytes": 20912,
+      "locator": "Ecology and capture-method sections",
+      "short_quote": "アユのなわばり意識を利用した友釣り",
+      "meaning": "Ayu feed on plankton until the juvenile stage, become plant feeders after entering rivers, and grow by eating attached algae. Tomozuri exploits territorial behaviour.",
+      "scope_limits": "Applies to river growth-stage ecology, not marine larvae or all lake forms. A tomozuri catch measures a capture response rather than ingestion of bait; territorial motive alone does not establish the individual state of every capture.",
+      "reuse_scope": "Bibliographic and factual source review with short quotation; no image/text dataset redistribution licence inferred."
+    },
+    {
+      "id": "nies-wakasagi",
+      "title": "NIES invasive database: Wakasagi",
+      "url": "https://www.nies.go.jp/biodiversity/invasive/DB/detail/50890.html",
+      "source_kind": "official_research_database",
+      "source_asset_sha256": "91c592154d911fedc3418d944ee978355d2159a34890dc16e17f30dd3eb39923",
+      "source_bytes": 6393,
+      "locator": "Basic scientific name and ecological diet row",
+      "short_quote": "食性：動物プランクトン",
+      "meaning": "The exact Japanese name Wakasagi is mapped to Hypomesus nipponensis and typical zooplankton feeding, including introduced lake/reservoir populations.",
+      "scope_limits": "Typical guild does not assert an exclusive diet or replace habitat, size, season and method information.",
+      "reuse_scope": "Bibliographic and factual source review with short quotation; no image/text dataset redistribution licence inferred."
+    },
+    {
+      "id": "nies-carp",
+      "title": "NIES invasive database: Common carp",
+      "url": "https://www.nies.go.jp/biodiversity/invasive/DB/detail/50550.html",
+      "source_kind": "official_research_database",
+      "source_asset_sha256": "07663bb91c454ee5275cbc9d46633acf71a779a782fdf6592d76970880ce7dc2",
+      "source_bytes": 9307,
+      "locator": "Scientific name, ecology and introduction rows",
+      "short_quote": "食性：底生動物を中心とする雑食性",
+      "meaning": "NIES maps Koi to Cyprinus carpio and describes omnivory including benthic animals, attached diatoms and aquatic plants, with widespread stocking and genetic disturbance of native populations.",
+      "scope_limits": "A declared angling label supports the broad mixed-feeding profile, not native lineage/genetic purity, exact diet proportions or a wild-population assumption.",
+      "reuse_scope": "Bibliographic and factual source review with short quotation; no image/text dataset redistribution licence inferred."
+    },
+    {
+      "id": "iwata1977",
+      "title": "Iwata1977: developmental assimilation in cyprinid phytoplankton feeders",
+      "url": "https://www.jstage.jst.go.jp/article/rikusui1931/38/1/38_1_19/_article/-char/en",
+      "source_kind": "primary_peer_reviewed_experiment",
+      "source_asset_sha256": "bbbe78cab81970ee7adb524c0f74dc6831182a64b7598c93b364b9dfc4c2fe74",
+      "source_bytes": 76901,
+      "locator": "Abstract: labelled algae and ontogenetic change in Kawachibuna",
+      "short_quote": "change their food items from zooplankton to phytoplankton",
+      "meaning": "Experimental labelled-algae assimilation varies with development; the abstract describes a prior-known Kawachibuna shift toward phytoplankton after about15mm body length. Both sides of this shift lie within the approved combined plankton guild.",
+      "scope_limits": "Historical name Carassius auratus cuvieri corresponds to the Kawachibuna taxon discussed here, not a proof of hybrid identity. Do not make15mm a new universal quota threshold or demand individual lengths for ordinary angling-sized fish.",
+      "reuse_scope": "Bibliographic and factual source review with short quotation; no image/text dataset redistribution licence inferred."
+    },
+    {
+      "id": "wakasagi2000",
+      "title": "Yamanaka and Kuwabara2000: coastal Abashiri smelt stomach contents",
+      "url": "https://www.jstage.jst.go.jp/article/aquaculturesci1953/48/1/48_1_33/_article/-char/en",
+      "source_kind": "primary_peer_reviewed_field_stomach_study",
+      "source_asset_sha256": "2046044613a20d2da9b4ac7ed79f87ea9ff64cac5ce661c9b4cfeab39ef3a209",
+      "source_bytes": 76396,
+      "locator": "Abstract:63 fish, May–November1995, coastal habitat",
+      "short_quote": "many benthic crustaceans",
+      "meaning": "The study documents mainly crustacean prey with seasonal shifts between benthic-animal and plankton feeding in coastal Abashiri fish, with larger fish in May–August and smaller fish in September–November.",
+      "scope_limits": "Coastal regional evidence is a real caution against universal strict plankton feeding, not proof that31 inland lake angling reports belong to a different guild.",
+      "reuse_scope": "Bibliographic and factual source review with short quotation; no image/text dataset redistribution licence inferred."
+    }
+  ],
+  "profile_decisions": [
+    {
+      "profile_id": "herabuna",
+      "typical_group": "planktivores",
+      "source_ids": [
+        "osaka-cultivar",
+        "osaka-feed-experiment",
+        "nies-herabuna",
+        "fukuoka-herabuna",
+        "iwata1977"
+      ],
+      "sufficient_for_typical_group": "Explicit herabuna/cultivar target identity in existing reviewed aliases, plausible ordinary angling-stage context, outcome bound to that target.",
+      "meaningful_uncertainties": [
+        "Mixed-species target or explicitly hybrid/other crucian carp outcome needs separate identity review.",
+        "Managed feeding, stocking and venue setting limit transferability; existing profiles are typical, not exclusive diets."
+      ],
+      "not_required": [
+        "Genetic purity of each fish",
+        "Stomach samples of each fish",
+        "Exact zooplankton:phytoplankton ratio; both belong to the combined plankton group"
+      ],
+      "correction_to_overcautious_interpretation": "Cultivated/stocked is not synonymous with taxonomically unresolved. No primary evidence found that all managed herabuna must be treated as hybrid or excluded."
+    },
+    {
+      "profile_id": "wakasagi",
+      "typical_group": "planktivores",
+      "source_ids": [
+        "nies-wakasagi",
+        "wakasagi2000"
+      ],
+      "sufficient_for_typical_group": "Explicit Wakasagi target and inland lake context; all31 reviewed quantity/clock records have lake names in source location fields.",
+      "meaningful_uncertainties": [
+        "Marine/coastal seasonal benthic prey dominance needs regional context, not a universal exclusive-plankton assumption.",
+        "Mixed-target or mismatched catch taxon needs review."
+      ],
+      "not_required": [
+        "A stomach-content assay",
+        "Identical prey species and diet in every lake and season"
+      ]
+    },
+    {
+      "profile_id": "ayu",
+      "typical_group": "herbivores",
+      "source_ids": [
+        "mie-ayu"
+      ],
+      "sufficient_for_typical_group": "Explicit Ayu target plus post-recruitment river angling context; all40 source locations name rivers and dates fall May–October.",
+      "meaningful_uncertainties": [
+        "Marine larvae and small lake forms are materially different contexts but are not evidenced in these40 reports.",
+        "Tomozuri territorial capture response must be modelled separately from ingestion/bait feeding; method not implicit in every generic Ayu label.",
+        "Natural captures, decoy-inclusive score and ending livewell inventory are different outcomes."
+      ],
+      "not_required": [
+        "A stomach sample",
+        "Exact adult/juvenile age for ordinary river angling-stage typical profile",
+        "Evidence that every caught ayu was defending an exclusive territory"
+      ]
+    },
+    {
+      "profile_id": "carp",
+      "typical_group": "mixed_feeders",
+      "source_ids": [
+        "nies-carp"
+      ],
+      "sufficient_for_typical_group": "Explicit reviewed Koi target/outcome, with broad omnivorous profile.",
+      "meaningful_uncertainties": [
+        "Source lineage/genetic nomenclature and wild/stocked state must not be inferred from Koi alone.",
+        "Domestic/managed context limits transferability, not the usefulness of broad mixed-feeding classification."
+      ],
+      "not_required": [
+        "Exact diet fractions",
+        "Pure native ancestry",
+        "Proof that bait matches natural food proportions"
+      ]
+    }
+  ],
+  "remaining_session_qualification_barriers": [
+    "Participant and whole/current endpoint binding; quantity conflict or special measurement basis.",
+    "Clock alignment and separated trips/stages; net rod time need not be measured for reported-elapsed analyses.",
+    "Source-key dedup plus shared-party/day/author context and source selection bias.",
+    "Versioned endpoint/guild/partial-session policy and held-out source-wise validation.",
+    "Unknown environmental covariates limit their own factor analyses rather than erasing an otherwise useful record."
+  ],
+  "unavailable_evidence": [
+    {
+      "id": "gifu-ayu-experiment",
+      "url": "https://www.fish.rd.pref.gifu.lg.jp/kenkyu-houkoku/pdf-gyoho/gyoho-H04.pdf",
+      "status": "unavailable_no_retry",
+      "error_type": "URLError"
+    },
+    {
+      "url": "https://www.nature.com/articles/s41598-025-02988-8",
+      "status": "web_tool_nonretryable_redirect_unavailable",
+      "usage": "Existing citation not revalidated; no new claim rests on this text."
+    },
+    {
+      "url": "https://doi.org/10.1080/02705060.2005.9664946",
+      "status": "web_tool_403_no_retry",
+      "usage": "Existing evidence citation preserved in original profile; not used as newly read evidence."
+    },
+    {
+      "url": "https://www.pref.niigata.lg.jp/sec/suisan/1231790540980.html",
+      "status": "current_page_no_ayu_text_found",
+      "usage": "Original citation not used as newly supporting Ayu evidence."
+    }
+  ],
+  "source_records": [
+    {
+      "report_id": "2503534",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "b0dbe14db899496ef2ec552f12967d647ee1d215da7f58f9a407f47036d02b69",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ釣り",
+      "local_date": "2017-02-27",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "baca655ab65b82912b6f8c03055fba125df9d79f456ae27d9d56bcb1f28ff97c",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "3661285",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "4cf64c2c52c0fc577901977034fe8da9360ceea7968158c428b82a245aeb49b1",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2020-10-18",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "b99e14cbf4a48e49d17cb564cfd674242ae7a46332d5ed4a479b26058d6c1ed8",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "3996653",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "15f9958d3d817678cf0fa3428c36c2312b9b4401bee3768323f8e80b3baa18d4",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2021-11-30",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "08d43678ffd13a4248438b817d0755ff90769beeb4cac4f166aaf1efbe7b83d5",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "4008378",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "b486b899a0cdbd589f2c047ef6c85ac98780384ee40699cfda39a2ea59aab1c4",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2021-12-16",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "b72f97710692071e9559b445e3e34224f3c60b4291449d4375d6330c5de8284c",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "4050201",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "8742c2272428e042e4fce6bb7ce7c9abc3a0e84c2bd37d2d84914f9d5beb4c47",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2022-02-10",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "7461ae05e416051292d4c6426861b8589bb794ce2faf8ddce24e2459140f9766",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "4053834",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "3db6fb5162b6b63812d0176b185b81374bf5e303c35f838e2e15451bb919af22",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2022-02-15",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "f1d51b64bdd2320ea05e99c13d227c48c423a15c0616c2bd7c1d29a200899497",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2492807",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "e1506bcf50179e563a76aff09a1257b6ec9717caec7dd429f55f5affc5e4e2a7",
+      "profile_id": "wakasagi",
+      "source_target_label": "ボートワカサギ",
+      "local_date": "2017-02-14",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "5e98b99187aa5971a4dcc78adc5e9719b9e4d91b10116559c883ea149ad04f0a",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "3410073",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "6f1ffdda2fd7219d3dcca957d02e940cab3ded5f6288112bbd81453488db6e0a",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2019-12-04",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "3140189",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "92098be0e19187ce6158a49eb187f8af657b09553e460eddec7e1b67926f8ed8",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2019-02-03",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "2979287",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "8f3d17ae78c1c5212e2d269df5bae0a63e8627e38107d9ba5b1791dedd3a204c",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2018-08-14",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "2686686",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "3b32d0250ef18fd90f32662ca2b609a28c78996f9254c50c94255574642cb047",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2017-09-11",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "7f7d92187bb4cb545adec90f29e9a777ac99d06801a0f860c483ed681fb25d09",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4758148",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "8fa829946f06b31efd01c8ce6152b5117847c61fc57577a7bebf5b1c634a5011",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2024-07-05",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "457e917ecdc3f0dd4ffefd59554c0021bf496241916c817e8934566472872452",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2658691",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "3f5faeb35734112630cd65423994f5d2da7b047d623bc3367df0a8a459877d2f",
+      "profile_id": "ayu",
+      "source_target_label": "鮎の友釣り",
+      "local_date": "2017-08-14",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "1b88f53314497290e4c306b345ea33117faecfe0cc9a0f4a8ed45d74e86eacb5",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4821511",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "1ed50ea0baa05abfa8d378fec8f835583ca72e3e4955b12bc02d1f17e14ed109",
+      "profile_id": "carp",
+      "source_target_label": "鯉",
+      "local_date": "2024-09-26",
+      "group_candidate": "mixed_feeders",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Use broad mixed-feeding profile; wild/stocked/domestic lineage remains separate.",
+        "Do not classify bait composition as the individual natural diet or merge Nigoi/bycatch into carp targets."
+      ]
+    },
+    {
+      "report_id": "2492894",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "e1506bcf50179e563a76aff09a1257b6ec9717caec7dd429f55f5affc5e4e2a7",
+      "profile_id": "wakasagi",
+      "source_target_label": "ボートワカサギ",
+      "local_date": "2017-02-14",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "5e98b99187aa5971a4dcc78adc5e9719b9e4d91b10116559c883ea149ad04f0a",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2837797",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "c135ea9c829eb21e71b3482355ccefde9821f442de3d3978a97d663b53b646b0",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2018-03-13",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "f451597de0cb6c96bc766a5ed05c24fde654671d4690f5cf3f2cd1f48fe420bf",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "3124670",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "83919eb248b0ca107f73dad47a80e107a8f7f54a229b32417dd07171fd51d885",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2019-01-14",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "773cfd81023eaef58185ed35be6ee60f67d887ade0805f96fdb285e577d5f0b6",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "3134146",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "b872a842656020a7b727a3c925c735bcf01374acd74c429beb0c03686458adf8",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2019-01-24",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "be0935ca3a06b88664d51a67e50fc47d26e9d1204b1265f472ea467a24994fdd",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "3142971",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "abb9bce888b646a8fa19dcbfa677060df8d79817fbcd51dd460905fc071ae116",
+      "profile_id": "wakasagi",
+      "source_target_label": "氷上ワカサギ",
+      "local_date": "2019-02-07",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "fffee237b43a3562469dcdfe5bdd62285ef27d48dc7dda6563cec750548c8b79",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "3374114",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "c276b7904e098addef7f6efe299b348883c96bff05a026fd63a26843314aca6a",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2019-10-28",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "1bc3fd51cd29769fcff4c4cf1502c03533f87bbd045b65b030bbf879bb79195c",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "3377999",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "f43d35a92f275beb730216371262e98d4b9f887595570076f020db008f72000f",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2019-11-01",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "5262211",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "16a5c8ae71267cec39d79ac4d40c27d86137bc149ffd1b24888d5d1e51080066",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2026-06-24",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "4988114",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "7714f1c10fdb3900f0535b8dec07dbe98820d70524fb7f5184771665ea315db8",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ釣り",
+      "local_date": "2025-05-19",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "3334546",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "0ae9320df551d5dde27b77f6655bd04f5f82ff0c53bc60ab9fe118fd087c8356",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2019-09-06",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "3371422",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "63928d0397364fd73e789b241f4117431a61134b6f32cc64865cd82b5c73a509",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2019-10-26",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "3382736",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "3801cbbaa11ff674d6b416543e48dcffede85cefc5a93128db4405be779e8c42",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2019-11-05",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "3422019",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "e9adb8fb68f658a37550c0f4a7a1de32558c3d56e3a028fbfcd211d5d8687030",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2019-12-18",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "3649739",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "79d469e0b05748dcc086fd2246fd334467f3eb7daf4e8007739f87bd33948e77",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2020-10-13",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "3692639",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "81b407dc7d0f75db3926391dc6db66f2fbb8c710e7b7c00bfcbb7819d6c90ef2",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2020-11-25",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "3745843",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "5d1002491bc555c43fadb4f84a95343377b5c34d0b82d543664dfdc4fef5c39d",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2021-02-03",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "5271253",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "504d9f3816b8cbcff28968acd4cbf88919cac43fada5acf01f90e8f137e9c49a",
+      "profile_id": "ayu",
+      "source_target_label": "鮎の友釣り",
+      "local_date": "2026-07-06",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "1533508cc5376a74f8f375c69938da73fa338a51c42945712bd13b96fd63c480",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4507057",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "a4998865df28e5daea8d8efa24f14c372521f2df877b4129c8a9648704d4b66a",
+      "profile_id": "ayu",
+      "source_target_label": "鮎",
+      "local_date": "2023-08-22",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "d8cf5e13d98da119d00e9b207aeada5611edda386c5f6465da8d2bb9ce40ea85",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4510286",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "2e3d9656f4e4c38c663dd05ae64149aecc5c1fbdc7273939ad88adae791f1cf0",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2023-08-26",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "e066db8aba0f502e6c189469c43c897f7f651b82c2bc2c08fd725143267bfd73",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "5310509",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "8e9ba2a7cedb6d197676e2b2cabd9ba5cdbfda2ce94d41f6bc147b2e9acb06b4",
+      "profile_id": "ayu",
+      "source_target_label": "鮎の友釣り",
+      "local_date": "2026-09-02",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "f144fe549ad18319c10374a7afe03049ac4eb64c24ea2e647562355dbc3a7b20",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2613168",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "35bfa6a7fa6730601428a9a12a27451972e39bc1d46a8ab5d53154f669c4e4b5",
+      "profile_id": "ayu",
+      "source_target_label": "鮎",
+      "local_date": "2017-06-25",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "4d3d5e803990cd68bc8770ff82eb6c0905230db9cab3598744f4090070ad9681",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2936453",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "1afc006919ac91514159c9a12d2d4a38d46a37cff81375e5914669a92de08ae1",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2018-06-30",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "f9c16e5ea39c38ef9fa3056e6394ddef49e6208b0bf6a5df6d7cbd1ba250a273",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "3294748",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "2f133deb58137cfcd76d789ca30796699929932b092d44cbe85781ded8f20bb6",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2019-07-22",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "a2ba43243b20a6706715880543895464885d38d892337fc788f8272e6871fc35",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "3883254",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "673268375bc52770a59c2e3ed9dbbbc633ab67fad1ed911de18d014c36276dd3",
+      "profile_id": "ayu",
+      "source_target_label": "鮎",
+      "local_date": "2021-07-19",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "fc5d01dd508751c0176479762404e541118020a7854f881c72b6e1f4aec584c8",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4247689",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "bd119f29125b288f109925e022cc274a4c00a38ee9d44825277ec58ca0e6d6ce",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2022-10-07",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "4d3d5e803990cd68bc8770ff82eb6c0905230db9cab3598744f4090070ad9681",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4473185",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "60a8cb3d46b1d9d824608293ac15a3c9e17a55b9545045bd6a91e3804ca74475",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2023-07-11",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "be185c9623c06c79732561c912258364a3e6d8867ac45ab5a63f3a22be9e8aa7",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4474625",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "6fa8ff0a203dc62e3a261c51bd6be303e0ccbcbec4a42e86be9581b5828e2f6d",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2023-07-13",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "a75ba3b6bece084acdbb213533f6e5c3f60286b206aaee2579f5d1ecf6e442f2",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2595155",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "f0e21237a3846841dc86f3bca074340fc2f1099356c0e6382659fdd82ec072e4",
+      "profile_id": "carp",
+      "source_target_label": "パンコイ",
+      "local_date": "2017-06-10",
+      "group_candidate": "mixed_feeders",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Use broad mixed-feeding profile; wild/stocked/domestic lineage remains separate.",
+        "Do not classify bait composition as the individual natural diet or merge Nigoi/bycatch into carp targets."
+      ]
+    },
+    {
+      "report_id": "2649568",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "4d4cd4124687d2fe0bb4fb3f74f0eacd292e584b5a25bb1ff34953d73618eaa8",
+      "profile_id": "carp",
+      "source_target_label": "パンコイ。",
+      "local_date": "2017-08-04",
+      "group_candidate": "mixed_feeders",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Use broad mixed-feeding profile; wild/stocked/domestic lineage remains separate.",
+        "Do not classify bait composition as the individual natural diet or merge Nigoi/bycatch into carp targets."
+      ]
+    },
+    {
+      "report_id": "2657907",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "b1866046b23e323603bb20f8df0e3cd645293f5b4d32d5cbac89c7cb81b5a6fc",
+      "profile_id": "carp",
+      "source_target_label": "パンコイ。",
+      "local_date": "2017-08-14",
+      "group_candidate": "mixed_feeders",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Use broad mixed-feeding profile; wild/stocked/domestic lineage remains separate.",
+        "Do not classify bait composition as the individual natural diet or merge Nigoi/bycatch into carp targets."
+      ]
+    },
+    {
+      "report_id": "2614675",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "9054fbc28759089075d109052752c9803921115f7a8c8bffb42cde53fadab1a7",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2017-06-26",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "0c3dcfe96e6bd143fc06602b7507349da7508ffdccdfa227da8583f5f0054a9d",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2609237",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "35bfa6a7fa6730601428a9a12a27451972e39bc1d46a8ab5d53154f669c4e4b5",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2017-06-23",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "1e480130c08559faf5c3c5eeade09f80477696fa6a5e61be20302f56d9269853",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2598358",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "5a52a4be492ab81e3d72d90b9767b4fcbafc598e4788a053d46ba7f532c058bf",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2017-06-12",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "c85b434d7a7edc4b06b6f9742ba57aea3b90eec7f5f6a2e371473d5521de75e8",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2595590",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "5a52a4be492ab81e3d72d90b9767b4fcbafc598e4788a053d46ba7f532c058bf",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2017-06-09",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "a2ba43243b20a6706715880543895464885d38d892337fc788f8272e6871fc35",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2648651",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "2fafa8f56dafff73344c42361965ea67bc5358c26dfee1ce16db010e470055fb",
+      "profile_id": "ayu",
+      "source_target_label": "友鮎",
+      "local_date": "2017-07-31",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "1b88f53314497290e4c306b345ea33117faecfe0cc9a0f4a8ed45d74e86eacb5",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2640950",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "824307c3e9677bbc33a78ccb029282a123ab6a8141bad402884685ce8eaeec44",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2017-07-22",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "92b3d1efde3acb57bf64021c9cd957b70f7ffac2b621005389b57a1019449cca",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2637819",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "b5ffede22c3457ef69aaaace57c036005cca6481c3ea9ac259b072e0ece4fdb2",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2017-07-20",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "7efbe7ece632f683ffc87a403732ab7a9790dd20f32412aa3ed1e9f40828ccb9",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2634715",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "b77ff3bbf377dea23fa30569ccd2fddd19ab3a6ac8a9ebf80bbe07946f928878",
+      "profile_id": "ayu",
+      "source_target_label": "鮎",
+      "local_date": "2017-07-18",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "2b5c7070d50688efba9b9bd48fe8d835afbacd203f7837f2cd892e99077c36b9",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2494260",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "e1506bcf50179e563a76aff09a1257b6ec9717caec7dd429f55f5affc5e4e2a7",
+      "profile_id": "wakasagi",
+      "source_target_label": "氷上ワカサギ",
+      "local_date": "2017-02-12",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "d50fe8908f8f85c9a94a8882437bff0596ce83125a5bed147a2acfdfae7b7d41",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2489720",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "ed623b460379c4a7ef4468c52a8f5ad4c01a05e180a8f8a98aef4205a60e801d",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2017-02-06",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "1bc3fd51cd29769fcff4c4cf1502c03533f87bbd045b65b030bbf879bb79195c",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2484939",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "ed623b460379c4a7ef4468c52a8f5ad4c01a05e180a8f8a98aef4205a60e801d",
+      "profile_id": "wakasagi",
+      "source_target_label": "氷上ワカサギ釣り",
+      "local_date": "2017-02-03",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "baca655ab65b82912b6f8c03055fba125df9d79f456ae27d9d56bcb1f28ff97c",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2807223",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "3c31e63aa352341805dd153ef92a180811ba4967c7987135660d947c2f819e65",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ氷上ドーム船",
+      "local_date": "2018-01-24",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "d77fd30b6d50ad165dbc3258456857b1428f984fe773b113acca318da6c4ebee",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2799379",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "2b1093eeae631461f6f4d99f861b0dab01762d6cdc2e23b517e4e3238b341c71",
+      "profile_id": "wakasagi",
+      "source_target_label": "氷上ワカサギ",
+      "local_date": "2018-01-17",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "baca655ab65b82912b6f8c03055fba125df9d79f456ae27d9d56bcb1f28ff97c",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2796891",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "dc9003701fbf1fdbecd47a83a7ed8a4699cf53b01f1ed76fa7b832ba34cd0ef6",
+      "profile_id": "wakasagi",
+      "source_target_label": "ボートワカサギ",
+      "local_date": "2018-01-15",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "5e98b99187aa5971a4dcc78adc5e9719b9e4d91b10116559c883ea149ad04f0a",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2794106",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "dc9003701fbf1fdbecd47a83a7ed8a4699cf53b01f1ed76fa7b832ba34cd0ef6",
+      "profile_id": "wakasagi",
+      "source_target_label": "ボートワカサギ",
+      "local_date": "2018-01-10",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "5e98b99187aa5971a4dcc78adc5e9719b9e4d91b10116559c883ea149ad04f0a",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2792822",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "bf7e866c64d35bb102d43279b36fac84a7dd6d592035ef50290d10290685e30d",
+      "profile_id": "wakasagi",
+      "source_target_label": "ドーム船 ワカサギ",
+      "local_date": "2018-01-07",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "773cfd81023eaef58185ed35be6ee60f67d887ade0805f96fdb285e577d5f0b6",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2580742",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "5d5e08bb8c3673ed69460c001962cc5d514db66ed13c0f3c8f8a17b4e3bd3914",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2017-05-25",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "e08db8ee0c1374914d71ec92cad1b3349b10620a3a4f77a80cecc01d263facf0",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2577617",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "5d5e08bb8c3673ed69460c001962cc5d514db66ed13c0f3c8f8a17b4e3bd3914",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2017-05-21",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "e08db8ee0c1374914d71ec92cad1b3349b10620a3a4f77a80cecc01d263facf0",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2576680",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "5d5e08bb8c3673ed69460c001962cc5d514db66ed13c0f3c8f8a17b4e3bd3914",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2017-05-20",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "e08db8ee0c1374914d71ec92cad1b3349b10620a3a4f77a80cecc01d263facf0",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2615473",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "9054fbc28759089075d109052752c9803921115f7a8c8bffb42cde53fadab1a7",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2017-06-29",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "457e917ecdc3f0dd4ffefd59554c0021bf496241916c817e8934566472872452",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2614769",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "9054fbc28759089075d109052752c9803921115f7a8c8bffb42cde53fadab1a7",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2017-06-28",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "bb56983e46b6289f2d7b6d2d395ba2f780c8f8ddc68a8f837eedd61be2aaf586",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2609619",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "35bfa6a7fa6730601428a9a12a27451972e39bc1d46a8ab5d53154f669c4e4b5",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2017-06-22",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "95bfe211dea704e5d24f4949ac2d2174fca2ebaa0477983ddc863d0242800ab8",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2599921",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "4759de137f964ad785a59db8b3ce4b7d3834068e2fe1553a441616afd91ec640",
+      "profile_id": "ayu",
+      "source_target_label": "鮎",
+      "local_date": "2017-06-14",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "6d42fb0a7cd4305d74c4e74d2024e3d758ceedd2d024d82363656928b2c3a3af",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2593508",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "0563d315a6645dd1ec1e28ac4b335671250d8199cb41b455b1aaebc03495cf7b",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2017-06-06",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "21ddf886b5805512b16caa7d7d24d99284b904b1b22ba81b09c4841633fa0f66",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2592860",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "0563d315a6645dd1ec1e28ac4b335671250d8199cb41b455b1aaebc03495cf7b",
+      "profile_id": "ayu",
+      "source_target_label": "鮎",
+      "local_date": "2017-06-05",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "3f0f5b6098d643f48f8ea332b8b66af06382d6b1659b869a79fd941cd0a643f0",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2482630",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "3702e55edf4a09fb190d321e340d89c933d7cdb78907fd0b36ff86376ef5032b",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2017-01-31",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "b876db9dc58c013349d18cf7be321b3e7bd43b4a1563a71bee353983c674fde0",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2477274",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "3702e55edf4a09fb190d321e340d89c933d7cdb78907fd0b36ff86376ef5032b",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2017-01-24",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "71151b0b0c7229b3e63c5909fac02edeb533bd036967ebdc321a9631aa7fbebd",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2469915",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "4eb501b26e4278bd9c0caa8c96bbb2821a3af3704914078920ad964a558fbcfd",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ釣り",
+      "local_date": "2017-01-11",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "08e729aa71db0a2c0b5114ea26261fddca7b27c29f86a20ad272c885671da65c",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2521837",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "dad21a4bc4eb87c63378598fed6e75abf1bb61cb287e4c43bba99d43ca35c6bf",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2017-03-22",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "1bc3fd51cd29769fcff4c4cf1502c03533f87bbd045b65b030bbf879bb79195c",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2691500",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "ca7042ae8180e7b9a7ba6551375915ad94741907d4ea8437f14c06c15363c275",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2017-09-20",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "32dd325ab000cdfc06eae8074352ef091e4dfcceaa3e205788f7d091bab4d123",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "2718148",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "f35260e558ad4d0918051937767dd0dba5b5c67da9c13eb7364ac566be612ca8",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2017-10-18",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "1bc3fd51cd29769fcff4c4cf1502c03533f87bbd045b65b030bbf879bb79195c",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "5024910",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "5d5bcc82f909545945618ea5c665d360ab904b67ed442c9ca828b8b11b38a3e1",
+      "profile_id": "ayu",
+      "source_target_label": "鮎釣り",
+      "local_date": "2025-07-07",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "869802b09efc56767da032d02a59c94e0532ffc223ea3474f62c90967eebc1da",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "2712068",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "3224c91254faee8122623aa8ea79e7e9be561892dcaa52294a45557babde37d0",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2017-10-09",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "457e917ecdc3f0dd4ffefd59554c0021bf496241916c817e8934566472872452",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4943991",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "75686ceeef86a9e175b0c9e2814e0d06bc985e4103297e05a50b1dfd7ee4b30e",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2025-03-13",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "b876db9dc58c013349d18cf7be321b3e7bd43b4a1563a71bee353983c674fde0",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "4898063",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "8432d5b639b035fe97d86ce24557a29b62fc333a7f0c40a5da9395af0d293c0f",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2024-12-31",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "5331148",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "2f8838b4ff9120f0da3dfacba9e9d03221b64e42466c620da13d9c1d5475ee83",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2026-10-08",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "5322479",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "218f108abbb755e993165c3182f8eaf03e23b5e56d7dc8a0eec97c5e7fe18e12",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2026-09-25",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "ac32609138b63e0d943984d30451d8d703dac2352808862e48d20ef5bb007d58",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4144396",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "a3e7f5868e2162f745da8f2b0c7454327c2d3490dedc0dc73686cf8caa28906d",
+      "profile_id": "ayu",
+      "source_target_label": "鮎",
+      "local_date": "2022-06-05",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "a2ba43243b20a6706715880543895464885d38d892337fc788f8272e6871fc35",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "3343439",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "4469d568e2475b37bbc9bf5741ea143d9b2d1be6750a6833c1e797c97c54f25f",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2019-09-18",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "3de9cfc3645e728fda9564986327d1f06f4b9a15288a8f64a395ac191bd9ed79",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4191670",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "96979b8b95b2b6d656e73495ba63c9bd1119d924cb88d5b785f0c8b3a4ae1912",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣",
+      "local_date": "2022-07-26",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "f4d8b405e27894fd36788044d0a7cc03d25cd424afef25c0a88aa640bc44a194",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "5055292",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "9d98ac511d1f9d17068e77056ecd1f15d750ff9c9b6dd448be30384961c5a513",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2025-08-20",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "e7cb8985ec914484d29ac5f8cb4928b7b4ebf971cb295f8c976b4f0e4f02afd8",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4788221",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "976b19d114c2803357350865ef88a26237ab76d0e222a4905ba5025e9a5dd429",
+      "profile_id": "ayu",
+      "source_target_label": "鮎友釣り",
+      "local_date": "2024-08-07",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "438485307e604491a81a1e8e2d00887b933f53b762561a7fdf27536fb9eecc3a",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": true,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "3895777",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "520c48d93d68e0a7542ea5b87435520f90cbf04da0f25f6168831dfd170fbcb5",
+      "profile_id": "ayu",
+      "source_target_label": "アユ",
+      "local_date": "2021-08-04",
+      "group_candidate": "herbivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a river; reviewed summer/autumn angling context.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "564e8a0710c1086ad9bb3a5eb35c184015923770c90980bd167fdaca45d7f9f9",
+      "post_river_recruitment_feeding_profile_applicable": true,
+      "explicit_tomozuri_in_source_target_label": false,
+      "capture_mechanism_requires_method_stratum": true,
+      "constraints": [
+        "Do not infer bait ingestion, exclusive territorial ownership or measured appetite from capture.",
+        "Generic Ayu label is not enough to infer every report method; use independently reviewed gear/narrative method.",
+        "Preserve live-decoy, inclusive-score/inventory and natural-capture distinctions."
+      ]
+    },
+    {
+      "report_id": "4354084",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "5a86f2c635dd9f0112b3bddc8b3bfa105a73a38f8435c71f87069355cf90d279",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2023-02-14",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "e79b467d57f84aebfcaeae8d2b6eedcdc76932aae32d516b1e3dbea33270f47e",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "4260762",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "bb5052bae8d5ff1b8bed40ecb4ae438526981fb433a1702753fe555f42694fc5",
+      "profile_id": "wakasagi",
+      "source_target_label": "ワカサギ",
+      "local_date": "2022-10-22",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "1565b77d37aaca96ddd145aa68f87b56e11b5a7a03b22b694332e217e254e605",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "5135454",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "553953e1455705f6df48ba3c58a6a5c8f92cb5c6ef3bf90acfe771a8cdcc1016",
+      "profile_id": "wakasagi",
+      "source_target_label": "ドーム船ワカサギ",
+      "local_date": "2025-12-06",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "habitat_evidence": "Source location field explicitly names a lake.",
+      "source_location_locator": "釣り場など",
+      "source_location_fingerprint": "1bc3fd51cd29769fcff4c4cf1502c03533f87bbd045b65b030bbf879bb79195c",
+      "constraints": [
+        "Typical inland-lake zooplankton profile; retain seasonal prey variation and baited angling method."
+      ]
+    },
+    {
+      "report_id": "3945278",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "9f40ce0cd0f6e35619272d2193cc881c2e9430a29f481f12a104175a0b611b28",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2021-10-06",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "2984762",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "e508a43985c0fc4deb14f765cb767c9c5ba0ab73b4cf7b7babd53b465ec1f9ee",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2018-08-21",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "3439693",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "86a7f4cc53ddb5c15896085fa1b51681ca40a65aafbe70dc8994879122cb1f33",
+      "profile_id": "herabuna",
+      "source_target_label": "ヘラブナ",
+      "local_date": "2020-01-06",
+      "group_candidate": "planktivores",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Herabuna cultivar label supports a typical plankton guild; individual hybrid status unknown is not automatic exclusion.",
+        "Managed/open water, stocking and supplemental feeding remain source-specific context; do not infer venue status from lake suffix alone.",
+        "Do not force exclusively phytoplankton diet or transfer managed-pond catch rates to wild lakes without validation."
+      ]
+    },
+    {
+      "report_id": "2894774",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "48ee16610aa741e906ca8c269cb9425bbfdee6fa0522549104044bb4349c7db0",
+      "profile_id": "carp",
+      "source_target_label": "パンコイ。",
+      "local_date": "2018-05-19",
+      "group_candidate": "mixed_feeders",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Use broad mixed-feeding profile; wild/stocked/domestic lineage remains separate.",
+        "Do not classify bait composition as the individual natural diet or merge Nigoi/bycatch into carp targets."
+      ]
+    },
+    {
+      "report_id": "5074482",
+      "source_id": "casting_staff_reports",
+      "source_asset_sha256": "1ab2e8f9017268156b01449d98095d21fff9bf68139f04182a6a74f012594474",
+      "profile_id": "carp",
+      "source_target_label": "コイ",
+      "local_date": "2025-09-16",
+      "group_candidate": "mixed_feeders",
+      "typical_guild_profile_applicable_without_individual_stomach_sample": true,
+      "exact_genetic_identity_verified": false,
+      "individual_diet_observed": false,
+      "quota_added": 0,
+      "constraints": [
+        "Use broad mixed-feeding profile; wild/stocked/domestic lineage remains separate.",
+        "Do not classify bait composition as the individual natural diet or merge Nigoi/bycatch into carp targets."
+      ]
+    }
+  ],
+  "network_download_attempts": 10,
+  "pinned_evidence_assets": 9,
+  "model_calls": 0,
+  "quota_added": 0,
+  "verified_sessions_created": 0
+}

@@ -1,0 +1,4134 @@
+{
+  "format": "fishtactix.himemasu-monthly-source-snapshot/v1",
+  "plan_sha256": "568feccb4a816771f6cfd20dbf30e6bbb5a33d1ec141634ba1ac290593bec355",
+  "pages": [
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "522985f67dc679bd804caf40cd1309205300f83f9dd8fe7bafbd73d5937ad8a2",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "f5e975a28646d077ef6f350325d690b8c751a9468a5d263cc2abccc913cd1c89",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "5df6d3735cf65cc341494d92478626ad17d2aaaca033c5d2001ac1f0c4e2fc6c",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "8bc47e5fdfa58ad775683a3a22b814c515cb87ad7f6775e680e673c8afcce2c1",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "0131f277bfce08b2c89a3f4e46e169cb4940786606a1acd3dd06bf6ca9d85a78",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "9647fa0bc1beda3747019d65bdd2838eb4690f547b8e083e9ce41643e44b9ce3",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "c47e8979002233d59d908a011e3d5d36b7d9b680c698b657e57281b3346bfc42",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "a63b984b3ec23b4bbbffa34cfc50f6138e823370f5d44de7ed6153dec673e121",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "f1253f4167d4ce87d772beace286c4873e4beb3045c09c160736c6087f1babd3",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-10-page0001.html",
+      "bytes": 58259,
+      "sha256": "4116c65e129c794ae655a389b3a8f509b875b02145ccae30376acbad499113fc",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-10",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "9e72ddd9e68001e135ed533791d3ca82bd446777d4d73c8490928f2d66edcb65",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2010-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "ad6e0b69d38b821afcb3d7ccdc78a750068d9df5911531a27988c7fd52a4a5e9",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2010-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "13707382e2dbf6677724881f40c4a9c98769f8cbd7117c652e0446bc0e8f640b",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "8dfed793a1d89e9c4238951b1addd8f836493893e83c65a37ab7517e1685b2fb",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "9412d53c142046e5f6cef9b4d012ff9eba9468f74cef7290e1bf06fd81b1d84c",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "435be6dee04e9d62f33166613e5a7da8edb108e113ae895b7ba5b3c30acec6b0",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "e70b0b2c21d4fb6471ac850e47e3553a2a2d7f5f83c9561e5c221f213dd677f9",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "a926d9aadbbd1147f5ff712decd9d28de67c29cca6b6269ad734812368c91e8d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "7c02d43f817a1b6a5c85b3beaad6ec0c3787421ccf42cdd282f4e23a795915a0",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "1c9c48788154fe56661cca0524dfca8019946e7b3de31c1a61a55c0cf8b8c8bf",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "0fb031b3e7181aa6c4e793533889b60c02270a2fc8d8356b738b52af8e8aaecc",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-10-page0001.html",
+      "bytes": 58259,
+      "sha256": "073cf29dd158c1e5608a6b1d076e2af0477c65d210e98c72e5b772c7c37ee769",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-10",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "4e995aaad85a931df68eeb79105d0c74997ac4a15dc646e2ff38f10ac528bce3",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2011-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "52133e00b7c4831d9a217fcd1f6c44a7373a1848657d672b97d7781a97848c84",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2011-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "20b0caa4652da0dc6264ea418a31dbc25ac73ea0cf68105dc86bab37f44008be",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "f1657d22e85a832eafc499cc1da50c5e492901c380b74dce8a5a0ab25abce18e",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "6d9ea2d9243981fc0181d48b24b6312ab457816dc69d0081810c9dadf295be21",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "748ceedbda5769fa473583bdce76d86b98640bcbee36e7487218c7600da848df",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "2429c2726b332941e9764d1572014611de4497f859daff163833a97be1ee045d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "9100f3b81db0cc30682c16af8df4cd2ae67da71e778a4ca88c30bc23f76e83ca",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "48c32a54b71e5e2cdffc0cc733628a3f1ae1aaf4ba090d9e52014eee49d54bfb",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "7cc3d4e5390672188d37ecc19cf1f7981fd4ffb0d040d527e4f1408d7cebb24f",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "41a0090143cabc3e41ec4e8ad2382a8f0a2e7e8b253d86c26a6ea4625c138004",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-10-page0001.html",
+      "bytes": 58259,
+      "sha256": "3ffc87a37d68b6ccd03c9aa46db635efe71b2c121130f3aed1031ba3238b18f5",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-10",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "78d1d19074a613366c1d0b26ee0d7eb28c31179a9bc5f9e97e4985edb506a935",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2012-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "5ddf279451c4c282bad62ed82aa042bce9ad1c5e199b040ce5af6fef71f75bd3",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2012-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "df6ad2b0983d916e36a82ae5a58ba71229b737e6da3771a7a4268a05dfc33195",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "8058523ebf61b0b3403bb194f8063c88332934d996a00490e20668b90d474984",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "0fe4c10113dfbdcaf5434b2f5dec3d6ecee3fad7e56e8ecc6d4db9ff9f18c3e3",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "15d345fc24ba15bf4c7c38c3011dd5b0b03b2a1378bda530a8ee7520db2d3a20",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "91abe5e00b9a2b74412a50e9308120fa2d674ed2e3d509cce7d479c4004f3a2d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "af0dcea5c6a15c1704f0e216d41b320faa696c49e537f27bdfd95db8783dc888",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "b5d07584f5cf708dd5f32ca7f7f13d8e48fbdeb97128fe33329f9166b29d71b4",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "916bc408be2ea4edfa5ff3fe2c2ce3e252c572434cd647f8bda813e15de701a5",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "32b32bd4eef439a3f7f7d80a0ad8fef7f047518254517169e6810d1f0225b7b2",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-10-page0001.html",
+      "bytes": 58259,
+      "sha256": "0cf56c42ee9ed5af7e28e62e533874821fbdc51f9db62fc81a1c2ef22433b491",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-10",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "19bf2b00d7f241e037bfb56c96f87aecf9407d96bca4b0493be73ef0c5e6ae2a",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2013-12-page0001.html",
+      "bytes": 58260,
+      "sha256": "4f72785d16af7fc2552234d209ba47b961c6b1e7a679a9ab6a068147a581fcbe",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2013-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "57d0404691f8f7bb4bc4b2123d15b3860d0a6a0c0ca37d99ea4d18a53d36b8cb",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "81bcea065db70d88cc486206115d8a52d87c54577805be5af99f97975b5ad3f4",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "fda123178cb7957f28e31fe8699a9317255b2596b066e43de7e90b36d937c449",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "2e7455bdc03834ebdbe6e519460eb23ea160713a783999aa884a4244c578c101",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "9cfa9d72b66539ed423680453c29fe691f1415fe20005493cbcd72acd865f663",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "3dcda065d68217816fb4bfcf68cdc46810599897e3d9afff625e7731f3d23006",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "0e25410f80d835e2ee2a41f903478e12db28a284d027a8d1357376cd0ec29044",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "a0edcc60ceeed179567fb712014a5e4590f2969b70614fdb99396697e2d65a00",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "fdb33e860ea6e58349e6a59b166b2cc2575021e7f7fabf07421ab99479a460ef",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-10-page0001.html",
+      "bytes": 58259,
+      "sha256": "a6bfa1ae622322942b5770e278f0ae1857603863848457f2dc0d8fe9c5dad882",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-10",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "e9d472ea9db6b435c1fb988bf0de0466e006c6968eb5e1534827109a8d83d422",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2014-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "3bb16c7ea471e3565015ebe3311b56090f59c38d2238170fbaf7d2531350dc7f",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2014-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "bdb203694454d577a816fd83cefe2a637854632e0f74e7d2af090b843915db1c",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "f48587d4555565ebf708883753a67a64dc6b8366595b27b72fbc22e1ec61406a",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "e71dea6fc65eef3e9c237ec7a3a481b407fd4be52885fdcbbd9c0baf438c62f8",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "9bbfb7af53dc6b44178b5ccfd39cbbadae5000628c177bc8ec10016fcdebb438",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "90b2e77123a0d50b9e0947d7a2b72a44a964005c24507bee1bd0f63bd329c1b8",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "244b38d41478154d740a12545effb07578b06563f0fae5f6af292bde9806cb36",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "ae4a07248ae266504b24ea3f9c28e4e52e484c4657a3237d6d06907491d78e6f",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "c3ab98d37205dd09d57241d7483dbcb766e62a8d9703b2d13b4821daf33cd149",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "fa2ff5f6cd72fba9e70e97ba6e724a4a3f98bbecf69d1010edd7a4311eb745ad",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-10-page0001.html",
+      "bytes": 58259,
+      "sha256": "b2d882b2bc95ea91cd38aeb1eb0dd210bdb585aade8ddea4c1433cc5bd86e425",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-10",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "cf6887125f023571dc67ec69905856405d571cb2e08ad2174a96ebd608c2bc30",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2015-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "9ef547cac4ace4733a8f374cb271b308830f19c210a02b3fe7fabcf3c45826f5",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2015-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "6714e1605cbdb189fdabd82b639362700001fe3bbf7e0ed3e9ab5b573f2fce87",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "ed65d9e85dc3e2dc8ba32d75376efe37bea560a9303a0192a6b0d02b4384779f",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "c3b461a39e241d0271eb50b3cf5bcadc1125547fadc8a4ae6785732a5418d9ab",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "97cae5fcd9c21183958f233aa279abc2d4246ccf3c18984b2459f716d089075a",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "2dcefccd8150bb848d1e3c893881dccf0d60cc922abb23e18f675eb93d24f560",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "784daa358ffcf9106b3b61857fb8a862b1b5269bb019ddfd8ca7e35012dd2e46",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "db873071ddf095a84727d78c6797d4377349fdad0cd75a2e36114c3581bd2c6e",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "9436559a65c24f0f6df68e15a242f62c85805d5380dc5b730e58523910cc16e4",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "8023e86b38fef39c4270e720b90689952002c147376412609a066ae24d68903f",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-10-page0001.html",
+      "bytes": 89154,
+      "sha256": "609b96d8823ebee85949ddcc4bbab27fce483f91be3bd04fad62dd8c74167cc5",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-10",
+        "source_report_count": 5,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "c8014dee6a5895ab7cf861bab2172a1b16492c5046f958054695ca58d07f6d8d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2016-12-page0001.html",
+      "bytes": 64511,
+      "sha256": "d0a44c304d5fbf66418e9f060b447f02ed48cc8fce182033f61fe0545bba1d6b",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2016-12",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-01-page0001.html",
+      "bytes": 65373,
+      "sha256": "8d273bb3816345411b981a1c9783206954dbae16fec934f567906f0e01ac6458",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-01",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "339602f08ee2ab31f51825a8e1d9eae5eb869b67417206a77a7c4801add95df5",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "9d2a5761951c79f975d9115800f1c7f44675b32635e4477850811bc4036eaf1e",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-04-page0001.html",
+      "bytes": 87469,
+      "sha256": "c486c327de881d800c56c6445f340076aa10a23ed7578d4d515e1cf43a796f1e",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-04",
+        "source_report_count": 5,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-05-page0001.html",
+      "bytes": 64601,
+      "sha256": "0bcb958d9e0f86a39bd739673584b3b8b1b874e986e16a6adb37049c27136412",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-05",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-06-page0001.html",
+      "bytes": 63220,
+      "sha256": "804ec9d2670e4096b8324cc81005dd7ebd55562338471d4718c218a9b608ae62",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-06",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "5cd80e9ebff3b05f9248620963432e579fa158086a522d5e5003859598591380",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "d8c8c2571ea43c6faf94320c8470c160224d5bac20b27db276b7a6f378a36ea2",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "661369ff39e654810662d5aae339d687bd1bb03ac1d03570448b34a52d893d31",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-10-page0001.html",
+      "bytes": 104107,
+      "sha256": "c1f87ff37acfffc1605df0b469c33bffe8d1a615005b391436579efe81195fe3",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-10",
+        "source_report_count": 8,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "94ecbf33a78173dd0c1f19a75fdf645a226bae8f73d2cb819985932403c3b035",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2017-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "96251c1b213691a6a810615116c840597b10cc7a6e93325f0dbd2a6932cbac89",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2017-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-01-page0001.html",
+      "bytes": 64673,
+      "sha256": "04ff81136d984fa19c39e9afe4e51e0d0fe147ce84ed7b3cf06504c8e6149490",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-01",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "aea2528db2c94086a55c3e13353404e594525f49e7d729d2ef836c5b54f4c57e",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "affce07c1edd533419533cf525267d84809d47d32685fd5abb75ee3cd73015e8",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "d2eebc60648e3b5f33bb1f74f35c29a1fbe4dbf4132bce3d133f7af8091ff680",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "b30cf83382332f5d0368843e0f7ba628d65770bf2d80eaccb08345685e0af753",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "f55248d5ff644959c8b4203dc2e747b0a6a2afb40897da35524284d50e2b510f",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "f7f1eb048f02339ddf714696ae6a1479a6105b554f267de5d26a3f0e09eec62d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "3ba836a3d241a6eb3cbbfd9fc23f1ec05ca7095e92a8fb961540debc972019eb",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "d3e9e47b15c8333625a6cb705a49317d7d5a4d1217852404a2c7cf1cd6162d40",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-10-page0001.html",
+      "bytes": 72258,
+      "sha256": "c5ba662cbdb4a84cddfdce11ca74de0788abe9e337af9c4b691e5ad79781d53a",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-10",
+        "source_report_count": 2,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "bd7d0e24d152248ea3299b836f66f0967715b9d98467e6a2489d7324611f126f",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2018-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "ccbda80be24cfc762beda282d350244c2bc6806eb987ed62b6257a5dd9608802",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2018-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "5233cb1e74b7e6bb28fa11ff66d610039064c68db715860892c34351c66f1b06",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "c1e37284d6ab56d1d9782de3c88be936ac98e2450dadd63856e3d8c7f76b7c44",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "e8e9c4eba837141fdd863060d2c63eee2951fcefc50ea2273edee7e7062b0f99",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "268d1f62d819f98c2c0105aa6a04eeb9957d16560aa58d0644ae80c736addf6e",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "ae68ff661e44c1011f4d721ebff191a26320aaf72910f87d49e315a6cbfab47d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-06-page0001.html",
+      "bytes": 70956,
+      "sha256": "fa340ad83c0ebe1d98156ef0abb625c346659a9e77ee9489ba7dfee0aa60fa18",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-06",
+        "source_report_count": 2,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "046917d86f4efac9b5d3e6a2102a9b723ad10483f1a099547ffa6470095b2d98",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-08-page0001.html",
+      "bytes": 66495,
+      "sha256": "6c38d1edbc2497ef089a74e35de14a5c3d3a95070cac0b40ea8576ce816ecc2e",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-08",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "a0bbc54793ab736b7ae90a329a96d109d02e997afe9927d0da0a7f394f45a57d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-10-page0001.html",
+      "bytes": 86569,
+      "sha256": "b0d739a05d47de983c761282028d2947a58a0c1490ccc878d736ff6aab7fb324",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-10",
+        "source_report_count": 4,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "328d7c87965e2c3381568fa635f922429e044f05dc746d4c4b8a7b0fbbf6f772",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2019-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "7bb28c5155bd65fb433f84218ef1c9c7318bd8adc87130c0deedb0854adea1fb",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2019-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "800afb81e8f26aac3b66d4ccf591e58decfeddf4f3afd9aff7d0a35589375225",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "8e9dfbec184448fd662f95650a7a6a12fd320c8b87b28f808f41965a79345ce4",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "3b85c9f69514e0e6b7e26902b59f004b0a0454eca093eb71dbf103a7b64140ca",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "0cce20dd327d07fd30778f070a71f2c3620f30a85384175c5c4a73f56ef20125",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "4d26aaadff4017adf03dc21b4a9421a835c2d897c4a0d34f66951854b99a15e6",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "48e3a22e2006f99bc9c9d8c736c49f063efe1a0db8158660f9ae2dc50c223073",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "dc0b4a76ea3ee10397384327542f2ca54e810114dde359c0cbb1bc1b07e16268",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "a81a5935275d2f6d84fe80d3f697d9c89022c3e00ac146a1836e3be1cca03304",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "0b6074b7e2d3a5df4e4fd8d05cdb11eb631d0c0197d6dd6576a9c2ce9fd65828",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-10-page0001.html",
+      "bytes": 64455,
+      "sha256": "6bd73bcbe99943af3c23c17a0f4659fd9afa70f577cbb9fb99753322b81a1960",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-10",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "e0cad564ab597af1268f2c884ca3ac3c5aaeee6c677e78ba1062baf8da54d234",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2020-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "2cebb0fc6d9fd0fb9b3d04d90be1ea2419db5f414970d1c6f089688b0188e3b7",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2020-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "002143e0928668dfecdb91dedd20396ebfb78bd1cffbae21f14d49efb5c5fa30",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "499f5e49d43b2db63127e6cee79b1cbe34a3a1ce0f4d96c7be53b42f8df00b92",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "5cab4940cb872aa13fc3e194359e2c6ee49235e634b094a6249d3817a7302071",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "9688e9b61d0f231870f7f29ec0d2b4bad0d35f6964b06796f014bfedc2e44e95",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-05-page0001.html",
+      "bytes": 65309,
+      "sha256": "81800c0b2b691baa05b804434ad7dca6d1c9ce7cbf4a29ce4c8b78a095eeb412",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-05",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-06-page0001.html",
+      "bytes": 71817,
+      "sha256": "65741d969a5989a13eb0cbbd0f933e528123ef844b1447a41c8abf5bd2d18487",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-06",
+        "source_report_count": 2,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "e1a1b2de9d300df95a6d9e1d4bb259c2e2c3637f08ee8d8dad45b919afec8a85",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "c4b23a6ada3185b0fd4d28f08c443eec9281691b4ebaca76401668f41e4dca87",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "716f80d7c89e55925edf7ff281ddb16b8a81b76f51ff6b4a91d9c2528f7b8f0d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-10-page0001.html",
+      "bytes": 73248,
+      "sha256": "d53fc89a25aa2d5ef30c98f00559d8f4d79c6efa15539dc325365b473aba8943",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-10",
+        "source_report_count": 2,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "946d6657117fc1a8f4f32d692353af310ed149ec264a9d3bac87cd33694bb649",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2021-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "b767dcb83a59ac02e79ff90737e4b6a248bee7c95578ac0b391951727325bffe",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2021-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-01-page0001.html",
+      "bytes": 63500,
+      "sha256": "71a38e642071bce2fb9e24d0d44587428d572cea29dc9238c44344112cd2572d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-01",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "8117fc078efe835822c5b3bb0caef0f3559ca71c208b3484ea0c2f14349e9f8a",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "9f69590a8967cb6838b67991cd431cd68f99b21cc09c471596a032c134595189",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "554d85d3ecb8a55c25745ba5c5aba2407055f1a43a28d4322adcc3a74d09f449",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "e8a0755b41fc4112a5d21272361b2b0233e863dbcd8fa07ad43da4ce2735ea00",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "1846ea588f3d9837d4562cc6e83a396dec67aa19cc4d8a9add40f868afbfd48a",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "0288eca1bd2ed19cf34254282e8998f5f4905519aa8dc96b2f9de4c1827aa790",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "ce3db53d7571891e3989873fd7f61d2bac8f629b75c76063d04f48ab1766f076",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "291c4c5755ba1056c5f63cd6e6d8fdc7657d512579f5fd80b43d76a21751c6cb",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-10-page0001.html",
+      "bytes": 80895,
+      "sha256": "1b5329925ee17f77c3b0656ebccb40c1b19298a88e3a73b16f3d1b94e8ffa7c2",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-10",
+        "source_report_count": 3,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-11-page0001.html",
+      "bytes": 73204,
+      "sha256": "e8420e679f660387fbb2db49330fa4fd95b9c79afe121d77f0bf3e9c6f1e93c1",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-11",
+        "source_report_count": 2,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2022-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "ad266a3e7395b9a06f1fc07f4389c9be4b1cf34531156efd5d729e09be105f30",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2022-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "81d141248a9d6d70ab101c1c1be1a6e76edc8d4e36b6be4b08f1f52de63df840",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "e27ef252af7e51859678e978b47348b5fa797f27dc2632c7c6a3ebc109c0314d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "a4aabeaeff528655129ee05ee99faf917d829fb396160a9f1fb716a52eaa82c1",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "932f50049b27b64268f1990221e268227f76dcbf124e86d918f977f3fea29ac6",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "4656620fe0427a2ce3f5542efb66e3a48bbf79f28e2da0d2342f99b58bed79a7",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "88348def18f493f5c03d771d3a5e7fe185eeb754c3c641ae7a4b0a39b9cc47f3",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "ad7528a221958c304f6fd60136c0bbbd328d52eefac1cde572172299e2cb8e7d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "7f442ea419324942845df700110db3ac5c843975eadafdea36557d044d672c92",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-09-page0001.html",
+      "bytes": 58259,
+      "sha256": "011be87504fc4ba3a225282fcd29c0fc97f00fe12bff3e3a06b3989727469f3a",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-09",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-10-page0001.html",
+      "bytes": 66894,
+      "sha256": "bbc58311201835cb76f00f2d5508c33a2245ff3d59df7b94d623d653f50e805c",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-10",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "4bf2665a485adefdff9f958dbcb1c2db2f9d24a5a10f21cc1c3c01d16c727d76",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2023-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "2c4f5b6673bd169cc985c572265a798353b7e8558e5d4be659be18a6ad397fa7",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2023-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "f627a6d614aaa79e6c80b07e4ec9cb52815f6f823a66c892464bdcaca37ef68e",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "e97dce0e603250a548dfcc32bf6cbb734c3ed2eac50434a7521db9df1d8175fc",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "b964f0323dda29689746ad0bc918711bb6e474ab7beaf59f78c41a25609ba0e8",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-04-page0001.html",
+      "bytes": 65498,
+      "sha256": "9194130ce4c3b7621df3b089936a6c7428f3ee1baa1237311b0eb669f3dbea5c",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-04",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "4cdf88904d5f95aad9eddd15ad93159f7e7e40837e23864279778fd4d5d63556",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "28b5e3e1a6aab9e1e9853f563ef1c1cdfd4654b38b3fecc69ddf6a5ea45e336b",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "f4b111051dbb770df2b413edc47ee54aecd4292c6d72c7baa456b204889f36b1",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "b9131970fa8ca18ba8b1a8b65de1d2f04aa2a5cdf36f3e1728caea8604af4e20",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-09-page0001.html",
+      "bytes": 66577,
+      "sha256": "caf202e105caacbff51b5d762e82de6222a964b29ec852796ae48e306042e43d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-09",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=10",
+      "bytes": 90366,
+      "sha256": "5b44770db7348451d9d61faf00e760744eeb63f3f5374e9b15c2d5251a0c2bc4",
+      "path": "research-data/japan-himemasu-monthly-20261130/2024-10-page1.html",
+      "reused": true,
+      "inspection": {
+        "requested_month": "2024-10",
+        "source_report_count": 3,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "0e2f00a3bff82a1249473344afd4fa0e0467570bc05250239659a12882cba6fa",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2024-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "f183f9126a566e535def49dc8ec8956884c75d776e84857f5d47959c0d74477b",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2024-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "83e0b712357557e6632bb17901b49b50fa26dd8865c3c0b633d1018bd0775423",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-02-page0001.html",
+      "bytes": 58259,
+      "sha256": "4eac9a3ed26d4359b51212cba1a26560be271df961304fecf6668f71dc1d73de",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-02",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "5214be63263bcc8a757d8e62fc67106820cf6d46a28c0b0f62cd7a949b2ad3a6",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "bf0b55a7d02fc2c580d598ffe03f9d4d02cd39f2c053c42b3048656a8d229b8c",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-05-page0001.html",
+      "bytes": 66267,
+      "sha256": "3b2336cdde89ff8fe259731ffbfdfb8646817add057e636b3781829c4af3425d",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-05",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=06",
+      "bytes": 58259,
+      "sha256": "a267fd9d7566a283f83a01f0eea7f2120ce3582010f64b43e142ffc7d991ba05",
+      "path": "research-data/japan-himemasu-monthly-20261130/2025-06-page1.html",
+      "reused": true,
+      "inspection": {
+        "requested_month": "2025-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-07-page0001.html",
+      "bytes": 58259,
+      "sha256": "6bd2dcbf550568a6c55580af5df17dec7aee25affadd13146813048f42b6a5bc",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-07",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-08-page0001.html",
+      "bytes": 58259,
+      "sha256": "250d8e6ef8ccc5819f4d7a4a6bc8b46072cc93e9028af5e5aedabedfd2fa161c",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-08",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-09-page0001.html",
+      "bytes": 80733,
+      "sha256": "09940ce26cb5fcf753ffffc70be05aef0d84b440dec89a63140f86be2bbb4c63",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-09",
+        "source_report_count": 2,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-10-page0001.html",
+      "bytes": 75148,
+      "sha256": "a74666ca3f37e237a852f27bd8dfddcc50726166e76b5e317bea869b040c3890",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-10",
+        "source_report_count": 2,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-11-page0001.html",
+      "bytes": 67184,
+      "sha256": "4a05aeca962aeb89ada18ff5175ccc3fe0cf45de318ebfa14c09f2c96013cf76",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-11",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=12",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2025-12-page0001.html",
+      "bytes": 58259,
+      "sha256": "a47e5687a31f88a9f7ab5db9dd0598810157ba1b524df947466dbf7243980bdc",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2025-12",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=12&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=01",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-01-page0001.html",
+      "bytes": 58259,
+      "sha256": "2409e96381551a4e799a2a1bcadbe0c36613e381cfc88d92c31e2c6a35497e88",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-01",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=01&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=02",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-02-page0001.html",
+      "bytes": 64133,
+      "sha256": "814a9dc761c49b4ed78078d5f257088b693260e073858cb6af43992418946482",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-02",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=02&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=03",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-03-page0001.html",
+      "bytes": 58259,
+      "sha256": "6409fbea135ae43a1eaf66d2c04232aa47aab6dde016e95f3cfc10cb9692a6d2",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-03",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=03&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=04",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-04-page0001.html",
+      "bytes": 58259,
+      "sha256": "cfa8616fc6c44d5fbb3db0f07758f7c141277554b64271c63b66a9f032d18522",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-04",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=04&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=05",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-05-page0001.html",
+      "bytes": 58259,
+      "sha256": "3caf19db223c87b5e372183a42a01fe7189b8ff3b24d04302b17a93b41774cd5",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-05",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=05&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=06",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-06-page0001.html",
+      "bytes": 58259,
+      "sha256": "e518ffa62a292cfba2a161f27f10cd671cf426b200c82d3438c9130a63573d52",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-06",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=06&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=07",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-07-page0001.html",
+      "bytes": 66544,
+      "sha256": "1df6ee2c198def2c1123af8425224a6d18454f4c7db1c8e490d6953edc4da5a5",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-07",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=07&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=08",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-08-page0001.html",
+      "bytes": 67172,
+      "sha256": "69d04ced42333b01a724bc39535d0461abd6311eb9a5848040f480d417545fa5",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-08",
+        "source_report_count": 1,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=08&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=09",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-09-page0001.html",
+      "bytes": 78283,
+      "sha256": "408439e53b3d57ad256c6db76e977fc4967c67f05882286efd950ad6638f1829",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-09",
+        "source_report_count": 2,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=09&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=10",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-10-page0001.html",
+      "bytes": 81813,
+      "sha256": "09e5bdaa5e635a6b39b2bf7d3621c6aea2525c8f3ad160606609da9ad5d12dfd",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-10",
+        "source_report_count": 3,
+        "source_dates_match_month": true,
+        "confirmed_empty": false,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=10&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "1"
+        ]
+      }
+    },
+    {
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=11",
+      "path": "research-data/japan-himemasu-full-monthly-20261130/raw/2026-11-page0001.html",
+      "bytes": 58259,
+      "sha256": "aeea0f03562320cf8280ef566a40cc688a263661cd10a077152071ca44521832",
+      "reused": false,
+      "inspection": {
+        "requested_month": "2026-11",
+        "source_report_count": 0,
+        "source_dates_match_month": false,
+        "confirmed_empty": true,
+        "published_next_url": null,
+        "rendered_next_href_checked": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=11&page=2",
+        "terminal_page_per_provider_marker": true,
+        "pagination_preserves_month": true,
+        "last_pages_source_marker": [
+          "0"
+        ]
+      }
+    }
+  ],
+  "report_ids": [
+    "2373262",
+    "2373704",
+    "2373739",
+    "2373824",
+    "2381560",
+    "2445672",
+    "2479100",
+    "2536579",
+    "2542943",
+    "2542945",
+    "2547253",
+    "2548674",
+    "2554946",
+    "2600662",
+    "2705399",
+    "2705570",
+    "2706636",
+    "2707542",
+    "2715623",
+    "2715739",
+    "2716457",
+    "2717291",
+    "2809131",
+    "3019511",
+    "3053269",
+    "3250064",
+    "3251072",
+    "3310487",
+    "3360719",
+    "3362165",
+    "3377721",
+    "3379325",
+    "3664328",
+    "3819243",
+    "3845232",
+    "3854551",
+    "3962810",
+    "3964297",
+    "4036459",
+    "4249187",
+    "4256352",
+    "4265201",
+    "4272716",
+    "4276294",
+    "4561955",
+    "4696028",
+    "4818190",
+    "4849872",
+    "4849941",
+    "4850561",
+    "4973720",
+    "5082919",
+    "5087019",
+    "5105645",
+    "5106272",
+    "5110308",
+    "5175361",
+    "5280332",
+    "5291084",
+    "5311507",
+    "5328130",
+    "5333351",
+    "5345057",
+    "5345173"
+  ],
+  "status": "queue_exhausted",
+  "quota_added": 0
+}

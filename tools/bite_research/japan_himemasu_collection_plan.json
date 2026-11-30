@@ -1,0 +1,905 @@
+{
+  "format": "fishtactix.himemasu-monthly-collection-plan/v1",
+  "queue": [
+    {
+      "month": "2010-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=01"
+    },
+    {
+      "month": "2010-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=02"
+    },
+    {
+      "month": "2010-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=03"
+    },
+    {
+      "month": "2010-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=04"
+    },
+    {
+      "month": "2010-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=05"
+    },
+    {
+      "month": "2010-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=06"
+    },
+    {
+      "month": "2010-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=07"
+    },
+    {
+      "month": "2010-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=08"
+    },
+    {
+      "month": "2010-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=09"
+    },
+    {
+      "month": "2010-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=10"
+    },
+    {
+      "month": "2010-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=11"
+    },
+    {
+      "month": "2010-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2010&choko_ms=12"
+    },
+    {
+      "month": "2011-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=01"
+    },
+    {
+      "month": "2011-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=02"
+    },
+    {
+      "month": "2011-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=03"
+    },
+    {
+      "month": "2011-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=04"
+    },
+    {
+      "month": "2011-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=05"
+    },
+    {
+      "month": "2011-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=06"
+    },
+    {
+      "month": "2011-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=07"
+    },
+    {
+      "month": "2011-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=08"
+    },
+    {
+      "month": "2011-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=09"
+    },
+    {
+      "month": "2011-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=10"
+    },
+    {
+      "month": "2011-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=11"
+    },
+    {
+      "month": "2011-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2011&choko_ms=12"
+    },
+    {
+      "month": "2012-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=01"
+    },
+    {
+      "month": "2012-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=02"
+    },
+    {
+      "month": "2012-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=03"
+    },
+    {
+      "month": "2012-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=04"
+    },
+    {
+      "month": "2012-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=05"
+    },
+    {
+      "month": "2012-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=06"
+    },
+    {
+      "month": "2012-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=07"
+    },
+    {
+      "month": "2012-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=08"
+    },
+    {
+      "month": "2012-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=09"
+    },
+    {
+      "month": "2012-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=10"
+    },
+    {
+      "month": "2012-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=11"
+    },
+    {
+      "month": "2012-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2012&choko_ms=12"
+    },
+    {
+      "month": "2013-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=01"
+    },
+    {
+      "month": "2013-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=02"
+    },
+    {
+      "month": "2013-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=03"
+    },
+    {
+      "month": "2013-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=04"
+    },
+    {
+      "month": "2013-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=05"
+    },
+    {
+      "month": "2013-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=06"
+    },
+    {
+      "month": "2013-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=07"
+    },
+    {
+      "month": "2013-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=08"
+    },
+    {
+      "month": "2013-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=09"
+    },
+    {
+      "month": "2013-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=10"
+    },
+    {
+      "month": "2013-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=11"
+    },
+    {
+      "month": "2013-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2013&choko_ms=12"
+    },
+    {
+      "month": "2014-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=01"
+    },
+    {
+      "month": "2014-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=02"
+    },
+    {
+      "month": "2014-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=03"
+    },
+    {
+      "month": "2014-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=04"
+    },
+    {
+      "month": "2014-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=05"
+    },
+    {
+      "month": "2014-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=06"
+    },
+    {
+      "month": "2014-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=07"
+    },
+    {
+      "month": "2014-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=08"
+    },
+    {
+      "month": "2014-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=09"
+    },
+    {
+      "month": "2014-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=10"
+    },
+    {
+      "month": "2014-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=11"
+    },
+    {
+      "month": "2014-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2014&choko_ms=12"
+    },
+    {
+      "month": "2015-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=01"
+    },
+    {
+      "month": "2015-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=02"
+    },
+    {
+      "month": "2015-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=03"
+    },
+    {
+      "month": "2015-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=04"
+    },
+    {
+      "month": "2015-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=05"
+    },
+    {
+      "month": "2015-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=06"
+    },
+    {
+      "month": "2015-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=07"
+    },
+    {
+      "month": "2015-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=08"
+    },
+    {
+      "month": "2015-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=09"
+    },
+    {
+      "month": "2015-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=10"
+    },
+    {
+      "month": "2015-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=11"
+    },
+    {
+      "month": "2015-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2015&choko_ms=12"
+    },
+    {
+      "month": "2016-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=01"
+    },
+    {
+      "month": "2016-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=02"
+    },
+    {
+      "month": "2016-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=03"
+    },
+    {
+      "month": "2016-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=04"
+    },
+    {
+      "month": "2016-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=05"
+    },
+    {
+      "month": "2016-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=06"
+    },
+    {
+      "month": "2016-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=07"
+    },
+    {
+      "month": "2016-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=08"
+    },
+    {
+      "month": "2016-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=09"
+    },
+    {
+      "month": "2016-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=10"
+    },
+    {
+      "month": "2016-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=11"
+    },
+    {
+      "month": "2016-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2016&choko_ms=12"
+    },
+    {
+      "month": "2017-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=01"
+    },
+    {
+      "month": "2017-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=02"
+    },
+    {
+      "month": "2017-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=03"
+    },
+    {
+      "month": "2017-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=04"
+    },
+    {
+      "month": "2017-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=05"
+    },
+    {
+      "month": "2017-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=06"
+    },
+    {
+      "month": "2017-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=07"
+    },
+    {
+      "month": "2017-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=08"
+    },
+    {
+      "month": "2017-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=09"
+    },
+    {
+      "month": "2017-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=10"
+    },
+    {
+      "month": "2017-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=11"
+    },
+    {
+      "month": "2017-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2017&choko_ms=12"
+    },
+    {
+      "month": "2018-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=01"
+    },
+    {
+      "month": "2018-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=02"
+    },
+    {
+      "month": "2018-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=03"
+    },
+    {
+      "month": "2018-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=04"
+    },
+    {
+      "month": "2018-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=05"
+    },
+    {
+      "month": "2018-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=06"
+    },
+    {
+      "month": "2018-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=07"
+    },
+    {
+      "month": "2018-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=08"
+    },
+    {
+      "month": "2018-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=09"
+    },
+    {
+      "month": "2018-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=10"
+    },
+    {
+      "month": "2018-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=11"
+    },
+    {
+      "month": "2018-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2018&choko_ms=12"
+    },
+    {
+      "month": "2019-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=01"
+    },
+    {
+      "month": "2019-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=02"
+    },
+    {
+      "month": "2019-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=03"
+    },
+    {
+      "month": "2019-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=04"
+    },
+    {
+      "month": "2019-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=05"
+    },
+    {
+      "month": "2019-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=06"
+    },
+    {
+      "month": "2019-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=07"
+    },
+    {
+      "month": "2019-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=08"
+    },
+    {
+      "month": "2019-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=09"
+    },
+    {
+      "month": "2019-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=10"
+    },
+    {
+      "month": "2019-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=11"
+    },
+    {
+      "month": "2019-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2019&choko_ms=12"
+    },
+    {
+      "month": "2020-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=01"
+    },
+    {
+      "month": "2020-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=02"
+    },
+    {
+      "month": "2020-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=03"
+    },
+    {
+      "month": "2020-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=04"
+    },
+    {
+      "month": "2020-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=05"
+    },
+    {
+      "month": "2020-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=06"
+    },
+    {
+      "month": "2020-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=07"
+    },
+    {
+      "month": "2020-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=08"
+    },
+    {
+      "month": "2020-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=09"
+    },
+    {
+      "month": "2020-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=10"
+    },
+    {
+      "month": "2020-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=11"
+    },
+    {
+      "month": "2020-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2020&choko_ms=12"
+    },
+    {
+      "month": "2021-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=01"
+    },
+    {
+      "month": "2021-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=02"
+    },
+    {
+      "month": "2021-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=03"
+    },
+    {
+      "month": "2021-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=04"
+    },
+    {
+      "month": "2021-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=05"
+    },
+    {
+      "month": "2021-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=06"
+    },
+    {
+      "month": "2021-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=07"
+    },
+    {
+      "month": "2021-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=08"
+    },
+    {
+      "month": "2021-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=09"
+    },
+    {
+      "month": "2021-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=10"
+    },
+    {
+      "month": "2021-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=11"
+    },
+    {
+      "month": "2021-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2021&choko_ms=12"
+    },
+    {
+      "month": "2022-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=01"
+    },
+    {
+      "month": "2022-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=02"
+    },
+    {
+      "month": "2022-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=03"
+    },
+    {
+      "month": "2022-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=04"
+    },
+    {
+      "month": "2022-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=05"
+    },
+    {
+      "month": "2022-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=06"
+    },
+    {
+      "month": "2022-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=07"
+    },
+    {
+      "month": "2022-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=08"
+    },
+    {
+      "month": "2022-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=09"
+    },
+    {
+      "month": "2022-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=10"
+    },
+    {
+      "month": "2022-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=11"
+    },
+    {
+      "month": "2022-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2022&choko_ms=12"
+    },
+    {
+      "month": "2023-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=01"
+    },
+    {
+      "month": "2023-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=02"
+    },
+    {
+      "month": "2023-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=03"
+    },
+    {
+      "month": "2023-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=04"
+    },
+    {
+      "month": "2023-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=05"
+    },
+    {
+      "month": "2023-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=06"
+    },
+    {
+      "month": "2023-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=07"
+    },
+    {
+      "month": "2023-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=08"
+    },
+    {
+      "month": "2023-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=09"
+    },
+    {
+      "month": "2023-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=10"
+    },
+    {
+      "month": "2023-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=11"
+    },
+    {
+      "month": "2023-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2023&choko_ms=12"
+    },
+    {
+      "month": "2024-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=01"
+    },
+    {
+      "month": "2024-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=02"
+    },
+    {
+      "month": "2024-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=03"
+    },
+    {
+      "month": "2024-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=04"
+    },
+    {
+      "month": "2024-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=05"
+    },
+    {
+      "month": "2024-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=06"
+    },
+    {
+      "month": "2024-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=07"
+    },
+    {
+      "month": "2024-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=08"
+    },
+    {
+      "month": "2024-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=09"
+    },
+    {
+      "month": "2024-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=10"
+    },
+    {
+      "month": "2024-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=11"
+    },
+    {
+      "month": "2024-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2024&choko_ms=12"
+    },
+    {
+      "month": "2025-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=01"
+    },
+    {
+      "month": "2025-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=02"
+    },
+    {
+      "month": "2025-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=03"
+    },
+    {
+      "month": "2025-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=04"
+    },
+    {
+      "month": "2025-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=05"
+    },
+    {
+      "month": "2025-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=06"
+    },
+    {
+      "month": "2025-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=07"
+    },
+    {
+      "month": "2025-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=08"
+    },
+    {
+      "month": "2025-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=09"
+    },
+    {
+      "month": "2025-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=10"
+    },
+    {
+      "month": "2025-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=11"
+    },
+    {
+      "month": "2025-12",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2025&choko_ms=12"
+    },
+    {
+      "month": "2026-01",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=01"
+    },
+    {
+      "month": "2026-02",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=02"
+    },
+    {
+      "month": "2026-03",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=03"
+    },
+    {
+      "month": "2026-04",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=04"
+    },
+    {
+      "month": "2026-05",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=05"
+    },
+    {
+      "month": "2026-06",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=06"
+    },
+    {
+      "month": "2026-07",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=07"
+    },
+    {
+      "month": "2026-08",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=08"
+    },
+    {
+      "month": "2026-09",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=09"
+    },
+    {
+      "month": "2026-10",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=10"
+    },
+    {
+      "month": "2026-11",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%92%E3%83%A1%E3%83%9E%E3%82%B9&choko_ys=2026&choko_ms=11"
+    }
+  ],
+  "ancestors": [
+    {
+      "path": "tools/bite_research/japan_himemasu_pilot.json",
+      "sha256": "2f65589a544347b2efa5374b1fc558b26425f0fca4cffa65fbc650cb584f18a9"
+    },
+    {
+      "path": "tools/bite_research/japan_himemasu_monthly.json",
+      "sha256": "8bda9ebb8e93530606d58eb00871b283c8dc135f79a84aad8b5754161140ccb1"
+    },
+    {
+      "path": "tools/bite_research/japan_reports.py",
+      "sha256": "e461f3107446a25ec896ec36e758a64cee4159898803a9b48f8a481c0f90f24f"
+    },
+    {
+      "path": "tools/bite_research/japan_himemasu_monthly.py",
+      "sha256": "f30e163520da2b5046608977fa16df4dbc0d3d80ad21363b207478e3f4304c45"
+    },
+    {
+      "path": "research-data/japan-himemasu-pilot-20261130/discovery-assets.json",
+      "sha256": "123109363a7a464a2a074e2462db9966b3c5b773729e507c1012462a9247bd8c"
+    },
+    {
+      "path": "research-data/japan-himemasu-monthly-20261130/assets.json",
+      "sha256": "458a4732e64f03728fe5fe89a9f7d17c7f375f210347ca75a0650b701087198c"
+    },
+    {
+      "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page1.html",
+      "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+    },
+    {
+      "path": "research-data/japan-reports-20261130/herabuna-2010-01/harvest.json",
+      "sha256": "86064f956ac9b49b7d1485f3c68ef8d4b75b18772d522e074673e26cc3d0b1e6"
+    },
+    {
+      "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page1.html",
+      "sha256": "9a8f3f991653528b67e7d16346285d6a8abb1dd77ab20def18f2d9e7210b83fe"
+    },
+    {
+      "path": "research-data/japan-himemasu-pilot-20261130/chip-page1.html",
+      "sha256": "7f3ca9d8203813ecd180cdd8bed87e7f5c47fcf941c9349649738365b975f25d"
+    },
+    {
+      "path": "research-data/japan-himemasu-pilot-20261130/himemasu-page2.html",
+      "sha256": "3c1a49f45935eb831eb538bc2394cbd4017a72e48c2f1e02fa727c1bb1d54521"
+    },
+    {
+      "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025.html",
+      "sha256": "fdbd769844a23cfea8792cc5b4dc799d361ad241d7c57c67a241f36ed6967aa0"
+    },
+    {
+      "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2024.html",
+      "sha256": "fd7ca3c5c32e9332efdec0de9ce2936c8e9e8774528fbe0151067b8a61cd2d12"
+    },
+    {
+      "path": "research-data/japan-himemasu-pilot-20261130/himemasu-2025-fullform.html",
+      "sha256": "5fedf80ecc85d65ddb883bc536079517df7158cbc0a54993d824a34da7ba83dc"
+    },
+    {
+      "path": "research-data/japan-himemasu-monthly-20261130/2025-06-page1.html",
+      "sha256": "a267fd9d7566a283f83a01f0eea7f2120ce3582010f64b43e142ffc7d991ba05"
+    },
+    {
+      "path": "research-data/japan-himemasu-monthly-20261130/2024-10-page1.html",
+      "sha256": "5b44770db7348451d9d61faf00e760744eeb63f3f5374e9b15c2d5251a0c2bc4"
+    },
+    {
+      "path": "research-data/japan-himemasu-monthly-20261130/2025-06-page2.html",
+      "sha256": "f5ad0cd68a9e34cd56879ac897819e70cb37a98237572fa300a8f5fcac1a8dc7"
+    },
+    {
+      "path": "research-data/japan-himemasu-monthly-20261130/2024-10-page2.html",
+      "sha256": "818c539374f61c656686907a23cfe4d9929057428d0baa8b955f857dbe8abe30"
+    }
+  ],
+  "policy_pin": {
+    "url": "https://castingnet.jp/robots.txt",
+    "expected_http_status": 404,
+    "ancestor_evidence": {
+      "path": "research-data/japan-reports-20261130/herabuna-2010-01/harvest.json",
+      "sha256": "86064f956ac9b49b7d1485f3c68ef8d4b75b18772d522e074673e26cc3d0b1e6"
+    }
+  },
+  "form_sha256": "48d2ee779b81f53af737f3abd5f95fec3b6934eddabf2bc399b01afbe605b3f7",
+  "max_html": 240,
+  "max_new_bytes": 30000000,
+  "minimum_delay_seconds": 1,
+  "no_retries": true,
+  "cutoff_month_inclusive": "2026-11"
+}
