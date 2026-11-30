@@ -41,6 +41,8 @@ from .japan_scope import REVIEW as JAPAN_SCOPE_REVIEW
 from .japan_scope import review_sources as review_japan_scope
 from .japan_scope_batch2 import REVIEW as JAPAN_SCOPE_BATCH2_REVIEW
 from .japan_scope_batch2 import review_batch as review_japan_scope_batch2
+from .japan_scope_batch3 import REVIEW as JAPAN_SCOPE_BATCH3_REVIEW
+from .japan_scope_batch3 import review_batch as review_japan_scope_batch3
 from .japan_waterbody_anchors import validate as validate_japan_anchors
 from .lure_trials import load_batch as load_lure_trials
 from .marukyu_competitions import load_batch as load_marukyu_pilot
@@ -1012,6 +1014,17 @@ def main(argv=None):
         if annotation["report_id"] in scope_by_id:
             raise ValueError("Japanese scope batches overlap")
         scope_by_id[annotation["report_id"]] = annotation
+    scope_batch3_records, japan_scope_batch3_audit = review_japan_scope_batch3(
+        japan_root,
+        json.loads(JAPAN_SCOPE_BATCH3_REVIEW.read_text()),
+        {"reports": scope_records + scope_batch2_records},
+        json.loads(JAPAN_CATALOGUE.read_text()),
+        json.loads(JAPAN_REVIEW.read_text()),
+    )
+    for annotation in scope_batch3_records:
+        if annotation["report_id"] in scope_by_id:
+            raise ValueError("Japanese third scope batch overlaps prior review")
+        scope_by_id[annotation["report_id"]] = annotation
     for row in japan_records:
         if row["unit_key"] in scope_by_id:
             row["context"]["scope_review"] = scope_by_id[row["unit_key"]]
@@ -1173,6 +1186,10 @@ def main(argv=None):
             ).hexdigest(),
             "japan_scope": japan_scope_audit,
             "japan_scope_batch2": japan_scope_batch2_audit,
+            "japan_scope_batch3": japan_scope_batch3_audit,
+            "japan_scope_batch3_review_sha256": hashlib.sha256(
+                JAPAN_SCOPE_BATCH3_REVIEW.read_bytes()
+            ).hexdigest(),
             "japan_probable_shared_outing_groups": japan_shared_outing_groups,
             "japan_scope_batch2_review_sha256": hashlib.sha256(
                 JAPAN_SCOPE_BATCH2_REVIEW.read_bytes()
