@@ -29,6 +29,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+      # Pinned interpreter: the discovery engine's scientific wheels and reproducible
+      # run identifiers depend on it.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
       - name: Development tools
         run: |
           python3 -m venv /tmp/research-check
