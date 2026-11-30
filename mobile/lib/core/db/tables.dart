@@ -66,3 +66,21 @@ class Preferences extends Table {
   @override
   Set<Column<Object>> get primaryKey => {userId};
 }
+
+/// Last fetched weather facts for the user's approximate location (§24:
+/// the home screen reads only this copy and shows how old it is).
+///
+/// One row per kind ("forecast", "astronomy"); coordinates are already
+/// rounded to the 0.01° grid sent to the server.
+class WeatherSnapshots extends Table {
+  TextColumn get kind => text()();
+  RealColumn get latitude => real()();
+  RealColumn get longitude => real()();
+
+  /// The API response `data` object as JSON.
+  TextColumn get payload => text()();
+  DateTimeColumn get fetchedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {kind};
+}

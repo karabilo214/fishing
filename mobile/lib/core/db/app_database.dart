@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:fishtactix/core/db/app_database.steps.dart';
 import 'package:fishtactix/core/db/tables.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,7 +11,9 @@ part 'app_database.g.dart';
 /// Every schema change bumps [schemaVersion] and adds a migration step;
 /// `dart run drift_dev make-migrations` stores the schema and generates the
 /// migration tests (AC-015: updates keep the history).
-@DriftDatabase(tables: [SyncState, Outbox, Profiles, Preferences])
+@DriftDatabase(
+  tables: [SyncState, Outbox, Profiles, Preferences, WeatherSnapshots],
+)
 class AppDatabase extends _$AppDatabase {
   new([QueryExecutor? executor])
     : super(
@@ -23,11 +26,14 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: stepByStep(
+      from1To2: (m, schema) => m.createTable(schema.weatherSnapshots),
+    ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

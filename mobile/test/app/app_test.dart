@@ -11,11 +11,14 @@ import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/session/account.dart';
 import 'package:fishtactix/core/sync/background_sync.dart';
 import 'package:fishtactix/features/profile/data/preferences_guest_data.dart';
+import 'package:fishtactix/features/weather/data/location_service.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/network/fake_adapter.dart';
+import '../features/weather/weather_fixtures.dart';
 
 const _account = Account(
   id: '11111111-1111-1111-1111-111111111111',
@@ -28,8 +31,12 @@ const _account = Account(
 void main() {
   late AppDatabase db;
   late MemoryTokenStore tokens;
+  late FakeLocation location;
+  late FakeAdapter adapter;
 
   setUp(() {
+    location = FakeLocation();
+    adapter = FakeAdapter();
     db = AppDatabase(NativeDatabase.memory());
     tokens = MemoryTokenStore();
   });
@@ -64,20 +71,21 @@ void main() {
       appDatabaseProvider.overrideWithValue(db),
       tokenStoreProvider.overrideWithValue(tokens),
       backgroundSyncProvider.overrideWithValue(_NoBackgroundSync()),
+      locationServiceProvider.overrideWithValue(location),
       // Offline: every request fails with a connection error (AC-001).
       apiClientProvider.overrideWith(
         (ref) => buildApiClient(
           environment: ref.watch(appEnvironmentProvider),
           store: tokens,
           onSessionExpired: () async {},
-          adapter: FakeAdapter(),
+          adapter: adapter,
         ),
       ),
     ],
     child: const FishTactixApp(),
   );
 
-  testWidgets('a new user sees the welcome screen', (tester) async {
+  appTest('a new user sees the welcome screen', (tester) async {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
 
@@ -85,9 +93,7 @@ void main() {
     expect(find.text('Continue with Google'), findsOneWidget);
   });
 
-  testWidgets('a new user starts without an account in one tap', (
-    tester,
-  ) async {
+  appTest('a new user starts without an account in one tap', (tester) async {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
 
@@ -95,22 +101,17 @@ void main() {
     await tester.tap(find.text('Start without an account'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Your fishing assistant is getting ready.'),
-      findsOneWidget,
-    );
+    expect(find.text('Weather for your place'), findsOneWidget);
 
     // The guest stays a guest after a restart.
     await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 1));
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    expect(
-      find.text('Your fishing assistant is getting ready.'),
-      findsOneWidget,
-    );
+    expect(find.text('Weather for your place'), findsOneWidget);
   });
 
-  testWidgets('a guest moves between the main sections', (tester) async {
+  appTest('a guest moves between the main sections', (tester) async {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Start without an account'));
@@ -148,15 +149,97 @@ void main() {
 
     await tester.tap(find.descendant(of: bar, matching: find.text('Home')));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Your fishing assistant is getting ready.'),
-      findsOneWidget,
-    );
+    expect(find.text('Weather for your place'), findsOneWidget);
   });
 
-  testWidgets('signing in with guest data asks whether to move it', (
+  appTest('home shows weather, pressure, moon and freshness offline', (
     tester,
   ) async {
+    location
+      ..state = LocationAccess.denied
+      ..afterRequest = LocationAccess.granted
+      ..point = GridPoint.rounded(61.0012, 24.0049);
+    adapter
+      ..on(
+        'GET',
+        '/weather/forecast',
+        (_) => json(200, {'data': forecastData()}),
+      )
+      ..on(
+        'GET',
+        '/astronomy',
+        (o) => json(200, {
+          'data': astronomyData(o.queryParameters['date']! as String),
+        }),
+      );
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Start without an account'));
+    await tester.tap(find.text('Start without an account'));
+    await tester.pumpAndSettle();
+
+    // Location is asked for only on an explicit tap.
+    expect(location.requests, 0);
+    await tester.tap(find.text('Allow location'));
+    await tester.pumpAndSettle();
+
+    expect(location.requests, 1);
+    expect(adapter.requests.first.queryParameters, {'lat': 61.0, 'lon': 24.0});
+    expect(find.text('1.5\u00a0°C'), findsOneWidget);
+    expect(find.text('Sleet'), findsOneWidget);
+    expect(find.text('1,023.1\u00a0hPa'), findsOneWidget);
+    expect(find.textContaining('Falling over 3 h'), findsOneWidget);
+    expect(find.text('Weather data from MET Norway'), findsOneWidget);
+    expect(find.textContaining('Updated'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Waning gibbous'), 200);
+    expect(find.text('Waning gibbous'), findsOneWidget);
+
+    // Offline after a restart: the saved copy is shown with a notice.
+    adapter.routes.clear();
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    expect(find.text('1.5\u00a0°C'), findsOneWidget);
+  });
+
+  appTest('without a position the user can retry by pulling down', (
+    tester,
+  ) async {
+    location.state = LocationAccess.granted;
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Start without an account'));
+    await tester.tap(find.text('Start without an account'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Could not determine your location. Try again outdoors.'),
+      findsOneWidget,
+    );
+    expect(find.text('Getting the weather…'), findsNothing);
+
+    location.point = const GridPoint(61, 24);
+    adapter
+      ..on(
+        'GET',
+        '/weather/forecast',
+        (_) => json(200, {'data': forecastData()}),
+      )
+      ..on(
+        'GET',
+        '/astronomy',
+        (o) => json(200, {
+          'data': astronomyData(o.queryParameters['date']! as String),
+        }),
+      );
+    await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sleet'), findsOneWidget);
+  });
+
+  appTest('signing in with guest data asks whether to move it', (tester) async {
     await db
         .into(db.syncState)
         .insert(SyncStateCompanion.insert(key: 'guest_mode', value: '1'));
@@ -174,10 +257,7 @@ void main() {
     await tester.tap(find.text('Move to my account'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Your fishing assistant is getting ready.'),
-      findsOneWidget,
-    );
+    expect(find.text('Weather for your place'), findsOneWidget);
     final ops = await db.select(db.outbox).get();
     expect(ops.single.entity, 'preferences');
     expect(ops.single.recordId, _account.id);
@@ -186,7 +266,7 @@ void main() {
     });
   });
 
-  testWidgets('a form error disappears as soon as the field is fixed', (
+  appTest('a form error disappears as soon as the field is fixed', (
     tester,
   ) async {
     await tester.pumpWidget(app());
@@ -213,7 +293,7 @@ void main() {
     expect(find.text('At least 8 characters'), findsOneWidget);
   });
 
-  testWidgets('the welcome screen is translated into Russian', (tester) async {
+  appTest('the welcome screen is translated into Russian', (tester) async {
     tester.platformDispatcher.localesTestValue = const [Locale('ru')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
@@ -223,7 +303,7 @@ void main() {
     expect(find.text('Ваш умный помощник на рыбалке'), findsOneWidget);
   });
 
-  testWidgets('a signed-in user opens the home screen without a network', (
+  appTest('a signed-in user opens the home screen without a network', (
     tester,
   ) async {
     await signIn(verified: true);
@@ -231,15 +311,10 @@ void main() {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Your fishing assistant is getting ready.'),
-      findsOneWidget,
-    );
+    expect(find.text('Weather for your place'), findsOneWidget);
   });
 
-  testWidgets('an unverified account is asked for the email code', (
-    tester,
-  ) async {
+  appTest('an unverified account is asked for the email code', (tester) async {
     await signIn(verified: false);
 
     await tester.pumpWidget(app());
@@ -266,3 +341,12 @@ class _NoBackgroundSync implements BackgroundSync {
   @override
   Future<void> cancel() async {}
 }
+
+/// Unmounts the app at the end so drift can close its query streams (it
+/// does that on a zero-length timer).
+void appTest(String description, WidgetTesterCallback body) =>
+    testWidgets(description, (tester) async {
+      await body(tester);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(milliseconds: 1));
+    });

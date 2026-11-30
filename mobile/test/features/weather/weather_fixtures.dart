@@ -1,0 +1,72 @@
+import 'package:fishtactix/features/weather/data/location_service.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
+
+/// `GET /weather/forecast` data as the API returns it.
+Map<String, Object?> forecastData({double? change3h = -250}) => {
+  'location': {'latitude': 61.0, 'longitude': 24.0, 'precision_deg': 0.01},
+  'provider': {
+    'id': 'met-norway-locationforecast-2.0',
+    'licence': 'CC BY 4.0',
+    'attribution': 'Weather data from MET Norway',
+  },
+  'updated_at': '2026-11-30T12:29:09Z',
+  'current': {
+    'time': '2026-11-30T13:00:00Z',
+    'kind': 'forecast',
+    'air_temperature_k': 274.65,
+    'sea_level_pressure_pa': 102310,
+    'wind_speed_m_s': 3.4,
+    'wind_gust_m_s': 8.3,
+    'wind_direction_deg': 231,
+    'relative_humidity': 0.86,
+    'cloud_cover': 1,
+    'precipitation_next_hour_m': 0.0005,
+    'thunder_probability': 0.01,
+    'symbol': 'sleet',
+  },
+  'pressure_change_pa': {
+    '3h': change3h,
+    '6h': null,
+    '12h': null,
+    '24h': null,
+    '48h': null,
+  },
+  'hours': <Object?>[],
+};
+
+/// `GET /astronomy` data as the API returns it.
+Map<String, Object?> astronomyData(String date) => {
+  'date': date,
+  'sunrise': '2026-11-30T07:05:39Z',
+  'sunset': '2026-11-30T13:19:40Z',
+  'polar': null,
+  'day_length_s': 22441,
+  'moon_illuminated_fraction': 0.585,
+  'moon_phase': 'waning_gibbous',
+  'method': 'local NOAA solar / Meeus lunar approximation',
+};
+
+/// Location without the platform plugin.
+class FakeLocation implements LocationService {
+  new({this.state = LocationAccess.denied, this.afterRequest, this.point});
+
+  LocationAccess state;
+  LocationAccess? afterRequest;
+  GridPoint? point;
+  int requests = 0;
+
+  @override
+  Future<LocationAccess> access() async => state;
+
+  @override
+  Future<LocationAccess> request() async {
+    requests++;
+    return state = afterRequest ?? state;
+  }
+
+  @override
+  Future<GridPoint?> current() async => point;
+
+  @override
+  Future<void> openSettings() async {}
+}

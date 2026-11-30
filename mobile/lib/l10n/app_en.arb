@@ -4,7 +4,6 @@
   "@appTitle": {
     "description": "Application name (brand, not translated)."
   },
-  "homePlaceholder": "Your fishing assistant is getting ready.",
   "navHome": "Home",
   "navMap": "Map",
   "navFishing": "Fishing",
@@ -162,5 +161,63 @@
   "guestDataDiscard": "Start from a clean slate",
   "unitG": "g",
   "unitOz": "oz",
-  "noData": "No data"
+  "noData": "No data",
+  "weatherAllowTitle": "Weather for your place",
+  "weatherAllowBody": "Allow approximate location to see the weather, pressure and the moon nearby. Your position is rounded to about 1 km.",
+  "weatherAllowButton": "Allow location",
+  "weatherOpenSettings": "Open settings",
+  "weatherDeniedForever": "Location is turned off for FishTactix in the phone settings.",
+  "weatherServiceDisabled": "Turn on location on your phone.",
+  "weatherPositionUnavailable": "Could not determine your location. Try again outdoors.",
+  "weatherUpdateFailed": "Could not update. Showing saved data.",
+  "weatherUpdated": "Updated {time}",
+  "@weatherUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherStale": "Data is out of date",
+  "weatherLoading": "Getting the weather…",
+  "weatherWind": "Wind",
+  "weatherGust": "gusts {speed}",
+  "@weatherGust": {
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherHumidity": "Humidity",
+  "weatherPressure": "Pressure",
+  "pressureRising": "Rising over 3 h",
+  "pressureSteady": "Steady over 3 h",
+  "pressureFalling": "Falling over 3 h",
+  "pressureTrendUnknown": "Change over 3 h: no data yet",
+  "weatherMoonSun": "Moon and sun",
+  "moonIlluminated": "{percent} illuminated",
+  "@moonIlluminated": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "moonNew": "New moon",
+  "moonWaxingCrescent": "Waxing crescent",
+  "moonWaxingGibbous": "Waxing gibbous",
+  "moonFull": "Full moon",
+  "moonWaningGibbous": "Waning gibbous",
+  "moonWaningCrescent": "Waning crescent",
+  "sunrise": "Sunrise",
+  "sunset": "Sunset",
+  "skyClear": "Clear",
+  "skyPartlyCloudy": "Partly cloudy",
+  "skyCloudy": "Cloudy",
+  "skyFog": "Fog",
+  "skyRain": "Rain",
+  "skySleet": "Sleet",
+  "skySnow": "Snow",
+  "skyThunder": "Thunderstorm"
 }
