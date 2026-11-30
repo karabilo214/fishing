@@ -1091,6 +1091,160 @@
                 }
             }
         },
+        "/waterbodies/nearby": {
+            "get": {
+                "operationId": "waterbody.nearby",
+                "summary": "Waterbodies within a radius (default 10 km, at most 50 km), nearest shoreline first.\nAvailable without an account",
+                "tags": [
+                    "Waterbody"
+                ],
+                "parameters": [
+                    {
+                        "name": "lat",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                        }
+                    },
+                    {
+                        "name": "lon",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                        }
+                    },
+                    {
+                        "name": "radius_m",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 100,
+                            "maximum": 50000
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `WaterbodyResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/WaterbodyResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/waterbodies/{waterbody}": {
+            "get": {
+                "operationId": "waterbody.show",
+                "summary": "One waterbody with a simplified outline (GeoJSON, ~10 m tolerance)",
+                "tags": [
+                    "Waterbody"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`WaterbodyResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/WaterbodyResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/weather/forecast": {
             "get": {
                 "operationId": "weather.forecast",
@@ -2206,6 +2360,147 @@
                     "code"
                 ],
                 "title": "VerifyEmailRequest"
+            },
+            "WaterbodyResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Many waterbodies have no name in the source; null is not replaced."
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "country_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "area_m2": {
+                        "type": "number"
+                    },
+                    "shore_length_m": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "depth_avg": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Average depth; \"modelled\" means a geostatistical estimate, not a survey.",
+                        "properties": {
+                            "value_m": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "status": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "value_m",
+                            "status"
+                        ]
+                    },
+                    "volume": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "value_m3": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "status": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "value_m3",
+                            "status"
+                        ]
+                    },
+                    "elevation_m": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "centroid": {
+                        "type": "object",
+                        "properties": {
+                            "latitude": {
+                                "type": "number"
+                            },
+                            "longitude": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "latitude",
+                            "longitude"
+                        ]
+                    },
+                    "distance_m": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "geometry": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "additionalProperties": {}
+                    },
+                    "source": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "record": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "record"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "kind",
+                    "country_code",
+                    "area_m2",
+                    "shore_length_m",
+                    "depth_avg",
+                    "volume",
+                    "elevation_m",
+                    "centroid",
+                    "distance_m",
+                    "geometry",
+                    "source"
+                ],
+                "title": "WaterbodyResource"
             },
             "WeatherHourResource": {
                 "type": "object",

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'tools/bite_research/**'
+      - 'tools/geodata/**'
       - 'backend/tests/Fixtures/bite-conditions.json'
       - 'backend/tests/Fixtures/bite-research-signals.json'
       - 'backend/tests/Fixtures/discovery-functions.json'
@@ -14,6 +15,7 @@ on:
   pull_request:
     paths:
       - 'tools/bite_research/**'
+      - 'tools/geodata/**'
       - 'backend/tests/Fixtures/bite-conditions.json'
       - 'backend/tests/Fixtures/bite-research-signals.json'
       - 'backend/tests/Fixtures/discovery-functions.json'
@@ -46,3 +48,5 @@ jobs:
           /tmp/research-check/bin/pip install -r tools/bite_research/requirements-dev.txt
       - name: Quality checks
         run: make research-check RESEARCH_PYTHON=/tmp/research-check/bin/python
+      - name: Geodata tools
+        run: make geodata-check RESEARCH_PYTHON=/tmp/research-check/bin/python

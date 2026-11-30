@@ -13,7 +13,7 @@ export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
 .DEFAULT_GOAL := help
-.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-aab mobile-run mobile-run-device mobile-emulator admin-npm admin-check research-check
+.PHONY: help setup up down restart logs sh composer artisan migrate fresh test lint fix analyse check openapi hooks mobile-get mobile-gen mobile-check mobile-aab mobile-run mobile-run-device mobile-emulator admin-npm admin-check research-check geodata-check
 
 help: ## Show available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
@@ -109,3 +109,8 @@ research-check: ## Research: lint, format and offline tests (install tools/bite_
 	$(RESEARCH_PYTHON) -m ruff check tools/bite_research
 	$(RESEARCH_PYTHON) -m ruff format --check tools/bite_research
 	$(RESEARCH_PYTHON) -m unittest discover -s tools/bite_research/tests -v
+
+geodata-check: ## Geodata tools: lint, format and offline tests
+	$(RESEARCH_PYTHON) -m ruff check tools/geodata
+	$(RESEARCH_PYTHON) -m ruff format --check tools/geodata
+	$(RESEARCH_PYTHON) -m unittest discover -s tools/geodata/tests -v

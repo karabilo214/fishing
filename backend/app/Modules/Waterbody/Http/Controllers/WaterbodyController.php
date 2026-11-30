@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Waterbody\Http\Controllers;
+
+use App\Modules\Waterbody\Application\WaterbodyQueries;
+use App\Modules\Waterbody\Http\Requests\NearbyRequest;
+use App\Modules\Waterbody\Http\Resources\WaterbodyResource;
+use App\Shared\Exceptions\ApiException;
+use App\Shared\Exceptions\ErrorCode;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Str;
+
+final readonly class WaterbodyController
+{
+    public function __construct(private WaterbodyQueries $queries) {}
+
+    /**
+     * Waterbodies within a radius (default 10 km, at most 50 km), nearest shoreline first.
+     * Available without an account.
+     */
+    public function nearby(NearbyRequest $request): AnonymousResourceCollection
+    {
+        $rows = $this->queries->nearby(
+            $request->number('lat', 0.0),
+            $request->number('lon', 0.0),
+            $request->number('radius_m', 10_000.0),
+            (int) $request->number('limit', 20.0),
+        );
+
+        return WaterbodyResource::collection($rows);
+    }
+
+    /**
+     * One waterbody with a simplified outline (GeoJSON, ~10 m tolerance).
+     */
+    public function show(string $waterbody): WaterbodyResource
+    {
+        $row = Str::isUuid($waterbody) ? $this->queries->find($waterbody) : null;
+        if ($row === null) {
+            throw ApiException::of(ErrorCode::NotFound);
+        }
+
+        return new WaterbodyResource($row);
+    }
+}
