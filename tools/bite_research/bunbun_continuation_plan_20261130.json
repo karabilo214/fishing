@@ -1,0 +1,654 @@
+{
+  "format": "bunbun-continuation-plan-v1",
+  "reviewed_on": "2026-11-30",
+  "status": "prepared_not_started",
+  "source_id": "bunbun_targets",
+  "ancestor_pins": [
+    {
+      "path": "tools/bite_research/bunbun_candidate_snapshot_20261130.json",
+      "sha256": "dca1791054a9a774f43581494a1ea932df7e849f6fac8424413e557d152eabc3"
+    },
+    {
+      "path": "research-data/bunbun-expansion-20261130/collector-state.json",
+      "sha256": "51c958ea3a0b30a672e37f298cbfa1173448cbb82eea6ada31197aa91dbdb84a"
+    },
+    {
+      "path": "research-data/bunbun-expansion-20261130/candidate-cards.json",
+      "sha256": "4dad597350462d99d214d12d87037999f059bd98645e8359c9024a74f596e1f4"
+    },
+    {
+      "path": "tools/bite_research/retailer_target_pilot_20261130.json",
+      "sha256": "cffe7aae6e09e8d6ae523430a82d0875dbbc7c7477b96af124c367f73670291d"
+    }
+  ],
+  "verified_cache": {
+    "expansion_html": 100,
+    "pilot_html": 9,
+    "cached_candidate_cards": 84,
+    "excluded_previous_request_urls": 106
+  },
+  "queue_count": 144,
+  "by_category": {
+    "herabuna": 33,
+    "wakasagi": 30,
+    "ayu": 38,
+    "common_carp": 43
+  },
+  "queue": [
+    {
+      "url": "https://bunbun-fishing.com/fishing/7430/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/122177/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/4168/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/6074/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/217605/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/119276/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/2681/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/6063/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/216213/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/118684/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/4161/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/4310/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215217/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/118172/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/4220/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/4537/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215154/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/118123/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/4273/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/4599/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215148/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/117840/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/2951/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/3579/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/214931/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/117806/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/217984/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/4637/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/214813/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/117489/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/217490/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/4646/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/214332/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/117321/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/217293/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/7155/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/213682/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/116436/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/217185/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/7166/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/213557/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/115840/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/217196/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/7176/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/213468/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/114569/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/216867/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/156184/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/213128/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/102901/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/216651/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/155456/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/213082/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/99550/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/216598/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/155445/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/212987/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/97076/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/216589/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/155351/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/213040/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/95369/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/216483/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/155288/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/213030/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/93837/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/216267/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/155284/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/212973/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/82677/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215860/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/136201/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/212955/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/81487/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/216139/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/130664/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/213019/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/77362/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215867/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/127347/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/211378/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/75464/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215962/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/124802/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/211300/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/73453/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215882/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/119983/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/211295/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/57524/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215731/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/102466/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/210804/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/57507/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215764/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/92558/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/210792/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/56985/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215817/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/90391/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/210324/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/56032/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215832/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/88973/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/210191/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/56050/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215575/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/82529/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/210178/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/55116/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215189/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/82097/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/209757/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/53581/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215442/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/79818/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/209387/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/52537/",
+      "discovered_category": "wakasagi"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215277/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/77063/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/208466/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215381/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/74301/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/208049/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215193/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/69950/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/207874/",
+      "discovered_category": "herabuna"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215183/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/64280/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215226/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/63331/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/214926/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/62483/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/215169/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/61424/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/214921/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/61165/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/214943/",
+      "discovered_category": "ayu"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/60511/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/60336/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/59993/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/59661/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/59332/",
+      "discovered_category": "common_carp"
+    },
+    {
+      "url": "https://bunbun-fishing.com/fishing/58943/",
+      "discovered_category": "common_carp"
+    }
+  ],
+  "bounds": {
+    "max_new_html": 100,
+    "max_new_bytes": 10000000,
+    "sequential_delay_seconds": 1.0,
+    "new_root_required": true,
+    "automatic_quota_added": 0
+  },
+  "network_scope": "Only these literal already-enumerated public /fishing/ID/ URLs; no all-site pagination/discovery, app/API, media or previous failure retries.",
+  "rights_status": "private_facts_only_research_quarantine_no_open_data_license",
+  "product_export": false,
+  "policy_basis": {
+    "verified_cached_policy": {
+      "/robots.txt": {
+        "raw_sha256": "da4d8a6afd304b702e9bea66bcf9f0113fc0e03bbbf74187a0d75fb2f0472b9f",
+        "visible_sha256": "2a6525eee7bf6eaa1841781c713398b42449a86711118c6f5592a49e1fd77c7a",
+        "same_reviewed_policy_text": true
+      },
+      "/privacy/": {
+        "raw_sha256": "3b0e27a43c487fd8c2f7ebb5d1c717b0bfca964c6102644e8182a26b81e5a592",
+        "visible_sha256": "79ee48f098ffcbe305fc3b96232a900ce475d9d0ddfbce3c49f1747fe3a03573",
+        "same_reviewed_policy_text": true
+      },
+      "/terms_of_use/": {
+        "raw_sha256": "479b4ac637950ed8cebf2843c505b7d98c1c7526748e10b4b333127aedb7d72b",
+        "visible_sha256": "52623519e927c0534e32440e7fa3d8fe6f6774a8f499250d835d3059649b6d36",
+        "same_reviewed_policy_text": true
+      }
+    },
+    "interpretation": "Website-only factual research. App terms explicitly apply to downloaded app users; no app access. Website privacy and public robots checked. Visible terms identical to reviewed pilot; differing raw HTML SHA is retained and never presented as an unchanged raw snapshot. No open-data licence; private quarantine, no product export."
+  },
+  "implementation_plan": [
+    "Separate wrapper around stable Bunbun Collector; do not invoke discovery/run loop.",
+    "Verify ancestor hashes/raw assets and any inherited host/policy halt; use old pilot+expansion as read-only seed cache.",
+    "Immutable queue/new root/new100HTML10MBbudget; deny requests to every excluded URL and verify ancestor pins before network.",
+    "Retain existing describe() uncertainties; reported species is not automatically intent and time expressions are not active rod-hours.",
+    "Synthetic offline-resume, inherited halt, SHA tamper, duplicate URL exclusion, own counters and unchanged ancestor tests before live job.",
+    "One sequential bounded live job, then SHA-verified readonly reconstruction and real resume with network disabled."
+  ],
+  "coverage_note": "144 actual observed uncached report URLs, not session count or an all-archive completeness claim."
+}

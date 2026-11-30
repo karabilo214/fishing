@@ -1,0 +1,179 @@
+{
+  "version": "escanaba-covariates/1",
+  "source_sha256": "24eb323285a19b6ecea2605f08ca2b56262f0cdb5376158d7d3a03c0ce218dcf",
+  "article_sha256": "aa58b3cf236c9b8fdd29ee8d2444beff2b1726a29a580a0068fd740c7d3c8de6",
+  "source_url": "https://osf.io/download/x6fb4/",
+  "article_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0257882",
+  "article_licence": "CC BY",
+  "attribution": "Shaw SL, Renik KM, Sass GG (2021), PLoS ONE 16(9):e0257882, doi:10.1371/journal.pone.0257882.",
+  "dataset_licence": "unresolved_unchanged",
+  "product_export": false,
+  "primary_metadata_attempt": {
+    "url": "https://api.osf.io/v2/nodes/kecb2/files/osfstorage/",
+    "http_status": 401,
+    "retried": false
+  },
+  "converted_columns": [
+    "avg.air.temp",
+    "avg.wind.speed",
+    "avg.sol.rad"
+  ],
+  "candidate_columns": {
+    "tot.precip": "article_cm_but_0.254_quantization_and_no_dictionary_column_mapping_not_verified"
+  },
+  "unresolved_columns": {
+    "baro": "published_signed_0800_1800_mb_trend_does_not_resolve_raw_nonnegative_encoding",
+    "water": "water_temperature_metric_mentioned_but_column_unit_depth_site_and_sampling_time_unverified",
+    "air.high": "column_unit_and_high_temperature_aggregation_unverified",
+    "dir.peak.wind": "peak_column_name_not_verified_daily_resultant_vector_semantics",
+    "lunar.dist": "distance_unit_unverified",
+    "lunar.illum": "fraction_interpretation_not_verified_by_source_dictionary",
+    "lunar.phase": "source_derived_category_retained_R_lunar_phase_paper_UTC_minus5_called_CST_inconsistency"
+  },
+  "audit": {
+    "rows": 8669,
+    "distinct_dates": 2050,
+    "factor_coverage": {
+      "avg.air.temp": {
+        "present": 8669,
+        "finite_numeric": 8669,
+        "minimum": 0.052,
+        "maximum": 34.648,
+        "negative": 0,
+        "zero": 0,
+        "dates_with_multiple_distinct_values": 1613
+      },
+      "avg.wind.speed": {
+        "present": 8669,
+        "finite_numeric": 8669,
+        "minimum": 0.0,
+        "maximum": 13.54,
+        "negative": 0,
+        "zero": 74,
+        "dates_with_multiple_distinct_values": 1613
+      },
+      "avg.sol.rad": {
+        "present": 8669,
+        "finite_numeric": 8669,
+        "minimum": 9.124,
+        "maximum": 434.9,
+        "negative": 0,
+        "zero": 0,
+        "dates_with_multiple_distinct_values": 0
+      },
+      "tot.precip": {
+        "present": 8669,
+        "finite_numeric": 8669,
+        "minimum": 0.0,
+        "maximum": 25.4,
+        "negative": 0,
+        "zero": 8141,
+        "dates_with_multiple_distinct_values": 224
+      },
+      "baro": {
+        "present": 8669,
+        "finite_numeric": 8669,
+        "minimum": 0.0,
+        "maximum": 224.0,
+        "negative": 0,
+        "zero": 2,
+        "dates_with_multiple_distinct_values": 0
+      },
+      "water": {
+        "present": 8669,
+        "finite_numeric": 8669,
+        "minimum": 0.0,
+        "maximum": 30.56,
+        "negative": 0,
+        "zero": 11,
+        "dates_with_multiple_distinct_values": 0
+      },
+      "air.high": {
+        "present": 8669,
+        "finite_numeric": 8669,
+        "minimum": 0.56,
+        "maximum": 36.67,
+        "negative": 0,
+        "zero": 0,
+        "dates_with_multiple_distinct_values": 0
+      },
+      "dir.peak.wind": {
+        "present": 8669,
+        "finite_numeric": 8669,
+        "minimum": 0.0,
+        "maximum": 359.94,
+        "negative": 0,
+        "zero": 1,
+        "dates_with_multiple_distinct_values": 0
+      },
+      "lunar.dist": {
+        "present": 8669,
+        "finite_numeric": 8669,
+        "minimum": 56.0,
+        "maximum": 63.8,
+        "negative": 0,
+        "zero": 0,
+        "dates_with_multiple_distinct_values": 0
+      },
+      "lunar.illum": {
+        "present": 8669,
+        "finite_numeric": 8669,
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "negative": 0,
+        "zero": 392,
+        "dates_with_multiple_distinct_values": 0
+      },
+      "lunar.phase": {
+        "present": 8669,
+        "finite_numeric": 0,
+        "minimum": null,
+        "maximum": null,
+        "negative": 0,
+        "zero": 0,
+        "dates_with_multiple_distinct_values": 0
+      }
+    },
+    "converted_metric_counts": {
+      "air_temperature": 8669,
+      "wind_speed": 8669,
+      "solar_radiation": 8669
+    },
+    "precipitation_encoding_audit": {
+      "positive_rows": 528,
+      "positive_rows_multiple_of_0_254": 513,
+      "meaning": "Observed quantization is an encoding clue only, not proof of mm, cm or inches."
+    },
+    "candidate_metric_counts": {
+      "precipitation": 8669
+    },
+    "source_bait_labels": {
+      "live": 5359,
+      "art": 3310
+    },
+    "source_guide_labels": {
+      "yes": 791,
+      "no": 7878
+    },
+    "source_lunar_labels": {
+      "Last quarter": 1054,
+      "Waning crescent": 1122,
+      "New": 1160,
+      "Waxing crescent": 1017,
+      "First quarter": 1126,
+      "Waxing gibbous": 1057,
+      "Full": 1085,
+      "Waning gibbous": 1048
+    },
+    "source_records_added": 0,
+    "weather_requests": 0,
+    "quota_added": 0
+  },
+  "interpretation": [
+    "No new trips, model fitting or coefficients.",
+    "Do not assign source weather to actual angler point or measured water depth.",
+    "Raw baro is not absolute pressure and cannot be assigned Pa or a signed change scale from this evidence.",
+    "Mean air and wind values vary within source dates; no unverified daily averaging is imposed.",
+    "Article prose defines metric units; an OSF column dictionary/code mapping remains unavailable."
+  ]
+}

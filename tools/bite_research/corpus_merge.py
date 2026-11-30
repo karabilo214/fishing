@@ -22,6 +22,7 @@ from xml.etree import ElementTree as ET
 
 from . import group_corpus, session_corpus
 from .belgium import load_batch as load_belgium
+from .bunbun_collector import load_candidate_cache as load_bunbun_candidate_cache
 from .bunbun_targets import load_batch as load_bunbun_targets
 from .cefas_creel import load_batch as load_cefas_creel
 from .cefas_preparation import audit_local as prepare_cefas_creel
@@ -32,6 +33,7 @@ from .eurasia_new_sessions import load_batch as load_eurasia_pilot
 from .everglades import load_batch as load_everglades
 from .expansion_batch import load_batch
 from .field_surveys import load_batch as load_field_surveys
+from .fishingsib_narrative_review import load_batch as load_fishingsib_narrative_review
 from .fishingsib_preparation import prepare as prepare_fishingsib
 from .israfish import load_batch as load_israfish
 from .japan_preparation import REVIEW as JAPAN_REVIEW
@@ -51,6 +53,7 @@ from .japan_scope_batch5 import SELECTION as JAPAN_SCOPE_BATCH5_SELECTION
 from .japan_scope_batch5 import review_batch as review_japan_scope_batch5
 from .japan_waterbody_anchors import validate as validate_japan_anchors
 from .kishinami_collector import load_candidate_cache
+from .kishinami_scope_review import load_review as load_kishinami_scope_review
 from .kishinami_targets import load_batch as load_kishinami_targets
 from .lure_trials import load_batch as load_lure_trials
 from .marukyu_competitions import load_batch as load_marukyu_pilot
@@ -60,6 +63,7 @@ from .pole_skill import load_batch as load_pole_skill
 from .ru_ua_target_reports import load_batch as load_ru_ua_targets
 from .source_target_review import NOAA_REVIEW, apply_noaa_target_review
 from .ukraine_facts_batch2 import load_batch as load_ukraine_batch2
+from .ukraine_facts_batch3 import load_batch as load_ukraine_batch3
 from .ukraine_preparation import REVIEW as UKRAINE_TARGET_REVIEW
 from .ukraine_preparation import prepare as prepare_ukrainian_reports
 from .wdfw_inland import load_batch as load_wdfw_inland
@@ -182,60 +186,165 @@ def csv_file(path):
     return session_corpus.csv_rows(path.read_bytes())
 
 
-def kishinami_candidate_units(root, seed_root, seed_records, snapshot_path=None):
-    """Verify pinned candidate evidence before adding only previously unseen reports."""
-    kishinami_candidate_path = snapshot_path or HERE / "kishinami_candidate_snapshot_20261130.json"
-    kishinami_snapshot = json.loads(kishinami_candidate_path.read_text())
-    candidate_bytes = (root / "candidate-cards.json").read_bytes()
-    if (
-        hashlib.sha256(candidate_bytes).hexdigest()
-        != kishinami_snapshot["private_outputs"]["candidate_cards_sha256"]
-    ):
-        raise ValueError("Kishinami candidate snapshot changed")
-    candidate_cards, kishinami_candidate_audit, candidate_assets = load_candidate_cache(
-        root, seed_root=seed_root
+def retailer_candidate_units(root, seed_root, seed_records, snapshot_path, loader, source_id):
+    """Verify pinned candidate evidence without inferring fishing geography or session scope."""
+    snapshot = json.loads(snapshot_path.read_text())
+    continuation = snapshot.get("format") == "retailer-continuation-candidate-snapshot-v1"
+    expected_source = (
+        "kishinami_targets"
+        if continuation and source_id == "kishinami_target_reports"
+        else source_id
     )
-    if candidate_cards != json.loads(candidate_bytes):
-        raise ValueError("Kishinami recomputed candidates differ from pinned view")
-    if canonical(sorted(candidate_assets, key=lambda a: a["path"])) != canonical(
-        sorted(kishinami_snapshot["source_assets"], key=lambda a: a["path"])
+    if snapshot["source_id"] != expected_source:
+        raise ValueError("Retailer candidate source identity mismatch")
+    if continuation:
+        for name, output in snapshot["private_outputs"].items():
+            if hashlib.sha256((root / name).read_bytes()).hexdigest() != output["sha256"]:
+                raise ValueError("Continuation output changed")
+    candidate_bytes = (root / "candidate-cards.json").read_bytes()
+    candidate_digest = (
+        snapshot["private_outputs"]["candidate-cards.json"]["sha256"]
+        if continuation
+        else snapshot["private_outputs"]["candidate_cards_sha256"]
+    )
+    if hashlib.sha256(candidate_bytes).hexdigest() != candidate_digest:
+        raise ValueError("Retailer candidate snapshot changed")
+    cards, audit, assets = loader(root, seed_root=seed_root)
+
+    def report_identity(card):
+        if "report_id" in card:
+            return card["report_id"]
+        # A repeated structured field must not discard the stable article identity.
+        prefix = "https://kishinami.jp/result/result-"
+        url = card.get("url", "")
+        if (
+            source_id == "kishinami_target_reports"
+            and url.startswith(prefix)
+            and url.endswith("/")
+            and url[len(prefix) : -1].isdigit()
+            and card.get("parse_status") == "ambiguous_structured_fields_manual_review_required"
+        ):
+            return url[len(prefix) : -1]
+        raise ValueError("Retailer report identity missing")
+
+    def card_key(card):
+        return card["url"] if "url" in card else report_identity(card)
+
+    if sorted(cards, key=card_key) != sorted(json.loads(candidate_bytes), key=card_key):
+        raise ValueError("Retailer recomputed candidates differ from pinned view")
+    if canonical(sorted(assets, key=lambda a: a["path"])) != canonical(
+        sorted(snapshot["source_assets"], key=lambda a: a["path"])
     ):
-        raise ValueError("Kishinami cached assets differ from pinned inventory")
+        raise ValueError("Retailer cached assets differ from pinned inventory")
+    if len({report_identity(card) for card in cards}) != len(cards):
+        raise ValueError("Repeated retailer report identity")
     seed_ids = {row["unit_key"] for row in seed_records}
     records = []
-    kishinami_added = 0
-    for card in candidate_cards:
-        if card["report_id"] in seed_ids:
+    for card in cards:
+        report_id = report_identity(card)
+        if report_id in seed_ids:
             continue
+        outcomes = {"unreviewed_quantity_components": card.get("quantity_components", [])}
+        if "mass_components" in card:
+            outcomes["unreviewed_mass_components"] = card["mass_components"]
+        conflict = card.get("source_calendar_weekday_conflict", False)
         records.append(
             unit(
-                "kishinami_target_reports",
-                card["report_id"],
+                source_id,
+                report_id,
                 "angling_report",
-                "Eurasia",
-                "JP:kishinami:unresolved:" + card["report_id"],
-                country="JP",
-                local_date=None
-                if card["source_calendar_weekday_conflict"]
-                else card["fishing_date"],
-                outcomes={"unreviewed_quantity_components": card["quantity_components"]},
+                "Unresolved",
+                source_id + ":unresolved:" + report_id,
+                local_date=None if conflict else card.get("fishing_date"),
+                outcomes=outcomes,
                 flags=[
                     "source_licence_unresolved",
                     "candidate_personal_scope_unreviewed",
                     "reported_clock_not_active_effort",
+                    "fishing_geography_requires_review",
                 ]
-                + (
-                    ["source_calendar_weekday_conflict"]
-                    if card["source_calendar_weekday_conflict"]
-                    else []
-                ),
-                context={"candidate_preparation": card},
+                + (["source_calendar_weekday_conflict"] if conflict else []),
+                context={
+                    "candidate_preparation": card,
+                    "source_archive_country": "JP",
+                    "source_archive_country_is_not_fishing_country": True,
+                },
             )
         )
-        kishinami_added += 1
-    kishinami_candidate_audit["new_report_units"] = kishinami_added
-    kishinami_candidate_audit["preserved_reviewed_seed_reports"] = len(seed_ids)
-    return records, kishinami_candidate_audit, candidate_assets
+    audit["new_report_units"] = len(records)
+    audit["preserved_reviewed_seed_reports"] = len(seed_ids)
+    return records, audit, assets
+
+
+def kishinami_candidate_units(root, seed_root, seed_records, snapshot_path=None):
+    """Compatibility entry point for the pinned Kishinami candidate snapshot."""
+    return retailer_candidate_units(
+        root,
+        seed_root,
+        seed_records,
+        snapshot_path or HERE / "kishinami_candidate_snapshot_20261130.json",
+        load_candidate_cache,
+        "kishinami_target_reports",
+    )
+
+
+def apply_kishinami_scope_reviews(records, reviews):
+    """Keep scope adjudication attached to the existing source card and its raw SHA."""
+    index = {
+        row["unit_key"]: row for row in records if row["source_id"] == "kishinami_target_reports"
+    }
+    seen, pairs = set(), []
+    for review in reviews:
+        key = review["report_id"]
+        row = index.get(key)
+        if row is None or key in seen:
+            raise ValueError("Kishinami scope review identity missing or repeated")
+        seen.add(key)
+        source = row["context"].get("candidate_preparation", {})
+        if source.get("source_sha256") != review["source_asset"]["sha256"]:
+            raise ValueError("Kishinami scope review does not match source card")
+        pairs.append((row, review))
+    for row, review in pairs:
+        row["context"]["scope_review"] = review
+        row["flags"] = sorted(set(row["flags"]) | {"scope_review_not_session_qualification"})
+    return len(pairs)
+
+
+def apply_fishingsib_narrative_reviews(records, reviews):
+    """Attach reviewed facts to original reports; never append another report per review."""
+    index = {
+        (row["source_id"], row["unit_key"]): row
+        for row in records
+        if row["source_id"] == "fishingsib2026"
+    }
+    pairs, seen = [], set()
+    for review in reviews:
+        key = (review["source_id"], review["context"]["source_report_id"])
+        row = index.get(key)
+        if row is None or key in seen:
+            raise ValueError("FishingSib narrative review identity missing or repeated")
+        seen.add(key)
+        if (
+            row["context"].get("text_sha256") != review["context"]["source_text_sha256"]
+            or review["context"]["source_asset_sha256"]
+            not in row["context"].get("source_snapshots", [])
+            or "reviewed_report_facts" in row["outcomes"]
+        ):
+            raise ValueError("FishingSib narrative review does not match original source")
+        pairs.append((row, review))
+    for row, review in pairs:
+        row["outcomes"]["reviewed_report_facts"] = review["outcomes"]["reviewed_report_facts"]
+        row["context"]["narrative_review"] = review["context"]
+        row["context"]["manual_country_status"] = (
+            "confirmed_from_report"
+            if review.get("country")
+            else "narrative_unconfirmed_preserve_declared_source_region"
+        )
+        if row.get("country") is None and review.get("country") is not None:
+            row["country"] = review["country"]
+            row["region"] = review["region"]
+        row["flags"] = sorted(set(row["flags"]) | set(review["flags"]))
+    return len(pairs)
 
 
 def existing_units(root):
@@ -1227,7 +1336,12 @@ def main(argv=None):
     ukraine_records, ukraine_audit, ukraine_assets = load_ukraine_batch2(eurasia_root, unit)
     if ukraine_assets:
         raise ValueError("Additional Ukrainian review must reuse inventoried source assets")
-    ukraine_all = eurasia_records + ukraine_records
+    ukraine_batch3_records, ukraine_batch3_audit, ukraine_batch3_assets = load_ukraine_batch3(
+        eurasia_root, unit
+    )
+    if ukraine_batch3_assets:
+        raise ValueError("Third Ukrainian review must reuse inventoried source assets")
+    ukraine_all = eurasia_records + ukraine_records + ukraine_batch3_records
     assets_by_url = {asset["url"]: asset for asset in eurasia_assets}
     for row in ukraine_all:
         asset = assets_by_url[row["context"]["source_url"]]
@@ -1237,7 +1351,7 @@ def main(argv=None):
     ukraine_by_key = {row["unit_key"]: row for row in ukraine_prepared}
     for row in ukraine_all:
         row["context"]["target_preparation"] = ukraine_by_key[row["unit_key"]]
-    records += ukraine_records
+    records += ukraine_records + ukraine_batch3_records
     marukyu_root = args.data / "ayu-competition-20261130"
     marukyu_records, marukyu_audit, marukyu_assets = load_marukyu_pilot(marukyu_root, unit)
     records += marukyu_records
@@ -1273,20 +1387,94 @@ def main(argv=None):
         }
         for asset in candidate_assets
     ]
+    from .retailer_continuation import load_job_cache
+
+    continuation_audits = []
+    for job_number in (1, 2, 3):
+        job_root = args.data / f"retailer-continuation-20261130-job{job_number}"
+        manifest_name = (
+            "retailer_continuation_snapshot_20261130.json"
+            if job_number == 1
+            else f"retailer_continuation_job{job_number}_snapshot_20261130.json"
+        )
+        job_rows, job_audit, job_assets = retailer_candidate_units(
+            job_root,
+            kishinami_root,
+            [row for row in records if row["source_id"] == "kishinami_target_reports"],
+            HERE / manifest_name,
+            lambda root, seed_root: load_job_cache(root),
+            "kishinami_target_reports",
+        )
+        records += job_rows
+        continuation_audits.append(job_audit)
+        inventory += [
+            {
+                **asset,
+                "source": "kishinami_target_reports",
+                "license": "unresolved_research_quarantine_no_product_export",
+                "root": str(job_root.relative_to(args.data)),
+            }
+            for asset in job_assets
+        ]
     bunbun_root = args.data / "bunbun-pilot-20261130"
     bunbun_records, bunbun_audit, bunbun_assets = load_bunbun_targets(bunbun_root, unit)
     records += bunbun_records
     inventory += [
         {**asset, "root": str(bunbun_root.relative_to(args.data))} for asset in bunbun_assets
     ]
+    bunbun_candidate_root = args.data / "bunbun-expansion-20261130"
+    bunbun_candidate_path = HERE / "bunbun_candidate_snapshot_20261130.json"
+    bunbun_candidate_records, bunbun_candidate_audit, bunbun_candidate_assets = (
+        retailer_candidate_units(
+            bunbun_candidate_root,
+            bunbun_root,
+            bunbun_records,
+            bunbun_candidate_path,
+            load_bunbun_candidate_cache,
+            "bunbun_target_reports",
+        )
+    )
+    records += bunbun_candidate_records
+    inventory += [
+        {
+            **asset,
+            "source": "bunbun_target_reports",
+            "license": "unresolved_research_quarantine_no_product_export",
+            "root": str(bunbun_candidate_root.relative_to(args.data)),
+        }
+        for asset in bunbun_candidate_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
     }
     for row in records:
-        if row["country"] is None:
+        if row["country"] is None and not row["context"].get(
+            "source_archive_country_is_not_fishing_country"
+        ):
             row["country"] = country_by_source.get(row["source_id"])
     records = deduplicate(records)
+    from .escanaba_covariates import attach_reviewed_context
+
+    escanaba_covariates_audit = attach_reviewed_context(
+        records,
+        args.data / "session-expansion/escanaba2021/incidental.csv",
+        args.data / "escanaba-covariates-20261130/article.html",
+    )
+    kishinami_scope_rows, kishinami_scope_audit = load_kishinami_scope_review(
+        kishinami_candidate_root
+    )
+    kishinami_scope_audit["attached_to_original_reports"] = apply_kishinami_scope_reviews(
+        records, kishinami_scope_rows
+    )
+    narrative_reviews, fishingsib_review_audit, narrative_assets = load_fishingsib_narrative_review(
+        batch_root, unit
+    )
+    if narrative_assets:
+        raise ValueError("FishingSib narrative review must reuse existing assets")
+    fishingsib_review_audit["attached_to_original_reports"] = apply_fishingsib_narrative_reviews(
+        records, narrative_reviews
+    )
     fishingsib_rows = [row for row in records if row["source_id"] == "fishingsib2026"]
     fishingsib_views, fishingsib_audit = prepare_fishingsib(fishingsib_rows)
     for row, view in zip(fishingsib_rows, fishingsib_views, strict=True):
@@ -1313,6 +1501,7 @@ def main(argv=None):
             "belgium": belgium_audit,
             "israfish": israfish_audit,
             "cefas_creel": cefas_audit,
+            "escanaba_source_covariates": escanaba_covariates_audit,
             "cefas_preparation": cefas_preparation_audit,
             "cefas_session_review_sha256": hashlib.sha256(
                 (HERE / "cefas_session_review.json").read_bytes()
@@ -1323,6 +1512,10 @@ def main(argv=None):
             "japan_preparation": japan_preparation_audit,
             "japan_target_review_sha256": hashlib.sha256(JAPAN_REVIEW.read_bytes()).hexdigest(),
             "fishingsib_preparation": fishingsib_audit,
+            "fishingsib_narrative_review": fishingsib_review_audit,
+            "fishingsib_narrative_review_sha256": hashlib.sha256(
+                (HERE / "fishingsib_narrative_review.json").read_bytes()
+            ).hexdigest(),
             "japan_waterbody_anchors": japan_anchor_audit,
             "japan_waterbody_anchors_sha256": hashlib.sha256(
                 japan_anchor_path.read_bytes()
@@ -1353,6 +1546,10 @@ def main(argv=None):
             ).hexdigest(),
             "eurasia_pilot": eurasia_audit,
             "ukraine_additional_review": ukraine_audit,
+            "ukraine_third_review": ukraine_batch3_audit,
+            "ukraine_third_review_sha256": hashlib.sha256(
+                (HERE / "ukraine_facts_batch3.json").read_bytes()
+            ).hexdigest(),
             "ukraine_preparation": ukraine_preparation_audit,
             "ukraine_target_review_sha256": hashlib.sha256(
                 UKRAINE_TARGET_REVIEW.read_bytes()
@@ -1361,7 +1558,16 @@ def main(argv=None):
             "ru_ua_target_reports": targets_audit,
             "kishinami_target_reports": kishinami_audit,
             "bunbun_target_reports": bunbun_audit,
+            "retailer_continuations": continuation_audits,
+            "bunbun_candidates": bunbun_candidate_audit,
+            "bunbun_candidate_snapshot_sha256": hashlib.sha256(
+                bunbun_candidate_path.read_bytes()
+            ).hexdigest(),
             "kishinami_candidates": kishinami_candidate_audit,
+            "kishinami_scope_review": kishinami_scope_audit,
+            "kishinami_scope_review_sha256": hashlib.sha256(
+                (HERE / "kishinami_scope_review.json").read_bytes()
+            ).hexdigest(),
             "kishinami_candidate_snapshot_sha256": hashlib.sha256(
                 kishinami_candidate_path.read_bytes()
             ).hexdigest(),

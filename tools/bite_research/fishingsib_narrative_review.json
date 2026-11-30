@@ -1,0 +1,1152 @@
+{
+  "version": 1,
+  "queue_sha256": "38e09d839aafeb27c1c296aa69221cf4f501e37805f73669e17180824f82aa67",
+  "selection": [
+    {
+      "report_id": "160368",
+      "source_asset_path": "fishingsib/page-134.html",
+      "source_asset_sha256": "a1881e09b0b70082bae4d459b6cab3712eb028ab25c9133f0bf9e3d0cd60c352",
+      "text_sha256": "5780c554e96f19b00fdef7ce5da11af6383081ee2327204af9b5e68358f0fe70",
+      "selection_lane": "personal_quantity_window_candidate"
+    },
+    {
+      "report_id": "163581",
+      "source_asset_path": "fishingsib/page-087.html",
+      "source_asset_sha256": "c5ead8916771a069fb05741b7bc44465233d16bed4953f443da90dc8cb3520b6",
+      "text_sha256": "1969087c53d96312b89e13caefa0246846e0cc26ade73390a9bff545baa1dd99",
+      "selection_lane": "personal_quantity_window_candidate"
+    },
+    {
+      "report_id": "165111",
+      "source_asset_path": "fishingsib/page-061.html",
+      "source_asset_sha256": "11083c063b89dd40a87b68d693c367cbf4e3b555b5b1714d577088f2a56e6260",
+      "text_sha256": "ff60ea52590c560603709b31b311f277a0d4ab56c83b8e422f2cfb66b8c0913d",
+      "selection_lane": "personal_quantity_window_candidate"
+    },
+    {
+      "report_id": "166376",
+      "source_asset_path": "fishingsib/page-043.html",
+      "source_asset_sha256": "b8b09e42fccf3317e9cf341341a36cd752928633467fb4dda1d10d2149a253f3",
+      "text_sha256": "dfab042056c82ab561a59527e59ba152da4468dc141031a063b14ba32f321416",
+      "selection_lane": "personal_quantity_window_candidate"
+    },
+    {
+      "report_id": "160855",
+      "source_asset_path": "fishingsib/page-129.html",
+      "source_asset_sha256": "a8add88837d4aae784f3e8efc0bf43cdba0bde9d56b846217545e3c0a3e016d5",
+      "text_sha256": "709be612b865759e367da1bc94da7e341cd594d3235ec25a41b28dadaaa9b164",
+      "selection_lane": "personal_quantity_window_candidate"
+    },
+    {
+      "report_id": "166300",
+      "source_asset_path": "fishingsib/page-044.html",
+      "source_asset_sha256": "b209964eb2efde5811f23f1b890b4c0471bebec99579c8f6004c88523e880234",
+      "text_sha256": "917e13e0e9d451fe48b5f0d9729516c51017ec8d562552c8f7695ec5ec83f8ac",
+      "selection_lane": "personal_quantity_window_candidate"
+    },
+    {
+      "report_id": "169105",
+      "source_asset_path": "fishingsib/page-005.html",
+      "source_asset_sha256": "873bb8dc8768f5296fcc413bb25f973cb9ac5f267cd55f2545931ec202cb15a0",
+      "text_sha256": "121edca51da94536e8720f190c8fe3ab354982e77187fb5a398763565632d07a",
+      "selection_lane": "personal_quantity_and_structured_clock_candidate"
+    },
+    {
+      "report_id": "168688",
+      "source_asset_path": "fishingsib/page-010.html",
+      "source_asset_sha256": "e77e2d6462653c7e67fdff72c5d697f27b4609868033c5d2031e4f814ccaf13b",
+      "text_sha256": "290047893153329b90deaef699674f56f4982381d1a355e1ff79fea3a05e6932",
+      "selection_lane": "personal_quantity_and_structured_clock_candidate"
+    },
+    {
+      "report_id": "162558",
+      "source_asset_path": "fishingsib/page-104.html",
+      "source_asset_sha256": "732dd006a883411e9ec2b2da016bb70c77050ca85d5807f808ac39a9e2064b01",
+      "text_sha256": "5492c09fbf4efa38e154af615d1ea89f7ab1c3bd4fb4f8e096a431b18cba16a3",
+      "selection_lane": "personal_quantity_and_structured_clock_candidate"
+    },
+    {
+      "report_id": "163688",
+      "source_asset_path": "fishingsib/page-085.html",
+      "source_asset_sha256": "83d086dbc2e85c0a8435c50b9342f7b45330e0f05b1fc1b4f3e2740ddfe5fd6e",
+      "text_sha256": "bf6b3379db5131f62ffa54c9977ee42d3ec00bd2ded25ea0807820a1401fe7b9",
+      "selection_lane": "personal_quantity_and_structured_clock_candidate"
+    },
+    {
+      "report_id": "165077",
+      "source_asset_path": "fishingsib/page-061.html",
+      "source_asset_sha256": "11083c063b89dd40a87b68d693c367cbf4e3b555b5b1714d577088f2a56e6260",
+      "text_sha256": "8c782cd0ed6313b26f506d1e25a4455f36b4e38835f21ea8c70a55feecaf6645",
+      "selection_lane": "personal_quantity_and_structured_clock_candidate"
+    },
+    {
+      "report_id": "166463",
+      "source_asset_path": "fishingsib/page-041.html",
+      "source_asset_sha256": "d4e1844820327a8146622bb25b3f0b90ccb80ade07da8dc92c6e8f9e05cce2c2",
+      "text_sha256": "2e5c63708eba531c62d11154d3fc6ae8fd0927b16dc6fbe4b5ba66c397f2b43d",
+      "selection_lane": "personal_quantity_and_structured_clock_candidate"
+    },
+    {
+      "report_id": "166735",
+      "source_asset_path": "fishingsib/page-037.html",
+      "source_asset_sha256": "a978acd4c469960220757faf7b064bedb5f2faaf752e2a96674d8e5fa5ac1293",
+      "text_sha256": "5d74babfbeec9347c1b4b674b83579fabcad14135e70f42689b9a447d91b46d2",
+      "selection_lane": "personal_quantity_and_structured_clock_candidate"
+    },
+    {
+      "report_id": "168915",
+      "source_asset_path": "fishingsib/page-008.html",
+      "source_asset_sha256": "2f94cc17654ddda80e11b7da644737bb52889b4b4714e6b3b0b5b80ff827cbfd",
+      "text_sha256": "a49f61da57121cf656da0fb3bb69e399d2c9c8105209f66c88482b7579a7ea28",
+      "selection_lane": "personal_quantity_and_structured_clock_candidate"
+    },
+    {
+      "report_id": "159020",
+      "source_asset_path": "fishingsib/page-146.html",
+      "source_asset_sha256": "90f8bc83ac0f8df1c30430dd5db55f6aa6835f59e2bbcfe68cb527c6f0e4c251",
+      "text_sha256": "6a70d29a324083d1e0ac9fd01f98e6441c307e6fb677cfb53fa113b23b7e441e",
+      "selection_lane": "mixed_numeric"
+    },
+    {
+      "report_id": "159566",
+      "source_asset_path": "fishingsib/page-141.html",
+      "source_asset_sha256": "559c799d1f49aada2ca154ccbc88757caeae2f4746a144498a38e1962690654f",
+      "text_sha256": "33d676ed9b302b0b9711b95ee9a12d6c92546df02924922afbe3f1b4b06a26f2",
+      "selection_lane": "mixed_numeric"
+    },
+    {
+      "report_id": "164112",
+      "source_asset_path": "fishingsib/page-077.html",
+      "source_asset_sha256": "285239bd464cf6f089b5431e442d1af94ef591406c498c4fb355bd7fa747ec6b",
+      "text_sha256": "ead43da6d1589448970f5bf196e611ef022cf2b607f0a219c3b89c2df20cf1f3",
+      "selection_lane": "mixed_numeric"
+    },
+    {
+      "report_id": "164656",
+      "source_asset_path": "fishingsib/page-068.html",
+      "source_asset_sha256": "07801375d025fa92ab44071a3d7c4b0207f61ba2411f5edec6afdadd0cdb1e7f",
+      "text_sha256": "27da06f9974321bd67b9408a732fabc6f1f72c1a9772055e08a4d1cf9a7ac612",
+      "selection_lane": "mixed_numeric"
+    },
+    {
+      "report_id": "168340",
+      "source_asset_path": "fishingsib/page-014.html",
+      "source_asset_sha256": "6c226df7547e773f76620a092d66c84615d255b9f26c9d69eef879a7a7d0eaec",
+      "text_sha256": "90a3e94eb7acea6b15a85bf3f4edb93cbe506d491fdf11eda16a94f39e4aafc8",
+      "selection_lane": "mixed_numeric"
+    },
+    {
+      "report_id": "168380",
+      "source_asset_path": "fishingsib/page-014.html",
+      "source_asset_sha256": "6c226df7547e773f76620a092d66c84615d255b9f26c9d69eef879a7a7d0eaec",
+      "text_sha256": "9bc32bd974e08f00cbbf54b2c71288f86970f9b7ea21a90226cc81d575ace872",
+      "selection_lane": "mixed_numeric"
+    },
+    {
+      "report_id": "159041",
+      "source_asset_path": "fishingsib/page-146.html",
+      "source_asset_sha256": "90f8bc83ac0f8df1c30430dd5db55f6aa6835f59e2bbcfe68cb527c6f0e4c251",
+      "text_sha256": "2e8ef2c1d2a4039c2d116ac6d926fe184701511a6a05c21e3bf03726ad88db9b",
+      "selection_lane": "mixed_numeric"
+    },
+    {
+      "report_id": "159711",
+      "source_asset_path": "fishingsib/page-140.html",
+      "source_asset_sha256": "9a62a09d0c3244b62558f46f62f962a50d112b9b584c585c8bced1e7564f726a",
+      "text_sha256": "63dea5d02c1a560d42490833eece6559050998025665a6508e144a024afbe017",
+      "selection_lane": "mixed_numeric"
+    },
+    {
+      "report_id": "161569",
+      "source_asset_path": "fishingsib/page-121.html",
+      "source_asset_sha256": "c5dd2ca3030ff6c14646efa8d5ccf6cf0f1ac7ad8df7f598c3cd5e4d5f95c2a8",
+      "text_sha256": "0d7774bf2cc94de6637e28ed9f9c1fd1469c651da5106284f6fe7aacb1065afa",
+      "selection_lane": "mixed_numeric"
+    },
+    {
+      "report_id": "161657",
+      "source_asset_path": "fishingsib/page-120.html",
+      "source_asset_sha256": "225ebbe52034bb7ffd3800c3ca6d89640404d37439bcf122a43ccec643274ca5",
+      "text_sha256": "894e7e3b3cc5fbd37c3be9e421ae2dabf033785903fda9d1d5a9807a18a9617b",
+      "selection_lane": "mixed_numeric"
+    }
+  ],
+  "reviewed_reports": [
+    {
+      "report_id": "160368",
+      "source_asset_path": "fishingsib/page-134.html",
+      "source_asset_sha256": "a1881e09b0b70082bae4d459b6cab3712eb028ab25c9133f0bf9e3d0cd60c352",
+      "text_sha256": "5780c554e96f19b00fdef7ce5da11af6383081ee2327204af9b5e68358f0fe70",
+      "structured_fields_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 21000,
+        "depth_range_m": [
+          3.2,
+          3.5
+        ],
+        "catches": [
+          {
+            "source_label": "плотва",
+            "count": 1
+          },
+          {
+            "source_label": "подлещик",
+            "count": null
+          },
+          {
+            "source_label": "ёрш",
+            "count": 1
+          }
+        ],
+        "mass_upper_bound_single_kg": 0.25,
+        "reported_line_break_count": 2
+      }
+    },
+    {
+      "report_id": "163581",
+      "source_asset_path": "fishingsib/page-087.html",
+      "source_asset_sha256": "c5ead8916771a069fb05741b7bc44465233d16bed4953f443da90dc8cb3520b6",
+      "text_sha256": "1969087c53d96312b89e13caefa0246846e0cc26ade73390a9bff545baa1dd99",
+      "structured_fields_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 21600,
+        "catches": [
+          {
+            "source_label": "окунь + чебак",
+            "count": 126
+          }
+        ],
+        "other_actor_counts": [
+          163,
+          175
+        ],
+        "party_size": 3,
+        "country": "RU",
+        "date_month_day": "12-18",
+        "total_count": 126
+      }
+    },
+    {
+      "report_id": "165111",
+      "source_asset_path": "fishingsib/page-061.html",
+      "source_asset_sha256": "11083c063b89dd40a87b68d693c367cbf4e3b555b5b1714d577088f2a56e6260",
+      "text_sha256": "ff60ea52590c560603709b31b311f277a0d4ab56c83b8e422f2cfb66b8c0913d",
+      "structured_fields_sha256": "9ee9eb2a3f85801fb10af5f2292698a245642c28202b183cf7171fb83508223c",
+      "facts": {
+        "scope": "party",
+        "date_range": [
+          "2025-06-21",
+          "2025-06-22"
+        ],
+        "window_seconds": 36000,
+        "count_range": [
+          25,
+          30
+        ],
+        "catches": [
+          {
+            "source_label": "лещ",
+            "count": null
+          },
+          {
+            "source_label": "язь",
+            "count": null
+          },
+          {
+            "source_label": "плотва",
+            "count": null
+          },
+          {
+            "source_label": "елец",
+            "count": null
+          },
+          {
+            "source_label": "судак",
+            "count": null
+          }
+        ],
+        "stages": [
+          {
+            "scope": "author_before_04",
+            "catches": [
+              {
+                "source_label": "плотва",
+                "count": 1
+              },
+              {
+                "source_label": "елец",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "scope": "author_04_05",
+            "window_seconds": 3600,
+            "catches": [
+              {
+                "source_label": "судак",
+                "count": 3
+              }
+            ]
+          }
+        ],
+        "fate": "small_released_larger_retained",
+        "flags": [
+          "overnight_window_not_zero",
+          "range_actor_party_from_context"
+        ]
+      }
+    },
+    {
+      "report_id": "166376",
+      "source_asset_path": "fishingsib/page-043.html",
+      "source_asset_sha256": "b8b09e42fccf3317e9cf341341a36cd752928633467fb4dda1d10d2149a253f3",
+      "text_sha256": "dfab042056c82ab561a59527e59ba152da4468dc141031a063b14ba32f321416",
+      "structured_fields_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "facts": {
+        "scope": "party",
+        "stages": [
+          {
+            "scope": "july25_27",
+            "catches": [
+              {
+                "source_label": "щука",
+                "count": 12
+              },
+              {
+                "source_label": "окунь",
+                "count": 5
+              },
+              {
+                "source_label": "язь",
+                "count": null
+              }
+            ]
+          },
+          {
+            "scope": "august15_17",
+            "catches": [
+              {
+                "source_label": "окунь",
+                "count": 12
+              },
+              {
+                "source_label": "щука",
+                "count": 8
+              },
+              {
+                "source_label": "судак",
+                "count": 4
+              }
+            ]
+          },
+          {
+            "scope": "september19_21",
+            "catches": [
+              {
+                "source_label": "окунь",
+                "count": 9
+              },
+              {
+                "source_label": "щука",
+                "count": 4
+              },
+              {
+                "source_label": "судак",
+                "count": 1
+              }
+            ],
+            "single_mass_kg": 3.6
+          },
+          {
+            "scope": "october10_12",
+            "catches": [
+              {
+                "source_label": "судак",
+                "count": 5
+              },
+              {
+                "source_label": "окунь",
+                "count": 1
+              },
+              {
+                "source_label": "лещ",
+                "count": 1
+              },
+              {
+                "source_label": "щука",
+                "count": 6
+              }
+            ],
+            "capture_mode_bream": "foul_hooked"
+          },
+          {
+            "scope": "october25_27",
+            "positive_unquantified": true
+          }
+        ],
+        "lost_count": 1,
+        "flags": [
+          "five_multiday_outings_not_one_session",
+          "lost_mass_visual_estimate_not_measured",
+          "first_pike_3000_unit_not_explicit"
+        ]
+      }
+    },
+    {
+      "report_id": "160855",
+      "source_asset_path": "fishingsib/page-129.html",
+      "source_asset_sha256": "a8add88837d4aae784f3e8efc0bf43cdba0bde9d56b846217545e3c0a3e016d5",
+      "text_sha256": "709be612b865759e367da1bc94da7e341cd594d3235ec25a41b28dadaaa9b164",
+      "structured_fields_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "facts": {
+        "scope": "party",
+        "party_size": 2,
+        "stages": [
+          {
+            "scope": "saturday_perch_phase",
+            "window_seconds": 14400,
+            "depth_m": 3,
+            "source_mass_number": "3,700",
+            "mass_unit": "not_explicit"
+          },
+          {
+            "scope": "sunday",
+            "end_clock": "16:30",
+            "catches": [
+              {
+                "source_label": "окунь",
+                "count": 7,
+                "actor": "companion"
+              },
+              {
+                "source_label": "окунь",
+                "count": 3,
+                "actor": "author"
+              }
+            ],
+            "source_mass_number": "3,600 гр",
+            "mass_unit": "source_ambiguous_not_converted"
+          }
+        ],
+        "flags": [
+          "two_days",
+          "hole_counts_not_whole_total"
+        ]
+      }
+    },
+    {
+      "report_id": "166300",
+      "source_asset_path": "fishingsib/page-044.html",
+      "source_asset_sha256": "b209964eb2efde5811f23f1b890b4c0471bebec99579c8f6004c88523e880234",
+      "text_sha256": "917e13e0e9d451fe48b5f0d9729516c51017ec8d562552c8f7695ec5ec83f8ac",
+      "structured_fields_sha256": "3ced1f967b3599c2b0fe0452796c11fc8e2a016f32b5b1fbf4e15ab743c0dd3c",
+      "facts": {
+        "scope": "author",
+        "stages": [],
+        "recurring_count_range": [
+          1,
+          2
+        ],
+        "recurring_window_seconds": 10800,
+        "flags": [
+          "explicit_two_week_overview_not_single_session",
+          "structured_date_time_not_whole_overview"
+        ]
+      }
+    },
+    {
+      "report_id": "169105",
+      "source_asset_path": "fishingsib/page-005.html",
+      "source_asset_sha256": "873bb8dc8768f5296fcc413bb25f973cb9ac5f267cd55f2545931ec202cb15a0",
+      "text_sha256": "121edca51da94536e8720f190c8fe3ab354982e77187fb5a398763565632d07a",
+      "structured_fields_sha256": "f944b613937bfc77b500f727bc13944a7922a8743a04dcf6c5317a0f040cb0ff",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 16200,
+        "catches": [
+          {
+            "source_label": "елец",
+            "count": 2
+          }
+        ],
+        "lost_count": 2,
+        "depth_approx_m": 1,
+        "other_actor_catches": [
+          {
+            "source_label": "язь",
+            "count": 1
+          },
+          {
+            "source_label": "сорога",
+            "count": 1
+          }
+        ],
+        "stages": [
+          {
+            "scope": "author_bottom_gear",
+            "bite_count": 0
+          }
+        ],
+        "flags": [
+          "historical_float_targets_not_current_targets"
+        ]
+      }
+    },
+    {
+      "report_id": "168688",
+      "source_asset_path": "fishingsib/page-010.html",
+      "source_asset_sha256": "e77e2d6462653c7e67fdff72c5d697f27b4609868033c5d2031e4f814ccaf13b",
+      "text_sha256": "290047893153329b90deaef699674f56f4982381d1a355e1ff79fea3a05e6932",
+      "structured_fields_sha256": "e87cc140c3fbb672132145d53889d677a8018b68fe447be784890cc0076da75c",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 16200,
+        "catches": [
+          {
+            "source_label": "окунь",
+            "count": 4,
+            "capture_method": "spinning_small"
+          },
+          {
+            "source_label": "окунь",
+            "count": 1,
+            "capture_method": "float_large"
+          },
+          {
+            "source_label": "подлещик",
+            "count": 11
+          },
+          {
+            "source_label": "сорога",
+            "count": 2
+          }
+        ],
+        "stages": [
+          {
+            "scope": "corn_bait_subset",
+            "catches": [
+              {
+                "source_label": "плотва",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "mass_lower_bound_exclusive_kg": 2,
+        "flags": [
+          "corn_roach_subset_not_additional_fish"
+        ]
+      }
+    },
+    {
+      "report_id": "162558",
+      "source_asset_path": "fishingsib/page-104.html",
+      "source_asset_sha256": "732dd006a883411e9ec2b2da016bb70c77050ca85d5807f808ac39a9e2064b01",
+      "text_sha256": "5492c09fbf4efa38e154af615d1ea89f7ab1c3bd4fb4f8e096a431b18cba16a3",
+      "structured_fields_sha256": "3d33495c7e561838940ea40a6ab020b97f0bb2fe2e40d2f09df736765a63a21b",
+      "facts": {
+        "scope": "party",
+        "party_size": 2,
+        "window_seconds": 16200,
+        "catches": [
+          {
+            "source_label": "щука",
+            "count": 10,
+            "released_count": 1
+          },
+          {
+            "source_label": "окунь",
+            "count": 8
+          }
+        ],
+        "flags": [
+          "clock_includes_boat_preparation",
+          "separate_reported_duration_4_5_hours"
+        ]
+      }
+    },
+    {
+      "report_id": "163688",
+      "source_asset_path": "fishingsib/page-085.html",
+      "source_asset_sha256": "83d086dbc2e85c0a8435c50b9342f7b45330e0f05b1fc1b4f3e2740ddfe5fd6e",
+      "text_sha256": "bf6b3379db5131f62ffa54c9977ee42d3ec00bd2ded25ea0807820a1401fe7b9",
+      "structured_fields_sha256": "4f148e879be7d6284a0fa81e4801526e88ac2505b6fbc383b5fc14a9840970f7",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 25200,
+        "catches": [
+          {
+            "source_label": "окунь",
+            "count": 25
+          },
+          {
+            "source_label": "чебак",
+            "count": 20,
+            "count_precision": "dozens_expression"
+          }
+        ],
+        "stages": [
+          {
+            "scope": "before14",
+            "catches": [
+              {
+                "source_label": "окунь",
+                "count": 20,
+                "count_precision": "dozens_expression"
+              }
+            ]
+          },
+          {
+            "scope": "roach_phase",
+            "depth_m": 7
+          }
+        ],
+        "targets": [
+          "окунь",
+          "сорога"
+        ]
+      }
+    },
+    {
+      "report_id": "165077",
+      "source_asset_path": "fishingsib/page-061.html",
+      "source_asset_sha256": "11083c063b89dd40a87b68d693c367cbf4e3b555b5b1714d577088f2a56e6260",
+      "text_sha256": "8c782cd0ed6313b26f506d1e25a4455f36b4e38835f21ea8c70a55feecaf6645",
+      "structured_fields_sha256": "0ebec369555fc15029224211ee0a7efcdc2ad4e217b02261a7360cf120cb4904",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 14400,
+        "retained_count": 8,
+        "catches": [
+          {
+            "source_label": "окунь",
+            "count": null,
+            "retained_count": 8
+          }
+        ],
+        "other_actor_catches": [
+          {
+            "source_label": "судак",
+            "count": 1
+          }
+        ],
+        "flags": [
+          "retained_subset_not_total",
+          "per_colour_1_2_not_total"
+        ]
+      }
+    },
+    {
+      "report_id": "166463",
+      "source_asset_path": "fishingsib/page-041.html",
+      "source_asset_sha256": "d4e1844820327a8146622bb25b3f0b90ccb80ade07da8dc92c6e8f9e05cce2c2",
+      "text_sha256": "2e5c63708eba531c62d11154d3fc6ae8fd0927b16dc6fbe4b5ba66c397f2b43d",
+      "structured_fields_sha256": "cbd52df1120a0057c55e3c497b0e4bf8e2e794d67e0923cd730d4e3cfa808f63",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 28800,
+        "mass_kg": 17,
+        "catches": [
+          {
+            "source_label": "сорога",
+            "count": null
+          }
+        ],
+        "stages": [
+          {
+            "scope": "before12_30",
+            "count": 3
+          },
+          {
+            "scope": "last_hour",
+            "window_seconds": 3600,
+            "count_approximate": 3
+          }
+        ],
+        "flags": [
+          "structured_start_is_arrival_not_exact_effort",
+          "stage3_not_whole_total"
+        ]
+      }
+    },
+    {
+      "report_id": "166735",
+      "source_asset_path": "fishingsib/page-037.html",
+      "source_asset_sha256": "a978acd4c469960220757faf7b064bedb5f2faaf752e2a96674d8e5fa5ac1293",
+      "text_sha256": "5d74babfbeec9347c1b4b674b83579fabcad14135e70f42689b9a447d91b46d2",
+      "structured_fields_sha256": "720ee63241ea6895c9f38c05bb2164960838c85253f7a266e904385f36bb2cd5",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 18000,
+        "catches": [
+          {
+            "source_label": "окунь",
+            "count": 50
+          }
+        ],
+        "total_count": 50,
+        "stages": [
+          {
+            "scope": "before_noon",
+            "count": 20
+          }
+        ],
+        "flags": [
+          "narrative_morning_vs_structured_noon_start_conflict",
+          "whitefish_zero_subgroup_only"
+        ]
+      }
+    },
+    {
+      "report_id": "168915",
+      "source_asset_path": "fishingsib/page-008.html",
+      "source_asset_sha256": "2f94cc17654ddda80e11b7da644737bb52889b4b4714e6b3b0b5b80ff827cbfd",
+      "text_sha256": "a49f61da57121cf656da0fb3bb69e399d2c9c8105209f66c88482b7579a7ea28",
+      "structured_fields_sha256": "1bca97f1a0c028e97c81267ddca02e6cdac28ef51b66f2e13dbcf6884696255e",
+      "facts": {
+        "scope": "unknown",
+        "window_seconds": 9000,
+        "party_size": 2,
+        "catches": [
+          {
+            "source_label": "fish_unspecified",
+            "count": 1
+          }
+        ],
+        "flags": [
+          "one_fish_actor_not_explicit",
+          "no_scientific_taxon"
+        ]
+      }
+    },
+    {
+      "report_id": "159020",
+      "source_asset_path": "fishingsib/page-146.html",
+      "source_asset_sha256": "90f8bc83ac0f8df1c30430dd5db55f6aa6835f59e2bbcfe68cb527c6f0e4c251",
+      "text_sha256": "6a70d29a324083d1e0ac9fd01f98e6441c307e6fb677cfb53fa113b23b7e441e",
+      "structured_fields_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 10800,
+        "depth_approx_m": 2.2,
+        "catches": [
+          {
+            "source_label": "сорога",
+            "count": 59
+          },
+          {
+            "source_label": "уклейка",
+            "count": 8
+          },
+          {
+            "source_label": "подъязок",
+            "count": 1
+          }
+        ],
+        "mass_kg": 4.3,
+        "targets": [
+          "плотва"
+        ],
+        "flags": [
+          "59_in_keepnet_not_released_total",
+          "no_sum_to_total_if_release_unknown"
+        ]
+      }
+    },
+    {
+      "report_id": "159566",
+      "source_asset_path": "fishingsib/page-141.html",
+      "source_asset_sha256": "559c799d1f49aada2ca154ccbc88757caeae2f4746a144498a38e1962690654f",
+      "text_sha256": "33d676ed9b302b0b9711b95ee9a12d6c92546df02924922afbe3f1b4b06a26f2",
+      "structured_fields_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 24000,
+        "catches": [
+          {
+            "source_label": "окунь",
+            "count": 26
+          },
+          {
+            "source_label": "уклейка",
+            "count": 8
+          },
+          {
+            "source_label": "сорога",
+            "count": 19
+          },
+          {
+            "source_label": "карась",
+            "count": 3
+          }
+        ],
+        "single_fish_masses_kg": [
+          0.3,
+          0.52
+        ],
+        "fate": "small_bleak_and_roach_released_unquantified",
+        "flags": [
+          "final_tally_excludes_prior_unquantified_releases",
+          "no_whole_exact_total"
+        ]
+      }
+    },
+    {
+      "report_id": "164112",
+      "source_asset_path": "fishingsib/page-077.html",
+      "source_asset_sha256": "285239bd464cf6f089b5431e442d1af94ef591406c498c4fb355bd7fa747ec6b",
+      "text_sha256": "ead43da6d1589448970f5bf196e611ef022cf2b607f0a219c3b89c2df20cf1f3",
+      "structured_fields_sha256": "9dd038ede31d4cc794c0139b08da784c088375aff4a5187814503edb0abec48a",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 21600,
+        "catches": [
+          {
+            "source_label": "уклейка",
+            "count": null
+          },
+          {
+            "source_label": "пескарь",
+            "count": null
+          },
+          {
+            "source_label": "плотва",
+            "count": null
+          }
+        ],
+        "stages": [
+          {
+            "scope": "first_river",
+            "depth_m": 1
+          },
+          {
+            "scope": "second_river",
+            "depth_m": 1.3,
+            "catches": [
+              {
+                "source_label": "плотва",
+                "count": 1,
+                "released_count": 1
+              }
+            ]
+          }
+        ],
+        "fate": "some_kept_for_cat",
+        "flags": [
+          "multi_waterbody",
+          "friend_ruff_not_own",
+          "companion_separate_river_not_own",
+          "pair_roach_colloquial_not_forced"
+        ]
+      }
+    },
+    {
+      "report_id": "164656",
+      "source_asset_path": "fishingsib/page-068.html",
+      "source_asset_sha256": "07801375d025fa92ab44071a3d7c4b0207f61ba2411f5edec6afdadd0cdb1e7f",
+      "text_sha256": "27da06f9974321bd67b9408a732fabc6f1f72c1a9772055e08a4d1cf9a7ac612",
+      "structured_fields_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 28800,
+        "total_count": 16,
+        "catches": [
+          {
+            "source_label": "карась",
+            "count": 16
+          }
+        ],
+        "targets": [
+          "карась"
+        ],
+        "count_lower_bound_single_over_1kg": 3,
+        "flags": [
+          "14_plus2_explicit_same_trip",
+          "generic_crucian_not_species"
+        ]
+      }
+    },
+    {
+      "report_id": "168340",
+      "source_asset_path": "fishingsib/page-014.html",
+      "source_asset_sha256": "6c226df7547e773f76620a092d66c84615d255b9f26c9d69eef879a7a7d0eaec",
+      "text_sha256": "90a3e94eb7acea6b15a85bf3f4edb93cbe506d491fdf11eda16a94f39e4aafc8",
+      "structured_fields_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "facts": {
+        "scope": "party",
+        "party_size": 2,
+        "window_seconds": 14400,
+        "catches": [
+          {
+            "source_label": "карась",
+            "count": null
+          }
+        ],
+        "targets": [
+          "карась",
+          "сазан"
+        ],
+        "stages": [
+          {
+            "scope": "corn_sazan_gear",
+            "catches": [
+              {
+                "source_label": "карась",
+                "count": 1
+              }
+            ]
+          }
+        ],
+        "flags": [
+          "one_corn_fish_subset_not_total",
+          "intended_meal_not_confirmed_retention"
+        ]
+      }
+    },
+    {
+      "report_id": "168380",
+      "source_asset_path": "fishingsib/page-014.html",
+      "source_asset_sha256": "6c226df7547e773f76620a092d66c84615d255b9f26c9d69eef879a7a7d0eaec",
+      "text_sha256": "9bc32bd974e08f00cbbf54b2c71288f86970f9b7ea21a90226cc81d575ace872",
+      "structured_fields_sha256": "4d4cb15a5f2f6389916d4404fb9d1d1acd5284bf992e4081e7a345c5e60137ba",
+      "facts": {
+        "scope": "unknown",
+        "window_seconds": 10800,
+        "catches": [
+          {
+            "source_label": "карась",
+            "count": 1
+          }
+        ],
+        "targets": [
+          "карась"
+        ],
+        "flags": [
+          "five_outings_history_not_one_session",
+          "current_final_attempt_only",
+          "plural_angler_scope_unknown"
+        ]
+      }
+    },
+    {
+      "report_id": "159041",
+      "source_asset_path": "fishingsib/page-146.html",
+      "source_asset_sha256": "90f8bc83ac0f8df1c30430dd5db55f6aa6835f59e2bbcfe68cb527c6f0e4c251",
+      "text_sha256": "2e8ef2c1d2a4039c2d116ac6d926fe184701511a6a05c21e3bf03726ad88db9b",
+      "structured_fields_sha256": "27ab15c1102484fee12b3f8de5b4dfbf2f12572e282bbe6aa90bf437e2434fe3",
+      "facts": {
+        "scope": "author",
+        "window_seconds": 43200,
+        "catches": [
+          {
+            "source_label": "щука",
+            "count": 2
+          },
+          {
+            "source_label": "язь",
+            "count": 1,
+            "escaped_after_landing_count": 1
+          },
+          {
+            "source_label": "плотва",
+            "count": null
+          },
+          {
+            "source_label": "окунь",
+            "count": null
+          }
+        ],
+        "lost_count": 1,
+        "stages": [
+          {
+            "scope": "morning_spinning",
+            "catches": [
+              {
+                "source_label": "щука",
+                "count": 2
+              },
+              {
+                "source_label": "язь",
+                "count": 1,
+                "escaped_after_landing_count": 1
+              }
+            ]
+          },
+          {
+            "scope": "after14_float",
+            "positive_unquantified": true
+          }
+        ],
+        "flags": [
+          "two_waterbodies_two_methods",
+          "bank_escape_landed_ide_not_voluntary_release",
+          "whole_clock_includes_travel_breaks"
+        ]
+      }
+    },
+    {
+      "report_id": "159711",
+      "source_asset_path": "fishingsib/page-140.html",
+      "source_asset_sha256": "9a62a09d0c3244b62558f46f62f962a50d112b9b584c585c8bced1e7564f726a",
+      "text_sha256": "63dea5d02c1a560d42490833eece6559050998025665a6508e144a024afbe017",
+      "structured_fields_sha256": "4d52d972805f66428e108f7011868b33de229cddc04bf189b8f4ff8491d60b67",
+      "facts": {
+        "scope": "party",
+        "party_size": 2,
+        "window_seconds": 36000,
+        "targets": [
+          "карась"
+        ],
+        "catches": [
+          {
+            "source_label": "карась",
+            "count": null
+          },
+          {
+            "source_label": "окунь",
+            "count": null
+          }
+        ],
+        "stages": [
+          {
+            "scope": "author_initial",
+            "catches": [
+              {
+                "source_label": "окунь",
+                "count": 1
+              },
+              {
+                "source_label": "карась",
+                "count": 2
+              }
+            ]
+          }
+        ],
+        "fate": "small_crucian_and_perch_released",
+        "flags": [
+          "initial2_not_whole_total",
+          "two_rods_per_angler_not_party_size",
+          "hypothetical_zero_not_observed_zero"
+        ]
+      }
+    },
+    {
+      "report_id": "161569",
+      "source_asset_path": "fishingsib/page-121.html",
+      "source_asset_sha256": "c5dd2ca3030ff6c14646efa8d5ccf6cf0f1ac7ad8df7f598c3cd5e4d5f95c2a8",
+      "text_sha256": "0d7774bf2cc94de6637e28ed9f9c1fd1469c651da5106284f6fe7aacb1065afa",
+      "structured_fields_sha256": "d1fb63502a9edc8b47f5e67e730fb0fcf1d59b7e3ed0f9e3b4234ee8526f0d5d",
+      "facts": {
+        "scope": "author",
+        "targets": [
+          "плотва"
+        ],
+        "catches": [
+          {
+            "source_label": "плотва",
+            "count": null
+          }
+        ],
+        "stages": [
+          {
+            "scope": "picker_before_float",
+            "catches": [
+              {
+                "source_label": "плотва",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "scope": "float_after10_30",
+            "positive_unquantified": true
+          }
+        ],
+        "source_mass_phrase": "almost_five_unit_not_explicit",
+        "flags": [
+          "arrival06_not_start_of_float",
+          "lost3_feeders_not_fish",
+          "no_mass_conversion_from_slang"
+        ]
+      }
+    },
+    {
+      "report_id": "161657",
+      "source_asset_path": "fishingsib/page-120.html",
+      "source_asset_sha256": "225ebbe52034bb7ffd3800c3ca6d89640404d37439bcf122a43ccec643274ca5",
+      "text_sha256": "894e7e3b3cc5fbd37c3be9e421ae2dabf033785903fda9d1d5a9807a18a9617b",
+      "structured_fields_sha256": "0d13e3914268747645461aee7df1b8fe9d2ff3cefc04cadb8f7a98ecb8b37c9a",
+      "facts": {
+        "scope": "author",
+        "catches": [
+          {
+            "source_label": "плотва",
+            "count": null
+          },
+          {
+            "source_label": "подлещик",
+            "count": null,
+            "released_count_range": [
+              10,
+              15
+            ]
+          },
+          {
+            "source_label": "уклейка",
+            "count": 2,
+            "count_precision": "colloquial_pair"
+          },
+          {
+            "source_label": "карась",
+            "count": 1
+          },
+          {
+            "source_label": "окунь",
+            "count": 1
+          }
+        ],
+        "stages": [
+          {
+            "scope": "first_site",
+            "window_seconds": 5400,
+            "catches": [
+              {
+                "source_label": "плотва",
+                "count": 1,
+                "released_count": 1
+              }
+            ]
+          },
+          {
+            "scope": "second_site",
+            "catches": [
+              {
+                "source_label": "плотва",
+                "count": 1,
+                "released_count": 1
+              }
+            ],
+            "bite_count": 3
+          },
+          {
+            "scope": "final_site",
+            "window_approx_seconds": 21600,
+            "depth_m": 0.7
+          }
+        ],
+        "released_roach_approximate": 15,
+        "flags": [
+          "three_sites_not_independent_units",
+          "09_arrival_not_exact_start",
+          "no_whole_count_or_effort"
+        ]
+      }
+    }
+  ],
+  "quota_added": 0,
+  "rights": "source_licence_unresolved_product_export_quarantined",
+  "scientific_taxa_policy": "common_labels_only_no_automatic_species_or_feeding_group"
+}

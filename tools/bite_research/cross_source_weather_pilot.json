@@ -1,0 +1,229 @@
+{
+  "version": "cross-source-weather-pilot/1",
+  "overlay_sha256": "12ee14b13800f955315a405a5c0d49cc6a39f855c0605b64675bff023a1de50f",
+  "anchors_sha256": "88b283d9811d1d04e2baa31f06da9990340517ca1cf1f7fc8df05f545094e8b3",
+  "previous_pilot_sha256": "b9550d72e7dd4e3857212bc925ccb3e2a52dc7e758bf3502f17c479e9d52680d",
+  "maximum_http_attempts": 20,
+  "maximum_new_cache_bytes": 2000000,
+  "provider_documentation": "https://open-meteo.com/en/docs/historical-weather-api",
+  "licence": "CC BY 4.0",
+  "attribution": "Weather data by Open-Meteo; ERA5 reanalysis by ECMWF/Copernicus Climate Change Service (C3S).",
+  "product_export": false,
+  "error": null,
+  "completed": 20,
+  "planned": 20,
+  "quota_added": 0,
+  "http_attempts": 20,
+  "cache_assets": [
+    {
+      "path": "01405c5ede892137d79be13525972d17ca245881bccb0dadf2951f01b609beaa.json",
+      "bytes": 2234,
+      "sha256": "84fb4f3994aa7e35f54eb60b68e3883a382127caefb9685b5c07859c4c4b7cd8"
+    },
+    {
+      "path": "01405c5ede892137d79be13525972d17ca245881bccb0dadf2951f01b609beaa.raw.json",
+      "bytes": 1712,
+      "sha256": "0d19f5428cef9e03e497a9388b8a2c2c35878c67719143150acfc4f9bbf3b3fa"
+    },
+    {
+      "path": "11130d70b707631f01168b19ecfc752a177588e586c5bbc53c6cd10a0f16affc.json",
+      "bytes": 2231,
+      "sha256": "23110c5a67f4091b6306b93f19ae723afb48a897aec12196c74e316f09ea684c"
+    },
+    {
+      "path": "11130d70b707631f01168b19ecfc752a177588e586c5bbc53c6cd10a0f16affc.raw.json",
+      "bytes": 1709,
+      "sha256": "e52fc1e28c1fe7c1467856075b99e59f5f52329dd0ab3c6c5423e074f7c0bd4e"
+    },
+    {
+      "path": "13d28145b00333fc1d5461b5ae65e31e369dc8f97c1beb131b903aa183ccd536.json",
+      "bytes": 2219,
+      "sha256": "92e104cb79221d906eba25ee592fd32555021391c462d2f330ecfb0d875d5f4f"
+    },
+    {
+      "path": "13d28145b00333fc1d5461b5ae65e31e369dc8f97c1beb131b903aa183ccd536.raw.json",
+      "bytes": 1697,
+      "sha256": "9d9468cf67b24d4d33551fe89d8ebed29b62c1baa36f869ef674f8130a296b29"
+    },
+    {
+      "path": "2e0deae1230e557f49a44e80740d061b8c6fa2c41d9e460c53d255fd43080596.json",
+      "bytes": 2229,
+      "sha256": "de5bdb05e9ba4072ce81b40a1404632c3205d808eca01a93255ef8875d5b6b5c"
+    },
+    {
+      "path": "2e0deae1230e557f49a44e80740d061b8c6fa2c41d9e460c53d255fd43080596.raw.json",
+      "bytes": 1707,
+      "sha256": "cf4e13e54fbc46ebe194d9e17d59aae773979da396fe64f2e7ab849734c0bf09"
+    },
+    {
+      "path": "2f957658adceb1d1bc26856bbbf38f3f578959a7d6c2937820372f9b8cfd7df2.json",
+      "bytes": 2240,
+      "sha256": "8d5883814554a0b7bb60962551b4b8a84b13cd5fabb929296160bf2642589f7c"
+    },
+    {
+      "path": "2f957658adceb1d1bc26856bbbf38f3f578959a7d6c2937820372f9b8cfd7df2.raw.json",
+      "bytes": 1718,
+      "sha256": "9dea15a1fb78a67b6fc4264d8cdc85eed0d9dcb59f2b8326a50220a0f2b92ad5"
+    },
+    {
+      "path": "302c95925719e8a53ba6e7a773d66f295c0b959e6e7624d7a7afed06105ad626.json",
+      "bytes": 2229,
+      "sha256": "7062bae71fe17b37f2154d82e61e480ca62545f24ff647cdaba1a9b690cf2690"
+    },
+    {
+      "path": "302c95925719e8a53ba6e7a773d66f295c0b959e6e7624d7a7afed06105ad626.raw.json",
+      "bytes": 1707,
+      "sha256": "c1b594a2f1ff7ebacdeb998987c92ce333d27f4059a19fa10d4241dedcf61b29"
+    },
+    {
+      "path": "32d7b782e1665f3c43b784dae4e586b38600c8a680ec9ff12b36c0ed7d927bba.json",
+      "bytes": 2219,
+      "sha256": "f7439cb257e3cfecbca62fbc47ba314e2c339aabd80f52cbc6364ed0beca8232"
+    },
+    {
+      "path": "32d7b782e1665f3c43b784dae4e586b38600c8a680ec9ff12b36c0ed7d927bba.raw.json",
+      "bytes": 1697,
+      "sha256": "6281b4428c9c98b0d295cda735ec3f192c6fe4e88402a7760147c47975a09486"
+    },
+    {
+      "path": "3b56b0bba71ad1d4296d0a05a17a5c3cc537b48e483ec0005c68a6a487ab5f5e.json",
+      "bytes": 2228,
+      "sha256": "bd55f85b46f1e1fe2369f4cf8e0ae8adf841f6a3f54ce28c1092d34784851c9f"
+    },
+    {
+      "path": "3b56b0bba71ad1d4296d0a05a17a5c3cc537b48e483ec0005c68a6a487ab5f5e.raw.json",
+      "bytes": 1706,
+      "sha256": "7c28e5241e1c019b14eee7ebc1f9a7159ad40e432d5c1e03d878d4ae05bc90c3"
+    },
+    {
+      "path": "5a286364b7e4b2cc6cbeaebc90f4eaeaeb1ce1384b1bbd0ca481276399278916.json",
+      "bytes": 2232,
+      "sha256": "eb937ba57476daa0058b2efd6ba587dbb02ec663fc9f76050331cfa35a1aefc2"
+    },
+    {
+      "path": "5a286364b7e4b2cc6cbeaebc90f4eaeaeb1ce1384b1bbd0ca481276399278916.raw.json",
+      "bytes": 1710,
+      "sha256": "8840d0f73d005db6469c0fb719b3bcf61bc04881ff33a555eeb822716991568f"
+    },
+    {
+      "path": "6d9f7c2037bf67ccb67ebe7b2105a3e13bfb07a485cc0bf75cedebc87fd4b47d.json",
+      "bytes": 2226,
+      "sha256": "398d52a2c78e874b3d7820daad8dd9c793092234f9d1a3e118529800b268625f"
+    },
+    {
+      "path": "6d9f7c2037bf67ccb67ebe7b2105a3e13bfb07a485cc0bf75cedebc87fd4b47d.raw.json",
+      "bytes": 1704,
+      "sha256": "f6f1fb908663a4fc47436a26f8605a2ff992a11657f272d15fee7f45f0339307"
+    },
+    {
+      "path": "756471f899f9106a3583d0cc54adc6e361e0bd1fa3c717ff6b7e05c1d295f8f1.json",
+      "bytes": 2227,
+      "sha256": "309c4792c7d326e2a230fd3c1e1cc4ec4927b2901f6527af4c2e94e624863299"
+    },
+    {
+      "path": "756471f899f9106a3583d0cc54adc6e361e0bd1fa3c717ff6b7e05c1d295f8f1.raw.json",
+      "bytes": 1705,
+      "sha256": "461909b7defaa06f44891d92a702561ad37bad58cf137618c27a723360652b8d"
+    },
+    {
+      "path": "848a0c07269aad4c968bcccdf2bbef041743cf3d2a679cbfac5c01717f82c800.json",
+      "bytes": 2244,
+      "sha256": "d051180574b75cb0688cb94eb55595d1b5900f7e0560a35312980e2d9c21ede2"
+    },
+    {
+      "path": "848a0c07269aad4c968bcccdf2bbef041743cf3d2a679cbfac5c01717f82c800.raw.json",
+      "bytes": 1722,
+      "sha256": "4cf53b032a77347acf0ef6a69c622db58064ad6c713140b544e36dd2993035cf"
+    },
+    {
+      "path": "8927919eeca306e2adf64e268334b7bb44f2e1f1c854309c40cf919dafbf8b34.json",
+      "bytes": 2220,
+      "sha256": "df513021566f21b9a1bf5bcb2697af1e84aec6c50ac84687082d63a22176736d"
+    },
+    {
+      "path": "8927919eeca306e2adf64e268334b7bb44f2e1f1c854309c40cf919dafbf8b34.raw.json",
+      "bytes": 1698,
+      "sha256": "beac01a5020c7d0ae214c01eaed34b080a9145e7ec88b034e6cdbb3712238bed"
+    },
+    {
+      "path": "9e6821705119ca5aba99ae0873de5288f7a128e98dd80a7c45092f5cd5fc6c2a.json",
+      "bytes": 2240,
+      "sha256": "7e2df91e201a0a0a3a674b156e1a899ea665eaa6c1c26e5ce123768274c92014"
+    },
+    {
+      "path": "9e6821705119ca5aba99ae0873de5288f7a128e98dd80a7c45092f5cd5fc6c2a.raw.json",
+      "bytes": 1718,
+      "sha256": "30559b188051d1ede73216743c8a3703248a5395d8757df344f0323f43ece2fb"
+    },
+    {
+      "path": "9fed3fa3badde56b6b69a099895d332cdb05a5c6cbc93c24bba9d4fc2de0bc02.json",
+      "bytes": 2236,
+      "sha256": "acda3c7f4f90a2613bc2556e567f346bee35970fd2401df9be25f37e07450c34"
+    },
+    {
+      "path": "9fed3fa3badde56b6b69a099895d332cdb05a5c6cbc93c24bba9d4fc2de0bc02.raw.json",
+      "bytes": 1714,
+      "sha256": "e8a8dc80314c292117fe342cd5145fce0c1eef083814533f4be4c3399baedc0a"
+    },
+    {
+      "path": "attempts.json",
+      "bytes": 1361,
+      "sha256": "3ee4eef274e27fca1ebfa6625501be2510842416172deb5f26219bf1dc4e783e"
+    },
+    {
+      "path": "c0abf5e8ddd8c8b78bdb3da05f8d95eb645aded2898886791967279cac04bba7.json",
+      "bytes": 2230,
+      "sha256": "276130862414641bfed8ff921d2b624bdd876685ff14b1170c95149333f32dc8"
+    },
+    {
+      "path": "c0abf5e8ddd8c8b78bdb3da05f8d95eb645aded2898886791967279cac04bba7.raw.json",
+      "bytes": 1708,
+      "sha256": "bf18400f45798c10641670a2c4553fedd3de515cc0680a80b4cbbd18d67280e3"
+    },
+    {
+      "path": "c214d327c3c7a1b8341771dbb11b5c31d705b74547de67ee4e83f419e6d7adb6.json",
+      "bytes": 2232,
+      "sha256": "0be2099dab862095c55a0cf9a2723fcc37771bfac7bda50dee70742f253130d5"
+    },
+    {
+      "path": "c214d327c3c7a1b8341771dbb11b5c31d705b74547de67ee4e83f419e6d7adb6.raw.json",
+      "bytes": 1710,
+      "sha256": "2785b6690f055a4014e2fde6595a1c57497d1dc5c7caeb4647eed61347354a51"
+    },
+    {
+      "path": "d0f2282356caf59adf000f9c85af7eee69327ba0854458e64526a598e6526fde.json",
+      "bytes": 2219,
+      "sha256": "cf0cf8efd795cd54dd6edd5bd9808e8ef4090d4b93ea5937e431b53c9a1577e8"
+    },
+    {
+      "path": "d0f2282356caf59adf000f9c85af7eee69327ba0854458e64526a598e6526fde.raw.json",
+      "bytes": 1697,
+      "sha256": "bb00c92ed013f30517f729c3d44317dc4eda8ca5c6437112bd5cd6ef6564d524"
+    },
+    {
+      "path": "d30ad99bbdcc4c1701d0f8e046ec972295b091ac78da0561d703e40a8ebad40b.json",
+      "bytes": 2221,
+      "sha256": "f1701b5a5ad16e901832cd0fd65a76838dc4a271656f456b6ac0a37bd09f2aae"
+    },
+    {
+      "path": "d30ad99bbdcc4c1701d0f8e046ec972295b091ac78da0561d703e40a8ebad40b.raw.json",
+      "bytes": 1699,
+      "sha256": "644899d435523e8be37e1b5bae1c3a9151feef6dc4d75f6afa5d8fb3c2d4fa5b"
+    },
+    {
+      "path": "fa85bde3276dadc928af9b14b6c6a6dedd0edd9468d338813737aff78324ca2d.json",
+      "bytes": 2220,
+      "sha256": "292d306af80cd05685799d75ce710357996e5d9e5d83b7323090cf984360438e"
+    },
+    {
+      "path": "fa85bde3276dadc928af9b14b6c6a6dedd0edd9468d338813737aff78324ca2d.raw.json",
+      "bytes": 1698,
+      "sha256": "4e5d2af675cdec59230a2e99e18e4f5c949c424f53a2315d7e7a53b8c156c21e"
+    }
+  ],
+  "new_cache_bytes": 80073,
+  "complete_24h_both_variable_days": 13,
+  "partial_or_missing_variable_days": 7,
+  "private_manifest_path": "research-data/cross-source-weather-pilot-20261130/manifest.json",
+  "private_manifest_sha256": "ba178ad6eb8539a9d7436e51ca97df4fb613a0a025e276b7aa7266111b0732d4"
+}

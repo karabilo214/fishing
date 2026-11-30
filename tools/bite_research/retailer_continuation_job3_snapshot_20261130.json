@@ -1,0 +1,490 @@
+{
+  "format": "retailer-continuation-candidate-snapshot-v1",
+  "reviewed_on": "2026-11-30",
+  "source_id": "kishinami_targets",
+  "job_id": "retailer-continuation-20261130-job3",
+  "collector": "tools/bite_research/retailer_continuation.py",
+  "status": "known_target_queue_complete_candidates_require_personal_scope_review",
+  "selection": {
+    "known_unacquired_cards_before_job": 43,
+    "excluded_previously_cached_cards": 333,
+    "reason": "Complete previously enumerated Kishinami wakasagi queue with two immutable ancestor jobs."
+  },
+  "rights_status": "private_facts_only_research_quarantine_no_open_data_license",
+  "product_export": false,
+  "policy": {
+    "basis": "Verified same-day previously reviewed robots/privacy/disclaimer cache; no fresh policy downloads or change in permission claimed. Public website only, no account/API/media.",
+    "scope": "No explicit factual extraction prohibition located in previous review; copyright reserved. Not a product reuse license.",
+    "pins": {
+      "robots_sha256": "b1052312c08acee66a4ac6f701b7f8aafb7e114002f9f62dead8e088e3c55371",
+      "terms_sha256": "ce065553ccac494f042e2332f9419424bc3eb3ecfe50fccb9253c0df9aa007c4",
+      "human_review": "Existing primary privacy/disclaimer review: no explicit factual extraction prohibition located; no open data licence. Stop for any changed terms SHA.",
+      "product_export": false
+    }
+  },
+  "bounds": {
+    "max_new_html": 100,
+    "max_new_bytes": 10000000,
+    "sequential_delay_seconds": 1.0,
+    "max_single_response_bytes": 500000,
+    "automatic_quota_added": 0
+  },
+  "lineage": {
+    "ancestor_pins": [
+      {
+        "path": "tools/bite_research/kishinami_candidate_snapshot_20261130.json",
+        "sha256": "db8bd0a177f9b373721126539677895caae48c41c7b111b21cf6a090eb28b95a"
+      },
+      {
+        "path": "research-data/kishinami-expansion-20261130/collector-state.json",
+        "sha256": "afd3c83b4cbe8cd632a24ddb0bcb3dab3eb5d8fa0ad00f5919cd05040d2e9182"
+      },
+      {
+        "path": "tools/bite_research/plank_herb_new_sources_20261130.json",
+        "sha256": "7f48c85b9a478d265a58940dcdfc9dca0c3b3f8c6532c2dd8f765fca45c119d2"
+      },
+      {
+        "path": "research-data/kishinami-expansion-20261130/candidate-cards.json",
+        "sha256": "9414c864c75079599f4559ad96b2ea1496a9a2c76948f34720d11e83de79ccee"
+      },
+      {
+        "path": "tools/bite_research/retailer_continuation_snapshot_20261130.json",
+        "sha256": "c91c250fffa60cba4c2c8daa5763b1306b218f27e2a8d77d1f109d026bcf1fb6"
+      },
+      {
+        "path": "research-data/retailer-continuation-20261130-job1/collector-state.json",
+        "sha256": "e28c90dac96cbbf45b44984cf4cb2683b768d59240ea883cbde8eaef01aa8c6a"
+      },
+      {
+        "path": "research-data/retailer-continuation-20261130-job1/continuation-plan.json",
+        "sha256": "aa6c65bcbc6f75196cdd1676e3cdf931d33d01aea2258fe78c9aa5c1ca14fcfd"
+      },
+      {
+        "path": "research-data/retailer-continuation-20261130-job1/candidate-cards.json",
+        "sha256": "76784bae06ab433862875b523372fe5bf008b21ba328905ebb0672d6c0ef5f60"
+      },
+      {
+        "path": "research-data/retailer-continuation-20261130-job1/candidate-audit.json",
+        "sha256": "fd9d19082d48a9402c574c75950391cc3f13ccf4995fac7666f62f9a06dd8d04"
+      },
+      {
+        "path": "tools/bite_research/retailer_continuation_job2_snapshot_20261130.json",
+        "sha256": "ae183a41d68adf2a3055c913157e063f6eb87d4d9edec22504210962f3e971d4"
+      },
+      {
+        "path": "research-data/retailer-continuation-20261130-job2/collector-state.json",
+        "sha256": "f14139db260e9eaad2dbc7d0198513a77b8c9935bbe3f62773cee3885a41d313"
+      },
+      {
+        "path": "research-data/retailer-continuation-20261130-job2/continuation-plan.json",
+        "sha256": "41c9080edbf040a3fae2a47153ebe5430de1655def248bb9e18994262afe4fc0"
+      },
+      {
+        "path": "research-data/retailer-continuation-20261130-job2/candidate-cards.json",
+        "sha256": "c9a52ee84db124249e7cc2b26d97dc87ee055b4a62c40693232eaf1d9cb54604"
+      },
+      {
+        "path": "research-data/retailer-continuation-20261130-job2/candidate-audit.json",
+        "sha256": "8fdcac02e2660352c2f6996a14aa137197084809272939d2d3180fa2c2d90e8f"
+      }
+    ],
+    "continuation_plan": "research-data/retailer-continuation-20261130-job3/continuation-plan.json",
+    "continuation_plan_sha256": "44261f0785969c810f23a0a527e49d563c01dc54d8b47f11f69ee5fa62a8a4ee",
+    "ancestor_assets_read_only": true,
+    "prior_urls_excluded_from_network": true,
+    "old_budget_counters_not_reset": true
+  },
+  "collection_audit": {
+    "new_html": 43,
+    "new_bytes": 2942192,
+    "new_candidate_cards": 43,
+    "categories": {
+      "wakasagi": 43
+    },
+    "count_clock_cooccurrences": 11,
+    "failures": {},
+    "halted": null,
+    "quota_added": 0,
+    "product_export": false,
+    "ancestor_pins_unchanged": true
+  },
+  "coverage": {
+    "parsed_fishing_dates": 42,
+    "quantity_component_cards": 42,
+    "reported_clock_cards": 18,
+    "count_clock_by_category": {
+      "wakasagi": 11
+    },
+    "outcome_shapes": {
+      "mixed_personal_or_party_components": 29,
+      "single_point_quantity_personal_scope_unreviewed": 13,
+      "ambiguous_structured_fields": 1
+    },
+    "ambiguous_structured_cards": 1,
+    "calendar_weekday_conflicts": 0,
+    "possible_numeric_zero_components": 0,
+    "known_remaining_urls": 0,
+    "independent_session_quota_added": 0,
+    "cumulative_cached_distinct_cards": 376
+  },
+  "verified_offline_resume": true,
+  "readonly_api": "tools.bite_research.retailer_continuation.load_job_cache(Path(job_root)) -> (candidate_cards, audit, own_assets)",
+  "source_assets": [
+    {
+      "path": "04d10c08cf3571639e737959daa017ffb92213229a83db29c32705e8c66e7017.html",
+      "url": "https://kishinami.jp/result/result-2505/",
+      "bytes": 67861,
+      "sha256": "cd0743c0b850bca46fe6f525717d9e8a5a4d327e3d4f10703bebefb9e4cecd13",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "b3c66b33782eef2ee43e05650e31d4bc8d73a818de7e9c55a6e905b5026de14d.html",
+      "url": "https://kishinami.jp/result/result-2490/",
+      "bytes": 67233,
+      "sha256": "06e1e826b2afd92b7d9dc8a9dc64a8fed9d91d647b6a429cae89cd0b2cd1d1b5",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "24ea037e720cc2d2214eb4a62589043b67b9846b938fa5785e03642948eb04f9.html",
+      "url": "https://kishinami.jp/result/result-2496/",
+      "bytes": 67368,
+      "sha256": "fc7173ff2e293038a1a6818092fce53f052eb1ef84a807f94afcce960b4abbf1",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "f4cc458f0637fd460bd1e052f637c3bfee428ad88083059ee59ed306314cea4e.html",
+      "url": "https://kishinami.jp/result/result-2479/",
+      "bytes": 68946,
+      "sha256": "6320df4287819ef0de0f3dcbdb13dfcb94461f8f5e9f215184bdb7a5fa9c5c78",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "55d7a31276a81a3422ea314260596f99e330085d6ca233d2c92c5d20178f8767.html",
+      "url": "https://kishinami.jp/result/result-4367/",
+      "bytes": 67363,
+      "sha256": "c76bf7c4080ce74bac8dcb1bef857c76c4f3b3aac20ef1cc1f7cb62155037896",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "8082c7241bb6917c9a4e4b8c1f5982b13a82755da00cc3c2a655b3dc8d2c9048.html",
+      "url": "https://kishinami.jp/result/result-4381/",
+      "bytes": 68012,
+      "sha256": "ccefb581a0a638cb707ed9a2e4e8540135b55ce4e7a796512a28bd32d1cd55d3",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "ec031533df1e4429c929262b52dda6e772a54a22ae0f0067ee39f03b5f1d78ca.html",
+      "url": "https://kishinami.jp/result/result-4352/",
+      "bytes": 66722,
+      "sha256": "78707f8a23fbcfd528a6b13f3b9f25678527db6a2102f55cf0340bbcfce456c8",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "84abec9dd504743a0ee1abe7121109c0ed1716c1b56e7eed9c00c66a15d38a25.html",
+      "url": "https://kishinami.jp/result/result-4290/",
+      "bytes": 69939,
+      "sha256": "d1b8ec070df65dcf4ba3425ed0c29af7fdaade8b2a4de51e10c13f4debe0bcd0",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "4bbd02e0692edc097a4d569c7da0fc2c5193e23d387e7964c2b8179541535236.html",
+      "url": "https://kishinami.jp/result/result-4273/",
+      "bytes": 71302,
+      "sha256": "40522c4ded2fc357bb957d37890563341489e9d397a23ceaf2a1c26960e4a4e2",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "7a75b62ffd9f5761c83cba6aab1e39b7c1ffaabebed20b7eb831cfce2f41bd77.html",
+      "url": "https://kishinami.jp/result/result-2639/",
+      "bytes": 67877,
+      "sha256": "4249c4695dcdcab6eacdd6aab72fe8e58a2466cd142163e411cd7383a3cb9fb4",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "df1c8d2dafae5b20b10c20fc0133941683424b5cda71d5b5574a703f33cd60c8.html",
+      "url": "https://kishinami.jp/result/result-2623/",
+      "bytes": 67218,
+      "sha256": "e17deac7c4a4dc09e8841675cd9306f0ff307b336c1194cb97261cbd34a578b1",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "9bbe11708c36c483e7af88f551577bafa8cb254c287b1477f1a7467d3322c904.html",
+      "url": "https://kishinami.jp/result/result-2602/",
+      "bytes": 68872,
+      "sha256": "e24ca3b2bc7c4f657624c0e3d1ce643857415746b0526e826e19b78e0dab08f8",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "f5401d32105f15ea968916609cb7249b1e942f33ac995835d48ae05f95f76022.html",
+      "url": "https://kishinami.jp/result/result-2618/",
+      "bytes": 67040,
+      "sha256": "d4c93df4f0ed1b68667379ac616d5ccc998ce80d2ef7465b439f1ffd51533407",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "5f5d25ccb5cdf9a3e4bb16ce4bf1ca201ac92f05aca42dfdb7341e4cd40220c0.html",
+      "url": "https://kishinami.jp/result/result-7099/",
+      "bytes": 67519,
+      "sha256": "8617a719c603a112ed0e314a82ceca01c0c784a41964fef9a61a7125996ff21c",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "a11bb13cd999096ff312411a19127789d437d0fc7d5b07b45727cb386e2d5f5f.html",
+      "url": "https://kishinami.jp/result/result-7017/",
+      "bytes": 67843,
+      "sha256": "ff327c3d86d0586c7de74ae4a4854a65a23706756e42b0a455ae74dec61e0809",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "7064f6a2a91c596ac9402fa5512b9c2dd851e95563aaa80ee74645162f275164.html",
+      "url": "https://kishinami.jp/result/result-5209/",
+      "bytes": 68000,
+      "sha256": "1d36f2e7e56a76d6dd1db2a25b352635dda51355a2922e665743e01265840a83",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "a00882ec590bcfee9e9f756e8a3606d595e2cbd037d2d30fbe98df7ab9fa34b8.html",
+      "url": "https://kishinami.jp/result/result-5120/",
+      "bytes": 69272,
+      "sha256": "5a2dd628fc88dc2143d1b0dc8a10455dff70a0ba282b44422853d242ab434aa0",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "fef00df14bd045ad6f9f29e0f6deca95a5b24f9100673563d4619d88b6701698.html",
+      "url": "https://kishinami.jp/result/result-5097/",
+      "bytes": 68365,
+      "sha256": "2b46b1032308af2e63865f708101a318361788d854540dde919f0b2fb43ac47f",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "c479287234adb28212e2428a8e2959c1d1fe499af111dc7ed96c89a2c2452cbb.html",
+      "url": "https://kishinami.jp/result/result-5077/",
+      "bytes": 68448,
+      "sha256": "649873b2ca883b51e299ff6bc9b15922d0166b5c6aff5c41a6e6a24eaea09667",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "4b3658eac83e96bcb1b812b02b0a2626e15e57f1d32c287728f3e769819ae55b.html",
+      "url": "https://kishinami.jp/result/result-5067/",
+      "bytes": 68988,
+      "sha256": "6ec45d1f8b3d37406726ca09169f97971539f8f0dbff6283e547a4471a69e458",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "5cb714ed06f9a1c00cdc4e1c885348ca19965d894ef11c539e07032e88f86cfc.html",
+      "url": "https://kishinami.jp/result/result-5037/",
+      "bytes": 70428,
+      "sha256": "f8af62cc7fc0d15b350e5d26ccb6285c7d233d978d9a0682571dd2461359e89e",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "a0b289174e6e63f735c0583f610388a59654a8e4eeb011ed4fdaa56ea8f48c08.html",
+      "url": "https://kishinami.jp/result/result-5023/",
+      "bytes": 69636,
+      "sha256": "02a71b85c57e6ba5b880a318af2445eb9ad5d7cf538d76f732646feb31d64c65",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "d0a6c609a6e54101868bfff43ab0c260d6a55fae301727cd51d65e80d49327b5.html",
+      "url": "https://kishinami.jp/result/result-5010/",
+      "bytes": 68610,
+      "sha256": "57fe5d551e57a4c19625c87ae9b5f5f813cc99b6403a2ce89d524e38f6c672d2",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "7f39f590532e8bfc914dd1d728ff264d3030922a5c287ba7f198cb4cf67eb5aa.html",
+      "url": "https://kishinami.jp/result/result-5004/",
+      "bytes": 67670,
+      "sha256": "d0efca05c488c362ae7ed70206df197718e3d2f238147b85e38c34801ac7c70c",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "c502a60c3c4b6cc12875f0d83983bab7995c864843b815479c2a5bdd82287552.html",
+      "url": "https://kishinami.jp/result/result-4986/",
+      "bytes": 68841,
+      "sha256": "73e36802c88cdcb36e70c655f8f2eb76539789dd34ee2a475d5df397fd672316",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "ac14c16d0f10a4090b92c53407d3ff950d7dd6f52bdfa0c3780c3ba13b265df3.html",
+      "url": "https://kishinami.jp/result/result-4966/",
+      "bytes": 69083,
+      "sha256": "57b43e08412a98b2a68153f60757c381c2919d3ee44b57293b0d279c1525c2f0",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "8f5354d01e2c89d32f13b2ee2f8c0e8d8c55ab3f6ac00e5796e76b8c9226e8f0.html",
+      "url": "https://kishinami.jp/result/result-4954/",
+      "bytes": 67126,
+      "sha256": "9bed5dad941769140a43e8096b74168d4d2e0bc1184d621346a40cc2312a3901",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "b20f493dbad99cf6b18315f6618291d3e402be02b205400a63c44e262f3bc140.html",
+      "url": "https://kishinami.jp/result/result-4947/",
+      "bytes": 67994,
+      "sha256": "9abe77065f41a417ed97169dbb351ce6397069368ee17a0e464be0fc319b7d8d",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "2a83ea2092ac09ff1ff24fd7d373b0e55e5d331b2edc300f59293ec7dc56befc.html",
+      "url": "https://kishinami.jp/result/result-4937/",
+      "bytes": 69195,
+      "sha256": "9c528ae01238e4a8170957260526fc31827c95c62f552f98db8ed0f9259a9fd0",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "1c0f9c7fd4f8bf1bcfc78f7a09084ca1488aa260288282e8d645c344aa7095e4.html",
+      "url": "https://kishinami.jp/result/result-4931/",
+      "bytes": 67545,
+      "sha256": "2da5c03f90af83981f28225fd5fb684f0e0e03b443b3802339149c035b8ae037",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "5350727cad9dc066516299aaa151959eceb91f01da16e1da756fd54078983281.html",
+      "url": "https://kishinami.jp/result/result-4907/",
+      "bytes": 67509,
+      "sha256": "89fc685fe18c7c1ffd56f0527d36acccf0cc9442df365519e64699ad7076a0a4",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "a2b161239fba46e5494b27db61c69b86219744e7ab4ac976696991c42d3ac7f8.html",
+      "url": "https://kishinami.jp/result/result-4891/",
+      "bytes": 68450,
+      "sha256": "08c9324a6c350636659eb27d1f6e6acfcef8159f479999b5aa6a35cf9f0b2c86",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "4e37c2525b499190e694439981373245f07a6fecd20fe25fa280c543bb06f394.html",
+      "url": "https://kishinami.jp/result/result-4875/",
+      "bytes": 70197,
+      "sha256": "2b3b2477cde46f44d8fa7346aca7ee73b66ae4e58b0aec4711de89b4c076b293",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "02bbe315802dde1c3105f47d048f3d5dc54e5cb8cc46b2a06d185db69898165a.html",
+      "url": "https://kishinami.jp/result/result-4865/",
+      "bytes": 69404,
+      "sha256": "b850c105f3df3a82cf7b912972708a1d8a3334c42d9080505d5e8dd07a0e06af",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "9c1454fb6697b75eb590c1108243cb2e966fcffbc71673a1301f7f285b49e56e.html",
+      "url": "https://kishinami.jp/result/result-4858/",
+      "bytes": 67986,
+      "sha256": "cdf668e010e67304e2f8cb14a570404878a2c7b97e8e0576944c6b8297bf593a",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "b3c1364aa402d901542d9f0019f73f04702fd92da42de8b108bbf97456f23672.html",
+      "url": "https://kishinami.jp/result/result-4833/",
+      "bytes": 69816,
+      "sha256": "64bf103593ab4b791400e39ec5481fd1b4dcc1c56e18071e18d4670d0ebe24dc",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "975c006c26c45b1b5c453a4e5185566d31f8309947059bae19aa1476f2ae5161.html",
+      "url": "https://kishinami.jp/result/result-4823/",
+      "bytes": 69051,
+      "sha256": "8342518ba44a9ff4392eb7ed39f05adcd006722d4bcb7e68854b117f27d74cfd",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "9ef420180db6018deb671cfc362a7b5813686cfa43c51a0a3470f2f9c6a7737f.html",
+      "url": "https://kishinami.jp/result/result-4800/",
+      "bytes": 67583,
+      "sha256": "dc62b517b0f4aade7daf66ffdaa3d3c66062b6abd47c2b9cadc8ee025044a91e",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "ba74a4a80da3e5c751e8ad9389ebc813adb2e12c426a52e19112a40f7385284d.html",
+      "url": "https://kishinami.jp/result/result-4743/",
+      "bytes": 68151,
+      "sha256": "32a9cd4ec6bd1e88e5183ce047eaef4c85b6659496a5c2706b11f7f9bc5d2661",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "234f4af9ab4f14bb5db491f3c6c783c1a9b914c6d0e8366bb5c1c9cf2defe537.html",
+      "url": "https://kishinami.jp/result/result-4707/",
+      "bytes": 69286,
+      "sha256": "bb3ab16504b226bf642092f94a4b2837bc1cf1fce997d3fd3babfad2c4e8038b",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "fdd713f909e8082a78d81e5c09edba6636bd6d8e4d3976cff97a6a91c016ded8.html",
+      "url": "https://kishinami.jp/result/result-4701/",
+      "bytes": 67366,
+      "sha256": "c3696c5b8d1c236592f7b5a7daafff98b24aa629f29a83cc71bfd684221ef2f6",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "77d0fc16984f75a79bc31232b73fa7e0262cf22f2e7c36efbaca622cb9e20414.html",
+      "url": "https://kishinami.jp/result/result-4668/",
+      "bytes": 69487,
+      "sha256": "be35f9bbefb83251f0bbe337f814ae380c6f012a39fdc4cf6b09161242cbdbb8",
+      "role": "primary_report_card"
+    },
+    {
+      "path": "5fc78f31a49aa50bbeafb8f482b58240901cf8bba1695f4383d75e1ad70f2852.html",
+      "url": "https://kishinami.jp/result/result-4661/",
+      "bytes": 67590,
+      "sha256": "5c55862595b1d518a2a7bec9b897e2a08fc0bb1519a4417d98d0d02838e668d2",
+      "role": "primary_report_card"
+    }
+  ],
+  "private_outputs": {
+    "candidate-cards.json": {
+      "path": "research-data/retailer-continuation-20261130-job3/candidate-cards.json",
+      "sha256": "1a8463b48c7a75b07f96f7d876db450f828060b59d638494941f76b6b6ba8693"
+    },
+    "candidate-audit.json": {
+      "path": "research-data/retailer-continuation-20261130-job3/candidate-audit.json",
+      "sha256": "92a7a901699c6388967fe72efc69a7f7c73ceeb2632cb30e2e7fed5b480c6919"
+    },
+    "collector-state.json": {
+      "path": "research-data/retailer-continuation-20261130-job3/collector-state.json",
+      "sha256": "891c75832ce15cda8e0740b4d45adc3d09cc10dd08b906c767568781219864ad"
+    }
+  },
+  "interpretation": [
+    "Cards are reports, not automatically independent personal sessions. All quota masks remain false.",
+    "Count ranges, party components and clock windows retain previous parser uncertainty; no averages or party division.",
+    "Possible numeric zero is not confirmed whole-session zero.",
+    "1 new structurally ambiguous cards; 5 across complete known queue remain raw-SHA-pinned for manual review without guessed facts.",
+    "Reported outing clock is not active rod-hours. Personal-scope and shared-outing checks precede any exposure/outcome use.",
+    "Wakasagi and ayu profiles retain stage/habitat/technique caveats from prior primary reviews; no universal feeding-group promotion."
+  ],
+  "chain_api": "run(new_root, previous=original_expansion, manifest=original_snapshot, pilot=original_pilot, catalogue=original_catalogue, extra_ancestors=[(job1_root, job1_snapshot), ...]); each ancestor is read-only and SHA-pinned. Repeat --extra-ancestor CACHE_ROOT MANIFEST on CLI.",
+  "complete_known_queue_audit": {
+    "known_urls": 376,
+    "unique_cached_cards": 376,
+    "card_occurrences": 376,
+    "missing_urls": [],
+    "unexpected_urls": [],
+    "duplicate_urls": [],
+    "known_categories": {
+      "wakasagi": 223,
+      "ayu": 153
+    },
+    "cached_categories": {
+      "wakasagi": 223,
+      "ayu": 153
+    },
+    "ambiguous_structured_cards": 5,
+    "outcome_shapes": {
+      "mixed_personal_or_party_components": 182,
+      "single_point_quantity_personal_scope_unreviewed": 178,
+      "range_or_unresolved_scope": 11,
+      "ambiguous_structured_fields": 5
+    },
+    "parsed_fishing_dates": 371,
+    "count_clock_cooccurrences": 219,
+    "count_clock_by_category": {
+      "wakasagi": 98,
+      "ayu": 121
+    },
+    "raw_url_sha_mapping_sha256": "a34bf6ad3db84960c9cb133108336f06fae24ce6190959eb4011e5f1d8dae3c6",
+    "independent_session_quota_added": 0,
+    "coverage_scope": "Complete cached coverage of previously enumerated two target categories, not completeness of all site reports or independent fishing sessions."
+  }
+}

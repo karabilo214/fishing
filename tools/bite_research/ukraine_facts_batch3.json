@@ -1,0 +1,1721 @@
+{
+  "version": "0.1.0",
+  "source_id": "fishing_kyiv_archive_pilot",
+  "reviewed_on": "2026-11-30",
+  "rights_status": "licence_unresolved_factual_research_quarantine_no_product_export",
+  "selection": {
+    "queue_sha256": "6d689fc6c97bc62621a04264c695bb5ade69b8706a49932965f894677654d776",
+    "selection_rule": "First3personal_quantity_window; all15zero_phrase; up_to6remainingmixed_target_numeric in existing deterministic queue order; no source prose read before selection.",
+    "selected": [
+      {
+        "source_post_sha256": "9621950f304023fa120aafefccf2a71648c8587eaf37812c5eba7e699e38993d",
+        "source_asset_sha256": "e8f7af93cac87c956c825525e3a368935d34120f5ab78d68bb96febf14a122f0",
+        "source_body_sha256": "e3eccdcdffe4f5fdd992479b35935ff8ff17616ff573309c57ea1ebfc8d62b80",
+        "post_ordinal": 234,
+        "lane": "personal_window"
+      },
+      {
+        "source_post_sha256": "cc166e6691fa414860dabaf8f62045f6bb44ca96e9d260a30d31667b5baf408a",
+        "source_asset_sha256": "e8f7af93cac87c956c825525e3a368935d34120f5ab78d68bb96febf14a122f0",
+        "source_body_sha256": "0f12b53b44f190439b40c9016ab8f6cbf13a39c4447a060110ca458ec32e1d33",
+        "post_ordinal": 29,
+        "lane": "personal_window"
+      },
+      {
+        "source_post_sha256": "e453204558f17c3f40e5d00a51ebee99e19c9c8483ef562e7818292f87d82be6",
+        "source_asset_sha256": "e8f7af93cac87c956c825525e3a368935d34120f5ab78d68bb96febf14a122f0",
+        "source_body_sha256": "2ad4c4aed9861082d6c5bf2d7cd8f99e3ebf9196c618fdee0d6f22892155811d",
+        "post_ordinal": 159,
+        "lane": "personal_window"
+      },
+      {
+        "source_post_sha256": "5fcb8be0fb3eda7c2b2aef7685fcc3889c81d7713a307bdc37690ded5449f7d9",
+        "source_asset_sha256": "ee64fb9c5ecb6dce5b778e1128853e1d430cbeca3ddbce376414b5ab1b634556",
+        "source_body_sha256": "deae4fb23a20c8e8f9cd7b8a1d95ae2981bf80a06640f86c798d1dac0e6760ad",
+        "post_ordinal": 67,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "e07744810c5dc5911a0295a4cfa8e34265d055173b2495d6cc0c547d4aeefa83",
+        "source_asset_sha256": "ee64fb9c5ecb6dce5b778e1128853e1d430cbeca3ddbce376414b5ab1b634556",
+        "source_body_sha256": "4600553637b894ebee5d54c965af4809964a66898100fe7e10667ceb26b6e036",
+        "post_ordinal": 34,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "c5807082f7f917522a48406cf0f7c8cc1eed7faf7e9e9c8e1de9b9f5e22972f1",
+        "source_asset_sha256": "4460eb1cdfdfe03a5aae507b89152b6c4786df68861c87e3915e2fbd455b2586",
+        "source_body_sha256": "66df66442e342009d93af671e9bbadc40df546ce856b498d5e2ff149b03a8db8",
+        "post_ordinal": 156,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "cbe22af8ac828840b4669843b32c6996cc6be8705a9e6a2d51e81afa6486e872",
+        "source_asset_sha256": "5f44560d4f788eb2516e641ba14f935be5746d065dff416b46de0b1d633167e0",
+        "source_body_sha256": "0c55076f87be1b1200f85a9aa783c1745749ec7fd8ca236f6037c34efe97b2b2",
+        "post_ordinal": 201,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "3dd3f406300b15bd00212e463cd2410d797845014d7109570c58847e5af2b6e7",
+        "source_asset_sha256": "4460eb1cdfdfe03a5aae507b89152b6c4786df68861c87e3915e2fbd455b2586",
+        "source_body_sha256": "ff3da61304b1f288144a57e705b09b53c8f25b48dbd04be0a0b2ba334354a6ad",
+        "post_ordinal": 69,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "14acdf240f4afbe7451257f509142f302351317cc719b05c9b705c68a5257a00",
+        "source_asset_sha256": "e8f7af93cac87c956c825525e3a368935d34120f5ab78d68bb96febf14a122f0",
+        "source_body_sha256": "87603b11f7adaee8200f85cc1889971fb697ae86fdea689907b55a4d8a48bfbb",
+        "post_ordinal": 197,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "4a099c245ca84ffa414edc23793193ec37a05f6f9ef4306611c22ce20d01ed0d",
+        "source_asset_sha256": "ee64fb9c5ecb6dce5b778e1128853e1d430cbeca3ddbce376414b5ab1b634556",
+        "source_body_sha256": "21878769c2b61a3ba680c19352f4b8e0d108470aae5e98bdeca5b02a8231224f",
+        "post_ordinal": 162,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "89b2fc5cf024cde0bbc12e7aef5f489755d62a0a1703603acafa37a69bd7a138",
+        "source_asset_sha256": "c75113f57af8606e7dbcaba1321525ecea70e90f9de26c69c1cb7132a69280ee",
+        "source_body_sha256": "238da3efaacff144951f4f13d3d9185a8e782b8ce3e7bc7746cb469d61fc5ae3",
+        "post_ordinal": 0,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "d3c37353e59b9daa3826927c02b015480cc69b67bfe871d94ae3cf0ecd2edeec",
+        "source_asset_sha256": "c75113f57af8606e7dbcaba1321525ecea70e90f9de26c69c1cb7132a69280ee",
+        "source_body_sha256": "5e72999633bd1a01a0c2498659cbbfcd925b43a1c8dba7bbf1d79b9609085041",
+        "post_ordinal": 45,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "45b3e58b0efa681bd76a7c840db387f6f4bf0addf303599006a254db65d094ac",
+        "source_asset_sha256": "ee64fb9c5ecb6dce5b778e1128853e1d430cbeca3ddbce376414b5ab1b634556",
+        "source_body_sha256": "1b29693e99f9ec7c36eda3d393a5aca99377d524ee8182a736602e8568d2ddb8",
+        "post_ordinal": 92,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "197e1b54e5fd2e1b598fc558e94f5c5d95d0aee7f7d067d79e2ac707bee16512",
+        "source_asset_sha256": "ee64fb9c5ecb6dce5b778e1128853e1d430cbeca3ddbce376414b5ab1b634556",
+        "source_body_sha256": "edc96034dbb6add3a0af1e776ca10f4da524571c5b5e5afeb3668b7abe22b7d1",
+        "post_ordinal": 117,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "562a708268426b5330dffda65fc7fdb7f12a526187f13d62ee0fcdfc6e7ba153",
+        "source_asset_sha256": "c75113f57af8606e7dbcaba1321525ecea70e90f9de26c69c1cb7132a69280ee",
+        "source_body_sha256": "d836f5fa562663b6b40b82ae897c475fb757faae9875965032dc9601db4bee6b",
+        "post_ordinal": 37,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "7e52492ea3cee200b032a51300283acca72bd1a3c78c186417a7bd5446988f17",
+        "source_asset_sha256": "e8f7af93cac87c956c825525e3a368935d34120f5ab78d68bb96febf14a122f0",
+        "source_body_sha256": "196b88fede89a9c8e92966943e7ea3b016da20788ef27f1bd7eb70ad222219fd",
+        "post_ordinal": 71,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "94dbc5468d55f9b9c83f5f981d9570dea888e5fb7d11d127aba3038771258d42",
+        "source_asset_sha256": "ee64fb9c5ecb6dce5b778e1128853e1d430cbeca3ddbce376414b5ab1b634556",
+        "source_body_sha256": "b23d195fb0a05b528133baa2a95c8486a310b57f81c21a6b59366bc59dd81317",
+        "post_ordinal": 121,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "c3077453d2fe51430614916633ae8c4c007756297f5147a1f54dc5ee9f85b8ca",
+        "source_asset_sha256": "ee64fb9c5ecb6dce5b778e1128853e1d430cbeca3ddbce376414b5ab1b634556",
+        "source_body_sha256": "1b0a1bed09495ea830094d6748fda109bc5121f55b0dabe8aabdb68c852f4c8b",
+        "post_ordinal": 88,
+        "lane": "zero_phrase"
+      },
+      {
+        "source_post_sha256": "2339429e9516c55e6edbaee5d7e6614764bdaf0fff8d8646ac43a2d5c43e0ddd",
+        "source_asset_sha256": "e8f7af93cac87c956c825525e3a368935d34120f5ab78d68bb96febf14a122f0",
+        "source_body_sha256": "a93547ea7461fc73e6a1d5d514955d4a4ec01acbf1d290142ebc6bdc2ee05fe7",
+        "post_ordinal": 221,
+        "lane": "mixed_target_numeric"
+      },
+      {
+        "source_post_sha256": "67367850073d99549aa9dd3f19934af0008b3b600c2a88dd16ed6072e4eadf1d",
+        "source_asset_sha256": "c75113f57af8606e7dbcaba1321525ecea70e90f9de26c69c1cb7132a69280ee",
+        "source_body_sha256": "d85a292e16462e0b48808406902d5aa6af6f6c189873b0ad7dab3d7bc1d01b83",
+        "post_ordinal": 2,
+        "lane": "mixed_target_numeric"
+      },
+      {
+        "source_post_sha256": "cc528e1d3027320d83816346beb383cbca52a8b5215965d51d8ffe9dc9d4029f",
+        "source_asset_sha256": "ee64fb9c5ecb6dce5b778e1128853e1d430cbeca3ddbce376414b5ab1b634556",
+        "source_body_sha256": "15c7d4a6809610706b193c172b4ee7a5f943258aea2093b269914fe8288f6804",
+        "post_ordinal": 107,
+        "lane": "mixed_target_numeric"
+      }
+    ]
+  },
+  "selection_sha256": "599bb60ba44f9873c06d5c7c2ec8e612ebb1e839863bad841223db1291367422",
+  "base_catalogue_sha256": "3156810d66b66d3ecd54a376c98e4b62e6417a25576e79c8fd5a82a0893c2ca8",
+  "previous_review_sha256": "7d5cd60dc8ce56b35a96c770c2ac6c3a8751697ad89502a981cdff1d5aea9b95",
+  "assets": [
+    {
+      "path": "kyiv-april2017.html",
+      "url": "https://fishing.kiev.ua/vb3/archive/index.php/t-136489.html",
+      "bytes": 304144,
+      "sha256": "5f44560d4f788eb2516e641ba14f935be5746d065dff416b46de0b1d633167e0",
+      "role": "forum_archive"
+    },
+    {
+      "path": "kyiv-january2017.html",
+      "url": "https://fishing.kiev.ua/vb3/archive/index.php/t-131558.html",
+      "bytes": 265850,
+      "sha256": "ee64fb9c5ecb6dce5b778e1128853e1d430cbeca3ddbce376414b5ab1b634556",
+      "role": "forum_archive"
+    },
+    {
+      "path": "kyiv-july2017.html",
+      "url": "https://fishing.kiev.ua/vb3/archive/index.php/t-141008.html",
+      "bytes": 328080,
+      "sha256": "e8f7af93cac87c956c825525e3a368935d34120f5ab78d68bb96febf14a122f0",
+      "role": "forum_archive"
+    },
+    {
+      "path": "kyiv-october2017.html",
+      "url": "https://fishing.kiev.ua/vb3/archive/index.php/t-144671.html",
+      "bytes": 297058,
+      "sha256": "4460eb1cdfdfe03a5aae507b89152b6c4786df68861c87e3915e2fbd455b2586",
+      "role": "forum_archive"
+    },
+    {
+      "path": "kyiv-january2017-p2.html",
+      "url": "https://fishing.kiev.ua/vb3/archive/index.php/t-131558-p-2.html",
+      "bytes": 53241,
+      "sha256": "c75113f57af8606e7dbcaba1321525ecea70e90f9de26c69c1cb7132a69280ee",
+      "role": "forum_archive"
+    }
+  ],
+  "interpretation": [
+    "Frozen selection precedes source prose reading; no AI or new downloads.",
+    "No source text, people, waterbody/place labels or coordinates exported; evidence uses offsets and hashes only.",
+    "Country remains unknown unless independently clear in the post. Source forum country is not fishing country.",
+    "Whole, gear, stage, other actor, historical, planned and gifted quantities are kept separate.",
+    "Generic source fish names and slang remain unresolved; partial observations are preserved without quota promotion."
+  ],
+  "reviewed_reports": [
+    {
+      "review_id": "ua_batch3_00",
+      "asset_path": "kyiv-july2017.html",
+      "post_ordinal": 234,
+      "source_body_sha256": "e3eccdcdffe4f5fdd992479b35935ff8ff17616ff573309c57ea1ebfc8d62b80",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": "2017-07-31",
+      "date_basis": "explicit_calendar",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": 21600,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "бычок",
+          "count_lower_bound": 4
+        },
+        {
+          "source_taxon": "плотва",
+          "reported_count": 1
+        },
+        {
+          "source_taxon": "густера",
+          "reported_count": null
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "initial_goby_count_not_whole_total",
+        "accidental_roach_not_declared_target",
+        "unquantified_final_gustera_catch"
+      ],
+      "evidence_locators": [
+        {
+          "start": 1070,
+          "end": 1122,
+          "sha256": "3e570fbfb3fcc0ce74dafef9df9b0acd4192a14b940ae629cbd9497b4f05403f"
+        },
+        {
+          "start": 1689,
+          "end": 1734,
+          "sha256": "b0298130cc88fe25637c0cee0c39362db67e9821e15fac612076f4dd62ab65ff"
+        },
+        {
+          "start": 1936,
+          "end": 1958,
+          "sha256": "9f789ed29878b6ff2d31a8cd19ff4429117106576f321ef625687059451543c6"
+        },
+        {
+          "start": 2026,
+          "end": 2043,
+          "sha256": "f8ec9a2a02eb9119c0c839e38264acb6e31d6556434b84ab2742bb3065209dd1"
+        }
+      ],
+      "reported_partial_window_seconds": 3600,
+      "partial_window_scope": "final_hour_successful_phase_only_not_full_effort",
+      "source_method_labels": [
+        "фидер"
+      ],
+      "source_bait_labels": [
+        "пинка",
+        "опарыш",
+        "пенопласт"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_01",
+      "asset_path": "kyiv-july2017.html",
+      "post_ordinal": 29,
+      "source_body_sha256": "0f12b53b44f190439b40c9016ab8f6cbf13a39c4447a060110ca458ec32e1d33",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": "2017-07-03",
+      "date_basis": "explicit_calendar",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": 14400,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "плотва",
+          "reported_count": null
+        },
+        {
+          "source_taxon": "густера",
+          "reported_count": null
+        },
+        {
+          "source_taxon": "подуст",
+          "reported_count": null
+        },
+        {
+          "source_taxon": "чехонь",
+          "reported_count": 1
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "approximate_total_not_exact",
+        "bait_product_species_labels_not_targets",
+        "slang_intended_target_unresolved"
+      ],
+      "evidence_locators": [
+        {
+          "start": 1223,
+          "end": 1265,
+          "sha256": "77a97cfd3bc468335ea195e7ed9364840c771846be6075787815b63e95aa1571"
+        },
+        {
+          "start": 1835,
+          "end": 1866,
+          "sha256": "fff1ac0e89ae056a1e54b9880116b10966db3d58368eb81b8545afd92a38d9f5"
+        },
+        {
+          "start": 1929,
+          "end": 1941,
+          "sha256": "f2d68b7a6384033f4f9dc40d110fb8ec2157dc389612d764e85696aaccc7a995"
+        }
+      ],
+      "reported_count_claims": [
+        {
+          "value": 20,
+          "scope": "approximate_colloquial_pair_of_dozens_total_not_exact"
+        }
+      ],
+      "source_method_labels": [
+        "фидер"
+      ],
+      "source_bait_labels": [
+        "опарыш"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_02",
+      "asset_path": "kyiv-july2017.html",
+      "post_ordinal": 159,
+      "source_body_sha256": "2ad4c4aed9861082d6c5bf2d7cd8f99e3ebf9196c618fdee0d6f22892155811d",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": "2017-07-18",
+      "date_basis": "explicit_calendar",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": 21600,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "густера",
+          "reported_count": null
+        },
+        {
+          "source_taxon": "чехонь",
+          "reported_count": null
+        },
+        {
+          "source_taxon": "плотва",
+          "reported_count": null
+        },
+        {
+          "source_taxon": "рыбец",
+          "reported_count": null
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "partial_count_two_not_whole_total",
+        "some_small_fish_released_count_unknown"
+      ],
+      "evidence_locators": [
+        {
+          "start": 923,
+          "end": 946,
+          "sha256": "ee2a345366cf9d8baf4397fec4b34647ea7f578e16285d40acb1bfae76df1da6"
+        },
+        {
+          "start": 1608,
+          "end": 1659,
+          "sha256": "134672c722f80919d230a265573fbb0e3efe2afa923ca5fe5cdcac1d24377696"
+        },
+        {
+          "start": 2105,
+          "end": 2124,
+          "sha256": "1d8d2a3135c404efc84fddd549ba017a1fde05bb720bf916e16af8f4a57f9d9d"
+        }
+      ],
+      "partial_stage_count": 2,
+      "partial_stage_scope": "07:00_to11:00_only_not_full_total",
+      "reported_partial_window_seconds": 14400,
+      "partial_window_scope": "initial_phase_before_late_bite_activity",
+      "source_method_labels": [
+        "фидер"
+      ],
+      "source_bait_labels": [
+        "опарыш",
+        "пинка"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_03",
+      "asset_path": "kyiv-january2017.html",
+      "post_ordinal": 67,
+      "source_body_sha256": "deae4fb23a20c8e8f9cd7b8a1d95ae2981bf80a06640f86c798d1dac0e6760ad",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": null,
+      "date_basis": "today_conflicts_with_post_clock",
+      "source_primary_target_labels": [
+        "окунь"
+      ],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "окунь",
+          "reported_count": null
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "historical_1975_zero_fragment_not_current_blank",
+        "current_positive_catch_unquantified",
+        "general_ecological_depth_not_current_measurement",
+        "today_narrative_conflicts_with01:50_publication"
+      ],
+      "evidence_locators": [
+        {
+          "start": 682,
+          "end": 701,
+          "sha256": "6d632b33c111ed6c552eb0f1558e068326dd9c39d51fee0ea0ec688b25a10e58"
+        },
+        {
+          "start": 1630,
+          "end": 1666,
+          "sha256": "2df7f05a21e658c46c191ce81a1abade7326bb877c118e5b2a13d08381d3df68"
+        },
+        {
+          "start": 2663,
+          "end": 2703,
+          "sha256": "43f3ac4917ff69e0e63ac22130d352317b0177a761820d1dc1738b5e558cc894"
+        },
+        {
+          "start": 2855,
+          "end": 2888,
+          "sha256": "53cb4160bf87f7072fe322e1447be52a1aea1d3d7cc3aa6526ceb23b2e5bdd71"
+        }
+      ],
+      "reported_partial_window_seconds": 1800,
+      "partial_window_scope": "successful_two_hole_phase_not_full_trip",
+      "source_method_labels": [
+        "мормышка-безмотылка"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_04",
+      "asset_path": "kyiv-january2017.html",
+      "post_ordinal": 34,
+      "source_body_sha256": "4600553637b894ebee5d54c965af4809964a66898100fe7e10667ceb26b6e036",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": "2017-01-04",
+      "date_basis": "explicit_today",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "рыба (вид не уточнен)",
+          "reported_count": null
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "almost_nothing_not_zero",
+        "other_anglers_two_to_three_fish_per_hole_excluded",
+        "lost_garlands_are_gear_not_fish"
+      ],
+      "evidence_locators": [
+        {
+          "start": 212,
+          "end": 234,
+          "sha256": "85d31204b2557f513b1b4f14579f1f51ae3e2fb9076981eb3afcadeec4031fc3"
+        },
+        {
+          "start": 459,
+          "end": 496,
+          "sha256": "a46653a5c89ba56f5b5e9876a2c6afecc0b3b4c3c527e8f7a27ac629ef3d4b77"
+        },
+        {
+          "start": 816,
+          "end": 859,
+          "sha256": "7856a986f340c81b5189eed662cb51127a98e33c95323844635bae0d61fc4e98"
+        }
+      ],
+      "all_catch_released": true,
+      "partial_stage_count": 0,
+      "partial_stage_scope": "balance_lure_observed_bites_only_not_whole_catch",
+      "reported_partial_window_seconds": 3600,
+      "partial_window_scope": "balance_lure_five_hole_phase_only",
+      "source_method_labels": [
+        "гирлянда",
+        "балансир"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_05",
+      "asset_path": "kyiv-october2017.html",
+      "post_ordinal": 156,
+      "source_body_sha256": "66df66442e342009d93af671e9bbadc40df546ce856b498d5e2ff149b03a8db8",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": "2017-10-26",
+      "date_basis": "explicit_yesterday",
+      "source_primary_target_labels": [
+        "плотва",
+        "подлещик"
+      ],
+      "reported_window_seconds": 21900,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "плотва",
+          "reported_count": 18
+        },
+        {
+          "source_taxon": "бычок",
+          "reported_count": 2
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "species_phase_mass_and_target_scopes_not_whole_trip",
+        "reported_clock_and_rounded_phase_hours_differ",
+        "old_roach_hook_history_not_current_lost_fish",
+        "do_not_sum_segment_and_whole_views"
+      ],
+      "evidence_locators": [
+        {
+          "start": 49,
+          "end": 71,
+          "sha256": "d1113577173cffe47de87603ef2830383c604e7def4cc131ead75137d7bdd76b"
+        },
+        {
+          "start": 1717,
+          "end": 1761,
+          "sha256": "1c2c436cf8bf0a82bb4544120b0e4097efbaba42cf8aa4f02263864fee2372d3"
+        },
+        {
+          "start": 1763,
+          "end": 1776,
+          "sha256": "cb0b5d22f1f2983523ce7eccc7b8944ab06b9e2eda1652f61bff4e2adeed3a1d"
+        },
+        {
+          "start": 1801,
+          "end": 1827,
+          "sha256": "cb1994a276490554634d9e0b5da9ccb6aa6ab439be325e883b27c4e84b423616"
+        },
+        {
+          "start": 777,
+          "end": 794,
+          "sha256": "dbc5eb22a5e6756461f74011d3541aafe0a2ebe836593f81ef90a6f05bf86b4e"
+        }
+      ],
+      "lost_fish": [
+        {
+          "source_taxon": "подлещик",
+          "reported_count": 1
+        }
+      ],
+      "non_fish_catches": [
+        {
+          "source_taxon": "рак",
+          "reported_count": null
+        }
+      ],
+      "reported_mass_kg": 1.5,
+      "mass_precision": "approximate",
+      "mass_scope": "eighteen_roach_only_not_whole_catch",
+      "partial_stage_count": 0,
+      "partial_stage_scope": "last_hour_fish_catch_not_whole_report_or_zero_bites",
+      "reported_partial_window_seconds": 3600,
+      "partial_window_scope": "final_hour_targeting_bream_only",
+      "reported_session_segments": [
+        {
+          "source_daypart": "roach_phase_reported_five_hours",
+          "reported_window_seconds": 18000,
+          "catches": [
+            {
+              "source_taxon": "плотва",
+              "reported_count": 18
+            }
+          ],
+          "reported_stage_scope": "species_phase_duration_not_whole_window"
+        },
+        {
+          "source_daypart": "final_hour",
+          "reported_window_seconds": 3600,
+          "catches": [
+            {
+              "source_taxon": "рыба",
+              "reported_count": 0
+            }
+          ],
+          "reported_stage_scope": "final_hour_zero_catch_only"
+        }
+      ],
+      "source_method_labels": [
+        "фидер"
+      ],
+      "source_bait_labels": [
+        "пинка"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_06",
+      "asset_path": "kyiv-april2017.html",
+      "post_ordinal": 201,
+      "source_body_sha256": "0c55076f87be1b1200f85a9aa783c1745749ec7fd8ca236f6037c34efe97b2b2",
+      "catch_scope": "party",
+      "country": null,
+      "fishing_local_date": null,
+      "date_basis": "explicit_calendar_two_day_range",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "two_day_report_not_one_trip",
+        "party_first_day_author_second_day_scope",
+        "gear_zero_does_not_override_positive_other_gear",
+        "local_fish_label_not_force_mapped"
+      ],
+      "evidence_locators": [
+        {
+          "start": 61,
+          "end": 71,
+          "sha256": "6407598b514453f90656922f6a00822ccba81112d99fced00e9ebf45a10e40d4"
+        },
+        {
+          "start": 346,
+          "end": 356,
+          "sha256": "13939bef44beed381378632bdc7a11d4de233296f42bff08c4b46afb7cb4eb3a"
+        },
+        {
+          "start": 400,
+          "end": 421,
+          "sha256": "3dc32c3a5ed1c62233e5d59cd45afde6652f67c77deac47e2079d8a0251f9cea"
+        },
+        {
+          "start": 423,
+          "end": 455,
+          "sha256": "bf1bf3419f533cc97f82f28daccd68af3fc30d311d8badecb7919584002d80fe"
+        },
+        {
+          "start": 543,
+          "end": 562,
+          "sha256": "202e86181cf00b91e9ca2769449607db557e09a2f2884c5d9b088258a0b64815"
+        },
+        {
+          "start": 564,
+          "end": 592,
+          "sha256": "28a2d86d2408da4fce9361027fb4fe636f8c1b78b951e1ae27b22195a5b9ec89"
+        }
+      ],
+      "reported_date_range": [
+        "2017-04-16",
+        "2017-04-17"
+      ],
+      "reported_session_segments": [
+        {
+          "fishing_local_date": "2017-04-16",
+          "catches": [
+            {
+              "source_taxon": "подлещик",
+              "reported_count": 1
+            }
+          ],
+          "reported_stage_scope": "first_day_party_feeder_catch"
+        },
+        {
+          "fishing_local_date": "2017-04-17",
+          "reported_window_seconds": 18000,
+          "catches": [
+            {
+              "source_taxon": "плотва",
+              "reported_count": null
+            },
+            {
+              "source_taxon": "подлещик",
+              "reported_count": null
+            },
+            {
+              "source_taxon": "плитка (местное название)",
+              "reported_count": null
+            }
+          ],
+          "reported_stage_scope": "second_day_author_phase_only"
+        },
+        {
+          "fishing_local_date": "2017-04-17",
+          "catches": [
+            {
+              "source_taxon": "рыба",
+              "reported_count": 0
+            }
+          ],
+          "reported_stage_scope": "second_day_float_gear_only_not_feeder_or_whole_report"
+        },
+        {
+          "fishing_local_date": "2017-04-17",
+          "reported_window_seconds": 12600,
+          "catches": [],
+          "reported_stage_scope": "active_bite_period_not_total_effort"
+        }
+      ],
+      "partial_stage_count": 0,
+      "partial_stage_scope": "second_day_float_gear_only",
+      "source_method_labels": [
+        "фидер",
+        "удочка"
+      ],
+      "source_bait_labels": [
+        "красный червь",
+        "белый (нерасшифрованная насадка)"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_07",
+      "asset_path": "kyiv-october2017.html",
+      "post_ordinal": 69,
+      "source_body_sha256": "ff3da61304b1f288144a57e705b09b53c8f25b48dbd04be0a0b2ba334354a6ad",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": null,
+      "date_basis": "explicit_relative_three_days_then_next_day",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "судак",
+          "reported_count": 1,
+          "released_count": 1
+        },
+        {
+          "source_taxon": "сазан",
+          "reported_count": 1
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "two_outings_not_independent_one_post",
+        "zero_phrase_about_other_anglers_not_author",
+        "two_hour_pause_not_full_second_outing",
+        "do_not_sum_segment_and_whole_views"
+      ],
+      "evidence_locators": [
+        {
+          "start": 44,
+          "end": 57,
+          "sha256": "c89820c84d3b18541500ca6548a9cbf7df9d3bfb0f2d083442bb72801cd28107"
+        },
+        {
+          "start": 327,
+          "end": 358,
+          "sha256": "4b29d4edacc82a9756e38ef3a1bbc8e212755afa300b1a2cd9456baf4b0ba8c3"
+        },
+        {
+          "start": 612,
+          "end": 630,
+          "sha256": "fca57ce8c1c96cbbe5ea2ade53918f1d43177e8c88ccd420ed7a0dc250bba0f9"
+        },
+        {
+          "start": 817,
+          "end": 834,
+          "sha256": "f91771d1aa08f5b074efbb0c90caaf09cb8f061802cd981a5f7f6d4a56d1f52a"
+        },
+        {
+          "start": 1151,
+          "end": 1178,
+          "sha256": "3eaa1dd112c0e19700deb2ab0544c7c2f7efc4e710095e01181e5c9d2f0fbca6"
+        },
+        {
+          "start": 1218,
+          "end": 1233,
+          "sha256": "7091cf4d0554636a69d31f2729bfe252cde86db5943dc0b234d47078429c1be7"
+        },
+        {
+          "start": 1722,
+          "end": 1743,
+          "sha256": "fdafa6d09d777f16b714191da49510b53505b978102593f7df3908c04a97d59d"
+        }
+      ],
+      "reported_date_range": [
+        "2017-10-10",
+        "2017-10-11"
+      ],
+      "reported_session_segments": [
+        {
+          "fishing_local_date": "2017-10-10",
+          "reported_window_seconds": 7200,
+          "reported_stage_bite_count": 0,
+          "catches": [],
+          "reported_stage_scope": "first_outing_zero_observed_bites_not_verified_landed_total"
+        },
+        {
+          "fishing_local_date": "2017-10-11",
+          "catches": [
+            {
+              "source_taxon": "судак",
+              "reported_count": 1,
+              "released_count": 1
+            },
+            {
+              "source_taxon": "сазан",
+              "reported_count": 1
+            }
+          ],
+          "reported_stage_scope": "second_outing_positive_catches_full_duration_unknown"
+        }
+      ],
+      "single_fish_masses": [
+        {
+          "source_taxon": "судак",
+          "value_kg": 0.7,
+          "precision": "approximate"
+        },
+        {
+          "source_taxon": "сазан",
+          "value_kg": 0.9,
+          "precision": "exact_reported"
+        }
+      ],
+      "partial_stage_count": 0,
+      "partial_stage_scope": "second_outing_between_first_and_last_catches_observed_bites_only",
+      "reported_partial_window_seconds": 7200,
+      "partial_window_scope": "second_outing_intermediate_pause_not_whole_outing",
+      "source_method_labels": [
+        "джиг"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_08",
+      "asset_path": "kyiv-july2017.html",
+      "post_ordinal": 197,
+      "source_body_sha256": "87603b11f7adaee8200f85cc1889971fb697ae86fdea689907b55a4d8a48bfbb",
+      "catch_scope": "unknown",
+      "country": null,
+      "fishing_local_date": null,
+      "date_basis": "weekend_overnight_dates_unresolved",
+      "source_primary_target_labels": [
+        "хищник"
+      ],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "подуст",
+          "reported_count": null
+        },
+        {
+          "source_taxon": "лещ",
+          "reported_count": null
+        },
+        {
+          "source_taxon": "голавль",
+          "reported_count": null
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "predator_subgroup_zero_with_positive_other_fish",
+        "overnight_start_end_unresolved",
+        "generic_predator_not_species",
+        "catch_actor_not_explicit"
+      ],
+      "evidence_locators": [
+        {
+          "start": 9,
+          "end": 31,
+          "sha256": "25d923f46edf1b5f8a9ac8b4fc94abf37b6e58798801263a10e91d20a68a7b84"
+        },
+        {
+          "start": 50,
+          "end": 75,
+          "sha256": "ec30238ee7d0b65c95a767c0215638310f7dfbf4467b83a4b66e16c8c331a07a"
+        },
+        {
+          "start": 77,
+          "end": 99,
+          "sha256": "06901aa91a34698f754587d0158bf3694ea2d2bcdb2355c7bab8b85cb6138d04"
+        }
+      ],
+      "reported_count_claims": [
+        {
+          "value": 0,
+          "scope": "predator_subgroup_not_whole_report"
+        }
+      ],
+      "source_bait_labels": [
+        "красный червь"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_09",
+      "asset_path": "kyiv-january2017.html",
+      "post_ordinal": 162,
+      "source_body_sha256": "21878769c2b61a3ba680c19352f4b8e0d108470aae5e98bdeca5b02a8231224f",
+      "catch_scope": "party",
+      "country": "CA",
+      "fishing_local_date": null,
+      "date_basis": "weekend_two_day_dates_unresolved",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_forum_country_not_fishing_country",
+        "canadian_report_not_eurasia",
+        "gifted_nine_fish_not_party_catch",
+        "two_days_and_distinct_actors_not_independent_sessions",
+        "depth_site_specific_approximate",
+        "neighbor_catches_and_limits_not_party_catch",
+        "do_not_sum_segment_and_whole_views"
+      ],
+      "evidence_locators": [
+        {
+          "start": 578,
+          "end": 608,
+          "sha256": "1bb3e324a26ebcb5aeb27b48a06f070fb907f0ef357968ff1d68dfbaa80e5021"
+        },
+        {
+          "start": 2455,
+          "end": 2480,
+          "sha256": "fe1838f3acb57e33468f8ca873bc05750926ded5b809c62d273216bcb53f4629"
+        },
+        {
+          "start": 2482,
+          "end": 2517,
+          "sha256": "2a23a1668e402297d57d048282b18c5c93d3a2b917e2f7588a8adc370205f1ff"
+        },
+        {
+          "start": 5572,
+          "end": 5592,
+          "sha256": "7d73c959fa039eeb1f12d01f2194cf6bcc63cebe608a8f7314927aeb1a603a45"
+        },
+        {
+          "start": 6617,
+          "end": 6649,
+          "sha256": "7d539ce3844148423f521ca355c3f33ff6ee2468199da377f8a8b0eb79c79029"
+        },
+        {
+          "start": 4942,
+          "end": 4994,
+          "sha256": "613c56251a3df325fc01fcf257dfac3331748912a8562b30f307a02671f85d24"
+        }
+      ],
+      "reported_session_segments": [
+        {
+          "source_daypart": "first_day",
+          "catches": [
+            {
+              "source_taxon": "налим",
+              "reported_count": 1
+            },
+            {
+              "source_taxon": "щука",
+              "reported_count": 1
+            },
+            {
+              "source_taxon": "судак",
+              "reported_count": 2
+            }
+          ],
+          "reported_stage_scope": "party_distinct_actor_counts_first_day"
+        },
+        {
+          "source_daypart": "second_day",
+          "catches": [
+            {
+              "source_taxon": "щука",
+              "reported_count": 1
+            },
+            {
+              "source_taxon": "судак",
+              "count_lower_bound": 2
+            }
+          ],
+          "reported_stage_scope": "party_second_day_last_zander_actor_unspecified"
+        }
+      ],
+      "received_fish_not_caught_by_party": [
+        {
+          "source_taxon": "налим",
+          "reported_count": 8
+        },
+        {
+          "source_taxon": "щука",
+          "reported_count": 1
+        }
+      ],
+      "single_fish_masses": [
+        {
+          "source_taxon": "щука",
+          "value_kg": 4,
+          "precision": "exact_reported"
+        }
+      ],
+      "reported_lengths_cm": [
+        85
+      ],
+      "reported_party_size_minimum": 2,
+      "reported_fishing_depth_m": 20,
+      "depth_precision": "approximate_line_stepped_depth_second_site_not_whole_trip",
+      "partial_stage_count": 0,
+      "partial_stage_scope": "author_rod_gear_only_not_tipups_or_party_catch",
+      "source_method_labels": [
+        "жерлица",
+        "удочка"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_10",
+      "asset_path": "kyiv-january2017-p2.html",
+      "post_ordinal": 0,
+      "source_body_sha256": "238da3efaacff144951f4f13d3d9185a8e782b8ce3e7bc7746cb469d61fc5ae3",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": null,
+      "date_basis": "fishing_date_not_explicit",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": 0,
+      "catches": [],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "author_landed_zero_not_all_five_anglers",
+        "party_size_five_early_stage_only",
+        "one_hooked_lost_fish_not_landed",
+        "neighbor_bleak_and_zander_not_author_catch",
+        "school_layer_offsets_not_measured_hook_or_bottom_depth"
+      ],
+      "evidence_locators": [
+        {
+          "start": 56,
+          "end": 89,
+          "sha256": "452d25a9d62e258a6d7f969428ed4cb52a7f69754ea09e0f43a4dd8ef4f30509"
+        },
+        {
+          "start": 576,
+          "end": 591,
+          "sha256": "79fdfe8ff8245443008780cb4a8867753b8b41dc10840d3786f3f4f29563f418"
+        },
+        {
+          "start": 859,
+          "end": 867,
+          "sha256": "20986a8df0415981e7a34190d6d729cf6bc364a9a9c1a121d9ff4c1934e400a9"
+        },
+        {
+          "start": 900,
+          "end": 922,
+          "sha256": "ce1a6fa318ac22f43e067a5e7d551ff1601a70d5ea1cfb55cc9d514b86777dc6"
+        }
+      ],
+      "reported_party_size": 5,
+      "reported_end_clock": "16:00",
+      "lost_total_count": 1,
+      "lost_fish": [
+        {
+          "source_taxon": "рыба (вид не подтвержден)",
+          "reported_count": 1
+        }
+      ],
+      "source_method_labels": [
+        "балансир",
+        "покаток",
+        "гирлянда"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_11",
+      "asset_path": "kyiv-january2017-p2.html",
+      "post_ordinal": 45,
+      "source_body_sha256": "5e72999633bd1a01a0c2498659cbbfcd925b43a1c8dba7bbf1d79b9609085041",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": "2017-02-01",
+      "date_basis": "explicit_today",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": 0,
+      "catches": [],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "author_zero_distinct_from_companion_five",
+        "two_taps_not_landed_fish_or_verified_bites"
+      ],
+      "evidence_locators": [
+        {
+          "start": 0,
+          "end": 23,
+          "sha256": "acc783d84c4b2e3b0752f13e01369926679f042f5d58775c73bdb9800712c651"
+        },
+        {
+          "start": 41,
+          "end": 75,
+          "sha256": "39b8047edc446365b8d062b452506bd2607f892f3791db3f5ef47e7d18ed0849"
+        },
+        {
+          "start": 77,
+          "end": 96,
+          "sha256": "00805a33cb010d746c0f5658c288e6afd7da8f3a3d7487ad83eec9cc3cb0e1ef"
+        },
+        {
+          "start": 98,
+          "end": 128,
+          "sha256": "48f900e7988c7bb7a3f8e698f27e5a47e5f819df5a9e8c0a97aa15deddfc899d"
+        }
+      ],
+      "reported_contact_signal_count": 2,
+      "other_actor_catches": [
+        {
+          "source_taxon": "подлещик",
+          "reported_count": 5,
+          "retained_count": 5
+        }
+      ],
+      "other_actor_single_fish_mass_kg_approx": 0.25,
+      "source_method_labels": [
+        "балансир"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_12",
+      "asset_path": "kyiv-january2017.html",
+      "post_ordinal": 92,
+      "source_body_sha256": "1b29693e99f9ec7c36eda3d393a5aca99377d524ee8182a736602e8568d2ddb8",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": null,
+      "date_basis": "fishing_date_not_explicit",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "окунь",
+          "count_approximate": 10
+        },
+        {
+          "source_taxon": "бычок",
+          "reported_count": 1
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "main_phase_zero_not_whole_report",
+        "colloquial_dozen_approximate_not_exact",
+        "main_clock_window_not_copied_to_shore_catches"
+      ],
+      "evidence_locators": [
+        {
+          "start": 0,
+          "end": 14,
+          "sha256": "f4c3e548635206ab9bd25f204b8fafa01cb8b21996e88d27591d8bab72352eac"
+        },
+        {
+          "start": 26,
+          "end": 37,
+          "sha256": "1563cb023f3a1815992cbc9a34b50f6cf85e6311b4179d5445440a855fef076e"
+        },
+        {
+          "start": 83,
+          "end": 120,
+          "sha256": "c93ae2e153b7011120fdae9e9520ed6772f60e196a4b8e91af908e9afcbbf42e"
+        }
+      ],
+      "reported_partial_window_seconds": 27000,
+      "partial_window_scope": "main_unsuccessful_phase_clock_window_final_shore_phase_timing_uncertain",
+      "partial_stage_count": 0,
+      "partial_stage_scope": "main_phase_only_not_final_positive_shore_catch",
+      "source_bait_labels": [
+        "мотыль"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_13",
+      "asset_path": "kyiv-january2017.html",
+      "post_ordinal": 117,
+      "source_body_sha256": "edc96034dbb6add3a0af1e776ca10f4da524571c5b5e5afeb3668b7abe22b7d1",
+      "catch_scope": "author",
+      "country": "UA",
+      "fishing_local_date": "2017-01-13",
+      "date_basis": "explicit_today",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "zero_tipup_activations_not_explicit_zero_fish",
+        "neighbor_perch_zero_not_author_target_or_catch"
+      ],
+      "evidence_locators": [
+        {
+          "start": 0,
+          "end": 7,
+          "sha256": "b688b4c0d7836656bb838d2b0a908b62b6d210fa7bc71dedd05fbf20b5f7b9b1"
+        },
+        {
+          "start": 34,
+          "end": 60,
+          "sha256": "f07d96215fb3022c33eb5a14aae2786a239e5bc8fe9a9893ecd9763415c87b39"
+        },
+        {
+          "start": 62,
+          "end": 100,
+          "sha256": "a5406dc09227c6ae3510f7c0a1ffd438dc4a97483ce0a1b506a0f1baf78212ef"
+        }
+      ],
+      "reported_gear_activation_count": 0,
+      "other_actor_catches": [
+        {
+          "source_taxon": "окунь",
+          "reported_count": 0
+        }
+      ],
+      "source_method_labels": [
+        "жерлица"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_14",
+      "asset_path": "kyiv-january2017-p2.html",
+      "post_ordinal": 37,
+      "source_body_sha256": "d836f5fa562663b6b40b82ae897c475fb757faae9875965032dc9601db4bee6b",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": null,
+      "date_basis": "weekday_only_unresolved",
+      "source_primary_target_labels": [
+        "окунь"
+      ],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "рыба (вид не уточнен)",
+          "count_lower_bound": 1
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "one_each_not_two_per_author",
+        "crowd_zero_not_author",
+        "three_in_initial_party_not_all_people_on_ice",
+        "partial_episode_count_not_whole_total"
+      ],
+      "evidence_locators": [
+        {
+          "start": 0,
+          "end": 40,
+          "sha256": "f65238c00fe343e7c924bea1dc91771b1d72b06211b76d3084b25ff61ef02f84"
+        },
+        {
+          "start": 1101,
+          "end": 1118,
+          "sha256": "067912f8c29022d369709ef529639dbeda9facc640aaba275461c6dcc8d3e464"
+        },
+        {
+          "start": 1498,
+          "end": 1550,
+          "sha256": "814b836ce68578a12e9063474c099b836fd9d471f8c88fc467fcc61fc2b862e5"
+        }
+      ],
+      "reported_party_size": 3,
+      "reported_session_segments": [
+        {
+          "source_daypart": "shared_hole_episode",
+          "catches": [
+            {
+              "source_taxon": "рыба (вид не уточнен)",
+              "reported_count": 1
+            }
+          ],
+          "reported_stage_scope": "author_one_in_paired_episode_not_whole_total"
+        }
+      ]
+    },
+    {
+      "review_id": "ua_batch3_15",
+      "asset_path": "kyiv-july2017.html",
+      "post_ordinal": 71,
+      "source_body_sha256": "196b88fede89a9c8e92966943e7ea3b016da20788ef27f1bd7eb70ad222219fd",
+      "catch_scope": "party",
+      "country": null,
+      "fishing_local_date": null,
+      "date_basis": "two_outing_dates_unresolved",
+      "source_primary_target_labels": [
+        "судак"
+      ],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "rhetorical_zero_not_literal_zero",
+        "two_rods_not_two_people",
+        "historical_three_kg_fish_excluded",
+        "unknown_large_lost_fish_not_force_species"
+      ],
+      "evidence_locators": [
+        {
+          "start": 1377,
+          "end": 1397,
+          "sha256": "efcb83e1acb1f3158d1f6097ee3934dfa20e244947ec35b054bc27d52f1bf0d6"
+        },
+        {
+          "start": 1829,
+          "end": 1862,
+          "sha256": "08dcb880f5f7a79d80eaa15ddb82b70337daa8458fa0f324f8651d4e784a1f87"
+        },
+        {
+          "start": 1932,
+          "end": 1974,
+          "sha256": "4d350e7d1036a83eb4821914aee3051e8428734be2ffe3931ee6357351a14f76"
+        },
+        {
+          "start": 2368,
+          "end": 2382,
+          "sha256": "845bd5ae36280d59c322cb1afcbe64eb19149b147f0a43daf5531ca1344273d2"
+        },
+        {
+          "start": 1506,
+          "end": 1517,
+          "sha256": "5a8fa0568950f6dfc2df3fdbb048a2fcdaf8a4197869c6e8c49abeecaa373e1a"
+        }
+      ],
+      "reported_rod_count": 2,
+      "reported_fishing_depth_m": 8,
+      "depth_precision": "reported_first_outing_site_not_all_outings",
+      "reported_session_segments": [
+        {
+          "source_daypart": "first_outing",
+          "catches": [
+            {
+              "source_taxon": "судак",
+              "reported_count": null
+            }
+          ],
+          "reported_stage_scope": "first_outing_party_positive_unquantified"
+        },
+        {
+          "source_daypart": "next_outing",
+          "catches": [
+            {
+              "source_taxon": "судак",
+              "reported_count": 2
+            }
+          ],
+          "reported_stage_scope": "next_outing_party_rhetorical_zero_overridden_by_explicit_two"
+        }
+      ],
+      "partial_stage_count": 2,
+      "partial_stage_scope": "second_outing_party_catch_only",
+      "lost_total_count": 1,
+      "lost_fish": [
+        {
+          "source_taxon": "рыба (вид не уточнен)",
+          "reported_count": 1
+        }
+      ],
+      "source_method_labels": [
+        "джиг"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_16",
+      "asset_path": "kyiv-january2017.html",
+      "post_ordinal": 121,
+      "source_body_sha256": "b23d195fb0a05b528133baa2a95c8486a310b57f81c21a6b59366bc59dd81317",
+      "catch_scope": "party",
+      "country": null,
+      "fishing_local_date": "2017-01-13",
+      "date_basis": "explicit_yesterday",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": 0,
+      "catches": [],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "seventeen_bystanders_not_party_size",
+        "future_zander_target_not_current_target"
+      ],
+      "evidence_locators": [
+        {
+          "start": 0,
+          "end": 14,
+          "sha256": "2da441dc4af24a05c5dd23a3d2c659408693cf110ef299bb4911131cf3b113ed"
+        },
+        {
+          "start": 66,
+          "end": 77,
+          "sha256": "d54690414c7548b79abd1574480cf3a63fccca8712414b5df18956d3bee34f9c"
+        },
+        {
+          "start": 79,
+          "end": 94,
+          "sha256": "2ddcc986458489be455d8755e65c3e9f0af23b2605bce68a20c9145eb490e2d3"
+        },
+        {
+          "start": 122,
+          "end": 166,
+          "sha256": "059963d96735d63dd9f64a71418fc5fc1ff031327ca82d2c78368fb289604bc6"
+        }
+      ],
+      "reported_party_size_minimum": 2,
+      "planned_target_labels": [
+        "судак"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_17",
+      "asset_path": "kyiv-january2017.html",
+      "post_ordinal": 88,
+      "source_body_sha256": "1b0a1bed09495ea830094d6748fda109bc5121f55b0dabe8aabdb68c852f4c8b",
+      "catch_scope": "party",
+      "country": null,
+      "fishing_local_date": "2017-01-09",
+      "date_basis": "explicit_yesterday",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": 1,
+      "catches": [
+        {
+          "source_taxon": "окунь",
+          "reported_count": 1
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "tipup_zero_with_one_other_gear_perch",
+        "one_fish_party_total_not_one_per_person"
+      ],
+      "evidence_locators": [
+        {
+          "start": 0,
+          "end": 10,
+          "sha256": "c693a12676e6a6ecb7e787e6019bf9f19c9d3433709013bdb2c832bcb17237e6"
+        },
+        {
+          "start": 28,
+          "end": 53,
+          "sha256": "cfa28c092d2414609f5e5f85a68a1473ffabbe0820626aa6677d269665601ff1"
+        },
+        {
+          "start": 55,
+          "end": 83,
+          "sha256": "b7ebf71b1f8c81f9698f950ee8b04b6a3025445fbc1166be79d7548f4a6a5c2f"
+        }
+      ],
+      "reported_party_size": 2,
+      "partial_stage_count": 0,
+      "partial_stage_scope": "tipup_gear_only_not_whole_party_trip",
+      "source_method_labels": [
+        "жерлица"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_18",
+      "asset_path": "kyiv-july2017.html",
+      "post_ordinal": 221,
+      "source_body_sha256": "a93547ea7461fc73e6a1d5d514955d4a4ec01acbf1d290142ebc6bdc2ee05fe7",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": null,
+      "date_basis": "fishing_date_not_explicit",
+      "source_primary_target_labels": [
+        "плотва"
+      ],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "лещ",
+          "reported_count": 2
+        },
+        {
+          "source_taxon": "плотва",
+          "reported_count": 5
+        },
+        {
+          "source_taxon": "густера",
+          "count_approximate": 5
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "generic_fish_labels_not_force_scientific_species",
+        "colloquial_five_approximate_not_exact",
+        "leader_length_not_fishing_depth",
+        "unlabelled_single_fish_mass_units_not_assumed",
+        "bag_limit_excess_not_total_mass"
+      ],
+      "evidence_locators": [
+        {
+          "start": 9,
+          "end": 21,
+          "sha256": "b58af5798b3d40cb9b52ee653e596c399f9b10af0b89365f9aaa3fcf93195a60"
+        },
+        {
+          "start": 41,
+          "end": 61,
+          "sha256": "79eac95f99600981272bbb95b1ed7a65558dc9ff954a0c8651591e91fc3da19a"
+        },
+        {
+          "start": 106,
+          "end": 123,
+          "sha256": "80b695a3886335b63f66b078b843cbd486c50988b479647eeb1ffaccb31c6225"
+        },
+        {
+          "start": 169,
+          "end": 180,
+          "sha256": "5f8f02d3a7c52c178068bbd1e75fa1942cab189a71a09db0fd5abc0dcda84ef1"
+        },
+        {
+          "start": 327,
+          "end": 361,
+          "sha256": "5d89f1c3912302eaac2245781f60b7fb4776ad2f437dd33b93bfffb4fabd3875"
+        },
+        {
+          "start": 363,
+          "end": 391,
+          "sha256": "cd0a2957f44563ca406c310f70a93b816e3d5c9fd715b5f38adfdbe51325e356"
+        }
+      ],
+      "reported_rod_count": 2,
+      "reported_leader_length_m": 1,
+      "unresolved_mass_numbers": [
+        1.3,
+        0.6
+      ],
+      "source_bait_labels": [
+        "пуф",
+        "белый (нерасшифрованная насадка)"
+      ]
+    },
+    {
+      "review_id": "ua_batch3_19",
+      "asset_path": "kyiv-january2017-p2.html",
+      "post_ordinal": 2,
+      "source_body_sha256": "d85a292e16462e0b48808406902d5aa6af6f6c189873b0ad7dab3d7bc1d01b83",
+      "catch_scope": "author",
+      "country": null,
+      "fishing_local_date": "2017-01-28",
+      "date_basis": "explicit_today",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "чахлая (сабли, неуточненное название)",
+          "reported_count": null
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "slang_taxon_not_force_species",
+        "initial_ten_not_complete_total",
+        "other_anglers_roach_intent_not_author",
+        "fish_layer_below_ice_not_lake_depth",
+        "limit_statement_not_numeric_mass_or_count"
+      ],
+      "evidence_locators": [
+        {
+          "start": 141,
+          "end": 180,
+          "sha256": "cc981ac69521f05dfec811c63e50faa2df6e358592000ddba3e3034a40c48085"
+        },
+        {
+          "start": 324,
+          "end": 337,
+          "sha256": "ce147aceb90aef71c6edc907a00941f04720f2f8a372ad552713fd0b311fc8dc"
+        },
+        {
+          "start": 279,
+          "end": 306,
+          "sha256": "442e9b20cc8029c2ba20faafb4dc93293b4c88fc2b94eb581e7bf140d4248567"
+        },
+        {
+          "start": 221,
+          "end": 252,
+          "sha256": "e996711988569f3a067ab52cf0f9e9f4a4dfc4208f6571eaa7f73dbc0cbc1acd"
+        },
+        {
+          "start": 626,
+          "end": 636,
+          "sha256": "d3ed8752aecadaa21fc53bfc1320361c2c3d002027fb25af884da8d0d5aeeb51"
+        }
+      ],
+      "partial_stage_count": 10,
+      "partial_stage_scope": "initial_hole_count_unspecified_taxon_not_whole_total",
+      "lost_total_count": 4,
+      "lost_fish": [
+        {
+          "source_taxon": "рыба (вид не уточнен)",
+          "reported_count": 4
+        }
+      ],
+      "other_actor_target_labels": [
+        "плотва"
+      ],
+      "source_stage_target_labels": [
+        "чахлая"
+      ],
+      "reported_fish_layer_below_ice_m": [
+        2,
+        2.5
+      ],
+      "retention_statement": "reported_limit_taken_quantity_and_rule_unknown"
+    },
+    {
+      "review_id": "ua_batch3_20",
+      "asset_path": "kyiv-january2017.html",
+      "post_ordinal": 107,
+      "source_body_sha256": "15c7d4a6809610706b193c172b4ee7a5f943258aea2093b269914fe8288f6804",
+      "catch_scope": "party",
+      "country": null,
+      "fishing_local_date": "2017-01-11",
+      "date_basis": "explicit_yesterday",
+      "source_primary_target_labels": [],
+      "reported_window_seconds": null,
+      "reported_total_count": null,
+      "catches": [
+        {
+          "source_taxon": "окунь",
+          "reported_count": null
+        }
+      ],
+      "flags": [
+        "manual_review_candidate_not_independent_session",
+        "source_geography_requires_separate_review",
+        "few_each_not_exact_party_total",
+        "thanks_names_not_party_size",
+        "approximate_arrival_clock_not_fishing_start",
+        "other_zander_counts_excluded",
+        "other_garland_anglers_zero_not_author",
+        "roach_actor_not_confirmed"
+      ],
+      "evidence_locators": [
+        {
+          "start": 0,
+          "end": 22,
+          "sha256": "c1e481a0c2ea4a92a8ba3de4ff79c84df7cc4aa5698544b2e6ad957188cbbbda"
+        },
+        {
+          "start": 284,
+          "end": 324,
+          "sha256": "c259265de9979abff889611df9a166d7ca27c100f1026b7863cab33d04eee630"
+        },
+        {
+          "start": 175,
+          "end": 186,
+          "sha256": "cb0e02b8aebe000c88b068b5d3ab744cd132c405dc8fcab7893115658474a2c7"
+        },
+        {
+          "start": 562,
+          "end": 599,
+          "sha256": "911617ec2ce7614488a986b20d9d8be1fc15a1f8f4c7635a222cf6bb54563df4"
+        },
+        {
+          "start": 781,
+          "end": 812,
+          "sha256": "0e164154c5ed6ee1bcacbf4ebd7437199f6874b0b4b8486c98ad43a9d4c9f4c1"
+        },
+        {
+          "start": 882,
+          "end": 915,
+          "sha256": "e5f16311306cd5ba10c3485f0ea6fb13ad42ee2c99a9f5b8dbafcd24674e8049"
+        }
+      ],
+      "reported_start_clock_approx": "09:00",
+      "reported_rate_count": 1,
+      "reported_rate_interval_seconds": 1800,
+      "rate_scope": "anecdotal_party_per_hole_rate_not_total_or_active_effort",
+      "uncertain_actor_taxa": [
+        "плотва"
+      ],
+      "source_method_labels": [
+        "яйца",
+        "балансир",
+        "голый (нерасшифрованная снасть)",
+        "бомба"
+      ]
+    }
+  ],
+  "quota_added": 0
+}

@@ -1,0 +1,886 @@
+{
+  "version": "kishinami-scope-review/1",
+  "selection_seed": "deterministic_numeric_report_id_ascending_10_each_v1",
+  "queue_sha256": "9414c864c75079599f4559ad96b2ea1496a9a2c76948f34720d11e83de79ccee",
+  "selection": [
+    {
+      "report_id": "10686",
+      "source_sha256": "69b93ea49446a7587dbc8fcc9886cac204532b5468009b3758768b5819f3c9a7",
+      "structured_fields_sha256": "ebe39b629eda391819403179234515924030e622998b86f9343508a1a53bce60"
+    },
+    {
+      "report_id": "10714",
+      "source_sha256": "256909d38686ad8bd0c86ede0909e0def519e658bf704f0849dba6045589a8cd",
+      "structured_fields_sha256": "d0f9ab1f47767062d5c0ea3f8ae882b2d6751b1dbf5f6426eeb61ffd4d41734d"
+    },
+    {
+      "report_id": "10762",
+      "source_sha256": "e9c6ec9ac7b651bfa66aa0679d72cf225bcc258b844bb2d832c2c1fce19f623d",
+      "structured_fields_sha256": "ab4c55faef793ffaa6fa616ec7b194e76b304a6ef8c806abacec8a414b793ddb"
+    },
+    {
+      "report_id": "10912",
+      "source_sha256": "402b53943446afff791548c0fc3cc71a5c97b81ab5ce52fd2cd5747f32a7eb1e",
+      "structured_fields_sha256": "fa920722cd1787249836d3492b7db045e556a57ac696e1105a0eb18aa0f6baf4"
+    },
+    {
+      "report_id": "12564",
+      "source_sha256": "3800ead1b980d40d6570b226dd8153b19e9c21ae1c689db7e3193422121fccad",
+      "structured_fields_sha256": "021c7df935ccbfe194d8f4f3d88012f8714fa73c26e4c7b36fadde597f7a4deb"
+    },
+    {
+      "report_id": "12630",
+      "source_sha256": "0a59c3fb678b8c68e7ed18d36b564d4d3134881257e986a4049f5223a60fd200",
+      "structured_fields_sha256": "319854fbc28b073decf4c26373ce634c31172f7dcfd9fc8440687ea317010476"
+    },
+    {
+      "report_id": "12696",
+      "source_sha256": "11832865f3ef640c6a1448d754112f1f9ba4dda389893ef6958339a0ad532831",
+      "structured_fields_sha256": "75a8a8dfa41a900fa3a2485a937e1ede45db53189fa31aebaec909486b9c4c66"
+    },
+    {
+      "report_id": "12715",
+      "source_sha256": "1198417384462c37cfc4468f110b0dd54a9ccd0445b3b694468fa2cbcd70d762",
+      "structured_fields_sha256": "9f85ab36bacfa30dc903ad596bda9adead59f4ec4def2a500490a828695e2f75"
+    },
+    {
+      "report_id": "12999",
+      "source_sha256": "5254ae67b2cf25e7da63778e984abcf99e24e8806561034b36ba5fd7aae13138",
+      "structured_fields_sha256": "c502ac852fc58fbc813cb197016a918c26928554cb9f66943eb163ef9b4a3501"
+    },
+    {
+      "report_id": "13166",
+      "source_sha256": "882a5117ce15f46f0f06312cbecc5d3184966a75aafa96dc6256fc5c53c4b81a",
+      "structured_fields_sha256": "adcc33840e02b5d52bbfb423a1e981ebdf3afbe6c7f19cabc81765f03fc5bde5"
+    },
+    {
+      "report_id": "1591",
+      "source_sha256": "92f19459276647ff6e143cb6f37ec35ae7b142fc17c336ea4e1e9b10c94e01e5",
+      "structured_fields_sha256": "78ebabfebb3ab5947df3a607338bf352e0388a2e68d32226a9ee9d5969144715"
+    },
+    {
+      "report_id": "1639",
+      "source_sha256": "b1b219018245aebbd56f4949e761d09ced735aefb7f49bb349d516bb2e791132",
+      "structured_fields_sha256": "b6730bb1da8d5d1f22cba8d7adfe46e178a361c775d98e5430677aecd815bd46"
+    },
+    {
+      "report_id": "11703",
+      "source_sha256": "3994e03a26a056050e16f6141beaa5b232c3edd1dd26d5620039e8d691ff58e3",
+      "structured_fields_sha256": "097de2bfae546dcf8021e7545ba09930dd4cd3a14f30b03f71b3b23a07c6dbeb"
+    },
+    {
+      "report_id": "11712",
+      "source_sha256": "0e2cad5590701a9c30cbda6bf5ec49a9ccd9e257a6df62994ca35db96f352643",
+      "structured_fields_sha256": "37cd2d79b5f6a193af299007e3c4b4aa6e04cfdfbb527f4f971d28803df39e00"
+    },
+    {
+      "report_id": "11725",
+      "source_sha256": "a41fff9f7a91f2a26a2b934a7d8df97d6b9219a5ab78d58068e4ae651ad922a7",
+      "structured_fields_sha256": "8bc05577044cfbb85fe50e51f6960c1f6798bac1cd343af6194a280e616ec548"
+    },
+    {
+      "report_id": "11817",
+      "source_sha256": "77d354f15fdd815a5c056afe80df40d7181a87e115511b89afec5563c0a229a1",
+      "structured_fields_sha256": "4799a0eecd425cd7ab39a0116810b5fa9390cb2061cbff93cd49ecffe4a1f5b1"
+    },
+    {
+      "report_id": "11898",
+      "source_sha256": "c628101d4d1baa8a53de68b59900afac19f73eb6f1c1ab021d0ca0dc37e1aa0a",
+      "structured_fields_sha256": "835a07ca156d9346f59d09595b47e18a678ab4a6d67d088d4b1b31b6100d14aa"
+    },
+    {
+      "report_id": "11920",
+      "source_sha256": "750c6a42b85d20bb9b49bbbd1955c3b0939c609d2317501375491a501d88847f",
+      "structured_fields_sha256": "2242978682836abaa243d027580bb19e8c6ab473707f85dc9feb90448c0b165e"
+    },
+    {
+      "report_id": "11980",
+      "source_sha256": "79b1e525ccd02e871f437fb3fdc164910c27930cb8ed346e65b1fb386141e432",
+      "structured_fields_sha256": "247b1d8478250a8338b68bfb8972e6117788f09b956f359bb476417a727c7661"
+    },
+    {
+      "report_id": "12034",
+      "source_sha256": "9de3b2b20c85d17ce88b7b91bf07562eaf62c09c9608e2c14c13666a7d4f25f8",
+      "structured_fields_sha256": "fab4dcf3f5069b4bcd4c4a9e9fa9b0536a801f2490bae12a9cc32501fc739a7d"
+    }
+  ],
+  "reviews": [
+    {
+      "report_id": "10686",
+      "source_asset": {
+        "path": "01fd993cab6a653fde72f519e726dfb024e5bde23adb91de7ac5fa74599c98d6.html",
+        "url": "https://kishinami.jp/result/result-10686/",
+        "bytes": 69715,
+        "sha256": "69b93ea49446a7587dbc8fcc9886cac204532b5468009b3758768b5819f3c9a7",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "ebe39b629eda391819403179234515924030e622998b86f9343508a1a53bce60",
+      "narrative_sha256": "13e5c7557640c1d482982956a659cedaf5f146de559dfe4a003d859cd717c725",
+      "date": "2025-02-02",
+      "target_labels": [
+        "ワカサギ"
+      ],
+      "source_quantity": 175,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "individual_named_count_matches_angler",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "09:30",
+        "end_clock": "13:00",
+        "seconds": 12600,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "not_applicable_wakasagi",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0
+    },
+    {
+      "report_id": "10714",
+      "source_asset": {
+        "path": "407b7be75e5d0ff21415bb9d842719b5cc241b7a4c233bf45160381eeacf33c4.html",
+        "url": "https://kishinami.jp/result/result-10714/",
+        "bytes": 69740,
+        "sha256": "256909d38686ad8bd0c86ede0909e0def519e658bf704f0849dba6045589a8cd",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "d0f9ab1f47767062d5c0ea3f8ae882b2d6751b1dbf5f6426eeb61ffd4d41734d",
+      "narrative_sha256": "439595703513efbf6f5188a61911dfdefec68f47aa6ac64add495173fca9ae31",
+      "date": "2025-02-09",
+      "target_labels": [
+        "ワカサギ"
+      ],
+      "source_quantity": 153,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "individual_named_count_matches_angler",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "08:30",
+        "end_clock": "15:30",
+        "seconds": 25200,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "not_applicable_wakasagi",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0
+    },
+    {
+      "report_id": "10762",
+      "source_asset": {
+        "path": "8bf102ad5a3293b2e01cdfb11c57b0b6a1e0645e01a766b9da3358f2457f627b.html",
+        "url": "https://kishinami.jp/result/result-10762/",
+        "bytes": 70595,
+        "sha256": "e9c6ec9ac7b651bfa66aa0679d72cf225bcc258b844bb2d832c2c1fce19f623d",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "ab4c55faef793ffaa6fa616ec7b194e76b304a6ef8c806abacec8a414b793ddb",
+      "narrative_sha256": "2da064482325eb2de58e3141397155b31251d9b7fb75f22136f1829eae26b258",
+      "date": "2025-02-18",
+      "target_labels": [
+        "ワカサギ"
+      ],
+      "source_quantity": 129,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "individual_named_count_matches_angler",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "07:00",
+        "end_clock": "14:00",
+        "seconds": 25200,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "not_applicable_wakasagi",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "other_actor_count_approximate": 300,
+      "fish_layer_depths_m": [
+        2,
+        5
+      ],
+      "other_actor_not_exported": true
+    },
+    {
+      "report_id": "10912",
+      "source_asset": {
+        "path": "b2779a37da19e97b5bc018fa1913f60b3569c222f50835e26c053384bd94d7f3.html",
+        "url": "https://kishinami.jp/result/result-10912/",
+        "bytes": 67984,
+        "sha256": "402b53943446afff791548c0fc3cc71a5c97b81ab5ce52fd2cd5747f32a7eb1e",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "fa920722cd1787249836d3492b7db045e556a57ac696e1105a0eb18aa0f6baf4",
+      "narrative_sha256": "a4788bdd4a540318863af1fd1072c5661804b5612702e1277317348023eaba40",
+      "date": "2025-03-22",
+      "target_labels": [
+        "ワカサギ"
+      ],
+      "source_quantity": 299,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "individual_narrative_ending_and_top_rod",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "07:00",
+        "end_clock": "15:15",
+        "seconds": 29700,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "explicit_ending",
+      "decoy_inclusion": "not_applicable_wakasagi",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "stages": [
+        {
+          "scope": "before_noon",
+          "count": 200
+        },
+        {
+          "scope": "afternoon",
+          "count": 99
+        }
+      ]
+    },
+    {
+      "report_id": "12564",
+      "source_asset": {
+        "path": "e249b161a23b4ab123a86f36a860a0e54f421154fcf2af8ecd28a55cca9c9377.html",
+        "url": "https://kishinami.jp/result/result-12564/",
+        "bytes": 69700,
+        "sha256": "3800ead1b980d40d6570b226dd8153b19e9c21ae1c689db7e3193422121fccad",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "021c7df935ccbfe194d8f4f3d88012f8714fa73c26e4c7b36fadde597f7a4deb",
+      "narrative_sha256": "14643a07593162e2fc2bd259edd48c7017f4d14f11c99d7cbc75f9fd62edf0f1",
+      "date": "2025-11-07",
+      "target_labels": [
+        "ワカサギ"
+      ],
+      "source_quantity": 54,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "unknown_single_named_angler_not_sufficient",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "07:00",
+        "end_clock": "14:00",
+        "seconds": 25200,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "not_applicable_wakasagi",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "depth_m": 16,
+      "early_finish": true,
+      "boat_top_count_less_than": 100,
+      "flags": [
+        "boat_top_not_individual_count",
+        "morning_near_zero_bites_not_whole_zero"
+      ]
+    },
+    {
+      "report_id": "12630",
+      "source_asset": {
+        "path": "4f8d1c5af7b5abeb885b9e05b6efcff1e3bbbb7675c0b5c0e1f27d9970bd25fc.html",
+        "url": "https://kishinami.jp/result/result-12630/",
+        "bytes": 67946,
+        "sha256": "0a59c3fb678b8c68e7ed18d36b564d4d3134881257e986a4049f5223a60fd200",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "319854fbc28b073decf4c26373ce634c31172f7dcfd9fc8440687ea317010476",
+      "narrative_sha256": "7bc8709f281ec8302cebd575ca1eb702aa835cc9fe93d96bf4b554dcf36d1c16",
+      "date": "2025-11-16",
+      "target_labels": [
+        "ワカサギ"
+      ],
+      "source_quantity": 57,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "individual_named_count_matches_angler",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "07:00",
+        "end_clock": "14:00",
+        "seconds": 25200,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "not_applicable_wakasagi",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "flags": [
+        "group_meeting_but_named_individual_count_not_group_total"
+      ]
+    },
+    {
+      "report_id": "12696",
+      "source_asset": {
+        "path": "8c0f7930a51a66b7b755454452aaff3540223ef7ecdce3d5d57f56e7b3262047.html",
+        "url": "https://kishinami.jp/result/result-12696/",
+        "bytes": 69048,
+        "sha256": "11832865f3ef640c6a1448d754112f1f9ba4dda389893ef6958339a0ad532831",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "75a8a8dfa41a900fa3a2485a937e1ede45db53189fa31aebaec909486b9c4c66",
+      "narrative_sha256": "3f8458630cd182b8680178fe97f4a154fe465b3fbf7c828e20b2ab30ebad140b",
+      "date": "2025-12-02",
+      "target_labels": [
+        "ワカサギ"
+      ],
+      "source_quantity": 61,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "individual_named_count_matches_angler",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "07:00",
+        "end_clock": "15:00",
+        "seconds": 28800,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "not_applicable_wakasagi",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "depth_m": 16
+    },
+    {
+      "report_id": "12715",
+      "source_asset": {
+        "path": "a9c407d7ae045a97633ecd7504dfe235f508d8e98492d35b05f287d7b3aab526.html",
+        "url": "https://kishinami.jp/result/result-12715/",
+        "bytes": 69619,
+        "sha256": "1198417384462c37cfc4468f110b0dd54a9ccd0445b3b694468fa2cbcd70d762",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "9f85ab36bacfa30dc903ad596bda9adead59f4ec4def2a500490a828695e2f75",
+      "narrative_sha256": "9843de0eb687e1a3eab643b909fb3a5531892f1c9db697d2d8e9dc8a7e733940",
+      "date": "2025-12-06",
+      "target_labels": [
+        "ワカサギ"
+      ],
+      "source_quantity": 35,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "unknown_pair_event",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "08:00",
+        "end_clock": "13:00",
+        "seconds": 18000,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "not_applicable_wakasagi",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "depth_m": 14.2,
+      "flags": [
+        "pair_event_does_not_establish_personal35"
+      ]
+    },
+    {
+      "report_id": "12999",
+      "source_asset": {
+        "path": "fc67f33928fefedad14cf2f6eb8b82bbd729a95bd8026e50ba54e4b7dd07d200.html",
+        "url": "https://kishinami.jp/result/result-12999/",
+        "bytes": 68554,
+        "sha256": "5254ae67b2cf25e7da63778e984abcf99e24e8806561034b36ba5fd7aae13138",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "c502ac852fc58fbc813cb197016a918c26928554cb9f66943eb163ef9b4a3501",
+      "narrative_sha256": "f008535a3f10d4e45bc193534c54eb997e2fde864e3ea7eeb7afc1adde3694fd",
+      "date": "2025-12-21",
+      "target_labels": [
+        "ワカサギ"
+      ],
+      "source_quantity": 140,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "unknown_single_named_angler_not_sufficient",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "07:00",
+        "end_clock": "15:00",
+        "seconds": 28800,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "not_applicable_wakasagi",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0
+    },
+    {
+      "report_id": "13166",
+      "source_asset": {
+        "path": "0c57e47d2598f8b9ac7ff135d4b4484a50148a5cbb42589c96fbbd2e7e7233f8.html",
+        "url": "https://kishinami.jp/result/result-13166/",
+        "bytes": 69616,
+        "sha256": "882a5117ce15f46f0f06312cbecc5d3184966a75aafa96dc6256fc5c53c4b81a",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "adcc33840e02b5d52bbfb423a1e981ebdf3afbe6c7f19cabc81765f03fc5bde5",
+      "narrative_sha256": "50efee7ecae559738a85c5a5b427fd0ca6870f8c576ac923203e49691efc3cb7",
+      "date": "2026-01-28",
+      "target_labels": [
+        "ワカサギ"
+      ],
+      "source_quantity": 45,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "unknown_single_named_angler_not_sufficient",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "08:30",
+        "end_clock": "15:00",
+        "seconds": 23400,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "not_applicable_wakasagi",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "depth_m": 10.7,
+      "flags": [
+        "two_person_tent_capacity_not_party_size"
+      ]
+    },
+    {
+      "report_id": "1591",
+      "source_asset": {
+        "path": "c3b420db1195e3108baffd8ce6173b10b0d6d43427b3ce4a2718ae94a431735f.html",
+        "url": "https://kishinami.jp/result/result-1591/",
+        "bytes": 67872,
+        "sha256": "92f19459276647ff6e143cb6f37ec35ae7b142fc17c336ea4e1e9b10c94e01e5",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "78ebabfebb3ab5947df3a607338bf352e0388a2e68d32226a9ee9d5969144715",
+      "narrative_sha256": "2696cdf0ce487117405080ffd80b71b6bd286c336e5c461aa88a175f93569c74",
+      "date": "2021-08-18",
+      "target_labels": [
+        "アユ"
+      ],
+      "source_quantity": 9,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "unknown_single_named_angler_not_sufficient",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "12:30",
+        "end_clock": "16:00",
+        "seconds": 12600,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "live_decoy_accounting_not_explicit_no_subtraction",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "decoy_price_unit_quantity": 3,
+      "decoy_price_is_initial_inventory": false,
+      "flags": [
+        "other_historical_20_30_not_current_catch"
+      ]
+    },
+    {
+      "report_id": "1639",
+      "source_asset": {
+        "path": "3470ce5803e2271a0ff1c64da8b57517fcffb9ebeba86c116ac91ac44e61b539.html",
+        "url": "https://kishinami.jp/result/result-1639/",
+        "bytes": 67471,
+        "sha256": "b1b219018245aebbd56f4949e761d09ced735aefb7f49bb349d516bb2e791132",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "b6730bb1da8d5d1f22cba8d7adfe46e178a361c775d98e5430677aecd815bd46",
+      "narrative_sha256": "aa33cb148d9608bb953bbd5c8f364ee9ac29cb059664c699a1141a5b7a673e44",
+      "date": "2021-08-25",
+      "target_labels": [
+        "アユ"
+      ],
+      "source_quantity": 12,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "unknown_single_named_angler_not_sufficient",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "14:00",
+        "end_clock": "17:00",
+        "seconds": 10800,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "live_decoy_accounting_not_explicit_no_subtraction",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "decoy_price_unit_quantity": 3,
+      "decoy_price_is_initial_inventory": false,
+      "flags": []
+    },
+    {
+      "report_id": "11703",
+      "source_asset": {
+        "path": "3150931df0b2b75a78b5f3ba703d736a7ddae90e6c68501fdca164fd85764514.html",
+        "url": "https://kishinami.jp/result/result-11703/",
+        "bytes": 67122,
+        "sha256": "3994e03a26a056050e16f6141beaa5b232c3edd1dd26d5620039e8d691ff58e3",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "097de2bfae546dcf8021e7545ba09930dd4cd3a14f30b03f71b3b23a07c6dbeb",
+      "narrative_sha256": "7b10b5843b16377cd6adcc37630b97856fccdd07d575d40f361f117ec5d1fd48",
+      "date": "2025-06-30",
+      "target_labels": [
+        "アユ"
+      ],
+      "source_quantity": 36,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "individual_named_count_matches_angler",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "08:30",
+        "end_clock": "15:30",
+        "seconds": 25200,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "explicit_ending",
+      "decoy_inclusion": "live_decoy_accounting_not_explicit_no_subtraction",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "flags": [
+        "36_ending_and_named_staff_match",
+        "decoy_price_one_fish_not_initial_inventory"
+      ]
+    },
+    {
+      "report_id": "11712",
+      "source_asset": {
+        "path": "d809b247638e116682ff2d4e51ba5a2ce16b8ddd1c4b9c15eb670c7fb6af551c.html",
+        "url": "https://kishinami.jp/result/result-11712/",
+        "bytes": 68429,
+        "sha256": "0e2cad5590701a9c30cbda6bf5ec49a9ccd9e257a6df62994ca35db96f352643",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "37cd2d79b5f6a193af299007e3c4b4aa6e04cfdfbb527f4f971d28803df39e00",
+      "narrative_sha256": "d694fb86618134fe9598438654ce23f180a4f778bad42f42e6eb61bd611d7990",
+      "date": "2025-07-01",
+      "target_labels": [
+        "アユ"
+      ],
+      "source_quantity": 32,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "unknown_multiple_named_anglers",
+      "angler_field_scope": "multiple_named",
+      "angler_count": 2,
+      "reported_clock": {
+        "start_clock": "10:00",
+        "end_clock": "17:00",
+        "seconds": 25200,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "live_decoy_accounting_not_explicit_no_subtraction",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "other_angler_range": [
+        5,
+        80
+      ],
+      "flags": [
+        "32_not_assigned_to_any_one_of_two_named_anglers",
+        "do_not_divide_by2"
+      ]
+    },
+    {
+      "report_id": "11725",
+      "source_asset": {
+        "path": "0f4d082e8668270e4dabfaf731f76a3acc39f0b9ac8384e1262a9657c6336246.html",
+        "url": "https://kishinami.jp/result/result-11725/",
+        "bytes": 68220,
+        "sha256": "a41fff9f7a91f2a26a2b934a7d8df97d6b9219a5ab78d58068e4ae651ad922a7",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "8bc05577044cfbb85fe50e51f6960c1f6798bac1cd343af6194a280e616ec548",
+      "narrative_sha256": "f4bf37e96cd6d7d7f5a93db15da97b4e6a8097b195acbbafa253aa77122c343e",
+      "date": "2025-07-04",
+      "target_labels": [
+        "アユ"
+      ],
+      "source_quantity": 10,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "unknown_single_named_angler_not_sufficient",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "06:30",
+        "end_clock": "17:00",
+        "seconds": 37800,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "artificial_lure_no_live_decoy_count_to_subtract",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "method": "ayu_lure_territorial_capture_not_natural_feeding_response"
+    },
+    {
+      "report_id": "11817",
+      "source_asset": {
+        "path": "dfe9c03f0ecc6bc6e0d1838085f1dfa164d8417adebf4b22e221c4a63dac1c44.html",
+        "url": "https://kishinami.jp/result/result-11817/",
+        "bytes": 70073,
+        "sha256": "77d354f15fdd815a5c056afe80df40d7181a87e115511b89afec5563c0a229a1",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "4799a0eecd425cd7ab39a0116810b5fa9390cb2061cbff93cd49ecffe4a1f5b1",
+      "narrative_sha256": "749b1074237dd660236a9538c11b4c1b7a2845bd30b191c3c8222b61b60ce397",
+      "date": "2025-07-13",
+      "target_labels": [
+        "アユ"
+      ],
+      "source_quantity": 22,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "individual_named_count_matches_angler",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "06:30",
+        "end_clock": "17:00",
+        "seconds": 37800,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "artificial_lure_no_live_decoy_count_to_subtract",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "method": "ayu_lure_territorial_capture_not_natural_feeding_response"
+    },
+    {
+      "report_id": "11898",
+      "source_asset": {
+        "path": "acc341526f713f096040c2d5b31626eaf323b48bb814bb311acc64ff7eb76119.html",
+        "url": "https://kishinami.jp/result/result-11898/",
+        "bytes": 65951,
+        "sha256": "c628101d4d1baa8a53de68b59900afac19f73eb6f1c1ab021d0ca0dc37e1aa0a",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "835a07ca156d9346f59d09595b47e18a678ab4a6d67d088d4b1b31b6100d14aa",
+      "narrative_sha256": "e0ae379a1a8f9afaca6237802b07d575cc8cd3e44a85e5807af2ec697cbea217",
+      "date": "2025-07-21",
+      "target_labels": [
+        "アユ"
+      ],
+      "source_quantity": 12,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "individual_named_count_matches_angler",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "09:30",
+        "end_clock": "15:30",
+        "seconds": 21600,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "live_decoy_accounting_not_explicit_no_subtraction",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0
+    },
+    {
+      "report_id": "11920",
+      "source_asset": {
+        "path": "e902cd4963304d0d05830a050453f8e6daf9348efd744f881b3443b0a2b6a8f9.html",
+        "url": "https://kishinami.jp/result/result-11920/",
+        "bytes": 69879,
+        "sha256": "750c6a42b85d20bb9b49bbbd1955c3b0939c609d2317501375491a501d88847f",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "2242978682836abaa243d027580bb19e8c6ab473707f85dc9feb90448c0b165e",
+      "narrative_sha256": "f894a7e1ef5bbd2b5f46ea71748e6d9337df3ab17632dbc0749d7b5cc4dccb9a",
+      "date": "2025-07-24",
+      "target_labels": [
+        "アユ"
+      ],
+      "source_quantity": 33,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "unknown_multiple_named_anglers",
+      "angler_field_scope": "multiple_named",
+      "angler_count": 3,
+      "reported_clock": {
+        "start_clock": "07:00",
+        "end_clock": "17:00",
+        "seconds": 36000,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "live_decoy_accounting_not_explicit_no_subtraction",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "reported_active_seconds_approximate": 18000,
+      "active_effort_actor_scope": "unknown_multiple_named",
+      "stages": [
+        {
+          "scope": "morning",
+          "count": 3
+        },
+        {
+          "scope": "afternoon",
+          "count": 30
+        }
+      ],
+      "flags": [
+        "33_cannot_assign_to_one_of_three",
+        "active5h_not_clock10h",
+        "evening17_18_general_advice_not_report_window"
+      ]
+    },
+    {
+      "report_id": "11980",
+      "source_asset": {
+        "path": "374f01ee580e77811782d884e6e84ea009429794ab876015f45df896a065ddd5.html",
+        "url": "https://kishinami.jp/result/result-11980/",
+        "bytes": 68874,
+        "sha256": "79b1e525ccd02e871f437fb3fdc164910c27930cb8ed346e65b1fb386141e432",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "247b1d8478250a8338b68bfb8972e6117788f09b956f359bb476417a727c7661",
+      "narrative_sha256": "0f51b08db7345970a513a1cc1c3ddaa44caaaf6c7628066fb1b3065adc84f6df",
+      "date": "2025-08-04",
+      "target_labels": [
+        "アユ"
+      ],
+      "source_quantity": 74,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "unknown_single_named_angler_not_sufficient",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "09:00",
+        "end_clock": "17:30",
+        "seconds": 30600,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "live_decoy_accounting_not_explicit_no_subtraction",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "stages": [
+        {
+          "scope": "morning",
+          "count": 27
+        },
+        {
+          "scope": "afternoon",
+          "count": 47
+        }
+      ],
+      "water_temperature_range_c": [
+        24,
+        26
+      ]
+    },
+    {
+      "report_id": "12034",
+      "source_asset": {
+        "path": "bacb15fac1517518c6051a3d8edb67d257c3e39158a697f62c120ca83989f074.html",
+        "url": "https://kishinami.jp/result/result-12034/",
+        "bytes": 68559,
+        "sha256": "9de3b2b20c85d17ce88b7b91bf07562eaf62c09c9608e2c14c13666a7d4f25f8",
+        "role": "primary_report_card"
+      },
+      "source_fields_sha256": "fab4dcf3f5069b4bcd4c4a9e9fa9b0536a801f2490bae12a9cc32501fc739a7d",
+      "narrative_sha256": "9b9bfcf0fc5524ca24704d67638e3ff80ad8c8b8dd07e1294148c610eecdaf25",
+      "date": "2025-08-10",
+      "target_labels": [
+        "アユ"
+      ],
+      "source_quantity": 15,
+      "quantity_unit": "fish_source_field",
+      "count_scope": "individual_named_count_matches_angler",
+      "angler_field_scope": "single_named",
+      "angler_count": 1,
+      "reported_clock": {
+        "start_clock": "08:00",
+        "end_clock": "17:00",
+        "seconds": 32400,
+        "scope": "reported_outing_clock_not_active_rod_hours"
+      },
+      "clock_scope": "reported_outing_clock_not_active_effort",
+      "trip_completion": "whole_trip_not_explicit",
+      "decoy_inclusion": "artificial_lure_no_live_decoy_count_to_subtract",
+      "fate": "not_reported",
+      "country": null,
+      "country_status": "prefecture_present_no_independent_official_waterbody_match_in_this_review",
+      "quota_added": 0,
+      "method": "ayu_lure_territorial_capture_not_natural_feeding_response"
+    }
+  ],
+  "rights": "facts_only_private_research_quarantine_no_product_export",
+  "quota_added": 0,
+  "interpretation": [
+    "One named angler is not sufficient evidence that a generic count belongs to that person.",
+    "Explicit staff label matching angler establishes individual scope, but does not establish active effort or completion.",
+    "Ayu live-decoy prices are not initial decoy inventories; no unconditional subtraction.",
+    "No card expanded into extra sessions for companions, stages or catch rows."
+  ]
+}

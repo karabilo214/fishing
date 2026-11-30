@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.bite_research.corpus_merge import kishinami_candidate_units
+from tools.bite_research.corpus_merge import kishinami_candidate_units, retailer_candidate_units
 
 
 class KishinamiCandidateMergeTests(unittest.TestCase):
@@ -26,6 +26,7 @@ class KishinamiCandidateMergeTests(unittest.TestCase):
         snapshot.write_text(
             json.dumps(
                 {
+                    "source_id": "kishinami_target_reports",
                     "source_assets": assets,
                     "private_outputs": {
                         "candidate_cards_sha256": hashlib.sha256(payload).hexdigest()
@@ -34,6 +35,67 @@ class KishinamiCandidateMergeTests(unittest.TestCase):
             )
         )
         return cards, assets, snapshot
+
+    def test_continuation_snapshot_checks_outputs_and_preserves_prior_reports(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            cards, assets, snapshot = self.setup_snapshot(root)
+            payload = json.loads(snapshot.read_text())
+            payload["format"] = "retailer-continuation-candidate-snapshot-v1"
+            payload["source_id"] = "kishinami_targets"
+            payload["private_outputs"] = {
+                "candidate-cards.json": {
+                    "sha256": hashlib.sha256(
+                        (root / "candidate-cards.json").read_bytes()
+                    ).hexdigest()
+                }
+            }
+            snapshot.write_text(json.dumps(payload))
+
+            def loader(root, seed_root):
+                return cards, {}, assets
+
+            rows, _, _ = retailer_candidate_units(
+                root,
+                root,
+                [{"unit_key": "reviewed"}],
+                snapshot,
+                loader,
+                "kishinami_target_reports",
+            )
+            self.assertEqual([row["unit_key"] for row in rows], ["new"])
+            self.assertIsNone(rows[0]["country"])
+            self.assertFalse(rows[0]["rate_ready"])
+            (root / "candidate-cards.json").write_text("[]")
+            with self.assertRaisesRegex(ValueError, "Continuation output changed"):
+                retailer_candidate_units(
+                    root, root, [], snapshot, loader, "kishinami_target_reports"
+                )
+
+    def test_ambiguous_card_keeps_url_identity_without_inventing_facts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            cards, assets, snapshot = self.setup_snapshot(root)
+            cards[1] = {
+                "url": "https://kishinami.jp/result/result-5077/",
+                "parse_status": "ambiguous_structured_fields_manual_review_required",
+            }
+            payload = json.dumps(cards).encode()
+            (root / "candidate-cards.json").write_bytes(payload)
+            data = json.loads(snapshot.read_text())
+            data["private_outputs"]["candidate_cards_sha256"] = hashlib.sha256(payload).hexdigest()
+            snapshot.write_text(json.dumps(data))
+
+            def loader(root, seed_root):
+                return cards, {}, assets
+
+            rows, _, _ = retailer_candidate_units(
+                root, root, [{"unit_key": "reviewed"}], snapshot, loader, "kishinami_target_reports"
+            )
+            self.assertEqual(rows[0]["unit_key"], "5077")
+            self.assertIsNone(rows[0]["local_date"])
+            self.assertEqual(rows[0]["outcomes"]["unreviewed_quantity_components"], [])
+            self.assertFalse(rows[0]["rate_ready"])
 
     def test_reviewed_seed_is_preserved_and_candidate_not_promoted(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -52,6 +114,20 @@ class KishinamiCandidateMergeTests(unittest.TestCase):
             self.assertEqual(rows[0]["kind"], "angling_report")
             self.assertEqual(audit["preserved_reviewed_seed_reports"], 1)
             self.assertEqual(inventory, assets)
+
+    def test_source_archive_country_does_not_establish_fishing_country(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            cards, assets, snapshot = self.setup_snapshot(root)
+            with patch(
+                "tools.bite_research.corpus_merge.load_candidate_cache",
+                return_value=(cards, {}, assets),
+            ):
+                rows, _, _ = kishinami_candidate_units(
+                    root, root, [{"unit_key": "reviewed"}], snapshot
+                )
+            self.assertIsNone(rows[0]["country"])
+            self.assertEqual(rows[0]["region"], "Unresolved")
 
     def test_weekday_conflict_keeps_source_date_without_resolving_fishing_day(self):
         with tempfile.TemporaryDirectory() as folder:
