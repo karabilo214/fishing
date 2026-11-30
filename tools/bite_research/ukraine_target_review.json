@@ -152,14 +152,14 @@
   "conditional_window_reviews": {
     "batch2-october-155": {
       "source_body_sha256": "8b68a218221aafcb8ff74912141ee2d516e0c85ef6c8f6283afe94dd2e2375a5",
-      "source_post_key": "e6f46b872b019069dc8be80cb751fb817377de084edcb1070a8971128dde38be",
+      "source_post_sha256": "e6f46b872b019069dc8be80cb751fb817377de084edcb1070a8971128dde38be",
       "taxon": "Rutilus rutilus",
       "reported_count": 2,
       "reported_window_seconds": 19800
     },
     "batch2-october-168": {
       "source_body_sha256": "b1682a2fee35452a9e292f86741fc3cbd0b61bbbe5b3463351484dc746fcf9d3",
-      "source_post_key": "e62775d2c480e15032087101215a4292b198e9a9744360d8618132ac028548e6",
+      "source_post_sha256": "e62775d2c480e15032087101215a4292b198e9a9744360d8618132ac028548e6",
       "taxon": "Rutilus rutilus",
       "reported_count": 1,
       "reported_window_seconds": 25200

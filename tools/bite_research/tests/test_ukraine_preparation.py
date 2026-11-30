@@ -15,7 +15,7 @@ def report(label=None, taxon="плотва", count=2, review_id="synthetic"):
         "local_date": None,
         "waterbody_key": "UA:unresolved:test",
         "context": {
-            "source_post_key": binding.get("source_post_key", review_id),
+            "source_post_key": binding.get("source_post_sha256", review_id),
             "review_id": review_id,
             "source_primary_target_labels": [label] if label else [],
             "source_body_sha256": binding.get("source_body_sha256", "a" * 64),

@@ -107,13 +107,17 @@ def prepare(rows, review=None):
             raise ValueError("Reviewed target/window evidence no longer matches source")
         if reviewed_window:
             bound = review["conditional_window_reviews"][context["review_id"]]
-            if any(
-                context.get(k) != bound[k]
-                for k in ("source_body_sha256", "source_post_key", "reported_window_seconds")
-            ) or not any(
-                v["profile"]["taxon"] == bound["taxon"]
-                and v["reported_facts"]["reported_count"] == bound["reported_count"]
-                for v in target_points
+            if (
+                any(
+                    context.get(k) != bound[k]
+                    for k in ("source_body_sha256", "reported_window_seconds")
+                )
+                or context["source_post_key"] != bound["source_post_sha256"]
+                or not any(
+                    v["profile"]["taxon"] == bound["taxon"]
+                    and v["reported_facts"]["reported_count"] == bound["reported_count"]
+                    for v in target_points
+                )
             ):
                 raise ValueError("Pinned window review no longer matches source facts")
         masks = {
