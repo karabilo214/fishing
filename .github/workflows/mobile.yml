@@ -5,10 +5,14 @@ on:
     branches: [main]
     paths:
       - 'mobile/**'
+      - 'backend/tests/Fixtures/activity-index-scale.json'
+      - 'backend/tests/Fixtures/bite-index-assessments.json'
       - '.github/workflows/mobile.yml'
   pull_request:
     paths:
       - 'mobile/**'
+      - 'backend/tests/Fixtures/activity-index-scale.json'
+      - 'backend/tests/Fixtures/bite-index-assessments.json'
       - '.github/workflows/mobile.yml'
 
 permissions:
