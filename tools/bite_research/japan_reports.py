@@ -46,6 +46,12 @@ def digest(value):
 
 def duration(value):
     value = unicodedata.normalize("NFKC", value).upper().replace("：", ":")
+    value = value.replace("から", "~").replace("午前", "AM").replace("午後", "PM")
+    value = re.sub(
+        r"(\d{1,2})時(?:(\d{1,2})分|(半))?",
+        lambda m: f"{m[1]}:{int(m[2]) if m[2] else 30 if m[3] else 0:02}",
+        value,
+    )
     match = re.fullmatch(
         r"\s*(AM|PM)?\s*(\d{1,2}):(\d{2})\s*[~〜～－-]\s*(AM|PM)?\s*(\d{1,2}):(\d{2})\s*",
         value,

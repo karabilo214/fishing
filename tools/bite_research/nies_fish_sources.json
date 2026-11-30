@@ -1,0 +1,75 @@
+{
+  "version": "0.1.0",
+  "download_budget_bytes": 150000,
+  "assets": [
+    {
+      "source": "nies_kasumigaura_fish",
+      "path": "density.xlsx",
+      "url": "https://db.cger.nies.go.jp/gem/moni-e/inter/GEMS/database/kasumi/data/bio/fish_density_eng_v20261118.xlsx",
+      "bytes": 33168,
+      "sha256": "49fbf7ce472f860be6f9719e899f1fc212ab91872cd6284186fc58e67fe0db81",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "source": "nies_kasumigaura_fish",
+      "path": "biomass.xlsx",
+      "url": "https://db.cger.nies.go.jp/gem/moni-e/inter/GEMS/database/kasumi/data/bio/fish_biomass_eng_v20261118.xlsx",
+      "bytes": 37452,
+      "sha256": "6eb8cad3dbad2e42233aa183e36b8cebf7ad0d82e3acc9fc71818689ea939883",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "source": "nies_kasumigaura_fish",
+      "path": "methods.pdf",
+      "url": "https://db.cger.nies.go.jp/gem/moni-e/inter/GEMS/database/kasumi/pdf/methods/15_fish.pdf",
+      "bytes": 12536,
+      "sha256": "90883db6cf72a339d94c57e69a1754903559991d69f3aa212aad233956caa18b",
+      "license": "NIES_attribution_and_source_terms"
+    },
+    {
+      "source": "nies_kasumigaura_fish",
+      "path": "stations.html",
+      "url": "https://db.cger.nies.go.jp/gem/moni-e/inter/GEMS/database/kasumi/contents/station.html",
+      "bytes": 8309,
+      "sha256": "9c3db93319de478730a14ca000dccc9a247ec9cd6fe298fdce9f0ee5478e5b65",
+      "license": "NIES_attribution_and_source_terms"
+    },
+    {
+      "source": "nies_kasumigaura_fish",
+      "path": "terms.html",
+      "url": "https://db.cger.nies.go.jp/gem/moni-e/inter/GEMS/database/kasumi/contents/terms.html",
+      "bytes": 9699,
+      "sha256": "8cbf8c280a7d8a226230ffab6878b8bcfec99ffa23dca5d532b7b2a00b42470d",
+      "license": "NIES_attribution_and_source_terms"
+    }
+  ],
+  "attribution": "Matsuzaki, Shin-ichiro; Nohara, Seiichi. Fish density and biomass data, Lake Kasumigaura Long-term Environmental Monitoring Program, National Institute for Environmental Studies, Japan. Updated 18-Nov-2026. https://db.cger.nies.go.jp/gem/moni-e/inter/GEMS/database/kasumi/index.html",
+  "terms_url": "https://db.cger.nies.go.jp/gem/moni-e/inter/GEMS/database/kasumi/contents/terms.html",
+  "licence_scope": "Fish counts and biomass are CC BY 4.0 and excepted from non-profit-only/publication-contact clauses; this exception is not transferred to water quality, weather or other biological data.",
+  "stations": {
+    "Futto": {
+      "latitude": 35.98595,
+      "longitude": 140.36173333333332,
+      "datum": "WGS84",
+      "scope": "fish_monitoring_station_not_angler_position",
+      "source": "https://db.cger.nies.go.jp/gem/moni-e/inter/GEMS/database/kasumi/contents/station.html"
+    },
+    "Dosakibana": {
+      "latitude": 35.987066666666664,
+      "longitude": 140.35373333333334,
+      "datum": "WGS84",
+      "scope": "fish_monitoring_station_not_angler_position",
+      "source": "https://db.cger.nies.go.jp/gem/moni-e/inter/GEMS/database/kasumi/contents/station.html"
+    }
+  },
+  "screened": [
+    {
+      "url": "https://db.cger.nies.go.jp/gem/moni-e/inter/GEMS/database/kasumi/contents/datalist.html",
+      "status": "non_fish_monitoring_not_downloaded_due_to_nonprofit_only_terms"
+    },
+    {
+      "url": "https://www.gbif.org/dataset/721ec3cb-78b5-42b9-9ad1-57fe90b75e6f",
+      "status": "same_program_mirror_not_counted_as_independent_source"
+    }
+  ]
+}

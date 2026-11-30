@@ -29,6 +29,7 @@ from .expansion_batch import load_batch
 from .field_surveys import load_batch as load_field_surveys
 from .japan_reports import load_batch as load_japan_reports
 from .lure_trials import load_batch as load_lure_trials
+from .nies_fish import load_batch as load_nies_fish
 from .pole_skill import load_batch as load_pole_skill
 from .wdfw_inland import load_batch as load_wdfw_inland
 
@@ -683,10 +684,10 @@ def apply_anchors(records, anchors):
 
 
 def enrich_weather(records, cache):
-    """Bounded pilot at two reference points; UTC daily context, never hourly truth."""
+    """Bounded angling pilot at two reference points; UTC context, never hourly truth."""
     by_reference = defaultdict(list)
     for row in records:
-        if enrichment_readiness(row)["daily_weather_context"]:
+        if row["kind"] in SESSION_KINDS and enrichment_readiness(row)["daily_weather_context"]:
             by_reference[canonical(row["context"]["reference_location"])].append(row)
     if len(by_reference) > 2:
         raise ValueError("Pilot budget permits two reference points only")
@@ -786,6 +787,11 @@ def main(argv=None):
         action="store_true",
         help="Fetch pinned Japanese staff-report snapshots.",
     )
+    parser.add_argument(
+        "--fetch-nies-fish",
+        action="store_true",
+        help="Fetch pinned NIES fish counts/biomass and source documentation.",
+    )
     args = parser.parse_args(argv)
     group, expansion = args.data / "group-collection", args.data / "session-expansion"
     first = json.loads(session_corpus.CATALOGUE.read_text())
@@ -882,6 +888,12 @@ def main(argv=None):
     inventory += [
         {**asset, "root": str(japan_root.relative_to(args.data))} for asset in japan_assets
     ]
+    nies_root = args.data / "nies-fish-20261130"
+    nies_records, nies_audit, nies_assets = load_nies_fish(
+        nies_root, unit, xlsx_table, fetch=args.fetch_nies_fish
+    )
+    records += nies_records
+    inventory += [{**asset, "root": str(nies_root.relative_to(args.data))} for asset in nies_assets]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -906,6 +918,7 @@ def main(argv=None):
             "wdfw_inland": wdfw_audit,
             "everglades": nps_audit,
             "japan_reports": japan_audit,
+            "nies_fish": nies_audit,
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),

@@ -29,6 +29,10 @@ class JapanReportsTests(unittest.TestCase):
         self.assertEqual(duration("ＡＭ10：00～ＰＭ2：30"), 16200)
         self.assertEqual(duration("12:00～13:00"), 3600)
         self.assertEqual(duration("AM12:00～PM12:00"), 43200)
+        self.assertEqual(duration("7時から12時"), 18000)
+        self.assertEqual(duration("７時から１４時半"), 27000)
+        self.assertEqual(duration("9時30分から11時"), 5400)
+        self.assertEqual(duration("午後1時～午後3時30分"), 9000)
         for text in (
             "7～15",
             "7:60～15:00",
@@ -38,6 +42,8 @@ class JapanReportsTests(unittest.TestCase):
             "7:00～7:00",
             "AM7:00～3:00",
             "1時間",
+            "7時出船14時沖上がり",
+            "紅サシ",
         ):
             self.assertIsNone(duration(text))
 

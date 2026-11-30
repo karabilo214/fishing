@@ -120,6 +120,22 @@ class CorpusMergeTests(unittest.TestCase):
         self.assertFalse(ready["hourly_weather"])
         self.assertFalse(ready["depth_at_fishing_point"])
 
+    def test_population_context_does_not_expand_the_bounded_angling_weather_pilot(self):
+        row = corpus.unit(
+            "nies",
+            "survey",
+            "population_survey",
+            "Eurasia",
+            "lake",
+            local_date="2005-04-28",
+            context={"reference_location": {"latitude": 35.98, "longitude": 140.36}},
+        )
+        self.assertTrue(corpus.enrichment_readiness(row)["daily_weather_context"])
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(corpus.ExplicitEra5, "daily") as fetch:
+                self.assertEqual(corpus.enrich_weather([row], Path(directory)), 0)
+                fetch.assert_not_called()
+
     def test_anchor_preserves_measurements_and_cannot_supply_point_depth(self):
         row = corpus.unit(
             "one",
