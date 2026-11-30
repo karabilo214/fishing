@@ -113,7 +113,8 @@
       "runtime_eligible": false,
       "index_delta": null,
       "dataset_url": "https://osf.io/kecb2/",
-      "dataset_audit_status": "not_downloaded_or_licensed_in_this_review"
+      "dataset_audit_status": "downloaded_for_audit_licence_and_source_view_discrepancies_unresolved",
+      "dataset_audit_document": "docs/SESSION_DATA_AUDIT.md"
     },
     {
       "id": "L04",

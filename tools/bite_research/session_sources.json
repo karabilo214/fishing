@@ -1,0 +1,216 @@
+{
+  "format": "fishtactix.session-source-catalogue/v1",
+  "version": "0.1.0",
+  "reviewed_on": "2026-11-30",
+  "sources": [
+    {
+      "id": "monk2017",
+      "country": "DE",
+      "study_group": "kleiner-doellnsee-2015",
+      "doi": "10.5061/dryad.4pr3r",
+      "url": "https://zenodo.org/records/5025223",
+      "licence": "CC0-1.0",
+      "role": "effort_and_catch_join_review",
+      "files": [
+        {
+          "path": "monk2018/effort.csv",
+          "url": "https://zenodo.org/api/records/5025223/files/Fishing%20Effort.csv/content",
+          "bytes": 34879,
+          "sha256": "32f34b969b44bc99bd4140568d3654c9ceb4323300f9626a45ff6c94484bf8f8"
+        },
+        {
+          "path": "monk2018/catch.csv",
+          "url": "https://zenodo.org/api/records/5025223/files/Fishing%20Catch%20All%20Fish.csv/content",
+          "bytes": 71860,
+          "sha256": "05b97d9ff19f9f01002bef7fe741d38aa2f6632986d371968e154cae7b92248f"
+        },
+        {
+          "path": "monk2018/sites.csv",
+          "url": "https://zenodo.org/api/records/5025223/files/Feeding%20Site%20GPS%20Recordings.csv/content",
+          "bytes": 1182,
+          "sha256": "9a59169bcfd5709a5f732f82b2c0ce48a69b5d6af5f01158cb170fbf89a2d0bb"
+        },
+        {
+          "path": "monk2018/feeding.csv",
+          "url": "https://zenodo.org/api/records/5025223/files/Feeding%20Times%20Amounts%20and%20Sites.csv/content",
+          "bytes": 60789,
+          "sha256": "eb4886f295237553a0e274131b6d6901295a44b4017a15705e6b3f7bea40fa24"
+        }
+      ]
+    },
+    {
+      "id": "escanaba2021",
+      "country": "US",
+      "study_group": "escanaba-2003-2015",
+      "doi": "10.1371/journal.pone.0257882",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0257882",
+      "licence": null,
+      "role": "single_lake_trip_data_licence_review",
+      "files": [
+        {
+          "path": "escanaba2021/incidental.csv",
+          "url": "https://osf.io/download/x6fb4/",
+          "bytes": 1589743,
+          "sha256": "24eb323285a19b6ecea2605f08ca2b56262f0cdb5376158d7d3a03c0ce218dcf",
+          "published_view_article": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0257882"
+        },
+        {
+          "path": "escanaba2021/muskellunge.csv",
+          "url": "https://osf.io/download/6sdn9/",
+          "bytes": 870634,
+          "sha256": "b123b468fd8b7c4ecadd24a1bdd58dcc1f871c3474f794811cc3ea9f78dba85c",
+          "published_view_article": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0257882"
+        },
+        {
+          "path": "escanaba2021/walleye.csv",
+          "url": "https://osf.io/download/tr3n8/",
+          "bytes": 828739,
+          "sha256": "5226e00a80b2f693e0ba39bea3b69dfd73bc40ef5b6bb074e27ac4891ab35c96",
+          "published_view_article": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0257882"
+        }
+      ]
+    },
+    {
+      "id": "iznajar2026",
+      "country": "ES",
+      "study_group": "iznajar-2008-2025",
+      "doi": "10.5281/zenodo.23126098",
+      "url": "https://zenodo.org/records/23126098",
+      "licence": "CC-BY-4.0",
+      "role": "competition_aggregates_not_individual_trips",
+      "files": [
+        {
+          "path": "iznajar2026/README.md",
+          "url": "https://zenodo.org/api/records/23126098/files/README.md/content",
+          "bytes": 6976,
+          "sha256": "ebbcf0991e1fba88794abde9025ebc6dd7ffa7be394f3d2e828ef45b92f68305"
+        },
+        {
+          "path": "iznajar2026/zenodo_deposit.zip",
+          "url": "https://zenodo.org/api/records/23126098/files/zenodo_deposit.zip/content",
+          "bytes": 225751,
+          "sha256": "a52c3aee9c1766c692cf78fd548a7dc5bff0403dbafe4b0285da62b943641c46"
+        }
+      ]
+    },
+    {
+      "id": "kaunas2022",
+      "country": "LT",
+      "study_group": "kaunas-2016-2021",
+      "doi": "10.3390/fishes7050232",
+      "url": "https://github.com/astaaudzi/recreationalCatch/tree/fe7c20a9f8da45e1969f2e08089cb797b1d8f16c",
+      "licence": null,
+      "role": "trip_mass_not_fish_counts_licence_review",
+      "files": [
+        {
+          "path": "kaunas2022/recrCatch_data.RData",
+          "url": "https://raw.githubusercontent.com/astaaudzi/recreationalCatch/fe7c20a9f8da45e1969f2e08089cb797b1d8f16c/data/recrCatch_data.RData",
+          "bytes": 9159,
+          "sha256": "9a93305e6ce9ac35a8c1c7b3e037bfa4fe5ed5efc97009b201fc5bbc6c9af39e"
+        }
+      ]
+    },
+    {
+      "id": "symons2018",
+      "country": "US",
+      "study_group": "sierra-nevada-2015",
+      "doi": "10.5061/dryad.r2280gbbq",
+      "url": "https://zenodo.org/records/4279807",
+      "licence": "CC0-1.0",
+      "role": "lake_cpue_context_not_individual_sessions",
+      "files": [
+        {
+          "path": "symons2018/data.csv",
+          "url": "https://zenodo.org/api/records/4279807/files/Dryad_data_for_Symons_et_al._2018_Oecologia.csv/content",
+          "bytes": 19330,
+          "sha256": "a349bb4a70d0dc06e9dbb3846c12b913372840bea94dc0812dad2e15e80e8161"
+        },
+        {
+          "path": "symons2018/readme.txt",
+          "url": "https://zenodo.org/api/records/4279807/files/ReadMe.txt/content",
+          "bytes": 1410,
+          "sha256": "22cb0451d393365b05cf704c35eb77ad447d4b5ad492d50d8b2fc0f5f9a84d27"
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "ifiske2024",
+      "url": "https://doi.org/10.5061/dryad.m0cfxppbg",
+      "licence": "CC0-1.0",
+      "role": "catch_only",
+      "finding": "Zeros removed, no duration or day-level date; anonymous fisheries; overlaps NORS and later iFiske. Public download returned 403."
+    },
+    {
+      "id": "ifiske2026",
+      "url": "https://doi.org/10.5061/dryad.3ffbg79z0",
+      "licence": "CC0-1.0",
+      "role": "catch_only",
+      "finding": "39 species / 1286 fisheries in published description; zeros removed; no effort. Not independent of iFiske2024. Public download returned 403."
+    },
+    {
+      "id": "bacips2026",
+      "url": "https://doi.org/10.5061/dryad.80gb5mm5q",
+      "licence": "CC0-1.0",
+      "role": "capture_selected",
+      "finding": "Archive 1261126832 bytes dominated by telemetry; capture rows alone do not give a complete zero-session frame. Metadata reviewed; full archive deferred."
+    },
+    {
+      "id": "mycatch2022",
+      "url": "https://doi.org/10.1139/cjfas-2021-0026",
+      "licence": null,
+      "role": "access_unverified",
+      "finding": "2218 trips on 379 waterbodies reported in paper; raw access and reuse terms not established."
+    },
+    {
+      "id": "morro2025",
+      "url": "https://doi.org/10.1016/j.fishres.2025.107502",
+      "licence": null,
+      "role": "access_unverified",
+      "finding": "Balearic multi-species app and creel comparison; raw trip dataset and licence not located."
+    },
+    {
+      "id": "fangstjournalen",
+      "url": "https://orbit.dtu.dk/en/datasets/database-from-citizen-science-project-fangstjournalen/",
+      "licence": null,
+      "role": "access_unverified",
+      "finding": "Encourages blank trips; public metadata record does not itself supply raw research sessions."
+    },
+    {
+      "id": "creelcat",
+      "url": "https://doi.org/10.5066/P1WOQBRN",
+      "licence": "US-public-domain",
+      "role": "survey_aggregates",
+      "finding": "Many waterbodies; survey summaries are not daily individual angling sessions."
+    },
+    {
+      "id": "barbel2025",
+      "url": "https://doi.org/10.1016/j.fishres.2024.107224",
+      "licence": null,
+      "role": "on_request",
+      "finding": "UK barbel diaries; article says data available on request. No contact sent."
+    },
+    {
+      "id": "noaa-mrip",
+      "url": "https://www.fisheries.noaa.gov/topic/recreational-fishing-data",
+      "licence": "US-public-domain",
+      "role": "existing_adapter",
+      "finding": "Existing collect.py preserves month-only dates, survey design and adjusted catches; not daily lunar validation."
+    },
+    {
+      "id": "schmid2025",
+      "url": "https://doi.org/10.5061/dryad.1vhhmgr3m",
+      "licence": null,
+      "role": "synthetic_excluded",
+      "finding": "Public example survey data are shuffled/artificial, not real catch outcomes; excluded."
+    },
+    {
+      "id": "detmer2026",
+      "url": "https://doi.org/10.5061/dryad.bg79cnprw",
+      "licence": null,
+      "role": "access_unverified",
+      "finding": "Multi-decadal multi-lake cold-water angling study, paper doi:10.1007/s13280-026-02442-7. Published data DOI located; API response did not provide dataset/version links during this audit. Raw tables not obtained."
+    }
+  ]
+}
