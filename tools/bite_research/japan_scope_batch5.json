@@ -1,0 +1,881 @@
+{
+  "format": "fishtactix.japan-scope-batch5/v1",
+  "reviewed_on": "2026-11-30",
+  "expected_report_count": 24,
+  "previous_review_id_set_sha256": "064f7d31713aefe585e558c419641e5c104c06e5b2cb842bd51484ce7a86aa09",
+  "selection": "All fourteen narrow first-person candidates and ten seeded ending-count candidates were fixed before source reading. Frozen rules were not changed. Approximate, stage, rate and difference quantities are not exact full-result counts.",
+  "privacy": "Short factual numeric/scope locators only, no names/contacts/full prose/private positions.",
+  "reports": [
+    {
+      "report_id": "4185438",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=45&no=4185438",
+      "source_asset_path": "ayu-2022-07/page-0003.html",
+      "source_asset_sha256": "5496ba4d4a137208b19d3b7026abed1b95e17f42df7c1a1dc7f18f6fe25bc5eb",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": null,
+      "table_target_ranges": [
+        [
+          8,
+          18
+        ]
+      ],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 8,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "自分は8匹で終了"
+      ],
+      "meaning": "Explicit personal final eight recovered from the 8–18 range. Arrival around 07:00 does not establish fishing start. Other actors’ 18 and 12 are separate results.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "閉伊川",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": [
+        "4186094"
+      ],
+      "dependency_caveat": "Same declared day and source location; both clock windows absent. Potential shared environmental context, not proven same interval, party or independent observations."
+    },
+    {
+      "report_id": "4527218",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=19&no=4527218",
+      "source_asset_path": "ayu-2023-09/page-0003.html",
+      "source_asset_sha256": "ba9c37330631667a97aee599cf90e059bbf1a2eb388e9bc28a0231cb0e0904a0",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": 7,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "multi_phase_window",
+      "individual_reported_count": 7,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "14日～17日で球磨川遠征",
+        "ここで自分は4匹確保",
+        "養殖を使いまわして2匹",
+        "1キャッチ1バラシ",
+        "最終日",
+        "ノーフィッシュで終了"
+      ],
+      "meaning": "Seven is the four-day expedition total, not a session on the header date. Personal four belongs to the first day. Preserve the final-day zero and lost fish without reconstructing daily hours.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "球磨川",
+      "window_alignment": "multiple_current_outings",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "zero_stage_evidence": [
+        {
+          "locator": "ノーフィッシュで終了",
+          "count": 0,
+          "scope": "last_day_of_multiday_trip_not_whole_expedition"
+        }
+      ],
+      "first_day_personal_count": 4,
+      "frozen_narrow_disagreement_reason": "first_day_quantity_not_multiday_total",
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "4525064",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=45&no=4525064",
+      "source_asset_path": "ayu-2023-09/page-0003.html",
+      "source_asset_sha256": "ba9c37330631667a97aee599cf90e059bbf1a2eb388e9bc28a0231cb0e0904a0",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": "７：００～１６：００",
+      "reported_window_seconds": 32400,
+      "table_target_count": null,
+      "table_target_ranges": [
+        [
+          10,
+          40
+        ]
+      ],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": null,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "終わってみると自分は10匹程",
+        "寒くなってきたので終了"
+      ],
+      "meaning": "The narrator reports approximately ten, not exactly ten. The table range does not remove that approximation. Another actor reports over forty.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "広瀬川",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_approximate_count",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "approximate_personal_count": 10,
+      "frozen_narrow_disagreement_reason": "approximate_count_not_exact",
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "4008272",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=27&no=4008272",
+      "source_asset_path": "wakasagi-2021-12/page-0002.html",
+      "source_asset_sha256": "b486b899a0cdbd589f2c047ef6c85ac98780384ee40699cfda39a2ea59aab1c4",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_time_label": "8：00～16：00",
+      "reported_window_seconds": 28800,
+      "table_target_count": null,
+      "table_target_ranges": [
+        [
+          135,
+          345
+        ]
+      ],
+      "catch_scope": "individual",
+      "temporal_scope": "reported_window_only",
+      "individual_reported_count": 135,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "スタートまたもや遅れてしまいロス",
+        "結果私の釣果が135匹"
+      ],
+      "meaning": "Explicit personal final 135. The narrator starts late relative to the 08:00 table window; actual start remains unknown. Do not assign 345 to another actor from the unused endpoint.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "花山湖",
+      "window_alignment": "participant_start_mismatch",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "4469620",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=45&no=4469620",
+      "source_asset_path": "ayu-2023-07/page-0009.html",
+      "source_asset_sha256": "62e84a5f1398b6a19c249a29970c2ed8078d463d8821947b326e36c8874d4a16",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": "11：00～14：30",
+      "reported_window_seconds": 12600,
+      "table_target_count": 6,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "reported_window_only",
+      "individual_reported_count": 6,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "二か所で釣り",
+        "自分は3匹"
+      ],
+      "meaning": "The narrator visits two river reaches. Personal three concerns the second reach only; table six describes the overall narrator outing. Do not infer the first reach by subtraction.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "小国川",
+      "window_alignment": "multiple_sites_unsplit",
+      "actor_resolution_basis": "narrator_sequence_with_table_quantity",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "frozen_narrow_disagreement_reason": "second_location_subtotal_not_trip_total",
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "4803506",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=35&no=4803506",
+      "source_asset_path": "ayu-2024-09/page-0009.html",
+      "source_asset_sha256": "30c80654c0c3f61c5131966712493b4133bab63304463f768dc4248ce34bb2b3",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": "9：00～14：30",
+      "reported_window_seconds": 19800,
+      "table_target_count": null,
+      "table_target_ranges": [
+        [
+          32,
+          46
+        ]
+      ],
+      "catch_scope": "unresolved",
+      "temporal_scope": "reported_window_only",
+      "individual_reported_count": null,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "時速17匹",
+        "私は13匹"
+      ],
+      "meaning": "Personal thirteen follows comparison with another actor’s hourly seventeen. Its basis is a rate or subtotal, not a verified final count within the table range 32–46.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "小国川",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "ambiguous_rate_or_subtotal",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "ambiguous_personal_numeric_cue": 13,
+      "frozen_narrow_disagreement_reason": "hourly_rate_or_subtotal_context_not_final_total",
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "5024910",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=27&no=5024910",
+      "source_asset_path": "ayu-2025-07/page-0012.html",
+      "source_asset_sha256": "5d5bcc82f909545945618ea5c665d360ab904b67ed442c9ca828b8b11b38a3e1",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": "7：30～17：00",
+      "reported_window_seconds": 34200,
+      "table_target_count": null,
+      "table_target_ranges": [
+        [
+          65,
+          83
+        ]
+      ],
+      "catch_scope": "individual",
+      "temporal_scope": "reported_window_only",
+      "individual_reported_count": 65,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "夕方までで私は65匹"
+      ],
+      "meaning": "Explicit personal 65 through the evening, within the table range 65–83. There is no exact stopping clock in the prose. The other actor’s 83 remains separate.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "米代川",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "2712068",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=47&no=2712068",
+      "source_asset_path": "ayu-2017-10/page-0001.html",
+      "source_asset_sha256": "3224c91254faee8122623aa8ea79e7e9be561892dcaa52294a45557babde37d0",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": "10：00～12：00 14：00～16：00",
+      "reported_window_seconds": null,
+      "table_target_count": 7,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 7,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "私は午前中3匹",
+        "14時から再開",
+        "午後は4匹",
+        "私の釣果は7匹"
+      ],
+      "meaning": "Personal morning three plus afternoon four gives seven. The table explicitly lists 10:00–12:00 and 14:00–16:00. Their four-hour sum excludes the declared gap but is not net active rod time.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "相模川",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "split_clock_recovery": {
+        "intervals_local_minutes": [
+          [
+            600,
+            720
+          ],
+          [
+            840,
+            960
+          ]
+        ],
+        "summed_interval_seconds": 14400,
+        "envelope_seconds": 21600
+      },
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "4943991",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=32&no=4943991",
+      "source_asset_path": "wakasagi-2025-03/page-0001.html",
+      "source_asset_sha256": "75686ceeef86a9e175b0c9e2814e0d06bc985e4103297e05a50b1dfd7ee4b30e",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": 351,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 351,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "釣りスタートは8:30",
+        "15:00までたっぷり楽しんで僕は351匹"
+      ],
+      "meaning": "Personal 351 and narrative clocks 08:30–15:00 are explicit despite the empty table time. Meals and distractions mean 6.5 elapsed hours do not establish active effort. The other actor’s 471 is separate.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "桧原湖",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "narrative_clock_recovery": {
+        "start_locator": "釣りスタートは8:30",
+        "end_locator": "15:00までたっぷり楽しんで僕は351匹",
+        "elapsed_seconds": 23400
+      },
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "3396803",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=45&no=3396803",
+      "source_asset_path": "wakasagi-2019-11/page-0001.html",
+      "source_asset_sha256": "93812b5134114187f3bce03cbb3ca2bef211c86f77e25a7e83788cfba9804d6b",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": null,
+      "table_target_ranges": [
+        [
+          20,
+          94
+        ]
+      ],
+      "catch_scope": "individual",
+      "temporal_scope": "reported_window_only",
+      "individual_reported_count": 43,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "自分は43匹"
+      ],
+      "meaning": "Explicit personal 43 recovered from range 20–94. The initial one-to-two-hour struggle is not whole-trip effort. Ninety-four belongs to another actor.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "桧原湖",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "3968408",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=57&no=3968408",
+      "source_asset_path": "wakasagi-2021-11/page-0005.html",
+      "source_asset_sha256": "6091a0b6615ddf4f5651be7959c765e3be6ea896d2f128ffc5711cb0af2d66df",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": null,
+      "table_target_ranges": [
+        [
+          112,
+          294
+        ]
+      ],
+      "catch_scope": "individual",
+      "temporal_scope": "reported_window_only",
+      "individual_reported_count": 294,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "私は294匹"
+      ],
+      "meaning": "Explicit personal 294; the other actor’s 112 is separate. Fishing hours remain unknown.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "花山湖",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "4339798",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=47&no=4339798",
+      "source_asset_path": "wakasagi-2023-01/page-0002.html",
+      "source_asset_sha256": "1c745695c0dd786c280efa68393514f9694428749bd2e5666a5227c2970a522b",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": 3,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 3,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "私も1匹",
+        "私は1匹差で敗北",
+        "受け取り時間が迫りタイムアップ"
+      ],
+      "meaning": "The narrator’s first fish and final losing margin are both one, not a final catch of one. Table three is consistent with the narrator losing to a companion’s four. The appointment ends fishing, but no clock is given.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "松原湖",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "narrator_sequence_with_table_quantity",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "frozen_narrow_disagreement_reason": "losing_margin_not_catch_total",
+      "same_declared_day_location_report_candidates": [
+        "4339897"
+      ],
+      "dependency_caveat": "Same declared day and source location; both clock windows absent. Potential shared environmental context, not proven same interval, party or independent observations."
+    },
+    {
+      "report_id": "4913830",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=27&no=4913830",
+      "source_asset_path": "wakasagi-2025-01/page-0001.html",
+      "source_asset_sha256": "b66d8a0c8f32d9e47214cf1f9d3f4ab3b03a80905658897e7c56ada9b6343ee6",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": 1634,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "reported_window_only",
+      "individual_reported_count": 1634,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "私は1,634匹でレコード更新"
+      ],
+      "meaning": "Explicit personal 1,634. Eight other anglers exceeding one thousand are not added. Fishing hours cannot be reconstructed from venue or competition schedules.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "花山湖",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "5299558",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=44&no=5299558",
+      "source_asset_path": "herabuna-2026-08/page-0001.html",
+      "source_asset_sha256": "ea0dbc7a61092128d880c0bb5fd447028024328281174355a1df316306b9d386",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": null,
+      "table_target_ranges": [
+        [
+          23,
+          42
+        ]
+      ],
+      "catch_scope": "individual",
+      "temporal_scope": "reported_window_only",
+      "individual_reported_count": 42,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "私も42枚46kg"
+      ],
+      "meaning": "Explicit personal 42 fish weighing 46 kg. The child’s 20 fish and 22 kg do not explain table endpoint 23. A two-hour interim weight does not establish whole-trip effort.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "椎の木湖",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "narrow_first_person",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "4898063",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=19&no=4898063",
+      "source_asset_path": "herabuna-2024-12/page-0001.html",
+      "source_asset_sha256": "8432d5b639b035fe97d86ce24557a29b62fc333a7f0c40a5da9395af0d293c0f",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_time_label": "7：00～14：30",
+      "reported_window_seconds": 27000,
+      "table_target_count": 18,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 18,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "私は1日18尺を振り回し",
+        "新べら18枚で終了"
+      ],
+      "meaning": "Rod length of eighteen shaku is distinct from eighteen fish. The narrator’s final eighteen matches the table. Avoiding a zero is not a zero outcome.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "清游湖",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "seeded_ending_count",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "5331148",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=2&no=5331148",
+      "source_asset_path": "herabuna-2026-10/page-0002.html",
+      "source_asset_sha256": "2f8838b4ff9120f0da3dfacba9e9d03221b64e42466c620da13d9c1d5475ee83",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_time_label": "6：30～15：00",
+      "reported_window_seconds": 30600,
+      "table_target_count": 15,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 15,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "お昼までに10枚",
+        "午後は5枚追加して最終釣果15枚で終了"
+      ],
+      "meaning": "The narrator’s morning ten plus afternoon five gives final fifteen. The previous day is not another observation in this report. Rod and presentation changes remain stage context.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "野田幸手園",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "narrator_sequence_with_table_quantity",
+      "selection_stratum": "seeded_ending_count",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "3275833",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=35&no=3275833",
+      "source_asset_path": "ayu-2019-07/page-0008.html",
+      "source_asset_sha256": "0a552bb7d717da07962b97c03222d2094611c73fea6d156e2c0f8cfd61c47249",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": null,
+      "table_target_ranges": [
+        [
+          32,
+          48
+        ]
+      ],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 48,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "7時～9時の二時間で14匹",
+        "3時間は釣れ続けて48匹で終了"
+      ],
+      "meaning": "Personal final 48 is recovered from range 32–48. An initial 07:00–09:00 stage and later three-hour run do not establish whole-trip elapsed effort because moving and searching took unquantified time.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "桧木内川",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "seeded_ending_count",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "4612046",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=27&no=4612046",
+      "source_asset_path": "wakasagi-2023-12/page-0001.html",
+      "source_asset_sha256": "f928c7c7a17975797bbe1d9e0a6f3d8c619f73c8409b075a6fa23b3d5c4a4e32",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": null,
+      "table_target_ranges": [
+        [
+          347,
+          800
+        ]
+      ],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 800,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "26日も",
+        "800匹で納竿としました"
+      ],
+      "meaning": "The current visit on the 26th ends with personal 800, recovered from range 347–800. Comparison with the previous day is not a combined outcome. Hours remain unknown.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "桧原湖",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "seeded_ending_count",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "3640616",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=44&no=3640616",
+      "source_asset_path": "ayu-2020-10/page-0001.html",
+      "source_asset_sha256": "2fd4c444d4710f343b4c0a7a7b1faac51ddf3d9495d079b3b2bba3cdccd6d819",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": 20,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "multi_phase_window",
+      "individual_reported_count": 20,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "午前中9尾で終了",
+        "昼食後早速竿を出すと"
+      ],
+      "meaning": "Nine is the morning stage only; fishing resumes after lunch. Table twenty is interpreted as the narrator’s overall result, with no final clock. Do not replace it with the morning ending count.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": null,
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "narrator_sequence_with_table_quantity",
+      "selection_stratum": "seeded_ending_count",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "5322479",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=49&no=5322479",
+      "source_asset_path": "ayu-2026-09/page-0001.html",
+      "source_asset_sha256": "218f108abbb755e993165c3182f8eaf03e23b5e56d7dc8a0eec97c5e7fe18e12",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": "08：00～11：00",
+      "reported_window_seconds": 10800,
+      "table_target_count": 1,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 1,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "球磨川鮎釣り2日目",
+        "26cm1尾で終了"
+      ],
+      "meaning": "The current second-day outing ends with one 26 cm fish, matching the table. The preceding day is not another observation here. The 08:00–11:00 source window is elapsed time.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "球磨川",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "narrator_sequence_with_table_quantity",
+      "selection_stratum": "seeded_ending_count",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "5128416",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=29&no=5128416",
+      "source_asset_path": "herabuna-2025-11/page-0001.html",
+      "source_asset_sha256": "52b2c73b2f88500552ca26dcc500d0daaf9cfa134dad5c5e1ad21c164efb4c33",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": 33,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 33,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "10時から釣り開始",
+        "33枚で終了"
+      ],
+      "meaning": "The narrator ends with 33. Start at 10:00 is known, but the stopping clock is missing. Bait changes and the previous visit are not separate current outcomes.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "北浦 渚",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "narrator_sequence_with_table_quantity",
+      "selection_stratum": "seeded_ending_count",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "4351691",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=32&no=4351691",
+      "source_asset_path": "wakasagi-2023-02/page-0005.html",
+      "source_asset_sha256": "470580dcf68d5b34892f514f7ba35408d9b54448c473bd5f045902b367a1dc01",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": 23,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 23,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "終了の14:30まで",
+        "23匹でフィニッシュ"
+      ],
+      "meaning": "The narrator finishes with 23 at 14:30; start remains unknown. The goal of one thousand is not a catch. Absence of shoals after the first twenty minutes is not an exact zero-capture interval.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "河口湖",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "narrator_sequence_with_table_quantity",
+      "selection_stratum": "seeded_ending_count",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "same_declared_day_location_report_candidates": []
+    },
+    {
+      "report_id": "5092469",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=23&no=5092469",
+      "source_asset_path": "herabuna-2025-10/page-0002.html",
+      "source_asset_sha256": "d5db57fd5e7283de1fcf4db51386d85bbbbc65621991c7950411ce1c82fe7e66",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_time_label": null,
+      "reported_window_seconds": null,
+      "table_target_count": 5,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "explicit_ending",
+      "individual_reported_count": 5,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "1枚目釣れたのは2時間以上経過してから",
+        "5枚で終了"
+      ],
+      "meaning": "The narrator finishes with five. More than two hours before the first fish is an initial delay, not a whole-trip zero. Other anglers’ counts and the number of entrants are separate.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "椎の木湖",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "narrator_sequence_with_table_quantity",
+      "selection_stratum": "seeded_ending_count",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": null,
+      "initial_first_capture_delay_more_than_seconds": 7200,
+      "same_declared_day_location_report_candidates": [
+        "5091801"
+      ],
+      "dependency_caveat": "Same declared day and source location; both clock windows absent. Potential shared environmental context, not proven same interval, party or independent observations."
+    },
+    {
+      "report_id": "4144396",
+      "source_id": "casting_staff_reports",
+      "source_url": "https://castingnet.jp/shop/choka_detail.php?s=47&no=4144396",
+      "source_asset_path": "ayu-2022-06/page-0004.html",
+      "source_asset_sha256": "a3e7f5868e2162f745da8f2b0c7454327c2d3490dedc0dc73686cf8caa28906d",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_time_label": "8：15～14：00",
+      "reported_window_seconds": 20700,
+      "table_target_count": 10,
+      "table_target_ranges": [],
+      "catch_scope": "individual",
+      "temporal_scope": "multi_phase_window",
+      "individual_reported_count": 10,
+      "party_reported_count": null,
+      "explicit_party_size": null,
+      "narrative_locators": [
+        "7匹（込み9匹）",
+        "大会終了後に14時まで",
+        "練習をして3匹",
+        "秋川2日間で30匹で終了"
+      ],
+      "meaning": "Current-day natural captures are seven in the competition plus three in practice, matching table ten. Competition score nine includes decoys. Thirty combines the previous day’s twenty with the current ten; stages are not independent outings.",
+      "source_companion_marker": null,
+      "source_public_waterbody_fragment": "秋川",
+      "window_alignment": "declared_window_no_specific_conflict",
+      "actor_resolution_basis": "explicit_personal_numeric_sequence",
+      "selection_stratum": "seeded_ending_count",
+      "environmental_outing_independence_status": "not_independently_established",
+      "reported_natural_capture_count": 10,
+      "current_day_natural_capture_stages": [
+        {
+          "count": 7,
+          "inclusive_score": 9,
+          "locator": "7匹（込み9匹）"
+        },
+        {
+          "count": 3,
+          "inclusive_score": null,
+          "locator": "練習をして3匹"
+        }
+      ],
+      "prior_plus_current_day_combined_count": 30,
+      "same_declared_day_location_report_candidates": []
+    }
+  ],
+  "dependency_source_evidence": [
+    {
+      "report_id": "4186094",
+      "source_asset_path": "ayu-2022-07/page-0003.html",
+      "source_asset_sha256": "5496ba4d4a137208b19d3b7026abed1b95e17f42df7c1a1dc7f18f6fe25bc5eb"
+    },
+    {
+      "report_id": "5091801",
+      "source_asset_path": "herabuna-2025-10/page-0002.html",
+      "source_asset_sha256": "d5db57fd5e7283de1fcf4db51386d85bbbbc65621991c7950411ce1c82fe7e66"
+    },
+    {
+      "report_id": "4339897",
+      "source_asset_path": "wakasagi-2023-01/page-0002.html",
+      "source_asset_sha256": "1c745695c0dd786c280efa68393514f9694428749bd2e5666a5227c2970a522b"
+    }
+  ]
+}

@@ -22,6 +22,7 @@ from xml.etree import ElementTree as ET
 
 from . import group_corpus, session_corpus
 from .belgium import load_batch as load_belgium
+from .bunbun_targets import load_batch as load_bunbun_targets
 from .cefas_creel import load_batch as load_cefas_creel
 from .cefas_preparation import audit_local as prepare_cefas_creel
 from .discovery import datasets
@@ -45,6 +46,9 @@ from .japan_scope_batch3 import REVIEW as JAPAN_SCOPE_BATCH3_REVIEW
 from .japan_scope_batch3 import review_batch as review_japan_scope_batch3
 from .japan_scope_batch4 import REVIEW as JAPAN_SCOPE_BATCH4_REVIEW
 from .japan_scope_batch4 import review_batch as review_japan_scope_batch4
+from .japan_scope_batch5 import REVIEW as JAPAN_SCOPE_BATCH5_REVIEW
+from .japan_scope_batch5 import SELECTION as JAPAN_SCOPE_BATCH5_SELECTION
+from .japan_scope_batch5 import review_batch as review_japan_scope_batch5
 from .japan_waterbody_anchors import validate as validate_japan_anchors
 from .kishinami_collector import load_candidate_cache
 from .kishinami_targets import load_batch as load_kishinami_targets
@@ -1103,6 +1107,38 @@ def main(argv=None):
         if annotation["report_id"] in scope_by_id:
             raise ValueError("Japanese fourth scope batch overlaps prior review")
         scope_by_id[annotation["report_id"]] = annotation
+    japan_scope_selection = json.loads(JAPAN_SCOPE_BATCH5_SELECTION.read_text())
+    frozen_candidate_module = HERE / "japan_scope_candidates.py"
+    frozen_candidate_queue = (
+        args.data / "japan-scope-candidates-20261130/new-priority-candidates.json"
+    )
+    if (
+        hashlib.sha256(frozen_candidate_module.read_bytes()).hexdigest()
+        != japan_scope_selection["candidate_module_sha256"]
+        or hashlib.sha256(frozen_candidate_queue.read_bytes()).hexdigest()
+        != japan_scope_selection["queue_sha256"]
+    ):
+        raise ValueError("Frozen Japanese candidate rules or queue changed")
+    scope_batch5_records, japan_scope_batch5_audit = review_japan_scope_batch5(
+        japan_root,
+        json.loads(JAPAN_SCOPE_BATCH5_REVIEW.read_text()),
+        {
+            "reports": scope_records
+            + scope_batch2_records
+            + scope_batch3_records
+            + scope_batch4_records
+            + json.loads(JAPAN_SCOPE_BATCH3_REVIEW.read_text()).get(
+                "supplemental_unmapped_target_reports", []
+            )
+        },
+        json.loads(JAPAN_CATALOGUE.read_text()),
+        json.loads(JAPAN_REVIEW.read_text()),
+        japan_scope_selection,
+    )
+    for annotation in scope_batch5_records:
+        if annotation["report_id"] in scope_by_id:
+            raise ValueError("Japanese fifth scope batch overlaps prior review")
+        scope_by_id[annotation["report_id"]] = annotation
     for row in japan_records:
         if row["unit_key"] in scope_by_id:
             row["context"]["scope_review"] = scope_by_id[row["unit_key"]]
@@ -1237,6 +1273,12 @@ def main(argv=None):
         }
         for asset in candidate_assets
     ]
+    bunbun_root = args.data / "bunbun-pilot-20261130"
+    bunbun_records, bunbun_audit, bunbun_assets = load_bunbun_targets(bunbun_root, unit)
+    records += bunbun_records
+    inventory += [
+        {**asset, "root": str(bunbun_root.relative_to(args.data))} for asset in bunbun_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -1289,6 +1331,13 @@ def main(argv=None):
             "japan_scope_batch2": japan_scope_batch2_audit,
             "japan_scope_batch3": japan_scope_batch3_audit,
             "japan_scope_batch4": japan_scope_batch4_audit,
+            "japan_scope_batch5": japan_scope_batch5_audit,
+            "japan_scope_batch5_review_sha256": hashlib.sha256(
+                JAPAN_SCOPE_BATCH5_REVIEW.read_bytes()
+            ).hexdigest(),
+            "japan_scope_batch5_selection_sha256": hashlib.sha256(
+                JAPAN_SCOPE_BATCH5_SELECTION.read_bytes()
+            ).hexdigest(),
             "japan_scope_batch4_review_sha256": hashlib.sha256(
                 JAPAN_SCOPE_BATCH4_REVIEW.read_bytes()
             ).hexdigest(),
@@ -1311,6 +1360,7 @@ def main(argv=None):
             "marukyu_pilot": marukyu_audit,
             "ru_ua_target_reports": targets_audit,
             "kishinami_target_reports": kishinami_audit,
+            "bunbun_target_reports": bunbun_audit,
             "kishinami_candidates": kishinami_candidate_audit,
             "kishinami_candidate_snapshot_sha256": hashlib.sha256(
                 kishinami_candidate_path.read_bytes()

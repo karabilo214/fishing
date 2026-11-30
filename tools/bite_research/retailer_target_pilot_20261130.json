@@ -1,0 +1,152 @@
+{
+  "version": "0.1.0",
+  "reviewed_on": "2026-11-30",
+  "joshuya_screen": {
+    "source": "https://www.johshuya.co.jp/",
+    "terms_url": "https://johshuya.co.jp/site.html",
+    "terms_review_method": "primary_web_page_checked_no_report_acquisition",
+    "terms_section": "利用制限",
+    "restriction_summary": "Without prior written permission, use beyond legally permitted private use is prohibited; listed actions explicitly include reproduction, modification, downloading, displaying, transmitting, distribution, publishing and sale.",
+    "decision": "do_not_collect_reports_or_bulk_without_permission",
+    "report_html_downloaded": 0,
+    "policy_context_assets": [
+      {
+        "path": "robots.html",
+        "url": "https://www.johshuya.co.jp/robots.txt",
+        "final_url": "https://www.johshuya.co.jp/",
+        "bytes": 125029,
+        "sha256": "d54d17da4be665c5fc027c09648c1f38ab8abce236be5fa647786d61cd5361c9",
+        "role": "source_context"
+      },
+      {
+        "path": "home.html",
+        "url": "https://www.johshuya.co.jp/",
+        "final_url": "https://www.johshuya.co.jp/",
+        "bytes": 125029,
+        "sha256": "d54d17da4be665c5fc027c09648c1f38ab8abce236be5fa647786d61cd5361c9",
+        "role": "source_context"
+      }
+    ],
+    "robots_finding": "robots.txt returned homepage HTML, not usable robots directives; not treated as an allow-all policy.",
+    "external_contacts_sent": false
+  },
+  "bunbun_pilot": {
+    "source_id": "bunbun_target_reports",
+    "origin": "https://bunbun-fishing.com/",
+    "assets": [
+      {
+        "path": "robots.html",
+        "url": "https://bunbun-fishing.com/robots.txt",
+        "final_url": "https://bunbun-fishing.com/robots.txt",
+        "bytes": 331,
+        "sha256": "da4d8a6afd304b702e9bea66bcf9f0113fc0e03bbbf74187a0d75fb2f0472b9f",
+        "role": "source_context"
+      },
+      {
+        "path": "home.html",
+        "url": "https://bunbun-fishing.com/",
+        "final_url": "https://bunbun-fishing.com/",
+        "bytes": 101593,
+        "sha256": "4842e326c44f110dc3395d35952054af5b1978ac79bfc88756c2e34831dba8e7",
+        "role": "source_context"
+      },
+      {
+        "path": "privacy.html",
+        "url": "https://bunbun-fishing.com/privacy/",
+        "bytes": 36553,
+        "sha256": "814f890f22a4d2ad4ab4d4b96ab627b16aecde19fc3e33993a0e149886d07c0c",
+        "role": "source_terms"
+      },
+      {
+        "path": "app-terms.html",
+        "url": "https://bunbun-fishing.com/terms_of_use/",
+        "bytes": 45865,
+        "sha256": "e3adc9d16d06f349cdc8573008fa0a4a0f0a445a3ec0d1517add4a3711fe6a61",
+        "role": "source_terms"
+      },
+      {
+        "path": "report-194134.html",
+        "url": "https://bunbun-fishing.com/fishing/194134/",
+        "bytes": 45109,
+        "sha256": "4dd5922c37fbd6cc26f4a7dc1fd3f0f74a0a794d50f8748134fed9ff909199b4",
+        "role": "primary_report"
+      },
+      {
+        "path": "report-22925.html",
+        "url": "https://bunbun-fishing.com/fishing/22925/",
+        "bytes": 43652,
+        "sha256": "eeba4cebd35dd436ca6e5013a7829e807315a00ff5818742db99517724231a01",
+        "role": "primary_report"
+      },
+      {
+        "path": "report-222502.html",
+        "url": "https://bunbun-fishing.com/fishing/222502/",
+        "bytes": 42485,
+        "sha256": "ae038d8832619aa13a600d860f7515f3194b36bbb06617e60fce05106ddef156",
+        "role": "primary_report"
+      },
+      {
+        "path": "report-222235.html",
+        "url": "https://bunbun-fishing.com/fishing/222235/",
+        "bytes": 42648,
+        "sha256": "13767d960f671b6feaca44796e4de2aff42103f94d5bdf8c6b3de41c1f1383c4",
+        "role": "primary_report"
+      },
+      {
+        "path": "report-222269.html",
+        "url": "https://bunbun-fishing.com/fishing/222269/",
+        "bytes": 40424,
+        "sha256": "f7850353eb7930b53d9e6c06a4f517241a6afec71fd53a4e459271ca78815049",
+        "role": "primary_report"
+      }
+    ],
+    "annotations": {
+      "path": "reviewed-facts.json",
+      "bytes": 4637,
+      "sha256": "c29006b535e9bfb61501e007885ba27b152b6429fbbdf0d1f217e5d5abe58fa8",
+      "role": "private_manual_fact_review"
+    },
+    "max_html": 10,
+    "max_bytes": 2000000,
+    "robots_status": "public_fishing_paths_not_disallowed_admin_paths_disallowed",
+    "terms_sources": [
+      "https://bunbun-fishing.com/privacy/",
+      "https://bunbun-fishing.com/terms_of_use/"
+    ],
+    "terms_scope_review": "Published terms_of_use is explicitly app terms: Article1 applies to users downloading the app; Article3 personal use and no unauthorized republication concern app contents. No app/account/API accessed. Public website privacy reviewed; no explicit public-web factual extraction prohibition located. This scope distinction is a research interpretation, not a licence grant.",
+    "rights_status": "facts_only_private_research_quarantine_no_product_export",
+    "attribution": "つり具のブンブン / YOKOHAMA Corporation; original staff reports, per-record source links retained",
+    "reviewed_profiles": {
+      "ワカサギ": {
+        "taxon": "Hypomesus nipponensis",
+        "group": "planktivores",
+        "profile_status": "conditional_lake_population_stage",
+        "sources": [
+          "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=392&genusname=Hypomesus&speciesname=nipponensis",
+          "https://www.pref.fukushima.lg.jp/uploaded/attachment/328127.pdf"
+        ],
+        "caveat": "Natural diet not measured in these outings; bait feeding and active effort require their own covariates."
+      },
+      "ヘラブナ": {
+        "taxon": "Carassius cuvieri",
+        "group": "planktivores",
+        "profile_status": "conditional_domesticated_stock_and_stage",
+        "sources": [
+          "https://www.nies.go.jp/biodiversity/invasive/DB/detail/50540.html",
+          "https://www.qsr.mlit.go.jp/chikugo/siryo/02-kawa/01_chikugo/gyorui/gengoroubuna.html",
+          "https://www.env.go.jp/nature/intro/2outline/iaslist/gairailist/byseitailist4/shiryou3-2.pdf"
+        ],
+        "caveat": "Reviewed common-name mapping for domestic herabuna, not genetic identification. Official sources describe plankton feeding including phyto/zooplankton; pond bait subsidies and stock origin matter. Do not transfer to generic karas or all Carassius."
+      }
+    },
+    "notes": [
+      "Nine source HTML assets, including policy documents; five firsthand report facts reviewed. No image or PDF downloads.",
+      "Species field alone never creates target intention. All five goals were manually checked in primary directed-fishing narratives.",
+      "Reports 222235 and 222269 describe the same shared outing with personal catches 14 and 27; they are not two independent outings or one summed 41-fish total.",
+      "Count 93 is paired with a boat-hire duration of 3.5 hours and reported actual fishing greater than 3 hours; active effort is not fixed at 3.5 hours.",
+      "No new whole-trip numerical zero found; one initial no-fish stage is preserved separately from later positive whole catch."
+    ]
+  },
+  "product_export": false,
+  "quota_added": 0
+}

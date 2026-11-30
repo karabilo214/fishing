@@ -1,0 +1,1693 @@
+{
+  "all_partial_numeric_evidence_retained": true,
+  "assets_verified": 1343,
+  "development_comparison_not_held_out_accuracy": {
+    "v1": {
+      "actor_strata": {
+        "actor_unresolved_quantity_at_ending:ambiguous_rate_or_subtotal": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "actor_unresolved_quantity_at_ending:explicit_actor_or_scope_statement": {
+          "false_negative": 12,
+          "false_positive": 6,
+          "gold_positive": 20,
+          "gold_reports": 23,
+          "precision": 0.5714285714285714,
+          "predicted_positive": 14,
+          "recall": 0.4,
+          "true_positive": 8
+        },
+        "actor_unresolved_quantity_at_ending:explicit_current_solo": {
+          "false_negative": 1,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "actor_unresolved_quantity_at_ending:explicit_first_person_fishing_sequence": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": 1.0,
+          "predicted_positive": 1,
+          "recall": 1.0,
+          "true_positive": 1
+        },
+        "actor_unresolved_quantity_at_ending:explicit_personal_approximate_count": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "actor_unresolved_quantity_at_ending:explicit_personal_numeric_sequence": {
+          "false_negative": 8,
+          "false_positive": 2,
+          "gold_positive": 10,
+          "gold_reports": 33,
+          "precision": 0.5,
+          "predicted_positive": 4,
+          "recall": 0.2,
+          "true_positive": 2
+        },
+        "actor_unresolved_quantity_at_ending:narrator_sequence_with_table_quantity": {
+          "false_negative": 10,
+          "false_positive": 3,
+          "gold_positive": 12,
+          "gold_reports": 27,
+          "precision": 0.4,
+          "predicted_positive": 5,
+          "recall": 0.16666666666666666,
+          "true_positive": 2
+        },
+        "actor_unresolved_quantity_at_ending:not_coded_in_gold_actor_field": {
+          "false_negative": 5,
+          "false_positive": 0,
+          "gold_positive": 7,
+          "gold_reports": 32,
+          "precision": 1.0,
+          "predicted_positive": 2,
+          "recall": 0.2857142857142857,
+          "true_positive": 2
+        },
+        "actor_unresolved_quantity_at_ending:reviewed_narrator_action_sequence": {
+          "false_negative": 8,
+          "false_positive": 0,
+          "gold_positive": 11,
+          "gold_reports": 12,
+          "precision": 1.0,
+          "predicted_positive": 3,
+          "recall": 0.2727272727272727,
+          "true_positive": 3
+        },
+        "actor_unresolved_quantity_at_ending:scope_not_resolved_for_personal_quantity": {
+          "false_negative": 0,
+          "false_positive": 19,
+          "gold_positive": 0,
+          "gold_reports": 28,
+          "precision": 0.0,
+          "predicted_positive": 19,
+          "recall": null,
+          "true_positive": 0
+        },
+        "actor_unresolved_quantity_at_ending:unresolved_or_party": {
+          "false_negative": 0,
+          "false_positive": 1,
+          "gold_positive": 0,
+          "gold_reports": 9,
+          "precision": 0.0,
+          "predicted_positive": 1,
+          "recall": null,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:ambiguous_rate_or_subtotal": {
+          "false_negative": 0,
+          "false_positive": 1,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": 0.0,
+          "predicted_positive": 1,
+          "recall": null,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:explicit_actor_or_scope_statement": {
+          "false_negative": 21,
+          "false_positive": 0,
+          "gold_positive": 23,
+          "gold_reports": 23,
+          "precision": 1.0,
+          "predicted_positive": 2,
+          "recall": 0.08695652173913043,
+          "true_positive": 2
+        },
+        "explicit_personal_quantity:explicit_current_solo": {
+          "false_negative": 1,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:explicit_first_person_fishing_sequence": {
+          "false_negative": 1,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:explicit_personal_approximate_count": {
+          "false_negative": 0,
+          "false_positive": 1,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": 0.0,
+          "predicted_positive": 1,
+          "recall": null,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:explicit_personal_numeric_sequence": {
+          "false_negative": 22,
+          "false_positive": 1,
+          "gold_positive": 32,
+          "gold_reports": 33,
+          "precision": 0.9090909090909091,
+          "predicted_positive": 11,
+          "recall": 0.3125,
+          "true_positive": 10
+        },
+        "explicit_personal_quantity:narrator_sequence_with_table_quantity": {
+          "false_negative": 27,
+          "false_positive": 2,
+          "gold_positive": 27,
+          "gold_reports": 27,
+          "precision": 0.0,
+          "predicted_positive": 2,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:not_coded_in_gold_actor_field": {
+          "false_negative": 8,
+          "false_positive": 0,
+          "gold_positive": 17,
+          "gold_reports": 32,
+          "precision": 1.0,
+          "predicted_positive": 9,
+          "recall": 0.5294117647058824,
+          "true_positive": 9
+        },
+        "explicit_personal_quantity:reviewed_narrator_action_sequence": {
+          "false_negative": 12,
+          "false_positive": 0,
+          "gold_positive": 12,
+          "gold_reports": 12,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:scope_not_resolved_for_personal_quantity": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 28,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:unresolved_or_party": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 9,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:ambiguous_rate_or_subtotal": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:explicit_actor_or_scope_statement": {
+          "false_negative": 18,
+          "false_positive": 0,
+          "gold_positive": 20,
+          "gold_reports": 23,
+          "precision": 1.0,
+          "predicted_positive": 2,
+          "recall": 0.1,
+          "true_positive": 2
+        },
+        "personal_quantity_clock_ending:explicit_current_solo": {
+          "false_negative": 1,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:explicit_first_person_fishing_sequence": {
+          "false_negative": 1,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:explicit_personal_approximate_count": {
+          "false_negative": 0,
+          "false_positive": 1,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": 0.0,
+          "predicted_positive": 1,
+          "recall": null,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:explicit_personal_numeric_sequence": {
+          "false_negative": 10,
+          "false_positive": 0,
+          "gold_positive": 10,
+          "gold_reports": 33,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:narrator_sequence_with_table_quantity": {
+          "false_negative": 12,
+          "false_positive": 0,
+          "gold_positive": 12,
+          "gold_reports": 27,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:not_coded_in_gold_actor_field": {
+          "false_negative": 5,
+          "false_positive": 0,
+          "gold_positive": 7,
+          "gold_reports": 32,
+          "precision": 1.0,
+          "predicted_positive": 2,
+          "recall": 0.2857142857142857,
+          "true_positive": 2
+        },
+        "personal_quantity_clock_ending:reviewed_narrator_action_sequence": {
+          "false_negative": 11,
+          "false_positive": 0,
+          "gold_positive": 11,
+          "gold_reports": 12,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:scope_not_resolved_for_personal_quantity": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 28,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:unresolved_or_party": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 9,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        }
+      },
+      "aggregate": {
+        "actor_unresolved_quantity_at_ending": {
+          "false_negative": 44,
+          "false_positive": 31,
+          "gold_positive": 62,
+          "gold_reports": 168,
+          "precision": 0.3673469387755102,
+          "predicted_positive": 49,
+          "recall": 0.2903225806451613,
+          "true_positive": 18
+        },
+        "explicit_personal_quantity": {
+          "false_negative": 92,
+          "false_positive": 5,
+          "gold_positive": 113,
+          "gold_reports": 168,
+          "precision": 0.8076923076923077,
+          "predicted_positive": 26,
+          "recall": 0.18584070796460178,
+          "true_positive": 21
+        },
+        "personal_quantity_clock_ending": {
+          "false_negative": 58,
+          "false_positive": 1,
+          "gold_positive": 62,
+          "gold_reports": 168,
+          "precision": 0.8,
+          "predicted_positive": 5,
+          "recall": 0.06451612903225806,
+          "true_positive": 4
+        }
+      },
+      "error_cases": [
+        {
+          "candidate_counts": [
+            462
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3421552",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            23
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4929688",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            15
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 15,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "multi_phase_window",
+          "report_id": "2809131",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            130
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3062880",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            91
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3080322",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            300
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3133437",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            75
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3141716",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            2
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 5,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "5262211",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            4
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2608350",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            4
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 28,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3382736",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            31
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3546857",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            43
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3551921",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            2
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 4,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3745843",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            12
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4389474",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            12
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4651973",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            28
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "individual_setting",
+          "gold_temporal_scope": "multi_phase_window",
+          "report_id": "4511778",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            4
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 2,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2613168",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            12
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2630160",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            7
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2921000",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            11
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 10,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2936453",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            8
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2983252",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            22
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3289892",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            32
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3297961",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            20
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3840852",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            22
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4776279",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            15
+          ],
+          "gold_actor_basis": "unresolved_or_party",
+          "gold_count": null,
+          "gold_scope": "unresolved_ayu_count_basis",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2638252",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            8
+          ],
+          "gold_actor_basis": "explicit_personal_numeric_sequence",
+          "gold_count": 8,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4185438",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            4
+          ],
+          "gold_actor_basis": "explicit_personal_numeric_sequence",
+          "gold_count": 7,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "multi_phase_window",
+          "report_id": "4527218",
+          "rule": "explicit_personal_quantity"
+        },
+        {
+          "candidate_counts": [
+            10
+          ],
+          "gold_actor_basis": "explicit_personal_approximate_count",
+          "gold_count": null,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4525064",
+          "rule": "explicit_personal_quantity"
+        },
+        {
+          "candidate_counts": [
+            10
+          ],
+          "gold_actor_basis": "explicit_personal_approximate_count",
+          "gold_count": null,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4525064",
+          "rule": "personal_quantity_clock_ending"
+        },
+        {
+          "candidate_counts": [
+            3
+          ],
+          "gold_actor_basis": "narrator_sequence_with_table_quantity",
+          "gold_count": 6,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "reported_window_only",
+          "report_id": "4469620",
+          "rule": "explicit_personal_quantity"
+        },
+        {
+          "candidate_counts": [
+            13
+          ],
+          "gold_actor_basis": "ambiguous_rate_or_subtotal",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "reported_window_only",
+          "report_id": "4803506",
+          "rule": "explicit_personal_quantity"
+        },
+        {
+          "candidate_counts": [
+            1,
+            1
+          ],
+          "gold_actor_basis": "narrator_sequence_with_table_quantity",
+          "gold_count": 3,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4339798",
+          "rule": "explicit_personal_quantity"
+        },
+        {
+          "candidate_counts": [
+            800
+          ],
+          "gold_actor_basis": "explicit_personal_numeric_sequence",
+          "gold_count": 800,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4612046",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            33
+          ],
+          "gold_actor_basis": "narrator_sequence_with_table_quantity",
+          "gold_count": 33,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "5128416",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            23
+          ],
+          "gold_actor_basis": "narrator_sequence_with_table_quantity",
+          "gold_count": 23,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4351691",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            5
+          ],
+          "gold_actor_basis": "narrator_sequence_with_table_quantity",
+          "gold_count": 5,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "5092469",
+          "rule": "actor_unresolved_quantity_at_ending"
+        }
+      ],
+      "explicit_partial_zero_gold_reports": 6,
+      "explicit_partial_zero_gold_with_any_zero_cue": 5,
+      "gold_reports": 168,
+      "limitation": "Purposive gold cases informed rule design; no held-out precision estimate. Flags do not establish taxa, current actor, whole-trip completeness, active hours or independent outings.",
+      "zero_precision_estimate": null,
+      "zero_precision_limitation": "No exhaustive gold annotation of every negative/partial/hypothetical phrase; absence of a gold zero label is not a confirmed negative."
+    },
+    "v2": {
+      "actor_strata": {
+        "actor_unresolved_quantity_at_ending:ambiguous_rate_or_subtotal": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "actor_unresolved_quantity_at_ending:explicit_actor_or_scope_statement": {
+          "false_negative": 12,
+          "false_positive": 6,
+          "gold_positive": 20,
+          "gold_reports": 23,
+          "precision": 0.5714285714285714,
+          "predicted_positive": 14,
+          "recall": 0.4,
+          "true_positive": 8
+        },
+        "actor_unresolved_quantity_at_ending:explicit_current_solo": {
+          "false_negative": 1,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "actor_unresolved_quantity_at_ending:explicit_first_person_fishing_sequence": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": 1.0,
+          "predicted_positive": 1,
+          "recall": 1.0,
+          "true_positive": 1
+        },
+        "actor_unresolved_quantity_at_ending:explicit_personal_approximate_count": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "actor_unresolved_quantity_at_ending:explicit_personal_numeric_sequence": {
+          "false_negative": 9,
+          "false_positive": 2,
+          "gold_positive": 10,
+          "gold_reports": 33,
+          "precision": 0.3333333333333333,
+          "predicted_positive": 3,
+          "recall": 0.1,
+          "true_positive": 1
+        },
+        "actor_unresolved_quantity_at_ending:narrator_sequence_with_table_quantity": {
+          "false_negative": 10,
+          "false_positive": 3,
+          "gold_positive": 12,
+          "gold_reports": 27,
+          "precision": 0.4,
+          "predicted_positive": 5,
+          "recall": 0.16666666666666666,
+          "true_positive": 2
+        },
+        "actor_unresolved_quantity_at_ending:not_coded_in_gold_actor_field": {
+          "false_negative": 5,
+          "false_positive": 0,
+          "gold_positive": 7,
+          "gold_reports": 32,
+          "precision": 1.0,
+          "predicted_positive": 2,
+          "recall": 0.2857142857142857,
+          "true_positive": 2
+        },
+        "actor_unresolved_quantity_at_ending:reviewed_narrator_action_sequence": {
+          "false_negative": 8,
+          "false_positive": 0,
+          "gold_positive": 11,
+          "gold_reports": 12,
+          "precision": 1.0,
+          "predicted_positive": 3,
+          "recall": 0.2727272727272727,
+          "true_positive": 3
+        },
+        "actor_unresolved_quantity_at_ending:scope_not_resolved_for_personal_quantity": {
+          "false_negative": 0,
+          "false_positive": 18,
+          "gold_positive": 0,
+          "gold_reports": 28,
+          "precision": 0.0,
+          "predicted_positive": 18,
+          "recall": null,
+          "true_positive": 0
+        },
+        "actor_unresolved_quantity_at_ending:unresolved_or_party": {
+          "false_negative": 0,
+          "false_positive": 1,
+          "gold_positive": 0,
+          "gold_reports": 9,
+          "precision": 0.0,
+          "predicted_positive": 1,
+          "recall": null,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:ambiguous_rate_or_subtotal": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:explicit_actor_or_scope_statement": {
+          "false_negative": 21,
+          "false_positive": 0,
+          "gold_positive": 23,
+          "gold_reports": 23,
+          "precision": 1.0,
+          "predicted_positive": 2,
+          "recall": 0.08695652173913043,
+          "true_positive": 2
+        },
+        "explicit_personal_quantity:explicit_current_solo": {
+          "false_negative": 1,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:explicit_first_person_fishing_sequence": {
+          "false_negative": 1,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:explicit_personal_approximate_count": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:explicit_personal_numeric_sequence": {
+          "false_negative": 22,
+          "false_positive": 0,
+          "gold_positive": 32,
+          "gold_reports": 33,
+          "precision": 1.0,
+          "predicted_positive": 10,
+          "recall": 0.3125,
+          "true_positive": 10
+        },
+        "explicit_personal_quantity:narrator_sequence_with_table_quantity": {
+          "false_negative": 27,
+          "false_positive": 0,
+          "gold_positive": 27,
+          "gold_reports": 27,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:not_coded_in_gold_actor_field": {
+          "false_negative": 8,
+          "false_positive": 0,
+          "gold_positive": 17,
+          "gold_reports": 32,
+          "precision": 1.0,
+          "predicted_positive": 9,
+          "recall": 0.5294117647058824,
+          "true_positive": 9
+        },
+        "explicit_personal_quantity:reviewed_narrator_action_sequence": {
+          "false_negative": 12,
+          "false_positive": 0,
+          "gold_positive": 12,
+          "gold_reports": 12,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:scope_not_resolved_for_personal_quantity": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 28,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "explicit_personal_quantity:unresolved_or_party": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 9,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:ambiguous_rate_or_subtotal": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:explicit_actor_or_scope_statement": {
+          "false_negative": 18,
+          "false_positive": 0,
+          "gold_positive": 20,
+          "gold_reports": 23,
+          "precision": 1.0,
+          "predicted_positive": 2,
+          "recall": 0.1,
+          "true_positive": 2
+        },
+        "personal_quantity_clock_ending:explicit_current_solo": {
+          "false_negative": 1,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:explicit_first_person_fishing_sequence": {
+          "false_negative": 1,
+          "false_positive": 0,
+          "gold_positive": 1,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:explicit_personal_approximate_count": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 1,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:explicit_personal_numeric_sequence": {
+          "false_negative": 10,
+          "false_positive": 0,
+          "gold_positive": 10,
+          "gold_reports": 33,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:narrator_sequence_with_table_quantity": {
+          "false_negative": 12,
+          "false_positive": 0,
+          "gold_positive": 12,
+          "gold_reports": 27,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:not_coded_in_gold_actor_field": {
+          "false_negative": 5,
+          "false_positive": 0,
+          "gold_positive": 7,
+          "gold_reports": 32,
+          "precision": 1.0,
+          "predicted_positive": 2,
+          "recall": 0.2857142857142857,
+          "true_positive": 2
+        },
+        "personal_quantity_clock_ending:reviewed_narrator_action_sequence": {
+          "false_negative": 11,
+          "false_positive": 0,
+          "gold_positive": 11,
+          "gold_reports": 12,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": 0.0,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:scope_not_resolved_for_personal_quantity": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 28,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        },
+        "personal_quantity_clock_ending:unresolved_or_party": {
+          "false_negative": 0,
+          "false_positive": 0,
+          "gold_positive": 0,
+          "gold_reports": 9,
+          "precision": null,
+          "predicted_positive": 0,
+          "recall": null,
+          "true_positive": 0
+        }
+      },
+      "aggregate": {
+        "actor_unresolved_quantity_at_ending": {
+          "false_negative": 45,
+          "false_positive": 30,
+          "gold_positive": 62,
+          "gold_reports": 168,
+          "precision": 0.3617021276595745,
+          "predicted_positive": 47,
+          "recall": 0.27419354838709675,
+          "true_positive": 17
+        },
+        "explicit_personal_quantity": {
+          "false_negative": 92,
+          "false_positive": 0,
+          "gold_positive": 113,
+          "gold_reports": 168,
+          "precision": 1.0,
+          "predicted_positive": 21,
+          "recall": 0.18584070796460178,
+          "true_positive": 21
+        },
+        "personal_quantity_clock_ending": {
+          "false_negative": 58,
+          "false_positive": 0,
+          "gold_positive": 62,
+          "gold_reports": 168,
+          "precision": 1.0,
+          "predicted_positive": 4,
+          "recall": 0.06451612903225806,
+          "true_positive": 4
+        }
+      },
+      "error_cases": [
+        {
+          "candidate_counts": [
+            462
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3421552",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            23
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4929688",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            15
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 15,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "multi_phase_window",
+          "report_id": "2809131",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            130
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3062880",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            91
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3080322",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            300
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3133437",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            75
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3141716",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            2
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 5,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "5262211",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            4
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2608350",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            4
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 28,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3382736",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            31
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3546857",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            43
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3551921",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            2
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 4,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3745843",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            12
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4389474",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            12
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4651973",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            28
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "individual_setting",
+          "gold_temporal_scope": "multi_phase_window",
+          "report_id": "4511778",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            4
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 2,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2613168",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            12
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2630160",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            7
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2921000",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            11
+          ],
+          "gold_actor_basis": "explicit_actor_or_scope_statement",
+          "gold_count": 10,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2936453",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            8
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2983252",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            22
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3289892",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            32
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "3297961",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            22
+          ],
+          "gold_actor_basis": "scope_not_resolved_for_personal_quantity",
+          "gold_count": null,
+          "gold_scope": "unresolved",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4776279",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            15
+          ],
+          "gold_actor_basis": "unresolved_or_party",
+          "gold_count": null,
+          "gold_scope": "unresolved_ayu_count_basis",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "2638252",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            8
+          ],
+          "gold_actor_basis": "explicit_personal_numeric_sequence",
+          "gold_count": 8,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4185438",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            800
+          ],
+          "gold_actor_basis": "explicit_personal_numeric_sequence",
+          "gold_count": 800,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4612046",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            33
+          ],
+          "gold_actor_basis": "narrator_sequence_with_table_quantity",
+          "gold_count": 33,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "5128416",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            23
+          ],
+          "gold_actor_basis": "narrator_sequence_with_table_quantity",
+          "gold_count": 23,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "4351691",
+          "rule": "actor_unresolved_quantity_at_ending"
+        },
+        {
+          "candidate_counts": [
+            5
+          ],
+          "gold_actor_basis": "narrator_sequence_with_table_quantity",
+          "gold_count": 5,
+          "gold_scope": "individual",
+          "gold_temporal_scope": "explicit_ending",
+          "report_id": "5092469",
+          "rule": "actor_unresolved_quantity_at_ending"
+        }
+      ],
+      "explicit_partial_zero_gold_reports": 6,
+      "explicit_partial_zero_gold_with_any_zero_cue": 5,
+      "gold_reports": 168,
+      "limitation": "Purposive gold cases informed rule design; no held-out precision estimate. Flags do not establish taxa, current actor, whole-trip completeness, active hours or independent outings.",
+      "zero_precision_estimate": null,
+      "zero_precision_limitation": "No exhaustive gold annotation of every negative/partial/hypothetical phrase; absence of a gold zero label is not a confirmed negative."
+    }
+  },
+  "development_gold_reports": 168,
+  "development_suppressed_personal_quantity_candidates": [
+    {
+      "gold_actor_basis": "narrator_sequence_with_table_quantity",
+      "gold_count": 6,
+      "guard_reasons": [
+        "location_or_move_stage_not_trip_total"
+      ],
+      "raw_numeric_facts_retained": true,
+      "report_id": "4469620"
+    },
+    {
+      "gold_actor_basis": "explicit_personal_numeric_sequence",
+      "gold_count": 7,
+      "guard_reasons": [
+        "multiday_or_day_stage_not_single_session"
+      ],
+      "raw_numeric_facts_retained": true,
+      "report_id": "4527218"
+    },
+    {
+      "gold_actor_basis": "explicit_personal_approximate_count",
+      "gold_count": null,
+      "guard_reasons": [
+        "approximate_or_bounded_quantity"
+      ],
+      "raw_numeric_facts_retained": true,
+      "report_id": "4525064"
+    },
+    {
+      "gold_actor_basis": "ambiguous_rate_or_subtotal",
+      "gold_count": null,
+      "guard_reasons": [
+        "rate_context_not_trip_total"
+      ],
+      "raw_numeric_facts_retained": true,
+      "report_id": "4803506"
+    },
+    {
+      "gold_actor_basis": "narrator_sequence_with_table_quantity",
+      "gold_count": 3,
+      "guard_reasons": [
+        "difference_not_catch_total",
+        "intermediate_stage_not_trip_total"
+      ],
+      "raw_numeric_facts_retained": true,
+      "report_id": "4339798"
+    }
+  ],
+  "downloads": 0,
+  "excluded_reviewed_ids": 168,
+  "format": "fishtactix.japan-scope-candidates-v2-audit/v1",
+  "frozen_v1_module_sha256": "34e11868a615bfa1784a2bd4756db8dfe65773d141a6a06f4f34b296376cadb0",
+  "gold_files_sha256": {
+    "japan_scope_batch2.json": "18177e8dff5f23d11ebba67a2148ba24246ec749a9a4c3225810bc904da3a537",
+    "japan_scope_batch3.json": "2d5bea98790f1dd56a8794dbfb72f0155bd3bb28c49f7c5b905bdc641d73db77",
+    "japan_scope_batch4.json": "8594e2847b21b517ee4121461625ba72d8a96d3a5f2af575983d1faf34b7f7f8",
+    "japan_scope_batch5.json": "3e4b508055826f860ed2c3b335a107f8fbf9582509f869d504d1551e3991d7d9",
+    "japan_scope_review.json": "f1541e87da024c25577ab4b1f750c42a434f060747a50c18e5b85d36d977d0fd"
+  },
+  "historical_frozen_batch5_count_only_control": {
+    "agreements": 9,
+    "meaning": "Historical frozen-v1 control; these labels now inform v2 development. Not an independent v2 accuracy estimate.",
+    "reviewed": 14
+  },
+  "model_calls": 0,
+  "new_candidates_by_group": {
+    "herbivores": 275,
+    "mixed_feeders": 58,
+    "planktivores": 274
+  },
+  "new_candidates_by_tier": {
+    "actor_unknown_ending_quantity": 130,
+    "guarded_numeric_fact_review": 27,
+    "mixed_explicit_target_context_only": 55,
+    "other_partial_or_negative_evidence": 395
+  },
+  "new_mixed_tiers": {
+    "mixed_explicit_target_context_only": 55,
+    "other_partial_or_negative_evidence": 3
+  },
+  "new_priority_candidates": 607,
+  "overlap_new_queue_with_gold": 0,
+  "quota_added": 0,
+  "regression_history": "Five synthetic semantic regressions first failed against unguarded v1 delegation (5/5 failures, exit1); guards then implemented without report-ID exceptions. A subsequent synthetic early-first-fish plus losing-margin regression also failed before the generic stage-context fix. A positive cross-sentence first-fish-context regression then failed before limiting that stage guard to its current clause.",
+  "scope_guards_by_report": {
+    "approximate_or_bounded_quantity": 17,
+    "difference_not_catch_total": 3,
+    "intermediate_stage_not_trip_total": 19,
+    "location_or_move_stage_not_trip_total": 12,
+    "multiday_or_day_stage_not_single_session": 17,
+    "rate_context_not_trip_total": 9
+  },
+  "source_catalogue_sha256": "d36eb1e6317cabe3e66106711a1aaf8bdd28a6f25d5299107ec233c79c11ff39",
+  "top_new_report_ids_by_group": {
+    "herbivores": [
+      "2620523",
+      "2623189",
+      "2689346",
+      "2937648",
+      "2976467",
+      "3016623",
+      "3289365",
+      "3303898",
+      "3304974",
+      "3351553",
+      "3568578",
+      "3845165",
+      "3867504",
+      "3895777",
+      "3899893",
+      "4191670",
+      "4202480",
+      "4442221",
+      "4465346",
+      "4473969",
+      "4497329",
+      "4526275",
+      "4788221",
+      "4802633",
+      "4992323",
+      "4994570",
+      "4998404",
+      "5010017",
+      "5047031",
+      "5275812"
+    ],
+    "mixed_feeders": [
+      "2503738",
+      "2821973",
+      "5210849",
+      "5148855",
+      "2582317",
+      "2894774",
+      "3774608",
+      "5247756",
+      "5328983",
+      "3316036",
+      "5179517",
+      "2227353",
+      "2346600",
+      "2576056",
+      "2589159",
+      "2654182",
+      "2768651",
+      "2779569",
+      "2809684",
+      "2851766",
+      "2922477",
+      "2933552",
+      "2978620",
+      "3040456",
+      "3058232",
+      "3091017",
+      "3158821",
+      "3183524",
+      "3213216",
+      "3275105"
+    ],
+    "planktivores": [
+      "4260762",
+      "5330918",
+      "2550536",
+      "2798475",
+      "2817511",
+      "2838703",
+      "2861088",
+      "2984762",
+      "3137543",
+      "3153343",
+      "3176718",
+      "3395477",
+      "3439693",
+      "3457632",
+      "3459219",
+      "3740708",
+      "3945278",
+      "3976829",
+      "4002227",
+      "4049285",
+      "4259073",
+      "4361555",
+      "4675763",
+      "4742335",
+      "4746326",
+      "4872771",
+      "4875177",
+      "4961292",
+      "5135454",
+      "5229863"
+    ]
+  },
+  "unique_pinned_reports": 8922,
+  "v1_comparable_new_queue_by_group": {
+    "herbivores": 241,
+    "mixed_feeders": 10,
+    "planktivores": 202
+  },
+  "v1_comparable_new_queue_count": 453,
+  "v2_module_sha256": "ae8d9f0d993f9fa63ca5da514a090a7e922e1cbc1478dbbf349540b556a6a962",
+  "verified_scope_added": 0
+}

@@ -1,0 +1,99 @@
+{
+  "version": "ukraine-session-candidates/1",
+  "priority_lexical_labels": [
+    "crucian_label",
+    "roach_label",
+    "rudd_label"
+  ],
+  "source_assets": [
+    {
+      "sha256": "5f44560d4f788eb2516e641ba14f935be5746d065dff416b46de0b1d633167e0",
+      "bytes": 304144
+    },
+    {
+      "sha256": "ee64fb9c5ecb6dce5b778e1128853e1d430cbeca3ddbce376414b5ab1b634556",
+      "bytes": 265850
+    },
+    {
+      "sha256": "e8f7af93cac87c956c825525e3a368935d34120f5ab78d68bb96febf14a122f0",
+      "bytes": 328080
+    },
+    {
+      "sha256": "4460eb1cdfdfe03a5aae507b89152b6c4786df68861c87e3915e2fbd455b2586",
+      "bytes": 297058
+    },
+    {
+      "sha256": "d7ccfed01a38e5227ec19114db9c68b7a6970522f8cfe93ef75945a5aa9eeb34",
+      "bytes": 59483
+    },
+    {
+      "sha256": "c75113f57af8606e7dbcaba1321525ecea70e90f9de26c69c1cb7132a69280ee",
+      "bytes": 53241
+    }
+  ],
+  "archived_unique_posts": 1029,
+  "verified_posts_excluded": 96,
+  "remaining_unreviewed_posts": 933,
+  "new_queue_posts": 483,
+  "new_queue_priority_score_ge4": 285,
+  "new_queue_features": {
+    "coarse_mention": 368,
+    "coarse_target_phrase": 24,
+    "mixed_priority_mention": 277,
+    "mixed_priority_target_phrase": 11,
+    "partial_stage_cue": 142,
+    "explicit_personal_cue": 254,
+    "party_cue": 114,
+    "personal_quantity_window_candidate": 3,
+    "multiple_days_or_comparison": 40,
+    "positive_and_zero_claims_require_scope_review": 2
+  },
+  "new_queue_intersections": {
+    "mixed_mentions_with_count_cue": 84,
+    "mixed_mentions_with_clock_cue": 41,
+    "mixed_target_phrase_with_count_cue": 3,
+    "mixed_mentions_with_personal_quantity_window_candidate": 3,
+    "zero_catch_phrase_posts_requires_whole_session_review": 15,
+    "explicit_author_zero_phrase_with_clock_cue_requires_review": 0
+  },
+  "priority_score_is_review_order_not_confidence": true,
+  "new_queue_with_count_cue": 198,
+  "new_queue_with_clock_cue": 83,
+  "gold_evaluation": {
+    "gold_annotated_totals_may_require_manual_aggregation": 31,
+    "total_value_cue_matches_not_semantic_validation": 10,
+    "gold_author_posts": 78,
+    "gold_author_with_explicit_author_count_cue": 7,
+    "gold_posts": 96,
+    "gold_reported_clock_windows": 24,
+    "gold_window_equal_elapsed_candidate": 14,
+    "gold_party_posts": 18,
+    "gold_party_with_party_cue": 9,
+    "gold_party_with_author_count_cue_requires_review": 0,
+    "gold_target_label_posts": 26,
+    "gold_target_posts_with_any_target_phrase_candidate": 4,
+    "gold_explicit_partial_stage_posts": 2,
+    "gold_stage_posts_with_stage_cue": 1,
+    "gold_explicit_zero_totals": 3,
+    "gold_zero_with_zero_catch_phrase": 2,
+    "gold_multiday_posts": 4,
+    "gold_multiday_with_multiday_or_comparison_cue": 1,
+    "gold_multiple_same_day_segment_posts": 2,
+    "gold_same_day_segments_with_stage_cue": 0
+  },
+  "quota_added": 0,
+  "privacy": "No post text, authors, companion names, locations, URLs or quotes exported. Locators use normalized-text character offsets and SHA256 only.",
+  "limitations": [
+    "Partial gold96annotations are not exhaustive; new numeric cues cannot be treated as false positives automatically.",
+    "Coverage on purposively selected gold posts is not a prevalence or accuracy estimate for all posts.",
+    "A post is a review candidate, never an independent trip. Party, stage, date and current-versus-past scope remain review tasks.",
+    "Lexical coarse priority and target phrases do not assign scientific taxa, diet groups or capture mechanism.",
+    "Window differences are candidates, not measured active rod time; overnight dates are not invented.",
+    "Published post timestamps are not automatically fishing dates; missing a factor does not remove other candidate evidence.",
+    "Forum licence remains unresolved; outputs are facts-only research quarantine, no product export."
+  ],
+  "script_sha256": "af5a62790fbecf2f6605b3481220d98eba36cdcaa396c11a29d7c5f4d1d349b7",
+  "base_catalogue_sha256": "3156810d66b66d3ecd54a376c98e4b62e6417a25576e79c8fd5a82a0893c2ca8",
+  "gold_batch_sha256": "7d5cd60dc8ce56b35a96c770c2ac6c3a8751697ad89502a981cdff1d5aea9b95",
+  "candidate_queue_sha256": "6d689fc6c97bc62621a04264c695bb5ade69b8706a49932965f894677654d776"
+}

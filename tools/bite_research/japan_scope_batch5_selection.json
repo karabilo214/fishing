@@ -1,0 +1,158 @@
+{
+  "format": "fishtactix.japan-scope-batch5-selection/v1",
+  "selected_before_source_reading": true,
+  "seed": "fishtactix:japan-scope-batch5:ending-count:20261130:v1",
+  "algorithm": "All14strong candidates; ten nonstrong ending-count candidates sorted by SHA256(seed+colon+report_id), ascending.",
+  "candidate_module_sha256": "34e11868a615bfa1784a2bd4756db8dfe65773d141a6a06f4f34b296376cadb0",
+  "queue_sha256": "a6bf33ef9b0cea5e069efcfbe0c0a0bfcb53d1fd4ff749c5ff115bacf87a5c9a",
+  "strong_report_ids": [
+    "4185438",
+    "4527218",
+    "4525064",
+    "4008272",
+    "4469620",
+    "4803506",
+    "5024910",
+    "2712068",
+    "4943991",
+    "3396803",
+    "3968408",
+    "4339798",
+    "4913830",
+    "5299558"
+  ],
+  "ending_report_ids": [
+    "4898063",
+    "5331148",
+    "3275833",
+    "4612046",
+    "3640616",
+    "5322479",
+    "5128416",
+    "4351691",
+    "5092469",
+    "4144396"
+  ],
+  "selected_source_assets": [
+    {
+      "report_id": "4185438",
+      "source_asset_path": "ayu-2022-07/page-0003.html",
+      "source_asset_sha256": "5496ba4d4a137208b19d3b7026abed1b95e17f42df7c1a1dc7f18f6fe25bc5eb"
+    },
+    {
+      "report_id": "4527218",
+      "source_asset_path": "ayu-2023-09/page-0003.html",
+      "source_asset_sha256": "ba9c37330631667a97aee599cf90e059bbf1a2eb388e9bc28a0231cb0e0904a0"
+    },
+    {
+      "report_id": "4525064",
+      "source_asset_path": "ayu-2023-09/page-0003.html",
+      "source_asset_sha256": "ba9c37330631667a97aee599cf90e059bbf1a2eb388e9bc28a0231cb0e0904a0"
+    },
+    {
+      "report_id": "4008272",
+      "source_asset_path": "wakasagi-2021-12/page-0002.html",
+      "source_asset_sha256": "b486b899a0cdbd589f2c047ef6c85ac98780384ee40699cfda39a2ea59aab1c4"
+    },
+    {
+      "report_id": "4469620",
+      "source_asset_path": "ayu-2023-07/page-0009.html",
+      "source_asset_sha256": "62e84a5f1398b6a19c249a29970c2ed8078d463d8821947b326e36c8874d4a16"
+    },
+    {
+      "report_id": "4803506",
+      "source_asset_path": "ayu-2024-09/page-0009.html",
+      "source_asset_sha256": "30c80654c0c3f61c5131966712493b4133bab63304463f768dc4248ce34bb2b3"
+    },
+    {
+      "report_id": "5024910",
+      "source_asset_path": "ayu-2025-07/page-0012.html",
+      "source_asset_sha256": "5d5bcc82f909545945618ea5c665d360ab904b67ed442c9ca828b8b11b38a3e1"
+    },
+    {
+      "report_id": "2712068",
+      "source_asset_path": "ayu-2017-10/page-0001.html",
+      "source_asset_sha256": "3224c91254faee8122623aa8ea79e7e9be561892dcaa52294a45557babde37d0"
+    },
+    {
+      "report_id": "4943991",
+      "source_asset_path": "wakasagi-2025-03/page-0001.html",
+      "source_asset_sha256": "75686ceeef86a9e175b0c9e2814e0d06bc985e4103297e05a50b1dfd7ee4b30e"
+    },
+    {
+      "report_id": "3396803",
+      "source_asset_path": "wakasagi-2019-11/page-0001.html",
+      "source_asset_sha256": "93812b5134114187f3bce03cbb3ca2bef211c86f77e25a7e83788cfba9804d6b"
+    },
+    {
+      "report_id": "3968408",
+      "source_asset_path": "wakasagi-2021-11/page-0005.html",
+      "source_asset_sha256": "6091a0b6615ddf4f5651be7959c765e3be6ea896d2f128ffc5711cb0af2d66df"
+    },
+    {
+      "report_id": "4339798",
+      "source_asset_path": "wakasagi-2023-01/page-0002.html",
+      "source_asset_sha256": "1c745695c0dd786c280efa68393514f9694428749bd2e5666a5227c2970a522b"
+    },
+    {
+      "report_id": "4913830",
+      "source_asset_path": "wakasagi-2025-01/page-0001.html",
+      "source_asset_sha256": "b66d8a0c8f32d9e47214cf1f9d3f4ab3b03a80905658897e7c56ada9b6343ee6"
+    },
+    {
+      "report_id": "5299558",
+      "source_asset_path": "herabuna-2026-08/page-0001.html",
+      "source_asset_sha256": "ea0dbc7a61092128d880c0bb5fd447028024328281174355a1df316306b9d386"
+    },
+    {
+      "report_id": "4898063",
+      "source_asset_path": "herabuna-2024-12/page-0001.html",
+      "source_asset_sha256": "8432d5b639b035fe97d86ce24557a29b62fc333a7f0c40a5da9395af0d293c0f"
+    },
+    {
+      "report_id": "5331148",
+      "source_asset_path": "herabuna-2026-10/page-0002.html",
+      "source_asset_sha256": "2f8838b4ff9120f0da3dfacba9e9d03221b64e42466c620da13d9c1d5475ee83"
+    },
+    {
+      "report_id": "3275833",
+      "source_asset_path": "ayu-2019-07/page-0008.html",
+      "source_asset_sha256": "0a552bb7d717da07962b97c03222d2094611c73fea6d156e2c0f8cfd61c47249"
+    },
+    {
+      "report_id": "4612046",
+      "source_asset_path": "wakasagi-2023-12/page-0001.html",
+      "source_asset_sha256": "f928c7c7a17975797bbe1d9e0a6f3d8c619f73c8409b075a6fa23b3d5c4a4e32"
+    },
+    {
+      "report_id": "3640616",
+      "source_asset_path": "ayu-2020-10/page-0001.html",
+      "source_asset_sha256": "2fd4c444d4710f343b4c0a7a7b1faac51ddf3d9495d079b3b2bba3cdccd6d819"
+    },
+    {
+      "report_id": "5322479",
+      "source_asset_path": "ayu-2026-09/page-0001.html",
+      "source_asset_sha256": "218f108abbb755e993165c3182f8eaf03e23b5e56d7dc8a0eec97c5e7fe18e12"
+    },
+    {
+      "report_id": "5128416",
+      "source_asset_path": "herabuna-2025-11/page-0001.html",
+      "source_asset_sha256": "52b2c73b2f88500552ca26dcc500d0daaf9cfa134dad5c5e1ad21c164efb4c33"
+    },
+    {
+      "report_id": "4351691",
+      "source_asset_path": "wakasagi-2023-02/page-0005.html",
+      "source_asset_sha256": "470580dcf68d5b34892f514f7ba35408d9b54448c473bd5f045902b367a1dc01"
+    },
+    {
+      "report_id": "5092469",
+      "source_asset_path": "herabuna-2025-10/page-0002.html",
+      "source_asset_sha256": "d5db57fd5e7283de1fcf4db51386d85bbbbc65621991c7950411ce1c82fe7e66"
+    },
+    {
+      "report_id": "4144396",
+      "source_asset_path": "ayu-2022-06/page-0004.html",
+      "source_asset_sha256": "a3e7f5868e2162f745da8f2b0c7454327c2d3490dedc0dc73686cf8caa28906d"
+    }
+  ]
+}
