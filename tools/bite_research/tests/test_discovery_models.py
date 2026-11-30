@@ -3,6 +3,7 @@
 import json
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 from tools.bite_research.discovery import models, splits, synthetic
@@ -37,6 +38,22 @@ class GlmTest(unittest.TestCase):
             np.testing.assert_allclose(
                 m.predict(doubled), 2 * m.predict(f), rtol=1e-9, err_msg=family
             )
+
+    def test_negative_binomial_accepts_equidispersed_data(self):
+        # Regression: on Linux CI the undefined standard error of alpha at its zero
+        # boundary rejected an otherwise valid NB fit.
+        f = frame(effect=0.2, per_waterbody=30)
+        nb = models.make("negative_binomial", [Term("water_temperature", "linear")], POLICY)
+        with mock.patch("statsmodels.discrete.discrete_model.NegativeBinomial.fit") as fit:
+            glm = models.make("glm_poisson", [Term("water_temperature", "linear")], POLICY).fit(f)
+            fit.return_value = mock.Mock(
+                params=np.append(glm.params, 1e-9),
+                bse=np.append(glm.se, np.nan),
+                mle_retvals={"converged": True},
+            )
+            nb.fit(f)
+        self.assertTrue(nb.describe()["dispersion_alpha_at_boundary"])
+        np.testing.assert_allclose(nb.params, glm.params)
 
     def test_no_catches_is_reported(self):
         f = frame()

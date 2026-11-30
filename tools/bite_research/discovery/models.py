@@ -240,10 +240,15 @@ class NegativeBinomial(GlmPoisson):
         if not res.mle_retvals.get("converged", False):
             raise ModelError("nb_not_converged")
         params, se = np.asarray(res.params), np.asarray(res.bse)
-        if not (np.all(np.isfinite(params)) and np.all(np.isfinite(se))):
+        # Equidispersed data put alpha on its zero boundary, where its own standard error
+        # is undefined; that does not invalidate the regression coefficients.
+        if not (np.all(np.isfinite(params)) and np.all(np.isfinite(se[:-1]))):
             raise ModelError("non_finite_estimate")
+        if params[-1] < 0:
+            raise ModelError("negative_dispersion")
         self.params, self.se = params[:-1], se[:-1]
         self.alpha = float(params[-1])
+        self.alpha_at_boundary = not np.isfinite(se[-1]) or self.alpha < 1e-6
         self.scale = 1.0
         self.n = len(frame)
         return self
@@ -251,6 +256,7 @@ class NegativeBinomial(GlmPoisson):
     def describe(self):
         d = super().describe()
         d["dispersion_alpha"] = self.alpha
+        d["dispersion_alpha_at_boundary"] = self.alpha_at_boundary
         d.pop("dispersion_scale")
         return d
 
