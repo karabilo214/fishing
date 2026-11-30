@@ -390,7 +390,9 @@ def noaa_records(data, year, wave=None):
                     "id_code": key,
                     "sp_code": "",
                     "_missing_catch_record": True,
-                    "tot_cat": "0" if trip.get("catch") == "2" else "",
+                    # CATCH=2 means no available catch; released fish can still exist.
+                    # A missing species record does not itself confirm a blank trip.
+                    "tot_cat": "",
                 }
                 for key, trip in trips.items()
                 if key not in reported
@@ -426,6 +428,30 @@ def noaa_records(data, year, wave=None):
                     flags.append("species_unspecified")
                 if catch.get("_missing_catch_record"):
                     flags.append("catch_record_missing")
+                interview_date = None
+                identifier = trip["id_code"]
+                if re.fullmatch(r"\d{16}", identifier):
+                    encoded = identifier[5:13]
+                    try:
+                        decoded = date(int(encoded[:4]), int(encoded[4:6]), int(encoded[6:8]))
+                        if decoded.year == year and decoded.month == month:
+                            interview_date = decoded.isoformat()
+                        else:
+                            flags.append("interview_date_partition_mismatch")
+                    except ValueError:
+                        flags.append("interview_date_unreadable")
+                else:
+                    flags.append("interview_date_unreadable")
+                if interview_date:
+                    flags.append("interview_date_not_verified_fishing_start_date")
+                if trip.get("gear") != "1":
+                    flags.append("hook_and_line_not_confirmed")
+                if trip.get("celltype") != "1":
+                    flags.append("trip_completion_requires_review")
+                if trip.get("catch") == "3":
+                    flags.append("available_catch_on_another_interview_form")
+                if trip.get("sep_fish") == "2":
+                    flags.append("group_catch_not_separable")
                 key = f"{year}:{current}:{catch['id_code']}:{species or 'unspecified'}"
                 yield (
                     "observation",
@@ -439,6 +465,16 @@ def noaa_records(data, year, wave=None):
                         "water_type": "marine",
                         "date": f"{year}-{month:02}",
                         "date_precision": "month",
+                        "interview_date": interview_date,
+                        "interview_date_meaning": "Day encoded in source interview identifier; not fishing start.",
+                        "gear_code": trip.get("gear") or None,
+                        "trip_completion_cell_code": trip.get("celltype") or None,
+                        "available_catch_code": trip.get("catch") or None,
+                        "interview_site_code": trip.get("intsite") or None,
+                        "catch_allocation": {
+                            "contributors_source_code": trip.get("cntrbtrs") or None,
+                            "group_catch_separable_source_code": trip.get("sep_fish") or None,
+                        },
                         "effort_hours": hours,
                         "effort_basis": "respondent_hours_at_intercept",
                         "expected_additional_hours": number(trip.get("add_hrs"), minimum=0),
@@ -450,6 +486,11 @@ def noaa_records(data, year, wave=None):
                         },
                         "target_species_ids": [
                             f"noaa_sp_code:{trip[field]}"
+                            for field in ("prim1", "prim2")
+                            if trip.get(field)
+                        ],
+                        "target_species_labels": [
+                            trip.get(field + "_common") or None
                             for field in ("prim1", "prim2")
                             if trip.get(field)
                         ],

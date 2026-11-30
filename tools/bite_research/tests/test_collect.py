@@ -72,7 +72,22 @@ def archive(trips=None, catches=None):
             (
                 "trip",
                 trips,
-                ["ID_CODE", "HRSF", "YEAR", "WAVE", "MONTH", "ST", "CATCH", "PRIM1", "WP_INT"],
+                [
+                    "ID_CODE",
+                    "HRSF",
+                    "YEAR",
+                    "WAVE",
+                    "MONTH",
+                    "ST",
+                    "CATCH",
+                    "PRIM1",
+                    "WP_INT",
+                    "PRIM1_COMMON",
+                    "GEAR",
+                    "CELLTYPE",
+                    "CNTRBTRS",
+                    "SEP_FISH",
+                ],
             ),
             (
                 "catch",
@@ -178,8 +193,9 @@ class NormalizationTests(unittest.TestCase):
         self.assertNotIn("ID_CODE", json.dumps(row))
         self.assertNotIn("00010000000000000001", json.dumps(row))
 
-    def test_missing_catch_row_is_not_a_zero_unless_explicitly_reported(self):
-        for reported, expected in [("1", None), ("2", 0), ("3", None)]:
+    def test_missing_catch_row_does_not_prove_zero_total_from_available_catch_flag(self):
+        # CATCH describes available fish, not all released/discarded catch.
+        for reported, expected in [("1", None), ("2", None), ("3", None)]:
             data = archive(
                 trips=[
                     {
@@ -199,6 +215,32 @@ class NormalizationTests(unittest.TestCase):
             self.assertIsNone(row["species_id"])
             self.assertIn("catch_record_missing", row["quality_flags"])
 
+    def test_noaa_decodes_interview_date_without_exporting_interviewer_or_trip_start(self):
+        trip = {
+            "ID_CODE": "11234" + "20240131" + "001",
+            "HRSF": "1",
+            "YEAR": "2024",
+            "WAVE": "1",
+            "MONTH": "01",
+            "ST": "12",
+            "PRIM1": "00123",
+            "PRIM1_COMMON": "TARGET FISH",
+            "GEAR": "1",
+            "CELLTYPE": "1",
+        }
+        # Published identifier is 1 + 4 + 8 + 3 = 16 characters.
+        row = list(noaa_records(archive(trips=[trip], catches=[]), 2024))[0][2]
+        self.assertEqual(row["interview_date"], "2024-01-31")
+        self.assertEqual(row["date"], "2024-01")
+        self.assertEqual(row["target_species_labels"], ["TARGET FISH"])
+        self.assertEqual(row["gear_code"], "1")
+        self.assertEqual(row["trip_completion_cell_code"], "1")
+        self.assertNotIn(trip["ID_CODE"], json.dumps(row))
+        trip["MONTH"] = "02"
+        row = list(noaa_records(archive(trips=[trip], catches=[]), 2024))[0][2]
+        self.assertIsNone(row["interview_date"])
+        self.assertIn("interview_date_partition_mismatch", row["quality_flags"])
+
     def test_synthetic_effort_only_records_are_not_observations(self):
         data = archive(
             trips=[
@@ -214,6 +256,24 @@ class NormalizationTests(unittest.TestCase):
             catches=[],
         )
         self.assertEqual(list(noaa_records(data, 2024)), [])
+
+    def test_noaa_shared_catch_keeps_outcome_and_allocation_warning(self):
+        trip = {
+            "ID_CODE": "00010000000000000001",
+            "HRSF": "2",
+            "YEAR": "2024",
+            "WAVE": "1",
+            "MONTH": "01",
+            "ST": "12",
+            "CATCH": "3",
+            "CNTRBTRS": "88",
+            "SEP_FISH": "2",
+        }
+        row = list(noaa_records(archive(trips=[trip]), 2024))[0][2]
+        self.assertEqual(row["catch_count"], 4.5)
+        self.assertEqual(row["catch_allocation"]["contributors_source_code"], "88")
+        self.assertIn("available_catch_on_another_interview_form", row["quality_flags"])
+        self.assertIn("group_catch_not_separable", row["quality_flags"])
 
     def test_noaa_missing_link_and_schema_drift_fail(self):
         with self.assertRaisesRegex(ValueError, "matching trip"):

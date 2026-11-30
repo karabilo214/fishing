@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "bytes": 7994784,
+      "path": "ps_2024_csv.zip",
+      "sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2024_csv.zip"
+    },
+    {
+      "bytes": 130048,
+      "path": "variables.xls",
+      "sha256": "e7798d12a950969faeb17ca297474c6bb3cec7eae0b9ef815c50858d87ce8f99",
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/MRIP_Survey_Variables_CAL2026.xls"
+    },
+    {
+      "bytes": 151041,
+      "path": "readme.pdf",
+      "sha256": "1c724309c2cd2e7a49c79dd610f6e1c11bd1ae07ad0ceb79aeddae8ae1971bfb",
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/MRIP-Read-Me.pdf"
+    }
+  ],
+  "download_budget_bytes": 15000000,
+  "notes": [
+    "2024 archive is byte-identical to the previously imported bite.sqlite asset; not a second independent cohort.",
+    "Source ID_CODE contains interview date after five prefix digits; only valid calendar dates matching YEAR and MONTH are decoded. Raw interviewer identifiers are not exported.",
+    "Interview day and TIME describe intercept, not fishing start or capture time.",
+    "CATCH describes available catch, including fish on another form; code 2 alone is insufficient evidence for zero total catch when the catch table record is missing.",
+    "Existing explicit zero-count catch rows are preserved. No zero is created for a missing catch record.",
+    "GEAR=1 is hook and line; other methods retained separately for review.",
+    "CELLTYPE and ADD_HRS describe trip completion; CNTRBTRS=88 is a sentinel, not 88 anglers.",
+    "Group catch not separable or available on another form requires cluster/allocation review.",
+    "Marine survey, half-hour-rounded effort, adjusted catch and survey design do not transfer directly to freshwater index weights."
+  ],
+  "quota_added": 0,
+  "rights": "public_use",
+  "source_id": "noaa_mrip",
+  "source_url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+  "version": "0.1.0",
+  "year": 2024
+}
