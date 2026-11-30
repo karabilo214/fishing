@@ -119,6 +119,8 @@ nice -n 10 ionice -c3 docker compose --env-file /opt/fishtactix/staging/.env -f 
 
 Загружено 30.11.2026 с разрешения заказчика: HydroLAKES Евразия (350 125 водоёмов, ~2 мин) и SYKE (42 062 зоны у 1 110 водоёмов, 1 059 имён). База staging выросла примерно на 1,6 ГБ.
 
+**Ключ Google Maps Platform** (`GOOGLE_MAPS_SERVER_KEY`, Routes API) добавлен в `.env` staging 30.11.2026 с разрешения заказчика. Ключ ограничен IP сервера. После правки `.env` контейнеры пересоздаются штатным `deploy.sh` для развёрнутого коммита.
+
 **Деплой:** `/opt/fishtactix/staging/repo/infrastructure/staging/deploy.sh [git-ref]`. Скрипт забирает коммит, собирает образы, применяет миграции и перезапускает сервисы с ожиданием health-check.
 
 ## Сервер Business Watchdog
