@@ -6,7 +6,9 @@ use App\Modules\Weather\Application\WeatherService;
 use App\Modules\Weather\Infrastructure\MetNorway\MetNorwayLocationforecast;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Sleep;
 
 /** @return array<string, mixed> */
 function metResponse(string $start = '2026-11-30T10:00:00Z', int $hours = 6, float $pressure = 1000.0): array
@@ -105,6 +107,36 @@ it('maps provider failures to a stable error code', function (): void {
     Http::fake(['api.met.no/*' => Http::response('', 500)]);
 
     $this->getJson('/api/v1/weather/forecast?lat=61&lon=25')->assertStatus(503)->assertJsonPath('code', 'weather_provider_unavailable');
+});
+
+it('retries a transient MET failure once and journals both attempts', function (): void {
+    configureMet();
+    Sleep::fake();
+    Http::fakeSequence('api.met.no/*')
+        ->push('', 503)
+        ->push(metResponse(), 200, ['Expires' => now()->addMinutes(10)->toRfc7231String()]);
+
+    $this->getJson('/api/v1/weather/forecast?lat=61&lon=25')->assertOk();
+
+    expect(DB::table('provider_requests')->orderBy('id')->pluck('outcome')->all())->toBe(['failure', 'success'])
+        ->and(DB::table('provider_usage')->where('provider_id', 'met-norway-locationforecast-2.0')->value('requests'))->toBe(2);
+});
+
+it('does not retry a rejected request', function (): void {
+    configureMet();
+    Http::fake(['api.met.no/*' => Http::response('', 403)]);
+
+    $this->getJson('/api/v1/weather/forecast?lat=61&lon=25')->assertStatus(503);
+    Http::assertSentCount(1);
+});
+
+it('skips a provider disabled in the registry', function (): void {
+    configureMet();
+    Http::fake();
+    DB::table('data_providers')->where('id', 'met-norway-locationforecast-2.0')->update(['enabled' => false]);
+
+    $this->getJson('/api/v1/weather/forecast?lat=61&lon=25')->assertStatus(503)->assertJsonPath('code', 'weather_provider_unavailable');
+    Http::assertNothingSent();
 });
 
 it('validates coordinates', function (): void {

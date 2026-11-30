@@ -6,6 +6,7 @@ namespace App\Modules\Weather;
 
 use App\Modules\Weather\Application\WeatherService;
 use App\Modules\Weather\Infrastructure\MetNorway\MetNorwayLocationforecast;
+use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Cache\Repository as Cache;
@@ -25,6 +26,7 @@ final class WeatherServiceProvider extends ModuleServiceProvider
         });
         $this->app->singleton(WeatherService::class, static fn(Application $app): WeatherService => new WeatherService(
             [$app->make(MetNorwayLocationforecast::class)],
+            $app->make(ProviderCalls::class),
             $app->make(Cache::class),
         ));
     }

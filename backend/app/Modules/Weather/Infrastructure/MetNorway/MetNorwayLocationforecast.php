@@ -12,6 +12,8 @@ use App\Modules\Weather\Domain\WeatherUnavailable;
 use Carbon\CarbonImmutable;
 use DateTimeImmutable;
 use DateTimeZone;
+use Illuminate\Contracts\Cache\LockProvider;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Factory as Http;
@@ -43,29 +45,61 @@ final readonly class MetNorwayLocationforecast implements WeatherProvider
         return $this->userAgent !== null && trim($this->userAgent) !== '';
     }
 
-    public function forecast(Coordinates $at): ProviderForecast
+    public function forecast(Coordinates $at, float $timeoutSeconds = 10.0): ProviderForecast
     {
         if (! $this->enabled()) {
             throw new WeatherUnavailable('MET Norway is not configured.');
         }
         $key = 'weather:met:' . $at->key();
+        $fresh = $this->fresh($key);
+        if ($fresh !== null) {
+            return $fresh;
+        }
+        // Concurrent requests for the same cell wait for one call instead of all hitting MET.
+        $store = $this->cache->getStore();
+        if (! $store instanceof LockProvider) {
+            return $this->fetch($key, $at, $timeoutSeconds);
+        }
+        $lock = $store->lock($key . ':lock', (int) ceil($timeoutSeconds) + 5);
+        try {
+            $lock->block((int) ceil($timeoutSeconds));
+        } catch (LockTimeoutException) {
+            return $this->fetch($key, $at, $timeoutSeconds);
+        }
+        try {
+            return $this->fresh($key) ?? $this->fetch($key, $at, $timeoutSeconds);
+        } finally {
+            $lock->release();
+        }
+    }
+
+    private function fresh(string $key): ?ProviderForecast
+    {
+        /** @var array{body: string, last_modified: ?string, expires: ?int}|null $cached */
+        $cached = $this->cache->get($key);
+        if ($cached !== null && $cached['expires'] !== null && $cached['expires'] > CarbonImmutable::now()->getTimestamp()) {
+            return $this->parse($cached['body'], $cached['expires']);
+        }
+
+        return null;
+    }
+
+    private function fetch(string $key, Coordinates $at, float $timeoutSeconds): ProviderForecast
+    {
         /** @var array{body: string, last_modified: ?string, expires: ?int}|null $cached */
         $cached = $this->cache->get($key);
         $now = CarbonImmutable::now()->getTimestamp();
-        if ($cached !== null && $cached['expires'] !== null && $cached['expires'] > $now) {
-            return $this->parse($cached['body'], $cached['expires']);
-        }
         $headers = ['User-Agent' => (string) $this->userAgent, 'Accept' => 'application/json'];
         if ($cached !== null && $cached['last_modified'] !== null) {
             $headers['If-Modified-Since'] = $cached['last_modified'];
         }
         try {
-            $response = $this->http->withHeaders($headers)->timeout(10)->get(self::URL, [
+            $response = $this->http->withHeaders($headers)->timeout($timeoutSeconds)->get(self::URL, [
                 'lat' => sprintf('%.2f', $at->latitude),
                 'lon' => sprintf('%.2f', $at->longitude),
             ]);
         } catch (ConnectionException $error) {
-            throw new WeatherUnavailable('MET Norway request failed.', 0, $error);
+            throw new WeatherUnavailable('MET Norway request failed.', true, $error);
         }
         if ($response->status() === 304 && $cached !== null) {
             $body = $cached['body'];
@@ -74,7 +108,9 @@ final readonly class MetNorwayLocationforecast implements WeatherProvider
             $body = $response->body();
             $lastModified = $response->header('Last-Modified') ?: null;
         } else {
-            throw new WeatherUnavailable('MET Norway responded with status ' . $response->status() . '.');
+            // 5xx and 429 may pass; other statuses (e.g. 403 for a bad User-Agent) will not.
+            $retryable = $response->serverError() || $response->status() === 429;
+            throw new WeatherUnavailable('MET Norway responded with status ' . $response->status() . '.', $retryable);
         }
         $expiresHeader = $response->header('Expires');
         $expires = $expiresHeader !== '' ? strtotime($expiresHeader) : false;
@@ -124,7 +160,7 @@ final readonly class MetNorwayLocationforecast implements WeatherProvider
                 $hours,
             );
         } catch (Throwable $error) {
-            throw new WeatherUnavailable('MET Norway response could not be parsed.', 0, $error);
+            throw new WeatherUnavailable('MET Norway response could not be parsed.', false, $error);
         }
     }
 

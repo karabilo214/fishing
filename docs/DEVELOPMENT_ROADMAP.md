@@ -164,11 +164,11 @@
 ## Фаза 2 — Объективные данные, карты, водоёмы, глубины
 
 ### 2.1 Реестр поставщиков (§3)
-- [ ] 2.1.1 `data_providers`, `provider_coverage`: покрытие, разрешение, дата данных, права, стоимость, квоты, приоритет
-- [ ] 2.1.2 Контракты адаптеров: MapProvider, SatelliteProvider, BathymetryProvider, WaterbodyProvider, ElevationProvider, RoutingProvider, HydrologyProvider, OfflineMapProvider
-- [ ] 2.1.3 Выбор поставщика по географии, лицензии, качеству и доступности, переключение на резерв
-- [ ] 2.1.4 Circuit Breaker, таймауты, ограниченные повторы, журнал `provider_requests` / `provider_usage`
-- [ ] 2.1.5 Кеш по географии, времени и типу данных с настраиваемыми TTL, дедупликация запросов (§31)
+- [x] 2.1.1 `data_providers`, `provider_coverage`: покрытие, разрешение, дата данных, права, стоимость, квоты, приоритет. Записаны MET Norway, HydroLAKES, SYKE (30.11.2026); правка из админки — 2.5.1
+- [x] 2.1.2 Контракты адаптеров: MapProvider, SatelliteProvider, BathymetryProvider, WaterbodyProvider, ElevationProvider, RoutingProvider, HydrologyProvider, OfflineMapProvider (`app/Shared/Contracts/Providers`; первая версия, уточняется с первым адаптером)
+- [x] 2.1.3 Выбор поставщика по географии, лицензии, качеству и доступности, переключение на резерв. Региональное покрытие важнее мирового, затем приоритет; только коммерческие лицензии; погода работает через шлюз
+- [x] 2.1.4 Circuit Breaker, таймауты, ограниченные повторы, журнал `provider_requests` / `provider_usage`. Плюс суточные квоты; журнал без координат, 30 дней
+- [x] 2.1.5 Кеш по географии, времени и типу данных с настраиваемыми TTL, дедупликация запросов (§31). `ProviderCache` с блокировкой ключа; MET Norway дедуплицирует внутри своего кеша по `Expires`
 
 ### 2.2 Погода, астрономия, гидрология (§4)
 - [~] 2.2.1 Адаптеры погодных API: MET Norway Locationforecast 2.0 (бесплатно, CC BY 4.0, коммерческое использование разрешено) — подключён, условия приняты заказчиком, работает на staging; второй источник не выбран (`docs/WEATHER_PROVIDERS.md`)

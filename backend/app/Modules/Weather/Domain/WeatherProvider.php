@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Modules\Weather\Domain;
 
-interface WeatherProvider
-{
-    public function id(): string;
+use App\Shared\Contracts\Providers\DataProvider;
 
+interface WeatherProvider extends DataProvider
+{
+    /** Whether the operator has configured what the provider's terms require. */
     public function enabled(): bool;
 
     /** @throws WeatherUnavailable */
-    public function forecast(Coordinates $at): ProviderForecast;
+    public function forecast(Coordinates $at, float $timeoutSeconds): ProviderForecast;
 }

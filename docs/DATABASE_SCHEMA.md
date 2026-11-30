@@ -12,7 +12,9 @@ _Не заполнено._
 
 ## Группы таблиц
 
-_Не заполнено._
+Поставщики данных (модуль `Provider`, 2.1): `data_providers`, `provider_coverage`, `provider_requests` (журнал попыток без координат, 30 дней), `provider_usage` (суточные итоги). Подробности — `docs/ARCHITECTURE.md`, раздел «Адаптеры внешних поставщиков».
+
+Глубины (модуль `Waterbody`, 2.3.4): `bathymetry_datasets`, `waterbody_depth_zones`, `waterbody_depth_layers` — `docs/BATHYMETRY.md`.
 
 ## Индексы и PostGIS
 
