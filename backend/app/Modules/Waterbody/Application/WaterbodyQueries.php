@@ -18,7 +18,9 @@ final readonly class WaterbodyQueries
         w.shore_length_m, w.volume_m3, w.volume_status, w.depth_avg_m, w.depth_avg_status, w.elevation_m,
         ST_Y(w.centroid) AS centroid_lat, ST_X(w.centroid) AS centroid_lon';
 
-    private const string NAMES = 'LEFT JOIN waterbody_names n ON n.waterbody_id = w.id';
+    /** The best name of other sources: SYKE before OSM (priority), then a stable order. */
+    public const string NAMES = 'LEFT JOIN LATERAL (SELECT wn.name, wn.dataset_id FROM waterbody_names wn
+        WHERE wn.waterbody_id = w.id ORDER BY wn.priority, wn.dataset_id LIMIT 1) n ON true';
 
     public function __construct(private ConnectionInterface $db) {}
 

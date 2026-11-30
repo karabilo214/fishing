@@ -49,4 +49,6 @@ jobs:
       - name: Quality checks
         run: make research-check RESEARCH_PYTHON=/tmp/research-check/bin/python
       - name: Geodata tools
-        run: make geodata-check RESEARCH_PYTHON=/tmp/research-check/bin/python
+        run: |
+          /tmp/research-check/bin/pip install -r tools/geodata/requirements.txt
+          make geodata-check RESEARCH_PYTHON=/tmp/research-check/bin/python

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Waterbody\Application\Sync;
 
+use App\Modules\Waterbody\Application\WaterbodyQueries;
 use App\Shared\Contracts\Sync\SyncAction;
 use App\Shared\Contracts\Sync\SyncChange;
 use App\Shared\Contracts\Sync\SyncEntity;
@@ -84,7 +85,7 @@ final readonly class FavoriteWaterbodySyncEntity implements SyncEntity
             COALESCE(w.name, n.name) AS name, ST_Y(w.centroid) AS latitude, ST_X(w.centroid) AS longitude
         FROM favorite_waterbodies f
         JOIN waterbodies w ON w.id = f.waterbody_id
-        LEFT JOIN waterbody_names n ON n.waterbody_id = f.waterbody_id";
+        " . WaterbodyQueries::NAMES;
 
     private function change(stdClass $row): SyncChange
     {

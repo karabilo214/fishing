@@ -8,6 +8,7 @@ use App\Modules\Waterbody\Application\Sync\FavoriteWaterbodySyncEntity;
 use App\Modules\Waterbody\Application\WaterbodyRoutes;
 use App\Modules\Waterbody\Infrastructure\Console\ImportBathymetryCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodiesCommand;
+use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodyNamesCommand;
 use App\Modules\Waterbody\Infrastructure\Google\GoogleRoutes;
 use App\Shared\Contracts\Providers\ProviderCache;
 use App\Shared\Contracts\Providers\ProviderCalls;
@@ -45,7 +46,7 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
         RateLimiter::for('waterbodies', static fn(Request $request): Limit => Limit::perMinute(60)->by('waterbodies:' . $request->ip()));
         RateLimiter::for('routes', static fn(Request $request): Limit => Limit::perMinute(10)->by('routes:' . $request->ip()));
         if ($this->app->runningInConsole()) {
-            $this->commands([ImportWaterbodiesCommand::class, ImportBathymetryCommand::class]);
+            $this->commands([ImportWaterbodiesCommand::class, ImportBathymetryCommand::class, ImportWaterbodyNamesCommand::class]);
         }
     }
 }
