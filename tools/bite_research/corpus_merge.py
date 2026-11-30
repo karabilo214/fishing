@@ -26,14 +26,19 @@ from .cefas_creel import load_batch as load_cefas_creel
 from .discovery import datasets
 from .discovery.environment import OpenMeteoArchive
 from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
+from .eurasia_new_sessions import load_batch as load_eurasia_pilot
 from .everglades import load_batch as load_everglades
 from .expansion_batch import load_batch
 from .field_surveys import load_batch as load_field_surveys
 from .israfish import load_batch as load_israfish
+from .japan_preparation import REVIEW as JAPAN_REVIEW
+from .japan_preparation import prepare as prepare_japan_reports
 from .japan_reports import load_batch as load_japan_reports
 from .lure_trials import load_batch as load_lure_trials
 from .nies_fish import load_batch as load_nies_fish
+from .noaa_sessions import load_batch as load_noaa_sessions
 from .pole_skill import load_batch as load_pole_skill
+from .source_target_review import NOAA_REVIEW, apply_noaa_target_review
 from .wdfw_inland import load_batch as load_wdfw_inland
 
 HERE = Path(__file__).resolve().parent
@@ -630,7 +635,13 @@ def summarise(records, profiles, groups):
             if row["rate_ready"]:
                 directed[row["region"] + ":rate_ready_units"].add(key)
                 if row["kind"] == "angling_session":
-                    directed[row["region"] + ":quota_session_units"].add(key)
+                    cluster = row["context"].get("party_cluster_hash")
+                    if row["source_id"] == "noaa_mrip2024" and not cluster:
+                        directed[row["region"] + ":independence_unresolved_units"].add(key)
+                    else:
+                        directed[row["region"] + ":quota_session_units"].add(
+                            (row["source_id"], cluster or row["unit_key"])
+                        )
                 else:
                     directed[row["region"] + ":derived_day_units"].add(key)
         counts = {k: len(v) for k, v in sorted(directed.items())}
@@ -810,6 +821,16 @@ def main(argv=None):
         action="store_true",
         help="Fetch pinned public IFCA 2012 interview, catch and site-visit tables.",
     )
+    parser.add_argument(
+        "--fetch-noaa-sessions",
+        action="store_true",
+        help="Fetch the existing pinned NOAA 2024 cohort for interview-level preparation.",
+    )
+    parser.add_argument(
+        "--fetch-eurasia-pilot",
+        action="store_true",
+        help="Fetch pinned Ukrainian archive pilot and supporting source documents.",
+    )
     args = parser.parse_args(argv)
     group, expansion = args.data / "group-collection", args.data / "session-expansion"
     first = json.loads(session_corpus.CATALOGUE.read_text())
@@ -902,6 +923,13 @@ def main(argv=None):
     japan_records, japan_audit, japan_assets = load_japan_reports(
         japan_root, unit, fetch=args.fetch_japan_reports
     )
+    japan_annotations, japan_preparation_audit = prepare_japan_reports(
+        japan_records, json.loads(JAPAN_REVIEW.read_text())
+    )
+    for row, annotation in zip(japan_records, japan_annotations, strict=True):
+        if row["unit_key"] != annotation["report_id"]:
+            raise ValueError("Japanese preparation identity mismatch")
+        row["context"]["target_preparation"] = annotation
     records += japan_records
     inventory += [
         {**asset, "root": str(japan_root.relative_to(args.data))} for asset in japan_assets
@@ -936,6 +964,21 @@ def main(argv=None):
     inventory += [
         {**asset, "root": str(cefas_root.relative_to(args.data))} for asset in cefas_assets
     ]
+    noaa_root = args.data / "noaa-20261130"
+    noaa_records, noaa_audit, noaa_assets = load_noaa_sessions(
+        noaa_root, unit, fetch=args.fetch_noaa_sessions
+    )
+    noaa_target_audit = apply_noaa_target_review(noaa_records, noaa_audit["archive_sha256"])
+    records += noaa_records
+    inventory += [{**asset, "root": str(noaa_root.relative_to(args.data))} for asset in noaa_assets]
+    eurasia_root = args.data / "eurasia-new-20261130"
+    eurasia_records, eurasia_audit, eurasia_assets = load_eurasia_pilot(
+        eurasia_root, unit, fetch=args.fetch_eurasia_pilot
+    )
+    records += eurasia_records
+    inventory += [
+        {**asset, "root": str(eurasia_root.relative_to(args.data))} for asset in eurasia_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -964,6 +1007,12 @@ def main(argv=None):
             "belgium": belgium_audit,
             "israfish": israfish_audit,
             "cefas_creel": cefas_audit,
+            "noaa_sessions": noaa_audit,
+            "noaa_target_review": noaa_target_audit,
+            "noaa_target_review_sha256": hashlib.sha256(NOAA_REVIEW.read_bytes()).hexdigest(),
+            "japan_preparation": japan_preparation_audit,
+            "japan_target_review_sha256": hashlib.sha256(JAPAN_REVIEW.read_bytes()).hexdigest(),
+            "eurasia_pilot": eurasia_audit,
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),

@@ -85,6 +85,24 @@
       "status": "reviewed_typical_profile",
       "source": "https://www.fishbase.se/summary/Scardinius-erythrophthalmus.html",
       "scope": "Plankton, terrestrial insects and plant material; not an exclusively herbivorous fish."
+    },
+    {
+      "scientific_name": "Stenotomus chrysops",
+      "group": "benthic_invertebrate_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.fisheries.noaa.gov/species/scup",
+      "scope": "Typical settled juvenile and angling-sized scup browse bottom invertebrates. This is not an observed diet for a catch and does not apply to pelagic larvae."
+    },
+    {
+      "scientific_name": "Tautoga onitis",
+      "group": "benthic_invertebrate_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://asmfc.org/species/tautog/",
+      "additional_sources": [
+        "https://asmfc.org/wp-content/uploads/2025/01/TautogAmendment1_Oct2017.pdf",
+        "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/tautog.php"
+      ],
+      "scope": "Typical angling-sized tautog feed chiefly on benthic mollusks and crustaceans; early juveniles also eat pelagic copepods. Prey proportions vary with site and size."
     }
   ],
   "study_overrides": [

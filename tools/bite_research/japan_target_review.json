@@ -1,0 +1,246 @@
+{
+  "format": "fishtactix.japan-target-review/v1",
+  "reviewed_on": "2026-11-30",
+  "meaning": "Reviewed Japanese source declarations and typical diet candidates; no activation of feeding weights, no individual diet assertion and no quota promotion. Exact full-label matching only.",
+  "profiles": [
+    {
+      "id": "wakasagi",
+      "scientific_name_candidate": "Hypomesus nipponensis",
+      "group_candidate": "planktivores",
+      "scope": "Typical zooplankton feeding; seasonal benthic prey occurs, and a report does not measure individual diet.",
+      "evidence_urls": [
+        "https://www.nies.go.jp/biodiversity/invasive/DB/detail/50890.html",
+        "https://doi.org/10.1080/02705060.2005.9664946",
+        "https://doi.org/10.11233/aquaculturesci1953.48.33"
+      ],
+      "target_aliases": [
+        "ワカサギ",
+        "わかさぎ",
+        "ワカサギ釣り",
+        "わかさぎ釣り",
+        "氷上ワカサギ",
+        "氷上わかさぎ",
+        "氷上ワカサギ釣り",
+        "氷上わかさぎ釣り",
+        "ボートワカサギ",
+        "ボートわかさぎ釣り",
+        "ボートワカサギ釣り",
+        "ボート ワカサギ",
+        "ワカサギ ワカサギ",
+        "ドーム船ワカサギ",
+        "ワカサギドーム船",
+        "ドーム船 ワカサギ",
+        "ワカサギ ドーム船",
+        "ドームワカサギ",
+        "ドーム ワカサギ",
+        "ワカサギドーム",
+        "わかさぎドーム船",
+        "ワカサギ(ドーム船)",
+        "氷上ワカサギ(テント)",
+        "氷上ハウスワカサギ",
+        "ワカサギ氷上ドーム船",
+        "岩洞湖氷上ワカサギ釣り",
+        "春ワカサギ釣り",
+        "夏のボートワカサギ釣り",
+        "ドーム船のワカサギ釣り",
+        "レンタルボートワカサギ釣り"
+      ],
+      "catch_aliases": [
+        "ワカサギ",
+        "わかさぎ"
+      ],
+      "diet_status": "reviewed_typical_profile_with_seasonal_prey_variation"
+    },
+    {
+      "id": "herabuna",
+      "scientific_name_candidate": "Carassius cuvieri",
+      "group_candidate": "planktivores",
+      "scope": "Official Japanese fisheries institute identifies herabuna as a cultivated variety of C. cuvieri feeding mainly on plant plankton. A cultivar label is not genetic verification of every fish.",
+      "evidence_urls": [
+        "https://www.knsk-osaka.jp/zukan/zukan_database/tansui/2150b2c26b1c855/4050b5a0e04cf39.html",
+        "https://www.qsr.mlit.go.jp/chikugo/siryo/02-kawa/01_chikugo/gyorui/gengoroubuna.html",
+        "https://doi.org/10.3739/rikusui.38.19"
+      ],
+      "target_aliases": [
+        "ヘラブナ",
+        "へらぶな",
+        "ヘラ",
+        "へら",
+        "へら鮒",
+        "ヘラブナ釣り",
+        "ヘラブナ釣",
+        "へらぶな釣り",
+        "ヘラ釣り",
+        "へら釣堀",
+        "管理釣り場ヘラブナ釣り",
+        "管理釣り場ヘラ釣り",
+        "ヘラ管理釣り",
+        "管理釣りヘラブナ",
+        "へら管理釣り",
+        "管理釣りヘラブナ釣り",
+        "管理ヘラブナ釣り",
+        "へら管理釣り場",
+        "へら管理池釣り"
+      ],
+      "catch_aliases": [
+        "ヘラブナ",
+        "へらぶな",
+        "ヘラ",
+        "へら",
+        "ゲンゴロウブナ"
+      ],
+      "diet_status": "reviewed_cultivated_typical_plankton_profile"
+    },
+    {
+      "id": "ayu",
+      "scientific_name_candidate": "Plecoglossus altivelis",
+      "group_candidate": "herbivores",
+      "scope": "Candidate for post-migration river feeding on attached algae. Marine larvae, small lake forms and unspecified habitat need separate review; territorial capture does not measure bait feeding.",
+      "evidence_urls": [
+        "https://www.pref.mie.lg.jp/suigi/hp/16181017494.htm",
+        "https://www.pref.niigata.lg.jp/sec/suisan/1231790540980.html",
+        "https://doi.org/10.1038/s41598-025-02988-8"
+      ],
+      "target_aliases": [
+        "アユ",
+        "鮎",
+        "あゆ",
+        "鮎釣り",
+        "アユ釣り",
+        "鮎釣り。",
+        "鮎友釣り",
+        "鮎の友釣り",
+        "アユ友釣り",
+        "アユの友釣り",
+        "鮎友釣",
+        "アユ友釣",
+        "鮎 友釣り",
+        "アユ 友釣り",
+        "鮎 友釣",
+        "鮎友つり",
+        "鮎 友つり",
+        "あゆ友釣り",
+        "アユとも釣り",
+        "鮎(友釣り)",
+        "友鮎",
+        "アユイング",
+        "鮎イング",
+        "鮎ルアー",
+        "ルアー鮎",
+        "アユルアー",
+        "ルアーアユ",
+        "あゆルアー",
+        "アユ(アユイング)",
+        "アユルアー(アユイング)",
+        "鮎のルアー釣り",
+        "鮎友ルアー釣り",
+        "アユイング、鮎友釣り",
+        "アユイング・鮎友釣り",
+        "アユイングからの友釣り",
+        "友釣りからのアユイング",
+        "アユイング→友釣り",
+        "鮎 ドブ釣り",
+        "アユのオランダ釣り",
+        "オランダ鮎。",
+        "コロガシアユ",
+        "鮎コロガシ",
+        "鮎(コロガシ)"
+      ],
+      "catch_aliases": [
+        "アユ",
+        "鮎",
+        "あゆ"
+      ],
+      "diet_status": "conditional_river_stage_and_capture_mechanism"
+    },
+    {
+      "id": "carp",
+      "scientific_name_candidate": "Cyprinus carpio",
+      "group_candidate": "mixed_feeders",
+      "scope": "Japanese common carp is an omnivore including benthic animals and plants. Decorative or stocked context is not assumed wild.",
+      "evidence_urls": [
+        "https://www.nies.go.jp/biodiversity/invasive/DB/detail/50550.html",
+        "https://www.ktr.mlit.go.jp/kasumi/kasumi00076.html"
+      ],
+      "target_aliases": [
+        "コイ",
+        "鯉",
+        "パンコイ",
+        "パンコイ。",
+        "パン鯉",
+        "鯉釣り",
+        "コイ釣り",
+        "鯉ウキ釣",
+        "鯉つり",
+        "管理コイ",
+        "コイの釣り堀",
+        "鯉釣り堀",
+        "鯉釣り(釣り堀)",
+        "釣り堀(鯉)",
+        "ユーロカープ"
+      ],
+      "catch_aliases": [
+        "コイ",
+        "鯉"
+      ],
+      "diet_status": "reviewed_typical_profile"
+    },
+    {
+      "id": "shirogisu",
+      "scientific_name_candidate": "Sillago japonica",
+      "group_candidate": "benthic_invertebrate_feeders",
+      "scope": "Angling-sized fish commonly consume shrimp, amphipods and polychaetes; primary study covered 115-245 mm fish in Tateyama Bay. Generic kisu labels are not forced to this species.",
+      "evidence_urls": [
+        "https://doi.org/10.11233/aquaculturesci1953.47.331",
+        "https://www.museum.kagoshima-u.ac.jp/publications/pdf_images/2018_03_Uchinoura_lowres.pdf",
+        "https://www.jfa.maff.go.jp/j/gyoko_gyozyo/g_thema/pdf/sub40b.pdf"
+      ],
+      "target_aliases": [
+        "シロギス",
+        "シロキス",
+        "白キス",
+        "船シロギス",
+        "シロギス釣り",
+        "ちょい投げシロギス釣り"
+      ],
+      "catch_aliases": [
+        "シロギス",
+        "シロキス",
+        "白キス"
+      ],
+      "diet_status": "conditional_angling_size_habitat_profile"
+    }
+  ],
+  "method_only_labels_not_taxa": [
+    "友釣り",
+    "友釣",
+    "氷上テント",
+    "ドーム船",
+    "投げ釣り",
+    "ちょい投げ"
+  ],
+  "unresolved_generic_taxon_labels": [
+    "キス",
+    "キス釣り",
+    "船キス",
+    "フナ",
+    "マブナ",
+    "小ブナ",
+    "タナゴ",
+    "川小物"
+  ],
+  "unclassified_life_stage_labels": [
+    "チアユ",
+    "稚アユ",
+    "稚鮎",
+    "稚鮎釣り",
+    "小鮎"
+  ],
+  "review_notes": [
+    "Phytoplankton belongs to the plankton-feeding candidate here; it is not assigned to the attached-algae/macrophyte herbivore candidate.",
+    "Cultivated herabuna is not rejected solely because unverified hybrids might exist. Official local name and typical profile can support a candidate while fish identity remains source-declared.",
+    "Source party-catch scope, whether the whole trip was reported and shared/overlapping reports require evidence before independent-session quotas.",
+    "Missing weather, oxygen, depth or precise coordinates does not erase report-level catch observations.",
+    "Voluntary positive publication selection limits binary success calibration; it does not erase conditional count/size descriptions."
+  ]
+}

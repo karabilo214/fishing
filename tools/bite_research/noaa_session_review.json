@@ -1,0 +1,59 @@
+{
+  "format": "fishtactix.noaa-session-preparation-review/v1",
+  "reviewed_on": "2026-11-30",
+  "source_id": "noaa_mrip2024",
+  "cohort": "Existing NOAA MRIP public-use 2024 cohort; regrouping species records does not add new observations.",
+  "archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+  "references": [
+    {
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/MRIP-Read-Me.pdf",
+      "local_path": "readme.pdf",
+      "sha256": "1c724309c2cd2e7a49c79dd610f6e1c11bd1ae07ad0ceb79aeddae8ae1971bfb",
+      "reviewed_content": "TRIP describes one angler-trip interview; CATCH one species per interview. MONTH=99 represents appended effort without an observed APAIS interview."
+    },
+    {
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/MRIP_Survey_Variables_CAL2026.xls",
+      "local_path": "variables.xls",
+      "sha256": "e7798d12a950969faeb17ca297474c6bb3cec7eae0b9ef815c50858d87ce8f99",
+      "sheet": "TRIP_CAL2026",
+      "fields": [
+        "CELLTYPE",
+        "ADD_HRS",
+        "HRSF",
+        "CATCH",
+        "CNTRBTRS",
+        "SEP_FISH",
+        "MODE_FX",
+        "PRT_CODE",
+        "LEADER"
+      ],
+      "reviewed_content": "CELLTYPE describes completion within an estimation cell. ADD_HRS is anticipated additional shore fishing, HRSF actual respondent hours rounded to half-hour; PRT_CODE links first member of a party, LEADER links group-catch holder."
+    },
+    {
+      "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/access-point-angler-intercept-survey-glance",
+      "reviewed_content": "Access-point interviews occur as anglers complete trips at public sites; fishing mode, catch and area are collected. This supports completed private/rental and charter boat access interviews, including zero-catch records without a populated catch estimation cell."
+    },
+    {
+      "url": "https://www.fisheries.noaa.gov/s3/2025-03/MRIP-Data-User-Handbook_March_2025_update.pdf.pdf",
+      "reviewed_content": "Incomplete shore interviews use anticipated additional hours to expand catches; grouped catch adjusts Type A counts. Preserve unadjusted and adjusted counts separately. Fishing-party identifiers allow within-party clustering."
+    },
+    {
+      "url": "https://www.st.nmfs.noaa.gov/Assets/recreational/pdf/2014-2015%20APAIS%20SOW.pdf",
+      "reviewed_content": "Preferred boat protocol separates each angler catch; when unavailable, grouped available catch is recorded. Private/rental and charter access interviews concern completed trips; incomplete shore interviewing has separate conditions."
+    }
+  ],
+  "rules": {
+    "identity": "One unit per observed interview across all species. MONTH=99 is excluded; duplicate interview or interview/species keys fail. Unit hash matches the existing collect.noaa_records trip hash.",
+    "completion": "Positive ADD_HRS always prevents complete status. CELLTYPE=1 establishes complete source cell. Shore modes 1/2/3 with CELLTYPE blank or mixed and ADD_HRS=0 use no-more-hours evidence. Private/rental MODE_FX=7 and charter MODE_FX=5 with blank CELLTYPE use access-point completion protocol if no positive additional hours; headboat MODE_FX=4 receives no such fallback because onboard observation can occur.",
+    "individual_allocation": "Require CATCH 1/2, SEP_FISH 1/8 and CNTRBTRS 1/88; 88 is a sentinel, never a count of anglers. CATCH=3 or nonseparable grouped catch remains separate and cannot produce individual totals.",
+    "counts": "Unadjusted CLAIM_UNADJ + HARVEST_UNADJ + RELEASE_UNADJ is the observed catch numerator only when complete and individual allocation is established. Adjusted TOT_CAT and WP_CATCH remain separate. Missing records and invalid/missing unadjusted components are unknown, not zero.",
+    "effort": "Respondent HRSF is used once, without party multiplication or adding expected ADD_HRS. Zero/missing/nonfinite hours block only rate readiness. Missing interview day or environmental covariates does not erase catch/exposure observations.",
+    "rate_ready": "Completed observed hook-and-line individual interview, positive finite respondent hours, and a fully known nonnegative integer unadjusted catch numerator. No feeding-group inference or training is performed.",
+    "independence": "PRT_CODE and LEADER are exported only as hashes compatible with interview-unit hashes. Party members remain separate observed angler trips but share a clustering key; raw interview counts are not counts of statistically independent boat trips. Repeat anglers across trips cannot be identified.",
+    "geography": "Hawaii and US Pacific territories use Oceania; known continental US and Caribbean FIPS use North America. State and intercept site are not a fishing-position fix; waterbody remains unresolved.",
+    "privacy": "Whitelist target species, catch, exposure, source method/allocation, coarse geography and hashed design/party links. No raw interviewer/angler identifiers, home ZIP, demographics or coordinates are exported.",
+    "taxonomy": "Only explicit PRIM1/PRIM2 codes and aligned source common-name labels are exposed. Scientific names and feeding profiles require a separate source review and archive hash guard."
+  },
+  "audit_path": "research-data/noaa-20261130/session-audit.json",
+  "quota_assignment": "Loader adds no feeding-group quota itself; apply reviewed target mappings and evaluate party clustering and geography separately."
+}

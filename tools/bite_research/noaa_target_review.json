@@ -1,0 +1,32 @@
+{
+  "version": "0.1.0",
+  "reviewed_on": "2026-11-30",
+  "source_id": "noaa_mrip2024",
+  "source_archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+  "meaning": "Reviewed explicit target-code identities in the pinned 2024 archive; no inference from caught species, bait or generic family names. Feeding profiles describe typical angling-sized fish, not measured individual diets.",
+  "mappings": [
+    {
+      "source_code": "8835430101",
+      "expected_source_label": "SCUP",
+      "scientific_name": "Stenotomus chrysops",
+      "identity_source": "https://www.fisheries.noaa.gov/species/scup",
+      "feeding_source": "https://www.fisheries.noaa.gov/species/scup",
+      "review_status": "reviewed_typical_profile"
+    },
+    {
+      "source_code": "8839010101",
+      "expected_source_label": "TAUTOG",
+      "scientific_name": "Tautoga onitis",
+      "identity_source": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/tautog.php",
+      "feeding_source": "https://asmfc.org/wp-content/uploads/2025/01/TautogAmendment1_Oct2017.pdf",
+      "review_status": "reviewed_typical_profile"
+    }
+  ],
+  "not_force_assigned": [
+    {
+      "source_label": "ATLANTIC MACKEREL",
+      "reason": "Plankton dominates some contexts, but fish, shrimp and squid also occur; investigate seasonal and regional diet instead of assigning universal exclusive plankton feeding.",
+      "primary_source": "https://www.fisheries.noaa.gov/species/atlantic-mackerel"
+    }
+  ]
+}

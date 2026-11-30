@@ -109,6 +109,37 @@ class CorpusMergeTests(unittest.TestCase):
         self.assertEqual(group["Eurasia:derived_day_units"], 1)
         self.assertEqual(group["eurasia_remaining"], 3000)
 
+    def test_shared_party_interviews_count_once_for_independent_session_quota(self):
+        profiles = {
+            "profiles": [
+                {
+                    "scientific_name": "Stenotomus chrysops",
+                    "group": "benthic_invertebrate_feeders",
+                    "status": "reviewed_typical_profile",
+                }
+            ]
+        }
+        rows = [
+            corpus.unit(
+                "noaa_mrip2024",
+                key,
+                "angling_session",
+                "North America",
+                "US:unresolved",
+                target_taxa=["Stenotomus chrysops"],
+                rate_ready=True,
+                context={"party_cluster_hash": cluster},
+            )
+            for key, cluster in [("one", "party"), ("two", "party"), ("unknown", None)]
+        ]
+        group = corpus.summarise(rows, profiles, ["benthic_invertebrate_feeders"])["groups"][
+            "benthic_invertebrate_feeders"
+        ]
+        self.assertEqual(group["North America:rate_ready_units"], 3)
+        self.assertEqual(group["North America:quota_session_units"], 1)
+        self.assertEqual(group["North America:independence_unresolved_units"], 1)
+        self.assertEqual(group["eurasia_remaining"], 3000)
+
     def test_unknown_time_or_coordinate_cannot_supply_hourly_or_point_depth(self):
         row = corpus.unit(
             "one", "trip", "angling_session", "Eurasia", "anonymous", local_date="2022-06-01"
