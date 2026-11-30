@@ -46,6 +46,7 @@ from .japan_scope_batch3 import review_batch as review_japan_scope_batch3
 from .japan_scope_batch4 import REVIEW as JAPAN_SCOPE_BATCH4_REVIEW
 from .japan_scope_batch4 import review_batch as review_japan_scope_batch4
 from .japan_waterbody_anchors import validate as validate_japan_anchors
+from .kishinami_collector import load_candidate_cache
 from .kishinami_targets import load_batch as load_kishinami_targets
 from .lure_trials import load_batch as load_lure_trials
 from .marukyu_competitions import load_batch as load_marukyu_pilot
@@ -175,6 +176,62 @@ def xlsx_table(path, sheet="sheet1"):
 
 def csv_file(path):
     return session_corpus.csv_rows(path.read_bytes())
+
+
+def kishinami_candidate_units(root, seed_root, seed_records, snapshot_path=None):
+    """Verify pinned candidate evidence before adding only previously unseen reports."""
+    kishinami_candidate_path = snapshot_path or HERE / "kishinami_candidate_snapshot_20261130.json"
+    kishinami_snapshot = json.loads(kishinami_candidate_path.read_text())
+    candidate_bytes = (root / "candidate-cards.json").read_bytes()
+    if (
+        hashlib.sha256(candidate_bytes).hexdigest()
+        != kishinami_snapshot["private_outputs"]["candidate_cards_sha256"]
+    ):
+        raise ValueError("Kishinami candidate snapshot changed")
+    candidate_cards, kishinami_candidate_audit, candidate_assets = load_candidate_cache(
+        root, seed_root=seed_root
+    )
+    if candidate_cards != json.loads(candidate_bytes):
+        raise ValueError("Kishinami recomputed candidates differ from pinned view")
+    if canonical(sorted(candidate_assets, key=lambda a: a["path"])) != canonical(
+        sorted(kishinami_snapshot["source_assets"], key=lambda a: a["path"])
+    ):
+        raise ValueError("Kishinami cached assets differ from pinned inventory")
+    seed_ids = {row["unit_key"] for row in seed_records}
+    records = []
+    kishinami_added = 0
+    for card in candidate_cards:
+        if card["report_id"] in seed_ids:
+            continue
+        records.append(
+            unit(
+                "kishinami_target_reports",
+                card["report_id"],
+                "angling_report",
+                "Eurasia",
+                "JP:kishinami:unresolved:" + card["report_id"],
+                country="JP",
+                local_date=None
+                if card["source_calendar_weekday_conflict"]
+                else card["fishing_date"],
+                outcomes={"unreviewed_quantity_components": card["quantity_components"]},
+                flags=[
+                    "source_licence_unresolved",
+                    "candidate_personal_scope_unreviewed",
+                    "reported_clock_not_active_effort",
+                ]
+                + (
+                    ["source_calendar_weekday_conflict"]
+                    if card["source_calendar_weekday_conflict"]
+                    else []
+                ),
+                context={"candidate_preparation": card},
+            )
+        )
+        kishinami_added += 1
+    kishinami_candidate_audit["new_report_units"] = kishinami_added
+    kishinami_candidate_audit["preserved_reviewed_seed_reports"] = len(seed_ids)
+    return records, kishinami_candidate_audit, candidate_assets
 
 
 def existing_units(root):
@@ -1165,6 +1222,21 @@ def main(argv=None):
     inventory += [
         {**asset, "root": str(kishinami_root.relative_to(args.data))} for asset in kishinami_assets
     ]
+    kishinami_candidate_root = args.data / "kishinami-expansion-20261130"
+    kishinami_candidate_path = HERE / "kishinami_candidate_snapshot_20261130.json"
+    candidate_records, kishinami_candidate_audit, candidate_assets = kishinami_candidate_units(
+        kishinami_candidate_root, kishinami_root, kishinami_records, kishinami_candidate_path
+    )
+    records += candidate_records
+    inventory += [
+        {
+            **asset,
+            "source": "kishinami_target_reports",
+            "license": "unresolved_research_quarantine_no_product_export",
+            "root": str(kishinami_candidate_root.relative_to(args.data)),
+        }
+        for asset in candidate_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -1239,6 +1311,10 @@ def main(argv=None):
             "marukyu_pilot": marukyu_audit,
             "ru_ua_target_reports": targets_audit,
             "kishinami_target_reports": kishinami_audit,
+            "kishinami_candidates": kishinami_candidate_audit,
+            "kishinami_candidate_snapshot_sha256": hashlib.sha256(
+                kishinami_candidate_path.read_bytes()
+            ).hexdigest(),
             "ukraine_additional_review_sha256": hashlib.sha256(
                 (HERE / "ukraine_facts_batch2.json").read_bytes()
             ).hexdigest(),

@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "purpose": "Independent real recreational mixed/herb/plank session search; no model calls for source search. Commercial Peskas remains a quarantined audit, not quota progress.",
+  "downloaded_asset_bytes": 5263141,
+  "bounded_pilot_budget_bytes": 10000000,
+  "assets": [
+    {
+      "path": "kobo_trips.rda",
+      "url": "https://raw.githubusercontent.com/WorldFishCenter/timor.nutrients/v1.4/data/kobo_trips.rda",
+      "bytes": 1550086,
+      "sha256": "bb68204178f74a3a6539fc78bf45ab218e7b98ff7f650793cbe9817aea1a1f22",
+      "git_blob_sha1": "7f2b78449d445d9d4c44b4372ff32301663a38b0"
+    },
+    {
+      "path": "catch_data.rda",
+      "url": "https://raw.githubusercontent.com/WorldFishCenter/timor.nutrients/v1.4/data/catch_data.rda",
+      "bytes": 3619462,
+      "sha256": "553c854725192b3196fd09cc9b1dd31348ac61b8edcf3bc913ba52403149640c",
+      "git_blob_sha1": "fa3d936703617df38eec941ecab92adf0403bfbb"
+    },
+    {
+      "path": "catch_groups.rda",
+      "url": "https://raw.githubusercontent.com/WorldFishCenter/timor.nutrients/v1.4/data/catch_groups.rda",
+      "bytes": 1062,
+      "sha256": "09a1650684c7d20344dd2818b418a8b0c3011b018386e281c42eeec7d739ec68",
+      "git_blob_sha1": "ce614b46fa6b755828dda8ff5751a51cd61e9a35"
+    },
+    {
+      "path": "timor-LICENSE.md",
+      "url": "https://raw.githubusercontent.com/WorldFishCenter/timor.nutrients/0fb407ef6b674753eb4a2f3cc8347d7e1b1c1ccc/LICENSE.md",
+      "bytes": 18651,
+      "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111"
+    },
+    {
+      "path": "timor-get-data.R",
+      "url": "https://raw.githubusercontent.com/WorldFishCenter/timor.nutrients/0fb407ef6b674753eb4a2f3cc8347d7e1b1c1ccc/data-raw/get-data.R",
+      "bytes": 8209,
+      "sha256": "97ded78d0528ff6bad09ce02abb163f257fe30216214645bdafb17978c5387ae"
+    },
+    {
+      "path": "timor-processing.R",
+      "url": "https://raw.githubusercontent.com/WorldFishCenter/timor.nutrients/0fb407ef6b674753eb4a2f3cc8347d7e1b1c1ccc/R/processing.R",
+      "bytes": 9451,
+      "sha256": "bf1f1b06e6e5212f37055e2c014c18ddeae03372de7d3b478f1313915ac8c9fa"
+    },
+    {
+      "path": "harlan-case.qmd",
+      "url": "https://raw.githubusercontent.com/chrischizinski/modern-creel-surveys/main/chapters/18-case-study-harlan-reservoir.qmd",
+      "bytes": 40831,
+      "sha256": "c6a36d404bd9d5dc5c3c3c286ad6fb5a92823bc1e8990cd5c608480c063735ef"
+    },
+    {
+      "path": "harlan-data-notes.qmd",
+      "url": "https://raw.githubusercontent.com/chrischizinski/modern-creel-surveys/main/appendices/02-data-notes.qmd",
+      "bytes": 734,
+      "sha256": "b40fdc31e5626ffd633c7d3bd0ddc44045d5585a49bfae935c7bd851ed2ca1a2"
+    },
+    {
+      "path": "harlan-README.md",
+      "url": "https://raw.githubusercontent.com/chrischizinski/modern-creel-surveys/main/README.md",
+      "bytes": 2475,
+      "sha256": "0d90917666fbfba2732d6acd2e57bafd5c5b6daa27f2d73154f46d3316722ff9"
+    },
+    {
+      "path": "winnipeg-winter2022-access-response.html",
+      "url": "https://mwf.mb.ca/wp-content/uploads/2023/05/2022-Lake-Wpg-Creel-Survey-Report.pdf",
+      "bytes": 12180,
+      "sha256": "4b4f76b933cefa48ab1749c36279cba0a0b828c6e1620608b12f0688b4109804",
+      "status": "non_pdf_html_response_no_access_bypass"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "peskas_timor_nutrients_v14",
+      "status": "quarantined_commercial_positive_landings_only_no_corpus_integration",
+      "country": "TL",
+      "region": "Southeast Asia / Timor-Leste",
+      "publication": "https://www.nature.com/articles/s43016-026-01313-4",
+      "dataset_doi": "10.5281/zenodo.17541325",
+      "source_repository": "https://github.com/WorldFishCenter/timor.nutrients",
+      "tag": "v1.4",
+      "commit": "0fb407ef6b674753eb4a2f3cc8347d7e1b1c1ccc",
+      "license": "CC-BY-4.0",
+      "license_evidence": [
+        "Zenodo API metadata explicitlycc-by-4.0",
+        "Pinned repository LICENSE.md Attribution4.0International"
+      ],
+      "attribution": "WorldFishCenter, timor.nutrients v1.4; Longobardi et al., Fishery nutrient profiles provide practical guidance for nutrition-sensitive small-scale fisheries management in Timor-Leste (2026), DOI10.1038/s43016-026-01313-4. Dataset DOI10.5281/zenodo.17541325.",
+      "unit_review": {
+        "actual_download": "31706 unique landing records in published kobo_trips.rda; catch_data has31706 outer landing rows with nested catch frames. Nested fish/length rows were not treated as extra trips.",
+        "selection": "Published processing selects2018–2023 and reporting regionsDili/Atauro, unnests catch and length-frequency records, filters nonmissing catch, then groups landing_id/period. Observed derived weights are allpositive.",
+        "publication_total_not_download_count": 77438,
+        "retained_response": "Source-derived weight, not fish count. Separate nutritional variables are not used.",
+        "weight_unit_review": "Processing code divides nutrient kg by weight to obtain perkg-catch values. Exact derivation/measurement basis of distributed weight is not independently reproduced; source generation code uses catch while distributed frame has weight.",
+        "effort_review": "Source trip_duration is retained, not promoted to active rod-hours or multiplied by n_fishers. Dataset-specific unit and derived numerator provenance remain under review.",
+        "gear_and_intention": "3451 handline records, mostly Deep habitat; remaining gears include nets, longline, speargun, traps and collection. Small-scale subsistence/commercial context, not recreational angling.",
+        "targets": "No intended target taxa field in flat cohort. Catch groups are not converted into target species or feeding groups.",
+        "independence": "Unique landing IDs establish distinct source reports, not independent people or verified absence of repeated fishing parties.",
+        "zeros": "No zero-derived-weight records. No confirmed complete zero-trip reporting frame; cannot fit an unconditional success/failure index from this positive subset.",
+        "raw_scope": "Commercial source is not expanded further; the64MB full Zenodo ZIP and vessel tracks were not downloaded."
+      },
+      "audit": {
+        "source_landing_records": 31706,
+        "unique_landing_identifiers": 31706,
+        "nested_catch_outer_rows": 31706,
+        "catch_group_labels": 56,
+        "gear_counts": {
+          "gill net": 20372,
+          "long line": 3895,
+          "hand line": 3451,
+          "spear gun": 2547,
+          "seine net": 1131,
+          "manual collection": 251,
+          "beach seine": 47,
+          "cast net": 8,
+          "trap": 4
+        },
+        "handline_habitats": {
+          "Deep": 3262,
+          "Reef": 119,
+          "Seagrass": 35,
+          "Beach": 23,
+          "Mangrove": 6,
+          "FAD": 6
+        },
+        "handline_positive_reported_duration": 3443,
+        "handline_positive_source_fisher_count": 3447,
+        "handline_fisher_counts": {
+          "1": 2548,
+          "2": 492,
+          "3": 333,
+          "4": 51,
+          "5": 8,
+          "6": 6,
+          "0": 4,
+          "11": 3,
+          "8": 2,
+          "7": 2,
+          "12": 1,
+          "9": 1
+        },
+        "weight_null": 0,
+        "weight_zero": 0,
+        "weight_negative": 0,
+        "weight_min": 0.007945323870937437,
+        "weight_max": 558.3171885639737,
+        "reported_duration_min": 1,
+        "reported_duration_max": 96,
+        "landing_r_date_min": 17540,
+        "landing_r_date_max": 19721,
+        "source_date_semantics": "R Date landing days since1970, not trip start",
+        "target_fields_present": false,
+        "verified_zero_frame": false,
+        "quota_added": 0,
+        "corpus_records_added": 0
+      },
+      "screening_cli": "python -m tools.bite_research.peskas_nutrition_trips --root research-data/independent-diary-worldwide-20261130",
+      "integration_allowed": false,
+      "quota_added": 0
+    },
+    {
+      "candidate_id": "harlan_teaching_case",
+      "status": "excluded_as_real_field_sessions_pending_primary_provenance",
+      "source_url": "https://modern-creel-surveys.netlify.app/chapters/18-case-study-harlan-reservoir",
+      "repository": "https://github.com/chrischizinski/modern-creel-surveys",
+      "evidence": [
+        "Author sourceQMD explicitlyprints Data seed2022(set in data/harlan_*.rds generation).",
+        "Data Notes advocates small synthetic examples where possible.",
+        "Published tables are structured as interviews but actual field-data provenance is not established by these teaching pages."
+      ],
+      "license": "CC-BY-4.0 per repositoryREADME",
+      "action": "Do not import example RDS files as real trips or quota. No binary example data downloaded.",
+      "quota_added": 0
+    },
+    {
+      "candidate_id": "imbert2025_carp_roach_bait_questionnaires",
+      "status": "on_request_no_original_trip_rows_obtained",
+      "publication_doi": "10.1111/fme.12802",
+      "source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/fme.12802",
+      "country": "FR",
+      "evidence": "Primary author PDF/search-indexed data statement says data available from corresponding author upon reasonable request. Questionnaires concern bait inputs; no downloaded session catch/effort file.",
+      "access": "Direct publisher HTML retrieval returned403; no retries/bypass or external contacts.",
+      "quota_added": 0
+    },
+    {
+      "candidate_id": "american_samoa_shore_creel",
+      "status": "confidential_no_public_microdata_distribution",
+      "source_url": "https://www.fisheries.noaa.gov/inport/item/5614",
+      "country_region": "American Samoa / Oceania",
+      "evidence": "Primary NOAA catalogue: No Distributions available; PIFSC nondisclosure statement and data-owner approval required.",
+      "gear_target_review": "Potential reef-fish relevance does not establish rod natural-bite observations; unavailable raw data were not inferred.",
+      "quota_added": 0
+    },
+    {
+      "candidate_id": "guam_shore_creel",
+      "status": "confidential_primary_catalogue_and_model_documentation_only",
+      "source_urls": [
+        "https://www.fisheries.noaa.gov/inport/item/5621",
+        "https://www.fisheries.noaa.gov/inport/item/25655"
+      ],
+      "country_region": "Guam / Oceania",
+      "evidence": "Official Guam model metadata states creel fisheries data require a written confidentiality agreement. No public raw rows obtained.",
+      "quota_added": 0
+    },
+    {
+      "candidate_id": "lake_winnipeg_winter2022",
+      "status": "primary_report_indexed_local_download_is_html_not_raw_data",
+      "source_url": "https://mwf.mb.ca/wp-content/uploads/2023/05/2022-Lake-Wpg-Creel-Survey-Report.pdf",
+      "country": "CA",
+      "region": "North America",
+      "evidence": "Official federation21-page report is web-indexed with a RAW DATA section and8683 participating vehicles. Actual direct download returned HTML rather than PDF. No original interview table obtained or count claimed.",
+      "protocol_note": "Report distinguishes departing completed interviews from arriving anglers given return cards. Headline participants do not constitute downloaded completed sessions.",
+      "access": "No JavaScript challenge solving, retries, mirror or access-control bypass.",
+      "quota_added": 0
+    }
+  ],
+  "next_priority": "Recreational coarse/whitefish sessions with original downloadable rows, effort and gear; do not add commercial biomass records just to grow counts. Root Dutch GBIF1994–2024 screening not repeated.",
+  "new_qualified_recreational_sessions": 0,
+  "external_contacts": false,
+  "no_model_calls_for_source_audit": true
+}

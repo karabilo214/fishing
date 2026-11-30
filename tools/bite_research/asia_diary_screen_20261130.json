@@ -1,0 +1,35 @@
+{
+  "reviewed_on": "2026-11-30",
+  "purpose": "Screen additional Eurasian herbivore diaries without bulk acquisition or copying author prose.",
+  "independent_quota_added": 0,
+  "bulk_download_performed": false,
+  "candidates": [
+    {
+      "source_id": "haodiaoyu_legacy_reports",
+      "discovery_url": "https://www.haodiaoyu.com/category/yuhuo?page=206",
+      "current_page_result": "Live page shows generic current techniques/navigation, not the archived fishing reports present in search snippets. Search snippets are not verified cached observations.",
+      "agreement_url": "https://www.haodiaoyu.com/agreement",
+      "agreement_section": "VI, intellectual property and content authorization, second item",
+      "observed_terms": "Bulk scraping or mirroring compiled platform data requires written permission; no such permission recorded for this source.",
+      "status": "no_bulk_collection",
+      "product_export_allowed": false
+    },
+    {
+      "source_id": "diaoyur_firsthand_reports",
+      "example_urls": [
+        "https://www.diaoyur.com/a/2020/54137.html",
+        "https://m.diaoyur.com/a/2015/10857.html"
+      ],
+      "observed_features": [
+        "Narrative catch reports with clocks, weather, species labels and fish fate",
+        "Current outing mixed with older catches and future plans",
+        "Structured timestamp can be report submission time, not the start of fishing",
+        "Chinese fish labels and mass units require explicit taxonomic/unit review",
+        "Landing a fish, losing a fish and a stage with no bites differ"
+      ],
+      "rights_status": "Copyright reserved; relation to current Haodiaoyu terms and source authority unresolved. No licence for product use.",
+      "status": "bounded_page_screen_only_no_corpus_import",
+      "product_export_allowed": false
+    }
+  ]
+}
