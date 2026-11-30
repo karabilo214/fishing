@@ -9,4 +9,5 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('throttle:waterbodies')->group(function (): void {
     Route::get('waterbodies/nearby', [WaterbodyController::class, 'nearby']);
     Route::get('waterbodies/{waterbody}', [WaterbodyController::class, 'show']);
+    Route::get('waterbodies/{waterbody}/depths', [WaterbodyController::class, 'depths']);
 });

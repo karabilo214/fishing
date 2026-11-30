@@ -1245,6 +1245,66 @@
                 }
             }
         },
+        "/waterbodies/{waterbody}/depths": {
+            "get": {
+                "operationId": "waterbody.depths",
+                "description": "Mode A carries measured depth zones; B and C never carry zones, so no depth is\ninvented where nothing was measured (AC-003).",
+                "summary": "Depths of a waterbody with the display mode (A/B/C) and data provenance",
+                "tags": [
+                    "Waterbody"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`WaterbodyDepthsResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/WaterbodyDepthsResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/weather/forecast": {
             "get": {
                 "operationId": "weather.forecast",
@@ -2360,6 +2420,189 @@
                     "code"
                 ],
                 "title": "VerifyEmailRequest"
+            },
+            "WaterbodyDepthsResource": {
+                "type": "object",
+                "properties": {
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "mode": {
+                        "type": "string",
+                        "description": "A: measured detailed bathymetry; B: overall reported depth only; C: no measured depths.",
+                        "enum": [
+                            "A",
+                            "B",
+                            "C"
+                        ]
+                    },
+                    "not_for_navigation": {
+                        "type": "boolean",
+                        "description": "Depth data are never certified for navigation."
+                    },
+                    "mean_depth": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Overall average depth; \"modelled\" is a geostatistical estimate, not a survey.",
+                        "properties": {
+                            "value_m": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "status": {
+                                "type": "string"
+                            },
+                            "source": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "value_m",
+                            "status",
+                            "source"
+                        ]
+                    },
+                    "deepest_zone": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Deepest measured class as a range; the exact maximum is not known from classes.",
+                        "properties": {
+                            "min_m": {
+                                "type": "number"
+                            },
+                            "max_m": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "min_m",
+                            "max_m"
+                        ]
+                    },
+                    "datasets": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "provider": {
+                                    "type": "string"
+                                },
+                                "title": {
+                                    "type": "string"
+                                },
+                                "licence": {
+                                    "type": "string"
+                                },
+                                "attribution": {
+                                    "type": "string"
+                                },
+                                "data_date": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "scale": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "quality": {
+                                    "type": "string"
+                                },
+                                "vertical_reference": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "id",
+                                "provider",
+                                "title",
+                                "licence",
+                                "attribution",
+                                "data_date",
+                                "scale",
+                                "quality",
+                                "vertical_reference"
+                            ]
+                        }
+                    },
+                    "zones": {
+                        "type": "object",
+                        "description": "Measured depth classes dissolved per class (GeoJSON); empty unless mode A.",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "FeatureCollection"
+                            },
+                            "features": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "type": {
+                                            "type": "string",
+                                            "const": "Feature"
+                                        },
+                                        "geometry": {
+                                            "type": "object",
+                                            "description": "GeoJSON MultiPolygon",
+                                            "additionalProperties": {}
+                                        },
+                                        "properties": {
+                                            "type": "object",
+                                            "properties": {
+                                                "depth_min_m": {
+                                                    "type": "number"
+                                                },
+                                                "depth_max_m": {
+                                                    "type": "number"
+                                                },
+                                                "dataset": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "depth_min_m",
+                                                "depth_max_m",
+                                                "dataset"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "type",
+                                        "geometry",
+                                        "properties"
+                                    ]
+                                }
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "features"
+                        ]
+                    }
+                },
+                "required": [
+                    "waterbody_id",
+                    "mode",
+                    "not_for_navigation",
+                    "mean_depth",
+                    "deepest_zone",
+                    "datasets",
+                    "zones"
+                ],
+                "title": "WaterbodyDepthsResource"
             },
             "WaterbodyResource": {
                 "type": "object",

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Waterbody;
 
+use App\Modules\Waterbody\Infrastructure\Console\ImportBathymetryCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodiesCommand;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -18,7 +19,7 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
 
         RateLimiter::for('waterbodies', static fn(Request $request): Limit => Limit::perMinute(60)->by('waterbodies:' . $request->ip()));
         if ($this->app->runningInConsole()) {
-            $this->commands([ImportWaterbodiesCommand::class]);
+            $this->commands([ImportWaterbodiesCommand::class, ImportBathymetryCommand::class]);
         }
     }
 }

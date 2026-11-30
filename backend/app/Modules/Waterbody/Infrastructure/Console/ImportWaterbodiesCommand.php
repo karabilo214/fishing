@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Modules\Waterbody\Infrastructure\Console;
 
 use App\Modules\Waterbody\Application\WaterbodyImporter;
-use Generator;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
 
@@ -30,7 +29,7 @@ final class ImportWaterbodiesCommand extends Command
             return self::FAILURE;
         }
         try {
-            $result = $importer->import($this->lines($path));
+            $result = $importer->import(NdjsonLines::read($path));
         } catch (InvalidArgumentException $error) {
             $this->components->error($error->getMessage());
 
@@ -39,22 +38,5 @@ final class ImportWaterbodiesCommand extends Command
         $this->components->info("Imported {$result['imported']} waterbodies.");
 
         return self::SUCCESS;
-    }
-
-    /** @return Generator<int, string> */
-    private function lines(string $path): Generator
-    {
-        $handle = str_ends_with($path, '.gz') ? gzopen($path, 'rb') : fopen($path, 'rb');
-        if ($handle === false) {
-            throw new InvalidArgumentException('File could not be opened.');
-        }
-        try {
-            $number = 0;
-            while (($line = str_ends_with($path, '.gz') ? gzgets($handle) : fgets($handle)) !== false) {
-                yield $number++ => $line;
-            }
-        } finally {
-            str_ends_with($path, '.gz') ? gzclose($handle) : fclose($handle);
-        }
     }
 }

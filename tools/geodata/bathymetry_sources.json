@@ -16,7 +16,7 @@
       "archive_sha256": "cc6207a8fd611f645cbb23da0e7b3bc91aa45f0c52117dcb9bcc14442aa930aa",
       "crs": "EPSG:3067 (ETRS-TM35FIN)",
       "content": "63 776 polygons for 1 866 lakes; depth class ranges in metres (e.g. 0-1,5 ... 45-50), islands marked 'Saari', lake id JarviTunnu and lake name",
-      "status": "downloaded"
+      "status": "imported_locally"
     },
     {
       "id": "syke-depth-contours",

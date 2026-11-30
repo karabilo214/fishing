@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Modules\Waterbody\Application;
 
+use App\Modules\Waterbody\Domain\DepthMode;
 use Illuminate\Database\ConnectionInterface;
 use stdClass;
+use UnexpectedValueException;
 
 /** Read side for waterbody search. Distances are geodesic metres to the shoreline. */
 final readonly class WaterbodyQueries
@@ -49,5 +51,80 @@ final readonly class WaterbodyQueries
         );
 
         return $row instanceof stdClass ? WaterbodyView::fromRow($row) : null;
+    }
+
+    /** Measured depth layers (mode A) or the overall depth with its status; null if unknown id. */
+    public function depths(string $id): ?WaterbodyDepths
+    {
+        $waterbody = $this->db->selectOne('SELECT id, source, depth_avg_m, depth_avg_status FROM waterbodies WHERE id = ?', [$id]);
+        if (! $waterbody instanceof stdClass) {
+            return null;
+        }
+        $zones = [];
+        $datasetIds = [];
+        foreach ($this->db->select(
+            // Layers are simplified at import; five decimals are about one metre.
+            'SELECT dataset_id, depth_min_m, depth_max_m, ST_AsGeoJSON(geom, 5) AS geometry
+             FROM waterbody_depth_layers WHERE waterbody_id = ? ORDER BY depth_min_m, dataset_id',
+            [$id],
+        ) as $row) {
+            if (! $row instanceof stdClass || ! is_string($row->geometry) || ! is_string($row->dataset_id)) {
+                throw new UnexpectedValueException('Depth layer row expected.');
+            }
+            /** @var array<string, mixed> $geometry */
+            $geometry = json_decode($row->geometry, true, 512, JSON_THROW_ON_ERROR);
+            $zones[] = [
+                'dataset' => $row->dataset_id,
+                'depth_min_m' => self::number($row->depth_min_m),
+                'depth_max_m' => self::number($row->depth_max_m),
+                'geometry' => $geometry,
+            ];
+            $datasetIds[$row->dataset_id] = true;
+        }
+        $datasets = [];
+        if ($datasetIds !== []) {
+            $placeholders = implode(',', array_fill(0, count($datasetIds), '?'));
+            foreach ($this->db->select(
+                "SELECT id, provider, title, licence, attribution, to_char(data_date, 'YYYY-MM-DD') AS data_date, scale, quality,
+                    vertical_reference FROM bathymetry_datasets WHERE id IN ({$placeholders}) ORDER BY id",
+                array_keys($datasetIds),
+            ) as $row) {
+                if (! $row instanceof stdClass) {
+                    continue;
+                }
+                $datasets[] = [
+                    'id' => self::text($row->id),
+                    'provider' => self::text($row->provider),
+                    'title' => self::text($row->title),
+                    'licence' => self::text($row->licence),
+                    'attribution' => self::text($row->attribution),
+                    'data_date' => is_string($row->data_date) ? $row->data_date : null,
+                    'scale' => is_string($row->scale) ? $row->scale : null,
+                    'quality' => self::text($row->quality),
+                    'vertical_reference' => self::text($row->vertical_reference),
+                ];
+            }
+        }
+        $status = is_string($waterbody->depth_avg_status) ? $waterbody->depth_avg_status : null;
+
+        return new WaterbodyDepths(
+            self::text($waterbody->id),
+            DepthMode::determine($zones !== [], $status),
+            is_numeric($waterbody->depth_avg_m) ? (float) $waterbody->depth_avg_m : null,
+            $status,
+            self::text($waterbody->source),
+            $datasets,
+            $zones,
+        );
+    }
+
+    private static function text(mixed $value): string
+    {
+        return is_string($value) ? $value : throw new UnexpectedValueException('Text column expected.');
+    }
+
+    private static function number(mixed $value): float
+    {
+        return is_numeric($value) ? (float) $value : throw new UnexpectedValueException('Numeric column expected.');
     }
 }

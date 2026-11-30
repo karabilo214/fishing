@@ -6,6 +6,7 @@ namespace App\Modules\Waterbody\Http\Controllers;
 
 use App\Modules\Waterbody\Application\WaterbodyQueries;
 use App\Modules\Waterbody\Http\Requests\NearbyRequest;
+use App\Modules\Waterbody\Http\Resources\WaterbodyDepthsResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyResource;
 use App\Shared\Exceptions\ApiException;
 use App\Shared\Exceptions\ErrorCode;
@@ -43,5 +44,21 @@ final readonly class WaterbodyController
         }
 
         return new WaterbodyResource($row);
+    }
+
+    /**
+     * Depths of a waterbody with the display mode (A/B/C) and data provenance.
+     *
+     * Mode A carries measured depth zones; B and C never carry zones, so no depth is
+     * invented where nothing was measured (AC-003).
+     */
+    public function depths(string $waterbody): WaterbodyDepthsResource
+    {
+        $depths = Str::isUuid($waterbody) ? $this->queries->depths($waterbody) : null;
+        if ($depths === null) {
+            throw ApiException::of(ErrorCode::NotFound);
+        }
+
+        return new WaterbodyDepthsResource($depths);
     }
 }
