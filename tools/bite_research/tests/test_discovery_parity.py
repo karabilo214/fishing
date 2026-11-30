@@ -31,3 +31,31 @@ class DiscoveryParityTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+ASSESSMENTS = (
+    Path(__file__).resolve().parents[3] / "backend/tests/Fixtures/bite-index-assessments.json"
+)
+
+
+class ActivityAssessmentParityTest(unittest.TestCase):
+    def test_shared_server_fixtures(self):
+        from tools.bite_research.discovery.package import activity_assessment
+
+        fixture = json.loads(ASSESSMENTS.read_text())
+        for case in fixture["cases"]:
+            with self.subTest(case["name"]):
+                actual = activity_assessment(
+                    fixture["functions"], case["scientific_name"], case["facts"]
+                )
+                expected = case["expected"]
+                self.assertEqual(actual["status"], expected["status"])
+                for key in ("index", "rate_ratio", "completeness"):
+                    if expected[key] is None:
+                        self.assertIsNone(actual[key])
+                    else:
+                        self.assertAlmostEqual(actual[key], expected[key], 12)
+                self.assertEqual(
+                    [c["status"] for c in actual["contributions"]],
+                    [c["status"] for c in expected["contributions"]],
+                )

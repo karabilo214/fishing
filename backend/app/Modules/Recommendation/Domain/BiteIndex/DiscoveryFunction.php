@@ -19,6 +19,7 @@ final readonly class DiscoveryFunction
      * @param list<string> $countries
      * @param list<string> $methods
      * @param list<int> $months
+     * @param array<int, float> $typicalByMonth typical factor value per calendar month (μ_typ)
      */
     public function __construct(
         public string $id,
@@ -32,7 +33,14 @@ final readonly class DiscoveryFunction
         public array $countries,
         public array $methods,
         public array $months,
+        public float $typical,
+        public array $typicalByMonth,
     ) {
+        foreach ([$typical, ...array_values($typicalByMonth)] as $value) {
+            if (! is_finite($value) || $value < $factorRange->minimum || $value > $factorRange->maximum) {
+                throw new InvalidArgumentException('Typical factor value outside the validated domain.');
+            }
+        }
         if ($coefficientInterval->minimum > $coefficient || $coefficientInterval->maximum < $coefficient) {
             throw new InvalidArgumentException('Coefficient outside its confidence interval.');
         }
@@ -79,12 +87,7 @@ final readonly class DiscoveryFunction
         if ($outside !== []) {
             return new DiscoveryEvaluation($this->id, DiscoveryStatus::OutOfDomain, null, null, [], $outside);
         }
-        $x = (float) $value;
-        $z = match ($this->shape) {
-            DiscoveryShape::Linear => $x - $this->reference,
-            DiscoveryShape::Log => log($x) - $this->reference,
-            DiscoveryShape::Gaussian => ($x - $this->reference) ** 2,
-        };
+        $z = $this->transformed((float) $value);
         $bounds = [exp($this->coefficientInterval->minimum * $z), exp($this->coefficientInterval->maximum * $z)];
         sort($bounds);
         $multiplier = exp($this->coefficient * $z);
@@ -93,5 +96,34 @@ final readonly class DiscoveryFunction
         }
 
         return new DiscoveryEvaluation($this->id, DiscoveryStatus::Applicable, $multiplier, new NumericInterval($bounds[0], $bounds[1]), [], []);
+    }
+
+    public function typicalFor(int $month): float
+    {
+        return $this->typicalByMonth[$month] ?? $this->typical;
+    }
+
+    /**
+     * Log rate ratio to typical conditions of the month, with its coefficient bounds.
+     * Only valid for an applicable evaluation (known facts inside the domain).
+     *
+     * @return array{float, float, float} estimate, lower, upper
+     */
+    public function logRatioToTypical(float $value, int $month): array
+    {
+        $delta = $this->transformed($value) - $this->transformed($this->typicalFor($month));
+        $bounds = [$this->coefficientInterval->minimum * $delta, $this->coefficientInterval->maximum * $delta];
+        sort($bounds);
+
+        return [$this->coefficient * $delta, $bounds[0], $bounds[1]];
+    }
+
+    private function transformed(float $x): float
+    {
+        return match ($this->shape) {
+            DiscoveryShape::Linear => $x - $this->reference,
+            DiscoveryShape::Log => log($x) - $this->reference,
+            DiscoveryShape::Gaussian => ($x - $this->reference) ** 2,
+        };
     }
 }

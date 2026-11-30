@@ -1,0 +1,490 @@
+{
+ "functions": [
+  {
+   "id": "esox-lucius:x:linear",
+   "status": "confirmed",
+   "scientific_name": "Esox lucius",
+   "factor": {
+    "name": "water_temperature",
+    "unit": "K",
+    "group": "weather"
+   },
+   "model_family": "glm_poisson",
+   "shape": "linear",
+   "link": "log",
+   "effect": "rate_multiplier",
+   "formula": "exp(coefficient * (x - reference))",
+   "coefficient": 0.1,
+   "confidence_interval": [
+    0.05,
+    0.15
+   ],
+   "ci_level": 0.95,
+   "reference": 285.0,
+   "conditional_on": [],
+   "applicability": {
+    "factor_range": [
+     275.0,
+     295.0
+    ],
+    "countries": [
+     "FI"
+    ],
+    "methods": [
+     "rod_and_line"
+    ],
+    "months": [
+     6,
+     8,
+     9
+    ],
+    "effort_unit": "seconds",
+    "waterbodies": 8
+   },
+   "validation": {},
+   "evidence": {
+    "datasets": [
+     "synthetic"
+    ],
+    "citation": "Synthetic shared example, not a real study",
+    "licence": "CC0-1.0"
+   },
+   "parameters": null,
+   "typical": {
+    "value": 285.0,
+    "by_month": {
+     "6": 287.0,
+     "8": 283.5
+    },
+    "basis": "median_of_evidence_sessions"
+   }
+  },
+  {
+   "id": "esox-lucius:x:log",
+   "status": "confirmed",
+   "scientific_name": "Esox lucius",
+   "factor": {
+    "name": "pike_density",
+    "unit": "1/m2",
+    "group": "weather"
+   },
+   "model_family": "glm_poisson",
+   "shape": "log",
+   "link": "log",
+   "effect": "rate_multiplier",
+   "formula": "exp(coefficient * (ln(x) - reference))",
+   "coefficient": 0.57,
+   "confidence_interval": [
+    0.2,
+    0.93
+   ],
+   "ci_level": 0.95,
+   "reference": -7.6,
+   "conditional_on": [],
+   "applicability": {
+    "factor_range": [
+     0.0002,
+     0.002
+    ],
+    "countries": [
+     "FI"
+    ],
+    "methods": [
+     "rod_and_line"
+    ],
+    "months": [
+     6,
+     8,
+     9
+    ],
+    "effort_unit": "seconds",
+    "waterbodies": 8
+   },
+   "validation": {},
+   "evidence": {
+    "datasets": [
+     "synthetic"
+    ],
+    "citation": "Synthetic shared example, not a real study",
+    "licence": "CC0-1.0"
+   },
+   "parameters": null,
+   "typical": {
+    "value": 0.0008,
+    "by_month": {
+     "6": 0.0009
+    },
+    "basis": "median_of_evidence_sessions"
+   }
+  },
+  {
+   "id": "esox-lucius:air:gaussian",
+   "status": "confirmed",
+   "scientific_name": "Esox lucius",
+   "factor": {
+    "name": "air_temperature",
+    "unit": "K",
+    "group": "temperature"
+   },
+   "model_family": "glm_poisson",
+   "shape": "gaussian",
+   "link": "log",
+   "effect": "rate_multiplier",
+   "formula": "exp(coefficient * (x - reference)^2)",
+   "coefficient": -0.09375,
+   "confidence_interval": [
+    -0.12,
+    -0.07
+   ],
+   "ci_level": 0.95,
+   "reference": 285.0,
+   "conditional_on": [],
+   "applicability": {
+    "factor_range": [
+     275.0,
+     295.0
+    ],
+    "countries": [
+     "FI"
+    ],
+    "methods": [
+     "rod_and_line"
+    ],
+    "months": [
+     6,
+     8,
+     9
+    ],
+    "effort_unit": "seconds",
+    "waterbodies": 8
+   },
+   "validation": {},
+   "evidence": {
+    "datasets": [
+     "synthetic"
+    ],
+    "citation": "Synthetic shared example, not a real study",
+    "licence": "CC0-1.0"
+   },
+   "parameters": {
+    "formula": "exp(-(x - optimum)^2 / (2 * sigma^2))",
+    "optimum": 285.0,
+    "optimum_ci": [
+     283.9,
+     286.1
+    ],
+    "sigma": 2.3094010767585,
+    "sigma_ci": [
+     2.0,
+     2.6
+    ],
+    "curvature": -0.09375
+   },
+   "typical": {
+    "value": 284.0,
+    "by_month": {
+     "6": 286.0
+    },
+    "basis": "median_of_evidence_sessions"
+   }
+  }
+ ],
+ "cases": [
+  {
+   "name": "typical conditions give 50",
+   "scientific_name": "Esox lucius",
+   "facts": {
+    "country": "FI",
+    "method": "rod_and_line",
+    "month": 6,
+    "water_temperature": 287.0,
+    "pike_density": 0.0009,
+    "air_temperature": 286.0
+   },
+   "expected": {
+    "status": "computed",
+    "index": 50.0,
+    "index_interval": [
+     50.0,
+     50.0
+    ],
+    "rate_ratio": 1.0,
+    "completeness": 1.0,
+    "contributions": [
+     {
+      "function_id": "esox-lucius:air:gaussian",
+      "status": "applicable",
+      "rate_ratio": 1.0,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     },
+     {
+      "function_id": "esox-lucius:x:linear",
+      "status": "applicable",
+      "rate_ratio": 1.0,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     },
+     {
+      "function_id": "esox-lucius:x:log",
+      "status": "applicable",
+      "rate_ratio": 1.0,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "favourable conditions; upper bound clipped at 85",
+   "scientific_name": "Esox lucius",
+   "facts": {
+    "country": "FI",
+    "method": "rod_and_line",
+    "month": 6,
+    "water_temperature": 295.0,
+    "pike_density": 0.002,
+    "air_temperature": 285.0
+   },
+   "expected": {
+    "status": "computed",
+    "index": 79.3949633167224,
+    "index_interval": [
+     65.24217840426975,
+     85.0
+    ],
+    "rate_ratio": 3.853182332898094,
+    "completeness": 1.0,
+    "contributions": [
+     {
+      "function_id": "esox-lucius:air:gaussian",
+      "status": "applicable",
+      "rate_ratio": 1.0982851403078258,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     },
+     {
+      "function_id": "esox-lucius:x:linear",
+      "status": "applicable",
+      "rate_ratio": 2.225540928492468,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     },
+     {
+      "function_id": "esox-lucius:x:log",
+      "status": "applicable",
+      "rate_ratio": 1.576408860189641,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "poor conditions",
+   "scientific_name": "Esox lucius",
+   "facts": {
+    "country": "FI",
+    "method": "rod_and_line",
+    "month": 6,
+    "water_temperature": 276.0,
+    "pike_density": 0.0003,
+    "air_temperature": 291.0
+   },
+   "expected": {
+    "status": "computed",
+    "index": 10.0,
+    "index_interval": [
+     10.0,
+     10.0
+    ],
+    "rate_ratio": 0.006687875595387871,
+    "completeness": 1.0,
+    "contributions": [
+     {
+      "function_id": "esox-lucius:air:gaussian",
+      "status": "applicable",
+      "rate_ratio": 0.037581250870997916,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     },
+     {
+      "function_id": "esox-lucius:x:linear",
+      "status": "applicable",
+      "rate_ratio": 0.33287108369807955,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     },
+     {
+      "function_id": "esox-lucius:x:log",
+      "status": "applicable",
+      "rate_ratio": 0.5346146860574483,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "month uses its own typical value",
+   "scientific_name": "Esox lucius",
+   "facts": {
+    "country": "FI",
+    "method": "rod_and_line",
+    "month": 8,
+    "water_temperature": 283.5
+   },
+   "expected": {
+    "status": "computed",
+    "index": 50.0,
+    "index_interval": [
+     50.0,
+     50.0
+    ],
+    "rate_ratio": 1.0,
+    "completeness": 0.3333333333333333,
+    "contributions": [
+     {
+      "function_id": "esox-lucius:air:gaussian",
+      "status": "missing_facts",
+      "rate_ratio": null,
+      "missing_fields": [
+       "air_temperature"
+      ],
+      "out_of_domain_fields": []
+     },
+     {
+      "function_id": "esox-lucius:x:linear",
+      "status": "applicable",
+      "rate_ratio": 1.0,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     },
+     {
+      "function_id": "esox-lucius:x:log",
+      "status": "missing_facts",
+      "rate_ratio": null,
+      "missing_fields": [
+       "pike_density"
+      ],
+      "out_of_domain_fields": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown factors lower completeness only",
+   "scientific_name": "Esox lucius",
+   "facts": {
+    "country": "FI",
+    "method": "rod_and_line",
+    "month": 6,
+    "water_temperature": 290.0
+   },
+   "expected": {
+    "status": "computed",
+    "index": 57.444251681165895,
+    "index_interval": [
+     53.742984534374955,
+     61.0639233949222
+    ],
+    "rate_ratio": 1.3498588075760032,
+    "completeness": 0.3333333333333333,
+    "contributions": [
+     {
+      "function_id": "esox-lucius:air:gaussian",
+      "status": "missing_facts",
+      "rate_ratio": null,
+      "missing_fields": [
+       "air_temperature"
+      ],
+      "out_of_domain_fields": []
+     },
+     {
+      "function_id": "esox-lucius:x:linear",
+      "status": "applicable",
+      "rate_ratio": 1.3498588075760032,
+      "missing_fields": [],
+      "out_of_domain_fields": []
+     },
+     {
+      "function_id": "esox-lucius:x:log",
+      "status": "missing_facts",
+      "rate_ratio": null,
+      "missing_fields": [
+       "pike_density"
+      ],
+      "out_of_domain_fields": []
+     }
+    ]
+   }
+  },
+  {
+   "name": "nothing applicable gives no index",
+   "scientific_name": "Esox lucius",
+   "facts": {
+    "country": "SE",
+    "method": "rod_and_line",
+    "month": 6,
+    "water_temperature": 290.0
+   },
+   "expected": {
+    "status": "insufficient_data",
+    "index": null,
+    "index_interval": null,
+    "rate_ratio": null,
+    "completeness": 0.0,
+    "contributions": [
+     {
+      "function_id": "esox-lucius:air:gaussian",
+      "status": "missing_facts",
+      "rate_ratio": null,
+      "missing_fields": [
+       "air_temperature"
+      ],
+      "out_of_domain_fields": [
+       "country"
+      ]
+     },
+     {
+      "function_id": "esox-lucius:x:linear",
+      "status": "out_of_domain",
+      "rate_ratio": null,
+      "missing_fields": [],
+      "out_of_domain_fields": [
+       "country"
+      ]
+     },
+     {
+      "function_id": "esox-lucius:x:log",
+      "status": "missing_facts",
+      "rate_ratio": null,
+      "missing_fields": [
+       "pike_density"
+      ],
+      "out_of_domain_fields": [
+       "country"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "species without a model",
+   "scientific_name": "Perca fluviatilis",
+   "facts": {
+    "country": "FI",
+    "method": "rod_and_line",
+    "month": 6
+   },
+   "expected": {
+    "status": "no_model",
+    "index": null,
+    "index_interval": null,
+    "rate_ratio": null,
+    "completeness": null,
+    "contributions": []
+   }
+  }
+ ]
+}

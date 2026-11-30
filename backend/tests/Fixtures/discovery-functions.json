@@ -50,7 +50,15 @@
     "citation": "Synthetic shared example, not a real study",
     "licence": "CC0-1.0"
    },
-   "parameters": null
+   "parameters": null,
+   "typical": {
+    "value": 285.0,
+    "by_month": {
+     "6": 287.0,
+     "8": 283.5
+    },
+    "basis": "median_of_evidence_sessions"
+   }
   },
   "facts": {
    "country": "FI",
@@ -121,7 +129,15 @@
     "citation": "Synthetic shared example, not a real study",
     "licence": "CC0-1.0"
    },
-   "parameters": null
+   "parameters": null,
+   "typical": {
+    "value": 285.0,
+    "by_month": {
+     "6": 287.0,
+     "8": 283.5
+    },
+    "basis": "median_of_evidence_sessions"
+   }
   },
   "facts": {
    "country": "FI",
@@ -192,7 +208,14 @@
     "citation": "Synthetic shared example, not a real study",
     "licence": "CC0-1.0"
    },
-   "parameters": null
+   "parameters": null,
+   "typical": {
+    "value": 0.0008,
+    "by_month": {
+     "6": 0.0009
+    },
+    "basis": "median_of_evidence_sessions"
+   }
   },
   "facts": {
    "country": "FI",
@@ -263,7 +286,15 @@
     "citation": "Synthetic shared example, not a real study",
     "licence": "CC0-1.0"
    },
-   "parameters": null
+   "parameters": null,
+   "typical": {
+    "value": 285.0,
+    "by_month": {
+     "6": 287.0,
+     "8": 283.5
+    },
+    "basis": "median_of_evidence_sessions"
+   }
   },
   "facts": {
    "country": "FI",
@@ -333,7 +364,15 @@
     "citation": "Synthetic shared example, not a real study",
     "licence": "CC0-1.0"
    },
-   "parameters": null
+   "parameters": null,
+   "typical": {
+    "value": 285.0,
+    "by_month": {
+     "6": 287.0,
+     "8": 283.5
+    },
+    "basis": "median_of_evidence_sessions"
+   }
   },
   "facts": {
    "country": "FI",
@@ -403,7 +442,15 @@
     "citation": "Synthetic shared example, not a real study",
     "licence": "CC0-1.0"
    },
-   "parameters": null
+   "parameters": null,
+   "typical": {
+    "value": 285.0,
+    "by_month": {
+     "6": 287.0,
+     "8": 283.5
+    },
+    "basis": "median_of_evidence_sessions"
+   }
   },
   "facts": {
    "country": "SE",
@@ -473,7 +520,15 @@
     "citation": "Synthetic shared example, not a real study",
     "licence": "CC0-1.0"
    },
-   "parameters": null
+   "parameters": null,
+   "typical": {
+    "value": 285.0,
+    "by_month": {
+     "6": 287.0,
+     "8": 283.5
+    },
+    "basis": "median_of_evidence_sessions"
+   }
   },
   "facts": {
    "country": "SE",
@@ -557,6 +612,13 @@
      2.6
     ],
     "curvature": -0.09375
+   },
+   "typical": {
+    "value": 284.0,
+    "by_month": {
+     "6": 286.0
+    },
+    "basis": "median_of_evidence_sessions"
    }
   },
   "facts": {
@@ -641,6 +703,13 @@
      2.6
     ],
     "curvature": -0.09375
+   },
+   "typical": {
+    "value": 284.0,
+    "by_month": {
+     "6": 286.0
+    },
+    "basis": "median_of_evidence_sessions"
    }
   },
   "facts": {
@@ -725,6 +794,13 @@
      2.6
     ],
     "curvature": -0.09375
+   },
+   "typical": {
+    "value": 284.0,
+    "by_month": {
+     "6": 286.0
+    },
+    "basis": "median_of_evidence_sessions"
    }
   },
   "facts": {

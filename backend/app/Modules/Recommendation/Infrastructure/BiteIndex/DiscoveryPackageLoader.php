@@ -9,6 +9,7 @@ use App\Modules\Recommendation\Domain\BiteIndex\DiscoveryPackage;
 use App\Modules\Recommendation\Domain\BiteIndex\DiscoveryShape;
 use App\Modules\Recommendation\Domain\BiteIndex\NumericInterval;
 use InvalidArgumentException;
+use stdClass;
 
 /**
  * Loads a `fishtactix.discovery-package/v1` export of the Statistical Discovery Engine.
@@ -103,6 +104,20 @@ final class DiscoveryPackageLoader
         }
         $applicability->string('effort_unit');
         $this->parameters($entry, $shape);
+        $typical = ResearchJson::object($entry->value('typical'));
+        $typical->string('basis');
+        $byMonth = [];
+        $rawByMonth = $typical->value('by_month');
+        if (! $rawByMonth instanceof stdClass) {
+            throw new InvalidArgumentException('Typical values by calendar month required.');
+        }
+        // JSON object keys "1".."12" become integer property names in PHP.
+        foreach (get_object_vars($rawByMonth) as $month => $value) {
+            if (preg_match('/^(?:[1-9]|1[0-2])$/D', (string) $month) !== 1 || (! is_int($value) && ! is_float($value))) {
+                throw new InvalidArgumentException('Typical values by calendar month required.');
+            }
+            $byMonth[(int) $month] = (float) $value;
+        }
 
         return new DiscoveryFunction(
             $entry->string('id'),
@@ -116,6 +131,8 @@ final class DiscoveryPackageLoader
             $countries,
             $this->strings($applicability, 'methods'),
             $months,
+            $typical->number('value'),
+            $byMonth,
         );
     }
 

@@ -109,6 +109,9 @@ it('rejects functions without sufficient evidence or outside engine support', fu
         'gaussian optimum outside range' => $functions[2] = [...$functions[2], 'reference' => 300.0],
         'gaussian inconsistent sigma' => $functions[2]['parameters'] = [...(array) $functions[2]['parameters'], 'sigma' => 5.0],
         'parameters on linear' => $functions[0]['parameters'] = ['sigma' => 1.0],
+        'typical outside range' => $functions[0]['typical'] = ['value' => 400.0, 'by_month' => [], 'basis' => 'median'],
+        'typical bad month' => $functions[0]['typical'] = ['value' => 285.0, 'by_month' => ['13' => 285.0], 'basis' => 'median'],
+        'missing typical' => $functions[0]['typical'] = null,
     };
     $functions[0]['evidence'] = $evidence;
     $functions[0]['applicability'] = $applicability;
@@ -121,6 +124,7 @@ it('rejects functions without sufficient evidence or outside engine support', fu
     'lowercase country', 'invalid month', 'reversed range', 'log non-positive domain', 'duplicate function',
     'hidden confirmed entry', 'wrong format', 'gaussian positive curvature',
     'gaussian optimum outside range', 'gaussian inconsistent sigma', 'parameters on linear',
+    'typical outside range', 'typical bad month', 'missing typical',
 ])->throws(InvalidArgumentException::class);
 
 it('rejects a non-numeric factor value at evaluation time', function (): void {

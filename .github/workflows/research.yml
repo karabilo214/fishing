@@ -9,6 +9,7 @@ on:
       - 'backend/tests/Fixtures/bite-research-signals.json'
       - 'backend/tests/Fixtures/discovery-functions.json'
       - 'backend/tests/Fixtures/activity-index-scale.json'
+      - 'backend/tests/Fixtures/bite-index-assessments.json'
       - '.github/workflows/research.yml'
   pull_request:
     paths:
@@ -17,6 +18,7 @@ on:
       - 'backend/tests/Fixtures/bite-research-signals.json'
       - 'backend/tests/Fixtures/discovery-functions.json'
       - 'backend/tests/Fixtures/activity-index-scale.json'
+      - 'backend/tests/Fixtures/bite-index-assessments.json'
       - '.github/workflows/research.yml'
 
 permissions:
