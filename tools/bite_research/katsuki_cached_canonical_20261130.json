@@ -1,0 +1,241 @@
+{
+  "format_version": 1,
+  "assets": [
+    {
+      "path": "katsuki-three-year-pilot-20261130/annual2005.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2005.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "18888",
+      "bytes": 18888,
+      "sha256": "4e7e2224968320076019706fbeb806e46b94176472d63b45874697cbf9c326c9",
+      "year": 2005
+    },
+    {
+      "path": "katsuki-ayu-pilot-20261130/annual2006.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2006.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "194861",
+      "bytes": 194861,
+      "sha256": "dc365f5c36e2aeafeb8fd866ff0ec03b3a524f91563ef7e9b9584b1d522b7219",
+      "year": 2006
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2007.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2007.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "202594",
+      "bytes": 202594,
+      "sha256": "bcc058c3bcea3da293d90f4241aeea295ca9a86bedc9d696eacd308701747cfa",
+      "year": 2007
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2008.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2008.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "122540",
+      "bytes": 122540,
+      "sha256": "404dad6f6cca3b4c371931e678e718fd91b696148583b97c7ad80a7a6092d796",
+      "year": 2008
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2009.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2009.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "143329",
+      "bytes": 143329,
+      "sha256": "17a6fc1b68f1a072e2f063ccd0c6e2f8992ece1352a838f6ad07c86a528c2082",
+      "year": 2009
+    },
+    {
+      "path": "katsuki-three-year-pilot-20261130/annual2010.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2010.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "150815",
+      "bytes": 150815,
+      "sha256": "597d71ebf30682ce97ca768c38a3f3233fb3173fcccad0b71b69fadbfdbcbf44",
+      "year": 2010
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2011.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2011.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "62456",
+      "bytes": 62456,
+      "sha256": "7b10f2862b3364c9f8314368a2ef0fb15b200e57d054324f0ed9346bdc5f2d77",
+      "year": 2011
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2012.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2012.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "83921",
+      "bytes": 83921,
+      "sha256": "bfc23d07fda0640b568a79203c2128b9bf843f35a856a8327aee959d2c126dd3",
+      "year": 2012
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2013.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2013.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "75845",
+      "bytes": 75845,
+      "sha256": "ca1ab573abfed6da0e222f30e970e6ac63138a3791d6709da944b597ac3df0b1",
+      "year": 2013
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2014.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2014.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "31928",
+      "bytes": 31928,
+      "sha256": "94dbca558617f243dda42d6a6c625355b6ea5066945fbb49d6d8eb5409faab9b",
+      "year": 2014
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2015.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2015.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "28887",
+      "bytes": 28887,
+      "sha256": "b964362d6703c9da56d291eb89cd14af2e376afd545877da6639d040c61fc4af",
+      "year": 2015
+    },
+    {
+      "path": "katsuki-three-year-pilot-20261130/annual2019.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2019.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "17668",
+      "bytes": 17668,
+      "sha256": "35d2fea8bc83f9ebc20a1a9c31909a8266a727953d93453e6685ee1c4b28c0a9",
+      "year": 2019
+    },
+    {
+      "path": "katsuki-discovery-20261130/annual2025-published.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2025.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "64428",
+      "bytes": 64428,
+      "sha256": "267cb6102a29aca74bcf9130040db2bb708444d26f2df4d87832f6501c9da8f6",
+      "year": 2025
+    }
+  ],
+  "biology_asset": {
+    "path": "japan-target-applicability-20261130/mie-ayu.html",
+    "bytes": 20912,
+    "sha256": "8ce0fe85256022b7c71acac385b7fa5f68afdd3cdb3d4f3190cc537605110c6c",
+    "url": "https://www.pref.mie.lg.jp/suigi/hp/16181017494.htm"
+  },
+  "privacy": "PRIVATErowoutputs/HMACsonly; publicaggregateaudit/assetpins. ExistingactorHMACkeyreused; no names/homeaddresses/preciseplaces/photos/prose exported.",
+  "cohort": "Replace earlier2006 bridge whenintegrating; do notsumold145plusnewcombinedcohort. Rawexactcopyonlyonecanonicalunit, notindependenttrip.",
+  "rights": "Priorcopyright/noexplicitautomationbanresearchscreen; no commercial/trainingpermission inferred.",
+  "product_export": false,
+  "training_export": false,
+  "quota": 0,
+  "protocol": "Source reportednamedlabel/explicitparty quantity perreportedwindow, notnaturalcatch/perpersonCPUE.",
+  "selection": "Publishedconveniencecatchreports, no completefailureframe; no syntheticzeros.",
+  "e1_protocol": "Notactivated; cutoff/unknownhours/partialcompletion remainsunknown.",
+  "event_scope": "Embedded2007competition ranking kept10contextunits withfinal/total separate; noactualday/completion/decoyrulesverified. Notordinaryindependentanglingsessions.",
+  "audit": {
+    "unique_units": 1037,
+    "kinds": {
+      "angling_session": 1027,
+      "competition_result": 10
+    },
+    "nominal_quantity_elapsed_units": 986,
+    "named_label_quantity_elapsed_units": 985,
+    "explicit_party_quantity_elapsed_units": 1,
+    "river_profile_contexts": 1026,
+    "explicit_scalar_zeros": 0,
+    "duplicates_not_independent": [
+      {
+        "year": 2010,
+        "duplicate_ordinal": 108,
+        "original_ordinal": 106
+      }
+    ],
+    "per_year": {
+      "2005": {
+        "personal_source_rows": 12,
+        "competition_rows": 0
+      },
+      "2006": {
+        "personal_source_rows": 145,
+        "competition_rows": 0
+      },
+      "2007": {
+        "personal_source_rows": 129,
+        "competition_rows": 10
+      },
+      "2008": {
+        "personal_source_rows": 119,
+        "competition_rows": 0
+      },
+      "2009": {
+        "personal_source_rows": 140,
+        "competition_rows": 0
+      },
+      "2010": {
+        "personal_source_rows": 151,
+        "competition_rows": 0
+      },
+      "2011": {
+        "personal_source_rows": 69,
+        "competition_rows": 0
+      },
+      "2012": {
+        "personal_source_rows": 108,
+        "competition_rows": 0
+      },
+      "2013": {
+        "personal_source_rows": 93,
+        "competition_rows": 0
+      },
+      "2014": {
+        "personal_source_rows": 30,
+        "competition_rows": 0
+      },
+      "2015": {
+        "personal_source_rows": 21,
+        "competition_rows": 0
+      },
+      "2019": {
+        "personal_source_rows": 8,
+        "competition_rows": 0
+      },
+      "2025": {
+        "personal_source_rows": 3,
+        "competition_rows": 0
+      }
+    },
+    "quota_claimed": 0,
+    "new_http": 0,
+    "river_ready_units": 985
+  },
+  "adapter_sha256": "1597f393b591cb7d67bab49563a2cccb4bd350e79194c0cc9e684e2e1bb3a159"
+}

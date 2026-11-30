@@ -1,0 +1,177 @@
+{
+  "format_version": 1,
+  "assets": [
+    {
+      "path": "annual2005.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2005.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "18888",
+      "bytes": 18888,
+      "sha256": "4e7e2224968320076019706fbeb806e46b94176472d63b45874697cbf9c326c9"
+    },
+    {
+      "path": "annual2010.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2010.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "150815",
+      "bytes": 150815,
+      "sha256": "597d71ebf30682ce97ca768c38a3f3233fb3173fcccad0b71b69fadbfdbcbf44"
+    },
+    {
+      "path": "annual2019.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2019.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "17668",
+      "bytes": 17668,
+      "sha256": "35d2fea8bc83f9ebc20a1a9c31909a8266a727953d93453e6685ee1c4b28c0a9"
+    }
+  ],
+  "selection": {
+    "frozen_before_get": true,
+    "source_queue_sha256": "ff012943b23a30a0ca408738fe561f777a6b9b69053c4c426983039ab3c6a5c7",
+    "selection": "Three approved literal year-only pages selected by historical strata before quantities; no outcome-size selection.",
+    "selected": [
+      {
+        "year": 2005,
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2005.html",
+        "path": "annual2005.html"
+      },
+      {
+        "year": 2010,
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2010.html",
+        "path": "annual2010.html"
+      },
+      {
+        "year": 2019,
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2019.html",
+        "path": "annual2019.html"
+      }
+    ],
+    "budget": {
+      "total_bytes": 800000,
+      "page_bytes": 300000,
+      "get_count": 3
+    }
+  },
+  "get_count": 3,
+  "received_bytes": 187371,
+  "actual_user_agent": "FishTactix public metadata research",
+  "audit_by_year": {
+    "2005": {
+      "candidate_reports": 12,
+      "unique_source_row_reports": 12,
+      "unique_quantity_elapsed_candidates": 11,
+      "exact_dates": 12,
+      "exact_scalar_counts": 12,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 11,
+      "unknown_elapsed": 1,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 0,
+      "actor_honorific_missing_not_dropped": 12,
+      "repeated_full_fact_signatures": 0,
+      "rowspan_occurrences": 0,
+      "row_cellcount_histogram": {
+        "2": 1,
+        "1": 6,
+        "9": 13
+      },
+      "quota": 0
+    },
+    "2010": {
+      "candidate_reports": 151,
+      "unique_source_row_reports": 150,
+      "unique_quantity_elapsed_candidates": 149,
+      "exact_dates": 151,
+      "exact_scalar_counts": 151,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 150,
+      "unknown_elapsed": 1,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 0,
+      "actor_honorific_missing_not_dropped": 0,
+      "repeated_full_fact_signatures": 1,
+      "rowspan_occurrences": 2,
+      "row_cellcount_histogram": {
+        "2": 3,
+        "1": 3,
+        "9": 152,
+        "3": 14,
+        "4": 4,
+        "5": 3
+      },
+      "quota": 0
+    },
+    "2019": {
+      "candidate_reports": 8,
+      "unique_source_row_reports": 8,
+      "unique_quantity_elapsed_candidates": 8,
+      "exact_dates": 8,
+      "exact_scalar_counts": 8,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 8,
+      "unknown_elapsed": 0,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 0,
+      "actor_honorific_missing_not_dropped": 1,
+      "repeated_full_fact_signatures": 0,
+      "rowspan_occurrences": 0,
+      "row_cellcount_histogram": {
+        "1": 6,
+        "2": 1,
+        "9": 11,
+        "3": 16
+      },
+      "quota": 0
+    }
+  },
+  "total_source_rows": 171,
+  "total_unique_source_rows": 170,
+  "total_nominal_quantity_elapsed": 169,
+  "total_unique_quantity_elapsed": 168,
+  "source_completeness": "Observedpostedrowsnotcompletefishingtripframe;0printedzerosin3pages, noomittedfailureimputation.",
+  "schema_findings": [
+    "2005釣り人column6/address7 reversedrelative2006; parserusesheaders, notnamesaddressesguessing.",
+    "2010bareintegercounts validbecausecountheaderexplicit匹数;6/13解禁dayqualifier retainedasdate+qualifier.",
+    "2019rowwithout氏honorific kept: formal氏名column suppliesactorrolecontract.",
+    "2010rowspanoccursinstructuralblocks; thispilotextractsfullninecellannualrows only, noimputedcarryforwarddate/actor/quantity. Short blocks not automaticallyanglingsessions.",
+    "2010source rows106/108 areexactduplicatesacrossallninecells;keptwithduplicate-ofpointerbutnotcountedtwiceasindependentcandidate."
+  ],
+  "privacy": "Publicaggregateauditonly. Allrow/HMACfilesprivate; sameoldprivatekeyreused. No addresses/precisepoints/names/conditionprose emitted.",
+  "party_scope": "Named-actorrow notverifiedindividualhuman/history; commonlabelaliases/partyexceptions unresolved. Countsnotnaturaldecoyfree.",
+  "e1_proposal": "Twounknownelapsedrows can remain reportedoutingobservations. 2005uptonoontally canbecutoff;2010openingdayonepoint and exactperiodcompletionunknown. E1completedprotocolnotactivatedwithoutcompletionproof.",
+  "bounded_rollout_proposal": {
+    "new_pages": 8,
+    "max_gets": 8,
+    "wire_budget_bytes": 2000000,
+    "per_page_max": 300000,
+    "urls": [
+      "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2007.html",
+      "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2008.html",
+      "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2009.html",
+      "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2011.html",
+      "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2012.html",
+      "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2013.html",
+      "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2014.html",
+      "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2015.html"
+    ],
+    "selection": "Frozenyearstratafromexistingliteralqueuebeforequantities;noall55crawl.",
+    "client_delay_seconds_min": 1,
+    "stop": "Policychange/401403429/redirectauth/budget;immutablecache/SHA/resume/excludealloldURLs.",
+    "parser_gate": "Headerrole mapping, visibleyear proof, exact vsapprox quantity, clockswithoutovernightguess, structuredrowdate/sourceactor, typednotes exclusion, duplicatefullsource-row QA; adaptnewheadersbeforebatchnotguess.",
+    "privacy_gate": "PrivateHMACsamekey; publicaggregateonly, noactor/homeaddress/point/prose/photo.",
+    "expected_volume": "Unknownuntilactualsourceaudits; do notmultiply8by2006rowcount orclaimdeficitfilled.",
+    "autorun": false
+  },
+  "quota": 0,
+  "product_export": false,
+  "training_export": false,
+  "rights": "Priorrobots404/annual/index/homecopyright/noexplicitban screen reused; privatefactquarantine, nocommercialredistributionpermissioninferred.",
+  "adapter_sha256": "abe9b5fe88e7bf6477323e44a12f32595ff7552407242072f1413cb7cabe771c"
+}

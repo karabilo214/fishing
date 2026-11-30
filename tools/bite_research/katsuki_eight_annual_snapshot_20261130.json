@@ -1,0 +1,347 @@
+{
+  "format_version": 1,
+  "selection": {
+    "frozen_before_get": true,
+    "published_queue_sha256": "ff012943b23a30a0ca408738fe561f777a6b9b69053c4c426983039ab3c6a5c7",
+    "selected": [
+      {
+        "year": 2007,
+        "path": "annual2007.html",
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2007.html"
+      },
+      {
+        "year": 2008,
+        "path": "annual2008.html",
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2008.html"
+      },
+      {
+        "year": 2009,
+        "path": "annual2009.html",
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2009.html"
+      },
+      {
+        "year": 2011,
+        "path": "annual2011.html",
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2011.html"
+      },
+      {
+        "year": 2012,
+        "path": "annual2012.html",
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2012.html"
+      },
+      {
+        "year": 2013,
+        "path": "annual2013.html",
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2013.html"
+      },
+      {
+        "year": 2014,
+        "path": "annual2014.html",
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2014.html"
+      },
+      {
+        "year": 2015,
+        "path": "annual2015.html",
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2015.html"
+      }
+    ],
+    "scope": "Approved8literalyear-onlypagesbeforequantities; nooutcomesize/substitution selection.",
+    "budget": {
+      "total_bytes": 2000000,
+      "per_page_bytes": 300000,
+      "max_html": 8
+    },
+    "actual_user_agent": "FishTactix public metadata research"
+  },
+  "assets": [
+    {
+      "path": "annual2007.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2007.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "202594",
+      "bytes": 202594,
+      "sha256": "bcc058c3bcea3da293d90f4241aeea295ca9a86bedc9d696eacd308701747cfa"
+    },
+    {
+      "path": "annual2008.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2008.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "122540",
+      "bytes": 122540,
+      "sha256": "404dad6f6cca3b4c371931e678e718fd91b696148583b97c7ad80a7a6092d796"
+    },
+    {
+      "path": "annual2009.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2009.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "143329",
+      "bytes": 143329,
+      "sha256": "17a6fc1b68f1a072e2f063ccd0c6e2f8992ece1352a838f6ad07c86a528c2082"
+    },
+    {
+      "path": "annual2011.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2011.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "62456",
+      "bytes": 62456,
+      "sha256": "7b10f2862b3364c9f8314368a2ef0fb15b200e57d054324f0ed9346bdc5f2d77"
+    },
+    {
+      "path": "annual2012.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2012.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "83921",
+      "bytes": 83921,
+      "sha256": "bfc23d07fda0640b568a79203c2128b9bf843f35a856a8327aee959d2c126dd3"
+    },
+    {
+      "path": "annual2013.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2013.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "75845",
+      "bytes": 75845,
+      "sha256": "ca1ab573abfed6da0e222f30e970e6ac63138a3791d6709da944b597ac3df0b1"
+    },
+    {
+      "path": "annual2014.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2014.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "31928",
+      "bytes": 31928,
+      "sha256": "94dbca558617f243dda42d6a6c625355b6ea5066945fbb49d6d8eb5409faab9b"
+    },
+    {
+      "path": "annual2015.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2015.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "28887",
+      "bytes": 28887,
+      "sha256": "b964362d6703c9da56d291eb89cd14af2e376afd545877da6639d040c61fc4af"
+    }
+  ],
+  "get_count": 8,
+  "received_body_bytes": 751500,
+  "audit_by_year": {
+    "2007": {
+      "candidate_reports": 129,
+      "unique_source_row_reports": 129,
+      "unique_quantity_elapsed_candidates": 123,
+      "exact_dates": 129,
+      "exact_scalar_counts": 129,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 123,
+      "unknown_elapsed": 6,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 0,
+      "actor_honorific_missing_not_dropped": 0,
+      "repeated_full_fact_signatures": 0,
+      "rowspan_occurrences": 0,
+      "row_cellcount_histogram": {
+        "2": 1,
+        "9": 130,
+        "3": 1,
+        "5": 3,
+        "1": 3,
+        "7": 11,
+        "4": 11
+      },
+      "quota": 0
+    },
+    "2008": {
+      "candidate_reports": 119,
+      "unique_source_row_reports": 119,
+      "unique_quantity_elapsed_candidates": 115,
+      "exact_dates": 119,
+      "exact_scalar_counts": 119,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 115,
+      "unknown_elapsed": 4,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 0,
+      "actor_honorific_missing_not_dropped": 0,
+      "repeated_full_fact_signatures": 0,
+      "rowspan_occurrences": 0,
+      "row_cellcount_histogram": {
+        "1": 2,
+        "2": 1,
+        "9": 120,
+        "3": 6
+      },
+      "quota": 0
+    },
+    "2009": {
+      "candidate_reports": 140,
+      "unique_source_row_reports": 140,
+      "unique_quantity_elapsed_candidates": 137,
+      "exact_dates": 140,
+      "exact_scalar_counts": 140,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 137,
+      "unknown_elapsed": 3,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 0,
+      "actor_honorific_missing_not_dropped": 0,
+      "repeated_full_fact_signatures": 0,
+      "rowspan_occurrences": 0,
+      "row_cellcount_histogram": {
+        "1": 3,
+        "2": 1,
+        "9": 141,
+        "3": 1
+      },
+      "quota": 0
+    },
+    "2011": {
+      "candidate_reports": 69,
+      "unique_source_row_reports": 69,
+      "unique_quantity_elapsed_candidates": 68,
+      "exact_dates": 69,
+      "exact_scalar_counts": 68,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 68,
+      "unknown_elapsed": 1,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 0,
+      "actor_honorific_missing_not_dropped": 0,
+      "repeated_full_fact_signatures": 0,
+      "rowspan_occurrences": 0,
+      "row_cellcount_histogram": {
+        "2": 25,
+        "1": 2,
+        "9": 70,
+        "3": 2
+      },
+      "quota": 0
+    },
+    "2012": {
+      "candidate_reports": 108,
+      "unique_source_row_reports": 108,
+      "unique_quantity_elapsed_candidates": 98,
+      "exact_dates": 108,
+      "exact_scalar_counts": 107,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 98,
+      "unknown_elapsed": 9,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 0,
+      "actor_honorific_missing_not_dropped": 0,
+      "repeated_full_fact_signatures": 0,
+      "rowspan_occurrences": 0,
+      "row_cellcount_histogram": {
+        "1": 8,
+        "2": 2,
+        "9": 109,
+        "3": 1
+      },
+      "quota": 0
+    },
+    "2013": {
+      "candidate_reports": 93,
+      "unique_source_row_reports": 93,
+      "unique_quantity_elapsed_candidates": 88,
+      "exact_dates": 93,
+      "exact_scalar_counts": 93,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 88,
+      "unknown_elapsed": 5,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 0,
+      "actor_honorific_missing_not_dropped": 1,
+      "repeated_full_fact_signatures": 0,
+      "rowspan_occurrences": 0,
+      "row_cellcount_histogram": {
+        "1": 11,
+        "2": 1,
+        "9": 96,
+        "3": 4,
+        "5": 9
+      },
+      "quota": 0
+    },
+    "2014": {
+      "candidate_reports": 30,
+      "unique_source_row_reports": 30,
+      "unique_quantity_elapsed_candidates": 29,
+      "exact_dates": 30,
+      "exact_scalar_counts": 30,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 29,
+      "unknown_elapsed": 1,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 0,
+      "actor_honorific_missing_not_dropped": 0,
+      "repeated_full_fact_signatures": 0,
+      "rowspan_occurrences": 0,
+      "row_cellcount_histogram": {
+        "1": 6,
+        "2": 1,
+        "9": 32,
+        "3": 16
+      },
+      "quota": 0
+    },
+    "2015": {
+      "candidate_reports": 21,
+      "unique_source_row_reports": 21,
+      "unique_quantity_elapsed_candidates": 20,
+      "exact_dates": 21,
+      "exact_scalar_counts": 21,
+      "approximate_count_rows": 0,
+      "quantity_elapsed_candidates": 20,
+      "unknown_elapsed": 1,
+      "explicit_count_zeros": 0,
+      "actor_label_missing": 1,
+      "actor_honorific_missing_not_dropped": 1,
+      "repeated_full_fact_signatures": 0,
+      "rowspan_occurrences": 2,
+      "row_cellcount_histogram": {
+        "1": 8,
+        "2": 7,
+        "9": 24,
+        "3": 10
+      },
+      "quota": 0
+    }
+  },
+  "ordinary_source_rows": 709,
+  "nominal_scalar_quantity_elapsed": 678,
+  "privacy": "Onlyaggregateauditpublic; privatefacts reusedexistingHMACkey, names/addresses/precisepoints/prose neverexported.",
+  "typed_findings": [
+    "2011two intervals13/22fish retainedstagevectorsnot35wholeor2trips.",
+    "2012二人で50匹 explicitpartycount/window6h retainedonepartyreport; not25fish/personor2sessions.",
+    "Embedded2007tencompetitionresults retainedasseparatecontexttype finalvsgrandtotal, notordinarytrips.",
+    "Source0printedzerosinall8pages; missingfailuresnotimputed."
+  ],
+  "canonical_registry": "katsuki_cached_canonical_20261130.json",
+  "canonical_registry_sha256": "a23c887d53d977c3301ed1e387b5803a56cf8d783d1c22979864d2d4304cef87",
+  "e1_non_effort_scope_proposal": "Onlydatedreportedoutingcount withsourcecompletionproof couldsupportE1, separatefrompoint-window. Currentcutoffs/unknownhours/staged/multidaycompletionunverified; noE1activation. A reportedpositivepresence view couldretainpartials withcensoring masks, neverobservedzero fromabsence.",
+  "next_rollout_proposal": {
+    "autorun": false,
+    "new_pages_max": 6,
+    "wire_budget_bytes": 1500000,
+    "perpage_max": 300000,
+    "candidate_scope": "Literalyear-only2016/2017/2018/2020/2021/2022fromcachedpublishedqueue, afterintegrationaudit. No river_suffix/_2_otherfishingfilewithoutnewtarget/schema review.",
+    "selection": "FreezeURLsbeforequantities; all13cachedannuals excluded, no substitutionforfail/oversize.",
+    "gates": "SameUA/1s/budgetstream/cacheSHA/no403429retry orauth; primaryvisibleyear/headerrole parser; privacyHMAC; typedpartial/duplicate handling.",
+    "expected_records": "Unknown; sourceyearvariance12–151 provesnotmultiplyrowcount."
+  },
+  "quota": 0,
+  "product_export": false,
+  "training_export": false
+}

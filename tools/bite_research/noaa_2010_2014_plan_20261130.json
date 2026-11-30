@@ -1,0 +1,200 @@
+{
+  "schema_version": "noaa2010-2014-approved-frozen-plan/v1",
+  "status": "frozen_before_single_archive_GET",
+  "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2010_2014_csv.zip",
+  "years": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014
+  ],
+  "targets": {
+    "noaa_sp_code:8777020102": {
+      "source_label": "BLUE CATFISH",
+      "scientific_name": "Ictalurus furcatus",
+      "candidate_typical_group": "mixed_feeders"
+    },
+    "noaa_sp_code:8835430201": {
+      "source_label": "PINFISH",
+      "scientific_name": "Lagodon rhomboides",
+      "candidate_typical_group": "mixed_feeders"
+    },
+    "noaa_sp_code:8776010101": {
+      "source_label": "COMMON CARP",
+      "scientific_name": "Cyprinus carpio",
+      "candidate_typical_group": "mixed_feeders"
+    },
+    "noaa_sp_code:8777020105": {
+      "source_label": "CHANNEL CATFISH",
+      "scientific_name": "Ictalurus punctatus",
+      "candidate_typical_group": "mixed_feeders"
+    },
+    "noaa_sp_code:8836010101": {
+      "source_label": "STRIPED MULLET",
+      "scientific_name": "Mugil cephalus",
+      "candidate_typical_group": "herbivores"
+    },
+    "noaa_sp_code:8836010102": {
+      "source_label": "WHITE MULLET",
+      "scientific_name": "Mugil curema",
+      "candidate_typical_group": "herbivores"
+    }
+  },
+  "pins": [
+    {
+      "path": "tools/bite_research/noaa_older_archive_proposal_20261130.json",
+      "sha256": "f614a9e1d92b9a64a3abae60af4c1cff352df667514206009315aa4d8312abf2"
+    },
+    {
+      "path": "research-data/noaa-older-archive-metadata-20261130/ledger.json",
+      "sha256": "1aa52010790dc1696f3db4144f1ea3d0611a745a380312a02db01180654fb0f7"
+    },
+    {
+      "path": "research-data/noaa-older-archive-metadata-20261130/central-directory-suffix.bin",
+      "sha256": "ed1cac76978d644041900008693b246c4b29881c8e770c0b3acea2940bd76d3c"
+    },
+    {
+      "path": "research-data/noaa-historical-pilot-20261130/index.html",
+      "sha256": "eb651debd9c7e237f86c9d7bd27e25aa80587f8084181af7cd9f0da0abe3256f"
+    },
+    {
+      "path": "research-data/noaa-recent-pilot-20261130/state.json",
+      "sha256": "9dee08d695f97b8b79bcdc24d019b7c08a1f841e83dd9bb41bc2fc932f72d387"
+    },
+    {
+      "path": "tools/bite_research/noaa_2010_2014_pilot.py",
+      "sha256": "cea51ede191e701ecbfa61139a41c1215c842ebe07281fd28434dd7601bdfc64"
+    },
+    {
+      "path": "tools/bite_research/blue_catfish_typical_profile_review_20261130.json",
+      "sha256": "65ce5ceee0a5c3ce40898eb5c2ca272ce49319680a50aeda302bee516ebdfe8e"
+    },
+    {
+      "path": "tools/bite_research/pinfish_spadefish_typical_profile_review_20261130.json",
+      "sha256": "119510cc76064a84e277e3a73cbb4ccfa2c23850cea58801100a7a28a93f56bc"
+    },
+    {
+      "path": "tools/bite_research/noaa_channel_profile_review_20261130.json",
+      "sha256": "29cb7dbe967cfd3d02c6dfb888381ca47b175a452cc2e2769ec74d7557178713"
+    },
+    {
+      "path": "tools/bite_research/japan_target_applicability_review.json",
+      "sha256": "7c5f49f24d72551e516b1a33eca71a365230c1cc838dcf7086b8e977e95d07c6"
+    },
+    {
+      "path": "tools/bite_research/mullet_typical_profile_reassessment_20261130.json",
+      "sha256": "3a0b61f764143b1b4f579bd0086ee9d24cc5f9b845103654e294d0ea4f576f6e"
+    },
+    {
+      "path": "research-data/blue-catfish-profile-20261130/sc-blue-catfish.html",
+      "sha256": "0fab49ce40f2c0fa23eeb52094a6745d59c00af2a1fef693953e7cb773010405"
+    },
+    {
+      "path": "research-data/pinfish-spadefish-primary-20261130/stoner_1.pdf",
+      "sha256": "743982caa6a34ad2a919e9091bf39439abed2569df30224ba0c2ebdb973580b1"
+    },
+    {
+      "path": "research-data/pinfish-spadefish-primary-20261130/hayse.pdf",
+      "sha256": "fc22db50bb41fbaa436e0a41baef490883c65e4d1e170a7dfb86de2bfb1ca88c"
+    },
+    {
+      "path": "research-data/us-freshwater-screen-20261130/mo-channel-biology.html",
+      "sha256": "e755b9fac2799a9f3e2b7816046582d52b8a2457b6497a6d45e29c232ceff437"
+    },
+    {
+      "path": "research-data/japan-target-applicability-20261130/nies-carp.html",
+      "sha256": "07663bb91c454ee5275cbc9d46633acf71a779a782fdf6592d76970880ce7dc2"
+    },
+    {
+      "path": "research-data/mullet-diet-review-20261130/tamiahua2002.pdf",
+      "sha256": "0f0f1ddd4d4a6b4eb6f533f0ee85ba8120a18397b68dea416c16da80f4172803"
+    },
+    {
+      "path": "research-data/mullet-diet-review-20261130/wa-sea-mullet.html",
+      "sha256": "99934ec9278ca0e1c8aa4a0b6ba919089140dc0a58efe3a2d7ba80de071670f1"
+    },
+    {
+      "path": "research-data/noaa-herb-target-review-20261130/white-mullet.html",
+      "sha256": "725e7bbec526120410a5f46985c70f0481af2ba0f9cd446537693551649b0a7a"
+    },
+    {
+      "path": "research-data/noaa-20261130/readme.pdf",
+      "sha256": "1c724309c2cd2e7a49c79dd610f6e1c11bd1ae07ad0ceb79aeddae8ae1971bfb"
+    }
+  ],
+  "semantic_profile_pins": [
+    {
+      "scientific_name": "Ictalurus furcatus",
+      "entry_sha256": "7f0287f738a6e289058325ba69584d7d04bf0e3641dad6388067d974207eec93"
+    },
+    {
+      "scientific_name": "Lagodon rhomboides",
+      "entry_sha256": "4e72fe13b8e92dfd0a87ce24db65be98b8927fcf182d524d035d9cb4ddc587f9"
+    },
+    {
+      "scientific_name": "Cyprinus carpio",
+      "entry_sha256": "1be7e674eb97483a4a31589c8ee3f21ae940877bd5aff9bb4f154b5c5464e5dc"
+    },
+    {
+      "scientific_name": "Ictalurus punctatus",
+      "entry_sha256": "77a5f1372d16f955bc0470983c8c370adb0adedffc717d0eed156d8feef54285"
+    },
+    {
+      "scientific_name": "Mugil cephalus",
+      "entry_sha256": "fdb860b4d497d2da806813b6e7fbd7c7d03b6cc946ae8cef9bcea5a4107a5f41"
+    },
+    {
+      "scientific_name": "Mugil curema",
+      "entry_sha256": "aab944a22c219cd9241069c98e2a4038b6872a8ff7fe944e22706615d9fe8198"
+    }
+  ],
+  "semantic_mapping_pins": [
+    {
+      "source_code": "8777020102",
+      "entry_sha256": "1afeebda46e42d39d43e89d0ef30e0acceac7bdbee0f2e8149e6f97a7cb8c3e6"
+    },
+    {
+      "source_code": "8835430201",
+      "entry_sha256": "531a774f18134e42c0a34af382a7e005c485267a0095ff60b5833cba6f6945e6"
+    },
+    {
+      "source_code": "8776010101",
+      "entry_sha256": "9979cf75e3a3592c9f2c602aa3c79d8a742317e1fc7d9ea88706e01a94d1210f"
+    },
+    {
+      "source_code": "8777020105",
+      "entry_sha256": "912f230bc223dd58b67e1f7d8ee9c9a891b5f14dd92381761f02f6b8c59798ec"
+    },
+    {
+      "source_code": "8836010101",
+      "entry_sha256": "b859d06fdc5642ccdef8698ba8805e7f64b34bb889182da86ad90d320b27c8c7"
+    },
+    {
+      "source_code": "8836010102",
+      "entry_sha256": "e51402da1f48d20c36267d42ceb5a6978f41a16091cd85e6c8f6c18389d83a45"
+    }
+  ],
+  "metadata_ledger_path": "research-data/noaa-older-archive-metadata-20261130/ledger.json",
+  "budgets": {
+    "archive_GETs": 1,
+    "compressed_bytes": 40000000,
+    "unpacked_bytes": 800000000,
+    "members": 1000,
+    "per_year_unpacked_bytes": 200000000,
+    "min_spacing_seconds": 1,
+    "redirect": false,
+    "retry": false
+  },
+  "reused_metadata": {
+    "HEAD_bytes": 39838152,
+    "suffix_bytes": 65557,
+    "suffix_sha256": "ed1cac76978d644041900008693b246c4b29881c8e770c0b3acea2940bd76d3c",
+    "robots_receipt_status": 404,
+    "no_new_metadata_HTTP_needed": true
+  },
+  "source_semantics": "Fourmixedtargets+twoherbtargets; allpartial/unsupportedretainnonready, no synthesizedIMP/closure/zero. ActualolderCSVheaders/date/originalyear/gear/party/completionreviewfollowsdownload.",
+  "inventory": "Oneoriginalcombinedarchiveasset; fiveyearsourceIDs and byte-pinned derivedpartitions, notfivecopies.",
+  "global_caps_or_old_snapshots_changed": false,
+  "quota_claimed": 0
+}

@@ -1,0 +1,101 @@
+{
+  "format": "fishtactix.casting-ayu-reported-outing-qualification/v1",
+  "status": "Root-approved separate source-conditional reported outing protocol; no mainmerge or automatic quota changes.",
+  "api": "load_extension(factory, existing_records, root=ROOT, data_root=None) -> existing-ID overlays, audit, reusedassets; apply(frozen_overlays) -> copied rows, audit",
+  "protocol": "casting_ayu_source_reported_outing_quantity_per_declared_window_v1",
+  "frozen_adapter_sha256": "0548042548c97bf245b51d8d351ecaa86a588144eeef99ce308dcdb9ec0ca3e7",
+  "module_sha256": "e48c40120a9ce043e6c038c978a0ca26c7691da501713b0b66ab7a99195a51ad",
+  "source_contract_evidence": {
+    "prior_schema_review_path": "tools/bite_research/casting_report_schema_review.json",
+    "prior_schema_review_sha256": "ac349f30087ef4ee7a996daa6ca70eaa6bdcd9670553a5dfdbbde6256f49dd2b",
+    "table_structure": "One result_detail reportID block contains dated report, 釣行者 outing reporter field, explicit釣種, 釣り場など, 時間 and per-species result_table quantities. Current point/window is attached to this particular published outing report, not a community daily inventory table.",
+    "primary_field_locators": [
+      "result_detail > choka_detail.php no=report_id",
+      "p.day",
+      "location_table 釣行者",
+      "location_table 釣種",
+      "location_table 時間",
+      "result_table source Ayu row 合計 point"
+    ],
+    "limits": "This published table contract supports source-reported outing response. It does not establish one person, natural captures, exact party attendance, net rod effort or independent physical observation. One article can cover multiple outings; explicit pooled/multientry/calendar/source conflict guards block qualification. No verified formal submission instruction is claimed.",
+    "sample_basis": "Twelve source-hash-selected source reports were manually read before this new source-contract proposal; old personal extraction heldout is unchanged. This is not an accuracy measurement over1154 reports.",
+    "source_replay": "Loader replays pinned raw HTML and checks sourceID, date, author hash, target/place labels, quantity components and declared time equality. No use of caught species as a substitute for explicit target."
+  },
+  "qualification_contract": {
+    "ready": "Frozen protocol_ready AND Mie ordinary river-growth profile applicability AND empty blocking guard flags AND no source all-foul claim. Positive direct source point and positive declared window bound to unchanged source components.",
+    "kind": "angling_session only for qualified records. All1182 original IDs retained. Nonqualified records unchanged.",
+    "outcome": "outcomes.reported_outing_quantity; original reported_catches and all other source outcomes retained. Exact point does not become natural/personal count.",
+    "effort": "Reported source elapsed seconds, effort_unit source_reported_outing_window_seconds. No personhours/rodhours or active-time correction.",
+    "prior_state": "context.casting_ayu_prior_qualification_state preserves original kind/rate_ready/effort/effort_unit, including whether a field was absent. Repeat apply is idempotent.",
+    "unknowns": "Absent companions remains not_reported. Decoy, party, tally/inventory, competition and foul-context flags stay attached; no subtraction/division/summing. Unknown oxygen/depth/vegetation not universal veto.",
+    "profile": "Pinned Mie primary ecology and prior applicability review constrain typical river growth-stage Ayu, May–October named-river source context; no measured individual diet/age/genetics claim. Tomozuri is territorial capture response, not feeding ingestion.",
+    "readiness_meaning": "Only source-conditional reported quantity / declared source window. No binary unconditional success/bite probability; all candidate point outcomes are positive and publication-selected."
+  },
+  "conservative_grouping": {
+    "field": "context.probable_shared_outing_cluster_hash",
+    "basis": "Union same reported author+date OR exact source place+date plus checked reciprocal links. Not verified party identity or proven duplicates/ecological independence.",
+    "group_use": "Use conservative clusters for quota/splits if root explicitly adopts this source protocol. Keep each source response separately; do not sum counts or divide by component size.",
+    "unknown_author": "20 remain unknown in retainedframe;19 in qualified subset. No all-anonymous union.",
+    "conservative_qualified_clusters": 1120
+  },
+  "audit": {
+    "input_records": 1182,
+    "retained_records": 1182,
+    "qualified_reported_outings": 1154,
+    "conservative_qualified_clusters": 1120,
+    "qualified_missing_author": 19,
+    "nonready_records_unchanged": 28,
+    "protocol": "casting_ayu_source_reported_outing_quantity_per_declared_window_v1",
+    "source_quantity_not_personal_natural_capture_count": true,
+    "quota_automatically_added": 0,
+    "new_source_units": 0,
+    "http_calls": 0,
+    "frozen_source_replay": {
+      "candidate_reports": 1182,
+      "protocol": "casting_ayu_source_reported_outing_quantity_per_declared_window_v1",
+      "protocol_ready": 1156,
+      "guard_counts": {
+        "pooled_multiple_outings": 25,
+        "multiple_current_calendar_dates": 1,
+        "explicit_no_fishing_or_cancelled": 1
+      },
+      "conservative_clusters": 1147,
+      "ready_conservative_clusters": 1122,
+      "profile_applicable_ready_reports": 1154,
+      "source_report_contract_not_personal_CPUE": true,
+      "guard_absence_is_not_independent_trip_verification": true,
+      "missing_author": 20,
+      "all_records_preserved": true,
+      "checked_reciprocal_links_with_both_endpoints_in_frame": 0,
+      "cluster_is_not_proven_party_identity": true,
+      "no_quantities_summed_or_divided": true,
+      "conditional_positive_publication_frame": true,
+      "new_source_units": 0,
+      "quota_added": 0,
+      "model_calls": 0,
+      "http_calls": 0,
+      "factory_unused_existing_overlays_only": true
+    },
+    "private_export_sha256": "3cfdb9d1c1a5118ef812fccc01116e4f35f6ea5a1d7992d2d8bc5f52e15143bb",
+    "read_only_sqlite_snapshot_guard": true,
+    "reused_asset_count": 299,
+    "reused_asset_bytes": 34360489
+  },
+  "integration": "Apply this wrapper instead of activating frozen overlays directly; source kinds outside qualified subset and old source endpoints remain intact. Root must explicitly wire quota/protocol selection. No new source units/provider or HTTP.",
+  "tests": {
+    "synthetic": 10,
+    "combined_schema_adapter_wrapper": 27,
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "offline_actual": "network forbidden; mode=ro SQLite query_only transaction/data_version plus inode/mtime/size unchanged"
+  },
+  "quota_added": 0,
+  "model_calls": 0,
+  "http_calls": 0,
+  "current_qualification_flag_correction": {
+    "reviewed_on": "2026-12-01",
+    "meaning": "Only qualified rows retire stale not_quota_qualified; original flags preserved in prior qualification state; rights and scope limitations retained.",
+    "regression": "failed before fix; checks history, idempotence, nonready preservation",
+    "quota_change": 0
+  }
+}

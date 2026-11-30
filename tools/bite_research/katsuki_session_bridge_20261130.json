@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "pilot_registry_sha256": "0db10778829dbdb04861ff692eb71ed455fbfe0b7caa9c4a9a447c098293103a",
+  "pilot_directory": "katsuki-ayu-pilot-20261130",
+  "expected_rows": 145,
+  "expected_nominal_candidates": 139,
+  "biology_asset": {
+    "path": "japan-target-applicability-20261130/mie-ayu.html",
+    "bytes": 20912,
+    "sha256": "8ce0fe85256022b7c71acac385b7fa5f68afdd3cdb3d4f3190cc537605110c6c",
+    "url": "https://www.pref.mie.lg.jp/suigi/hp/16181017494.htm"
+  },
+  "privacy": "Rows/actorHMACsPRIVATE; publicaggregateauditonly. Reuse originalprivate32byteHMACkey, no name/address/precisesite/prose export.",
+  "protocol": "Source-named-angler quantity perdeclaredclockwindow, notnatural/perpersonCPUE.",
+  "scope": "TypicalanglingriverAyu attachedalgae profileonlyexplicitrivercontext; age/dietindividualunknown.",
+  "e1_protocol": "Notactivated: cutoff/partialunknownhours cannotassumecompletedouting.",
+  "quota": 0,
+  "product_export": false,
+  "training_export": false
+}

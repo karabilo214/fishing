@@ -1,0 +1,43 @@
+{
+  "input_records": 1182,
+  "retained_records": 1182,
+  "qualified_reported_outings": 1154,
+  "conservative_qualified_clusters": 1120,
+  "qualified_missing_author": 19,
+  "nonready_records_unchanged": 28,
+  "protocol": "casting_ayu_source_reported_outing_quantity_per_declared_window_v1",
+  "source_quantity_not_personal_natural_capture_count": true,
+  "quota_automatically_added": 0,
+  "new_source_units": 0,
+  "http_calls": 0,
+  "frozen_source_replay": {
+    "candidate_reports": 1182,
+    "protocol": "casting_ayu_source_reported_outing_quantity_per_declared_window_v1",
+    "protocol_ready": 1156,
+    "guard_counts": {
+      "pooled_multiple_outings": 25,
+      "multiple_current_calendar_dates": 1,
+      "explicit_no_fishing_or_cancelled": 1
+    },
+    "conservative_clusters": 1147,
+    "ready_conservative_clusters": 1122,
+    "profile_applicable_ready_reports": 1154,
+    "source_report_contract_not_personal_CPUE": true,
+    "guard_absence_is_not_independent_trip_verification": true,
+    "missing_author": 20,
+    "all_records_preserved": true,
+    "checked_reciprocal_links_with_both_endpoints_in_frame": 0,
+    "cluster_is_not_proven_party_identity": true,
+    "no_quantities_summed_or_divided": true,
+    "conditional_positive_publication_frame": true,
+    "new_source_units": 0,
+    "quota_added": 0,
+    "model_calls": 0,
+    "http_calls": 0,
+    "factory_unused_existing_overlays_only": true
+  },
+  "private_export_sha256": "3cfdb9d1c1a5118ef812fccc01116e4f35f6ea5a1d7992d2d8bc5f52e15143bb",
+  "read_only_sqlite_snapshot_guard": true,
+  "reused_asset_count": 299,
+  "reused_asset_bytes": 34360489
+}

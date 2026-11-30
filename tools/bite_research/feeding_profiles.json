@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "meaning": "Typical feeding profiles, not observations of diet or universal species membership.",
   "profiles": [
     {
@@ -222,6 +222,15 @@
       "source_asset_sha256": "743982caa6a34ad2a919e9091bf39439abed2569df30224ba0c2ebdb973580b1",
       "review_evidence_file": "pinfish_spadefish_typical_profile_review_20261130.json",
       "scope": "Typical context-dependent generalist; plant and animal contributions vary strongly with vegetation, size, season and region. Adult-sized fish can be predominantly herbivorous at vegetated sites and carnivorous elsewhere. No exclusive diet or measured individual adulthood implied."
+    },
+    {
+      "scientific_name": "Morone saxatilis",
+      "group": "piscivores",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.fisheries.noaa.gov/species/atlantic-striped-bass/seafood",
+      "scope": "Typical angling-sized striped bass; fish are important prey, with invertebrates also eaten. Larval and small-juvenile diets differ. This is a typical profile, not observed individual age or diet.",
+      "review_evidence_file": "noaa_striped_bass_profile_review_20261201.json",
+      "source_asset_sha256": "be10145d3b920c7ed568cbb0673f2bafb0b483c9fe28cff2f1a908a0a866f1ff"
     }
   ],
   "study_overrides": [

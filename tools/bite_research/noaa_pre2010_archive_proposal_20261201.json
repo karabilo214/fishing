@@ -1,0 +1,796 @@
+{
+  "schema_version": "noaa-pre2010-nextarchive-metadata-proposal/v1",
+  "status": "METADATA_ONLY_NO_ARCHIVE_GET_AUTHORIZED",
+  "candidate": {
+    "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2005_2009_csv.zip",
+    "start_year": 2005,
+    "end_year": 2009,
+    "literal_href": "ps_2005_2009_csv.zip"
+  },
+  "published_literal_proof": {
+    "path": "research-data/noaa-historical-pilot-20261130/index.html",
+    "sha256": "eb651debd9c7e237f86c9d7bd27e25aa80587f8084181af7cd9f0da0abe3256f",
+    "literal_href": "ps_2005_2009_csv.zip",
+    "selection": "Nearest complete publishedyearblock endingbefore2010, no constructedindividualyearURLs"
+  },
+  "HEAD": {
+    "status": 200,
+    "compressed_bytes": 40273262,
+    "accept_ranges": "bytes",
+    "last_modified": "Mon, 31 Aug 2026 13:43:34 GMT",
+    "content_type": "application/zip"
+  },
+  "suffix": {
+    "path": "research-data/noaa-pre2010-archive-metadata-20261201/central-directory-suffix.bin",
+    "bytes": 65557,
+    "sha256": "1737828ca663c408aca820193ce6430cf8ed02d6d05b9a834eb916833146fbab",
+    "content_range": "bytes 40207705-40273261/40273262"
+  },
+  "metadata_ledger_sha256": "eb51dc9ee31dd638d12265d1b7ae24f1a4b720a178113b432f81138ea2466129",
+  "metadata_requests": [
+    {
+      "method": "HEAD",
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2005_2009_csv.zip"
+    },
+    {
+      "method": "GET",
+      "purpose": "bounded_central_directory_suffix_only",
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2005_2009_csv.zip",
+      "range": "bytes=-65557",
+      "status": 206,
+      "content_range": "bytes 40207705-40273261/40273262"
+    }
+  ],
+  "new_metadata_body_bytes": 65557,
+  "new_metadata_budget": 200000,
+  "full_archive_GETs": 0,
+  "full_archive_sha256": null,
+  "robots_receipt_reused": {
+    "path": "research-data/noaa-recent-pilot-20261130/state.json",
+    "sha256": "9dee08d695f97b8b79bcdc24d019b7c08a1f841e83dd9bb41bc2fc932f72d387",
+    "url": "https://apps-st.fisheries.noaa.gov/robots.txt",
+    "status": 404
+  },
+  "central_directory": {
+    "safe": true,
+    "members": [
+      {
+        "name": "catch_20051.csv",
+        "compressed_bytes": 221275,
+        "unpacked_bytes": 2228471,
+        "method": 8,
+        "crc32": 4132673287
+      },
+      {
+        "name": "trip_20051.csv",
+        "compressed_bytes": 236783,
+        "unpacked_bytes": 2278412,
+        "method": 8,
+        "crc32": 1602039869
+      },
+      {
+        "name": "size_20051.csv",
+        "compressed_bytes": 133602,
+        "unpacked_bytes": 1982991,
+        "method": 8,
+        "crc32": 3310660984
+      },
+      {
+        "name": "catch_20052.csv",
+        "compressed_bytes": 363216,
+        "unpacked_bytes": 3749393,
+        "method": 8,
+        "crc32": 877182474
+      },
+      {
+        "name": "trip_20052.csv",
+        "compressed_bytes": 400965,
+        "unpacked_bytes": 3861860,
+        "method": 8,
+        "crc32": 2426634782
+      },
+      {
+        "name": "size_20052.csv",
+        "compressed_bytes": 241279,
+        "unpacked_bytes": 3685181,
+        "method": 8,
+        "crc32": 1182882024
+      },
+      {
+        "name": "catch_20053.csv",
+        "compressed_bytes": 761195,
+        "unpacked_bytes": 7534910,
+        "method": 8,
+        "crc32": 668154966
+      },
+      {
+        "name": "trip_20053.csv",
+        "compressed_bytes": 733867,
+        "unpacked_bytes": 7177143,
+        "method": 8,
+        "crc32": 3520651172
+      },
+      {
+        "name": "size_20053.csv",
+        "compressed_bytes": 516584,
+        "unpacked_bytes": 7959093,
+        "method": 8,
+        "crc32": 1119439395
+      },
+      {
+        "name": "catch_20054.csv",
+        "compressed_bytes": 747005,
+        "unpacked_bytes": 7699679,
+        "method": 8,
+        "crc32": 394587853
+      },
+      {
+        "name": "trip_20054.csv",
+        "compressed_bytes": 761474,
+        "unpacked_bytes": 7383791,
+        "method": 8,
+        "crc32": 1357446987
+      },
+      {
+        "name": "size_20054.csv",
+        "compressed_bytes": 482226,
+        "unpacked_bytes": 7627286,
+        "method": 8,
+        "crc32": 2814484682
+      },
+      {
+        "name": "catch_20055.csv",
+        "compressed_bytes": 552826,
+        "unpacked_bytes": 5646357,
+        "method": 8,
+        "crc32": 3447423157
+      },
+      {
+        "name": "trip_20055.csv",
+        "compressed_bytes": 545992,
+        "unpacked_bytes": 5159052,
+        "method": 8,
+        "crc32": 190076765
+      },
+      {
+        "name": "size_20055.csv",
+        "compressed_bytes": 382316,
+        "unpacked_bytes": 6182432,
+        "method": 8,
+        "crc32": 2687204647
+      },
+      {
+        "name": "catch_20056.csv",
+        "compressed_bytes": 338965,
+        "unpacked_bytes": 3599864,
+        "method": 8,
+        "crc32": 490102456
+      },
+      {
+        "name": "trip_20056.csv",
+        "compressed_bytes": 391453,
+        "unpacked_bytes": 3759224,
+        "method": 8,
+        "crc32": 2537430791
+      },
+      {
+        "name": "size_20056.csv",
+        "compressed_bytes": 232792,
+        "unpacked_bytes": 3574393,
+        "method": 8,
+        "crc32": 858368566
+      },
+      {
+        "name": "catch_20061.csv",
+        "compressed_bytes": 198628,
+        "unpacked_bytes": 2098422,
+        "method": 8,
+        "crc32": 1170418255
+      },
+      {
+        "name": "trip_20061.csv",
+        "compressed_bytes": 239312,
+        "unpacked_bytes": 2355553,
+        "method": 8,
+        "crc32": 2723521893
+      },
+      {
+        "name": "size_20061.csv",
+        "compressed_bytes": 117746,
+        "unpacked_bytes": 1663836,
+        "method": 8,
+        "crc32": 742912822
+      },
+      {
+        "name": "catch_20062.csv",
+        "compressed_bytes": 374738,
+        "unpacked_bytes": 3860640,
+        "method": 8,
+        "crc32": 3330290879
+      },
+      {
+        "name": "trip_20062.csv",
+        "compressed_bytes": 426087,
+        "unpacked_bytes": 4225534,
+        "method": 8,
+        "crc32": 1947636090
+      },
+      {
+        "name": "size_20062.csv",
+        "compressed_bytes": 239475,
+        "unpacked_bytes": 3519823,
+        "method": 8,
+        "crc32": 938516832
+      },
+      {
+        "name": "catch_20063.csv",
+        "compressed_bytes": 683592,
+        "unpacked_bytes": 6591552,
+        "method": 8,
+        "crc32": 1673172978
+      },
+      {
+        "name": "trip_20063.csv",
+        "compressed_bytes": 690032,
+        "unpacked_bytes": 6622097,
+        "method": 8,
+        "crc32": 973372040
+      },
+      {
+        "name": "size_20063.csv",
+        "compressed_bytes": 452212,
+        "unpacked_bytes": 6953391,
+        "method": 8,
+        "crc32": 686024696
+      },
+      {
+        "name": "catch_20064.csv",
+        "compressed_bytes": 710271,
+        "unpacked_bytes": 7300401,
+        "method": 8,
+        "crc32": 1977057837
+      },
+      {
+        "name": "trip_20064.csv",
+        "compressed_bytes": 737482,
+        "unpacked_bytes": 7164891,
+        "method": 8,
+        "crc32": 629096359
+      },
+      {
+        "name": "size_20064.csv",
+        "compressed_bytes": 453342,
+        "unpacked_bytes": 7158277,
+        "method": 8,
+        "crc32": 1918345304
+      },
+      {
+        "name": "catch_20065.csv",
+        "compressed_bytes": 641229,
+        "unpacked_bytes": 6401575,
+        "method": 8,
+        "crc32": 3388486066
+      },
+      {
+        "name": "trip_20065.csv",
+        "compressed_bytes": 602870,
+        "unpacked_bytes": 5730157,
+        "method": 8,
+        "crc32": 676490829
+      },
+      {
+        "name": "size_20065.csv",
+        "compressed_bytes": 416863,
+        "unpacked_bytes": 6592915,
+        "method": 8,
+        "crc32": 4028576854
+      },
+      {
+        "name": "catch_20066.csv",
+        "compressed_bytes": 374544,
+        "unpacked_bytes": 3837177,
+        "method": 8,
+        "crc32": 3430563312
+      },
+      {
+        "name": "trip_20066.csv",
+        "compressed_bytes": 435664,
+        "unpacked_bytes": 4209593,
+        "method": 8,
+        "crc32": 492983077
+      },
+      {
+        "name": "size_20066.csv",
+        "compressed_bytes": 241974,
+        "unpacked_bytes": 3671934,
+        "method": 8,
+        "crc32": 3898062652
+      },
+      {
+        "name": "catch_20071.csv",
+        "compressed_bytes": 172127,
+        "unpacked_bytes": 1894114,
+        "method": 8,
+        "crc32": 2189533454
+      },
+      {
+        "name": "trip_20071.csv",
+        "compressed_bytes": 217341,
+        "unpacked_bytes": 2148999,
+        "method": 8,
+        "crc32": 2132698211
+      },
+      {
+        "name": "size_20071.csv",
+        "compressed_bytes": 107831,
+        "unpacked_bytes": 1528749,
+        "method": 8,
+        "crc32": 2192037779
+      },
+      {
+        "name": "catch_20072.csv",
+        "compressed_bytes": 339917,
+        "unpacked_bytes": 3549619,
+        "method": 8,
+        "crc32": 2740983132
+      },
+      {
+        "name": "trip_20072.csv",
+        "compressed_bytes": 395241,
+        "unpacked_bytes": 3876035,
+        "method": 8,
+        "crc32": 4084112875
+      },
+      {
+        "name": "size_20072.csv",
+        "compressed_bytes": 213276,
+        "unpacked_bytes": 3055049,
+        "method": 8,
+        "crc32": 2504074363
+      },
+      {
+        "name": "catch_20073.csv",
+        "compressed_bytes": 715042,
+        "unpacked_bytes": 7094639,
+        "method": 8,
+        "crc32": 3721953444
+      },
+      {
+        "name": "trip_20073.csv",
+        "compressed_bytes": 735309,
+        "unpacked_bytes": 7199259,
+        "method": 8,
+        "crc32": 3745757495
+      },
+      {
+        "name": "size_20073.csv",
+        "compressed_bytes": 461031,
+        "unpacked_bytes": 7176342,
+        "method": 8,
+        "crc32": 364471108
+      },
+      {
+        "name": "catch_20074.csv",
+        "compressed_bytes": 751143,
+        "unpacked_bytes": 7883669,
+        "method": 8,
+        "crc32": 1122595825
+      },
+      {
+        "name": "trip_20074.csv",
+        "compressed_bytes": 791841,
+        "unpacked_bytes": 7746315,
+        "method": 8,
+        "crc32": 2613449439
+      },
+      {
+        "name": "size_20074.csv",
+        "compressed_bytes": 460717,
+        "unpacked_bytes": 7268657,
+        "method": 8,
+        "crc32": 2929825226
+      },
+      {
+        "name": "catch_20075.csv",
+        "compressed_bytes": 652758,
+        "unpacked_bytes": 6656019,
+        "method": 8,
+        "crc32": 932901435
+      },
+      {
+        "name": "trip_20075.csv",
+        "compressed_bytes": 629653,
+        "unpacked_bytes": 5926328,
+        "method": 8,
+        "crc32": 2147634835
+      },
+      {
+        "name": "size_20075.csv",
+        "compressed_bytes": 409307,
+        "unpacked_bytes": 6502215,
+        "method": 8,
+        "crc32": 2248257256
+      },
+      {
+        "name": "catch_20076.csv",
+        "compressed_bytes": 427920,
+        "unpacked_bytes": 4383822,
+        "method": 8,
+        "crc32": 2789356835
+      },
+      {
+        "name": "trip_20076.csv",
+        "compressed_bytes": 468801,
+        "unpacked_bytes": 4495434,
+        "method": 8,
+        "crc32": 4047267850
+      },
+      {
+        "name": "size_20076.csv",
+        "compressed_bytes": 263267,
+        "unpacked_bytes": 4015301,
+        "method": 8,
+        "crc32": 1251402254
+      },
+      {
+        "name": "catch_20081.csv",
+        "compressed_bytes": 203609,
+        "unpacked_bytes": 2175007,
+        "method": 8,
+        "crc32": 3354484383
+      },
+      {
+        "name": "trip_20081.csv",
+        "compressed_bytes": 229034,
+        "unpacked_bytes": 2239151,
+        "method": 8,
+        "crc32": 4013014154
+      },
+      {
+        "name": "size_20081.csv",
+        "compressed_bytes": 120923,
+        "unpacked_bytes": 1713620,
+        "method": 8,
+        "crc32": 3299899762
+      },
+      {
+        "name": "catch_20082.csv",
+        "compressed_bytes": 370467,
+        "unpacked_bytes": 3808246,
+        "method": 8,
+        "crc32": 2181266858
+      },
+      {
+        "name": "trip_20082.csv",
+        "compressed_bytes": 401398,
+        "unpacked_bytes": 3895487,
+        "method": 8,
+        "crc32": 334301196
+      },
+      {
+        "name": "size_20082.csv",
+        "compressed_bytes": 228999,
+        "unpacked_bytes": 3332584,
+        "method": 8,
+        "crc32": 1717975090
+      },
+      {
+        "name": "catch_20083.csv",
+        "compressed_bytes": 700834,
+        "unpacked_bytes": 7068027,
+        "method": 8,
+        "crc32": 2487471635
+      },
+      {
+        "name": "trip_20083.csv",
+        "compressed_bytes": 733250,
+        "unpacked_bytes": 7114764,
+        "method": 8,
+        "crc32": 726192320
+      },
+      {
+        "name": "size_20083.csv",
+        "compressed_bytes": 459219,
+        "unpacked_bytes": 7209977,
+        "method": 8,
+        "crc32": 3747838213
+      },
+      {
+        "name": "catch_20084.csv",
+        "compressed_bytes": 769097,
+        "unpacked_bytes": 8212312,
+        "method": 8,
+        "crc32": 913296856
+      },
+      {
+        "name": "trip_20084.csv",
+        "compressed_bytes": 810831,
+        "unpacked_bytes": 7940283,
+        "method": 8,
+        "crc32": 2291648588
+      },
+      {
+        "name": "size_20084.csv",
+        "compressed_bytes": 461026,
+        "unpacked_bytes": 7369115,
+        "method": 8,
+        "crc32": 3365690986
+      },
+      {
+        "name": "catch_20085.csv",
+        "compressed_bytes": 651667,
+        "unpacked_bytes": 6549805,
+        "method": 8,
+        "crc32": 3079175577
+      },
+      {
+        "name": "trip_20085.csv",
+        "compressed_bytes": 608268,
+        "unpacked_bytes": 5695916,
+        "method": 8,
+        "crc32": 2126776421
+      },
+      {
+        "name": "size_20085.csv",
+        "compressed_bytes": 410642,
+        "unpacked_bytes": 6537436,
+        "method": 8,
+        "crc32": 4168506020
+      },
+      {
+        "name": "catch_20086.csv",
+        "compressed_bytes": 383876,
+        "unpacked_bytes": 3970849,
+        "method": 8,
+        "crc32": 2517698092
+      },
+      {
+        "name": "trip_20086.csv",
+        "compressed_bytes": 427527,
+        "unpacked_bytes": 4076197,
+        "method": 8,
+        "crc32": 4059672127
+      },
+      {
+        "name": "size_20086.csv",
+        "compressed_bytes": 237407,
+        "unpacked_bytes": 3644455,
+        "method": 8,
+        "crc32": 1478206845
+      },
+      {
+        "name": "catch_20091.csv",
+        "compressed_bytes": 184969,
+        "unpacked_bytes": 2003750,
+        "method": 8,
+        "crc32": 4279503706
+      },
+      {
+        "name": "trip_20091.csv",
+        "compressed_bytes": 220679,
+        "unpacked_bytes": 2144450,
+        "method": 8,
+        "crc32": 2483832702
+      },
+      {
+        "name": "size_20091.csv",
+        "compressed_bytes": 111500,
+        "unpacked_bytes": 1633639,
+        "method": 8,
+        "crc32": 3153596934
+      },
+      {
+        "name": "catch_20092.csv",
+        "compressed_bytes": 340250,
+        "unpacked_bytes": 3581251,
+        "method": 8,
+        "crc32": 1883757983
+      },
+      {
+        "name": "trip_20092.csv",
+        "compressed_bytes": 397382,
+        "unpacked_bytes": 3834782,
+        "method": 8,
+        "crc32": 2340521823
+      },
+      {
+        "name": "size_20092.csv",
+        "compressed_bytes": 210238,
+        "unpacked_bytes": 3086262,
+        "method": 8,
+        "crc32": 3513507973
+      },
+      {
+        "name": "catch_20093.csv",
+        "compressed_bytes": 686704,
+        "unpacked_bytes": 6946803,
+        "method": 8,
+        "crc32": 4055958365
+      },
+      {
+        "name": "trip_20093.csv",
+        "compressed_bytes": 722250,
+        "unpacked_bytes": 6954581,
+        "method": 8,
+        "crc32": 2620377873
+      },
+      {
+        "name": "size_20093.csv",
+        "compressed_bytes": 448041,
+        "unpacked_bytes": 7222620,
+        "method": 8,
+        "crc32": 722781479
+      },
+      {
+        "name": "catch_20094.csv",
+        "compressed_bytes": 717384,
+        "unpacked_bytes": 7434950,
+        "method": 8,
+        "crc32": 2967284449
+      },
+      {
+        "name": "trip_20094.csv",
+        "compressed_bytes": 747393,
+        "unpacked_bytes": 7152795,
+        "method": 8,
+        "crc32": 2507659909
+      },
+      {
+        "name": "size_20094.csv",
+        "compressed_bytes": 444811,
+        "unpacked_bytes": 7331778,
+        "method": 8,
+        "crc32": 365731094
+      },
+      {
+        "name": "catch_20095.csv",
+        "compressed_bytes": 618843,
+        "unpacked_bytes": 6301103,
+        "method": 8,
+        "crc32": 2080775174
+      },
+      {
+        "name": "trip_20095.csv",
+        "compressed_bytes": 616865,
+        "unpacked_bytes": 5767610,
+        "method": 8,
+        "crc32": 2513267634
+      },
+      {
+        "name": "size_20095.csv",
+        "compressed_bytes": 393067,
+        "unpacked_bytes": 6308059,
+        "method": 8,
+        "crc32": 3805999206
+      },
+      {
+        "name": "catch_20096.csv",
+        "compressed_bytes": 326877,
+        "unpacked_bytes": 3262536,
+        "method": 8,
+        "crc32": 1403520340
+      },
+      {
+        "name": "trip_20096.csv",
+        "compressed_bytes": 363779,
+        "unpacked_bytes": 3402224,
+        "method": 8,
+        "crc32": 2928470258
+      },
+      {
+        "name": "size_20096.csv",
+        "compressed_bytes": 202866,
+        "unpacked_bytes": 3020240,
+        "method": 8,
+        "crc32": 917388096
+      }
+    ],
+    "member_count": 90,
+    "unpacked_bytes": 453390529,
+    "central_directory_offset": 40266280,
+    "central_directory_bytes": 6960
+  },
+  "year_partition_filename_hints": {
+    "2005": {
+      "member_counts": {
+        "catch": 6,
+        "trip": 6,
+        "size": 6
+      },
+      "unpacked_bytes_all_members": 91089532
+    },
+    "2006": {
+      "member_counts": {
+        "catch": 6,
+        "trip": 6,
+        "size": 6
+      },
+      "unpacked_bytes_all_members": 89957768
+    },
+    "2007": {
+      "member_counts": {
+        "catch": 6,
+        "trip": 6,
+        "size": 6
+      },
+      "unpacked_bytes_all_members": 92400565
+    },
+    "2008": {
+      "member_counts": {
+        "catch": 6,
+        "trip": 6,
+        "size": 6
+      },
+      "unpacked_bytes_all_members": 92553231
+    },
+    "2009": {
+      "member_counts": {
+        "catch": 6,
+        "trip": 6,
+        "size": 6
+      },
+      "unpacked_bytes_all_members": 87389433
+    }
+  },
+  "unrecognized_members": [],
+  "minimum_required_caps": {
+    "compressed_bytes": 40273262,
+    "unpacked_bytes": 453390529,
+    "members": 90,
+    "max_peryear_unpacked_bytes": 92553231
+  },
+  "proposed_caps_if_parent_approves_newjob": {
+    "full_archive_GETs": 1,
+    "compressed_bytes": 41000000,
+    "unpacked_bytes": 800000000,
+    "members": 1000,
+    "peryear_unpacked_bytes": 200000000,
+    "spacing_seconds": 1,
+    "redirects": false,
+    "retries": false,
+    "auth": false
+  },
+  "budget_note": "40,273,262B exceeds previous40,000,000B limit; proposeNEW41,000,000B cap, not globalcapchange or currentdownloadpermission.",
+  "overlap_2010_2014_years": [],
+  "overlap_note": "Published2005\u20132009block hasno calendaryearoverlap2010\u20132014; no doublecount claimed. ActualIDoriginalyears/borrowedcopies stillmust be checked after authorizedCSVinspection.",
+  "schema_context": "90ZIPmembers, 6trip/6catch/6sizeperyear2005\u20132009. Filenames andCDsizes alone do NOT proveCSVheaders, calendar/sourceIDformat, IMP, gear/completion/party/catchallocation fields or readycounts. No actualCSVschema claimed.",
+  "potential_future_scope_six_existing_reviewed_targets": {
+    "noaa_sp_code:8777020102": {
+      "source_label": "BLUE CATFISH",
+      "scientific_name": "Ictalurus furcatus",
+      "candidate_typical_group": "mixed_feeders"
+    },
+    "noaa_sp_code:8835430201": {
+      "source_label": "PINFISH",
+      "scientific_name": "Lagodon rhomboides",
+      "candidate_typical_group": "mixed_feeders"
+    },
+    "noaa_sp_code:8776010101": {
+      "source_label": "COMMON CARP",
+      "scientific_name": "Cyprinus carpio",
+      "candidate_typical_group": "mixed_feeders"
+    },
+    "noaa_sp_code:8777020105": {
+      "source_label": "CHANNEL CATFISH",
+      "scientific_name": "Ictalurus punctatus",
+      "candidate_typical_group": "mixed_feeders"
+    },
+    "noaa_sp_code:8836010101": {
+      "source_label": "STRIPED MULLET",
+      "scientific_name": "Mugil cephalus",
+      "candidate_typical_group": "herbivores"
+    },
+    "noaa_sp_code:8836010102": {
+      "source_label": "WHITE MULLET",
+      "scientific_name": "Mugil curema",
+      "candidate_typical_group": "herbivores"
+    }
+  },
+  "scope_is_proposal_not_extraction": true,
+  "source_units": "Onlyrevieweddeclaredtargetinterviews aftersourceproof; nofish/size rows as sessions, noallrawincore, oneoriginalcombinedasset notfivecopies.",
+  "readiness_or_quota_predicted": false,
+  "inspector_sha256": "6d64bacc9370559b11e29efc5930553a0e4e25838a4bf1c09b93f1433abcda99",
+  "old_snapshots_or_global_caps_changed": false,
+  "new_records": 0,
+  "quota_claimed": 0
+}

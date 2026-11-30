@@ -1,0 +1,70 @@
+{
+  "source_pair_coverage_not_duplicate_candidates": {
+    "ayu_personal_annual_diary|casting_staff_reports": {
+      "exact_normalized_place_labels_in_common": 11,
+      "reported_calendar_dates_in_common": 158,
+      "date_exact_place_pairs_in_common": 0
+    },
+    "ayu_personal_annual_diary|gunma_personal_ayu": {
+      "exact_normalized_place_labels_in_common": 0,
+      "reported_calendar_dates_in_common": 10,
+      "date_exact_place_pairs_in_common": 0
+    },
+    "ayu_personal_annual_diary|katsuki_ayu_cached": {
+      "exact_normalized_place_labels_in_common": 1,
+      "reported_calendar_dates_in_common": 170,
+      "date_exact_place_pairs_in_common": 1
+    },
+    "casting_staff_reports|gunma_personal_ayu": {
+      "exact_normalized_place_labels_in_common": 3,
+      "reported_calendar_dates_in_common": 52,
+      "date_exact_place_pairs_in_common": 0
+    },
+    "casting_staff_reports|katsuki_ayu_cached": {
+      "exact_normalized_place_labels_in_common": 0,
+      "reported_calendar_dates_in_common": 6,
+      "date_exact_place_pairs_in_common": 0
+    },
+    "gunma_personal_ayu|katsuki_ayu_cached": {
+      "exact_normalized_place_labels_in_common": 0,
+      "reported_calendar_dates_in_common": 0,
+      "date_exact_place_pairs_in_common": 0
+    }
+  },
+  "source_unit_counts": {
+    "ayu_personal_annual_diary": 990,
+    "casting_staff_reports": 1154,
+    "gunma_personal_ayu": 130,
+    "katsuki_ayu_cached": 1037
+  },
+  "rate_ready_source_unit_counts": {
+    "ayu_personal_annual_diary": 856,
+    "casting_staff_reports": 1154,
+    "gunma_personal_ayu": 130,
+    "katsuki_ayu_cached": 986
+  },
+  "complete_date_place_point_rows": 3214,
+  "cross_provider_date_place_quantity_pairs": 0,
+  "provider_pair_counts": {},
+  "pairs_also_equal_reported_elapsed": 0,
+  "pairs_also_equal_reported_clocks": 0,
+  "pairs_with_shared_raw_body_sha256": 0,
+  "checked_cross_source_links": 0,
+  "cross_provider_shared_raw_body_groups": 0,
+  "date_exact_place_quantity_disagreement_or_missing_pairs": 1,
+  "actor_hashes_compared": false,
+  "source_unit_counts_are_not_ecological_replicates": true,
+  "coincidences_are_not_duplicate_proof": true,
+  "absence_is_not_independence_proof": true,
+  "quantities_may_have_different_decoy_party_basis": true,
+  "http_calls": 0,
+  "quota_changes": 0,
+  "snapshot": {
+    "sqlite_sha256": "0a13bdd45abbcb96a01b708a2196b230db9125cc6c5d2df116c9a7f7c1c1915a",
+    "file_bytes": 1729363968,
+    "immutable_before_after_verified": true,
+    "sqlite_query_only_read_transaction": true
+  },
+  "casting_qualified_expected1154_checked": true,
+  "private_references_sha256": "3a438caceec4701cb73524f2abd26d773b046cc80cffe3082e70221068f708bc"
+}

@@ -1,0 +1,45 @@
+{
+  "format": "fishtactix.japan-cross-provider-exact-metadata-review/v1",
+  "reviewed_on": "2026-12-01",
+  "status": "Read-only completion QA only; no mainmerge/dedup/quota changes.",
+  "source_scope": "Ayudendou990, Gunma130, Katsuki1037; Casting only1154 explicitly targeted Ayu qualified reported outings with matching source table point. Other Casting taxa/unqualified reports excluded.",
+  "api": "audit_rows(rows, checked_cross_source_links=()) -> publicaggregate, private source-keyreferences; read_snapshot(path) -> rows, immutablebinding",
+  "comparison_contract": [
+    "NFKC plus removal of whitespace only for exact source river/place label; no river aliases, prefecture stripping, fuzzy geography or location inference.",
+    "Compare only cross-provider exact source date+normalized source place+reported point; elapsed and full local clock intervals tested separately where available.",
+    "No author names, actor identifiers, HMAC/salt equivalence, private coordinates or identity inference.",
+    "Separate diagnostic date/place coincidences with differing/missing quantity; differing decoy/tally scopes can prevent exact point equality.",
+    "Shared identical raw-body SHA would be source-copy evidence only, not proof that all rows are one outing. Only externally checked explicit same-outing links can be supplied; none currently supplied."
+  ],
+  "actual_result": {
+    "records": 3311,
+    "complete_date_place_point_rows": 3214,
+    "exact_date_place_quantity_pairs": 0,
+    "exact_date_place_only_quantity_disagreement_pairs": 1,
+    "weak_pair_scope": "Ayudendou versus Katsuki. Reported quantities37 versus21 and declared elapsed28800 versus12600 seconds differ; clocks09:00–17:00 versus07:00–10:30 differ. This is a date/place coincidence, not actor identity, exact tuple match or proved shared outing. Source-key bindings remain private.",
+    "shared_raw_body_sha_groups": 0,
+    "checked_cross_provider_same_outing_links": 0
+  },
+  "interpretation": "No known exact cross-provider duplicate tuple or checked same-outing link was found under this narrow metadata protocol. This does not prove independence: source labels can differ, party/decoy bases can differ, windows can be partial, source metadata are incomplete and actor identities were intentionally not compared. These source observational units must not be described as ecological replicates. No automatic consolidation or quota reduction is justified by this audit alone.",
+  "audit_path": "tools/bite_research/japan_cross_provider_duplicates_audit.json",
+  "audit_sha256": "efa05fd5c76dfa98a474eb743e933a1d4182f309474d9060390a60c21ddf31c2",
+  "private_references_path": "research-data/japan-cross-provider-20261201/private-source-key-coincidences.json",
+  "private_references_sha256": "3a438caceec4701cb73524f2abd26d773b046cc80cffe3082e70221068f708bc",
+  "snapshot": {
+    "sqlite_sha256": "0a13bdd45abbcb96a01b708a2196b230db9125cc6c5d2df116c9a7f7c1c1915a",
+    "file_bytes": 1729363968,
+    "immutable_before_after_verified": true,
+    "sqlite_query_only_read_transaction": true
+  },
+  "module_sha256": "9dded06638d09016009403a57e50a50943a066d1423287f0af122ab455389202",
+  "verification": {
+    "synthetic_tests": 10,
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "read_snapshot": "mode=ro/query_only transaction; before/after entirefile SHA/inode/size/mtime; reject nonempty WAL/journal instead of retry/rebuilding",
+    "actual_replay_network": "socket forbidden",
+    "source_records_modified": 0,
+    "http_calls": 0,
+    "quota_changes": 0
+  }
+}

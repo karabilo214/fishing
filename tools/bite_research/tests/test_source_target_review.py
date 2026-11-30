@@ -49,6 +49,31 @@ class SourceTargetReviewTests(unittest.TestCase):
         apply_noaa_target_review([record], self.sha)
         self.assertEqual(record["target_taxa"], [])
 
+    def test_exact_striped_bass_adds_diversity_without_assigning_hybrids_or_fish_age(self):
+        record = row(
+            ["8835020102"],
+            ["STRIPED BASS"],
+            effort=2,
+            rate_ready=True,
+            outcomes={"reported_catch": 0},
+        )
+        apply_noaa_target_review([record], self.sha)
+        self.assertEqual(record["target_taxa"], ["Morone saxatilis"])
+        self.assertEqual(record["effort"], 2)
+        self.assertEqual(record["outcomes"], {"reported_catch": 0})
+        self.assertNotIn("life_stage", record["context"])
+        profiles = json.loads(NOAA_REVIEW.with_name("feeding_profiles.json").read_text())[
+            "profiles"
+        ]
+        profile = next(p for p in profiles if p["scientific_name"] == "Morone saxatilis")
+        self.assertEqual(profile["group"], "piscivores")
+        hybrid = row(["8835020103"], ["HYBRID STRIPED BASS"])
+        apply_noaa_target_review([hybrid], self.sha)
+        self.assertEqual(hybrid["target_taxa"], [])
+        bycatch = row([], [], outcomes={"Morone saxatilis": {"count": 5}})
+        apply_noaa_target_review([bycatch], self.sha)
+        self.assertEqual(bycatch["target_taxa"], [])
+
     def test_explicit_codes_resolve_once_without_changing_effort_or_outcomes(self):
         record = row(
             ["noaa_sp_code:8835430101", "noaa_sp_code:8835430101"],

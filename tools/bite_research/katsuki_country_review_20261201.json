@@ -1,0 +1,276 @@
+{
+  "format_version": 1,
+  "reference_assets": [
+    {
+      "path": "mie-robots.txt",
+      "url": "https://www.pref.mie.lg.jp/robots.txt",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "258",
+      "bytes": 258,
+      "sha256": "56f39e5345300ed2a5bf8bc736e0540f9daa949936c1a6d2f4874b62c00feaa7"
+    },
+    {
+      "path": "mie-fishery-rivers.html",
+      "url": "https://www.pref.mie.lg.jp/KAIKUI/HP/065290020490001.htm",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 34619,
+      "sha256": "8510242a190d7209effb5b3cfe7d975530e7553373e5116bf2e25e11b3354620"
+    },
+    {
+      "path": "mlit-robots.txt",
+      "url": "https://www.kkr.mlit.go.jp/robots.txt",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "103",
+      "bytes": 103,
+      "sha256": "8d673e9799fa0f2cbf43f2293eca83afd8c818aa1a5cb78131ca0e682a97bc61"
+    },
+    {
+      "path": "mlit-nabari.html",
+      "url": "https://www.kkr.mlit.go.jp/kizujyo/about/river/nabari.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "27154",
+      "bytes": 27154,
+      "sha256": "d5f7845d1c943742ad190ea910fb6e84412ff79382b6528f9880ee637365df4b"
+    },
+    {
+      "path": "nara-robots.txt",
+      "url": "https://www.pref.nara.lg.jp/robots.txt",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "43",
+      "bytes": 43,
+      "sha256": "68409cec2c9c5d3185442190c7c1922e8f934c882852e190b660e16e4fb3d3cc"
+    },
+    {
+      "path": "nara-soni-country-reference.html",
+      "url": "https://www.pref.nara.lg.jp/n002/56109.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "45012",
+      "bytes": 45012,
+      "sha256": "3ca7a8df9962b804c1027897cd5ee9a180eaed6a8205e5e2100a72459e4bd044"
+    }
+  ],
+  "ordinary_request_count": 6,
+  "government_html_pages": 3,
+  "received_bytes": 107189,
+  "budget": {
+    "total_bytes": 500000,
+    "gov_html_pages": 3,
+    "per_page_bytes": 200000
+  },
+  "actual_user_agent": "FishTactix public metadata research",
+  "primary_scope": "Country-only domestic river-name reference. Notcoordinates/depth/timezone/weather, notofficialwaterbodyID, notangler/home/shopposition.",
+  "reviewed_exact_labels": {
+    "名張川": {
+      "primary_url": "https://www.kkr.mlit.go.jp/kizujyo/about/river/nabari.html",
+      "primary_asset_sha256": "d5f7845d1c943742ad190ea910fb6e84412ff79382b6528f9880ee637365df4b",
+      "locator": "名張川の改修 / basin description; Japanese MLIT domestic river project.",
+      "additional_reference_sha256": "8510242a190d7209effb5b3cfe7d975530e7553373e5116bf2e25e11b3354620"
+    },
+    "青蓮寺川": {
+      "primary_url": "https://www.pref.mie.lg.jp/KAIKUI/HP/065290020490001.htm",
+      "primary_asset_sha256": "8510242a190d7209effb5b3cfe7d975530e7553373e5116bf2e25e11b3354620",
+      "locator": "三重県内水面 river/fishery table, 青蓮寺川; also MLIT Nabari basin tributary.",
+      "additional_reference_sha256": "d5f7845d1c943742ad190ea910fb6e84412ff79382b6528f9880ee637365df4b"
+    }
+  },
+  "canonical_registry_sha256": "a23c887d53d977c3301ed1e387b5803a56cf8d783d1c22979864d2d4304cef87",
+  "canonical_source_assets": [
+    {
+      "path": "katsuki-three-year-pilot-20261130/annual2005.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2005.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "18888",
+      "bytes": 18888,
+      "sha256": "4e7e2224968320076019706fbeb806e46b94176472d63b45874697cbf9c326c9",
+      "year": 2005
+    },
+    {
+      "path": "katsuki-ayu-pilot-20261130/annual2006.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2006.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "194861",
+      "bytes": 194861,
+      "sha256": "dc365f5c36e2aeafeb8fd866ff0ec03b3a524f91563ef7e9b9584b1d522b7219",
+      "year": 2006
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2007.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2007.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "202594",
+      "bytes": 202594,
+      "sha256": "bcc058c3bcea3da293d90f4241aeea295ca9a86bedc9d696eacd308701747cfa",
+      "year": 2007
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2008.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2008.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "122540",
+      "bytes": 122540,
+      "sha256": "404dad6f6cca3b4c371931e678e718fd91b696148583b97c7ad80a7a6092d796",
+      "year": 2008
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2009.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2009.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "143329",
+      "bytes": 143329,
+      "sha256": "17a6fc1b68f1a072e2f063ccd0c6e2f8992ece1352a838f6ad07c86a528c2082",
+      "year": 2009
+    },
+    {
+      "path": "katsuki-three-year-pilot-20261130/annual2010.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2010.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "150815",
+      "bytes": 150815,
+      "sha256": "597d71ebf30682ce97ca768c38a3f3233fb3173fcccad0b71b69fadbfdbcbf44",
+      "year": 2010
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2011.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2011.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "62456",
+      "bytes": 62456,
+      "sha256": "7b10f2862b3364c9f8314368a2ef0fb15b200e57d054324f0ed9346bdc5f2d77",
+      "year": 2011
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2012.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2012.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "83921",
+      "bytes": 83921,
+      "sha256": "bfc23d07fda0640b568a79203c2128b9bf843f35a856a8327aee959d2c126dd3",
+      "year": 2012
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2013.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2013.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "75845",
+      "bytes": 75845,
+      "sha256": "ca1ab573abfed6da0e222f30e970e6ac63138a3791d6709da944b597ac3df0b1",
+      "year": 2013
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2014.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2014.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "31928",
+      "bytes": 31928,
+      "sha256": "94dbca558617f243dda42d6a6c625355b6ea5066945fbb49d6d8eb5409faab9b",
+      "year": 2014
+    },
+    {
+      "path": "katsuki-eight-annual-20261130/annual2015.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2015.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "28887",
+      "bytes": 28887,
+      "sha256": "b964362d6703c9da56d291eb89cd14af2e376afd545877da6639d040c61fc4af",
+      "year": 2015
+    },
+    {
+      "path": "katsuki-three-year-pilot-20261130/annual2019.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2019.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "17668",
+      "bytes": 17668,
+      "sha256": "35d2fea8bc83f9ebc20a1a9c31909a8266a727953d93453e6685ee1c4b28c0a9",
+      "year": 2019
+    },
+    {
+      "path": "katsuki-discovery-20261130/annual2025-published.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2025.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "64428",
+      "bytes": 64428,
+      "sha256": "267cb6102a29aca74bcf9130040db2bb708444d26f2df4d87832f6501c9da8f6",
+      "year": 2025
+    }
+  ],
+  "cached_biology": "MieAyu dietpage has no relevant Nabari rivernames; not used as geographyproof.",
+  "negative_reference": "FetchedNara municipalguide currentHTMLdoesnotcontain曽爾川 despiteoldersearchsnippet; notused. Noexactaliasproofobtainedfor太郎生川/長瀬川/曽爾川/比奈知川.",
+  "country_audit": {
+    "supported_reports": 975,
+    "unresolved_reports": 52,
+    "competition_context_units_not_assigned": 10,
+    "supported_label_counts": {
+      "名張川": 971,
+      "青蓮寺川": 4
+    },
+    "unresolved_source_labels": {
+      "長瀬川": 11,
+      "曽爾川": 4,
+      "太郎生川": 12,
+      "名張市": 1,
+      "太郎生川（太郎支部）": 4,
+      "太郎生川 （太郎支部）": 13,
+      "太郎生川(太郎支部)": 6,
+      "比奈知川": 1
+    }
+  },
+  "same_actor_date_river_audit": {
+    "same_actor_label_date_river_clusters": 4,
+    "reports_in_those_clusters": 8,
+    "extra_rows_over_one_per_cluster": 4,
+    "cluster_size_histogram": {
+      "2": 4
+    },
+    "overlapping_reported_window_clusters": 3,
+    "equal_reported_count_clusters": 2,
+    "exact_source_copy_previously_removed": 1,
+    "decision": "Do notcollapseorassumeindependence; repeatedHMAClabelnotverifiedperson. Threeoverlapping-windowclusters need source-specificsameouting/cumulativeupdate review; preserve q. Groupedvalidationrecommended."
+  },
+  "privacy": "Publicaggregates/referencepins only, no actorHMACs/names/homeaddresses/precisefishingpoints/key.",
+  "quota_change": 0,
+  "canonical_or_pilot_changed": false,
+  "adapter_sha256": "6867846921a69559f5cb9d84158e476cd31aabbde51102f2880ca1f06080cb38",
+  "verified_live_country_counts": {
+    "JP": 975,
+    "unassigned": 62
+  }
+}

@@ -1753,6 +1753,134 @@ def main(argv=None):
     for asset in gunma_assets:
         relative = Path(asset["path"])
         inventory.append({**asset, "root": str(relative.parent), "path": relative.name})
+    from .casting_ayu_outing_qualification import load_extension as load_casting_outings
+
+    casting_overlays, casting_outing_audit, casting_reused_assets = load_casting_outings(
+        unit, records, root=HERE.parents[1], data_root=args.data
+    )
+    registered_asset_sha256 = {asset["sha256"] for asset in inventory}
+    if any(
+        asset["sha256"] not in registered_asset_sha256
+        and not asset.get("auxiliary_primary_profile_evidence")
+        for asset in casting_reused_assets
+    ):
+        raise ValueError("Casting qualification introduced an unregistered report asset")
+    casting_replacements = {}
+    for row in casting_overlays:
+        key = (row["source_id"], row["unit_key"])
+        if key in casting_replacements:
+            raise ValueError("Repeated Casting qualification destination")
+        if row["context"].get("reported_fishing_outing_session"):
+            if row.get("target_group_override") not in (None, "herbivores"):
+                raise ValueError("Casting river profile conflicts with existing target group")
+            row["target_taxa"] = sorted(set(row["target_taxa"]) | {"Plecoglossus altivelis"})
+            row["target_group_override"] = "herbivores"
+            row["context"]["source_table_and_selected_quantity_are_not_additive"] = True
+        casting_replacements[key] = row
+    matched_casting = 0
+    for position, row in enumerate(records):
+        key = (row["source_id"], row["unit_key"])
+        if key in casting_replacements:
+            records[position] = casting_replacements.pop(key)
+            matched_casting += 1
+    if casting_replacements or matched_casting != len(casting_overlays):
+        raise ValueError("Casting qualification destination missing")
+    from .katsuki_cached_canonical import load_batch as load_katsuki_sessions
+
+    katsuki_rows, katsuki_audit, katsuki_assets = load_katsuki_sessions(
+        args.data,
+        unit,
+        actor_hmac_key=(args.data / "katsuki-ayu-pilot-20261130/actor-hmac.key").read_bytes(),
+    )
+    from .katsuki_country_review import attach_review as attach_katsuki_country
+
+    katsuki_country_path = HERE / "katsuki_country_review_20261201.json"
+    katsuki_country_review = json.loads(katsuki_country_path.read_text())
+    country_root = args.data / "katsuki-country-reference-20261201"
+    for asset in katsuki_country_review["reference_assets"]:
+        raw = (country_root / asset["path"]).read_bytes()
+        if len(raw) != asset["bytes"] or hashlib.sha256(raw).hexdigest() != asset["sha256"]:
+            raise ValueError("Katsuki primary country reference changed")
+    katsuki_rows = attach_katsuki_country(katsuki_rows, katsuki_country_path)
+    katsuki_audit["country_reference_units"] = sum(r["country"] == "JP" for r in katsuki_rows)
+    katsuki_audit["country_review_sha256"] = hashlib.sha256(
+        katsuki_country_path.read_bytes()
+    ).hexdigest()
+    for row in katsuki_rows:
+        context = row["context"]
+        if row["rate_ready"] and context.get("actor_hmac_private") and row["local_date"]:
+            cluster = canonical(
+                [
+                    row["source_id"],
+                    context["actor_hmac_private"],
+                    row["local_date"],
+                    context.get("source_river_label"),
+                ]
+            )
+            context["probable_shared_outing_cluster_hash"] = hashlib.sha256(
+                cluster.encode()
+            ).hexdigest()
+            context["probable_shared_outing_cluster_basis"] = (
+                "conservative_same_reported_actor_label_day_river_not_proven_identity_or_duplicate"
+            )
+            context["ecological_independence_established"] = False
+    katsuki_audit["ready_conservative_actor_day_river_clusters"] = len(
+        {
+            row["context"].get("probable_shared_outing_cluster_hash", row["unit_key"])
+            for row in katsuki_rows
+            if row["rate_ready"]
+        }
+    )
+    country_reference_sha256 = {
+        evidence["primary_asset_sha256"]
+        for evidence in katsuki_country_review["reviewed_exact_labels"].values()
+    }
+    for asset in katsuki_country_review["reference_assets"]:
+        if asset["sha256"] in country_reference_sha256:
+            katsuki_assets.append(
+                {
+                    **asset,
+                    "path": str(Path("katsuki-country-reference-20261201") / asset["path"]),
+                    "source": "katsuki_ayu_cached",
+                    "license": "government_river_reference_research_review",
+                    "role": "country_only_reference_not_fishing_point",
+                    "product_export_enabled": False,
+                }
+            )
+    records += katsuki_rows
+    for asset in katsuki_assets:
+        relative = Path(asset["path"])
+        inventory.append({**asset, "root": str(relative.parent), "path": relative.name})
+    from .noaa_2000_2004_sessions import load_batch as load_noaa_2000_2004
+
+    earliest_rows, earliest_audit, earliest_assets = load_noaa_2000_2004(
+        HERE.parents[1], unit, data_root=args.data
+    )
+    earliest_identities = {(row["source_id"], row["unit_key"]) for row in records}
+    if any((row["source_id"], row["unit_key"]) in earliest_identities for row in earliest_rows):
+        raise ValueError("Earliest historical cohort overlaps an existing source identity")
+    records += earliest_rows
+    inventory += [{**asset, "root": "noaa-2000-2004-pilot-20261201"} for asset in earliest_assets]
+    from .noaa_2005_2009_sessions import load_batch as load_noaa_2005_2009
+
+    oldest_rows, oldest_audit, oldest_assets = load_noaa_2005_2009(
+        HERE.parents[1], unit, data_root=args.data
+    )
+    oldest_identities = {(row["source_id"], row["unit_key"]) for row in records}
+    if any((row["source_id"], row["unit_key"]) in oldest_identities for row in oldest_rows):
+        raise ValueError("Older historical cohort overlaps an existing source identity")
+    records += oldest_rows
+    inventory += [{**asset, "root": "noaa-2005-2009-pilot-20261201"} for asset in oldest_assets]
+    from .noaa_2010_2014_sessions import load_batch as load_noaa_2010_2014
+
+    earlier_rows, earlier_audit, earlier_assets = load_noaa_2010_2014(
+        HERE.parents[1], unit, data_root=args.data
+    )
+    earlier_identities = {(row["source_id"], row["unit_key"]) for row in records}
+    if any((row["source_id"], row["unit_key"]) in earlier_identities for row in earlier_rows):
+        raise ValueError("Earlier historical cohort overlaps an existing source identity")
+    records += earlier_rows
+    inventory += [{**asset, "root": "noaa-2010-2014-pilot-20261130"} for asset in earlier_assets]
     from .noaa_2015_2019_sessions import load_batch as load_noaa_combined_mixed
 
     combined_rows, combined_audit, combined_assets = load_noaa_combined_mixed(
@@ -1912,6 +2040,26 @@ def main(argv=None):
             "ayu_personal_annual_diary": ayu_audit,
             "ayu_country_context": ayu_country_audit,
             "gunma_personal_ayu": gunma_audit,
+            "casting_ayu_reported_outings": casting_outing_audit,
+            "casting_ayu_reported_outing_review_sha256": hashlib.sha256(
+                (HERE / "casting_ayu_outing_qualification_review.json").read_bytes()
+            ).hexdigest(),
+            "katsuki_cached_ayu": katsuki_audit,
+            "katsuki_session_bridge_review_sha256": hashlib.sha256(
+                (HERE / "katsuki_cached_canonical_20261130.json").read_bytes()
+            ).hexdigest(),
+            "noaa_combined_2000_2004_six_targets": earliest_audit,
+            "noaa_combined_2000_2004_review_sha256": hashlib.sha256(
+                (HERE / "noaa_2000_2004_sessions.json").read_bytes()
+            ).hexdigest(),
+            "noaa_combined_2005_2009_six_targets": oldest_audit,
+            "noaa_combined_2005_2009_review_sha256": hashlib.sha256(
+                (HERE / "noaa_2005_2009_sessions.json").read_bytes()
+            ).hexdigest(),
+            "noaa_combined_2010_2014_six_targets": earlier_audit,
+            "noaa_combined_2010_2014_review_sha256": hashlib.sha256(
+                (HERE / "noaa_2010_2014_sessions.json").read_bytes()
+            ).hexdigest(),
             "noaa_combined_2015_2019_mixed": combined_audit,
             "noaa_combined_2015_2019_carp_channel": addon_audit,
             "noaa_combined_2015_2019_mugil": mugil_audit,

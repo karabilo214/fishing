@@ -1,0 +1,151 @@
+{
+  "format": "fishtactix.noaa-striped-bass-typical-profile-review/v1",
+  "reviewed_on": "2026-12-01",
+  "status": "Reviewed biological identity/profile proposals only; global profiles, mappings, core, rows and quotas unchanged.",
+  "verdict": "Exact NOAA STRIPED BASS target code is eligible for a typical angling-sized piscivore semantic profile. This is useful geographic diversity, not another Escanaba replicate; no automatic Eurasian transfer or independent-waterbody count is claimed.",
+  "scientific_name": "Morone saxatilis",
+  "proposed_semantic_profile_path": "tools/bite_research/noaa_striped_bass_profile_proposal_20261201.json",
+  "proposed_mapping_path": "tools/bite_research/noaa_striped_bass_mapping_proposal_20261201.json",
+  "primary_evidence": {
+    "url": "https://www.fisheries.noaa.gov/species/atlantic-striped-bass/seafood",
+    "title": "NOAA Fisheries: Atlantic Striped Bass: Seafood",
+    "path": "research-data/noaa-striped-bass-profile-20261201/atlantic-striped-bass.html",
+    "sha256": "be10145d3b920c7ed568cbb0673f2bafb0b483c9fe28cff2f1a908a0a866f1ff",
+    "bytes": 181859,
+    "identity_locator": "p.species-overview__header-subname",
+    "identity_meaning": "The Atlantic striped bass page identifies Morone saxatilis.",
+    "diet_locator": "div.field--name-field-biology > ul",
+    "short_quote": "Adults are piscivorous (fish-eating)",
+    "diet_meaning": "NOAA identifies adult fish predation while also listing invertebrate prey. Larvae use zooplankton; juveniles have a broader small-prey diet.",
+    "region_locator": "div.field--name-field-loc-description; div.field--name-field-habitat",
+    "region_meaning": "The account covers Atlantic coastal distribution and introduced inland/West Coast populations; migration and estuarine residence vary.",
+    "interpretation": "The nonexclusive piscivore label fits typical larger angling fish; it is not a stomach observation, proof of adulthood or universal prey partition. Known larval/juvenile context and retained size information should remain available for separate masks."
+  },
+  "source_exact_identity": {
+    "archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+    "fields": "trip_2024[1-6].csv PRIM1/PRIM2 paired with respective PRIM1_COMMON/PRIM2_COMMON",
+    "exact_code": "8835020102",
+    "observed_label": "STRIPED BASS",
+    "target_interviews": 12494,
+    "target_slot_occurrences": 12498,
+    "dual_same_target_slot_interviews": 4,
+    "deduplication": "An interview matching both target slots is one interview, not two.",
+    "excluded_hybrid_code": "8835020103",
+    "excluded_hybrid_label": "HYBRID STRIPED BASS",
+    "generic_bass_or_caught_species_target_inference": false,
+    "code_label_pairing_verified_offline": true,
+    "scientific_identity_basis": "Exact archived target label plus NOAA official species account; no hybrid/generic alias promotion."
+  },
+  "cached_2024_counts_and_diversity": {
+    "source_archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+    "source_members": [
+      {
+        "member": "trip_20241.csv",
+        "sha256": "d917878a54b7917a0e844cf4e69c895fafe70972dc6c203e09d1f7c7af6a96ac"
+      },
+      {
+        "member": "trip_20242.csv",
+        "sha256": "97df027af97606fdeb3311ec23be165c0c3829ea7c212dbf6d214780d5a835cf"
+      },
+      {
+        "member": "trip_20243.csv",
+        "sha256": "83739d10cdf47cc7ae45eab96cf434516c29ecda1364e15f39655753d29c3bf1"
+      },
+      {
+        "member": "trip_20244.csv",
+        "sha256": "496b53f76fc31afab4f12f30adcac34a88ccace39485ebb8292e67d3467643c3"
+      },
+      {
+        "member": "trip_20245.csv",
+        "sha256": "621b696a8eaf38467df519d18358e6d7958a5f0bec500e9ef5896b6f4ad9dd27"
+      },
+      {
+        "member": "trip_20246.csv",
+        "sha256": "4a26957eff859dc49b817510b2c8db5dfd7e867c423a1c886e59a19022a0c404"
+      }
+    ],
+    "exact_target_code": "8835020102",
+    "observed_target_labels": {
+      "STRIPED BASS": 12498
+    },
+    "exact_target_interviews": 12494,
+    "both_target_slots_same_code_interviews": 4,
+    "state_code_interview_counts": {
+      "37": 60,
+      "9": 1385,
+      "25": 3156,
+      "44": 1204,
+      "10": 225,
+      "24": 1036,
+      "34": 2107,
+      "36": 1334,
+      "51": 91,
+      "23": 1212,
+      "33": 679,
+      "45": 3,
+      "12": 1,
+      "13": 1
+    },
+    "mode_f_interview_counts": {
+      "3": 63,
+      "8": 7115,
+      "1": 590,
+      "5": 1518,
+      "2": 633,
+      "4": 77,
+      "6": 609,
+      "7": 1889
+    },
+    "wave_interview_counts": {
+      "1": 38,
+      "2": 746,
+      "3": 4452,
+      "4": 3419,
+      "5": 2298,
+      "6": 1541
+    },
+    "distinct_reported_state_site_pairs": 629,
+    "reported_site_count_is_not_distinct_waterbody_count": true,
+    "frozen_existing_protocol_counts": {
+      "source_code": "noaa_sp_code:8835020102",
+      "source_label": "STRIPED BASS",
+      "interviews": 12494,
+      "rate_ready_sessions": 11424,
+      "ready_zero_sessions": 4740,
+      "rate_ready_identified_party_clusters": 7154
+    },
+    "no_catch_species_inferred_target": true,
+    "fish_life_stage_not_inferred_from_respondent_AGE": true,
+    "new_rows_created": 0
+  },
+  "counting_limits": [
+    "11424 existing protocol-ready interviews are not7154 independent ecological replicates; party grouping is inherited.",
+    "629 reported state/site pairs are interview-site context, not629 verified fishing waterbodies or angler coordinates.",
+    "Fourteen reported state codes and six source waves support geographic/seasonal stratification; regional prey and method contexts must remain distinct.",
+    "Ready zero counts are inherited existing protocol outcomes, not a newly invented striped-bass-specific no-bite endpoint.",
+    "Do not infer fish age from interview respondent AGE, or infer all caught sizes from the inspected subset.",
+    "Typical profile needs no individual diet assay or mandatory measured-adult filter; explicit early-life-stage/size context should remain preserved.",
+    "No change to effort, catch outcome scope, species-target identity, imputation provenance or party-cluster units.",
+    "US coastal observations are not direct freshwater Eurasian coefficients; eventual transfer requires climatic/habitat/method validation."
+  ],
+  "rights_and_access": {
+    "ua": "FishTactix bounded public-use research",
+    "robots_url": "https://www.fisheries.noaa.gov/robots.txt",
+    "robots_sha256": "f1f99256f2a58b1a9e39edc4b879a15ba241f1be135aaabd7563438c27444131",
+    "robots_scope": "RobotFileParser.can_fetch for the exact declared UA and source URL was allowed; no GPTBot identity substitution.",
+    "raw_http_requests": 2,
+    "primary_content_downloads": 1,
+    "total_actual_bytes_including_robots": 184053,
+    "budget": "At most3 primary bodies and1MB; only1 primary body used. No redirects/retries/auth/media or newarchiveGET.",
+    "rights": "Factual taxonomy/diet review with a short quotation; no image or full-prose redistribution licence inferred."
+  },
+  "input_pins": {
+    "candidate_frequency_sha256": "c43dc255e62705c7ec1245f20286ebe6b94eff1b468e0b1e2a738d907c5a6ad1",
+    "profile_proposal_sha256": "0479a8a3eb98878b228afc59e600b6f87f0043ad571393f871013c253650dceb",
+    "mapping_proposal_sha256": "1cf7039a9f662427bdcdd13b01617ffe2eba4c09e40bc67d8c21318280836031"
+  },
+  "new_source_rows": 0,
+  "quota_added": 0,
+  "coefficients_trained": false,
+  "global_json_changed": false
+}
