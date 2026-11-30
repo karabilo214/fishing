@@ -4,20 +4,43 @@ declare(strict_types=1);
 
 namespace App\Modules\Waterbody;
 
+use App\Modules\Waterbody\Application\WaterbodyRoutes;
 use App\Modules\Waterbody\Infrastructure\Console\ImportBathymetryCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodiesCommand;
+use App\Modules\Waterbody\Infrastructure\Google\GoogleRoutes;
+use App\Shared\Contracts\Providers\ProviderCache;
+use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Database\ConnectionInterface;
+use Illuminate\Http\Client\Factory as Http;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 
 final class WaterbodyServiceProvider extends ModuleServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->singleton(GoogleRoutes::class, static function (Application $app): GoogleRoutes {
+            $key = $app->make('config')->get('services.google_maps.server_key');
+
+            return new GoogleRoutes($app->make(Http::class), is_string($key) ? $key : null);
+        });
+        $this->app->singleton(WaterbodyRoutes::class, static fn(Application $app): WaterbodyRoutes => new WaterbodyRoutes(
+            $app->make(ConnectionInterface::class),
+            [$app->make(GoogleRoutes::class)],
+            $app->make(ProviderCalls::class),
+            $app->make(ProviderCache::class),
+        ));
+    }
+
     public function boot(): void
     {
         parent::boot();
 
         RateLimiter::for('waterbodies', static fn(Request $request): Limit => Limit::perMinute(60)->by('waterbodies:' . $request->ip()));
+        RateLimiter::for('routes', static fn(Request $request): Limit => Limit::perMinute(10)->by('routes:' . $request->ip()));
         if ($this->app->runningInConsole()) {
             $this->commands([ImportWaterbodiesCommand::class, ImportBathymetryCommand::class]);
         }

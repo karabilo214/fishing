@@ -1357,6 +1357,97 @@
                 }
             }
         },
+        "/waterbodies/{waterbody}/route": {
+            "get": {
+                "operationId": "waterbody.route",
+                "description": "Asks a paid provider through the registry (quota, fallback, journal without\ncoordinates); answers are cached per waterbody, start cell and mode.",
+                "summary": "Travel distance and time to the nearest shore point from an approximate start",
+                "tags": [
+                    "Waterbody"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "lat",
+                        "in": "query",
+                        "required": true,
+                        "description": "Approximate start; rounded to 0.01\u00b0 on the server as well.",
+                        "schema": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                        }
+                    },
+                    {
+                        "name": "lon",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                        }
+                    },
+                    {
+                        "name": "mode",
+                        "in": "query",
+                        "schema": {
+                            "$ref": "#/components/schemas/TravelMode"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`WaterbodyRouteResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/WaterbodyRouteResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/weather/forecast": {
             "get": {
                 "operationId": "weather.forecast",
@@ -2427,6 +2518,15 @@
                 ],
                 "title": "TemperatureUnit"
             },
+            "TravelMode": {
+                "type": "string",
+                "enum": [
+                    "driving",
+                    "walking",
+                    "cycling"
+                ],
+                "title": "TravelMode"
+            },
             "UpdateProfileRequest": {
                 "type": "object",
                 "description": "Partial update: send only the fields that change; null clears an optional field.",
@@ -2856,6 +2956,58 @@
                     "source"
                 ],
                 "title": "WaterbodyResource"
+            },
+            "WaterbodyRouteResource": {
+                "type": "object",
+                "properties": {
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "mode": {
+                        "type": "string",
+                        "description": "driving, walking or cycling"
+                    },
+                    "route": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "To the nearest shore point; null when the provider knows no route. Zero when the start is on the water.",
+                        "properties": {
+                            "distance_m": {
+                                "type": "number"
+                            },
+                            "duration_s": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "distance_m",
+                            "duration_s"
+                        ]
+                    },
+                    "provider": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Registry id of the provider that answered; null when no request was needed."
+                    },
+                    "attribution": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "waterbody_id",
+                    "mode",
+                    "route",
+                    "provider",
+                    "attribution"
+                ],
+                "title": "WaterbodyRouteResource"
             },
             "WeatherHourResource": {
                 "type": "object",

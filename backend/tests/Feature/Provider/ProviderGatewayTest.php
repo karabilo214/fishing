@@ -45,6 +45,8 @@ function outcomes(): array
 
 beforeEach(function (): void {
     Sleep::fake();
+    // Only the fixtures below compete; seeded routing providers would take part otherwise.
+    DB::table('data_providers')->where('kind', 'routing')->delete();
     routingProvider('route-a', 20);
     routingProvider('route-b', 10);
     routingProvider('route-fi', 50, 'POLYGON((19 59, 33 59, 33 70, 19 70, 19 59))');

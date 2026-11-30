@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Modules\Waterbody\Http\Controllers;
 
 use App\Modules\Waterbody\Application\WaterbodyQueries;
+use App\Modules\Waterbody\Application\WaterbodyRoutes;
 use App\Modules\Waterbody\Http\Requests\NearbyRequest;
+use App\Modules\Waterbody\Http\Requests\RouteRequest;
 use App\Modules\Waterbody\Http\Resources\WaterbodyDepthsResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyResource;
+use App\Modules\Waterbody\Http\Resources\WaterbodyRouteResource;
 use App\Shared\Exceptions\ApiException;
 use App\Shared\Exceptions\ErrorCode;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -15,7 +18,7 @@ use Illuminate\Support\Str;
 
 final readonly class WaterbodyController
 {
-    public function __construct(private WaterbodyQueries $queries) {}
+    public function __construct(private WaterbodyQueries $queries, private WaterbodyRoutes $routes) {}
 
     /**
      * Waterbodies within a radius (default 10 km, at most 50 km), nearest shoreline first.
@@ -60,5 +63,24 @@ final readonly class WaterbodyController
         }
 
         return new WaterbodyDepthsResource($depths);
+    }
+
+    /**
+     * Travel distance and time to the nearest shore point from an approximate start.
+     *
+     * Asks a paid provider through the registry (quota, fallback, journal without
+     * coordinates); answers are cached per waterbody, start cell and mode.
+     */
+    public function route(RouteRequest $request, string $waterbody): WaterbodyRouteResource
+    {
+        $mode = $request->mode();
+        $route = Str::isUuid($waterbody)
+            ? $this->routes->route($waterbody, $request->number('lat'), $request->number('lon'), $mode)
+            : null;
+        if ($route === null) {
+            throw ApiException::of(ErrorCode::NotFound);
+        }
+
+        return new WaterbodyRouteResource(['waterbody_id' => $waterbody, 'mode' => $mode->value, ...$route]);
     }
 }

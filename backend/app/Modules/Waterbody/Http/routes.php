@@ -11,3 +11,6 @@ Route::middleware('throttle:waterbodies')->group(function (): void {
     Route::get('waterbodies/{waterbody}', [WaterbodyController::class, 'show']);
     Route::get('waterbodies/{waterbody}/depths', [WaterbodyController::class, 'depths']);
 });
+
+// A paid provider answers: a tighter limit, and the registry's daily quota on top.
+Route::middleware('throttle:routes')->get('waterbodies/{waterbody}/route', [WaterbodyController::class, 'route']);

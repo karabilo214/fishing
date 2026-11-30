@@ -22,6 +22,11 @@ return [
         'user_agent' => env('MET_NORWAY_USER_AGENT'),
     ],
 
+    // Server key of Google Maps Platform (Routes API), restricted to the server's IP address.
+    'google_maps' => [
+        'server_key' => env('GOOGLE_MAPS_SERVER_KEY', env('GOOGLE_WEB_API_KEY')),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
