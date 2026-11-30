@@ -1,0 +1,96 @@
+{
+  "version": "0.1.0",
+  "download_budget_bytes": 35000000,
+  "assets": [
+    {
+      "source": "mycatch2024",
+      "path": "Bow_creel_survey_raw.pdf",
+      "url": "https://zenodo.org/api/records/10881646/files/Bow_creel_survey_raw.pdf/content",
+      "bytes": 2903488,
+      "sha256": "472a525f62edb1142d8315fac754beaf8406bf1cbf56263565eaa5b79b61dc56"
+    },
+    {
+      "source": "mycatch2024",
+      "path": "Oldman_creel_survey_raw.pdf",
+      "url": "https://zenodo.org/api/records/10881646/files/Oldman_creel_survey_raw.pdf/content",
+      "bytes": 1770953,
+      "sha256": "cc3653c9de733befa38cf8da5bba1031ea69eca5fe5cd31502b884d018a88247"
+    },
+    {
+      "source": "mycatch2024",
+      "path": "Variables_description.pdf",
+      "url": "https://zenodo.org/api/records/10881646/files/Variables_description.pdf/content",
+      "bytes": 85873,
+      "sha256": "efab0ed456e059069bd43da6a85e3ef936e2e17660b43c6b4716a01c36e7634e"
+    },
+    {
+      "source": "mycatch2024",
+      "path": "continouos_discrete_final_data_Oldman.xlsx",
+      "url": "https://zenodo.org/api/records/10881646/files/continouos_discrete_final_data_Oldman.xlsx/content",
+      "bytes": 18119,
+      "sha256": "9aadfc430f62c020af4528521ef499b729d5bbe4f02feedb3de9464469939808"
+    },
+    {
+      "source": "mycatch2024",
+      "path": "continouos_discrete_final_data_Bow.xlsx",
+      "url": "https://zenodo.org/api/records/10881646/files/continouos_discrete_final_data_Bow.xlsx/content",
+      "bytes": 20323,
+      "sha256": "24d22c5d3a0a4b684590847202a3bbe95f0ae47c78ff0857452b844dc5747d81"
+    },
+    {
+      "source": "mycatch2024",
+      "path": "continouos_discrete_final_data_Bow_Oldman.xlsx",
+      "url": "https://zenodo.org/api/records/10881646/files/continouos_discrete_final_data_Bow_Oldman.xlsx/content",
+      "bytes": 31035,
+      "sha256": "d015d437f871026c45eda3f688d45231e82fb446014ecd2716e29753972a772d"
+    },
+    {
+      "source": "germany_rlf",
+      "path": "germany-v1.12.zip",
+      "url": "https://biocase.zfmk.de/ipt/archive.do?r=harmonised_freshwater_fish_occurrence_and_abundance_data_for_12_federal_states_in_germany&v=1.12",
+      "bytes": 26079833,
+      "sha256": "0e3a32db29c10983c70a22848db860f3cbace93588edb383fe21f9e47ea2201d"
+    }
+  ],
+  "sources": [
+    {
+      "id": "germany_rlf",
+      "license": "CC-BY-4.0",
+      "attribution": "Friedrichs-Manthey, Klasen and Freyhof; Leibniz Institute for the Analysis of Biodiversity Change (LIB). https://doi.org/10.15468/c75fky; archive v1.12.",
+      "url": "https://biocase.zfmk.de/ipt/resource?r=harmonised_freshwater_fish_occurrence_and_abundance_data_for_12_federal_states_in_germany&v=1.12",
+      "caveats": [
+        "Survey counts, not angling catch rates.",
+        "Zeros completed by publisher for species observed in other years; not direct observed absences.",
+        "Source event IDs are occurrence-specific; site-date clusters are conservative grouping, not certified event IDs."
+      ]
+    },
+    {
+      "id": "mycatch2024",
+      "license": "CC-BY-4.0",
+      "attribution": "Taheri Tayebi (2024), Can smartphone apps reveal fishing catch rates and durations? https://doi.org/10.5281/zenodo.10881646. Oldman report: Hurkett and Fitzsimmons (2019), Alberta Conservation Association. Bow report: Christensen, Sullivan and Patterson, Government of Alberta.",
+      "caveats": [
+        "Files named raw PDF are published reports; Oldman includes row-level appendices, Bow is not a raw trip export.",
+        "Excel sheets are daily means without dates, species or sample sizes. Combined sheet overlaps individual-river sheets.",
+        "Oldman reproduction requires acknowledgment; retain source report title and citation."
+      ]
+    }
+  ],
+  "queue": [
+    {
+      "id": "ontario_weekly2025",
+      "url": "https://zenodo.org/records/14910705",
+      "status": "weekly_aggregates_not_new_sessions"
+    },
+    {
+      "id": "ua_agrology2025",
+      "url": "https://agrologyjournal.com/index.php/agrology/article/download/96/97",
+      "status": "source_redirects_to_unrelated_gambling_site_not_imported",
+      "finding": "Publisher page redirected to unrelated content during verification; search snippet is not evidence of an obtained dataset."
+    },
+    {
+      "id": "czech_carassius2024",
+      "url": "https://www.sciencedirect.com/org/science/article/pii/S161900332400046X",
+      "status": "record_size_selected_catches_effort_missing"
+    }
+  ]
+}

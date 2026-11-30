@@ -25,6 +25,7 @@ from .discovery import datasets
 from .discovery.environment import OpenMeteoArchive
 from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
 from .expansion_batch import load_batch
+from .field_surveys import load_batch as load_field_surveys
 
 HERE = Path(__file__).resolve().parent
 PROFILES = HERE / "feeding_profiles.json"
@@ -750,6 +751,11 @@ def main(argv=None):
         action="store_true",
         help="Fetch the pinned report/experiment/occurrence batch.",
     )
+    parser.add_argument(
+        "--fetch-field-surveys",
+        action="store_true",
+        help="Fetch pinned population observations and partial creel records.",
+    )
     args = parser.parse_args(argv)
     group, expansion = args.data / "group-collection", args.data / "session-expansion"
     first = json.loads(session_corpus.CATALOGUE.read_text())
@@ -806,6 +812,14 @@ def main(argv=None):
     inventory += [
         {**asset, "root": str(batch_root.relative_to(args.data))} for asset in batch_assets
     ]
+    field_root = args.data / "field-surveys-20261130"
+    field_records, field_audit, field_assets = load_field_surveys(
+        field_root, unit, fetch=args.fetch_field_surveys
+    )
+    records += field_records
+    inventory += [
+        {**asset, "root": str(field_root.relative_to(args.data))} for asset in field_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -824,6 +838,7 @@ def main(argv=None):
         {
             "format": "fishtactix.pooled-corpus-audit/v1",
             "expansion_batch": batch_audit,
+            "field_surveys": field_audit,
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),
