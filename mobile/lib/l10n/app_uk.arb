@@ -198,5 +198,12 @@
   "waterbodyKindRegulatedLake": "Регульоване озеро",
   "waterbodyDistanceFromYou": "≈ {distance} від вас",
   "waterbodyWeatherLine": "{temperature} · вітер {wind}",
-  "waterbodyNearYou": "Поруч з вами"
+  "waterbodyNearYou": "Поруч з вами",
+  "mapMyLocation": "Моє місцезнаходження",
+  "mapLocationNeeded": "Дозвольте приблизну геопозицію, щоб побачити себе на карті.",
+  "waterbodyDriveTime": "≈ {time} автомобілем ({distance})",
+  "durationMinutes": "{minutes} хв",
+  "durationHoursMinutes": "{hours} год {minutes} хв",
+  "waterbodyNoRoad": "Маршрут дорогами не знайдено",
+  "mapLastKnownLocation": "Показано останнє відоме місце"
 }

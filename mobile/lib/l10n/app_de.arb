@@ -198,5 +198,12 @@
   "waterbodyKindRegulatedLake": "Regulierter See",
   "waterbodyDistanceFromYou": "≈ {distance} von Ihnen",
   "waterbodyWeatherLine": "{temperature} · Wind {wind}",
-  "waterbodyNearYou": "In Ihrer Nähe"
+  "waterbodyNearYou": "In Ihrer Nähe",
+  "mapMyLocation": "Mein Standort",
+  "mapLocationNeeded": "Erlauben Sie den ungefähren Standort, um sich auf der Karte zu sehen.",
+  "waterbodyDriveTime": "≈ {time} mit dem Auto ({distance})",
+  "durationMinutes": "{minutes} Min.",
+  "durationHoursMinutes": "{hours} Std. {minutes} Min.",
+  "waterbodyNoRoad": "Keine Straßenroute gefunden",
+  "mapLastKnownLocation": "Letzter bekannter Standort"
 }

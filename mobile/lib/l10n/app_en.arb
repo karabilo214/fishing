@@ -315,5 +315,39 @@
       }
     }
   },
-  "waterbodyNearYou": "Near you"
+  "waterbodyNearYou": "Near you",
+  "mapMyLocation": "My location",
+  "mapLocationNeeded": "Allow approximate location to see where you are on the map.",
+  "waterbodyDriveTime": "≈ {time} by car ({distance})",
+  "@waterbodyDriveTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "waterbodyNoRoad": "No road route found",
+  "mapLastKnownLocation": "Showing your last known location"
 }

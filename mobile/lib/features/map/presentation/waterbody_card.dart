@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
@@ -19,6 +21,7 @@ class WaterbodyCard extends StatelessWidget {
     this.details,
     this.distanceM,
     this.weather,
+    this.travel,
     super.key,
   });
 
@@ -40,6 +43,9 @@ class WaterbodyCard extends StatelessWidget {
 
   /// Current weather over the waterbody.
   final ForecastFacts? weather;
+
+  /// By car from the user's position; null until known or without a network.
+  final TravelEstimate? travel;
 
   @override
   Widget build(BuildContext context) {
@@ -106,6 +112,19 @@ class WaterbodyCard extends StatelessWidget {
                     : l10n.waterbodyDistanceFromYou(
                         format.distance(m, fractionDigits: m >= 10000 ? 0 : 1),
                       ),
+                style: theme.textTheme.bodyMedium,
+              ),
+            if (travel case final TravelEstimate t)
+              Text(
+                t.found
+                    ? l10n.waterbodyDriveTime(
+                        _duration(t.durationS!, l10n),
+                        format.distance(
+                          t.distanceM,
+                          fractionDigits: t.distanceM! >= 10000 ? 0 : 1,
+                        ),
+                      )
+                    : l10n.waterbodyNoRoad,
                 style: theme.textTheme.bodyMedium,
               ),
             if (weather case ForecastFacts(
@@ -181,6 +200,14 @@ class WaterbodyCard extends StatelessWidget {
         DepthMode.general => l10n.depthModeGeneral,
         DepthMode.none => l10n.depthModeNone,
       };
+
+  /// Rounded to 5 minutes: the start is only approximate.
+  static String _duration(double seconds, AppLocalizations l10n) {
+    final minutes = math.max(5, ((seconds / 60) / 5).round() * 5);
+    return minutes < 60
+        ? l10n.durationMinutes('$minutes')
+        : l10n.durationHoursMinutes('${minutes ~/ 60}', '${minutes % 60}');
+  }
 
   static String _kindLabel(WaterbodyKind kind, AppLocalizations l10n) =>
       switch (kind) {

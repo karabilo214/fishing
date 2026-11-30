@@ -9,6 +9,7 @@ import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/offline_area.dart';
 import 'package:fishtactix/features/map/presentation/offline_areas_sheet.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
+import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -82,12 +83,28 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   _Selection _selection = const _Nothing();
   int _request = 0;
 
+  /// Travel estimates of this visit, by waterbody id.
+  final Map<String, TravelEstimate> _travel = {};
+
+  bool _locating = false;
+
+  /// Shows the position dot only with the user's permission.
+  bool _locationGranted = false;
+
   MapRepository get _repo => ref.read(mapRepositoryProvider);
 
   @override
   void initState() {
     super.initState();
     unawaited(_loadBasemap());
+    unawaited(_checkLocation());
+  }
+
+  Future<void> _checkLocation() async {
+    final access = await ref.read(locationServiceProvider).access();
+    if (mounted) {
+      setState(() => _locationGranted = access == LocationAccess.granted);
+    }
   }
 
   Future<void> _loadBasemap() async {
@@ -121,6 +138,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     }
     await _show(saved == null ? const _Loading() : _Found(saved));
     if (saved != null && !saved.isStale(DateTime.now())) {
+      unawaited(_loadTravel(saved));
       await _refreshWeather(saved, request);
       return;
     }
@@ -136,8 +154,32 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     if (mounted && request == _request) {
       await _show(next);
       if (next case _Found(:final facts, offline: false)) {
+        unawaited(_loadTravel(facts));
         await _refreshWeather(facts, request);
       }
+    }
+  }
+
+  /// Asked only on the user's tap of a waterbody that is not right here; a
+  /// paid provider answers (ADR-0017).
+  Future<void> _loadTravel(WaterbodyFacts facts) async {
+    final point = ref.read(weatherFactsProvider).value?.point;
+    final outline = facts.outline;
+    final id = facts.summary.id;
+    if (point == null ||
+        outline == null ||
+        _travel.containsKey(id) ||
+        outline.distanceMeters(point.latitude, point.longitude) <
+            WaterbodyCard.nearM) {
+      return;
+    }
+    try {
+      final travel = await _repo.travel(id, point);
+      if (mounted) {
+        setState(() => _travel[id] = travel);
+      }
+    } on AppFailure {
+      // Without a network or a provider the card shows the straight distance.
     }
   }
 
@@ -191,6 +233,58 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       _source,
       _line,
       const LineLayerProperties(lineColor: '#0b3460', lineWidth: 0.6),
+    );
+  }
+
+  /// Moves the map to the user's approximate position, asking for the
+  /// permission (or opening the settings) first when needed.
+  Future<void> _goToMyLocation() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final location = ref.read(locationServiceProvider);
+    var access = await location.access();
+    if (access != LocationAccess.granted) {
+      await ref.read(weatherControllerProvider.notifier).allow();
+      access = await location.access();
+    }
+    if (!mounted) {
+      return;
+    }
+    setState(() => _locationGranted = access == LocationAccess.granted);
+    if (access != LocationAccess.granted) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(switch (access) {
+            LocationAccess.serviceDisabled => l10n.weatherServiceDisabled,
+            LocationAccess.deniedForever => l10n.weatherDeniedForever,
+            _ => l10n.mapLocationNeeded,
+          }),
+        ),
+      );
+      return;
+    }
+    setState(() => _locating = true);
+    final fresh = await location.current();
+    if (!mounted) {
+      return;
+    }
+    setState(() => _locating = false);
+    // The last approximate position saved with the weather is better than
+    // nothing (e.g. indoors without Wi-Fi positioning).
+    final point = fresh ?? ref.read(weatherFactsProvider).value?.point;
+    if (point == null) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.weatherPositionUnavailable)),
+      );
+      return;
+    }
+    if (fresh == null) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.mapLastKnownLocation)),
+      );
+    }
+    await _controller?.animateCamera(
+      CameraUpdate.newLatLngZoom(LatLng(point.latitude, point.longitude), 12),
     );
   }
 
@@ -270,8 +364,27 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                   // Kept clear of the card at the bottom: the attribution
                   // must stay visible (ADR-0016).
                   attributionButtonPosition: AttributionButtonPosition.topLeft,
+                  // The dot comes from the phone; nothing leaves the device.
+                  myLocationEnabled: _locationGranted,
                   rotateGesturesEnabled: false,
                   tiltGesturesEnabled: false,
+                ),
+                Positioned(
+                  top: 16,
+                  right: 16,
+                  child: FloatingActionButton(
+                    heroTag: 'my-location',
+                    tooltip: l10n.mapMyLocation,
+                    onPressed: _locating
+                        ? null
+                        : () => unawaited(_goToMyLocation()),
+                    child: _locating
+                        ? const SizedBox.square(
+                            dimension: 24,
+                            child: CircularProgressIndicator(strokeWidth: 3),
+                          )
+                        : const Icon(Icons.my_location),
+                  ),
                 ),
                 Align(
                   alignment: Alignment.bottomCenter,
@@ -320,6 +433,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           _ => null,
         },
         weather: facts.weather,
+        travel: _travel[facts.summary.id],
         onClose: () => unawaited(_clear()),
       ),
     };

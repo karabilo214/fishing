@@ -233,3 +233,22 @@ class WaterbodyFacts {
         weatherFetchedAt: fetchedAt,
       );
 }
+
+/// Travel by car to the nearest shore point (`GET /waterbodies/{id}/route`).
+class TravelEstimate {
+  const new({required this.distanceM, required this.durationS});
+
+  /// Null values: the provider knows no road route.
+  factory fromJson(Map<String, Object?> json) {
+    final route = json['route'] as Map<String, Object?>?;
+    return TravelEstimate(
+      distanceM: (route?['distance_m'] as num?)?.toDouble(),
+      durationS: (route?['duration_s'] as num?)?.toDouble(),
+    );
+  }
+
+  final double? distanceM;
+  final double? durationS;
+
+  bool get found => distanceM != null && durationS != null;
+}

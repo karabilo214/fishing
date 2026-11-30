@@ -173,6 +173,16 @@ class MapRepository {
     return facts.withWeather(ForecastFacts.fromJson(data), now);
   }
 
+  /// By car from the user's approximate position (already on the 0.01°
+  /// grid) to the nearest shore point.
+  Future<TravelEstimate> travel(String waterbodyId, GridPoint from) async {
+    final response = await _api.get(
+      '/waterbodies/$waterbodyId/route',
+      query: {'lat': from.latitude, 'lon': from.longitude, 'mode': 'driving'},
+    );
+    return TravelEstimate.fromJson(response['data']! as Map<String, Object?>);
+  }
+
   Future<WaterbodyCardRow?> _row(String id) => (_db.select(
     _db.waterbodyCards,
   )..where((c) => c.id.equals(id))).getSingleOrNull();

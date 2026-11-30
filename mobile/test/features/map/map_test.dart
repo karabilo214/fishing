@@ -7,6 +7,7 @@ import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -236,6 +237,31 @@ void main() {
       expect(saved.outline!.distanceMeters(62.03, 27.005), closeTo(2224, 20));
     });
 
+    test('asks for travel by car from the approximate position', () async {
+      adapter.on(
+        'GET',
+        '/waterbodies/w1/route',
+        (_) => json(200, {
+          'data': {
+            'waterbody_id': 'w1',
+            'mode': 'driving',
+            'route': {'distance_m': 18300, 'duration_s': 1460},
+            'provider': 'google-routes-v2',
+            'attribution': 'Google',
+          },
+        }),
+      );
+      final travel = await repo.travel('w1', const GridPoint(61.3, 24.05));
+      expect(adapter.requests.single.queryParameters, {
+        'lat': 61.3,
+        'lon': 24.05,
+        'mode': 'driving',
+      });
+      expect(travel.found, isTrue);
+      expect(travel.durationS, 1460);
+      expect(TravelEstimate.fromJson({'route': null}).found, isFalse);
+    });
+
     test('keeps only the most recently viewed waterbodies', () async {
       await db.batch(
         (b) => b.insertAll(db.waterbodyCards, [
@@ -281,6 +307,7 @@ void main() {
       DateTime? savedAt,
       WaterbodyDetails? details,
       double? distanceM,
+      TravelEstimate? travel,
     }) async {
       final l10n = await AppLocalizations.delegate.load(const Locale('en'));
       await tester.pumpWidget(
@@ -301,6 +328,7 @@ void main() {
               savedAt: savedAt,
               details: details,
               distanceM: distanceM,
+              travel: travel,
               onClose: () {},
             ),
           ),
@@ -350,6 +378,29 @@ void main() {
       );
       expect(find.text('Reservoir · 12.3\u00a0km²'), findsOneWidget);
       expect(find.text('≈ 23\u00a0km from you'), findsOneWidget);
+    });
+
+    testWidgets('travel time is rounded to 5 minutes', (tester) async {
+      await show(
+        tester,
+        WaterbodyDepths.fromJson(depthsJson()),
+        travel: const TravelEstimate(distanceM: 18300, durationS: 1460),
+      );
+      expect(find.text('≈ 25 min by car (18\u00a0km)'), findsOneWidget);
+
+      await show(
+        tester,
+        WaterbodyDepths.fromJson(depthsJson()),
+        travel: const TravelEstimate(distanceM: 95000, durationS: 4700),
+      );
+      expect(find.text('≈ 1 h 20 min by car (95\u00a0km)'), findsOneWidget);
+
+      await show(
+        tester,
+        WaterbodyDepths.fromJson(depthsJson()),
+        travel: const TravelEstimate(distanceM: null, durationS: null),
+      );
+      expect(find.text('No road route found'), findsOneWidget);
     });
 
     testWidgets('within the position precision it says near you', (
