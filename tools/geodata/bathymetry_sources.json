@@ -1,0 +1,87 @@
+{
+  "format": "fishtactix.bathymetry-catalogue/v1",
+  "checked_at": "2026-11-30",
+  "sources": [
+    {
+      "id": "syke-depth-areas",
+      "country": "FI",
+      "provider": "Finnish Environment Institute (SYKE)",
+      "dataset": "Järvien ja jokien syvyysaineisto: syvyysalueet",
+      "kind": "measured_depth_zones",
+      "mode": "A",
+      "licence": "CC BY 4.0",
+      "attribution": "Lähde: SYKE",
+      "url": "https://wwwd3.ymparisto.fi/d3/gis_data/spesific/syvyysalue.zip",
+      "archive_bytes": 216955638,
+      "archive_sha256": "cc6207a8fd611f645cbb23da0e7b3bc91aa45f0c52117dcb9bcc14442aa930aa",
+      "crs": "EPSG:3067 (ETRS-TM35FIN)",
+      "content": "63 776 polygons for 1 866 lakes; depth class ranges in metres (e.g. 0-1,5 ... 45-50), islands marked 'Saari', lake id JarviTunnu and lake name",
+      "status": "downloaded"
+    },
+    {
+      "id": "syke-depth-contours",
+      "country": "FI",
+      "provider": "Finnish Environment Institute (SYKE)",
+      "dataset": "Järvien ja jokien syvyysaineisto: syvyyskäyrät",
+      "kind": "measured_depth_contours",
+      "mode": "A",
+      "licence": "CC BY 4.0",
+      "attribution": "Lähde: SYKE",
+      "url": "https://wwwd3.ymparisto.fi/d3/gis_data/spesific/syvyyskayra.zip",
+      "archive_bytes": 120296031,
+      "archive_sha256": "6a7d273ea0d4ebca732cd43abbc0f350b07c4608a36ee2c8be416cdbe1f0a1cd",
+      "crs": "EPSG:3067 (ETRS-TM35FIN)",
+      "content": "90 744 contour lines with depth in metres",
+      "status": "downloaded"
+    },
+    {
+      "id": "nve-dybdekart",
+      "country": "NO",
+      "provider": "Norwegian Water Resources and Energy Directorate (NVE)",
+      "dataset": "Dybdekart (part of Innsjødatabase)",
+      "kind": "measured_depth_maps",
+      "mode": "A",
+      "licence": "NLOD 1.0",
+      "url": "http://nedlasting.nve.no/gis",
+      "content": "About 600 lake depth maps with mean/max depth, volume and survey year/method",
+      "status": "found_download_form_requires_contact_details"
+    },
+    {
+      "id": "smhi-svar-sjodjup",
+      "country": "SE",
+      "provider": "SMHI",
+      "dataset": "Svenskt vattenarkiv (SVAR): djupkartor",
+      "kind": "measured_depth_maps",
+      "mode": "A",
+      "licence": "CC BY 4.0 for SMHI open data; to be confirmed for depth maps",
+      "url": "https://www.smhi.se/data/hydrologi/svenskt-vattenarkiv",
+      "content": "Depth maps for about 10 000 lakes",
+      "status": "found_licence_to_confirm"
+    },
+    {
+      "id": "globathy",
+      "country": null,
+      "provider": "Khazaei et al. (2022), Scientific Data, doi:10.1038/s41597-022-01132-9",
+      "dataset": "GLOBathy Bathymetry Rasters v1",
+      "kind": "modelled_bathymetry_raster",
+      "mode": "C",
+      "licence": "CC0 1.0 on the primary figshare record; UCAR lists CC BY-NC 4.0 (conflict to resolve)",
+      "url": "https://ndownloader.figshare.com/files/28919850",
+      "archive_bytes": 16727583261,
+      "archive_md5": "d848696696b5187541a7b572a9871cbe",
+      "content": "Modelled maximum-depth bathymetry rasters (30 m) for 1.4 million HydroLAKES lakes",
+      "status": "catalogued_awaiting_storage_decision"
+    },
+    {
+      "id": "hydrolakes-depth-avg",
+      "country": null,
+      "provider": "HydroSHEDS",
+      "dataset": "HydroLAKES v1.0 Depth_avg",
+      "kind": "modelled_average_depth",
+      "mode": "C",
+      "licence": "CC BY 4.0",
+      "content": "Average depth per lake = volume / area; volume reported or geostatistically estimated",
+      "status": "imported_with_waterbodies"
+    }
+  ]
+}
