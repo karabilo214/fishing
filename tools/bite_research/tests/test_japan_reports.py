@@ -16,6 +16,7 @@ from tools.bite_research.japan_reports import (
     load_batch,
     reports,
     snapshot_catalogue,
+    target_readiness,
 )
 
 
@@ -33,6 +34,46 @@ def sample(key="42", count="合計 12 匹", time="7:00～13:55", extra=""):
 
 
 class JapanReportsTests(unittest.TestCase):
+    def test_readiness_keeps_partial_reports_and_does_not_guess_intent(self):
+        from tools.bite_research.corpus_merge import unit
+
+        def row(key, label, clock, count, companions=False, overlap=False):
+            return unit(
+                "casting_staff_reports",
+                key,
+                "angling_report",
+                "Eurasia",
+                "JP:test",
+                outcomes={"reported_catches": {"entries": [{"reported_total": count}]}},
+                context={
+                    "source_target_label": label,
+                    "reported_window_seconds": clock,
+                    "companions_reported": companions,
+                },
+                flags=["possible_same_author_site_day_report_overlap"] if overlap else [],
+            )
+
+        rows = [
+            row("1", "ワカサギ", 3600, 0, companions=True, overlap=True),
+            row("2", "ワカサギ", None, 12),
+            row("3", "ワカサギ", 7200, None),
+            row("4", None, 3600, 10),
+        ]
+        audit = target_readiness(rows)
+        self.assertEqual(audit["missing_source_target_label"], 1)
+        self.assertEqual(
+            audit["source_target_labels"]["ワカサギ"],
+            {
+                "reports": 3,
+                "with_clock_window": 2,
+                "with_any_exact_taxon_count": 2,
+                "with_clock_and_any_exact_taxon_count": 1,
+                "companions_reported": 1,
+                "possible_overlap": 1,
+            },
+        )
+        self.assertTrue(all(r["target_taxa"] == [] and not r["rate_ready"] for r in rows))
+
     def snapshot_fixture(self, root):
         folder = root / "wakasagi-2026-11"
         folder.mkdir()

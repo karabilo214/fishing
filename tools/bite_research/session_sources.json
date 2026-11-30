@@ -202,7 +202,7 @@
       "url": "https://www.fisheries.noaa.gov/topic/recreational-fishing-data",
       "licence": "US-public-domain",
       "role": "existing_adapter",
-      "finding": "Existing collect.py preserves month-only dates, survey design and adjusted catches; not daily lunar validation."
+      "finding": "Existing 2024 cohort enriched with interview day and explicit target common names; fishing start remains month-only. Shared catch and uncertain completion are flagged. Not a new cohort or automatically quota-qualified."
     },
     {
       "id": "schmid2025",
@@ -217,6 +217,34 @@
       "licence": null,
       "role": "access_unverified",
       "finding": "Multi-decadal multi-lake cold-water angling study, paper doi:10.1007/s13280-026-02442-7. Published data DOI located; API response did not provide dataset/version links during this audit. Raw tables not obtained."
+    },
+    {
+      "id": "loch_leven_diaries",
+      "url": "https://lochlevenfisheries.wordpress.com/2016/07/09/angler-catch-survey-april-and-may/",
+      "licence": null,
+      "role": "raw_returns_not_obtained",
+      "finding": "Fishery and UKCEH confirm daily historical catches/angler counts and 2013-2016 return cards with hours and release counts. Located publications are monthly aggregates, not downloadable individual cards. Historical retained catches differ from later catch-and-release totals. No request sent."
+    },
+    {
+      "id": "biwa_threelips2026",
+      "url": "https://doi.org/10.1002/aff2.70200",
+      "licence": null,
+      "role": "raw_on_request",
+      "finding": "721 lure surveys / 457 Lake Biwa sites in 2011-2023; 264 positive and 457 negative detections. Positive includes visual pursuit as well as capture; not 721 complete fishing trips. Habitat covariates published, original rows only on reasonable request. Reuses earlier surveys, avoid cohort duplication. Supplement returned HTTP 403; no bypass or contact."
+    },
+    {
+      "id": "cefas_diary_estimates2016_2021",
+      "url": "https://data.cefas.co.uk/view/21673",
+      "licence": "OGL-UK-3.0",
+      "role": "modelled_aggregates_not_sessions",
+      "finding": "Official public API confirms modelled annual catch, participation and economic estimates, DOI 10.14466/CefasDataHub.151. These tables are not original diary sessions. Separate original IFCA 2012 tables holding 574 obtained and imported by cefas_creel adapter."
+    },
+    {
+      "id": "cdfw_jennings2018_2019",
+      "url": "https://publish.data.ca.gov/dataset/angler-surveys-lake-jennings-san-diego-2018-2019",
+      "licence": "CC-BY",
+      "role": "public_download_http403",
+      "finding": "Official catalogue advertises access-point creel tables and no restrictions on public use; both advertised data.cnra.ca.gov archive and metadata downloads returned HTTP 403. No raw tables obtained, no bypass."
     }
   ]
 }

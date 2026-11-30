@@ -22,6 +22,7 @@ from xml.etree import ElementTree as ET
 
 from . import group_corpus, session_corpus
 from .belgium import load_batch as load_belgium
+from .cefas_creel import load_batch as load_cefas_creel
 from .discovery import datasets
 from .discovery.environment import OpenMeteoArchive
 from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
@@ -804,6 +805,11 @@ def main(argv=None):
         action="store_true",
         help="Fetch pinned public competition calendar and scored-result snapshots.",
     )
+    parser.add_argument(
+        "--fetch-cefas-creel",
+        action="store_true",
+        help="Fetch pinned public IFCA 2012 interview, catch and site-visit tables.",
+    )
     args = parser.parse_args(argv)
     group, expansion = args.data / "group-collection", args.data / "session-expansion"
     first = json.loads(session_corpus.CATALOGUE.read_text())
@@ -922,6 +928,14 @@ def main(argv=None):
     inventory += [
         {**asset, "root": str(israfish_root.relative_to(args.data))} for asset in israfish_assets
     ]
+    cefas_root = args.data / "cefas-2012-20261130"
+    cefas_records, cefas_audit, cefas_assets = load_cefas_creel(
+        cefas_root, unit, fetch=args.fetch_cefas_creel
+    )
+    records += cefas_records
+    inventory += [
+        {**asset, "root": str(cefas_root.relative_to(args.data))} for asset in cefas_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -949,6 +963,7 @@ def main(argv=None):
             "nies_fish": nies_audit,
             "belgium": belgium_audit,
             "israfish": israfish_audit,
+            "cefas_creel": cefas_audit,
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),

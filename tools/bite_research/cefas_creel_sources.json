@@ -1,0 +1,59 @@
+{
+  "version": "0.1.0",
+  "download_budget_bytes": 3000000,
+  "assets": [
+    {
+      "path": "visits.csv",
+      "url": "https://data-api.cefas.co.uk/api/recordsets/3500/data/1",
+      "bytes": 264653,
+      "sha256": "65ed511913d616c65717a83948d15c6fbb3bcbfd6fa56121fe7b9f98818daec6",
+      "source": "cefas_ifca2012"
+    },
+    {
+      "path": "catch.csv",
+      "url": "https://data-api.cefas.co.uk/api/recordsets/3499/data/1",
+      "bytes": 63742,
+      "sha256": "14324a25d3920e518f023d2ff2fb957c2c0da65adc2b2e2013e6dbe2b870fedc",
+      "source": "cefas_ifca2012"
+    },
+    {
+      "path": "interviews.csv",
+      "url": "https://data-api.cefas.co.uk/api/recordsets/3497/data/1",
+      "bytes": 226385,
+      "sha256": "a40233acd03792f95ecf6b80aa04ec47c5a1636e0dd2aa8fca9e93504da2ec47",
+      "source": "cefas_ifca2012"
+    },
+    {
+      "source": "cefas_ifca2012",
+      "path": "table-definitions.txt",
+      "url": "https://data-api.cefas.co.uk/api/recordsets/3494/data/1",
+      "bytes": 4207,
+      "sha256": "4fe4c9ac618b06f4ad322c28e174e70e60daa3da571f9319be62343aa9d78c33"
+    },
+    {
+      "source": "cefas_ifca2012",
+      "path": "report.pdf",
+      "url": "https://data-api.cefas.co.uk/api/recordsets/3494/data/2",
+      "bytes": 1772185,
+      "sha256": "66f2864ec917280ff66d3d483646b7ab7c5106733017cbc43d08bb8916e61e00"
+    }
+  ],
+  "attribution": "Cefas (2016), Sea Angling 2012 - Shore and private boat survey, holding 574. Contains public sector information licensed under the Open Government Licence v3.0.",
+  "license": "OGL-UK-3.0",
+  "rights_status": "official_metadata_public_access_and_reuse_ogl",
+  "metadata_url": "https://data.cefas.co.uk/view/574",
+  "metadata_api_url": "https://data-api.cefas.co.uk/api/holdings/574",
+  "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "sampling_limitations": [
+    "Completed means completed interview, not completed fishing trip.",
+    "Absent catch table rows are not automatically verified zero catches.",
+    "Number of anglers is often zero; respondent/party effort scope needs protocol review.",
+    "Site visit date and weather are survey context, not fishing start or exact angler location.",
+    "Sea-state source contains spreadsheet-like date strings; do not repair into numeric observations.",
+    "Source common-name target labels have not been resolved to scientific taxa or feeding groups.",
+    "Nonresponses remain distinct from fishing observations.",
+    "Online diary modelled annual estimates holding 21673 are a separate aggregate product, not raw sessions.",
+    "51 site visits occur in 2013; retain valid dates and flag nominal-period mismatch rather than changing or discarding them."
+  ],
+  "dataset_doi": "10.14466/CefasDataHub.27"
+}

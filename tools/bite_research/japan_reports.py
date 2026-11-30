@@ -50,6 +50,43 @@ def digest(value):
     return hashlib.sha256(unicodedata.normalize("NFKC", value).encode()).hexdigest()[:24]
 
 
+def target_readiness(rows):
+    """Describe reviewable fields by reported intent, without inferring feeding groups."""
+    labels = {}
+    for row in rows:
+        context = row["context"]
+        label = context["source_target_label"]
+        if not label:
+            continue
+        counts = labels.setdefault(
+            label,
+            {
+                "reports": 0,
+                "with_clock_window": 0,
+                "with_any_exact_taxon_count": 0,
+                "with_clock_and_any_exact_taxon_count": 0,
+                "companions_reported": 0,
+                "possible_overlap": 0,
+            },
+        )
+        clock = bool(context["reported_window_seconds"])
+        exact = any(
+            c["reported_total"] is not None for c in row["outcomes"]["reported_catches"]["entries"]
+        )
+        counts["reports"] += 1
+        counts["with_clock_window"] += clock
+        counts["with_any_exact_taxon_count"] += exact
+        counts["with_clock_and_any_exact_taxon_count"] += clock and exact
+        counts["companions_reported"] += context["companions_reported"]
+        counts["possible_overlap"] += "possible_same_author_site_day_report_overlap" in row["flags"]
+    return {
+        "meaning": "Source intent labels only; exact counts may describe bycatch or parties. "
+        "These field combinations do not establish independent sessions or feeding groups.",
+        "missing_source_target_label": sum(not r["context"]["source_target_label"] for r in rows),
+        "source_target_labels": dict(sorted(labels.items())),
+    }
+
+
 def duration(value):
     value = unicodedata.normalize("NFKC", value).upper().replace("：", ":")
     value = value.replace("から", "~").replace("午前", "AM").replace("午後", "PM")
@@ -402,6 +439,7 @@ def load_batch(root, factory, *, fetch=False, catalogue=None):
         "taxon_labels": dict(
             Counter(c["source_taxon"] for r in records.values() for c in r["catches"])
         ),
+        "target_readiness": target_readiness(output),
         "quota_added": 0,
         "rights_status": catalogue["rights_status"],
         "meaning": "Self-selected published reports, not a census of complete independent fishing trips.",
@@ -492,7 +530,11 @@ def main(argv=None):
         if args.fish or args.year or args.month:
             parser.error("Snapshot mode cannot be combined with a fish or calendar filter")
         audit = snapshot_catalogue(args.out)
-        print(json.dumps({k: v for k, v in audit.items() if k != "taxon_labels"}))
+        print(
+            json.dumps(
+                {k: v for k, v in audit.items() if k not in {"taxon_labels", "target_readiness"}}
+            )
+        )
         return
     if not args.fish:
         parser.error("Fish filter required unless --snapshot is used")
