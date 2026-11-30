@@ -8,7 +8,15 @@ import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.bite_research.japan_reports import BASE, allowed, duration, harvest, load_batch, reports
+from tools.bite_research.japan_reports import (
+    BASE,
+    allowed,
+    duration,
+    harvest,
+    load_batch,
+    reports,
+    snapshot_catalogue,
+)
 
 
 def sample(key="42", count="合計 12 匹", time="7:00～13:55", extra=""):
@@ -25,6 +33,85 @@ def sample(key="42", count="合計 12 匹", time="7:00～13:55", extra=""):
 
 
 class JapanReportsTests(unittest.TestCase):
+    def snapshot_fixture(self, root):
+        folder = root / "wakasagi-2026-11"
+        folder.mkdir()
+        data = sample().encode()
+        (folder / "page-0001.html").write_bytes(data)
+        asset = {
+            "path": "page-0001.html",
+            "source": "casting_staff_reports",
+            "url": BASE
+            + "/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2026&choko_ms=11",
+            "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        }
+        (folder / "harvest.json").write_text(
+            json.dumps(
+                {
+                    "assets": [asset],
+                    "fish_filter": "ワカサギ",
+                    "year_filter": 2026,
+                    "month_filter": 11,
+                }
+            )
+        )
+        catalogue = root / "catalogue.json"
+        catalogue.write_text(
+            json.dumps(
+                {
+                    "assets": [],
+                    "download_budget_bytes": 1_000_000,
+                    "rights_status": "unresolved",
+                    "attribution": "Test source",
+                }
+            )
+        )
+        return folder, catalogue
+
+    def test_snapshot_promotes_verified_pages_without_exporting_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _, catalogue = self.snapshot_fixture(root)
+            invalid = root / "wakasagi-2020"
+            invalid.mkdir()
+            (invalid / "harvest.json").write_text("{}")
+            audit = snapshot_catalogue(root, catalogue)
+            self.assertEqual(audit["unique_source_reports"], 1)
+            self.assertEqual(audit["excluded_checkpoint_names"], ["wakasagi-2020"])
+            self.assertNotIn("Staff Person", catalogue.read_text())
+            self.assertEqual(len(json.loads(catalogue.read_text())["assets"]), 1)
+            self.assertEqual(snapshot_catalogue(root, catalogue)["unique_source_reports"], 1)
+
+    def test_snapshot_failure_does_not_overwrite_catalogue(self):
+        for failure in ("hash", "calendar", "url", "pinned_revision"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                folder, catalogue = self.snapshot_fixture(root)
+                cp = folder / "harvest.json"
+                data = json.loads(cp.read_text())
+                if failure == "hash":
+                    data["assets"][0]["sha256"] = "bad"
+                elif failure == "calendar":
+                    data["month_filter"] = 10
+                elif failure == "url":
+                    data["assets"][0]["url"] = "https://example.org/other"
+                else:
+                    prior = json.loads(catalogue.read_text())
+                    prior["assets"] = [
+                        {
+                            **data["assets"][0],
+                            "path": folder.name + "/page-0001.html",
+                            "sha256": "old",
+                        }
+                    ]
+                    catalogue.write_text(json.dumps(prior))
+                cp.write_text(json.dumps(data))
+                original = catalogue.read_bytes()
+                with self.assertRaises(ValueError):
+                    snapshot_catalogue(root, catalogue)
+                self.assertEqual(catalogue.read_bytes(), original)
+
     def test_clock_not_imputed_from_ambiguous_or_overnight_text(self):
         self.assertEqual(duration("ＡＭ10：00～ＰＭ2：30"), 16200)
         self.assertEqual(duration("12:00～13:00"), 3600)

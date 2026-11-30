@@ -327,8 +327,8 @@ def harvest(
     return {"pages": len(assets), "reports": len(records), "bytes": total}
 
 
-def load_batch(root, factory, *, fetch=False):
-    catalogue = json.loads(CATALOGUE.read_text())
+def load_batch(root, factory, *, fetch=False, catalogue=None):
+    catalogue = json.loads(CATALOGUE.read_text()) if catalogue is None else catalogue
     if sum(a["bytes"] for a in catalogue["assets"]) > catalogue["download_budget_bytes"]:
         raise ValueError("Japanese source budget exceeded")
     records = {}
@@ -416,15 +416,86 @@ def load_batch(root, factory, *, fetch=False):
     )
 
 
+def snapshot_catalogue(root, catalogue_path=CATALOGUE):
+    """Promote verified checkpoints atomically; never replace a pinned source revision."""
+    candidate = json.loads(catalogue_path.read_text())
+    assets = {a["path"]: a for a in candidate["assets"]}
+    if len(assets) != len(candidate["assets"]):
+        raise ValueError("Duplicate pinned source path")
+    excluded = []
+    for folder in sorted(root.iterdir()):
+        checkpoint_path = folder / "harvest.json"
+        if not folder.is_dir() or not checkpoint_path.exists():
+            continue
+        match = re.fullmatch(r"([a-z]+)(?:-(20\d{2})-(\d{2}))?", folder.name)
+        if match is None or match[1] not in FISH:
+            excluded.append(folder.name)
+            continue
+        fish = FISH[match[1]]
+        year, month = (int(match[2]), int(match[3])) if match[2] else (None, None)
+        if year is not None and not (2010 <= year <= 2026 and 1 <= month <= 12):
+            raise ValueError("Checkpoint calendar outside collection scope")
+        checkpoint = json.loads(checkpoint_path.read_text())
+        if (
+            checkpoint.get("fish_filter") != fish
+            or checkpoint.get("year_filter") != year
+            or checkpoint.get("month_filter") != month
+        ):
+            raise ValueError("Checkpoint filter differs from folder calendar")
+        for asset in checkpoint["assets"]:
+            if (
+                asset.get("source") != "casting_staff_reports"
+                or not re.fullmatch(r"page-\d{4}\.html", asset["path"])
+                or not allowed(asset["url"], fish, year, month)
+            ):
+                raise ValueError("Checkpoint page provenance invalid")
+            data = (folder / asset["path"]).read_bytes()
+            verify(data, asset)
+            if year and any(
+                r["local_date"] and not r["local_date"].startswith(f"{year}-{month:02}-")
+                for r in reports(data.decode("utf-8"))
+            ):
+                raise ValueError("Checkpoint response ignores calendar filter")
+            pinned = {**asset, "path": folder.name + "/" + asset["path"]}
+            previous = assets.get(pinned["path"])
+            if previous is not None and previous != pinned:
+                raise ValueError("Checkpoint would overwrite pinned source revision")
+            assets[pinned["path"]] = pinned
+    if not assets:
+        raise ValueError("No verified checkpoints available")
+    candidate["assets"] = sorted(assets.values(), key=lambda a: a["path"])
+    # Validation needs factual fields only; the corpus adapter remains the unit factory.
+    _, audit, _ = load_batch(root, lambda *_args, **values: values, catalogue=candidate)
+    audit.update(
+        source_assets=len(assets),
+        source_bytes=sum(a["bytes"] for a in assets.values()),
+        excluded_checkpoint_names=excluded,
+    )
+    write_json(catalogue_path, candidate)
+    write_json(root / "snapshot-audit.json", audit)
+    return audit
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("fish", choices=FISH)
+    parser.add_argument("fish", choices=FISH, nargs="?")
     parser.add_argument("--out", type=Path, default=Path("research-data/japan-reports-20261130"))
+    parser.add_argument(
+        "--snapshot", action="store_true", help="Verify and pin cached checkpoints."
+    )
     parser.add_argument("--max-pages", type=int, default=100)
     parser.add_argument("--max-bytes", type=int, default=30_000_000)
     parser.add_argument("--year", type=int, choices=range(2010, 2027))
     parser.add_argument("--month", type=int, choices=range(1, 13))
     args = parser.parse_args(argv)
+    if args.snapshot:
+        if args.fish or args.year or args.month:
+            parser.error("Snapshot mode cannot be combined with a fish or calendar filter")
+        audit = snapshot_catalogue(args.out)
+        print(json.dumps({k: v for k, v in audit.items() if k != "taxon_labels"}))
+        return
+    if not args.fish:
+        parser.error("Fish filter required unless --snapshot is used")
     harvest(
         args.out
         / (args.fish + (f"-{args.year}-{args.month:02}" if args.year and args.month else "")),
