@@ -14,6 +14,7 @@ import argparse
 import gzip
 import json
 import math
+import re
 from pathlib import Path
 
 from tools.geodata.hydrolakes import sha256_file
@@ -50,6 +51,30 @@ def depth_range(label):
     return low, high
 
 
+# Survey suffixes that are not part of a lake's name: water level reference ("(N60+75.80)",
+# ", N60+21.39"), basin of a split lake ("(p)" north, "(e)" south, "(i)" east, "(l)" west),
+# survey notes ("(ump.kasv.)") and repeat counters ("x2").
+_NAME_SUFFIX = re.compile(r"\s*(\((?:[^()]*N\d{2}[^()]*|[peilm]|ump\.kasv\.)\)|,?\s*N\d{2}[+ ]?[\d.]*)\s*(x\d+)?\s*$")
+
+
+def lake_name(survey_name):
+    """The lake's name from a survey title, or None when it is not a plain name.
+
+    Titles that list several waters or a river section ("Kymijoki, Keltti-Koria"), carry
+    coordinates instead of a name or start in lower case are not names: nothing is guessed.
+    """
+    if survey_name is None:
+        return None
+    name = " ".join(str(survey_name).split())
+    previous = None
+    while previous != name:
+        previous = name
+        name = _NAME_SUFFIX.sub("", name).strip()
+    if not name or not name[0].isupper() or any(ch.isdigit() or ch in ",()/" for ch in name):
+        return None
+    return name[:100]
+
+
 def _text(value, limit):
     if value is None:
         return None
@@ -70,6 +95,8 @@ def feature(fid, record, geometry):
             "lake_ref": _text(record["JarviTunnu"], 32),
             "survey_ref": _text(record["SyvMittaus"], 32),
             "survey_name": _text(record["SyvMitta_1"], 100),
+            # Rivers have no lake reference; their survey titles name sections, not lakes.
+            "lake_name": lake_name(record["SyvMitta_1"]) if record["JarviTunnu"] else None,
             "depth_min_m": depth[0],
             "depth_max_m": depth[1],
         },

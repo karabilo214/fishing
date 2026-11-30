@@ -2,7 +2,7 @@
 
 import unittest
 
-from tools.geodata.syke_depths import DATASET, depth_range, feature
+from tools.geodata.syke_depths import DATASET, depth_range, feature, lake_name
 
 SQUARE = {"type": "Polygon", "coordinates": [[[0, 0], [10, 0], [10, 10], [0, 0]]]}
 
@@ -41,6 +41,33 @@ class SykeDepthsTest(unittest.TestCase):
 
     def test_missing_lake_reference_stays_null(self):
         self.assertIsNone(feature(1, record(JarviTunnu=None), SQUARE)["properties"]["lake_ref"])
+
+    def test_lake_name_drops_survey_suffixes(self):
+        self.assertEqual(lake_name("Kyyvesi"), "Kyyvesi")
+        self.assertEqual(lake_name("Suontee (N60 94.10)"), "Suontee")
+        self.assertEqual(lake_name("Keurusselkä (N60 105.40)x2"), "Keurusselkä")
+        self.assertEqual(lake_name("Pieni Rautjärvi (p)"), "Pieni Rautjärvi")
+        self.assertEqual(lake_name("Mikonkoski, N60+84.45"), "Mikonkoski")
+        self.assertEqual(lake_name("Puurijärvi (ump.kasv.)"), "Puurijärvi")
+        self.assertEqual(lake_name("Iso-Kolkko"), "Iso-Kolkko")
+
+    def test_lake_name_is_not_guessed_from_lists_sections_or_coordinates(self):
+        for title in (
+            "Halmejärvi, Lohnajärvi",
+            "Haukivesi (Saimaa N60+75.80), Rauhalahti",
+            "Kymijoki, Keltti-Koria (N60+39.80)",
+            "7255586 4463040",
+            "joki, Kaakonlampi-Raspio (N60+78.60)",
+            "lampi",
+            None,
+        ):
+            with self.subTest(title=title):
+                self.assertIsNone(lake_name(title))
+
+    def test_rivers_without_lake_reference_get_no_lake_name(self):
+        p = feature(1, record(JarviTunnu=None, SyvMitta_1="Puujoki (N60+79.80)"), SQUARE)["properties"]
+        self.assertIsNone(p["lake_name"])
+        self.assertEqual(feature(1, record(), SQUARE)["properties"]["lake_name"], "Kyyvesi")
 
     def test_dataset_is_measured_mode_a_with_attribution(self):
         self.assertEqual(DATASET["mode"], "A")

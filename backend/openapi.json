@@ -2721,6 +2721,13 @@
                         ],
                         "description": "Many waterbodies have no name in the source; null is not replaced."
                     },
+                    "name_source": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Where the name comes from: the outline source, or a dataset that fills a missing one (e.g. SYKE)."
+                    },
                     "kind": {
                         "type": "string"
                     },
@@ -2835,6 +2842,7 @@
                 "required": [
                     "id",
                     "name",
+                    "name_source",
                     "kind",
                     "country_code",
                     "area_m2",

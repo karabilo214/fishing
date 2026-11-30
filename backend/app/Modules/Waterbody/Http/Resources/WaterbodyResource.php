@@ -27,6 +27,8 @@ final class WaterbodyResource extends JsonResource
             'id' => $w->id,
             /** Many waterbodies have no name in the source; null is not replaced. */
             'name' => $w->name,
+            /** Where the name comes from: the outline source, or a dataset that fills a missing one (e.g. SYKE). */
+            'name_source' => $w->nameSource,
             'kind' => $w->kind,
             'country_code' => $w->countryCode,
             'area_m2' => $w->areaM2,

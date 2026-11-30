@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 /** A square HydroLAKES-like lake of 0.01° at (lon, lat). */
-function depthLake(string $id, float $lon, float $lat, ?float $depth = 2.0, string $status = 'modelled'): string
+function depthLake(string $id, float $lon, float $lat, ?float $depth = 2.0, string $status = 'modelled', ?string $name = null): string
 {
     $d = 0.01;
 
@@ -19,7 +19,7 @@ function depthLake(string $id, float $lon, float $lat, ?float $depth = 2.0, stri
         'type' => 'Feature',
         'geometry' => ['type' => 'Polygon', 'coordinates' => [[[$lon, $lat], [$lon + $d, $lat], [$lon + $d, $lat + $d], [$lon, $lat + $d], [$lon, $lat]]]],
         'properties' => [
-            'source' => 'hydrolakes-v10', 'source_id' => $id, 'name' => null, 'country_code' => 'FI', 'country_name' => 'Finland',
+            'source' => 'hydrolakes-v10', 'source_id' => $id, 'name' => $name, 'country_code' => 'FI', 'country_name' => 'Finland',
             'kind' => 'lake', 'area_m2' => 600000.0, 'shore_length_m' => 4000.0, 'volume_m3' => null, 'volume_status' => null,
             'depth_avg_m' => $depth, 'depth_avg_status' => $depth === null ? null : $status, 'elevation_m' => 90.0,
         ],
@@ -38,14 +38,14 @@ function depthHeader(array $overrides = []): string
     ]], JSON_THROW_ON_ERROR);
 }
 
-function depthZone(string $id, float $lon, float $lat, float $min, float $max, ?string $lake = 'L1'): string
+function depthZone(string $id, float $lon, float $lat, float $min, float $max, ?string $lake = 'L1', ?string $name = null): string
 {
     $d = 0.002;
 
     return json_encode([
         'type' => 'Feature',
         'geometry' => ['type' => 'Polygon', 'coordinates' => [[[$lon, $lat], [$lon + $d, $lat], [$lon + $d, $lat + $d], [$lon, $lat + $d], [$lon, $lat]]]],
-        'properties' => ['source_id' => $id, 'lake_ref' => $lake, 'survey_ref' => null, 'depth_min_m' => $min, 'depth_max_m' => $max],
+        'properties' => ['source_id' => $id, 'lake_ref' => $lake, 'survey_ref' => null, 'lake_name' => $name, 'depth_min_m' => $min, 'depth_max_m' => $max],
     ], JSON_THROW_ON_ERROR);
 }
 
@@ -162,4 +162,49 @@ it('determines the depth mode from measurements first', function (): void {
         ->and(DepthMode::determine(false, 'reported'))->toBe(DepthMode::General)
         ->and(DepthMode::determine(false, 'modelled'))->toBe(DepthMode::MapOnly)
         ->and(DepthMode::determine(false, null))->toBe(DepthMode::MapOnly);
+});
+
+it('names an unnamed waterbody after its surveyed lake', function (): void {
+    app(BathymetryImporter::class)->import([
+        depthHeader(),
+        depthZone('1', 24.001, 61.001, 0.0, 1.5, 'L1', 'Kyyvesi'),
+        depthZone('2', 24.004, 61.004, 3.0, 6.0, 'L1', 'Kyyvesi'),
+    ], str_repeat('b', 64));
+    $id = WaterbodyId::for('hydrolakes-v10', 'surveyed');
+
+    $this->getJson('/api/v1/waterbodies/nearby?lat=61.005&lon=24.005&radius_m=100&limit=1')->assertOk()
+        ->assertJsonPath('data.0.id', $id)
+        ->assertJsonPath('data.0.name', 'Kyyvesi')
+        ->assertJsonPath('data.0.name_source', 'syke-depth-areas');
+    $this->getJson("/api/v1/waterbodies/{$id}")->assertOk()->assertJsonPath('data.name', 'Kyyvesi');
+    $this->getJson('/api/v1/waterbodies/' . WaterbodyId::for('hydrolakes-v10', 'reported'))->assertOk()
+        ->assertJsonPath('data.name', null)
+        ->assertJsonPath('data.name_source', null);
+});
+
+it('keeps the outline source name and never names merged or river surveys', function (): void {
+    app(WaterbodyImporter::class)->import([depthLake('named', 24.4, 61.0, name: 'Pyhajarvi')]);
+    app(BathymetryImporter::class)->import([
+        depthHeader(),
+        depthZone('1', 24.401, 61.001, 0.0, 1.5, 'L2', 'Pyhäjärvi'),
+        // Two surveyed lakes in one outline: neither name is right for it.
+        depthZone('2', 24.001, 61.001, 0.0, 1.5, 'L1', 'Kyyvesi'),
+        depthZone('3', 24.004, 61.004, 0.0, 1.5, 'L3', 'Kulovesi'),
+        // River sections carry no lake reference.
+        depthZone('4', 24.201, 61.001, 0.0, 1.5, null, 'Puujoki'),
+    ], str_repeat('b', 64));
+
+    $name = fn(string $lake): ?string => $this->getJson('/api/v1/waterbodies/' . WaterbodyId::for('hydrolakes-v10', $lake))->json('data.name');
+    expect($name('named'))->toBe('Pyhajarvi')
+        ->and($this->getJson('/api/v1/waterbodies/' . WaterbodyId::for('hydrolakes-v10', 'named'))->json('data.name_source'))->toBe('hydrolakes-v10')
+        ->and($name('surveyed'))->toBeNull()
+        ->and($name('estimated'))->toBeNull();
+});
+
+it('drops names a re-import no longer supports', function (): void {
+    $importer = app(BathymetryImporter::class);
+    $importer->import([depthHeader(), depthZone('1', 24.001, 61.001, 0.0, 1.5, 'L1', 'Kyyvesi')], str_repeat('b', 64));
+    $importer->import([depthHeader(), depthZone('1', 24.001, 61.001, 0.0, 1.5)], str_repeat('c', 64));
+
+    expect(DB::table('waterbody_names')->count())->toBe(0);
 });

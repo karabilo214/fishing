@@ -12,9 +12,13 @@ use UnexpectedValueException;
 /** Read side for waterbody search. Distances are geodesic metres to the shoreline. */
 final readonly class WaterbodyQueries
 {
-    private const string COLUMNS = 'id, source, source_id, name, country_code, country_name, kind, area_m2, shore_length_m,
-        volume_m3, volume_status, depth_avg_m, depth_avg_status, elevation_m,
-        ST_Y(centroid) AS centroid_lat, ST_X(centroid) AS centroid_lon';
+    /** The outline source's own name wins; another source only fills a missing one. */
+    private const string COLUMNS = 'w.id, w.source, w.source_id, COALESCE(w.name, n.name) AS name,
+        CASE WHEN w.name IS NOT NULL THEN w.source ELSE n.dataset_id END AS name_source, w.country_code, w.kind, w.area_m2,
+        w.shore_length_m, w.volume_m3, w.volume_status, w.depth_avg_m, w.depth_avg_status, w.elevation_m,
+        ST_Y(w.centroid) AS centroid_lat, ST_X(w.centroid) AS centroid_lon';
+
+    private const string NAMES = 'LEFT JOIN waterbody_names n ON n.waterbody_id = w.id';
 
     public function __construct(private ConnectionInterface $db) {}
 
@@ -26,7 +30,7 @@ final readonly class WaterbodyQueries
         $lonDelta = $radiusM / (111_320.0 * max(cos(deg2rad($latitude)), 0.01));
 
         $rows = $this->db->select(
-            'SELECT ' . self::COLUMNS . ', d.distance_m FROM waterbodies w
+            'SELECT ' . self::COLUMNS . ', d.distance_m FROM waterbodies w ' . self::NAMES . '
              CROSS JOIN LATERAL (SELECT ST_Distance(w.geom::geography, ST_SetSRID(ST_MakePoint(?, ?), 4326)::geography) AS distance_m) d
              WHERE w.geom && ST_MakeEnvelope(?, ?, ?, ?, 4326) AND d.distance_m <= ?
              ORDER BY d.distance_m, w.area_m2 DESC, w.id LIMIT ?',
@@ -46,7 +50,8 @@ final readonly class WaterbodyQueries
     public function find(string $id, float $simplifyTolerance = 0.0001): ?WaterbodyView
     {
         $row = $this->db->selectOne(
-            'SELECT ' . self::COLUMNS . ', ST_AsGeoJSON(ST_Multi(ST_SimplifyPreserveTopology(geom, ?)), 6) AS geometry FROM waterbodies WHERE id = ?',
+            'SELECT ' . self::COLUMNS . ', ST_AsGeoJSON(ST_Multi(ST_SimplifyPreserveTopology(w.geom, ?)), 6) AS geometry
+             FROM waterbodies w ' . self::NAMES . ' WHERE w.id = ?',
             [$simplifyTolerance, $id],
         );
 

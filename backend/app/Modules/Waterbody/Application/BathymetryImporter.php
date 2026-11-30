@@ -29,6 +29,12 @@ final readonly class BathymetryImporter
      */
     private const float LAYER_TOLERANCE = 0.0001;
 
+    /**
+     * Share of a waterbody's measured area one lake name must cover to name it. Below that the
+     * outline source has merged several surveyed lakes, and no single name is right.
+     */
+    private const float NAME_MIN_SHARE = 0.9;
+
     public function __construct(private ConnectionInterface $db) {}
 
     /**
@@ -67,6 +73,7 @@ final readonly class BathymetryImporter
             }
             $this->link($dataset['id']);
             $this->rebuildLayers($dataset['id']);
+            $this->rebuildNames($dataset['id']);
 
             $linked = $this->db->selectOne(
                 'SELECT count(*) AS zones, count(DISTINCT waterbody_id) AS waterbodies FROM waterbody_depth_zones
@@ -182,7 +189,7 @@ final readonly class BathymetryImporter
 
         return [
             $sourceId, self::text($p['lake_ref'] ?? null, 32), self::text($p['survey_ref'] ?? null, 32),
-            (float) $min, (float) $max, json_encode($geometry, JSON_THROW_ON_ERROR),
+            self::text($p['lake_name'] ?? null, 100), (float) $min, (float) $max, json_encode($geometry, JSON_THROW_ON_ERROR),
         ];
     }
 
@@ -192,17 +199,17 @@ final readonly class BathymetryImporter
      */
     private function flush(array $dataset, array $rows): int
     {
-        $values = implode(',', array_fill(0, count($rows), '(?,?,?,?,?,?)'));
+        $values = implode(',', array_fill(0, count($rows), '(?,?,?,?,?,?,?)'));
         $params = [$dataset['id'], $dataset['srid']];
         foreach ($rows as $row) {
             array_push($params, ...$row);
         }
         $this->db->statement(<<<SQL
             WITH params AS (SELECT ?::varchar AS dataset_id, ?::integer AS srid)
-            INSERT INTO waterbody_depth_zones (dataset_id, source_id, lake_ref, survey_ref, depth_min_m, depth_max_m, geom)
-            SELECT p.dataset_id, v.source_id, v.lake_ref, v.survey_ref, v.depth_min_m::double precision, v.depth_max_m::double precision,
+            INSERT INTO waterbody_depth_zones (dataset_id, source_id, lake_ref, survey_ref, lake_name, depth_min_m, depth_max_m, geom)
+            SELECT p.dataset_id, v.source_id, v.lake_ref, v.survey_ref, v.lake_name, v.depth_min_m::double precision, v.depth_max_m::double precision,
                 ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_Transform(ST_SetSRID(ST_GeomFromGeoJSON(v.geom), p.srid), 4326)), 3))
-            FROM params p, (VALUES {$values}) AS v(source_id, lake_ref, survey_ref, depth_min_m, depth_max_m, geom)
+            FROM params p, (VALUES {$values}) AS v(source_id, lake_ref, survey_ref, lake_name, depth_min_m, depth_max_m, geom)
             SQL, $params);
 
         return count($rows);
@@ -252,6 +259,25 @@ final readonly class BathymetryImporter
              ) dissolved
              WHERE NOT ST_IsEmpty(geom)',
             [self::LAYER_TOLERANCE, $dataset],
+        );
+    }
+
+    private function rebuildNames(string $dataset): void
+    {
+        $this->db->delete('DELETE FROM waterbody_names WHERE dataset_id = ?', [$dataset]);
+        // Only lake surveys name a waterbody; unnamed zones count against the share.
+        $this->db->statement(
+            'WITH areas AS (
+                SELECT waterbody_id, lake_name, sum(ST_Area(geom::geography)) AS area FROM waterbody_depth_zones
+                WHERE dataset_id = ? AND waterbody_id IS NOT NULL AND lake_ref IS NOT NULL
+                GROUP BY waterbody_id, lake_name
+             ), totals AS (
+                SELECT waterbody_id, sum(area) AS total FROM areas GROUP BY waterbody_id
+             )
+             INSERT INTO waterbody_names (waterbody_id, dataset_id, name)
+             SELECT a.waterbody_id, ?, a.lake_name FROM areas a JOIN totals t USING (waterbody_id)
+             WHERE a.lake_name IS NOT NULL AND t.total > 0 AND a.area / t.total >= ?',
+            [$dataset, $dataset, self::NAME_MIN_SHARE],
         );
     }
 
