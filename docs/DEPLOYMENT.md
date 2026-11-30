@@ -107,6 +107,18 @@ Git-хук `pre-commit` (ставится `make hooks`) проверяет фо�
 | `TXT bw1._domainkey` (DKIM) | та же публичная часть, что у `bw1._domainkey.business-watchdog.com` |
 | `TXT _dmarc` | `v=DMARC1; p=quarantine; adkim=r; aspf=r` |
 
+**Геоданные.** Файлы импорта (NDJSON из `tools/geodata`) лежат в `/opt/fishtactix/staging/import`, вне рабочей копии. Импорт идёт в одноразовом контейнере `app`, каталог подключается только для чтения, приоритет понижен:
+
+```bash
+cd /opt/fishtactix/staging/repo
+nice -n 10 ionice -c3 docker compose --env-file /opt/fishtactix/staging/.env -f infrastructure/staging/compose.yaml \
+  run --rm --no-deps -T -v /opt/fishtactix/staging/import:/import:ro app \
+  php artisan waterbodies:import /import/hydrolakes-eurasia.ndjson.gz --sha256=<sha256 файла>
+# затем так же: bathymetry:import /import/syke-depth-areas.ndjson.gz --sha256=<sha256 файла>
+```
+
+Загружено 30.11.2026 с разрешения заказчика: HydroLAKES Евразия (350 125 водоёмов, ~2 мин) и SYKE (42 062 зоны у 1 110 водоёмов, 1 059 имён). База staging выросла примерно на 1,6 ГБ.
+
 **Деплой:** `/opt/fishtactix/staging/repo/infrastructure/staging/deploy.sh [git-ref]`. Скрипт забирает коммит, собирает образы, применяет миграции и перезапускает сервисы с ожиданием health-check.
 
 ## Сервер Business Watchdog
