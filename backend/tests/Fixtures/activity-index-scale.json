@@ -1,0 +1,11 @@
+[
+ {"name": "typical conditions", "ratio": 1.0, "index": 50.0},
+ {"name": "twice the typical rate", "ratio": 2.0, "index": 66.66666666666667},
+ {"name": "half the typical rate", "ratio": 0.5, "index": 33.333333333333336},
+ {"name": "everything favourable reaches the display maximum", "ratio": 5.666666666666667, "index": 85.0},
+ {"name": "beyond the maximum stays at 85", "ratio": 40.0, "index": 85.0},
+ {"name": "lower display bound", "ratio": 0.1111111111111111, "index": 10.0},
+ {"name": "very poor conditions stay at 10", "ratio": 0.01, "index": 10.0},
+ {"name": "zero rate is invalid", "ratio": 0.0, "index": null},
+ {"name": "negative rate is invalid", "ratio": -1.0, "index": null}
+]

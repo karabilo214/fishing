@@ -141,8 +141,9 @@ def build(result, policy, version):
             **result["inputs"],
         },
         "index_mapping": None,
-        "note": "Functions are rate multipliers relative to the reference value. Mapping to "
-        "the 0-100 bite index is not defined by this package.",
+        "note": "Functions are rate multipliers relative to the reference value. The activity "
+        "index scale (ADR-0013) applies to mu / mu_typical of the full model, not to a single "
+        "function.",
         "functions": sorted(functions, key=lambda f: f["id"]),
         "experimental": sorted(experimental, key=lambda e: (e["id"], e["dataset"])),
     }
@@ -196,3 +197,18 @@ def evaluate_function(function, facts):
         "missing_fields": [],
         "out_of_domain_fields": [],
     }
+
+
+ACTIVITY_INDEX_MIN = 10.0
+ACTIVITY_INDEX_MAX = 85.0
+
+
+def activity_index(ratio):
+    """Bite activity index (ADR-0013): 100 * r / (1 + r), r = mu / mu_typical, shown in [10, 85].
+
+    Typical conditions give 50. The index describes activity, not a catch probability.
+    Mirrors ``ActivityIndexScale`` on the backend.
+    """
+    if isinstance(ratio, bool) or not math.isfinite(ratio) or ratio <= 0:
+        raise ValueError("Positive finite rate ratio required")
+    return max(ACTIVITY_INDEX_MIN, min(ACTIVITY_INDEX_MAX, 100.0 * ratio / (1.0 + ratio)))
