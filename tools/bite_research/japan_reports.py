@@ -21,7 +21,13 @@ from urllib.robotparser import RobotFileParser
 from .session_corpus import fetch_asset, verify, write_json
 
 BASE = "https://castingnet.jp"
-FISH = {"wakasagi": "ワカサギ", "ayu": "アユ", "herabuna": "ヘラブナ"}
+FISH = {
+    "wakasagi": "ワカサギ",
+    "ayu": "アユ",
+    "herabuna": "ヘラブナ",
+    "carp": "コイ",
+    "sillago": "シロギス",
+}
 CATALOGUE = Path(__file__).with_name("japan_report_sources.json")
 
 

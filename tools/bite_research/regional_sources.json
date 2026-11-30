@@ -37,6 +37,13 @@
       "url": "https://fishlive-api.vercel.app/api/tournaments/stalker-2026-11-14/protocol/current",
       "bytes": 28088,
       "sha256": "63a4517df7ec5476aebbaf562b29bccfec22fb305af740ff630275ca28b0652d"
+    },
+    {
+      "source": "ru_primorye_ice2025",
+      "path": "regional-screen/primorye-ice2025.pdf",
+      "url": "https://nauch-tr.dalrybvtuz.ru/images/Issues/73/73-05.pdf",
+      "bytes": 1266160,
+      "sha256": "f85c350756cc65c73402f1163bcf69559b62ce120068462cd54932d3838edc22"
     }
   ],
   "sources": [
@@ -82,6 +89,24 @@
         "minimum_recordable_mass_kg": 0.0,
         "time_of_fish_record": "weighing_not_capture"
       }
+    },
+    {
+      "id": "ru_primorye_ice2025",
+      "country": "RU",
+      "language": "ru",
+      "url": "https://doi.org/10.48612/dalrybvtuz/2025-73-05",
+      "license": null,
+      "status": "downloaded_paper_context_390_questionnaires_24_research_visits_raw_angler_rows_not_published",
+      "reported_sampling_sites": 102,
+      "reported_interviews": 390,
+      "reported_measured_specimens": 2239,
+      "raw_session_quota_added": 0,
+      "limitations": [
+        "Research visits and measured fish are not angling sessions.",
+        "Published six-hour catch rates are summaries or standardisations, not measured durations for 390 exported trips.",
+        "January-March ice/marine context cannot substitute freshwater lake sessions."
+      ],
+      "locator": "Aseeva and Izmyatinsky 2025, Table 1 pp.64-65; Tables 2-6 and species catch summaries."
     }
   ],
   "queue": [

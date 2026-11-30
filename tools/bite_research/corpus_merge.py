@@ -21,6 +21,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from xml.etree import ElementTree as ET
 
 from . import group_corpus, session_corpus
+from .belgium import load_batch as load_belgium
 from .discovery import datasets
 from .discovery.environment import OpenMeteoArchive
 from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
@@ -792,6 +793,11 @@ def main(argv=None):
         action="store_true",
         help="Fetch pinned NIES fish counts/biomass and source documentation.",
     )
+    parser.add_argument(
+        "--fetch-belgium",
+        action="store_true",
+        help="Fetch the pinned original Belgian diary event/occurrence/measurement archive.",
+    )
     args = parser.parse_args(argv)
     group, expansion = args.data / "group-collection", args.data / "session-expansion"
     first = json.loads(session_corpus.CATALOGUE.read_text())
@@ -894,6 +900,14 @@ def main(argv=None):
     )
     records += nies_records
     inventory += [{**asset, "root": str(nies_root.relative_to(args.data))} for asset in nies_assets]
+    belgium_root = args.data / "belgium-20261130"
+    belgium_records, belgium_audit, belgium_assets = load_belgium(
+        belgium_root, unit, fetch=args.fetch_belgium
+    )
+    records += belgium_records
+    inventory += [
+        {**asset, "root": str(belgium_root.relative_to(args.data))} for asset in belgium_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -919,6 +933,7 @@ def main(argv=None):
             "everglades": nps_audit,
             "japan_reports": japan_audit,
             "nies_fish": nies_audit,
+            "belgium": belgium_audit,
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),

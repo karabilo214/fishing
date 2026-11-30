@@ -1,0 +1,27 @@
+{
+  "version": "0.1.0",
+  "download_budget_bytes": 3000000,
+  "assets": [
+    {
+      "source": "belgian_recreational_fisheries",
+      "path": "dwca.zip",
+      "url": "https://ipt.vliz.be/eurobis/archive.do?r=belgian_recreational_marine_fisheries",
+      "bytes": 1947332,
+      "sha256": "cdc549c5594371951fa78e6abd33121f291421fe502e2c619c9137618ff3ddc4"
+    }
+  ],
+  "attribution": "VLIZ & ILVO (2022). Belgian recreational fisheries monitoring. https://marineinfo.org/doc/dataset/8165; original sampling-event archive published by VLIZ IPT, GBIF dataset 6d534061-4cba-4485-9599-eb58062d9fad.",
+  "license": "CC-BY-4.0",
+  "rights_status": "original_archive_eml_explicit_cc_by_4_0_generic_eurobis_portal_terms_conflict_product_export_quarantined",
+  "original_metadata_url": "https://ipt.vliz.be/eurobis/eml.do?r=belgian_recreational_marine_fisheries",
+  "generic_terms_url": "https://www.eurobis.eu/citation",
+  "scope": "Research import of original archive only; no commercial package publication while conflicting generic portal terms remain unresolved.",
+  "identity_review": "307 repeated UUID prefixes have identical catch vectors, effort and date across maritime-zone events. Collapse identical vectors once; retain conflicting versions without summing or copying effort.",
+  "sampling_limitations": [
+    "Every published occurrence has presence status; zero-trip coverage is not established.",
+    "Target taxa not reported; never inferred from caught taxa.",
+    "Midnight date values are not fishing times.",
+    "Geographic locations are coarse maritime zones with source uncertainty, not angler positions.",
+    "Fishing modes including nets and shrimp methods remain separate from rod angling."
+  ]
+}

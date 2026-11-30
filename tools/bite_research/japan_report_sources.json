@@ -1316,6 +1316,20 @@
       "group_candidate": "planktivores",
       "source": "https://doi.org/10.3739/rikusui.38.19",
       "scope": "Phytoplankton feeding after ontogenetic shift; cultured strains, hybrids and local labels not automatically resolved."
+    },
+    {
+      "source_label": "コイ",
+      "scientific_name_candidate": "Cyprinus carpio",
+      "group_candidate": "mixed_feeders",
+      "source": "https://www.fishbase.org/Ecology/Cyprinus_carpio",
+      "scope": "Existing reviewed typical carp profile; search results may also include other Japanese labels containing koi, so no automatic target/taxon assignment."
+    },
+    {
+      "source_label": "シロギス",
+      "scientific_name_candidate": "Sillago japonica",
+      "group_candidate": "benthic_invertebrate_feeders",
+      "source": "https://doi.org/10.11233/aquaculturesci1953.47.331",
+      "scope": "Japanese angling-sized 115-245 mm fish mainly ate shrimps and polychaetes in Tateyama Bay; larvae/early juveniles and marine habitat must remain distinct."
     }
   ],
   "screened": [
