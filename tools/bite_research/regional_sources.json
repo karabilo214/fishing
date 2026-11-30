@@ -1,0 +1,125 @@
+{
+  "version": "0.1.0",
+  "download_budget_bytes": 9000000,
+  "scope": "Russian-language scientific papers and one Ukrainian public competition pilot. No bulk forum or LiveFish collection.",
+  "assets": [
+    {
+      "source": "ru_baikal2025",
+      "path": "regional-screen/baikal2025.pdf",
+      "url": "https://vniro.ru/files/voprosy_rybolovstva/archive/vr_2025_t26_2_article_12.pdf",
+      "bytes": 1656187,
+      "sha256": "bca9a5253531e1fd9d2c1cad94e466237890e25f37fe7784ee81ad3ca0ebaea6"
+    },
+    {
+      "source": "ru_ponoi2024",
+      "path": "regional-screen/ponoi2024.pdf",
+      "url": "https://vniro.ru/files/fisheries/rh-2024-4_a10.pdf",
+      "bytes": 5273937,
+      "sha256": "9d04a7844ae31b9fe2c4731f8a150833777a38d66da02cde9f585e71a6caeab5"
+    },
+    {
+      "source": "ru_primorye2025",
+      "path": "regional-screen/primorye2025.pdf",
+      "url": "https://vniro.ru/files/voprosy_rybolovstva/archive/vr_2025_t26_1_article_6.pdf",
+      "bytes": 332919,
+      "sha256": "4491fbedd9ccb2958f772e45d41631963cf8067fa15847893e2888d434121f9b"
+    },
+    {
+      "source": "ua_livefish_pilot",
+      "path": "regional-screen/livefish-stalker.html",
+      "url": "https://livefish.ai/tournaments/stalker-2026-11-14",
+      "bytes": 64653,
+      "sha256": "a49de799133fd2f2db34b1d65a4c6684e5fa5883dc6bd4fde177fc7ad855dc4d"
+    },
+    {
+      "source": "ua_livefish_pilot",
+      "path": "regional-screen/livefish-current-protocol.json",
+      "url": "https://fishlive-api.vercel.app/api/tournaments/stalker-2026-11-14/protocol/current",
+      "bytes": 28088,
+      "sha256": "63a4517df7ec5476aebbaf562b29bccfec22fb305af740ff630275ca28b0652d"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ru_baikal2025",
+      "country": "RU",
+      "language": "ru",
+      "url": "https://doi.org/10.36038/0234-2774-2025-26-2-165-176",
+      "license": null,
+      "status": "downloaded_paper_aggregate_context_raw_interviews_not_obtained"
+    },
+    {
+      "id": "ru_ponoi2024",
+      "country": "RU",
+      "language": "ru",
+      "url": "https://doi.org/10.36038/0131-6184-2024-4-73-79",
+      "license": null,
+      "status": "downloaded_paper_annual_weekly_context_not_individual_sessions"
+    },
+    {
+      "id": "ru_primorye2025",
+      "country": "RU",
+      "language": "ru",
+      "url": "https://vniro.ru/files/voprosy_rybolovstva/archive/vr_2025_t26_1_article_6.pdf",
+      "license": null,
+      "status": "downloaded_paper_table1_transcribed_30_rod_trials_10_net_controls_taxa_unresolved"
+    },
+    {
+      "id": "ua_livefish_pilot",
+      "country": "UA",
+      "language": "uk",
+      "url": "https://livefish.ai/tournaments/stalker-2026-11-14",
+      "license": null,
+      "status": "single_public_protocol_sample_censored_competition_outcomes",
+      "bulk_collection": "requires_publisher_permission",
+      "terms_url": "https://livefish.ai/terms",
+      "api_origin_basis": "Origin and public GET route used by the published tournament frontend. No authentication, admin route or write request used.",
+      "study_context": {
+        "planned_start_utc": "2026-11-14T08:00:00.000Z",
+        "planned_end_utc": "2026-11-15T12:00:00.000Z",
+        "planned_period_basis": "published_schedule_not_measured_team_effort",
+        "rods_allowed": 2,
+        "minimum_recordable_mass_kg": 0.0,
+        "time_of_fish_record": "weighing_not_capture"
+      }
+    }
+  ],
+  "queue": [
+    {
+      "id": "ua_fsfu",
+      "url": "https://fsfu.com.ua/documents/filter/discipline=90951;",
+      "status": "screened_regulations_and_competition_documents_need_final_result_exports"
+    },
+    {
+      "id": "ua_carp_events",
+      "url": "https://carp.events/index.php",
+      "status": "public_protocol_and_sector_maps_advertised_lake_subdomain_returned_403_no_bypass"
+    },
+    {
+      "id": "ru_volgograd_climate2019",
+      "url": "https://www.vniro.ru/files/news/2019/20191227_tezis.pdf",
+      "status": "metadata_and_indexed_abstract_reviewed_full_19MB_proceedings_deferred",
+      "finding": "Winter 2016-2019 angling, weather and catch per effort; annual estimates are not raw trip rows."
+    },
+    {
+      "id": "ru_rusfishing_feeder",
+      "url": "https://www.rusfishing.ru/forum/threads/otchety-s-fidernykh-rybalok.12782/",
+      "status": "report_source_identified_date_effort_species_and_reuse_review_needed"
+    },
+    {
+      "id": "ua_fishing_kyiv",
+      "url": "https://fishing.kiev.ua/vb3/forumdisplay.php?f=2",
+      "status": "report_archive_identified_mirrors_and_duplicates_need_review"
+    },
+    {
+      "id": "ru_fishing_report",
+      "url": "https://fishing-report.ru/",
+      "status": "report_source_identified_origin_quality_and_reuse_not_verified"
+    },
+    {
+      "id": "ua_waterbody_register",
+      "url": "https://estavok.softpro.ua/",
+      "status": "waterbody_habitat_context_not_trip_outcomes"
+    }
+  ]
+}

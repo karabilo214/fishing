@@ -1,0 +1,30 @@
+{
+  "version": "0.1.0",
+  "meaning": "Reviewed waterbody reference anchors; never coordinates or depth of the angler.",
+  "anchors": [
+    {
+      "source_id": "turunen2026-pike-cpue",
+      "waterbody_key": "turunen2026-pike-cpue:Hämeenlinna:Valkea-Kotinen",
+      "match_basis": "Exact lake name and municipality in the study, corroborated by Lammi/Evo monitoring location and historical lake description.",
+      "reference_location": {
+        "latitude": 61.240563,
+        "longitude": 25.065454,
+        "scope": "waterbody_monitoring_reference_not_fishing_point",
+        "source": "https://deims.org/api/locations/d678d16f-e968-4067-b0e1-46f908abfb7f",
+        "source_coordinate_index": 0,
+        "note": "First of two published monitoring coordinates for this lake; used only as a weather grid reference."
+      },
+      "waterbody_context": {
+        "mean_depth": {
+          "value": 3.0,
+          "unit": "m",
+          "status": "published_historical_waterbody_mean",
+          "source": "https://www.borenv.net/BER/archive/pdfs/ber3/ber3-263-274.pdf",
+          "source_locator": "Rask et al. 1998, Table 1, page 265",
+          "temporal_scope": "Historical lake characteristic; not a measurement during the 2018 fishing sessions.",
+          "usable_as_fishing_point_depth": false
+        }
+      }
+    }
+  ]
+}

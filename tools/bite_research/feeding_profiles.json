@@ -1,0 +1,102 @@
+{
+  "version": "0.1.0",
+  "meaning": "Typical feeding profiles, not observations of diet or universal species membership.",
+  "profiles": [
+    {
+      "scientific_name": "Esox lucius",
+      "group": "piscivores",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.nj.gov/dep/fgw/pdf/fishfact/pike.pdf",
+      "scope": "Typical angling-sized fish; larval and early juvenile diet is different."
+    },
+    {
+      "scientific_name": "Sander lucioperca",
+      "group": "piscivores",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.fishbase.se/summary/Sander-lucioperca.html",
+      "scope": "Typical adult profile; not a measured diet for an individual catch."
+    },
+    {
+      "scientific_name": "Esox masquinongy",
+      "group": "piscivores",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.fws.gov/species/muskellunge-esox-masquinongy",
+      "scope": "Post-larval and adult profile; larvae initially eat zooplankton."
+    },
+    {
+      "scientific_name": "Sander vitreus",
+      "group": "piscivores",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.fws.gov/species/walleye-sander-vitreus",
+      "scope": "Larger fish mainly eat fish; juveniles have different diets."
+    },
+    {
+      "scientific_name": "Micropterus nigricans",
+      "group": "piscivores",
+      "status": "conditional_life_stage",
+      "source": "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=401",
+      "scope": "Adult profile only; age not established in the pooled sampling frame."
+    },
+    {
+      "scientific_name": "Tinca tinca",
+      "group": "benthic_invertebrate_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.fishbase.se/Ecology/Tinca_tinca",
+      "scope": "Typical bottom-invertebrate profile; young fish also consume algae."
+    },
+    {
+      "scientific_name": "Cyprinus carpio",
+      "group": "mixed_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.fishbase.org/Ecology/Cyprinus_carpio",
+      "scope": "Plants, detritus and benthic organisms; study-specific benthivory may override this profile."
+    },
+    {
+      "scientific_name": "Ctenopharyngodon idella",
+      "group": "herbivores",
+      "status": "conditional_life_stage",
+      "source": "https://nas.er.usgs.gov/queries/factsheet.aspx?speciesiD=514",
+      "scope": "Adult plant-feeding profile; life stage is unavailable in the catch file."
+    },
+    {
+      "scientific_name": "Coregonus albula",
+      "group": "planktivores",
+      "status": "conditional_season",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854978/",
+      "scope": "Seasonally variable plankton and benthos diet; no forced exclusive assignment."
+    },
+    {
+      "scientific_name": "Perca fluviatilis",
+      "group": "piscivores",
+      "status": "conditional_life_stage",
+      "source": "https://doi.org/10.1111/faf.12839",
+      "scope": "Transition from invertebrates to fish depends on size; group remains conditional."
+    },
+    {
+      "scientific_name": "Rutilus rutilus",
+      "group": "mixed_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.fishbase.se/summary/Rutilus-rutilus.html",
+      "scope": "Benthic invertebrates, zooplankton, plants and detritus; proportions vary with habitat."
+    },
+    {
+      "scientific_name": "Scardinius erythrophthalmus",
+      "group": "mixed_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.fishbase.se/summary/Scardinius-erythrophthalmus.html",
+      "scope": "Plankton, terrestrial insects and plant material; not an exclusively herbivorous fish."
+    }
+  ],
+  "study_overrides": [
+    {
+      "study_id": "monk2017",
+      "scientific_names": [
+        "Cyprinus carpio",
+        "Tinca tinca"
+      ],
+      "group": "benthic_invertebrate_feeders",
+      "source": "https://doi.org/10.1371/journal.pone.0173989",
+      "scope": "Study describes its two targeted cyprinids as benthivorous; bycatch is not directed effort."
+    }
+  ]
+}

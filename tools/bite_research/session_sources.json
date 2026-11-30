@@ -140,7 +140,7 @@
       "url": "https://doi.org/10.5061/dryad.m0cfxppbg",
       "licence": "CC0-1.0",
       "role": "catch_only",
-      "finding": "Zeros removed, no duration or day-level date; anonymous fisheries; overlaps NORS and later iFiske. Public download returned 403."
+      "finding": "Angling export obtained from official Zenodo mirror 11204503: 62002 reported fish, 79 anonymous fishery IDs; 62 IDs / 60935 fish pass the paper minimum-100 selection. Zeros removed; year-only dates and no effort or trip IDs. Preserved as capture context in pooled corpus, not session quota."
     },
     {
       "id": "ifiske2026",

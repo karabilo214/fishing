@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "download_budget_bytes": 24000000,
+  "version": "0.2.0",
+  "download_budget_bytes": 30000000,
   "target_per_group": 3000,
   "groups": [
     "piscivores",
@@ -44,6 +44,69 @@
       "url": "https://zenodo.org/api/records/8072917/files/astaaudzi/covid_angling-publication.zip/content",
       "bytes": 14125168,
       "sha256": "9912abe4037d747ab122d5a33933187ee2f840bd9ff5b6b652095725ed0bc6e9"
+    },
+    {
+      "source": "ifiske2024",
+      "path": "ifiske2024/README.md",
+      "url": "https://zenodo.org/api/records/11204503/files/README.md/content",
+      "bytes": 5098,
+      "sha256": "49840fe02264b80f1b481f8b535530c240dbd31b6c1dfcef34a13da84d2e9c95"
+    },
+    {
+      "source": "ifiske2024",
+      "path": "ifiske2024/angling.csv",
+      "url": "https://zenodo.org/api/records/11204503/files/Angling_data.csv/content",
+      "bytes": 2994102,
+      "sha256": "6c04ffbed0cde97b3565e04659b59a36c36c44f61cd7323f061b17716693ab2c"
+    },
+    {
+      "source": "klefoth2017",
+      "path": "klefoth2017/data.xlsx",
+      "url": "https://zenodo.org/api/records/4938046/files/KlefothEtAl_data.xlsx/content",
+      "bytes": 23554,
+      "sha256": "0a2636b0299fa974f5c05ce1b481789bbcd6c10f25e01951b63752d589fe17ff"
+    },
+    {
+      "source": "banyuls2020",
+      "path": "banyuls2020/all-catch.xlsx",
+      "url": "https://zenodo.org/api/records/4149014/files/DataAllCatch%20-%20Kayal%20etal.xlsx/content",
+      "bytes": 74767,
+      "sha256": "dd20ccf99914a45fc2cd2b524bd7c036667862e860bb100441d88150907ddb0f"
+    },
+    {
+      "source": "banyuls2020",
+      "path": "banyuls2020/families.xlsx",
+      "url": "https://zenodo.org/api/records/4149014/files/DataCatchDominantFishFamilies%20-%20Kayal%20etal.xlsx/content",
+      "bytes": 180853,
+      "sha256": "b24624ed530596cd64176e82cba1c1273af603ccd9ecd27a8c6eac1ac2a1891e"
+    },
+    {
+      "source": "britton2022",
+      "path": "britton2022/README.txt",
+      "url": "https://zenodo.org/api/records/6621144/files/README_britton_et_al.txt/content",
+      "bytes": 1304,
+      "sha256": "579537d02e05f00481aaef33b6b9770b4198f4313dd8e33c60f1e1c661c993aa"
+    },
+    {
+      "source": "britton2022",
+      "path": "britton2022/data.xlsx",
+      "url": "https://zenodo.org/api/records/6621144/files/Britton_et_al._2022_angling_subsidies_Journal_Applied_Ecology.xlsx/content",
+      "bytes": 34178,
+      "sha256": "9f358063f5cb238ab6bbf9deb27692680df08e1d5b57d8081f5bed2741433d1f"
+    },
+    {
+      "source": "ifiske2024",
+      "path": "ifiske2024/analysis.R",
+      "url": "https://zenodo.org/api/records/10849423/files/Code_for_Recreational_fisheries_selectively_capture_and_harvest_large_predators.R/content",
+      "bytes": 38172,
+      "sha256": "9c16efa5699cbe690d4c7a6ef094e64c5dd27f474ce59cf438652c080a741d6b"
+    },
+    {
+      "source": "valkea_location",
+      "path": "valkea-kotinen-deims.json",
+      "url": "https://deims.org/api/locations/d678d16f-e968-4067-b0e1-46f908abfb7f",
+      "bytes": 929,
+      "sha256": "4884e5ed2996ab4f1d20ee1e0c91ea783cc984e41934b86696206a150e556fc5"
     }
   ],
   "sources": [
@@ -52,14 +115,16 @@
       "url": "https://zenodo.org/records/8407883",
       "license": "CC-BY-4.0",
       "region": "North America",
-      "status": "downloaded_protocol_review_pending"
+      "status": "reviewed_elapsed_time_to_person_time_capture_total_discrepancy_pending",
+      "country": "US"
     },
     {
       "id": "salmon2015",
       "url": "https://zenodo.org/records/4980180",
       "license": "CC0-1.0",
       "region": "Eurasia",
-      "status": "downloaded_capture_context_only"
+      "status": "downloaded_capture_context_only",
+      "country": "NO"
     },
     {
       "id": "covid2023",
@@ -67,6 +132,44 @@
       "license": null,
       "region": "Eurasia",
       "status": "downloaded_aggregate_pressure_rights_review_pending"
+    },
+    {
+      "id": "ifiske2024",
+      "url": "https://zenodo.org/records/11204503",
+      "license": "CC0-1.0",
+      "region": "Eurasia",
+      "status": "reviewed_reported_fish_not_trip_units",
+      "country": "SE"
+    },
+    {
+      "id": "klefoth2017",
+      "url": "https://zenodo.org/records/4938046",
+      "license": "CC0-1.0",
+      "region": "Eurasia",
+      "status": "reviewed_individual_fitness_context"
+    },
+    {
+      "id": "banyuls2020",
+      "url": "https://zenodo.org/records/4149014",
+      "license": "CC-BY-4.0",
+      "region": "Eurasia",
+      "status": "reviewed_reported_rates_without_raw_count_effort",
+      "country": "FR"
+    },
+    {
+      "id": "britton2022",
+      "url": "https://zenodo.org/records/6621144",
+      "license": "CC0-1.0",
+      "region": "Eurasia",
+      "status": "reviewed_diet_context"
+    },
+    {
+      "id": "valkea_location",
+      "url": "https://deims.org/locations/d678d16f-e968-4067-b0e1-46f908abfb7f",
+      "license": null,
+      "region": "Eurasia",
+      "status": "reference_location_only_not_fishing_point",
+      "country": "FI"
     }
   ],
   "queue": [
@@ -81,6 +184,12 @@
       "url": "https://doi.org/10.1007/s11160-025-09971-6",
       "status": "data_on_reasonable_request",
       "reported_records": 19558
+    },
+    {
+      "id": "guideweb2023",
+      "url": "https://doi.org/10.6084/m9.figshare.24021249.v1",
+      "status": "screened_not_bite_outcomes",
+      "finding": "Downloaded Stata export has 3191 guide/outfitter offers with price and advertised duration, not observed fishing outcomes. Not merged as real trips."
     }
   ]
 }

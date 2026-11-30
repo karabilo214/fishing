@@ -1,0 +1,853 @@
+"""Merge source units without converting fish, surveys or repeated views into trips.
+
+python -m tools.bite_research.corpus_merge [--data research-data] [--weather]
+The separate pooled store is a research inventory, not an activated model package.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import sqlite3
+import warnings
+import zipfile
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from xml.etree import ElementTree as ET
+
+from . import group_corpus, session_corpus
+from .discovery import datasets
+from .discovery.environment import OpenMeteoArchive
+from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
+
+HERE = Path(__file__).resolve().parent
+PROFILES = HERE / "feeding_profiles.json"
+NS = group_corpus.NS
+SESSION_KINDS = {"angling_session", "angler_site_day"}
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False)
+
+
+def unit(source, key, kind, region, waterbody, **values):
+    return {
+        "source_id": source,
+        "unit_key": str(key),
+        "kind": kind,
+        "region": region,
+        "country": None,
+        "waterbody_key": waterbody,
+        "local_date": None,
+        "outcomes": {},
+        "target_taxa": [],
+        "target_group_override": None,
+        "effort": None,
+        "effort_unit": None,
+        "rate_ready": False,
+        "flags": [],
+        "context": {},
+        **values,
+    }
+
+
+def deduplicate(records):
+    """Only established source identities deduplicate; equal-valued fish may be distinct."""
+    seen = {}
+    for row in records:
+        identity = (row["source_id"], row["unit_key"])
+        if identity in seen and canonical(seen[identity]) != canonical(row):
+            raise ValueError(f"Conflicting source unit: {identity}")
+        seen[identity] = row
+    return list(seen.values())
+
+
+def xlsx_table(path, sheet="sheet1"):
+    """Small workbook reader; numeric cells never become shared-string references."""
+    with zipfile.ZipFile(path) as archive:
+        if sum(x.file_size for x in archive.infolist()) > 20_000_000:
+            raise ValueError("Workbook budget exceeded")
+        strings = []
+        if "xl/sharedStrings.xml" in archive.namelist():
+            strings = [
+                "".join(x.itertext())
+                for x in ET.fromstring(archive.read("xl/sharedStrings.xml"))  # noqa: S314
+            ]
+        root = ET.fromstring(archive.read(f"xl/worksheets/{sheet}.xml"))  # noqa: S314
+        for row in root.findall(f"{NS}sheetData/{NS}row"):
+            cells = {}
+            for cell in row.findall(NS + "c"):
+                value = cell.find(NS + "v")
+                if value is not None:
+                    text = strings[int(value.text)] if cell.get("t") == "s" else value.text
+                else:
+                    text = (
+                        "".join(cell.find(NS + "is").itertext())
+                        if cell.find(NS + "is") is not None
+                        else None
+                    )
+                if text is not None and text.strip():
+                    cells[re.sub(r"\d+$", "", cell.attrib["r"])] = text
+            if cells:
+                yield int(row.attrib["r"]), cells
+
+
+def csv_file(path):
+    return session_corpus.csv_rows(path.read_bytes())
+
+
+def existing_units(root):
+    loaded, missing = datasets.load_catalogue(root)
+    out = []
+    for source, item in loaded.items():
+        for row in item["rows"]:
+            out.append(
+                unit(
+                    source,
+                    row.source_key,
+                    row.evidence_kind,
+                    "Eurasia",
+                    row.waterbody_key,
+                    local_date=row.local_date,
+                    country=row.country,
+                    outcomes={row.scientific_name: {"count": row.catch_count}},
+                    target_taxa=[row.scientific_name]
+                    if row.evidence_kind == "angling_session"
+                    else [],
+                    effort=row.effort,
+                    effort_unit=row.effort_unit,
+                    rate_ready=row.evidence_kind == "angling_session"
+                    and modelling_exposure(row) is not None
+                    and not set(row.blockers) & FITTING_BLOCKERS,
+                    flags=list(row.blockers),
+                    context={
+                        "covariates": {k: v.to_dict() for k, v in row.covariates.items()},
+                        "measures": row.measures,
+                        "clusters": row.clusters,
+                        "site_key": row.site_key,
+                        "effort_basis": row.effort_basis,
+                        "input_sha256": item["input_sha256"],
+                        "clock_start_minute": row.local_start_minute,
+                        "timezone": row.timezone,
+                    },
+                )
+            )
+    return out, missing, {s: v["input_sha256"] for s, v in loaded.items()}
+
+
+def monk_units(root):
+    audit = session_corpus.monk_audit(
+        csv_file(root / "monk2018/effort.csv"), csv_file(root / "monk2018/catch.csv")
+    )
+    return [
+        unit(
+            "monk2017",
+            r["session_key"],
+            "angler_site_day",
+            "Eurasia",
+            r["waterbody_key"],
+            local_date=r["local_date"],
+            outcomes={s: {"count": n} for s, n in r["landed"].items()},
+            target_taxa=["Cyprinus carpio", "Tinca tinca"],
+            target_group_override="benthic_invertebrate_feeders",
+            effort=r["rod_effort_seconds"],
+            effort_unit="rod_seconds",
+            rate_ready=True,
+            flags=["derived_daily_unit", "baited_experiment", "single_waterbody"],
+            context={
+                "site_key": r["site_key"],
+                "lost": r["lost"],
+                "person_presence_seconds": r["person_presence_seconds"],
+                "mean_active_rods": r["mean_active_rods"],
+            },
+        )
+        for r in audit["records"]
+    ]
+
+
+def escanaba_units(root):
+    rows = csv_file(root / "escanaba2021/incidental.csv")
+    views = {n: csv_file(root / f"escanaba2021/{n}.csv") for n in ("walleye", "muskellunge")}
+    session_corpus.escanaba_audit(rows, views)
+    targets = {
+        "walleye": ["Sander vitreus"],
+        "musky": ["Esox masquinongy"],
+        "walleye musky": ["Sander vitreus", "Esox masquinongy"],
+    }
+    return [
+        unit(
+            "escanaba2021",
+            hashlib.sha256(
+                canonical([r[k] for k in ("date", "party", "start", "end")]).encode()
+            ).hexdigest(),
+            "angling_session",
+            "North America",
+            "US:escanaba",
+            local_date=datetime.strptime(r["date"], "%m/%d/%y").date().isoformat(),
+            outcomes={
+                "Sander vitreus": {"count": session_corpus.number(r["wae"], integer=True)},
+                "Esox masquinongy": {"count": session_corpus.number(r["musky"], integer=True)},
+            },
+            target_taxa=targets.get(r["target"], []),
+            effort=session_corpus.number(r["effort"]) * 3600,
+            effort_unit="person_seconds",
+            rate_ready=True,
+            flags=["licence_unresolved", "source_view_difference", "single_waterbody"],
+            context={
+                "target_source_label": r["target"],
+                "source_weather": {
+                    k: r.get(k)
+                    for k in (
+                        "water",
+                        "air.high",
+                        "avg.air.temp",
+                        "avg.wind.speed",
+                        "dir.peak.wind",
+                        "baro",
+                        "lunar.phase",
+                        "lunar.illum",
+                        "tot.precip",
+                        "avg.sol.rad",
+                    )
+                },
+                "weather_units_review_pending": True,
+            },
+        )
+        for r in rows
+    ]
+
+
+def reviewed_mosley_units(root):
+    samples = csv_file(root / "mosley2023/fishSamplesIS.csv")
+    fish = csv_file(root / "mosley2023/fishInfoIS.csv")
+    audit = group_corpus.mosley_audit(samples, fish)
+    by_id = {s["sampleID"]: s for s in samples}
+    out = []
+    for row in audit["records"]:
+        sample = by_id[row["session_id"]]
+        in_experiment = (
+            sample["lakeID"] in ("PE", "PA")
+            and "2022-06-01" <= sample["dateSample"] <= "2022-08-05"
+        )
+        flags = list(row["review_flags"])
+        effort = None
+        if in_experiment and not flags:
+            start = datetime.fromisoformat(sample["dateTimeSet"])
+            end = datetime.fromisoformat(sample["dateTimeSample"])
+            elapsed = (end - start).total_seconds()
+            anglers = session_corpus.number(sample["nAnglers"], integer=True)
+            if elapsed <= 0 or anglers != 2 or abs(elapsed - float(sample["effort"]) * 3600) > 61:
+                flags.append("effort_clock_discrepancy")
+            else:
+                # Published CPUE = catch / (elapsed time * number of anglers), Methods 2.1/2.2.
+                effort = float(sample["effort"]) * 3600 * anglers
+                flags.append("source_effort_label_corrected_from_published_method")
+        else:
+            flags.append("outside_reviewed_experiment")
+        if in_experiment:
+            flags.append("design_discrepancy_unresolved")
+        outcomes = {
+            "Micropterus nigricans" if s == "largemouth_bass" else s: {"count": n}
+            for s, n in row["catch_counts"].items()
+        }
+        if in_experiment:
+            outcomes.setdefault("Micropterus nigricans", {"count": 0})
+        out.append(
+            unit(
+                "mosley2023",
+                row["session_id"],
+                "angling_session",
+                "North America",
+                f"mosley2023:{sample['lakeID']}",
+                local_date=sample["dateSample"],
+                outcomes=outcomes,
+                target_taxa=["Micropterus nigricans"] if in_experiment else [],
+                effort=effort,
+                effort_unit="person_seconds" if effort else None,
+                flags=flags,
+                context={
+                    "raw_effort_hours": float(sample["effort"]),
+                    "raw_effort_unit": sample["effortUnits"],
+                    "anglers": int(sample["nAnglers"]) if sample["nAnglers"].isdigit() else None,
+                    "reference_location": {
+                        "latitude": 46 + 15 / 60 + 10.3674 / 3600,
+                        "longitude": -(89 + 30 / 60 + 12.924 / 3600),
+                        "scope": "shared_study_reference_not_fishing_point",
+                        "source": "https://doi.org/10.1111/fme.12694",
+                    }
+                    if in_experiment
+                    else None,
+                },
+            )
+        )
+    return out
+
+
+IFISKE_NAMES = {
+    "northern pike": "Esox lucius",
+    "pikeperch": "Sander lucioperca",
+    "perch": "Perca fluviatilis",
+    "common carp": "Cyprinus carpio",
+    "tench": "Tinca tinca",
+    "grass carp": "Ctenopharyngodon idella",
+    "vendace": "Coregonus albula",
+    "roach": "Rutilus rutilus",
+    "common bream": "Abramis brama",
+    "rudd": "Scardinius erythrophthalmus",
+    "ruffe": "Gymnocephalus cernua",
+}
+
+
+def ifiske_units(root):
+    raw = csv_file(root / "ifiske2024/angling.csv")
+    fishery_counts = Counter(r["Lake_ID"] for r in raw)
+    for i, row in enumerate(raw, 2):
+        name = IFISKE_NAMES.get(row["SpeciesName"], "source-label:" + row["SpeciesName"])
+        yield unit(
+            "ifiske2024",
+            f"row:{i}",
+            "reported_fish",
+            "Eurasia",
+            "ifiske2024:" + row["Lake_ID"],
+            outcomes={
+                name: {
+                    "count": 1,
+                    "mass_kg": None
+                    if row["Weight"] in ("NA", "", "NaN")
+                    else session_corpus.number(row["Weight"]) / 1000,
+                }
+            },
+            flags=[
+                "zero_reports_removed",
+                "trip_identity_unavailable",
+                "effort_missing",
+                "year_only",
+                "anonymized_waterbody",
+            ],
+            context={
+                "source_species_label": row["SpeciesName"],
+                "year": row["Year"],
+                "fate": row["Fate"],
+                "report": row["Report"],
+                "mass_basis": "joint_report_mean" if row["Report"] == "Joint" else "individual",
+                "in_published_minimum_catch_subset": fishery_counts[row["Lake_ID"]] >= 100,
+            },
+        )
+
+
+def context_units(expansion, group):
+    with zipfile.ZipFile(expansion / "iznajar2026/zenodo_deposit.zip") as archive:
+        contests = session_corpus.csv_rows(archive.read("data/competitions_2008_2025.csv"))
+        counts = {
+            r["contest_date"]: r
+            for r in session_corpus.csv_rows(archive.read("data/competition_counts_2008_2025.csv"))
+        }
+    for row in contests:
+        count = counts.get(row["contest_date"])
+        yield unit(
+            "iznajar2026",
+            row["contest_date"],
+            "competition",
+            "Eurasia",
+            "ES:iznajar",
+            local_date=row["contest_date"],
+            outcomes={
+                "Cyprinus carpio": {"count": int(count["n_carp"])},
+                "Luciobarbus sclateri": {"count": int(count["n_barbel"])},
+            }
+            if count
+            else {},
+            flags=["aggregate_not_individual_trips", "protocol_duration_not_measured"],
+            context=row,
+        )
+    for i, row in enumerate(csv_file(expansion / "symons2018/data.csv"), 2):
+        yield unit(
+            "symons2018",
+            f"row:{i}",
+            "sampled_fish",
+            "North America",
+            "symons2018:" + row["LakeID"],
+            outcomes={"source-label:" + row["Species"]: {"sampled_fish": 1}},
+            flags=["lake_cpue_repeated_on_fish_rows", "trip_frame_missing"],
+            context=row,
+        )
+    # Dataset1B is the sole canonical capture view. Dataset5 is the same study, not added again.
+    for i, row in enumerate(
+        group_corpus.xlsx_nonempty_rows(group / "salmon2015/data.xlsx", "sheet3")
+    ):
+        if i:
+            yield unit(
+                "salmon2015",
+                f"dataset1b:{i}",
+                "reported_fish",
+                "Eurasia",
+                "NO:etne-source-zones",
+                outcomes={"Salmo salar": {"count": 1}},
+                flags=["trip_frame_missing", "effort_missing", "week_only"],
+                context={"source_cells": row},
+            )
+    for i, row in xlsx_table(group / "banyuls2020/all-catch.xlsx"):
+        if i > 1:
+            yield unit(
+                "banyuls2020",
+                f"all-catch:{i}",
+                "reported_rate",
+                "Eurasia",
+                "FR:cerbere-banyuls-study-area",
+                local_date=(datetime(1899, 12, 30) + timedelta(days=float(row["A"])))
+                .date()
+                .isoformat(),
+                flags=["marine", "count_and_effort_not_exported", "no_species_resolution"],
+                context=row,
+            )
+    for i, row in xlsx_table(group / "klefoth2017/data.xlsx"):
+        if i > 1:
+            yield unit(
+                "klefoth2017",
+                f"fish:{row['A']}",
+                "experimental_fish",
+                "Eurasia",
+                "klefoth2017:pond:" + row["B"],
+                flags=["individual_fitness_not_trip_cpue", "juvenile_carp"],
+                context=row,
+            )
+    # Field isotope sheets contain fish samples. Other sheets remain archived experimental context.
+    for sheet in ("sheet1", "sheet2"):
+        for i, row in xlsx_table(group / "britton2022/data.xlsx", sheet):
+            if i > 1:
+                yield unit(
+                    "britton2022",
+                    f"{sheet}:{i}",
+                    "isotope_sample",
+                    "Eurasia",
+                    "britton2022:site:" + row["A"],
+                    flags=["diet_context_not_angling_outcome"],
+                    context=row,
+                )
+
+
+def kaunas_units(path):
+    try:
+        import rdata
+    except ImportError:
+        return [], "optional_reader_missing"
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        frame = rdata.read_rda(path)["catch_id"]
+    names = session_corpus.kaunas_audit(path)["source_taxon_columns"]
+    out = []
+    for i, row in frame.iterrows():
+        duration = float(row["duration"])
+        out.append(
+            unit(
+                "kaunas2022",
+                f"row:{i}",
+                "interview",
+                "Eurasia",
+                "LT:kaunas-reservoir",
+                outcomes={
+                    "source-label:" + name: {"mass_kg": float(row[name]) / 1000} for name in names
+                },
+                flags=[
+                    "licence_unresolved",
+                    "duration_unit_and_trip_completion_review",
+                    "season_only",
+                ],
+                context={
+                    "year": str(row["year"]),
+                    "season": str(row["season"]),
+                    "duration_source_value": duration if math.isfinite(duration) else None,
+                },
+            )
+        )
+    return out, "loaded_mass_outcomes"
+
+
+def livefish_units(protocol, study_context=None):
+    """A single public final protocol: weighed fish are not total catch or timed effort."""
+    if protocol["tournament"]["status"] != "FINISHED":
+        raise ValueError("Only finished competition protocols are accepted")
+    teams = protocol["teams"]
+    if len({t["team"]["id"] for t in teams}) != len(teams):
+        raise ValueError("Duplicate competition team")
+    fish_ids = []
+    out = []
+    for team in teams:
+        fish = team["fish"]
+        if team["fishCount"] != len(fish):
+            raise ValueError("Protocol fish list does not match reported count")
+        clean = []
+        for item in fish:
+            fish_ids.append(item["id"])
+            clean.append(
+                {
+                    "fish_key": hashlib.sha256(item["id"].encode()).hexdigest(),
+                    "mass_kg": session_corpus.number(item["weight"]),
+                    "species_code": item["species"]["code"],
+                    "weighed_at": item["weighedAt"],
+                    "time_meaning": "weighing_not_capture",
+                }
+            )
+        out.append(
+            unit(
+                "ua_livefish_pilot",
+                team["team"]["id"],
+                "competition_team",
+                "Eurasia",
+                "UA:livefish:bounty",
+                outcomes={
+                    "scored_fish": {
+                        "recorded_count": len(fish),
+                        "recorded_mass_kg": session_corpus.number(team["totalWeight"]),
+                    }
+                },
+                flags=[
+                    "licence_unresolved",
+                    "competition_scoring_not_all_catches",
+                    "actual_effort_missing",
+                    "weighing_time_not_capture_time",
+                ],
+                context={
+                    "sector_code": team["sector"]["code"] if team.get("sector") else None,
+                    "team_status": team["team"]["status"],
+                    "weighed_fish": clean,
+                    "tournament_slug": protocol["tournament"]["slug"],
+                    "scoring_format": protocol["tournament"]["regulations"]["scoringFormat"],
+                    "study_context": study_context or {},
+                },
+            )
+        )
+    if len(set(fish_ids)) != len(fish_ids):
+        raise ValueError("Fish repeated across teams")
+    if len(fish_ids) != protocol["summary"]["fishCount"]:
+        raise ValueError("Protocol summary does not match fish rows")
+    return out
+
+
+def primorye_units(transcription):
+    """Keep concurrent rod trials and net controls separate with a shared event cluster."""
+    out = []
+    for values in transcription["rows"]:
+        row = dict(zip(transcription["columns"], values, strict=True))
+        if not 0 <= row["depth_min_m"] <= row["depth_max_m"] or row["hours"] <= 0:
+            raise ValueError("Invalid experimental depth or duration")
+        for method, column, hooks in (
+            ("net", "net_count", None),
+            ("one_hook", "one_hook_count", [1, 1]),
+            ("three_hooks", "three_hook_count", [3, 3]),
+            ("six_to_ten_hooks", "six_to_ten_hook_count", [6, 10]),
+        ):
+            out.append(
+                unit(
+                    "ru_primorye2025",
+                    row["date"] + ":" + method,
+                    "population_survey" if method == "net" else "angling_gear_trial",
+                    "Eurasia",
+                    "RU:primorye:bay:" + row["bay"],
+                    local_date=row["date"],
+                    outcomes={"source-label:taxa-unresolved": {"count": row[column]}},
+                    effort=row["hours"] * 3600 * (row["net_length_m"] if method == "net" else 1),
+                    effort_unit="net_metre_seconds" if method == "net" else "rod_seconds",
+                    flags=[
+                        "licence_unresolved",
+                        "taxonomic_composition_unresolved",
+                        "concurrent_gear_experiment",
+                    ],
+                    context={
+                        "event_key": row["date"] + ":" + row["bay"],
+                        "method": method,
+                        "source_depth_range_m": [row["depth_min_m"], row["depth_max_m"]],
+                        "hook_count_range": hooks,
+                        "source_locator": transcription["locator"],
+                    },
+                )
+            )
+    return out
+
+
+def feeding_profile(name, profiles):
+    return next((p for p in profiles["profiles"] if p["scientific_name"] == name), None)
+
+
+def summarise(records, profiles, groups):
+    result = {
+        "units_by_kind": dict(Counter(r["kind"] for r in records)),
+        "sources": {},
+        "groups": {},
+        "independence": "Source units are not necessarily independent fishing trips.",
+    }
+    for source in sorted({r["source_id"] for r in records}):
+        rows = [r for r in records if r["source_id"] == source]
+        result["sources"][source] = {
+            "units": len(rows),
+            "kinds": dict(Counter(r["kind"] for r in rows)),
+            "rate_ready_units": sum(r["rate_ready"] for r in rows),
+            "waterbody_keys": len({r["waterbody_key"] for r in rows}),
+        }
+    for group in groups:
+        fish, conditional = 0, 0
+        directed = defaultdict(set)
+        for row in records:
+            if row["kind"] == "reported_fish":
+                for name in row["outcomes"]:
+                    profile = feeding_profile(name, profiles)
+                    if profile and profile["group"] == group:
+                        if profile["status"] == "reviewed_typical_profile":
+                            fish += 1
+                        else:
+                            conditional += 1
+            if row["kind"] not in SESSION_KINDS:
+                continue
+            assigned = {
+                p["group"]
+                for name in row["target_taxa"]
+                if (p := feeding_profile(name, profiles))
+                and p["status"] == "reviewed_typical_profile"
+            }
+            override = row.get("target_group_override")
+            if override:
+                assigned = {override}
+            if group not in assigned:
+                continue
+            key = (row["source_id"], row["unit_key"])
+            directed[row["region"] + ":directed_units"].add(key)
+            if row["rate_ready"]:
+                directed[row["region"] + ":rate_ready_units"].add(key)
+                if row["kind"] == "angling_session":
+                    directed[row["region"] + ":quota_session_units"].add(key)
+                else:
+                    directed[row["region"] + ":derived_day_units"].add(key)
+        counts = {k: len(v) for k, v in sorted(directed.items())}
+        result["groups"][group] = {
+            "reported_fish_typical_profile": fish,
+            "reported_fish_conditional_profile": conditional,
+            **counts,
+            "eurasia_session_target": 3000,
+            "eurasia_remaining": max(0, 3000 - counts.get("Eurasia:quota_session_units", 0)),
+        }
+    return result
+
+
+def enrichment_readiness(row):
+    reference = row["context"].get("reference_location")
+    return {
+        "daily_weather_context": bool(row["local_date"] and reference),
+        "hourly_weather": bool(
+            row["local_date"]
+            and reference
+            and row["context"].get("timezone")
+            and row["context"].get("clock_start_minute") is not None
+        ),
+        "depth_at_fishing_point": False,
+        "depth_reason": "No verified fishing-point coordinate and bathymetry join yet.",
+    }
+
+
+class ExplicitEra5(OpenMeteoArchive):
+    def _request_url(self, *args, **kwargs):
+        parts = urlsplit(super()._request_url(*args, **kwargs))
+        params = dict(parse_qsl(parts.query))
+        params["models"] = "era5"
+        return urlunsplit(parts._replace(query=urlencode(params)))
+
+
+def apply_anchors(records, anchors):
+    """Attach explicitly reviewed reference context without changing measured covariates."""
+    by_key = {(a["source_id"], a["waterbody_key"]): a for a in anchors}
+    if len(by_key) != len(anchors):
+        raise ValueError("Duplicate enrichment anchor")
+    count = 0
+    for row in records:
+        anchor = by_key.get((row["source_id"], row["waterbody_key"]))
+        if anchor is None:
+            continue
+        for name in ("reference_location", "waterbody_context"):
+            if row["context"].get(name) is not None:
+                raise ValueError("Enrichment cannot overwrite source context")
+            row["context"][name] = anchor[name]
+        row["context"]["anchor_match_basis"] = anchor["match_basis"]
+        count += 1
+    return count
+
+
+def enrich_weather(records, cache):
+    """Bounded pilot at two reference points; UTC daily context, never hourly truth."""
+    by_reference = defaultdict(list)
+    for row in records:
+        if enrichment_readiness(row)["daily_weather_context"]:
+            by_reference[canonical(row["context"]["reference_location"])].append(row)
+    if len(by_reference) > 2:
+        raise ValueError("Pilot budget permits two reference points only")
+    windows = []
+    for ref, rows in sorted(by_reference.items()):
+        start = date.fromisoformat(min(r["local_date"] for r in rows))
+        end = date.fromisoformat(max(r["local_date"] for r in rows))
+        if (end - start).days > 90:
+            raise ValueError("Pilot weather interval exceeds 90 days")
+        windows.append((json.loads(ref), rows, start, end))
+    provider = ExplicitEra5(cache)
+    for point, rows, start, end in windows:
+        data = provider.daily(point["latitude"], point["longitude"], start, end)
+        for row in rows:
+            row["context"]["weather_utc_day"] = {
+                "values": data["days"].get(row["local_date"], {}),
+                "provenance": data["provenance"],
+                "status": "reconstructed_grid_context",
+                "temporal_scope": "UTC day bearing source date, not verified local session window",
+                "location_scope": point["scope"],
+                "usable_for_hourly_tendencies": False,
+            }
+    return sum(len(rows) for rows in by_reference.values())
+
+
+def write_store(path, records, inventory):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pending = path.with_suffix(".tmp.sqlite")
+    pending.unlink(missing_ok=True)
+    try:
+        with sqlite3.connect(pending) as db:
+            db.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, payload TEXT NOT NULL)")
+            db.execute(
+                "CREATE TABLE units (source_id TEXT, unit_key TEXT, kind TEXT NOT NULL, region TEXT NOT NULL, waterbody_key TEXT NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(source_id, unit_key))"
+            )
+            db.executemany(
+                "INSERT INTO units VALUES (?,?,?,?,?,?)",
+                [
+                    (
+                        r["source_id"],
+                        r["unit_key"],
+                        r["kind"],
+                        r["region"],
+                        r["waterbody_key"],
+                        canonical(r),
+                    )
+                    for r in records
+                ],
+            )
+            db.execute("INSERT INTO metadata VALUES (?,?)", ("inventory", canonical(inventory)))
+        pending.replace(path)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=HERE.parents[1] / "research-data")
+    parser.add_argument("--weather", action="store_true")
+    parser.add_argument(
+        "--fetch-regional",
+        action="store_true",
+        help="Fetch the bounded pinned regional batch, including one public protocol sample.",
+    )
+    args = parser.parse_args(argv)
+    group, expansion = args.data / "group-collection", args.data / "session-expansion"
+    first = json.loads(session_corpus.CATALOGUE.read_text())
+    second = json.loads(group_corpus.CATALOGUE.read_text())
+    regional = json.loads((HERE / "regional_sources.json").read_text())
+    if sum(a["bytes"] for a in regional["assets"]) > regional["download_budget_bytes"]:
+        raise ValueError("Regional download budget exceeded")
+    if args.fetch_regional:
+        for asset in regional["assets"]:
+            session_corpus.fetch_asset(group, asset)
+    inventory = []
+    source_meta = {s["id"]: s for s in second["sources"] + regional["sources"]}
+    for root, assets in (
+        (
+            expansion,
+            [
+                {**a, "source": s["id"], "license": s["licence"]}
+                for s in first["sources"]
+                for a in s["files"]
+            ],
+        ),
+        (
+            group,
+            [
+                {**a, "license": source_meta[a["source"]]["license"]}
+                for a in second["assets"] + regional["assets"]
+            ],
+        ),
+    ):
+        for asset in assets:
+            session_corpus.verify((root / asset["path"]).read_bytes(), asset)
+            inventory.append({**asset, "root": str(root.relative_to(args.data))})
+    records, missing, hashes = existing_units(args.data)
+    records += monk_units(expansion) + escanaba_units(expansion) + reviewed_mosley_units(group)
+    records += list(ifiske_units(group)) + list(context_units(expansion, group))
+    kaunas, kaunas_status = kaunas_units(expansion / "kaunas2022/recrCatch_data.RData")
+    records += kaunas
+    transcription_path = HERE / "regional_observations.json"
+    transcription = json.loads(transcription_path.read_text())
+    if transcription["source_sha256"] != next(
+        a["sha256"] for a in regional["assets"] if a["source"] == "ru_primorye2025"
+    ):
+        raise ValueError("Experimental transcription source changed")
+    records += primorye_units(transcription)
+    records += livefish_units(
+        json.loads((group / "regional-screen/livefish-current-protocol.json").read_text()),
+        source_meta["ua_livefish_pilot"].get("study_context"),
+    )
+    country_by_source = {
+        s["id"]: s.get("country")
+        for s in first["sources"] + second["sources"] + regional["sources"]
+    }
+    for row in records:
+        if row["country"] is None:
+            row["country"] = country_by_source.get(row["source_id"])
+    records = deduplicate(records)
+    anchors_path = HERE / "enrichment_anchors.json"
+    anchor_count = apply_anchors(records, json.loads(anchors_path.read_text())["anchors"])
+    weather_rows = (
+        enrich_weather(records, args.data / "pooled-corpus/weather-cache") if args.weather else 0
+    )
+    report = summarise(records, json.loads(PROFILES.read_text()), second["groups"])
+    report.update(
+        {
+            "format": "fishtactix.pooled-corpus-audit/v1",
+            "missing_existing_datasets": missing,
+            "kaunas_status": kaunas_status,
+            "source_assets": len(inventory),
+            "source_bytes": sum(a["bytes"] for a in inventory),
+            "prepared_input_sha256": hashes,
+            "profiles_sha256": hashlib.sha256(PROFILES.read_bytes()).hexdigest(),
+            "regional_transcription_sha256": hashlib.sha256(
+                transcription_path.read_bytes()
+            ).hexdigest(),
+            "reported_depth_range_units": sum(
+                "source_depth_range_m" in r["context"] for r in records
+            ),
+            "weather_context_rows": weather_rows,
+            "reviewed_anchor_units": anchor_count,
+            "enrichment_anchors_sha256": hashlib.sha256(anchors_path.read_bytes()).hexdigest(),
+            "waterbody_mean_depth_context_units": sum(
+                "waterbody_context" in r["context"] for r in records
+            ),
+            "weather_anchor_units": sum(
+                enrichment_readiness(r)["daily_weather_context"] for r in records
+            ),
+            "hourly_weather_ready_units": sum(
+                enrichment_readiness(r)["hourly_weather"] for r in records
+            ),
+            "quotas_achieved": all(g["eurasia_remaining"] == 0 for g in report["groups"].values()),
+            "archived_only": {
+                "covid2023": "Municipality-day aggregates, not individual sessions; rights pending.",
+                "banyuls2020_families": "Overlapping family-level rate view, not added as new trips.",
+                "salmon2015_dataset5": "Overlapping capture view, not counted twice.",
+                "ru_baikal2025": "Paper aggregate context; 550 reported interviews are not downloaded raw sessions.",
+                "ru_ponoi2024": "Paper annual/weekly context, not individual trips.",
+                "ru_primorye2025": "Table 1 transcribed separately: 30 rod trials and 10 net controls, taxa unresolved.",
+            },
+        }
+    )
+    write_store(args.data / "pooled-corpus/corpus.sqlite", records, inventory)
+    session_corpus.write_json(args.data / "pooled-corpus/audit.json", report)
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

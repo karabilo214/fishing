@@ -1,0 +1,256 @@
+"""Regression checks for source identities, partial data and research enrichment."""
+
+import json
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from tools.bite_research import corpus_merge as corpus
+
+
+class CorpusMergeTests(unittest.TestCase):
+    def test_same_source_identity_deduplicates_but_conflict_fails(self):
+        row = corpus.unit("one", "trip", "angling_session", "Eurasia", "lake")
+        self.assertEqual(len(corpus.deduplicate([row, row.copy()])), 1)
+        with self.assertRaises(ValueError):
+            corpus.deduplicate([row, dict(row, effort=12)])
+
+    def test_identical_joint_report_fish_remain_distinct(self):
+        rows = [
+            corpus.unit(
+                "one",
+                f"row:{i}",
+                "reported_fish",
+                "Eurasia",
+                "lake",
+                outcomes={"Esox lucius": {"count": 1, "mass_kg": 1}},
+            )
+            for i in (2, 3)
+        ]
+        self.assertEqual(len(corpus.deduplicate(rows)), 2)
+
+    def test_missing_weight_retains_a_reported_fish(self):
+        raw = {
+            "SpeciesName": "northern pike",
+            "Lake_ID": "1",
+            "Weight": "NA",
+            "Year": "2020",
+            "Fate": "Released",
+            "Report": "Individual",
+        }
+        with patch.object(corpus, "csv_file", return_value=[raw]):
+            row = list(corpus.ifiske_units(Path("/unused")))[0]
+        self.assertEqual(row["outcomes"]["Esox lucius"]["count"], 1)
+        self.assertIsNone(row["outcomes"]["Esox lucius"]["mass_kg"])
+
+    def test_missing_angler_count_retains_unreviewed_mosley_record(self):
+        sample = {
+            "sampleID": "outside",
+            "lakeID": "JO",
+            "dateSample": "2022-06-01",
+            "nAnglers": "NA",
+            "effort": "1",
+            "effortUnits": "angler_hours",
+        }
+        prepared = {"records": [{"session_id": "outside", "review_flags": [], "catch_counts": {}}]}
+        with (
+            patch.object(corpus, "csv_file", side_effect=[[sample], []]),
+            patch.object(corpus.group_corpus, "mosley_audit", return_value=prepared),
+        ):
+            records = corpus.reviewed_mosley_units(Path("/unused"))
+        self.assertEqual(len(records), 1)
+        self.assertIsNone(records[0]["context"]["anglers"])
+        self.assertFalse(records[0]["rate_ready"])
+
+    def test_mosley_effort_uses_published_number_of_anglers(self):
+        sample = {
+            "sampleID": "a",
+            "lakeID": "PE",
+            "dateSample": "2022-06-01",
+            "nAnglers": "2",
+            "effort": "2",
+            "effortUnits": "angler_hours",
+            "dateTimeSet": "2022-06-01 10:00:00",
+            "dateTimeSample": "2022-06-01 12:00:00",
+        }
+        prepared = {"records": [{"session_id": "a", "review_flags": [], "catch_counts": {}}]}
+        with (
+            patch.object(corpus, "csv_file", side_effect=[[sample], []]),
+            patch.object(corpus.group_corpus, "mosley_audit", return_value=prepared),
+        ):
+            record = corpus.reviewed_mosley_units(Path("/unused"))[0]
+        self.assertEqual(record["effort"], 14400)
+        self.assertEqual(record["outcomes"]["Micropterus nigricans"]["count"], 0)
+        self.assertIn("design_discrepancy_unresolved", record["flags"])
+
+    def test_capture_rows_and_daily_units_do_not_fill_session_quota(self):
+        profile = {
+            "profiles": [
+                {
+                    "scientific_name": "pike",
+                    "group": "piscivores",
+                    "status": "reviewed_typical_profile",
+                }
+            ]
+        }
+        base = corpus.unit(
+            "one", "1", "reported_fish", "Eurasia", "lake", outcomes={"pike": {"count": 1}}
+        )
+        day = dict(
+            base, unit_key="2", kind="angler_site_day", target_taxa=["pike"], rate_ready=True
+        )
+        us_trip = dict(day, unit_key="3", kind="angling_session", region="North America")
+        group = corpus.summarise([base, day, us_trip], profile, ["piscivores"])["groups"][
+            "piscivores"
+        ]
+        self.assertEqual(group["reported_fish_typical_profile"], 1)
+        self.assertEqual(group["Eurasia:derived_day_units"], 1)
+        self.assertEqual(group["eurasia_remaining"], 3000)
+
+    def test_unknown_time_or_coordinate_cannot_supply_hourly_or_point_depth(self):
+        row = corpus.unit(
+            "one", "trip", "angling_session", "Eurasia", "anonymous", local_date="2022-06-01"
+        )
+        self.assertFalse(corpus.enrichment_readiness(row)["daily_weather_context"])
+        row["context"]["reference_location"] = {"latitude": 46, "longitude": -89}
+        ready = corpus.enrichment_readiness(row)
+        self.assertTrue(ready["daily_weather_context"])
+        self.assertFalse(ready["hourly_weather"])
+        self.assertFalse(ready["depth_at_fishing_point"])
+
+    def test_anchor_preserves_measurements_and_cannot_supply_point_depth(self):
+        row = corpus.unit(
+            "one",
+            "trip",
+            "angling_session",
+            "Eurasia",
+            "lake",
+            context={"covariates": {"depth": {"value": 1.5}}},
+        )
+        anchor = {
+            "source_id": "one",
+            "waterbody_key": "lake",
+            "match_basis": "reviewed",
+            "reference_location": {"latitude": 61, "longitude": 25},
+            "waterbody_context": {"mean_depth": {"value": 3}},
+        }
+        self.assertEqual(corpus.apply_anchors([row], [anchor]), 1)
+        self.assertEqual(row["context"]["covariates"]["depth"]["value"], 1.5)
+        self.assertFalse(corpus.enrichment_readiness(row)["depth_at_fishing_point"])
+        with self.assertRaises(ValueError):
+            corpus.apply_anchors([row], [anchor])
+
+    def test_complete_canonical_escanaba_trips_allow_partial_rate_models(self):
+        raw = {
+            "date": "6/1/03",
+            "party": "anonymous",
+            "start": "10:00",
+            "end": "12:00",
+            "wae": "0",
+            "musky": "1",
+            "effort": "4",
+            "target": "walleye musky",
+        }
+        with (
+            patch.object(corpus, "csv_file", return_value=[raw]),
+            patch.object(corpus.session_corpus, "escanaba_audit"),
+        ):
+            row = corpus.escanaba_units(Path("/unused"))[0]
+        self.assertTrue(row["rate_ready"])
+        self.assertEqual(row["effort"], 14400)
+        self.assertEqual(row["target_taxa"], ["Sander vitreus", "Esox masquinongy"])
+        self.assertIn("licence_unresolved", row["flags"])
+        self.assertNotIn("design_discrepancy_unresolved", row["flags"])
+
+    def test_ukrainian_protocol_retains_scored_outcome_without_inventing_effort(self):
+        protocol = {
+            "tournament": {
+                "status": "FINISHED",
+                "slug": "sample",
+                "regulations": {"scoringFormat": "TOTAL_WEIGHT"},
+            },
+            "summary": {"fishCount": 1},
+            "teams": [
+                {
+                    "team": {"id": "a", "name": "PERSONAL", "status": "ACTIVE"},
+                    "fishCount": 1,
+                    "totalWeight": "2.5",
+                    "sector": {"code": "2"},
+                    "fish": [
+                        {
+                            "id": "fish-a",
+                            "weight": "2.5",
+                            "species": {"code": "CARP"},
+                            "weighedAt": "2026-11-14T12:00:00Z",
+                            "weighedBy": {"name": "PERSONAL"},
+                        }
+                    ],
+                }
+            ],
+        }
+        row = corpus.livefish_units(protocol)[0]
+        self.assertEqual(row["outcomes"]["scored_fish"]["recorded_count"], 1)
+        self.assertNotIn("count", row["outcomes"]["scored_fish"])
+        self.assertIsNone(row["effort"])
+        self.assertFalse(row["rate_ready"])
+        self.assertNotIn("PERSONAL", json.dumps(row))
+        self.assertEqual(row["context"]["weighed_fish"][0]["time_meaning"], "weighing_not_capture")
+
+    def test_incomplete_protocol_cannot_create_false_zeroes(self):
+        protocol = {
+            "tournament": {"status": "FINISHED"},
+            "summary": {"fishCount": 2},
+            "teams": [{"team": {"id": "a"}, "fishCount": 2, "fish": []}],
+        }
+        with self.assertRaises(ValueError):
+            corpus.livefish_units(protocol)
+
+    def test_russian_experiment_keeps_net_controls_and_depth_ranges_separate(self):
+        table = {
+            "columns": [
+                "date",
+                "bay",
+                "hours",
+                "depth_min_m",
+                "depth_max_m",
+                "net_length_m",
+                "net_count",
+                "one_hook_count",
+                "three_hook_count",
+                "six_to_ten_hook_count",
+            ],
+            "rows": [["1997-09-15", "Kievka", 6, 1.6, 2.0, 40, 18, 7, 6, 7]],
+            "locator": "Table 1",
+        }
+        rows = corpus.primorye_units(table)
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(sum(r["kind"] == "population_survey" for r in rows), 1)
+        self.assertEqual(rows[0]["effort"], 6 * 3600 * 40)
+        self.assertEqual(rows[1]["effort"], 6 * 3600)
+        self.assertEqual(rows[3]["context"]["hook_count_range"], [6, 10])
+        self.assertEqual(len({r["context"]["event_key"] for r in rows}), 1)
+        self.assertTrue(all(r["context"]["source_depth_range_m"] == [1.6, 2.0] for r in rows))
+        self.assertTrue(all(not r["rate_ready"] for r in rows))
+
+    def test_weather_model_is_explicit_era5(self):
+        from datetime import date
+
+        url = corpus.ExplicitEra5(Path("/unused"))._request_url(
+            46, -89, date(2022, 6, 1), date(2022, 6, 2)
+        )
+        self.assertIn("models=era5", url)
+
+    def test_store_rebuild_is_idempotent_and_keeps_source_inventory(self):
+        rows = [corpus.unit("one", "trip", "angling_session", "Eurasia", "lake")]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "corpus.sqlite"
+            corpus.write_store(path, rows, [{"sha256": "abc"}])
+            corpus.write_store(path, rows, [{"sha256": "abc"}])
+            with sqlite3.connect(path) as db:
+                self.assertEqual(db.execute("SELECT count(*) FROM units").fetchone()[0], 1)
+                self.assertEqual(
+                    json.loads(db.execute("SELECT payload FROM metadata").fetchone()[0]),
+                    [{"sha256": "abc"}],
+                )
