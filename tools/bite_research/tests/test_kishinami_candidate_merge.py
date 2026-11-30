@@ -72,6 +72,36 @@ class KishinamiCandidateMergeTests(unittest.TestCase):
                     root, root, [], snapshot, loader, "kishinami_target_reports"
                 )
 
+    def test_bunbun_continuation_has_distinct_source_binding(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            cards, assets, snapshot = self.setup_snapshot(root)
+            payload = json.loads(snapshot.read_text())
+            payload["format"] = "bunbun-continuation-candidate-snapshot-v1"
+            payload["source_id"] = "bunbun_targets"
+            payload["private_outputs"] = {
+                "candidate-cards.json": {
+                    "sha256": hashlib.sha256(
+                        (root / "candidate-cards.json").read_bytes()
+                    ).hexdigest()
+                }
+            }
+            snapshot.write_text(json.dumps(payload))
+
+            def loader(root, seed_root):
+                return cards, {}, assets
+
+            rows, _, _ = retailer_candidate_units(
+                root, root, [{"unit_key": "reviewed"}], snapshot, loader, "bunbun_target_reports"
+            )
+            self.assertEqual([row["unit_key"] for row in rows], ["new"])
+            self.assertIsNone(rows[0]["country"])
+            self.assertFalse(rows[0]["rate_ready"])
+            with self.assertRaisesRegex(ValueError, "source identity mismatch"):
+                retailer_candidate_units(
+                    root, root, [], snapshot, loader, "kishinami_target_reports"
+                )
+
     def test_ambiguous_card_keeps_url_identity_without_inventing_facts(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

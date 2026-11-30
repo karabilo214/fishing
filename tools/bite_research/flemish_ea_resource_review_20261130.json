@@ -1,0 +1,167 @@
+{
+  "version": "flemish-ea-resource-review/1",
+  "reviewed_on": "2026-11-30",
+  "base_lead_registry": "tools/bite_research/uk_flemish_primary_leads_20261130.json",
+  "assets": [
+    {
+      "url": "https://dataportal.aquacross.eu/api/3/action/package_show?id=flemish-sport-fisheries-data",
+      "status": null,
+      "error": "URLError"
+    },
+    {
+      "path": "flemish-bfe14.pdf",
+      "url": "https://data.freshwaterbiodiversity.eu/metadb/fpdf/mdb2pdf.php?code=50",
+      "sha256": "b28cddb8bcb97350bde67b7c80ea9d44fea4a8fa298f3abbc94e1066ad9975cf",
+      "bytes": 13605,
+      "content_status": "one_page_empty_metadata_export_not_actual_BFE14"
+    },
+    {
+      "path": "ea-ely2024-barrier.html",
+      "url": "https://klaa.co.uk/wp-content/uploads/2024/11/Ely-Ouse-Hydroacoustic-Survey-Report-2024-1.pdf",
+      "sha256": "bbe05ed31ba546097f1795a8e5d9666e5392bad962f7207764283b1cb934b08d",
+      "bytes": 12227,
+      "content_status": "HTML_verification_barrier_not_PDF_no_retry"
+    },
+    {
+      "path": "flemish-static-metadata.pdf",
+      "url": "https://data.freshwaterbiodiversity.eu/metadb/pdf/BFE_14-Flemish_sport_fisheries_data.pdf",
+      "sha256": "8c4feb083d9886686b056f1a4992ee554ac057619dd4c9e10555e8a1c442ed1e",
+      "bytes": 19557
+    },
+    {
+      "url": "https://dataportal.ponderful.eu/api/3/action/package_show?id=flemish-sport-fisheries-data",
+      "status": null,
+      "error": "URLError"
+    },
+    {
+      "path": "swac-robots.txt",
+      "url": "https://saffronwaldenanglingclub.org/robots.txt",
+      "sha256": "1c8164f6cec0b76841c6dc81cfb2dace86192e6a795cf76e0f45c9d05af79855",
+      "bytes": 656
+    },
+    {
+      "path": "swac-bordeaux20260517.html",
+      "url": "https://saffronwaldenanglingclub.org/2026/05/17/match-result-bordeaux-pit-sunday-17th-may/",
+      "sha256": "2263def6f474cbd7cf52432c0ab4d125e2a662cfc770cae6dd844b146ed3c992",
+      "bytes": 137920
+    },
+    {
+      "path": "swac-silvers20251116.html",
+      "url": "https://saffronwaldenanglingclub.org/2025/11/16/match-result-lawn-farm-2/",
+      "sha256": "b0af84bbf53338b5cf76e2836e6b7a308504a41c31246af03e34fcc8e1eee8a8",
+      "bytes": 142986
+    }
+  ],
+  "flemish": {
+    "metadata_id": "BFE_14",
+    "primary_metadata_asset": "flemish-static-metadata.pdf",
+    "primary_metadata_pages": 8,
+    "data_description": {
+      "format": "Excel",
+      "language": "Dutch",
+      "taxon_labels": "vernacular_Dutch_not_automatically_scientific",
+      "declared_metrics": [
+        "contest_total_hours_and_effort",
+        "contest_total_weight",
+        "species_catch_frequency",
+        "fish_group_length_frequency"
+      ],
+      "individual_record_granularity": "not_verified"
+    },
+    "access": {
+      "primary_pdf_page2": "internal; delivery by email; metadata entry needs validation by data holder",
+      "ckan_access_constraints": "internal",
+      "raw_file_url_located": false
+    },
+    "licence": {
+      "ckan_standard_field": "No License Provided",
+      "ckan_extra_field": "no conditions apply",
+      "primary_pdf_page3": "claims public availability and scientific use with acknowledgement/citation",
+      "verdict": "conflicting_unvalidated_metadata_not_verified_open_raw_data_licence"
+    },
+    "published_resource": {
+      "url": "https://dataportal.ponderful.eu/lt/dataset/flemish-sport-fisheries-data/resource/c7726729-a81a-4de0-bf94-6d6ebb06c01d",
+      "retrieval_kind": "primary_CKAN_web_tool_page_not_raw_HTML_download",
+      "name": "Unnamed resource",
+      "format": "unknown",
+      "data_last_updated": "unknown",
+      "datastore_active": false,
+      "has_views": false,
+      "resource_url_exposed": false,
+      "visible_template_merge_conflict_marker": true
+    },
+    "mirror_metadata_url": "https://dataportal.ponderful.eu/lt/dataset/flemish-sport-fisheries-data",
+    "aquacross_api_status": "ordinary_request_URLError_no_reason_captured_no_retry_or_TLS_override",
+    "zero_and_effort_status": "Species frequency and total contest hours do not establish individual zeros, independent anglers or exposure units.",
+    "raw_rows_obtained": 0,
+    "quota_added": 0
+  },
+  "ea_ely_ouse": {
+    "primary_url": "https://klaa.co.uk/wp-content/uploads/2024/11/Ely-Ouse-Hydroacoustic-Survey-Report-2024-1.pdf",
+    "raw_download_status": "HTML_verification_barrier_saved_as_html_not_a_report_no_retry",
+    "primary_content_evidence": "Indexed text returned by web search for this original Environment Agency-authored report; no PDF bytes obtained.",
+    "reported_aggregate": {
+      "matches": 11,
+      "participant_entries": 316,
+      "total_fishing_hours": 1703
+    },
+    "non_weigh_in_semantics": {
+      "venue": "Ten Mile Bank",
+      "date": "2024-09-15",
+      "entries": 5,
+      "meaning": "Report explicitly leaves blank catch versus voluntary non-weigh-in unresolved; never assign five zeros."
+    },
+    "granularity": "Published performance summaries and blank return template, not the eleven original filled returns or participant-level catch sheets.",
+    "original_returns_located": false,
+    "individual_rows_obtained": 0,
+    "quota_added": 0,
+    "search_scope": "Checked public EA Match Catch Database/CSV/download terms, 2024 Little Thetford/Ten Mile Bank dates and club publication results; no claim that undiscovered private or unindexed returns do not exist."
+  },
+  "additional_club_followup": {
+    "provider": "Saffron Walden Angling Club",
+    "same_as_ea_2024_cohort": false,
+    "robots_asset": "swac-robots.txt",
+    "metadata_pages": [
+      {
+        "asset": "swac-bordeaux20260517.html",
+        "date": "2026-05-17",
+        "participants_declared": 14,
+        "html_podium_rows": 4,
+        "full_sheet_advertised_as_images": true
+      },
+      {
+        "asset": "swac-silvers20251116.html",
+        "date": "2025-11-16",
+        "participants_declared": 23,
+        "broad_rule_label": "SILVERS ONLY",
+        "all_weighed_in_declared": true,
+        "full_sheet_advertised_as_images": true
+      }
+    ],
+    "images_downloaded": 0,
+    "rows_from_images_obtained": 0,
+    "html_tables": 0,
+    "image_source_links_private": "gallery-source-links.json",
+    "missing": [
+      "complete sheet reading",
+      "actual match effort or linked rules",
+      "species/target scope beyond broad scoring rule",
+      "tare/net mass semantics",
+      "open reuse licence"
+    ],
+    "next_step": "A bounded complete-score-sheet review could establish per-entry weighed mass. Duration and unknown/non-weigh-in outcomes must remain separate; no automatic species/profile assignment.",
+    "quota_added": 0
+  },
+  "audit": {
+    "downloaded_assets": 6,
+    "downloaded_bytes": 326951,
+    "raw_sample_limit_bytes": 5000000,
+    "actual_raw_CSV_or_ZIP_files": 0,
+    "independent_sessions_added": 0,
+    "quota_added": 0,
+    "contacts_sent": 0,
+    "model_calls": 0,
+    "barriers_bypassed": 0
+  },
+  "conclusion": "BFE14 currently supplies metadata without a verified raw resource; EA eleven returns were not obtained. Keep both unqualified. Club full-sheet images form a distinct follow-up lead, not additional verified sessions."
+}

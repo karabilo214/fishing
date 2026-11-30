@@ -200,6 +200,74 @@ class BunbunContinuationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lineage/plan changed"):
             self.job()
 
+    def chain_fixture(self):
+        first = self.job(opener=lambda request, **kwargs: Response(request.full_url))
+        old_root = self.root
+        snapshot = self.root.parent / "job1-snapshot.json"
+        write_json(
+            snapshot,
+            {
+                "source_assets": first[2],
+                "private_outputs": {
+                    name: {"sha256": sha((old_root / name).read_bytes())}
+                    for name in (
+                        "collector-state.json",
+                        "candidate-cards.json",
+                        "candidate-audit.json",
+                    )
+                },
+            },
+        )
+        self.root = self.root.parent / "job2"
+        return old_root, snapshot, first
+
+    def test_chain_excludes_job1_preserves_readonly_api_and_resumes_offline(self):
+        old_root, snapshot, first = self.chain_fixture()
+        old_bytes = (old_root / "collector-state.json").read_bytes()
+        requested = []
+
+        def opener(request, **kwargs):
+            requested.append(request.full_url)
+            return Response(request.full_url)
+
+        second = self.job(extra_ancestors=[(old_root, snapshot)], opener=opener)
+        self.assertEqual(len(requested), 1)
+        self.assertNotEqual(first[0][0]["url"], second[0][0]["url"])
+        self.assertEqual(load_job_cache(old_root), first)
+        self.assertEqual(load_job_cache(self.root), second)
+        self.assertEqual(old_bytes, (old_root / "collector-state.json").read_bytes())
+        self.assertEqual(
+            second,
+            self.job(
+                extra_ancestors=[(old_root, snapshot)],
+                opener=lambda *args, **kwargs: self.fail("Network"),
+            ),
+        )
+
+    def test_chain_host_halt_blocks(self):
+        old_root, snapshot, _ = self.chain_fixture()
+        path = old_root / "collector-state.json"
+        state = read_json(path)
+        state["host_halt"] = 403
+        write_json(path, state)
+        with self.assertRaises(HaltCollection):
+            self.job(extra_ancestors=[(old_root, snapshot)])
+
+    def test_chain_manifest_mismatch_blocks(self):
+        old_root, snapshot, _ = self.chain_fixture()
+        state = read_json(snapshot)
+        state["source_assets"] = []
+        write_json(snapshot, state)
+        with self.assertRaisesRegex(ValueError, "manifest/assets mismatch"):
+            self.job(extra_ancestors=[(old_root, snapshot)])
+
+    def test_global_archive_pagination_cannot_enter_report_queue(self):
+        proposal = read_json(self.plan)
+        proposal["queue"][0]["url"] = "https://bunbun-fishing.com/fishing/page/1105/"
+        write_json(self.plan, proposal)
+        with self.assertRaisesRegex(ValueError, "non-report route"):
+            self.job(opener=lambda *args, **kwargs: self.fail("All-site request"))
+
     def test_ambiguous_fields_retained_without_guesses(self):
         with patch("tools.bite_research.bunbun_continuation.describe", side_effect=ValueError()):
             card = safe_card(b"ambiguous", "https://bunbun-fishing.com/fishing/1/")

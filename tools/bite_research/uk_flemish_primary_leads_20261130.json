@@ -1,0 +1,39 @@
+{
+  "format": "fishtactix.primary-source-screen/v1",
+  "reviewed_on": "2026-11-30",
+  "method": "Primary repository metadata and Environment Agency report indexed text; no raw trip files acquired.",
+  "new_eligible_sessions": 0,
+  "leads": [
+    {
+      "id": "uk_barbel_severn_teme2025",
+      "primary_url": "https://eprints.bournemouth.ac.uk/40588/",
+      "doi": "10.1016/j.fishres.2024.107224",
+      "geography": "UK River Severn and River Teme",
+      "reported_unit": "Four angler catch datasets, 1995–2022; over 1000 barbel captures are not 1000 independent trips.",
+      "access": "Repository metadata readable; linked PDF returned an explicit Anubis Access Denied page. No retry or barrier bypass.",
+      "rights": "Repository states CC BY-NC-ND; product use unresolved.",
+      "raw_trip_rows_acquired": 0,
+      "next_step": "Only ordinary published raw-data links or author-authorized data would establish trip granularity; do not infer missing sessions from capture counts."
+    },
+    {
+      "id": "uk_ea_ely_ouse_match2024",
+      "primary_url": "https://klaa.co.uk/wp-content/uploads/2024/11/Ely-Ouse-Hydroacoustic-Survey-Report-2024-1.pdf",
+      "primary_author": "Environment Agency",
+      "geography": "UK Ely Ouse, Little Thetford and Ten Mile Bank",
+      "reported_unit": "Report describes 11 matches with 316 participants and 1703 fishing hours; match database aggregates are not downloaded individual trip rows.",
+      "target_status": "Species composition includes bream and roach but does not prove the target of each participant.",
+      "rights": "No machine-readable raw-data license established.",
+      "raw_trip_rows_acquired": 0,
+      "next_step": "Look for published match returns, preserving match/day dependencies and actual effort; do not expand aggregate participants into synthetic sessions."
+    },
+    {
+      "id": "flemish_sport_fisheries_contests_bfe14",
+      "primary_url": "https://dataportal.aquacross.eu/dataset/flemish-sport-fisheries-data",
+      "metadata_source": "https://data.freshwaterbiodiversity.eu/metadb/fpdf/mdb2pdf.php?code=50",
+      "reported_unit": "Metadata describes contest species/catch and total hours/effort; individual participant granularity unverified.",
+      "access": "Metadata discovery only; no raw resource acquired or license verified.",
+      "raw_trip_rows_acquired": 0,
+      "next_step": "Inspect genuine public resource links and record-level granularity before any collection."
+    }
+  ]
+}

@@ -189,12 +189,18 @@ def csv_file(path):
 def retailer_candidate_units(root, seed_root, seed_records, snapshot_path, loader, source_id):
     """Verify pinned candidate evidence without inferring fishing geography or session scope."""
     snapshot = json.loads(snapshot_path.read_text())
-    continuation = snapshot.get("format") == "retailer-continuation-candidate-snapshot-v1"
-    expected_source = (
-        "kishinami_targets"
-        if continuation and source_id == "kishinami_target_reports"
-        else source_id
-    )
+    continuation_sources = {
+        "retailer-continuation-candidate-snapshot-v1": (
+            "kishinami_target_reports",
+            "kishinami_targets",
+        ),
+        "bunbun-continuation-candidate-snapshot-v1": ("bunbun_target_reports", "bunbun_targets"),
+    }
+    source_binding = continuation_sources.get(snapshot.get("format"))
+    continuation = source_binding is not None
+    if source_binding is not None and source_id != source_binding[0]:
+        raise ValueError("Retailer candidate source identity mismatch")
+    expected_source = source_binding[1] if source_binding else source_id
     if snapshot["source_id"] != expected_source:
         raise ValueError("Retailer candidate source identity mismatch")
     if continuation:
@@ -1444,6 +1450,35 @@ def main(argv=None):
         }
         for asset in bunbun_candidate_assets
     ]
+    from .bunbun_continuation import load_job_cache as load_bunbun_job_cache
+
+    bunbun_continuation_audits = []
+    for job_number in (1, 2):
+        job_root = args.data / f"bunbun-continuation-20261130-job{job_number}"
+        manifest_name = (
+            "bunbun_continuation_snapshot_20261130.json"
+            if job_number == 1
+            else "bunbun_continuation_job2_snapshot_20261130.json"
+        )
+        job_rows, job_audit, job_assets = retailer_candidate_units(
+            job_root,
+            bunbun_root,
+            [row for row in records if row["source_id"] == "bunbun_target_reports"],
+            HERE / manifest_name,
+            lambda root, seed_root: load_bunbun_job_cache(root),
+            "bunbun_target_reports",
+        )
+        records += job_rows
+        bunbun_continuation_audits.append(job_audit)
+        inventory += [
+            {
+                **asset,
+                "source": "bunbun_target_reports",
+                "license": "unresolved_research_quarantine_no_product_export",
+                "root": str(job_root.relative_to(args.data)),
+            }
+            for asset in job_assets
+        ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -1481,6 +1516,11 @@ def main(argv=None):
         if (row["source_id"], row["unit_key"]) != (view["source_id"], view["unit_key"]):
             raise ValueError("FishingSib preparation identity mismatch")
         row["context"]["field_preparation"] = view
+    from .cross_source_lake_overlay import attach as attach_reviewed_lake_references
+
+    cross_source_lake_audit = attach_reviewed_lake_references(
+        records, HERE.parents[1], data_root=args.data
+    )
     anchors_path = HERE / "enrichment_anchors.json"
     anchor_count = apply_anchors(records, json.loads(anchors_path.read_text())["anchors"])
     weather_rows = (
@@ -1516,6 +1556,7 @@ def main(argv=None):
             "fishingsib_narrative_review_sha256": hashlib.sha256(
                 (HERE / "fishingsib_narrative_review.json").read_bytes()
             ).hexdigest(),
+            "cross_source_lake_references": cross_source_lake_audit,
             "japan_waterbody_anchors": japan_anchor_audit,
             "japan_waterbody_anchors_sha256": hashlib.sha256(
                 japan_anchor_path.read_bytes()
@@ -1559,6 +1600,7 @@ def main(argv=None):
             "kishinami_target_reports": kishinami_audit,
             "bunbun_target_reports": bunbun_audit,
             "retailer_continuations": continuation_audits,
+            "bunbun_continuations": bunbun_continuation_audits,
             "bunbun_candidates": bunbun_candidate_audit,
             "bunbun_candidate_snapshot_sha256": hashlib.sha256(
                 bunbun_candidate_path.read_bytes()

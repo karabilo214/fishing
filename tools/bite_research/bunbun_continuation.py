@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import time
 from collections import Counter
 from pathlib import Path
@@ -42,10 +43,12 @@ def run(
     max_bytes=10_000_000,
     opener=None,
     sleeper=time.sleep,
+    extra_ancestors=(),
 ):
     if not 0 < max_html <= 100 or not 0 < max_bytes <= 10_000_000:
         raise ValueError("Explicit continuation bounds exceeded")
-    if any(root.resolve().is_relative_to(p.resolve()) for p in (previous, pilot)):
+    old_roots = (previous, pilot, *(p for p, _ in extra_ancestors))
+    if any(root.resolve().is_relative_to(p.resolve()) for p in old_roots):
         raise ValueError("New separate root required")
     proposal = read_json(plan)
     pins = proposal["ancestor_pins"]
@@ -70,12 +73,46 @@ def run(
         url = item["url"]
         if (
             not allowed(url)
-            or "/fishing/" not in url
-            or not url.rstrip("/").split("/")[-1].isdigit()
+            or re.fullmatch(r"https://bunbun-fishing.com/fishing/\d+/", url) is None
         ):
             raise ValueError("Queue contains a non-report route")
         if url in excluded:
             raise ValueError("Queue contains an ancestor URL")
+    extra_pins = []
+    extra_excluded = set()
+    for ancestor_root, ancestor_manifest in extra_ancestors:
+        ancestor_cards, ancestor_audit, ancestor_assets = load_job_cache(ancestor_root)
+        ancestor_state = read_json(ancestor_root / "collector-state.json")
+        if ancestor_state.get("host_halt") or any(
+            failure.get("status") in (401, 403, 429)
+            for failure in ancestor_state["failures"].values()
+        ):
+            raise HaltCollection("Extra ancestor host halt persists")
+        if ancestor_audit.get("halted") not in (None, "Authorized HTML/byte limit reached"):
+            raise HaltCollection("Extra ancestor collection halt requires review")
+        snapshot = read_json(ancestor_manifest)
+        if snapshot["source_assets"] != ancestor_assets:
+            raise ValueError("Extra ancestor manifest/assets mismatch")
+        for name, output in snapshot["private_outputs"].items():
+            if sha((ancestor_root / name).read_bytes()) != output["sha256"]:
+                raise ValueError("Extra ancestor output SHA mismatch")
+        for asset in ancestor_assets:
+            seed.setdefault(asset["url"], (verified_asset(ancestor_root, asset), asset))
+        extra_excluded.update(asset["url"] for asset in ancestor_assets)
+        extra_excluded.update(card["url"] for card in ancestor_cards)
+        extra_excluded.update(ancestor_state["failures"])
+        extra_pins.extend(
+            {"path": str(path), "sha256": sha(path.read_bytes())}
+            for path in (
+                ancestor_manifest,
+                ancestor_root / "collector-state.json",
+                ancestor_root / "continuation-plan.json",
+                ancestor_root / "candidate-cards.json",
+                ancestor_root / "candidate-audit.json",
+            )
+        )
+    excluded.update(extra_excluded)
+    queue = [item for item in queue if item["url"] not in extra_excluded]
     source_pins = [
         {"path": str(p), "sha256": sha(p.read_bytes())}
         for p in (
@@ -86,7 +123,7 @@ def run(
     frozen = {
         "input_plan": str(plan),
         "input_plan_sha256": sha(plan.read_bytes()),
-        "ancestor_pins": pins + source_pins,
+        "ancestor_pins": pins + source_pins + extra_pins,
         "queue": queue,
         "max_html": max_html,
         "max_bytes": max_bytes,
@@ -213,6 +250,14 @@ def load_job_cache(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument(
+        "--extra-ancestor",
+        type=Path,
+        nargs=2,
+        action="append",
+        default=[],
+        metavar=("CACHE_ROOT", "MANIFEST"),
+    )
     args = parser.parse_args()
     import json
 
@@ -223,6 +268,7 @@ def main():
                 previous=Path("research-data/bunbun-expansion-20261130"),
                 pilot=Path("research-data/bunbun-pilot-20261130"),
                 catalogue=Path("tools/bite_research/retailer_target_pilot_20261130.json"),
+                extra_ancestors=args.extra_ancestor,
             )[1],
             indent=2,
         )
