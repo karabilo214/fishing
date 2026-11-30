@@ -35,6 +35,7 @@ class SyncEngine {
     required this._api,
     required this._queue,
     required List<SyncEntityHandler> handlers,
+    this._hasBaseline,
   }) : _handlers = {for (final h in handlers) h.entity: h};
 
   static const cursorKey = 'pull_cursor';
@@ -43,6 +44,10 @@ class SyncEngine {
   final SyncApi _api;
   final SyncQueue _queue;
   final Map<String, SyncEntityHandler> _handlers;
+
+  /// Whether the local copy has the records every account has. When it
+  /// does not, a moved cursor would never bring them back: pull from zero.
+  final Future<bool> Function()? _hasBaseline;
   Future<SyncReport>? _running;
 
   Future<SyncReport> sync() =>
@@ -148,6 +153,10 @@ class SyncEngine {
   Future<int> _pull() async {
     var pulled = 0;
     var cursor = await _readCursor();
+    final hasBaseline = _hasBaseline;
+    if (cursor != '0' && hasBaseline != null && !await hasBaseline()) {
+      cursor = '0';
+    }
 
     while (true) {
       final page = await _api.pull(cursor);

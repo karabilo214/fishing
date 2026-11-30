@@ -9,6 +9,7 @@ import 'package:fishtactix/core/db/tables.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/sync/sync_api.dart';
 import 'package:fishtactix/core/sync/sync_engine.dart';
+import 'package:fishtactix/core/sync/sync_engine_factory.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
 import 'package:fishtactix/features/profile/data/profile_sync_handler.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -104,12 +105,59 @@ void main() {
       api: SyncApi(client),
       queue: queue,
       handlers: [ProfileSyncHandler(db), PreferencesSyncHandler(db)],
+      hasBaseline: () => hasAccountBaseline(db),
     );
   });
 
   tearDown(() => db.close());
 
   Future<List<OutboxData>> outbox() => db.select(db.outbox).get();
+
+  test('a copy missing the account records pulls again from zero', () async {
+    // Found on a phone: cursor 12, no local profile, nothing ever came back.
+    await db.batch(
+      (b) => b.insertAll(db.syncState, [
+        SyncStateCompanion.insert(
+          key: 'account',
+          value: jsonEncode({'id': userId}),
+        ),
+        SyncStateCompanion.insert(key: SyncEngine.cursorKey, value: '12'),
+      ]),
+    );
+    final cursors = <Object?>[];
+    adapter.on('GET', '/sync/pull', (o) {
+      cursors.add(o.queryParameters['cursor']);
+      return json(200, {
+        'data': {
+          'changes': o.queryParameters['cursor'] == '0'
+              ? [
+                  change('profile', 1, profileRecord(nickname: 'Pike')),
+                  change('preferences', 1, {
+                    'units': {
+                      'length': 'm',
+                      'distance': 'km',
+                      'weight': 'kg',
+                      'temperature': 'c',
+                      'speed': 'm_s',
+                      'pressure': 'hpa',
+                    },
+                  }),
+                ]
+              : <Object?>[],
+          'cursor': '12',
+          'has_more': false,
+        },
+      });
+    });
+
+    await engine.sync();
+    expect(cursors, ['0']);
+    expect((await db.select(db.profiles).getSingle()).nickname, 'Pike');
+
+    // Complete now: the next run continues from the cursor.
+    await engine.sync();
+    expect(cursors, ['0', '12']);
+  });
 
   test('first sync pulls the server state and stores the cursor', () async {
     adapter.on(
