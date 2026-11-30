@@ -54,6 +54,8 @@ def validate_spec(spec):
         for re in block.get("random_effects", []):
             if re not in RANDOM_EFFECTS:
                 raise ValueError(f"Unknown random effect: {re}")
+        if block.get("engine", "additive") not in ("additive", "neural_additive"):
+            raise ValueError("Full model engine must be additive or neural_additive")
 
 
 def source_digest():
@@ -259,10 +261,11 @@ def typical_conditions(frame, features):
 def run_full(block, observations, study_groups, policy, rng):
     """Fit one full additive model; components without usable data are reported, not filled."""
     components = [Component.from_dict(c) for c in block["components"]]
+    # Several fish categories may be trained jointly ("species"): shared factor curves,
+    # a separate base level per species.
+    species = set(block.get("species", [block["scientific_name"]]))
     selected = [
-        o
-        for o in observations
-        if o.source_id in block["datasets"] and o.scientific_name == block["scientific_name"]
+        o for o in observations if o.source_id in block["datasets"] and o.scientific_name in species
     ]
     usable, not_estimable = [], []
     for c in components:
@@ -331,8 +334,11 @@ def run_full(block, observations, study_groups, policy, rng):
         }
         out["components"] = []
         return out
+    out["engine"] = block.get("engine", "additive")
     out.update(
-        evaluation.evaluate_full(frame, usable, block.get("random_effects", []), policy, rng)
+        evaluation.evaluate_full(
+            frame, usable, block.get("random_effects", []), policy, rng, engine=out["engine"]
+        )
     )
     return out
 

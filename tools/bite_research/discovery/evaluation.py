@@ -22,7 +22,7 @@ STATUSES = (
 
 def applicable(family, factor, interaction):
     kind = FEATURES[factor].kind
-    if interaction and family not in ("glm_poisson", "negative_binomial"):
+    if interaction and family not in ("glm_poisson", "negative_binomial", "neural_additive"):
         return "interaction_requires_explicit_product_term"
     if family == "gam" and kind == "categorical":
         return "smooth_requires_numeric_factor"
@@ -287,16 +287,29 @@ def _scheme_summary(folds, policy, rng, base_key, cand_key):
     return summary
 
 
-def evaluate_full(frame, components, random_effects, policy, rng):
+def full_model_factory(engine, random_effects, policy):
+    """Model constructor for the full species model: penalised splines or backprop network."""
+    if engine == "neural_additive":
+        from .neural import NeuralAdditive, NeuralComponent
+
+        return lambda parts: NeuralAdditive(
+            [NeuralComponent(c.name, c.features) for c in parts], policy, random_effects
+        )
+    from .additive import AdditiveModel
+
+    return lambda parts: AdditiveModel(parts, random_effects, policy)
+
+
+def evaluate_full(frame, components, random_effects, policy, rng, engine="additive"):
     """Full additive model; each component is judged by dropping it from the full model.
 
     The baseline for a component is the full model without that component (same rows, same
     random effects), which is the customer's requirement 11 applied to a multi-factor model.
     """
-    from .additive import AdditiveModel
+    build = full_model_factory(engine, random_effects, policy)
 
     def fit_predict(parts, train, test):
-        model = AdditiveModel(parts, random_effects, policy).fit(frame.subset(train))
+        model = build(parts).fit(frame.subset(train))
         te = frame.subset(test)
         return poisson_deviance(te.y, model.predict(te)), model.extrapolated_rows(te)
 
@@ -332,7 +345,7 @@ def evaluate_full(frame, components, random_effects, policy, rng):
         "waterbodies": len(set(frame.groups["waterbody"].tolist())),
     }
     try:
-        full = AdditiveModel(components, random_effects, policy).fit(frame)
+        full = build(components).fit(frame)
         description = full.describe()
     except ModelError as error:
         description = {"status": "failed", "reason": str(error)}
@@ -348,21 +361,22 @@ def evaluate_full(frame, components, random_effects, policy, rng):
                     out[scheme]["folds"] = data["folds"]
         return out
 
+    family = "neural_full" if engine == "neural_additive" else "gamm_full"
     model_result = {
         "candidate": "full_model",
-        "family": "gamm_full",
+        "family": family,
         **common,
         "validation": validation_for("effort_only", "full", with_folds=True),
         "fit": description,
         "primary_coefficient": None,
         "sign_stability": None,
     }
-    model_result["status"], model_result["gate"] = gate(model_result, "gamm_full", policy)
+    model_result["status"], model_result["gate"] = gate(model_result, family, policy)
     component_results = []
     for c in components:
         r = {
             "candidate": c.name,
-            "family": "gamm_full",
+            "family": family,
             "group": c.group,
             "kind": c.kind,
             "features": list(c.features),
@@ -374,6 +388,6 @@ def evaluate_full(frame, components, random_effects, policy, rng):
             "primary_coefficient": None,
             "sign_stability": None,
         }
-        r["status"], r["gate"] = gate(r, "gamm_full", policy)
+        r["status"], r["gate"] = gate(r, family, policy)
         component_results.append(r)
     return {"model": model_result, "components": component_results}

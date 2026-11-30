@@ -24,7 +24,15 @@ import numpy as np
 
 from .features import FEATURES, cyclic_columns
 
-FAMILIES = ("glm_poisson", "negative_binomial", "gam", "gamm", "catboost", "symbolic")
+FAMILIES = (
+    "glm_poisson",
+    "negative_binomial",
+    "gam",
+    "gamm",
+    "catboost",
+    "symbolic",
+    "neural_additive",
+)
 SHAPE_COMPLEXITY = ("linear", "log", "cyclic", "gaussian", "hinge", "quadratic")
 
 
@@ -717,4 +725,8 @@ def make(family, terms, policy, factor=None, random_effect="waterbody"):
         if factor is None:
             return GlmPoisson(terms, policy)
         return SymbolicRegression(terms, policy, factor=factor)
+    if family == "neural_additive":
+        from .neural import make_neural
+
+        return make_neural(terms, policy)
     raise ValueError(f"Unknown family: {family}")

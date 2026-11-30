@@ -1,11 +1,13 @@
 {
   "format": "fishtactix.discovery-policy/v1",
-  "version": "1.1.0",
-  "status_note": "Thresholds accepted by the customer on 30.11.2026; 1.1.0 adds the Gaussian optimum shape agreed in ADR-0012.",
+  "version": "1.2.0",
+  "status_note": "Thresholds accepted by the customer on 30.11.2026; 1.1.0 adds the Gaussian optimum shape (ADR-0012); 1.2.0 adds the backprop-trained neural additive family (ADR-0015).",
   "min_observations": 40,
   "min_nonzero_observations": 15,
   "min_groups_per_scheme": 5,
-  "required_schemes": ["waterbody"],
+  "required_schemes": [
+    "waterbody"
+  ],
   "min_relative_improvement": 0.02,
   "min_fold_win_fraction": 0.6,
   "bootstrap_lower_bound_above": 0.0,
@@ -14,7 +16,25 @@
   "ci_level": 0.95,
   "ci_must_exclude_zero": true,
   "min_independent_study_groups_for_confirmed": 2,
-  "exportable_families": ["glm_poisson", "negative_binomial", "symbolic"],
-  "engine_supported_shapes": ["linear", "log", "gaussian"],
-  "seed": 20261130
+  "exportable_families": [
+    "glm_poisson",
+    "negative_binomial",
+    "symbolic"
+  ],
+  "engine_supported_shapes": [
+    "linear",
+    "log",
+    "gaussian"
+  ],
+  "seed": 20261130,
+  "neural": {
+    "hidden": 8,
+    "learning_rate": 0.01,
+    "max_epochs": 2000,
+    "patience": 150,
+    "weight_decay": 0.001,
+    "embedding_decay": 0.01,
+    "seeds": 3,
+    "inner_validation_fraction": 0.25
+  }
 }

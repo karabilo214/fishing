@@ -295,6 +295,7 @@ def build_frame(observations, feature_names, study_groups):
             "source": np.array([study_groups[o.source_id] for o, _, _ in rows]),
             "date": np.array([o.local_date or "" for o, _, _ in rows]),
             "angler": np.array([o.clusters.get("angler", "") for o, _, _ in rows]),
+            "species": np.array([o.scientific_name for o, _, _ in rows]),
             "year": np.array([(o.local_date or "")[:4] for o, _, _ in rows]),
         },
         order=np.array([o.local_date or "" for o, _, _ in rows]),
