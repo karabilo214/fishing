@@ -4,7 +4,8 @@ Every family predicts expected catch ``mu = effort * rate`` with ``log(effort)``
 so all of them are scored with the same held-out Poisson deviance. Families:
 
 * ``glm_poisson`` — Poisson GLM, Wald intervals with a Pearson (quasi-Poisson) scale.
-* ``negative_binomial`` — NB2 regression with estimated dispersion.
+* ``negative_binomial`` — NB2: maximum-likelihood dispersion, then coefficients and Wald
+  intervals conditional on it.
 * ``gam`` — penalised regression spline (P-IRLS, GCV-selected smoothing).
 * ``gamm`` — the same smooth plus a waterbody random intercept (ridge penalty, as in mgcv);
   unseen waterbodies are predicted at the population level.
@@ -239,16 +240,28 @@ class NegativeBinomial(GlmPoisson):
                 raise ModelError("nb_fit_failed") from error
         if not res.mle_retvals.get("converged", False):
             raise ModelError("nb_not_converged")
-        params, se = np.asarray(res.params), np.asarray(res.bse)
-        # Equidispersed data put alpha on its zero boundary, where its own standard error
-        # is undefined; that does not invalidate the regression coefficients.
-        if not (np.all(np.isfinite(params)) and np.all(np.isfinite(se[:-1]))):
+        alpha = float(np.asarray(res.params)[-1])
+        if not np.isfinite(alpha) or alpha < 0:
+            raise ModelError("invalid_dispersion")
+        # Coefficients and Wald intervals are computed conditional on the ML dispersion.
+        # With alpha on its zero boundary the joint Hessian is near-singular and its
+        # inversion fails on some BLAS builds; the conditional GLM stays well posed.
+        import statsmodels.api as sm
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            glm = sm.GLM(
+                frame.y,
+                X,
+                family=sm.families.NegativeBinomial(alpha=max(alpha, 1e-8)),
+                offset=frame.offset,
+            ).fit()
+        params, se = np.asarray(glm.params), np.asarray(glm.bse)
+        if not (np.all(np.isfinite(params)) and np.all(np.isfinite(se))):
             raise ModelError("non_finite_estimate")
-        if params[-1] < 0:
-            raise ModelError("negative_dispersion")
-        self.params, self.se = params[:-1], se[:-1]
-        self.alpha = float(params[-1])
-        self.alpha_at_boundary = not np.isfinite(se[-1]) or self.alpha < 1e-6
+        self.params, self.se = params, se
+        self.alpha = alpha
+        self.alpha_at_boundary = alpha < 1e-6
         self.scale = 1.0
         self.n = len(frame)
         return self

@@ -39,21 +39,29 @@ class GlmTest(unittest.TestCase):
                 m.predict(doubled), 2 * m.predict(f), rtol=1e-9, err_msg=family
             )
 
-    def test_negative_binomial_accepts_equidispersed_data(self):
-        # Regression: on Linux CI the undefined standard error of alpha at its zero
-        # boundary rejected an otherwise valid NB fit.
+    def test_negative_binomial_survives_failed_hessian_inversion(self):
+        # Regression: on x86_64 CI the joint Hessian with alpha at its zero boundary could
+        # not be inverted, every standard error became NaN and a valid fit was rejected.
         f = frame(effect=0.2, per_waterbody=30)
+        glm = models.make("glm_poisson", [Term("water_temperature", "linear")], POLICY).fit(f)
         nb = models.make("negative_binomial", [Term("water_temperature", "linear")], POLICY)
         with mock.patch("statsmodels.discrete.discrete_model.NegativeBinomial.fit") as fit:
-            glm = models.make("glm_poisson", [Term("water_temperature", "linear")], POLICY).fit(f)
             fit.return_value = mock.Mock(
                 params=np.append(glm.params, 1e-9),
-                bse=np.append(glm.se, np.nan),
+                bse=np.full(3, np.nan),
                 mle_retvals={"converged": True},
             )
             nb.fit(f)
         self.assertTrue(nb.describe()["dispersion_alpha_at_boundary"])
-        np.testing.assert_allclose(nb.params, glm.params)
+        np.testing.assert_allclose(nb.params, glm.params, rtol=1e-5)
+        self.assertTrue(np.all(np.isfinite(nb.se)))
+
+    def test_negative_binomial_estimates_overdispersion(self):
+        f = frame(effect=0.2, per_waterbody=30, lake_sd=0.9)
+        nb = models.make("negative_binomial", [Term("water_temperature", "linear")], POLICY)
+        nb.fit(f)
+        self.assertGreater(nb.alpha, 1e-3)
+        self.assertFalse(nb.describe()["dispersion_alpha_at_boundary"])
 
     def test_no_catches_is_reported(self):
         f = frame()
