@@ -130,3 +130,22 @@ class WaterbodyDepths {
   bool get hasZones =>
       (zones['features'] as List<Object?>? ?? const []).isNotEmpty;
 }
+
+/// What the map shows for one waterbody, from the network or saved earlier.
+class WaterbodyFacts {
+  const new({
+    required this.summary,
+    required this.depths,
+    required this.fetchedAt,
+  });
+
+  /// Saved facts older than this are shown at once and refreshed when the
+  /// network allows; newer ones are not requested again.
+  static const refreshAfter = Duration(days: 7);
+
+  final WaterbodySummary summary;
+  final WaterbodyDepths depths;
+  final DateTime fetchedAt;
+
+  bool isStale(DateTime now) => now.difference(fetchedAt) >= refreshAfter;
+}

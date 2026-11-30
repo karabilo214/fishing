@@ -43,10 +43,12 @@ class _Offline extends _Selection {
 }
 
 class _Found extends _Selection {
-  const new(this.summary, this.depths);
+  const new(this.facts, {this.offline = false});
 
-  final WaterbodySummary summary;
-  final WaterbodyDepths depths;
+  final WaterbodyFacts facts;
+
+  /// Saved facts shown because the network failed.
+  final bool offline;
 }
 
 class _MapScreenState extends ConsumerState<MapScreen> {
@@ -104,25 +106,35 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     }
   }
 
+  /// The local database answers first (§24); the network only refreshes
+  /// facts that are missing or older than [WaterbodyFacts.refreshAfter].
   Future<void> _select(LatLng at) async {
     final request = ++_request;
-    setState(() => _selection = const _Loading());
-    _Selection next;
-    try {
-      final summary = await _repo.waterbodyAt(at.latitude, at.longitude);
-      next = summary == null
-          ? const _Missing()
-          : _Found(summary, await _repo.depths(summary.id));
-    } on NetworkFailure {
-      next = const _Offline();
-    } on AppFailure {
-      next = const _Missing();
-    }
+    final saved = await _repo.savedAt(at.latitude, at.longitude);
     if (!mounted || request != _request) {
       return;
     }
-    setState(() => _selection = next);
-    await _showZones(next is _Found ? next.depths : null);
+    await _show(saved == null ? const _Loading() : _Found(saved));
+    if (saved != null && !saved.isStale(DateTime.now())) {
+      return;
+    }
+    _Selection next;
+    try {
+      final fresh = await _repo.fetchAt(at.latitude, at.longitude);
+      next = fresh == null ? const _Missing() : _Found(fresh);
+    } on NetworkFailure {
+      next = saved == null ? const _Offline() : _Found(saved, offline: true);
+    } on AppFailure {
+      next = saved == null ? const _Missing() : _Found(saved);
+    }
+    if (mounted && request == _request) {
+      await _show(next);
+    }
+  }
+
+  Future<void> _show(_Selection selection) async {
+    setState(() => _selection = selection);
+    await _showZones(selection is _Found ? selection.facts.depths : null);
   }
 
   Future<void> _clear() async {
@@ -186,7 +198,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     _styleLoaded = true;
                     final selection = _selection;
                     unawaited(
-                      _showZones(selection is _Found ? selection.depths : null),
+                      _showZones(
+                        selection is _Found ? selection.facts.depths : null,
+                      ),
                     );
                   },
                   onMapClick: (_, at) => unawaited(_select(at)),
@@ -215,10 +229,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       ),
       _Missing() => _Hint(text: l10n.mapNoWaterbody, icon: Icons.water),
       _Offline() => _Hint(text: l10n.mapOffline, icon: Icons.cloud_off),
-      _Found(:final summary, :final depths) => WaterbodyCard(
-        summary: summary,
-        depths: depths,
+      _Found(:final facts, :final offline) => WaterbodyCard(
+        summary: facts.summary,
+        depths: facts.depths,
         format: format,
+        savedAt: offline ? facts.fetchedAt : null,
         onClose: () => unawaited(_clear()),
       ),
     };

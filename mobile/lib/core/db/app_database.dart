@@ -12,7 +12,14 @@ part 'app_database.g.dart';
 /// `dart run drift_dev make-migrations` stores the schema and generates the
 /// migration tests (AC-015: updates keep the history).
 @DriftDatabase(
-  tables: [SyncState, Outbox, Profiles, Preferences, WeatherSnapshots],
+  tables: [
+    SyncState,
+    Outbox,
+    Profiles,
+    Preferences,
+    WeatherSnapshots,
+    WaterbodyCards,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   new([QueryExecutor? executor])
@@ -26,13 +33,14 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: stepByStep(
       from1To2: (m, schema) => m.createTable(schema.weatherSnapshots),
+      from2To3: (m, schema) => m.createTable(schema.waterbodyCards),
     ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

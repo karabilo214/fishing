@@ -44,19 +44,60 @@ Map<String, Object?> depthsJson({
   },
 };
 
+/// Square lake outline of 0.01° with its south-west corner at (lon, lat).
+Map<String, Object?> outline(double lon, double lat) => {
+  'type': 'MultiPolygon',
+  'coordinates': [
+    [
+      [
+        [lon, lat],
+        [lon + 0.01, lat],
+        [lon + 0.01, lat + 0.01],
+        [lon, lat + 0.01],
+        [lon, lat],
+      ],
+    ],
+  ],
+};
+
 void main() {
   group('repository', () {
     late AppDatabase db;
     late FakeAdapter adapter;
     late MapRepository repo;
+    var now = DateTime.utc(2026, 11, 30, 12);
 
     setUp(() {
       db = AppDatabase(NativeDatabase.memory());
       adapter = FakeAdapter();
       final dio = Dio(BaseOptions(baseUrl: 'http://test/api/v1'))
         ..httpClientAdapter = adapter;
-      repo = MapRepository(db, ApiClient(dio));
+      now = DateTime.utc(2026, 11, 30, 12);
+      repo = MapRepository(db, ApiClient(dio), clock: () => now);
     });
+
+    void serveLake(String id, {String? name = 'Kyyvesi'}) => adapter
+      ..on(
+        'GET',
+        '/waterbodies/nearby',
+        (_) => json(200, {
+          'data': [
+            {'id': id, 'name': name, 'distance_m': 0},
+          ],
+        }),
+      )
+      ..on(
+        'GET',
+        '/waterbodies/$id',
+        (_) => json(200, {
+          'data': {'id': id, 'name': name, 'geometry': outline(27, 62)},
+        }),
+      )
+      ..on(
+        'GET',
+        '/waterbodies/$id/depths',
+        (_) => json(200, {'data': depthsJson()}),
+      );
 
     tearDown(() => db.close());
 
@@ -122,10 +163,75 @@ void main() {
         expect(depths.hasZones, isTrue);
       },
     );
+
+    test('an opened waterbody is found again without a network', () async {
+      serveLake('w1');
+      final fetched = await repo.fetchAt(62.005, 27.005);
+      expect(fetched!.summary.name, 'Kyyvesi');
+      expect(await db.select(db.waterbodyCards).get(), hasLength(1));
+
+      adapter
+        ..routes.clear()
+        ..requests.clear();
+      now = now.add(const Duration(days: 3));
+      final saved = await repo.savedAt(62.009, 27.001);
+      expect(adapter.requests, isEmpty, reason: 'local database only');
+      expect(saved!.summary.id, 'w1');
+      expect(saved.summary.name, 'Kyyvesi');
+      expect(saved.depths.mode, DepthMode.measured);
+      expect(saved.depths.deepestMaxM, 40);
+      expect(saved.fetchedAt, DateTime.utc(2026, 11, 30, 12));
+      expect(saved.isStale(now), isFalse);
+      expect(saved.isStale(now.add(const Duration(days: 4))), isTrue);
+
+      // Next to the lake, inside its bounding box corner but not on water.
+      expect(await repo.savedAt(62.02, 27.005), isNull);
+    });
+
+    test('keeps only the most recently viewed waterbodies', () async {
+      await db.batch(
+        (b) => b.insertAll(db.waterbodyCards, [
+          for (var i = 0; i < MapRepository.savedLimit; i++)
+            WaterbodyCardsCompanion.insert(
+              id: 'old$i',
+              outline: '{}',
+              minLatitude: 0,
+              minLongitude: 0,
+              maxLatitude: 0,
+              maxLongitude: 0,
+              depths: '{}',
+              fetchedAt: DateTime.utc(2026),
+              viewedAt: DateTime.utc(2026, 1, 1, 0, i),
+            ),
+        ]),
+      );
+      serveLake('w1');
+      await repo.fetchAt(62.005, 27.005);
+
+      final ids = (await db.select(db.waterbodyCards).get()).map((r) => r.id);
+      expect(ids, hasLength(MapRepository.savedLimit));
+      expect(ids, contains('w1'));
+      expect(ids, isNot(contains('old0')));
+      expect(ids, contains('old1'));
+    });
+
+    test('nothing is saved where the server knows no waterbody', () async {
+      adapter.on(
+        'GET',
+        '/waterbodies/nearby',
+        (_) => json(200, {'data': <Object?>[]}),
+      );
+      expect(await repo.fetchAt(62.005, 27.005), isNull);
+      expect(await db.select(db.waterbodyCards).get(), isEmpty);
+    });
   });
 
   group('card', () {
-    Future<void> show(WidgetTester tester, WaterbodyDepths depths) async {
+    Future<void> show(
+      WidgetTester tester,
+      WaterbodyDepths depths, {
+      DateTime? savedAt,
+    }) async {
       final l10n = await AppLocalizations.delegate.load(const Locale('en'));
       await tester.pumpWidget(
         MaterialApp(
@@ -142,6 +248,7 @@ void main() {
                 units: const DisplayUnits(),
                 l10n: l10n,
               ),
+              savedAt: savedAt,
               onClose: () {},
             ),
           ),
@@ -160,6 +267,19 @@ void main() {
       expect(find.text('≈ 17 m (estimate)'), findsOneWidget);
       expect(find.text('Sources: Lähde: SYKE'), findsOneWidget);
       expect(find.text('Not for navigation'), findsOneWidget);
+      expect(find.byIcon(Icons.cloud_off), findsNothing);
+    });
+
+    testWidgets('a saved copy shown offline says when it was saved', (
+      tester,
+    ) async {
+      await show(
+        tester,
+        WaterbodyDepths.fromJson(depthsJson()),
+        savedAt: DateTime(2026, 11, 27, 12),
+      );
+      expect(find.text('No connection. Saved on Nov 27, 2026'), findsOneWidget);
+      expect(find.text('35 m – 40 m'), findsOneWidget);
     });
 
     testWidgets('modes B and C never show a depth map range', (tester) async {

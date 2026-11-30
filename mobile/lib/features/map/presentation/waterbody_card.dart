@@ -1,6 +1,7 @@
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the map knows about the tapped waterbody. Depths come only from
@@ -12,6 +13,7 @@ class WaterbodyCard extends StatelessWidget {
     required this.depths,
     required this.format,
     required this.onClose,
+    this.savedAt,
     super.key,
   });
 
@@ -20,6 +22,9 @@ class WaterbodyCard extends StatelessWidget {
   final MeasurementFormatter format;
   final VoidCallback onClose;
 
+  /// Set when the facts are a saved copy shown without a network.
+  final DateTime? savedAt;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -27,6 +32,7 @@ class WaterbodyCard extends StatelessWidget {
     final min = depths.deepestMinM;
     final max = depths.deepestMaxM;
     final mean = depths.meanDepthM;
+    final saved = savedAt;
 
     return Card(
       margin: const EdgeInsets.all(12),
@@ -51,6 +57,26 @@ class WaterbodyCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (saved != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(
+                  children: [
+                    const Icon(Icons.cloud_off, size: 16),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        l10n.mapSavedOffline(
+                          DateFormat.yMMMd(
+                            Localizations.localeOf(context).toLanguageTag(),
+                          ).format(saved.toLocal()),
+                        ),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             Chip(
               avatar: Icon(_modeIcon(depths.mode), size: 18),
               label: Text(_modeLabel(depths.mode, l10n)),

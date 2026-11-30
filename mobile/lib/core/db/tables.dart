@@ -84,3 +84,29 @@ class WeatherSnapshots extends Table {
   @override
   Set<Column<Object>> get primaryKey => {kind};
 }
+
+/// Waterbodies the user has opened on the map, so a tap finds them again
+/// without a network (§24). Only facts from the API: outline, name and the
+/// depths response as returned.
+@DataClassName('WaterbodyCardRow')
+class WaterbodyCards extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text().nullable()();
+
+  /// GeoJSON Polygon or MultiPolygon of the shoreline (simplified).
+  TextColumn get outline => text()();
+
+  /// Bounding box of [outline] for the lookup prefilter.
+  RealColumn get minLatitude => real()();
+  RealColumn get minLongitude => real()();
+  RealColumn get maxLatitude => real()();
+  RealColumn get maxLongitude => real()();
+
+  /// `GET /waterbodies/{id}/depths` `data` object as JSON.
+  TextColumn get depths => text()();
+  DateTimeColumn get fetchedAt => dateTime()();
+  DateTimeColumn get viewedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}

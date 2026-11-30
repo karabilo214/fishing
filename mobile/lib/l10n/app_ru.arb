@@ -170,6 +170,7 @@
   "mapUnnamedWaterbody": "Водоём без названия",
   "mapNoWaterbody": "Здесь нет известного водоёма",
   "mapOffline": "Нет связи: данные о водоёме сейчас недоступны",
+  "mapSavedOffline": "Нет связи. Сохранено {date}",
   "depthModeMeasured": "Измеренные глубины",
   "depthModeGeneral": "Только общая глубина, карты глубин нет",
   "depthModeNone": "Измеренных глубин нет",

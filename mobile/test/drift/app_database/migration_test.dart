@@ -8,6 +8,7 @@ import 'generated/schema.dart';
 
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
+import 'generated/schema_v3.dart' as v3;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -83,6 +84,34 @@ void main() {
         final units = (await newDb.select(newDb.preferences).get()).single;
         expect(units.pressureUnit, 'mmhg');
         expect(await newDb.select(newDb.weatherSnapshots).get(), isEmpty);
+      },
+    );
+  });
+
+  test('migration from v2 to v3 keeps the saved weather', () async {
+    const weather = [
+      v2.WeatherSnapshotsData(
+        kind: 'forecast',
+        latitude: 61.5,
+        longitude: 24,
+        payload: '{}',
+        fetchedAt: '2026-11-30T10:00:00.000Z',
+      ),
+    ];
+
+    await verifier.testWithDataIntegrity(
+      oldVersion: 2,
+      newVersion: 3,
+      createOld: v2.DatabaseAtV2.new,
+      createNew: v3.DatabaseAtV3.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) =>
+          batch.insertAll(oldDb.weatherSnapshots, weather),
+      validateItems: (newDb) async {
+        final saved = (await newDb.select(newDb.weatherSnapshots).get()).single;
+        expect(saved.kind, 'forecast');
+        expect(saved.latitude, 61.5);
+        expect(await newDb.select(newDb.waterbodyCards).get(), isEmpty);
       },
     );
   });

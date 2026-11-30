@@ -170,6 +170,7 @@
   "mapUnnamedWaterbody": "Gewässer ohne Namen",
   "mapNoWaterbody": "Hier ist kein bekanntes Gewässer",
   "mapOffline": "Keine Verbindung: Gewässerdaten sind gerade nicht verfügbar",
+  "mapSavedOffline": "Keine Verbindung. Gespeichert am {date}",
   "depthModeMeasured": "Gemessene Tiefen",
   "depthModeGeneral": "Nur Gesamttiefe, keine Tiefenkarte",
   "depthModeNone": "Keine gemessenen Tiefen",

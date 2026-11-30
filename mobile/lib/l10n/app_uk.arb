@@ -170,6 +170,7 @@
   "mapUnnamedWaterbody": "Водойма без назви",
   "mapNoWaterbody": "Тут немає відомої водойми",
   "mapOffline": "Немає зв'язку: дані про водойму зараз недоступні",
+  "mapSavedOffline": "Немає зв’язку. Збережено {date}",
   "depthModeMeasured": "Виміряні глибини",
   "depthModeGeneral": "Лише загальна глибина, карти глибин немає",
   "depthModeNone": "Виміряних глибин немає",

@@ -225,6 +225,14 @@
   "mapUnnamedWaterbody": "Unnamed waterbody",
   "mapNoWaterbody": "No known waterbody here",
   "mapOffline": "No connection: waterbody details are not available right now",
+  "mapSavedOffline": "No connection. Saved on {date}",
+  "@mapSavedOffline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "depthModeMeasured": "Measured depths",
   "depthModeGeneral": "Overall depth only, no depth map",
   "depthModeNone": "No measured depths",

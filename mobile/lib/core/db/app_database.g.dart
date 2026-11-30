@@ -2407,6 +2407,636 @@ class WeatherSnapshotsCompanion extends UpdateCompanion<WeatherSnapshot> {
   }
 }
 
+class $WaterbodyCardsTable extends WaterbodyCards
+    with TableInfo<$WaterbodyCardsTable, WaterbodyCardRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WaterbodyCardsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _outlineMeta = const VerificationMeta(
+    'outline',
+  );
+  @override
+  late final GeneratedColumn<String> outline = GeneratedColumn<String>(
+    'outline',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _minLatitudeMeta = const VerificationMeta(
+    'minLatitude',
+  );
+  @override
+  late final GeneratedColumn<double> minLatitude = GeneratedColumn<double>(
+    'min_latitude',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _minLongitudeMeta = const VerificationMeta(
+    'minLongitude',
+  );
+  @override
+  late final GeneratedColumn<double> minLongitude = GeneratedColumn<double>(
+    'min_longitude',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _maxLatitudeMeta = const VerificationMeta(
+    'maxLatitude',
+  );
+  @override
+  late final GeneratedColumn<double> maxLatitude = GeneratedColumn<double>(
+    'max_latitude',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _maxLongitudeMeta = const VerificationMeta(
+    'maxLongitude',
+  );
+  @override
+  late final GeneratedColumn<double> maxLongitude = GeneratedColumn<double>(
+    'max_longitude',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _depthsMeta = const VerificationMeta('depths');
+  @override
+  late final GeneratedColumn<String> depths = GeneratedColumn<String>(
+    'depths',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
+    'fetchedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fetchedAt = GeneratedColumn<DateTime>(
+    'fetched_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _viewedAtMeta = const VerificationMeta(
+    'viewedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> viewedAt = GeneratedColumn<DateTime>(
+    'viewed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    outline,
+    minLatitude,
+    minLongitude,
+    maxLatitude,
+    maxLongitude,
+    depths,
+    fetchedAt,
+    viewedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'waterbody_cards';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WaterbodyCardRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    }
+    if (data.containsKey('outline')) {
+      context.handle(
+        _outlineMeta,
+        outline.isAcceptableOrUnknown(data['outline']!, _outlineMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_outlineMeta);
+    }
+    if (data.containsKey('min_latitude')) {
+      context.handle(
+        _minLatitudeMeta,
+        minLatitude.isAcceptableOrUnknown(
+          data['min_latitude']!,
+          _minLatitudeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_minLatitudeMeta);
+    }
+    if (data.containsKey('min_longitude')) {
+      context.handle(
+        _minLongitudeMeta,
+        minLongitude.isAcceptableOrUnknown(
+          data['min_longitude']!,
+          _minLongitudeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_minLongitudeMeta);
+    }
+    if (data.containsKey('max_latitude')) {
+      context.handle(
+        _maxLatitudeMeta,
+        maxLatitude.isAcceptableOrUnknown(
+          data['max_latitude']!,
+          _maxLatitudeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_maxLatitudeMeta);
+    }
+    if (data.containsKey('max_longitude')) {
+      context.handle(
+        _maxLongitudeMeta,
+        maxLongitude.isAcceptableOrUnknown(
+          data['max_longitude']!,
+          _maxLongitudeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_maxLongitudeMeta);
+    }
+    if (data.containsKey('depths')) {
+      context.handle(
+        _depthsMeta,
+        depths.isAcceptableOrUnknown(data['depths']!, _depthsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_depthsMeta);
+    }
+    if (data.containsKey('fetched_at')) {
+      context.handle(
+        _fetchedAtMeta,
+        fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fetchedAtMeta);
+    }
+    if (data.containsKey('viewed_at')) {
+      context.handle(
+        _viewedAtMeta,
+        viewedAt.isAcceptableOrUnknown(data['viewed_at']!, _viewedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_viewedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WaterbodyCardRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WaterbodyCardRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      ),
+      outline: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outline'],
+      )!,
+      minLatitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}min_latitude'],
+      )!,
+      minLongitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}min_longitude'],
+      )!,
+      maxLatitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}max_latitude'],
+      )!,
+      maxLongitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}max_longitude'],
+      )!,
+      depths: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}depths'],
+      )!,
+      fetchedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fetched_at'],
+      )!,
+      viewedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}viewed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WaterbodyCardsTable createAlias(String alias) {
+    return $WaterbodyCardsTable(attachedDatabase, alias);
+  }
+}
+
+class WaterbodyCardRow extends DataClass
+    implements Insertable<WaterbodyCardRow> {
+  final String id;
+  final String? name;
+
+  /// GeoJSON Polygon or MultiPolygon of the shoreline (simplified).
+  final String outline;
+
+  /// Bounding box of [outline] for the lookup prefilter.
+  final double minLatitude;
+  final double minLongitude;
+  final double maxLatitude;
+  final double maxLongitude;
+
+  /// `GET /waterbodies/{id}/depths` `data` object as JSON.
+  final String depths;
+  final DateTime fetchedAt;
+  final DateTime viewedAt;
+  const WaterbodyCardRow({
+    required this.id,
+    this.name,
+    required this.outline,
+    required this.minLatitude,
+    required this.minLongitude,
+    required this.maxLatitude,
+    required this.maxLongitude,
+    required this.depths,
+    required this.fetchedAt,
+    required this.viewedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
+    map['outline'] = Variable<String>(outline);
+    map['min_latitude'] = Variable<double>(minLatitude);
+    map['min_longitude'] = Variable<double>(minLongitude);
+    map['max_latitude'] = Variable<double>(maxLatitude);
+    map['max_longitude'] = Variable<double>(maxLongitude);
+    map['depths'] = Variable<String>(depths);
+    map['fetched_at'] = Variable<DateTime>(fetchedAt);
+    map['viewed_at'] = Variable<DateTime>(viewedAt);
+    return map;
+  }
+
+  WaterbodyCardsCompanion toCompanion(bool nullToAbsent) {
+    return WaterbodyCardsCompanion(
+      id: Value(id),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      outline: Value(outline),
+      minLatitude: Value(minLatitude),
+      minLongitude: Value(minLongitude),
+      maxLatitude: Value(maxLatitude),
+      maxLongitude: Value(maxLongitude),
+      depths: Value(depths),
+      fetchedAt: Value(fetchedAt),
+      viewedAt: Value(viewedAt),
+    );
+  }
+
+  factory WaterbodyCardRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WaterbodyCardRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String?>(json['name']),
+      outline: serializer.fromJson<String>(json['outline']),
+      minLatitude: serializer.fromJson<double>(json['minLatitude']),
+      minLongitude: serializer.fromJson<double>(json['minLongitude']),
+      maxLatitude: serializer.fromJson<double>(json['maxLatitude']),
+      maxLongitude: serializer.fromJson<double>(json['maxLongitude']),
+      depths: serializer.fromJson<String>(json['depths']),
+      fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
+      viewedAt: serializer.fromJson<DateTime>(json['viewedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String?>(name),
+      'outline': serializer.toJson<String>(outline),
+      'minLatitude': serializer.toJson<double>(minLatitude),
+      'minLongitude': serializer.toJson<double>(minLongitude),
+      'maxLatitude': serializer.toJson<double>(maxLatitude),
+      'maxLongitude': serializer.toJson<double>(maxLongitude),
+      'depths': serializer.toJson<String>(depths),
+      'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
+      'viewedAt': serializer.toJson<DateTime>(viewedAt),
+    };
+  }
+
+  WaterbodyCardRow copyWith({
+    String? id,
+    Value<String?> name = const Value.absent(),
+    String? outline,
+    double? minLatitude,
+    double? minLongitude,
+    double? maxLatitude,
+    double? maxLongitude,
+    String? depths,
+    DateTime? fetchedAt,
+    DateTime? viewedAt,
+  }) => WaterbodyCardRow(
+    id: id ?? this.id,
+    name: name.present ? name.value : this.name,
+    outline: outline ?? this.outline,
+    minLatitude: minLatitude ?? this.minLatitude,
+    minLongitude: minLongitude ?? this.minLongitude,
+    maxLatitude: maxLatitude ?? this.maxLatitude,
+    maxLongitude: maxLongitude ?? this.maxLongitude,
+    depths: depths ?? this.depths,
+    fetchedAt: fetchedAt ?? this.fetchedAt,
+    viewedAt: viewedAt ?? this.viewedAt,
+  );
+  WaterbodyCardRow copyWithCompanion(WaterbodyCardsCompanion data) {
+    return WaterbodyCardRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      outline: data.outline.present ? data.outline.value : this.outline,
+      minLatitude: data.minLatitude.present
+          ? data.minLatitude.value
+          : this.minLatitude,
+      minLongitude: data.minLongitude.present
+          ? data.minLongitude.value
+          : this.minLongitude,
+      maxLatitude: data.maxLatitude.present
+          ? data.maxLatitude.value
+          : this.maxLatitude,
+      maxLongitude: data.maxLongitude.present
+          ? data.maxLongitude.value
+          : this.maxLongitude,
+      depths: data.depths.present ? data.depths.value : this.depths,
+      fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
+      viewedAt: data.viewedAt.present ? data.viewedAt.value : this.viewedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WaterbodyCardRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('outline: $outline, ')
+          ..write('minLatitude: $minLatitude, ')
+          ..write('minLongitude: $minLongitude, ')
+          ..write('maxLatitude: $maxLatitude, ')
+          ..write('maxLongitude: $maxLongitude, ')
+          ..write('depths: $depths, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('viewedAt: $viewedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    outline,
+    minLatitude,
+    minLongitude,
+    maxLatitude,
+    maxLongitude,
+    depths,
+    fetchedAt,
+    viewedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WaterbodyCardRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.outline == this.outline &&
+          other.minLatitude == this.minLatitude &&
+          other.minLongitude == this.minLongitude &&
+          other.maxLatitude == this.maxLatitude &&
+          other.maxLongitude == this.maxLongitude &&
+          other.depths == this.depths &&
+          other.fetchedAt == this.fetchedAt &&
+          other.viewedAt == this.viewedAt);
+}
+
+class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
+  final Value<String> id;
+  final Value<String?> name;
+  final Value<String> outline;
+  final Value<double> minLatitude;
+  final Value<double> minLongitude;
+  final Value<double> maxLatitude;
+  final Value<double> maxLongitude;
+  final Value<String> depths;
+  final Value<DateTime> fetchedAt;
+  final Value<DateTime> viewedAt;
+  final Value<int> rowid;
+  const WaterbodyCardsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.outline = const Value.absent(),
+    this.minLatitude = const Value.absent(),
+    this.minLongitude = const Value.absent(),
+    this.maxLatitude = const Value.absent(),
+    this.maxLongitude = const Value.absent(),
+    this.depths = const Value.absent(),
+    this.fetchedAt = const Value.absent(),
+    this.viewedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WaterbodyCardsCompanion.insert({
+    required String id,
+    this.name = const Value.absent(),
+    required String outline,
+    required double minLatitude,
+    required double minLongitude,
+    required double maxLatitude,
+    required double maxLongitude,
+    required String depths,
+    required DateTime fetchedAt,
+    required DateTime viewedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       outline = Value(outline),
+       minLatitude = Value(minLatitude),
+       minLongitude = Value(minLongitude),
+       maxLatitude = Value(maxLatitude),
+       maxLongitude = Value(maxLongitude),
+       depths = Value(depths),
+       fetchedAt = Value(fetchedAt),
+       viewedAt = Value(viewedAt);
+  static Insertable<WaterbodyCardRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? outline,
+    Expression<double>? minLatitude,
+    Expression<double>? minLongitude,
+    Expression<double>? maxLatitude,
+    Expression<double>? maxLongitude,
+    Expression<String>? depths,
+    Expression<DateTime>? fetchedAt,
+    Expression<DateTime>? viewedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (outline != null) 'outline': outline,
+      if (minLatitude != null) 'min_latitude': minLatitude,
+      if (minLongitude != null) 'min_longitude': minLongitude,
+      if (maxLatitude != null) 'max_latitude': maxLatitude,
+      if (maxLongitude != null) 'max_longitude': maxLongitude,
+      if (depths != null) 'depths': depths,
+      if (fetchedAt != null) 'fetched_at': fetchedAt,
+      if (viewedAt != null) 'viewed_at': viewedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WaterbodyCardsCompanion copyWith({
+    Value<String>? id,
+    Value<String?>? name,
+    Value<String>? outline,
+    Value<double>? minLatitude,
+    Value<double>? minLongitude,
+    Value<double>? maxLatitude,
+    Value<double>? maxLongitude,
+    Value<String>? depths,
+    Value<DateTime>? fetchedAt,
+    Value<DateTime>? viewedAt,
+    Value<int>? rowid,
+  }) {
+    return WaterbodyCardsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      outline: outline ?? this.outline,
+      minLatitude: minLatitude ?? this.minLatitude,
+      minLongitude: minLongitude ?? this.minLongitude,
+      maxLatitude: maxLatitude ?? this.maxLatitude,
+      maxLongitude: maxLongitude ?? this.maxLongitude,
+      depths: depths ?? this.depths,
+      fetchedAt: fetchedAt ?? this.fetchedAt,
+      viewedAt: viewedAt ?? this.viewedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (outline.present) {
+      map['outline'] = Variable<String>(outline.value);
+    }
+    if (minLatitude.present) {
+      map['min_latitude'] = Variable<double>(minLatitude.value);
+    }
+    if (minLongitude.present) {
+      map['min_longitude'] = Variable<double>(minLongitude.value);
+    }
+    if (maxLatitude.present) {
+      map['max_latitude'] = Variable<double>(maxLatitude.value);
+    }
+    if (maxLongitude.present) {
+      map['max_longitude'] = Variable<double>(maxLongitude.value);
+    }
+    if (depths.present) {
+      map['depths'] = Variable<String>(depths.value);
+    }
+    if (fetchedAt.present) {
+      map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
+    }
+    if (viewedAt.present) {
+      map['viewed_at'] = Variable<DateTime>(viewedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WaterbodyCardsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('outline: $outline, ')
+          ..write('minLatitude: $minLatitude, ')
+          ..write('minLongitude: $minLongitude, ')
+          ..write('maxLatitude: $maxLatitude, ')
+          ..write('maxLongitude: $maxLongitude, ')
+          ..write('depths: $depths, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('viewedAt: $viewedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2417,6 +3047,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $WeatherSnapshotsTable weatherSnapshots = $WeatherSnapshotsTable(
     this,
   );
+  late final $WaterbodyCardsTable waterbodyCards = $WaterbodyCardsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2427,6 +3058,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     profiles,
     preferences,
     weatherSnapshots,
+    waterbodyCards,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -3682,6 +4314,324 @@ typedef $$WeatherSnapshotsTableProcessedTableManager =
       WeatherSnapshot,
       PrefetchHooks Function()
     >;
+typedef $$WaterbodyCardsTableCreateCompanionBuilder =
+    WaterbodyCardsCompanion Function({
+      required String id,
+      Value<String?> name,
+      required String outline,
+      required double minLatitude,
+      required double minLongitude,
+      required double maxLatitude,
+      required double maxLongitude,
+      required String depths,
+      required DateTime fetchedAt,
+      required DateTime viewedAt,
+      Value<int> rowid,
+    });
+typedef $$WaterbodyCardsTableUpdateCompanionBuilder =
+    WaterbodyCardsCompanion Function({
+      Value<String> id,
+      Value<String?> name,
+      Value<String> outline,
+      Value<double> minLatitude,
+      Value<double> minLongitude,
+      Value<double> maxLatitude,
+      Value<double> maxLongitude,
+      Value<String> depths,
+      Value<DateTime> fetchedAt,
+      Value<DateTime> viewedAt,
+      Value<int> rowid,
+    });
+
+class $$WaterbodyCardsTableFilterComposer
+    extends Composer<_$AppDatabase, $WaterbodyCardsTable> {
+  $$WaterbodyCardsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get outline => $composableBuilder(
+    column: $table.outline,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get minLatitude => $composableBuilder(
+    column: $table.minLatitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get minLongitude => $composableBuilder(
+    column: $table.minLongitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get maxLatitude => $composableBuilder(
+    column: $table.maxLatitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get maxLongitude => $composableBuilder(
+    column: $table.maxLongitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get depths => $composableBuilder(
+    column: $table.depths,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get viewedAt => $composableBuilder(
+    column: $table.viewedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WaterbodyCardsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WaterbodyCardsTable> {
+  $$WaterbodyCardsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outline => $composableBuilder(
+    column: $table.outline,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get minLatitude => $composableBuilder(
+    column: $table.minLatitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get minLongitude => $composableBuilder(
+    column: $table.minLongitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get maxLatitude => $composableBuilder(
+    column: $table.maxLatitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get maxLongitude => $composableBuilder(
+    column: $table.maxLongitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get depths => $composableBuilder(
+    column: $table.depths,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get viewedAt => $composableBuilder(
+    column: $table.viewedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WaterbodyCardsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WaterbodyCardsTable> {
+  $$WaterbodyCardsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get outline =>
+      $composableBuilder(column: $table.outline, builder: (column) => column);
+
+  GeneratedColumn<double> get minLatitude => $composableBuilder(
+    column: $table.minLatitude,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get minLongitude => $composableBuilder(
+    column: $table.minLongitude,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get maxLatitude => $composableBuilder(
+    column: $table.maxLatitude,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get maxLongitude => $composableBuilder(
+    column: $table.maxLongitude,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get depths =>
+      $composableBuilder(column: $table.depths, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get viewedAt =>
+      $composableBuilder(column: $table.viewedAt, builder: (column) => column);
+}
+
+class $$WaterbodyCardsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WaterbodyCardsTable,
+          WaterbodyCardRow,
+          $$WaterbodyCardsTableFilterComposer,
+          $$WaterbodyCardsTableOrderingComposer,
+          $$WaterbodyCardsTableAnnotationComposer,
+          $$WaterbodyCardsTableCreateCompanionBuilder,
+          $$WaterbodyCardsTableUpdateCompanionBuilder,
+          (
+            WaterbodyCardRow,
+            BaseReferences<
+              _$AppDatabase,
+              $WaterbodyCardsTable,
+              WaterbodyCardRow
+            >,
+          ),
+          WaterbodyCardRow,
+          PrefetchHooks Function()
+        > {
+  $$WaterbodyCardsTableTableManager(
+    _$AppDatabase db,
+    $WaterbodyCardsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WaterbodyCardsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WaterbodyCardsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WaterbodyCardsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String?> name = const Value.absent(),
+                Value<String> outline = const Value.absent(),
+                Value<double> minLatitude = const Value.absent(),
+                Value<double> minLongitude = const Value.absent(),
+                Value<double> maxLatitude = const Value.absent(),
+                Value<double> maxLongitude = const Value.absent(),
+                Value<String> depths = const Value.absent(),
+                Value<DateTime> fetchedAt = const Value.absent(),
+                Value<DateTime> viewedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WaterbodyCardsCompanion(
+                id: id,
+                name: name,
+                outline: outline,
+                minLatitude: minLatitude,
+                minLongitude: minLongitude,
+                maxLatitude: maxLatitude,
+                maxLongitude: maxLongitude,
+                depths: depths,
+                fetchedAt: fetchedAt,
+                viewedAt: viewedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String?> name = const Value.absent(),
+                required String outline,
+                required double minLatitude,
+                required double minLongitude,
+                required double maxLatitude,
+                required double maxLongitude,
+                required String depths,
+                required DateTime fetchedAt,
+                required DateTime viewedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WaterbodyCardsCompanion.insert(
+                id: id,
+                name: name,
+                outline: outline,
+                minLatitude: minLatitude,
+                minLongitude: minLongitude,
+                maxLatitude: maxLatitude,
+                maxLongitude: maxLongitude,
+                depths: depths,
+                fetchedAt: fetchedAt,
+                viewedAt: viewedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WaterbodyCardsTable, WaterbodyCardRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WaterbodyCardsTable,
+                    WaterbodyCardRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WaterbodyCardsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WaterbodyCardsTable,
+      WaterbodyCardRow,
+      $$WaterbodyCardsTableFilterComposer,
+      $$WaterbodyCardsTableOrderingComposer,
+      $$WaterbodyCardsTableAnnotationComposer,
+      $$WaterbodyCardsTableCreateCompanionBuilder,
+      $$WaterbodyCardsTableUpdateCompanionBuilder,
+      (
+        WaterbodyCardRow,
+        BaseReferences<_$AppDatabase, $WaterbodyCardsTable, WaterbodyCardRow>,
+      ),
+      WaterbodyCardRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3696,4 +4646,6 @@ class $AppDatabaseManager {
       $$PreferencesTableTableManager(_db, _db.preferences);
   $$WeatherSnapshotsTableTableManager get weatherSnapshots =>
       $$WeatherSnapshotsTableTableManager(_db, _db.weatherSnapshots);
+  $$WaterbodyCardsTableTableManager get waterbodyCards =>
+      $$WaterbodyCardsTableTableManager(_db, _db.waterbodyCards);
 }
