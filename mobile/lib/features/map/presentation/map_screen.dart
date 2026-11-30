@@ -6,6 +6,8 @@ import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
+import 'package:fishtactix/features/map/domain/offline_area.dart';
+import 'package:fishtactix/features/map/presentation/offline_areas_sheet.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -95,9 +97,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     setState(() => _basemap = saved);
     try {
       final fresh = await _repo.refreshBasemap();
-      if (mounted && fresh.styleUrl != saved.styleUrl) {
+      if (mounted) {
+        // Limits and attribution may change without the style; only a new
+        // style reloads the map.
         setState(() {
-          _styleLoaded = false;
+          _styleLoaded = _styleLoaded && fresh.styleUrl == saved.styleUrl;
           _basemap = fresh;
         });
       }
@@ -170,6 +174,33 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     );
   }
 
+  Future<void> _openOfflineAreas(Basemap basemap) async {
+    final controller = _controller;
+    if (controller == null) {
+      return;
+    }
+    final region = await controller.getVisibleRegion();
+    final zoom = controller.cameraPosition?.zoom ?? 0;
+    if (!mounted) {
+      return;
+    }
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => OfflineAreasSheet(
+        basemap: basemap,
+        visible: GeoBounds(
+          south: region.southwest.latitude,
+          west: region.southwest.longitude,
+          north: region.northeast.latitude,
+          east: region.northeast.longitude,
+        ),
+        zoom: zoom,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -179,7 +210,17 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final format = MeasurementFormatter(units: units, l10n: l10n);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navMap)),
+      appBar: AppBar(
+        title: Text(l10n.navMap),
+        actions: [
+          if (basemap != null)
+            IconButton(
+              tooltip: l10n.offlineMapsTitle,
+              icon: const Icon(Icons.download_for_offline_outlined),
+              onPressed: () => unawaited(_openOfflineAreas(basemap)),
+            ),
+        ],
+      ),
       body: basemap == null
           ? const Center(child: CircularProgressIndicator())
           : Stack(
@@ -194,6 +235,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                           zoom: 10,
                         ),
                   onMapCreated: (controller) => _controller = controller,
+                  // The current zoom decides what an offline area includes.
+                  trackCameraPosition: true,
                   onStyleLoadedCallback: () {
                     _styleLoaded = true;
                     final selection = _selection;

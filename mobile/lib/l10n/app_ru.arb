@@ -177,5 +177,18 @@
   "depthDeepest": "Самая глубокая зона",
   "depthMean": "Средняя глубина",
   "depthEstimate": "оценка",
-  "depthSources": "Источники: {sources}"
+  "depthSources": "Источники: {sources}",
+  "offlineMapsTitle": "Карты без сети",
+  "offlineMapsBody": "Сохраните видимую часть карты, чтобы она открывалась без связи. Глубины открытых водоёмов сохраняются отдельно.",
+  "offlineSaveArea": "Сохранить видимую область",
+  "offlineTooManyTiles": "Область слишком большая — приблизьте карту",
+  "offlineTooManyBytes": "Область больше допустимого объёма загрузки — приблизьте карту",
+  "offlineFailed": "Загрузка прервалась. Проверьте связь и попробуйте ещё раз.",
+  "offlineDownloading": "Загрузка… {percent}",
+  "offlineAreaTitle": "Область от {date}",
+  "offlineAreaIncomplete": "Загружена не полностью",
+  "offlineSizeMb": "{size} МБ",
+  "offlineLimits": "До {tiles} плиток и {size} за одну загрузку (условия поставщика карты)",
+  "offlineDelete": "Удалить область",
+  "offlineNoAreas": "Сохранённых областей пока нет"
 }

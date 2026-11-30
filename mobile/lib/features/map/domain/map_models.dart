@@ -8,6 +8,8 @@ class Basemap {
     required this.styleUrl,
     required this.attribution,
     this.offlineMaxTiles,
+    this.offlineMaxBytes,
+    this.offlineMaxParallel,
   });
 
   factory fromJson(Map<String, Object?> json) {
@@ -17,6 +19,8 @@ class Basemap {
       styleUrl: json['style_url']! as String,
       attribution: json['attribution']! as String,
       offlineMaxTiles: offline['max_tiles'] as int?,
+      offlineMaxBytes: offline['max_bytes'] as int?,
+      offlineMaxParallel: offline['max_parallel'] as int?,
     );
   }
 
@@ -27,18 +31,28 @@ class Basemap {
     styleUrl: 'https://tiles.openfreemap.org/styles/liberty',
     attribution: '© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors',
     offlineMaxTiles: 3000,
+    offlineMaxBytes: 52428800,
+    offlineMaxParallel: 4,
   );
 
   final String id;
   final String styleUrl;
   final String attribution;
+
+  /// Provider limits for one offline download; null means none is set.
   final int? offlineMaxTiles;
+  final int? offlineMaxBytes;
+  final int? offlineMaxParallel;
 
   Map<String, Object?> toJson() => {
     'id': id,
     'style_url': styleUrl,
     'attribution': attribution,
-    'offline': {'max_tiles': offlineMaxTiles},
+    'offline': {
+      'max_tiles': offlineMaxTiles,
+      'max_bytes': offlineMaxBytes,
+      'max_parallel': offlineMaxParallel,
+    },
   };
 }
 

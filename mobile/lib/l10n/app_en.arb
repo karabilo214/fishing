@@ -246,5 +246,49 @@
         "type": "String"
       }
     }
-  }
+  },
+  "offlineMapsTitle": "Maps without network",
+  "offlineMapsBody": "Save the visible part of the map to open it without a connection. Depths of the waterbodies you open are saved separately.",
+  "offlineSaveArea": "Save visible area",
+  "offlineTooManyTiles": "The area is too large: zoom in",
+  "offlineTooManyBytes": "The area is larger than one download may be: zoom in",
+  "offlineFailed": "Download stopped. Check the connection and try again.",
+  "offlineDownloading": "Downloading… {percent}",
+  "@offlineDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineAreaTitle": "Area of {date}",
+  "@offlineAreaTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineAreaIncomplete": "Not fully downloaded",
+  "offlineSizeMb": "{size} MB",
+  "@offlineSizeMb": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineLimits": "Up to {tiles} tiles and {size} per download (base map terms)",
+  "@offlineLimits": {
+    "placeholders": {
+      "tiles": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineDelete": "Delete area",
+  "offlineNoAreas": "No saved areas yet"
 }

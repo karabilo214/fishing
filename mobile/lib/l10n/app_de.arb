@@ -177,5 +177,18 @@
   "depthDeepest": "Tiefste Zone",
   "depthMean": "Mittlere Tiefe",
   "depthEstimate": "Schätzung",
-  "depthSources": "Quellen: {sources}"
+  "depthSources": "Quellen: {sources}",
+  "offlineMapsTitle": "Karten ohne Netz",
+  "offlineMapsBody": "Speichern Sie den sichtbaren Kartenausschnitt, um ihn ohne Verbindung zu öffnen. Tiefen geöffneter Gewässer werden separat gespeichert.",
+  "offlineSaveArea": "Sichtbaren Bereich speichern",
+  "offlineTooManyTiles": "Der Bereich ist zu groß – bitte hineinzoomen",
+  "offlineTooManyBytes": "Der Bereich ist größer als ein Download sein darf – bitte hineinzoomen",
+  "offlineFailed": "Download abgebrochen. Verbindung prüfen und erneut versuchen.",
+  "offlineDownloading": "Wird geladen… {percent}",
+  "offlineAreaTitle": "Bereich vom {date}",
+  "offlineAreaIncomplete": "Nicht vollständig geladen",
+  "offlineSizeMb": "{size} MB",
+  "offlineLimits": "Bis zu {tiles} Kacheln und {size} pro Download (Bedingungen des Kartenanbieters)",
+  "offlineDelete": "Bereich löschen",
+  "offlineNoAreas": "Noch keine gespeicherten Bereiche"
 }

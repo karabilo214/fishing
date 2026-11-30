@@ -177,5 +177,18 @@
   "depthDeepest": "Найглибша зона",
   "depthMean": "Середня глибина",
   "depthEstimate": "оцінка",
-  "depthSources": "Джерела: {sources}"
+  "depthSources": "Джерела: {sources}",
+  "offlineMapsTitle": "Карти без мережі",
+  "offlineMapsBody": "Збережіть видиму частину карти, щоб вона відкривалася без зв’язку. Глибини відкритих водойм зберігаються окремо.",
+  "offlineSaveArea": "Зберегти видиму область",
+  "offlineTooManyTiles": "Область завелика — наблизьте карту",
+  "offlineTooManyBytes": "Область більша за допустимий обсяг завантаження — наблизьте карту",
+  "offlineFailed": "Завантаження перервалося. Перевірте зв’язок і спробуйте ще раз.",
+  "offlineDownloading": "Завантаження… {percent}",
+  "offlineAreaTitle": "Область від {date}",
+  "offlineAreaIncomplete": "Завантажена не повністю",
+  "offlineSizeMb": "{size} МБ",
+  "offlineLimits": "До {tiles} плиток і {size} за одне завантаження (умови постачальника карти)",
+  "offlineDelete": "Видалити область",
+  "offlineNoAreas": "Збережених областей поки немає"
 }
