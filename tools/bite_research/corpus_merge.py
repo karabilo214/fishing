@@ -28,6 +28,7 @@ from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
 from .everglades import load_batch as load_everglades
 from .expansion_batch import load_batch
 from .field_surveys import load_batch as load_field_surveys
+from .israfish import load_batch as load_israfish
 from .japan_reports import load_batch as load_japan_reports
 from .lure_trials import load_batch as load_lure_trials
 from .nies_fish import load_batch as load_nies_fish
@@ -798,6 +799,11 @@ def main(argv=None):
         action="store_true",
         help="Fetch the pinned original Belgian diary event/occurrence/measurement archive.",
     )
+    parser.add_argument(
+        "--fetch-israfish",
+        action="store_true",
+        help="Fetch pinned public competition calendar and scored-result snapshots.",
+    )
     args = parser.parse_args(argv)
     group, expansion = args.data / "group-collection", args.data / "session-expansion"
     first = json.loads(session_corpus.CATALOGUE.read_text())
@@ -908,6 +914,14 @@ def main(argv=None):
     inventory += [
         {**asset, "root": str(belgium_root.relative_to(args.data))} for asset in belgium_assets
     ]
+    israfish_root = args.data / "israfish-20261130"
+    israfish_records, israfish_audit, israfish_assets = load_israfish(
+        israfish_root, unit, fetch=args.fetch_israfish
+    )
+    records += israfish_records
+    inventory += [
+        {**asset, "root": str(israfish_root.relative_to(args.data))} for asset in israfish_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -934,6 +948,7 @@ def main(argv=None):
             "japan_reports": japan_audit,
             "nies_fish": nies_audit,
             "belgium": belgium_audit,
+            "israfish": israfish_audit,
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),

@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "article_doi": "10.1242/jeb.239533",
+      "assets": [
+        {
+          "bytes": 17943,
+          "path": "seabream.xlsx",
+          "sha256": "b16741daba2cb81578dab6c75b0b57b06ab35755f147d87392c8de7c5f233fdd",
+          "url": "https://ndownloader.figshare.com/files/25912563"
+        }
+      ],
+      "attribution": "Kohji Takahashi (2020), angling experiment of red seabream.xlsx, Figshare v1",
+      "dataset_doi": "10.6084/m9.figshare.13499412.v1",
+      "id": "takahashi2021_seabream",
+      "license": "CC-BY-4.0",
+      "notes": [
+        "Juvenile Pagrus major in individual experimental tanks; repeated trials are not independent fishing trips.",
+        "Workbook includes categorical capture/feeding outcomes, bites and feeding/angling latencies; dash means no feeding, not zero latency.",
+        "Cell color carries a hook-left-in-mouth annotation; preserve formatting and inspect it before normalization.",
+        "No fitted coefficients or cross-species transfer approved."
+      ],
+      "primary_confirmation_url": "https://pubmed.ncbi.nlm.nih.gov/33526556/",
+      "quota_added": 0,
+      "sheets": [
+        "Exp. 1 capture or eating ",
+        "Exp. 1 biting times",
+        "Exp. 2 feeding behavior",
+        "Exp. 3 angling behvior",
+        "Exp. 4 angling test after 2 mon"
+      ],
+      "status": "raw_workbook_obtained_protocol_review_pending_not_session_quota"
+    }
+  ],
+  "version": "0.1.0"
+}

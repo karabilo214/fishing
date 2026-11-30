@@ -1,0 +1,584 @@
+{
+  "assets": [
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 106019,
+      "license": null,
+      "path": "index-all.html",
+      "public_year_filter": "all",
+      "sha256": "19fb6c6517b665361e0e55eedb022478b55c2930ac31672356c8247e218e3077",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/index.php?lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 13023,
+      "license": null,
+      "path": "result-1.html",
+      "sha256": "692ffdc48f452e778e1fdc4c1d5b926f800fb7a7728b438ad64d8d83a48d1361",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=1&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 12390,
+      "license": null,
+      "path": "result-52.html",
+      "sha256": "950535b86aa07119e6f48474678864872e75cbc6c992ccfb7bf9049e8b703402",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=52&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 15465,
+      "license": null,
+      "path": "result-48.html",
+      "sha256": "822ec45ad83a0e9e736c8c8629f95f52e950536ec2af82898e7c5371a4c3b8cf",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=48&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 11320,
+      "license": null,
+      "path": "result-49.html",
+      "sha256": "f31fa39cfaa8d225bd9f79c932acd39b04880919f620e7fe7401fb0a5e4a72f7",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=49&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 8925,
+      "license": null,
+      "path": "result-45.html",
+      "sha256": "d861dc8f22dd270d6a22f8ece98ba893c2803ad2de50619cdf0fa169e60fa941",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=45&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 14829,
+      "license": null,
+      "path": "result-38.html",
+      "sha256": "7e619b6615ef2bf24bffd8303202ec5eb8d7e97cb6bdd7270fa661cc28c9fd93",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=38&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 11757,
+      "license": null,
+      "path": "result-41.html",
+      "sha256": "867e1f4172b2f58c2ded2b0f193a9a4d515e8fdea73d1f47acba6d2fbdeb0482",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=41&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 13173,
+      "license": null,
+      "path": "result-6.html",
+      "sha256": "634ff8d070a494bed4cb461aa754182c1666bff898e9e7358dd9e181d14636ed",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=6&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 10805,
+      "license": null,
+      "path": "result-4.html",
+      "sha256": "94f392ed3ccd64de426aa78ed5d10f6ab3edcefe78ee65c9cc8dbf45a1ff3b55",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=4&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 11773,
+      "license": null,
+      "path": "result-5.html",
+      "sha256": "bb8c258058c6b81885f1762d52ec6a40949ed24b88fd216ba818efcf267d2b55",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=5&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 7695,
+      "license": null,
+      "path": "result-57.html",
+      "sha256": "cdae32a5f59b0d59a8006d2004fb7ddace0007f65c0ba6717355476b1ae9a781",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=57&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 16281,
+      "license": null,
+      "path": "result-53.html",
+      "sha256": "079ebb410ce7563b106f0cfdb01fb1548db4703b4917f529435b14b2e1d1d754",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=53&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 17688,
+      "license": null,
+      "path": "result-61.html",
+      "sha256": "f4cf799f1998cd883861dc447d95e204818533fbf9e07f1630496a33c1163fef",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=61&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 9535,
+      "license": null,
+      "path": "result-59.html",
+      "sha256": "3a2dafa54f6b3736d6996edaa204414360dfa0d184f82479a9f10cc89a8713c5",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=59&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 15780,
+      "license": null,
+      "path": "result-60.html",
+      "sha256": "cc2d5203bc15e15e2549ce3c7f472aabaabeca054036b41566c8e40703196438",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=60&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 18102,
+      "license": null,
+      "path": "result-54.html",
+      "sha256": "6a0e243f8cdf3b5e1bd31286b40f710ae28406f258151fb16009ae6daaa51f4d",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=54&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 8796,
+      "license": null,
+      "path": "result-69.html",
+      "sha256": "80a768beeeefe6e977124ff56d553e97ca4e8425016d2ed4a65a451e50a4465d",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=69&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 9310,
+      "license": null,
+      "path": "result-71.html",
+      "sha256": "d9c9c71cf7bbd55b5033b8f362ca7d9101bc71757c62c83e23fa441d8007376c",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=71&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 19840,
+      "license": null,
+      "path": "result-70.html",
+      "sha256": "2881939daf3b6e72486cdb9b5fa4145150819137350fe8840741f2047f63a971",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=70&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 25710,
+      "license": null,
+      "path": "result-55.html",
+      "sha256": "94c67b48a0ecb49b221d83eca48b39025ef47b45cbacbc09331ffaa99dec14f7",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=55&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 23018,
+      "license": null,
+      "path": "result-68.html",
+      "sha256": "422b3f4dc43bfe3ab32caa60d3e92073bb2910f4b04ee6617783466ac9969a17",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=68&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 23570,
+      "license": null,
+      "path": "result-56.html",
+      "sha256": "48e137fb5f00c5ff3011f26e613a8cd60242746aa302dbc361e7252afc3e0655",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=56&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 22725,
+      "license": null,
+      "path": "result-73.html",
+      "sha256": "a509e44b98fdf64d955c90d32db5bb32c6437273c443c75381493f6e61f6bb0d",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=73&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 20226,
+      "license": null,
+      "path": "result-72.html",
+      "sha256": "2b9156c29cf953f1c4b09c8e3f7c2b49bac9a6fe93955ae1904ed669ceaa7ff6",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=72&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 24080,
+      "license": null,
+      "path": "result-63.html",
+      "sha256": "cfa28b58f5c4c24d0404ed77193f41146f7e2dfd5ef79fb332f531f96d94d90b",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=63&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 9835,
+      "license": null,
+      "path": "result-64.html",
+      "sha256": "06d2fb715a53c300ee12b1dd41f009ac89f50acc2ba5b946dd755c165c91d9ba",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=64&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 8883,
+      "license": null,
+      "path": "result-65.html",
+      "sha256": "ee612b5475bbb4f57c0a53d4e00803fe02283575b7da793340d80d64773a2f13",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=65&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 11062,
+      "license": null,
+      "path": "result-66.html",
+      "sha256": "3bf0dc839dcc45e646bf4ec11f6ff4026374602e09e9d2cc248b22d5329e6737",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=66&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 17015,
+      "license": null,
+      "path": "result-62.html",
+      "sha256": "51ea59943720695c3086d8d95c038547a5306470ebc58761889c567bc50b00b1",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=62&lang=ru"
+    }
+  ],
+  "download_budget_bytes": 2000000,
+  "events": [
+    {
+      "end": "2026-11-14",
+      "id": "48",
+      "name": "Фестиваль «Папа, мама, я – рыбацкая семья 2026»",
+      "path": "result-48.html",
+      "quality_notes": [],
+      "start": "2026-11-12",
+      "status": "Завершён",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=48&lang=ru"
+    },
+    {
+      "end": "2026-10-17",
+      "id": "52",
+      "name": "Кубок Клуба \"Осенняя Бирка 2026\"",
+      "path": "result-52.html",
+      "quality_notes": [],
+      "start": "2026-10-14",
+      "status": "Завершён",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=52&lang=ru"
+    },
+    {
+      "end": "2026-08-01",
+      "id": "49",
+      "name": "Кубок Клуба \"Летняя жара на Бирке 2026\"",
+      "path": "result-49.html",
+      "quality_notes": [],
+      "start": "2026-07-29",
+      "status": "Завершён",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=49&lang=ru"
+    },
+    {
+      "end": "2026-06-27",
+      "id": "45",
+      "name": "Тренировка сборной Израиля WCC 2026",
+      "path": "result-45.html",
+      "quality_notes": [],
+      "start": "2026-06-24",
+      "status": "Завершён",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=45&lang=ru"
+    },
+    {
+      "country": "IL",
+      "end": "2026-06-06",
+      "id": "38",
+      "name": "I Кубок Клуба Исрафиш по УЛ \"Кинерет 2026\"",
+      "path": "result-38.html",
+      "quality_notes": [],
+      "region": "Eurasia",
+      "start": "2026-06-06",
+      "status": "Завершён",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=38&lang=ru",
+      "waterbody_key": "IL:Lake_Kinneret"
+    },
+    {
+      "country": "MD",
+      "end": "2026-05-25",
+      "id": "41",
+      "name": "Зарубежный Кубок ИСРАФИШ, Молдова, озеро Коржова",
+      "path": "result-41.html",
+      "quality_notes": [],
+      "region": "Eurasia",
+      "start": "2026-05-21",
+      "status": "Завершён",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=41&lang=ru",
+      "waterbody_key": "MD:source-label:Korzhova"
+    },
+    {
+      "end": "2026-02-28",
+      "id": "6",
+      "name": "Кубок Клуба \"Закрытие сезона 2025-2026\"",
+      "path": "result-6.html",
+      "quality_notes": [],
+      "start": "2026-02-25",
+      "status": "Завершён",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=6&lang=ru"
+    },
+    {
+      "end": "2026-01-30",
+      "id": "1",
+      "name": "Галилейский Карп 2025-2026",
+      "path": "result-1.html",
+      "quality_notes": [],
+      "start": "2026-01-25",
+      "status": "Завершён",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=1&lang=ru"
+    },
+    {
+      "end": "2025-11-29",
+      "id": "4",
+      "name": "Фестиваль «Папа, мама, я – рыбацкая семья 2025»",
+      "path": "result-4.html",
+      "quality_notes": [],
+      "start": "2025-11-28",
+      "status": "Завершён",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=4&lang=ru"
+    },
+    {
+      "country": "IL",
+      "end": "2025-11-22",
+      "id": "5",
+      "name": "Кубок Клуба ИсраФиш по фидеру \"Кинерет 2025\"",
+      "path": "result-5.html",
+      "quality_notes": [],
+      "region": "Eurasia",
+      "start": "2025-11-22",
+      "status": "Завершён",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=5&lang=ru",
+      "waterbody_key": "IL:Lake_Kinneret"
+    },
+    {
+      "country": "IL",
+      "end": "2025-11-22",
+      "id": "57",
+      "name": "Кубок Клуба ИсраФиш по фидеру \"Кинерет 2025\"",
+      "path": "result-57.html",
+      "quality_notes": [],
+      "region": "Eurasia",
+      "start": "2025-11-22",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=57&lang=ru",
+      "waterbody_key": "IL:Lake_Kinneret"
+    },
+    {
+      "end": "2025-01-24",
+      "id": "53",
+      "name": "Галилейский Карп 2024-2025",
+      "path": "result-53.html",
+      "quality_notes": [],
+      "start": "2025-01-19",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=53&lang=ru"
+    },
+    {
+      "end": "2024-12-14",
+      "id": "61",
+      "name": "Кубок Клуба ИсраФиш Открытие сезона 2024-2025",
+      "path": "result-61.html",
+      "quality_notes": [],
+      "start": "2024-12-11",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=61&lang=ru"
+    },
+    {
+      "end": "2024-06-08",
+      "id": "59",
+      "name": "Кубок Клуба по УЛ спиннингу, Июнь 2024",
+      "path": "result-59.html",
+      "quality_notes": [],
+      "start": "2024-06-08",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=59&lang=ru"
+    },
+    {
+      "end": "2024-03-16",
+      "id": "60",
+      "name": "Кубок Клуба ИсраФиш Закрытие Сезона 2023-2024",
+      "path": "result-60.html",
+      "quality_notes": [],
+      "start": "2024-03-13",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=60&lang=ru"
+    },
+    {
+      "end": "2024-01-19",
+      "id": "54",
+      "name": "Галилейский Карп 2023-2024",
+      "path": "result-54.html",
+      "quality_notes": [],
+      "start": "2024-01-14",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=54&lang=ru"
+    },
+    {
+      "end": "2023-05-03",
+      "id": "69",
+      "name": "Кубок Клуба по УЛ спиннингу, Июнь 2023",
+      "path": "result-69.html",
+      "quality_notes": [],
+      "start": "2023-05-03",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=69&lang=ru"
+    },
+    {
+      "end": "2023-04-29",
+      "id": "71",
+      "name": "Кубок Клуба по поплавочной ловле, Апрель 2023",
+      "path": "result-71.html",
+      "quality_notes": [],
+      "start": "2023-04-29",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=71&lang=ru"
+    },
+    {
+      "end": "2023-02-25",
+      "id": "70",
+      "name": "Кубок Клуба Закрытие Сезона 2022-2023",
+      "path": "result-70.html",
+      "quality_notes": [],
+      "start": "2023-02-22",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=70&lang=ru"
+    },
+    {
+      "end": "2023-01-27",
+      "id": "55",
+      "name": "Галилейский Карп 2022-2023",
+      "path": "result-55.html",
+      "quality_notes": [],
+      "start": "2023-01-22",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=55&lang=ru"
+    },
+    {
+      "end": "2022-12-16",
+      "id": "68",
+      "name": "Кубок Клуба ИсраФиш 2022",
+      "path": "result-68.html",
+      "quality_notes": [],
+      "start": "2022-12-13",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=68&lang=ru"
+    },
+    {
+      "end": "2022-01-14",
+      "id": "56",
+      "name": "Галилейский Карп 2021-2022",
+      "path": "result-56.html",
+      "quality_notes": [],
+      "start": "2022-01-09",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=56&lang=ru"
+    },
+    {
+      "end": "2021-12-15",
+      "id": "73",
+      "name": "Кубок Клуба ИсраФиш 2021",
+      "path": "result-73.html",
+      "quality_notes": [],
+      "start": "2021-12-12",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=73&lang=ru"
+    },
+    {
+      "end": "2020-12-25",
+      "id": "72",
+      "name": "Кубок Клуба ИсраФиш 2020",
+      "path": "result-72.html",
+      "quality_notes": [],
+      "start": "2020-12-22",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=72&lang=ru"
+    },
+    {
+      "end": "2020-01-31",
+      "id": "63",
+      "name": "Галилейский Карп 2020-2021",
+      "path": "result-63.html",
+      "quality_notes": [
+        "Source season title 2020-2021 and January 2020 calendar require review; retained as published."
+      ],
+      "start": "2020-01-26",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=63&lang=ru"
+    },
+    {
+      "end": "2018-06-07",
+      "id": "64",
+      "name": "Кубок Клуба по УЛ Спиннингу, Июнь 2018",
+      "path": "result-64.html",
+      "quality_notes": [],
+      "start": "2018-06-07",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=64&lang=ru"
+    },
+    {
+      "end": "2018-06-01",
+      "id": "65",
+      "name": "Кубок Клуба по поплавочной ловле, Июнь 2018",
+      "path": "result-65.html",
+      "quality_notes": [],
+      "start": "2018-06-01",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=65&lang=ru"
+    },
+    {
+      "end": "2018-05-11",
+      "id": "66",
+      "name": "Кубок Клуба по поплавочной ловле, Май 2018",
+      "path": "result-66.html",
+      "quality_notes": [],
+      "start": "2018-05-11",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=66&lang=ru"
+    },
+    {
+      "end": "2018-01-26",
+      "id": "62",
+      "name": "Галилейский Карп 2017-2018",
+      "path": "result-62.html",
+      "quality_notes": [],
+      "start": "2018-01-21",
+      "status": "Архив",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=62&lang=ru"
+    }
+  ],
+  "rights_status": "public_factual_research_only_licence_unresolved_no_product_export",
+  "version": "0.1.0"
+}
