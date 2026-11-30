@@ -1,0 +1,96 @@
+{
+  "version": "0.1.0",
+  "download_budget_bytes": 1000000,
+  "assets": [
+    {
+      "source": "perch_fluorescence",
+      "path": "Light_attentuation_master_df.csv",
+      "url": "https://ndownloader.figshare.com/files/57963292",
+      "bytes": 7489,
+      "sha256": "7b5369f583c18895f274b42342849080930f70aceaa8c4670b46a61124dd281a"
+    },
+    {
+      "source": "perch_fluorescence",
+      "path": "Fish_Ind_master_df.csv",
+      "url": "https://ndownloader.figshare.com/files/57963286",
+      "bytes": 54890,
+      "sha256": "d0abe577f610964cc5c20588556353eef5a60dda505afeeb5b3df1a7ec86511e"
+    },
+    {
+      "source": "perch_fluorescence",
+      "path": "Fishing_round_data_master_df.csv",
+      "url": "https://ndownloader.figshare.com/files/57963283",
+      "bytes": 63266,
+      "sha256": "169df1bc8cb06fdbca38ffcf873d1782ab54ec2963ad38a94fd418385e81fc4d"
+    },
+    {
+      "source": "perch_fluorescence",
+      "path": "00_Helper_functions.R",
+      "url": "https://ndownloader.figshare.com/files/57963379",
+      "bytes": 1704,
+      "sha256": "9a330c537a4c44ae42a4e02d8ce92e4636630e396a5980ee3d072496d2d3d831"
+    },
+    {
+      "source": "perch_fluorescence",
+      "path": "01a_Prepare_fish_data_descriptive_stats.R",
+      "url": "https://ndownloader.figshare.com/files/57963382",
+      "bytes": 7144,
+      "sha256": "976a4b1376bb51d0ddf00e2e5db89f7a5bd93c661989ddd41e6f7cebe509c5ad"
+    },
+    {
+      "source": "perch_fluorescence",
+      "path": "03a_PerchCPUE_GLMM.R",
+      "url": "https://ndownloader.figshare.com/files/57963391",
+      "bytes": 6420,
+      "sha256": "d074c23a233e95d7bd7ada9cd008efef487be1b5c1b9818705af3fef890f6ab9"
+    },
+    {
+      "source": "pike_rig",
+      "path": "rawdata-citizenscience-bursell-arlinghaus-april2018.xlsx",
+      "url": "https://ndownloader.figshare.com/files/11238653",
+      "bytes": 50630,
+      "sha256": "a136a518941d583f4b64fef7b2d620290a6d37359be760f516194ca6d758b484"
+    }
+  ],
+  "sources": [
+    {
+      "id": "perch_fluorescence",
+      "license": "CC-BY-4.0",
+      "attribution": "Radinger et al., Effectiveness of fluorescent angling lures on catch outcomes in European perch under ambient light conditions. https://doi.org/10.6084/m9.figshare.28310012; paper https://doi.org/10.1139/cjfas-2025-0084.",
+      "methods_url": "https://www.ifishman.de/fileadmin/user_upload/Radinger_et_al_2026_CanadianJournalofFisheriesandAquaticSciences.pdf",
+      "caveats": [
+        "Dates are month-day without year; do not use synthetic year 1000 from analysis scripts as a real date.",
+        "Each 30-minute round has one angler and two simultaneous lures, not two independent trips.",
+        "Three anonymous waterbodies; shore/boat mode is confounded with waterbody.",
+        "Fish and round tables disagree on four fish angler codes; preserve conflicts."
+      ]
+    },
+    {
+      "id": "pike_rig",
+      "license": "CC-BY-4.0",
+      "attribution": "Bursell and Arlinghaus (2018), Baltic pike release rigs. https://doi.org/10.6084/m9.figshare.6198368; paper https://doi.org/10.7717/peerj.4744.",
+      "caveats": [
+        "One row per pike contact, not all angling sessions. Unlanded contacts are not zero-catch trips.",
+        "Temperature code 1/2 is winter/summer, not degrees Celsius.",
+        "Only year/month and fisher codes available; no fishing effort."
+      ]
+    }
+  ],
+  "screened": [
+    {
+      "id": "catfish_cyprinid",
+      "url": "https://zenodo.org/records/23126098",
+      "status": "duplicate_existing_iznajar2026_not_added_again"
+    },
+    {
+      "id": "detmer2026",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.bg79cnprw",
+      "status": "metadata_reports_identifier_not_viewable_no_raw_data_obtained"
+    },
+    {
+      "id": "catch_gh2026",
+      "url": "https://data.mendeley.com/datasets/44fpktyd6y/1",
+      "status": "artisanal_trip_data_provenance_and_gear_review_pending_not_downloaded"
+    }
+  ]
+}

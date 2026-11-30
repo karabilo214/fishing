@@ -26,6 +26,7 @@ from .discovery.environment import OpenMeteoArchive
 from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
 from .expansion_batch import load_batch
 from .field_surveys import load_batch as load_field_surveys
+from .lure_trials import load_batch as load_lure_trials
 
 HERE = Path(__file__).resolve().parent
 PROFILES = HERE / "feeding_profiles.json"
@@ -756,6 +757,11 @@ def main(argv=None):
         action="store_true",
         help="Fetch pinned population observations and partial creel records.",
     )
+    parser.add_argument(
+        "--fetch-lure-trials",
+        action="store_true",
+        help="Fetch pinned paired-lure trials and pike contact records.",
+    )
     args = parser.parse_args(argv)
     group, expansion = args.data / "group-collection", args.data / "session-expansion"
     first = json.loads(session_corpus.CATALOGUE.read_text())
@@ -820,6 +826,12 @@ def main(argv=None):
     inventory += [
         {**asset, "root": str(field_root.relative_to(args.data))} for asset in field_assets
     ]
+    lure_root = args.data / "lure-trials-20261130"
+    lure_records, lure_audit, lure_assets = load_lure_trials(
+        lure_root, unit, xlsx_table, fetch=args.fetch_lure_trials
+    )
+    records += lure_records
+    inventory += [{**asset, "root": str(lure_root.relative_to(args.data))} for asset in lure_assets]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -839,6 +851,7 @@ def main(argv=None):
             "format": "fishtactix.pooled-corpus-audit/v1",
             "expansion_batch": batch_audit,
             "field_surveys": field_audit,
+            "lure_trials": lure_audit,
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),
