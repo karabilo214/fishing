@@ -12,7 +12,7 @@
 
 | Поставщик | Условия | Решение |
 | --- | --- | --- |
-| [MET Norway Locationforecast 2.0](https://api.met.no/weatherapi/locationforecast/2.0/documentation) | Данные CC BY 4.0, коммерческое использование разрешено ([FAQ](https://docs.api.met.no/doc/FAQ)). Обязателен идентифицирующий User-Agent; условия должен лично принять человек с полномочиями ([Terms of Service](https://docs.api.met.no/doc/TermsOfService)) | **Основной.** Подключён, включается переменной `MET_NORWAY_USER_AGENT` после принятия условий заказчиком |
+| [MET Norway Locationforecast 2.0](https://api.met.no/weatherapi/locationforecast/2.0/documentation) | Данные CC BY 4.0, коммерческое использование разрешено ([FAQ](https://docs.api.met.no/doc/FAQ)). Обязателен идентифицирующий User-Agent; условия должен лично принять человек с полномочиями ([Terms of Service](https://docs.api.met.no/doc/TermsOfService)) | **Основной.** Условия приняты заказчиком 30.11.2026; включается переменной `MET_NORWAY_USER_AGENT` (название, версия и no-reply-адрес продукта; значение только в `.env`) |
 | [Open-Meteo](https://open-meteo.com/en/terms) | Бесплатный API только для некоммерческого использования; коммерческое — платная подписка или собственный сервер (AGPLv3) | Не подключён к продукту; используется только архив ERA5 в исследованиях |
 | OpenWeather, WeatherAPI, Tomorrow.io | Бесплатные тарифы с ограничениями на коммерческое использование и объём | Не подключены |
 
