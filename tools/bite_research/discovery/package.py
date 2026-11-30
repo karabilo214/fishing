@@ -7,6 +7,7 @@ checks; the engine never evaluates those entries.
 
 from __future__ import annotations
 
+import math
 import re
 
 from .features import FEATURES
@@ -135,4 +136,52 @@ def build(result, policy, version):
         "the 0-100 bite index is not defined by this package.",
         "functions": sorted(functions, key=lambda f: f["id"]),
         "experimental": sorted(experimental, key=lambda e: (e["id"], e["dataset"])),
+    }
+
+
+def evaluate_function(function, facts):
+    """Reference evaluation of one exported function; mirrors the Laravel engine exactly.
+
+    Returns a rate multiplier relative to the reference value only inside the validated
+    domain. Unknown facts and out-of-domain values produce no number.
+    """
+    domain = function["applicability"]
+    factor = function["factor"]["name"]
+    missing = [f for f in ("country", "method", "month", factor) if facts.get(f) is None]
+    outside = []
+    if facts.get("country") is not None and facts["country"] not in domain["countries"]:
+        outside.append("country")
+    if facts.get("method") is not None and facts["method"] not in domain["methods"]:
+        outside.append("method")
+    if facts.get("month") is not None and facts["month"] not in domain["months"]:
+        outside.append("month")
+    value = facts.get(factor)
+    low, high = domain["factor_range"]
+    if value is not None and not low <= value <= high:
+        outside.append(factor)
+    empty = {"rate_multiplier": None, "rate_multiplier_interval": None, "index": None}
+    if missing:
+        return {
+            "status": "missing_facts",
+            **empty,
+            "missing_fields": missing,
+            "out_of_domain_fields": outside,
+        }
+    if outside:
+        return {
+            "status": "out_of_domain",
+            **empty,
+            "missing_fields": [],
+            "out_of_domain_fields": outside,
+        }
+    z = (math.log(value) if function["shape"] == "log" else value) - function["reference"]
+    lo, hi = function["confidence_interval"]
+    bounds = sorted([math.exp(lo * z), math.exp(hi * z)])
+    return {
+        "status": "applicable",
+        "rate_multiplier": math.exp(function["coefficient"] * z),
+        "rate_multiplier_interval": bounds,
+        "index": None,
+        "missing_fields": [],
+        "out_of_domain_fields": [],
     }

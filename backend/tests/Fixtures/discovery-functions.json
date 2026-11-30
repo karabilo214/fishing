@@ -1,0 +1,489 @@
+[
+ {
+  "name": "linear above reference",
+  "function": {
+   "id": "esox-lucius:x:linear",
+   "status": "confirmed",
+   "scientific_name": "Esox lucius",
+   "factor": {
+    "name": "water_temperature",
+    "unit": "K",
+    "family": "weather"
+   },
+   "model_family": "glm_poisson",
+   "shape": "linear",
+   "link": "log",
+   "effect": "rate_multiplier",
+   "formula": "exp(coefficient * (x - reference))",
+   "coefficient": 0.1,
+   "confidence_interval": [
+    0.05,
+    0.15
+   ],
+   "ci_level": 0.95,
+   "reference": 285.0,
+   "conditional_on": [],
+   "applicability": {
+    "factor_range": [
+     275.0,
+     295.0
+    ],
+    "countries": [
+     "FI"
+    ],
+    "methods": [
+     "rod_and_line"
+    ],
+    "months": [
+     6,
+     8,
+     9
+    ],
+    "effort_unit": "seconds",
+    "waterbodies": 8
+   },
+   "validation": {},
+   "evidence": {
+    "datasets": [
+     "synthetic"
+    ],
+    "citation": "Synthetic shared example, not a real study",
+    "licence": "CC0-1.0"
+   }
+  },
+  "facts": {
+   "country": "FI",
+   "method": "rod_and_line",
+   "month": 6,
+   "water_temperature": 290.0
+  },
+  "expected": {
+   "status": "applicable",
+   "rate_multiplier": 1.6487212707001282,
+   "rate_multiplier_interval": [
+    1.2840254166877414,
+    2.117000016612675
+   ],
+   "index": null,
+   "missing_fields": [],
+   "out_of_domain_fields": []
+  }
+ },
+ {
+  "name": "linear below reference keeps ordered interval",
+  "function": {
+   "id": "esox-lucius:x:linear",
+   "status": "confirmed",
+   "scientific_name": "Esox lucius",
+   "factor": {
+    "name": "water_temperature",
+    "unit": "K",
+    "family": "weather"
+   },
+   "model_family": "glm_poisson",
+   "shape": "linear",
+   "link": "log",
+   "effect": "rate_multiplier",
+   "formula": "exp(coefficient * (x - reference))",
+   "coefficient": 0.1,
+   "confidence_interval": [
+    0.05,
+    0.15
+   ],
+   "ci_level": 0.95,
+   "reference": 285.0,
+   "conditional_on": [],
+   "applicability": {
+    "factor_range": [
+     275.0,
+     295.0
+    ],
+    "countries": [
+     "FI"
+    ],
+    "methods": [
+     "rod_and_line"
+    ],
+    "months": [
+     6,
+     8,
+     9
+    ],
+    "effort_unit": "seconds",
+    "waterbodies": 8
+   },
+   "validation": {},
+   "evidence": {
+    "datasets": [
+     "synthetic"
+    ],
+    "citation": "Synthetic shared example, not a real study",
+    "licence": "CC0-1.0"
+   }
+  },
+  "facts": {
+   "country": "FI",
+   "method": "rod_and_line",
+   "month": 6,
+   "water_temperature": 280.0
+  },
+  "expected": {
+   "status": "applicable",
+   "rate_multiplier": 0.6065306597126334,
+   "rate_multiplier_interval": [
+    0.4723665527410147,
+    0.7788007830714049
+   ],
+   "index": null,
+   "missing_fields": [],
+   "out_of_domain_fields": []
+  }
+ },
+ {
+  "name": "logarithmic density",
+  "function": {
+   "id": "esox-lucius:x:log",
+   "status": "confirmed",
+   "scientific_name": "Esox lucius",
+   "factor": {
+    "name": "pike_density",
+    "unit": "1/m2",
+    "family": "weather"
+   },
+   "model_family": "glm_poisson",
+   "shape": "log",
+   "link": "log",
+   "effect": "rate_multiplier",
+   "formula": "exp(coefficient * (ln(x) - reference))",
+   "coefficient": 0.57,
+   "confidence_interval": [
+    0.2,
+    0.93
+   ],
+   "ci_level": 0.95,
+   "reference": -7.6,
+   "conditional_on": [],
+   "applicability": {
+    "factor_range": [
+     0.0002,
+     0.002
+    ],
+    "countries": [
+     "FI"
+    ],
+    "methods": [
+     "rod_and_line"
+    ],
+    "months": [
+     6,
+     8,
+     9
+    ],
+    "effort_unit": "seconds",
+    "waterbodies": 8
+   },
+   "validation": {},
+   "evidence": {
+    "datasets": [
+     "synthetic"
+    ],
+    "citation": "Synthetic shared example, not a real study",
+    "licence": "CC0-1.0"
+   }
+  },
+  "facts": {
+   "country": "FI",
+   "method": "rod_and_line",
+   "month": 6,
+   "pike_density": 0.001
+  },
+  "expected": {
+   "status": "applicable",
+   "rate_multiplier": 1.4837601252015842,
+   "rate_multiplier_interval": [
+    1.1484910429483832,
+    1.903677592853766
+   ],
+   "index": null,
+   "missing_fields": [],
+   "out_of_domain_fields": []
+  }
+ },
+ {
+  "name": "unknown factor is missing, not zero",
+  "function": {
+   "id": "esox-lucius:x:linear",
+   "status": "confirmed",
+   "scientific_name": "Esox lucius",
+   "factor": {
+    "name": "water_temperature",
+    "unit": "K",
+    "family": "weather"
+   },
+   "model_family": "glm_poisson",
+   "shape": "linear",
+   "link": "log",
+   "effect": "rate_multiplier",
+   "formula": "exp(coefficient * (x - reference))",
+   "coefficient": 0.1,
+   "confidence_interval": [
+    0.05,
+    0.15
+   ],
+   "ci_level": 0.95,
+   "reference": 285.0,
+   "conditional_on": [],
+   "applicability": {
+    "factor_range": [
+     275.0,
+     295.0
+    ],
+    "countries": [
+     "FI"
+    ],
+    "methods": [
+     "rod_and_line"
+    ],
+    "months": [
+     6,
+     8,
+     9
+    ],
+    "effort_unit": "seconds",
+    "waterbodies": 8
+   },
+   "validation": {},
+   "evidence": {
+    "datasets": [
+     "synthetic"
+    ],
+    "citation": "Synthetic shared example, not a real study",
+    "licence": "CC0-1.0"
+   }
+  },
+  "facts": {
+   "country": "FI",
+   "method": "rod_and_line",
+   "month": 6,
+   "water_temperature": null
+  },
+  "expected": {
+   "status": "missing_facts",
+   "rate_multiplier": null,
+   "rate_multiplier_interval": null,
+   "index": null,
+   "missing_fields": [
+    "water_temperature"
+   ],
+   "out_of_domain_fields": []
+  }
+ },
+ {
+  "name": "factor outside validated range",
+  "function": {
+   "id": "esox-lucius:x:linear",
+   "status": "confirmed",
+   "scientific_name": "Esox lucius",
+   "factor": {
+    "name": "water_temperature",
+    "unit": "K",
+    "family": "weather"
+   },
+   "model_family": "glm_poisson",
+   "shape": "linear",
+   "link": "log",
+   "effect": "rate_multiplier",
+   "formula": "exp(coefficient * (x - reference))",
+   "coefficient": 0.1,
+   "confidence_interval": [
+    0.05,
+    0.15
+   ],
+   "ci_level": 0.95,
+   "reference": 285.0,
+   "conditional_on": [],
+   "applicability": {
+    "factor_range": [
+     275.0,
+     295.0
+    ],
+    "countries": [
+     "FI"
+    ],
+    "methods": [
+     "rod_and_line"
+    ],
+    "months": [
+     6,
+     8,
+     9
+    ],
+    "effort_unit": "seconds",
+    "waterbodies": 8
+   },
+   "validation": {},
+   "evidence": {
+    "datasets": [
+     "synthetic"
+    ],
+    "citation": "Synthetic shared example, not a real study",
+    "licence": "CC0-1.0"
+   }
+  },
+  "facts": {
+   "country": "FI",
+   "method": "rod_and_line",
+   "month": 6,
+   "water_temperature": 300.0
+  },
+  "expected": {
+   "status": "out_of_domain",
+   "rate_multiplier": null,
+   "rate_multiplier_interval": null,
+   "index": null,
+   "missing_fields": [],
+   "out_of_domain_fields": [
+    "water_temperature"
+   ]
+  }
+ },
+ {
+  "name": "other country",
+  "function": {
+   "id": "esox-lucius:x:linear",
+   "status": "confirmed",
+   "scientific_name": "Esox lucius",
+   "factor": {
+    "name": "water_temperature",
+    "unit": "K",
+    "family": "weather"
+   },
+   "model_family": "glm_poisson",
+   "shape": "linear",
+   "link": "log",
+   "effect": "rate_multiplier",
+   "formula": "exp(coefficient * (x - reference))",
+   "coefficient": 0.1,
+   "confidence_interval": [
+    0.05,
+    0.15
+   ],
+   "ci_level": 0.95,
+   "reference": 285.0,
+   "conditional_on": [],
+   "applicability": {
+    "factor_range": [
+     275.0,
+     295.0
+    ],
+    "countries": [
+     "FI"
+    ],
+    "methods": [
+     "rod_and_line"
+    ],
+    "months": [
+     6,
+     8,
+     9
+    ],
+    "effort_unit": "seconds",
+    "waterbodies": 8
+   },
+   "validation": {},
+   "evidence": {
+    "datasets": [
+     "synthetic"
+    ],
+    "citation": "Synthetic shared example, not a real study",
+    "licence": "CC0-1.0"
+   }
+  },
+  "facts": {
+   "country": "SE",
+   "method": "rod_and_line",
+   "month": 6,
+   "water_temperature": 285.0
+  },
+  "expected": {
+   "status": "out_of_domain",
+   "rate_multiplier": null,
+   "rate_multiplier_interval": null,
+   "index": null,
+   "missing_fields": [],
+   "out_of_domain_fields": [
+    "country"
+   ]
+  }
+ },
+ {
+  "name": "missing month reported with out-of-domain country",
+  "function": {
+   "id": "esox-lucius:x:linear",
+   "status": "confirmed",
+   "scientific_name": "Esox lucius",
+   "factor": {
+    "name": "water_temperature",
+    "unit": "K",
+    "family": "weather"
+   },
+   "model_family": "glm_poisson",
+   "shape": "linear",
+   "link": "log",
+   "effect": "rate_multiplier",
+   "formula": "exp(coefficient * (x - reference))",
+   "coefficient": 0.1,
+   "confidence_interval": [
+    0.05,
+    0.15
+   ],
+   "ci_level": 0.95,
+   "reference": 285.0,
+   "conditional_on": [],
+   "applicability": {
+    "factor_range": [
+     275.0,
+     295.0
+    ],
+    "countries": [
+     "FI"
+    ],
+    "methods": [
+     "rod_and_line"
+    ],
+    "months": [
+     6,
+     8,
+     9
+    ],
+    "effort_unit": "seconds",
+    "waterbodies": 8
+   },
+   "validation": {},
+   "evidence": {
+    "datasets": [
+     "synthetic"
+    ],
+    "citation": "Synthetic shared example, not a real study",
+    "licence": "CC0-1.0"
+   }
+  },
+  "facts": {
+   "country": "SE",
+   "method": "rod_and_line",
+   "water_temperature": 285.0
+  },
+  "expected": {
+   "status": "missing_facts",
+   "rate_multiplier": null,
+   "rate_multiplier_interval": null,
+   "index": null,
+   "missing_fields": [
+    "month"
+   ],
+   "out_of_domain_fields": [
+    "country"
+   ]
+  }
+ }
+]
