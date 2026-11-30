@@ -2,6 +2,7 @@
 
 import copy
 import json
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -86,7 +87,14 @@ def result_with(item, licence="CC BY 4.0"):
                             "months": [6],
                             "effort_unit": "seconds",
                             "waterbodies": 8,
-                        }
+                        },
+                        "typical": {
+                            "water_temperature": {
+                                "value": 285.0,
+                                "by_month": {"6": 286.0},
+                                "basis": "median_of_evidence_sessions",
+                            }
+                        },
                     }
                 },
                 "datasets": {"d1": [item]},
@@ -116,6 +124,7 @@ class PackageTest(unittest.TestCase):
         self.assertLess(low, fn["coefficient"])
         self.assertGreater(high, fn["coefficient"])
         self.assertEqual(fn["applicability"]["countries"], ["FI"])
+        self.assertEqual(fn["typical"]["by_month"], {"6": 286.0})
         self.assertEqual(len(fn["applicability"]["factor_range"]), 2)
 
     def test_unresolved_licence_or_flexible_family_blocks_export(self):
@@ -222,6 +231,78 @@ class ExperimentTest(unittest.TestCase):
         bad["species"][0]["adjustments"] = ["water_temperature"]
         with self.assertRaises(ValueError):
             experiment.validate_spec(bad)
+
+
+class ActivityAssessmentTest(unittest.TestCase):
+    def function(self, **overrides):
+        f = {
+            "id": "esox-lucius:water_temperature:glm_poisson",
+            "scientific_name": "Esox lucius",
+            "factor": {"name": "water_temperature", "unit": "K", "group": "temperature"},
+            "shape": "linear",
+            "coefficient": 0.1,
+            "confidence_interval": [0.05, 0.15],
+            "reference": 285.0,
+            "typical": {"value": 285.0, "by_month": {"6": 287.0}, "basis": "median"},
+            "applicability": {
+                "factor_range": [275.0, 295.0],
+                "countries": ["FI"],
+                "methods": ["rod_and_line"],
+                "months": [6, 8],
+            },
+        }
+        f.update(overrides)
+        return f
+
+    def facts(self, **overrides):
+        return {
+            "country": "FI",
+            "method": "rod_and_line",
+            "month": 6,
+            "water_temperature": 287.0,
+            **overrides,
+        }
+
+    def test_typical_conditions_give_fifty(self):
+        r = package.activity_assessment([self.function()], "Esox lucius", self.facts())
+        self.assertEqual(r["status"], "computed")
+        self.assertAlmostEqual(r["index"], 50.0)
+        self.assertEqual(r["completeness"], 1.0)
+
+    def test_month_without_own_typical_uses_overall_value(self):
+        r = package.activity_assessment(
+            [self.function()], "Esox lucius", self.facts(month=8, water_temperature=285.0)
+        )
+        self.assertAlmostEqual(r["index"], 50.0)
+
+    def test_better_conditions_raise_and_interval_brackets(self):
+        r = package.activity_assessment(
+            [self.function()], "Esox lucius", self.facts(water_temperature=294.0)
+        )
+        self.assertAlmostEqual(r["rate_ratio"], math.exp(0.7))
+        low, high = r["index_interval"]
+        self.assertLess(low, r["index"])
+        self.assertGreater(high, r["index"])
+
+    def test_unknown_factor_lowers_completeness_not_the_index(self):
+        second = self.function(
+            id="esox-lucius:pike_density:glm_poisson",
+            factor={"name": "pike_density", "unit": "1/m2", "group": "population"},
+        )
+        r = package.activity_assessment(
+            [self.function(), second], "Esox lucius", self.facts(water_temperature=294.0)
+        )
+        self.assertEqual(r["completeness"], 0.5)
+        by_id = {c["function_id"]: c for c in r["contributions"]}
+        self.assertEqual(by_id["esox-lucius:pike_density:glm_poisson"]["status"], "missing_facts")
+        self.assertAlmostEqual(r["rate_ratio"], math.exp(0.7))
+
+    def test_no_model_or_no_applicable_factor_gives_no_index(self):
+        self.assertEqual(
+            package.activity_assessment([], "Esox lucius", self.facts())["status"], "no_model"
+        )
+        r = package.activity_assessment([self.function()], "Esox lucius", self.facts(country="SE"))
+        self.assertEqual((r["status"], r["index"]), ("insufficient_data", None))
 
 
 if __name__ == "__main__":

@@ -65,6 +65,7 @@ def _function(species, dataset, item, frame_meta, result, policy):
         "confidence_interval": [coef["ci_low"], coef["ci_high"]],
         "ci_level": policy["ci_level"],
         "reference": reference,
+        "typical": frame_meta["typical"][factor],
         "conditional_on": species["adjustments"],
         "parameters": gaussian,
         "applicability": {
@@ -212,3 +213,77 @@ def activity_index(ratio):
     if isinstance(ratio, bool) or not math.isfinite(ratio) or ratio <= 0:
         raise ValueError("Positive finite rate ratio required")
     return max(ACTIVITY_INDEX_MIN, min(ACTIVITY_INDEX_MAX, 100.0 * ratio / (1.0 + ratio)))
+
+
+def _log_multiplier(function, value, coefficient):
+    z = (math.log(value) if function["shape"] == "log" else value) - function["reference"]
+    if function["shape"] == "gaussian":
+        z = z * z
+    return coefficient * z
+
+
+def typical_value(function, month):
+    typical = function["typical"]
+    return typical["by_month"].get(str(month), typical["value"])
+
+
+def activity_assessment(functions, scientific_name, facts):
+    """Bite activity index for one species from confirmed functions (ADR-0013).
+
+    r = mu / mu_typ is the product over applicable functions of the multiplier at the facts
+    divided by the multiplier at the typical value for the month. Unknown or out-of-domain
+    factors contribute no deviation and lower completeness; with no applicable function the
+    index is not computed. The interval adds per-function coefficient bounds (conservative).
+    Mirrors ``BiteIndexCalculator`` on the backend.
+    """
+    own = sorted(
+        (f for f in functions if f["scientific_name"] == scientific_name), key=lambda f: f["id"]
+    )
+    if not own:
+        return {
+            "status": "no_model",
+            "index": None,
+            "index_interval": None,
+            "rate_ratio": None,
+            "completeness": None,
+            "contributions": [],
+        }
+    log_r, low, high, contributions = 0.0, 0.0, 0.0, []
+    for f in own:
+        result = evaluate_function(f, facts)
+        entry = {
+            "function_id": f["id"],
+            "status": result["status"],
+            "rate_ratio": None,
+            "missing_fields": result["missing_fields"],
+            "out_of_domain_fields": result["out_of_domain_fields"],
+        }
+        if result["status"] == "applicable":
+            x = facts[f["factor"]["name"]]
+            typical = typical_value(f, facts["month"])
+            delta = _log_multiplier(f, x, 1.0) - _log_multiplier(f, typical, 1.0)
+            log_r += f["coefficient"] * delta
+            bounds = sorted(c * delta for c in f["confidence_interval"])
+            low += bounds[0]
+            high += bounds[1]
+            entry["rate_ratio"] = math.exp(f["coefficient"] * delta)
+        contributions.append(entry)
+    applicable = sum(c["status"] == "applicable" for c in contributions)
+    completeness = applicable / len(own)
+    if not applicable:
+        return {
+            "status": "insufficient_data",
+            "index": None,
+            "index_interval": None,
+            "rate_ratio": None,
+            "completeness": completeness,
+            "contributions": contributions,
+        }
+    return {
+        "status": "computed",
+        "index": activity_index(math.exp(log_r)),
+        "index_interval": [activity_index(math.exp(low)), activity_index(math.exp(high))],
+        "rate_ratio": math.exp(log_r),
+        "completeness": completeness,
+        "contributions": contributions,
+    }

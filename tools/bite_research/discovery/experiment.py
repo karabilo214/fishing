@@ -147,6 +147,7 @@ def run(spec, policy, store_path: Path, repo: Path, observations=None, manifest=
                         "effort_unit": frame.effort_unit,
                         "waterbodies": len({o.waterbody_key for o in used}),
                     },
+                    "typical": typical_conditions(frame, needed),
                 }
                 for family in spec["families"]:
                     item = evaluation.evaluate(
@@ -232,6 +233,27 @@ def summarize(species_results, full_results=()):
         "confirmed": sum(len(s["confirmed_candidates"]) for s in species_results),
         "active_rules": 0,
     }
+
+
+def typical_conditions(frame, features):
+    """Typical factor values behind mu_typ (ADR-0013): medians over the evidence sessions,
+    overall and per calendar month. Categorical features have no typical value here."""
+    months = np.array([int(d[5:7]) if d else 0 for d in frame.order])
+    out = {}
+    for name in features:
+        if FEATURES[name].kind == "categorical":
+            continue
+        values = frame.values[name].astype(float)
+        out[name] = {
+            "value": float(np.median(values)),
+            "by_month": {
+                str(m): float(np.median(values[months == m]))
+                for m in sorted(set(months.tolist()))
+                if m
+            },
+            "basis": "median_of_evidence_sessions",
+        }
+    return out
 
 
 def run_full(block, observations, study_groups, policy, rng):
