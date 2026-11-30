@@ -1,3 +1,6 @@
+import 'package:fishtactix/app/shell/main_shell.dart';
+import 'package:fishtactix/app/shell/more_screen.dart';
+import 'package:fishtactix/app/shell/section_placeholder.dart';
 import 'package:fishtactix/app/splash_screen.dart';
 import 'package:fishtactix/core/session/session_controller.dart';
 import 'package:fishtactix/core/session/session_state.dart';
@@ -10,6 +13,7 @@ import 'package:fishtactix/features/auth/presentation/verify_email_screen.dart';
 import 'package:fishtactix/features/auth/presentation/welcome_screen.dart';
 import 'package:fishtactix/features/home/presentation/home_screen.dart';
 import 'package:fishtactix/features/profile/presentation/profile_screen.dart';
+import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,7 +28,25 @@ abstract final class AppRoutes {
   static const verifyEmail = '/verify-email';
   static const guestData = '/guest-data';
   static const home = '/';
+  static const map = '/map';
+  static const fishing = '/fishing';
+  static const tackle = '/tackle';
+  static const more = '/more';
   static const profile = '/profile';
+  static const hallOfFame = '/hall-of-fame';
+  static const gallery = '/gallery';
+
+  /// The app itself: the navigation tabs and the screens opened from them.
+  static const Set<String> app = {
+    home,
+    map,
+    fishing,
+    tackle,
+    more,
+    profile,
+    hallOfFame,
+    gallery,
+  };
 
   /// Sign-in screens (reachable without an account).
   static const Set<String> signedOut = {
@@ -37,8 +59,7 @@ abstract final class AppRoutes {
 
   /// Where a guest may go: the app itself and the sign-in screens.
   static const Set<String> guest = {
-    home,
-    profile,
+    ...app,
     login,
     register,
     forgotPassword,
@@ -106,10 +127,52 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.guestData,
         builder: (_, _) => const GuestDataScreen(),
       ),
-      GoRoute(path: AppRoutes.home, builder: (_, _) => const HomeScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => MainShell(navigationShell: shell),
+        branches: [
+          _branch(AppRoutes.home, (_) => const HomeScreen()),
+          _branch(
+            AppRoutes.map,
+            (context) => SectionPlaceholder(
+              title: AppLocalizations.of(context).navMap,
+              icon: Icons.map_outlined,
+            ),
+          ),
+          _branch(
+            AppRoutes.fishing,
+            (context) => SectionPlaceholder(
+              title: AppLocalizations.of(context).navFishing,
+              icon: Icons.phishing_outlined,
+            ),
+          ),
+          _branch(
+            AppRoutes.tackle,
+            (context) => SectionPlaceholder(
+              title: AppLocalizations.of(context).navTackle,
+              icon: Icons.inventory_2_outlined,
+            ),
+          ),
+          _branch(AppRoutes.more, (_) => const MoreScreen()),
+        ],
+      ),
+      // Opened from "More" above the navigation bar; back returns to the tab.
       GoRoute(
         path: AppRoutes.profile,
         builder: (_, _) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.hallOfFame,
+        builder: (context, _) => SectionPlaceholder(
+          title: AppLocalizations.of(context).hallOfFameTitle,
+          icon: Icons.emoji_events_outlined,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.gallery,
+        builder: (context, _) => SectionPlaceholder(
+          title: AppLocalizations.of(context).galleryTitle,
+          icon: Icons.photo_library_outlined,
+        ),
       ),
     ],
   );
@@ -117,3 +180,8 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   return router;
 });
+
+StatefulShellBranch _branch(String path, WidgetBuilder screen) =>
+    StatefulShellBranch(
+      routes: [GoRoute(path: path, builder: (context, _) => screen(context))],
+    );

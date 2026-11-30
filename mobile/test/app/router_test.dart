@@ -36,6 +36,9 @@ void main() {
     expect(redirectFor(session, AppRoutes.profile), isNull);
     expect(redirectFor(session, AppRoutes.login), isNull);
     expect(redirectFor(session, AppRoutes.register), isNull);
+    for (final section in AppRoutes.app) {
+      expect(redirectFor(session, section), isNull, reason: section);
+    }
     expect(redirectFor(session, AppRoutes.welcome), AppRoutes.home);
     expect(redirectFor(session, AppRoutes.splash), AppRoutes.home);
     expect(redirectFor(session, AppRoutes.verifyEmail), AppRoutes.home);
@@ -63,5 +66,14 @@ void main() {
     expect(redirectFor(session, AppRoutes.verifyEmail), AppRoutes.home);
     expect(redirectFor(session, AppRoutes.splash), AppRoutes.home);
     expect(redirectFor(session, AppRoutes.profile), isNull);
+    for (final section in AppRoutes.app) {
+      expect(redirectFor(session, section), isNull, reason: section);
+    }
+  });
+
+  test('keeps the app sections behind sign-in or the guest choice', () {
+    for (final section in AppRoutes.app) {
+      expect(redirectFor(const SignedOut(), section), AppRoutes.welcome);
+    }
   });
 }

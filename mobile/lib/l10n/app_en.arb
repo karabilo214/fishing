@@ -5,6 +5,17 @@
     "description": "Application name (brand, not translated)."
   },
   "homePlaceholder": "Your fishing assistant is getting ready.",
+  "navHome": "Home",
+  "navMap": "Map",
+  "navFishing": "Fishing",
+  "navTackle": "Tackle box",
+  "navMore": "More",
+  "hallOfFameTitle": "Hall of Fame",
+  "galleryTitle": "Gallery",
+  "sectionComingSoon": "This section is coming in a future update.",
+  "@navTackle": {
+    "description": "Bottom navigation: the user's personal tackle (spec §6 \"Мой ящик\")."
+  },
   "welcomeTitle": "Your smart fishing assistant",
   "welcomeForecastTitle": "Bite forecast",
   "welcomeForecastBody": "Smart recommendations based on weather, moon phase and other factors",

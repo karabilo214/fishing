@@ -110,6 +110,50 @@ void main() {
     );
   });
 
+  testWidgets('a guest moves between the main sections', (tester) async {
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Start without an account'));
+    await tester.tap(find.text('Start without an account'));
+    await tester.pumpAndSettle();
+
+    final bar = find.byType(NavigationBar);
+    for (final label in ['Home', 'Map', 'Fishing', 'Tackle box', 'More']) {
+      expect(
+        find.descendant(of: bar, matching: find.text(label)),
+        findsOneWidget,
+      );
+    }
+
+    await tester.tap(find.descendant(of: bar, matching: find.text('Map')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('This section is coming in a future update.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.descendant(of: bar, matching: find.text('More')));
+    await tester.pumpAndSettle();
+    expect(find.text('Hall of Fame'), findsOneWidget);
+    expect(find.text('Gallery'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsNothing);
+
+    // Back returns to "More" with the bar.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Hall of Fame'), findsOneWidget);
+
+    await tester.tap(find.descendant(of: bar, matching: find.text('Home')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Your fishing assistant is getting ready.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('signing in with guest data asks whether to move it', (
     tester,
   ) async {
