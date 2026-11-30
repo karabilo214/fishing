@@ -168,7 +168,13 @@
       "url": "https://doi.org/10.1016/j.fishres.2025.107502",
       "licence": null,
       "role": "access_unverified",
-      "finding": "Balearic multi-species app and creel comparison; raw trip dataset and licence not located."
+      "finding": "Publisher abstract and results confirm 3672 complete app trips (575 blanks), 11075 hours and 72 species, compared with 360 incomplete creel surveys. Individual records and reuse licence remain unavailable; published totals are not imported sessions.",
+      "reported_creel_surveys": 360,
+      "reported_effort_hours": 11075,
+      "reported_species": 72,
+      "reported_trip_self_reports": 3672,
+      "reported_zero_catch_trips": 575,
+      "verified_summary_url": "https://www.sciencedirect.com/science/article/pii/S0165783625002395?dgcid=rss_sd_all"
     },
     {
       "id": "fangstjournalen",

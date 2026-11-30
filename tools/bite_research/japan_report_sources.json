@@ -1,7 +1,880 @@
 {
-  "version": "0.1.0",
-  "download_budget_bytes": 350000000,
   "assets": [
+    {
+      "bytes": 58213,
+      "path": "ayu-2021-01/page-0001.html",
+      "sha256": "06f244ba617dcfa7e94e78fb103cfd0963877970b38ef0461100f44a562a35ae",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2021&choko_ms=01"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2021-02/page-0001.html",
+      "sha256": "6c71fc90adbf4b3f4a5fc250343a3e8a70eee396690bf410378100ad75c0e1b6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2021&choko_ms=02"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2021-03/page-0001.html",
+      "sha256": "87c04bab4f5cef242c9151ae9f2ac2c5c7337c1c4a32c5cfb3439658c08a566e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2021&choko_ms=03"
+    },
+    {
+      "bytes": 75444,
+      "path": "ayu-2021-04/page-0001.html",
+      "sha256": "2f3e9189f3352c91211096c8b34873617226b3aa46a694a5d119472e57e7523b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2021&choko_ms=04"
+    },
+    {
+      "bytes": 62976,
+      "path": "ayu-2021-05/page-0001.html",
+      "sha256": "1e026e777c18b040eaf4617bca9b14cac4b97d5a5e04a74d14d907539643c7b5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2021&choko_ms=05"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2022-01/page-0001.html",
+      "sha256": "5602d423b4fe496414c1b981d4e75bc33e89b7226c99f3198cc27e4dcde04d43",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=01"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2022-02/page-0001.html",
+      "sha256": "0d2ac2d59da8da554a14dbef4307b5fa43b4ecf7195dc2978ec0fa9981cf4e09",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=02"
+    },
+    {
+      "bytes": 70569,
+      "path": "ayu-2022-03/page-0001.html",
+      "sha256": "ca73bba75612bae19f19bfb06c367b04ae17f37d0c8f187ecd423be82e107104",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=03"
+    },
+    {
+      "bytes": 68425,
+      "path": "ayu-2022-04/page-0001.html",
+      "sha256": "f9d63928b73519b282bbb5141b92947d9bc00e2f3f47314a5384f385ff300ac5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=04"
+    },
+    {
+      "bytes": 76369,
+      "path": "ayu-2022-05/page-0001.html",
+      "sha256": "a9b3e6cce517947f9f2a702571ce338b7ce299d287f9ad4b9958b56508910e47",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=05"
+    },
+    {
+      "bytes": 118453,
+      "path": "ayu-2022-06/page-0001.html",
+      "sha256": "3d2761d114956c32bd5f832bea5a5fd312f5dad2eefbed600200d74fe6ca5205",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=06"
+    },
+    {
+      "bytes": 121837,
+      "path": "ayu-2022-06/page-0002.html",
+      "sha256": "718cbfdbe70d1622803641579fa887c46fbdcd6403e7b30469c5a2dc5e0a2c5f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=06&page=2"
+    },
+    {
+      "bytes": 115681,
+      "path": "ayu-2022-06/page-0003.html",
+      "sha256": "17dca1be6e48583e646e41c22b9938ba108c8efd8ab20d5a3fac48c9ffa655a7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=06&page=3"
+    },
+    {
+      "bytes": 124347,
+      "path": "ayu-2022-06/page-0004.html",
+      "sha256": "a3e7f5868e2162f745da8f2b0c7454327c2d3490dedc0dc73686cf8caa28906d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=06&page=4"
+    },
+    {
+      "bytes": 127574,
+      "path": "ayu-2022-06/page-0005.html",
+      "sha256": "acc228a1b97b3cd083a7e72c9e723896b53fd0ee025b67615807770ee87f2fb5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=06&page=5"
+    },
+    {
+      "bytes": 69978,
+      "path": "ayu-2022-06/page-0006.html",
+      "sha256": "8896e88caaeb29e1f527e19a6f2c493d200920a559c2573afc9975bf78cc2e57",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=06&page=6"
+    },
+    {
+      "bytes": 118437,
+      "path": "ayu-2022-07/page-0001.html",
+      "sha256": "96979b8b95b2b6d656e73495ba63c9bd1119d924cb88d5b785f0c8b3a4ae1912",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=07"
+    },
+    {
+      "bytes": 119941,
+      "path": "ayu-2022-07/page-0002.html",
+      "sha256": "fe79b64c2d0651bf6ad8de2e6cb2fa7a89a687fe971166e87eade3ac194bb08f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=07&page=2"
+    },
+    {
+      "bytes": 117972,
+      "path": "ayu-2022-07/page-0003.html",
+      "sha256": "5496ba4d4a137208b19d3b7026abed1b95e17f42df7c1a1dc7f18f6fe25bc5eb",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=07&page=3"
+    },
+    {
+      "bytes": 118313,
+      "path": "ayu-2022-07/page-0004.html",
+      "sha256": "d50cca7ce3370bf6b867dd710c4c9b068d2a1f4f6ba5b8bd09a455d2fbe043f7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=07&page=4"
+    },
+    {
+      "bytes": 117863,
+      "path": "ayu-2022-07/page-0005.html",
+      "sha256": "079f610ac8e23a47ee6e60cb866b567725f6f6b900cde278c767a0d108503925",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=07&page=5"
+    },
+    {
+      "bytes": 116934,
+      "path": "ayu-2022-07/page-0006.html",
+      "sha256": "acf5da978c184e48001ed54e7b76a6da5b0f74aac238a76449adc9910e794b7d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=07&page=6"
+    },
+    {
+      "bytes": 117044,
+      "path": "ayu-2022-07/page-0007.html",
+      "sha256": "8a50b2d17536dfbab2078fbf8e8e3018f82448b643432c674b1395f76b6cc752",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=07&page=7"
+    },
+    {
+      "bytes": 120717,
+      "path": "ayu-2022-08/page-0001.html",
+      "sha256": "58d5162473262bbd8aa2958bcd54945958abbe002d8b32c63234366b283d2270",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=08"
+    },
+    {
+      "bytes": 119427,
+      "path": "ayu-2022-08/page-0002.html",
+      "sha256": "29e6609f6a5136a0a7868261ecda8f34053226e44b18c10668268a880f152302",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=08&page=2"
+    },
+    {
+      "bytes": 115532,
+      "path": "ayu-2022-08/page-0003.html",
+      "sha256": "c0e721e7b5753ff0f6424d20fe89f5235926faacab120cea14d64a08d14644ef",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=08&page=3"
+    },
+    {
+      "bytes": 121737,
+      "path": "ayu-2022-08/page-0004.html",
+      "sha256": "79840ddac8a3b8539b9b745d7c4e7342a52c4470d4bb7d6bca4b8584dcd38789",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=08&page=4"
+    },
+    {
+      "bytes": 123187,
+      "path": "ayu-2022-08/page-0005.html",
+      "sha256": "c69a5d5e0a17feac1bd11cec6ce331e60d2e8eb3a1743bb28cf7a6cbcab95144",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=08&page=5"
+    },
+    {
+      "bytes": 124294,
+      "path": "ayu-2022-08/page-0006.html",
+      "sha256": "1f72d1dff9758a9635b005a28b547214cd0fd809adc81443f185aa14452427e4",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=08&page=6"
+    },
+    {
+      "bytes": 114161,
+      "path": "ayu-2022-09/page-0001.html",
+      "sha256": "fb10c08c565963f30ba499d19e67bebd12c141a5d32720a56e37b2320a1e03be",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=09"
+    },
+    {
+      "bytes": 117763,
+      "path": "ayu-2022-09/page-0002.html",
+      "sha256": "1a07a253531d5e7e4ce21f540382fc410db81dd9aed9e22f9b9b67effc05a797",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=09&page=2"
+    },
+    {
+      "bytes": 118106,
+      "path": "ayu-2022-09/page-0003.html",
+      "sha256": "92caf2e0b591cbb219bb9199b66d6781202e90bf124444272efbadf142033439",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=09&page=3"
+    },
+    {
+      "bytes": 117006,
+      "path": "ayu-2022-09/page-0004.html",
+      "sha256": "79be215525e87045b8ae7cd1212546e26d8a8f2bdf64730d7dfe5220eaac8e74",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=09&page=4"
+    },
+    {
+      "bytes": 99321,
+      "path": "ayu-2022-09/page-0005.html",
+      "sha256": "d95823dec5d294730515ee44f6a8448d4c9c7b37bd4529ca551bc92efd4f10a6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=09&page=5"
+    },
+    {
+      "bytes": 124452,
+      "path": "ayu-2022-10/page-0001.html",
+      "sha256": "bd119f29125b288f109925e022cc274a4c00a38ee9d44825277ec58ca0e6d6ce",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=10"
+    },
+    {
+      "bytes": 64728,
+      "path": "ayu-2022-10/page-0002.html",
+      "sha256": "38b45e0946b38e6dc339facacf5091dd1b234973050799cb09871ecb0c689492",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2022-11/page-0001.html",
+      "sha256": "d558b1c4cea89df146bcc5c83b5bb0736c9125542af85f99fecfa6ed402dbdc0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=11"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2022-12/page-0001.html",
+      "sha256": "fc0c975cec56a80b5e92b68e2c96b5210d3710b8f12a2099119dff3137ca0410",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2022&choko_ms=12"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2023-01/page-0001.html",
+      "sha256": "d0479fdb48c3736fb3bdcfa7a5ae32d12c84f7a84d0c5b788c806a0d2cec2384",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=01"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2023-02/page-0001.html",
+      "sha256": "483e7de8a3c4005ddd77b2d7af1b39facc2039159cff2ea3481c89fbde375838",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=02"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2023-03/page-0001.html",
+      "sha256": "8e323af28c395e8e9b53da9b083987ad9246b0cf1d02b26a0e21282b557b91e4",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=03"
+    },
+    {
+      "bytes": 64440,
+      "path": "ayu-2023-04/page-0001.html",
+      "sha256": "b6b3ee1c9ec3e22a9c14644bc012d203a48eff267ef23a99af83e99ca315e714",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=04"
+    },
+    {
+      "bytes": 64643,
+      "path": "ayu-2023-05/page-0001.html",
+      "sha256": "60cd57a7b4985ebb88a9eea2670799af0c5c4fc8298d69f1bea1424cb88a9482",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=05"
+    },
+    {
+      "bytes": 135282,
+      "path": "ayu-2023-06/page-0001.html",
+      "sha256": "b4a54bcdd2623acd93314498e824bb9564b46f3aa9b169b19df9dfda0c5ed15e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=06"
+    },
+    {
+      "bytes": 129376,
+      "path": "ayu-2023-06/page-0002.html",
+      "sha256": "f88dae80b53709278221b78efdd73ef5e21d715a7dd272fbeb96da484713056f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=06&page=2"
+    },
+    {
+      "bytes": 142080,
+      "path": "ayu-2023-06/page-0003.html",
+      "sha256": "cc9d1ca81d3914cdaba4924b27e6f8d3f349774adadab4e37036f631e0df9b7f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=06&page=3"
+    },
+    {
+      "bytes": 129083,
+      "path": "ayu-2023-06/page-0004.html",
+      "sha256": "2759f8959431932944ddbce950a206f88a84b1e63dd87de8c45d06128468a041",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=06&page=4"
+    },
+    {
+      "bytes": 121492,
+      "path": "ayu-2023-06/page-0005.html",
+      "sha256": "89a441b8dd81ec383780be24bfc09dbfab5e1d3aadb291e986e875291a075fa1",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=06&page=5"
+    },
+    {
+      "bytes": 70914,
+      "path": "ayu-2023-06/page-0006.html",
+      "sha256": "e584a2c38c2f68b37e0c288e4b947222fdf4f2e00e1d0ba717f434c02992d021",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=06&page=6"
+    },
+    {
+      "bytes": 121838,
+      "path": "ayu-2023-07/page-0001.html",
+      "sha256": "82744c184d8ca13f10707a5fbe155a2c9ea18bba416235babe6a0be03e23aff3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07"
+    },
+    {
+      "bytes": 124664,
+      "path": "ayu-2023-07/page-0002.html",
+      "sha256": "bee3dde4c208293e765c9413c90dadef2d890171c76c440cd32d0157ff549c9a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07&page=2"
+    },
+    {
+      "bytes": 128066,
+      "path": "ayu-2023-07/page-0003.html",
+      "sha256": "bf221c2768be93b53dd5e4c67b27763c5d6591638ff0dc4da94cec22f2abe716",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07&page=3"
+    },
+    {
+      "bytes": 126459,
+      "path": "ayu-2023-07/page-0004.html",
+      "sha256": "ccab9f664b021c99b7702e38d967b921a50f9c68acd413dbc1aa65bc2d06cde5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07&page=4"
+    },
+    {
+      "bytes": 121851,
+      "path": "ayu-2023-07/page-0005.html",
+      "sha256": "0340b7b0e7cf76056243b8a0c53a3adb899fe22cf2e0f1bbe64413056b231426",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07&page=5"
+    },
+    {
+      "bytes": 120174,
+      "path": "ayu-2023-07/page-0006.html",
+      "sha256": "6fa8ff0a203dc62e3a261c51bd6be303e0ccbcbec4a42e86be9581b5828e2f6d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07&page=6"
+    },
+    {
+      "bytes": 129342,
+      "path": "ayu-2023-07/page-0007.html",
+      "sha256": "60a8cb3d46b1d9d824608293ac15a3c9e17a55b9545045bd6a91e3804ca74475",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07&page=7"
+    },
+    {
+      "bytes": 134426,
+      "path": "ayu-2023-07/page-0008.html",
+      "sha256": "9bd55a85647b76bac18ba2c7a4eb75f8e17a0ecc841776b6d70c5492cbbacc57",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07&page=8"
+    },
+    {
+      "bytes": 117906,
+      "path": "ayu-2023-07/page-0009.html",
+      "sha256": "62e84a5f1398b6a19c249a29970c2ed8078d463d8821947b326e36c8874d4a16",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07&page=9"
+    },
+    {
+      "bytes": 130154,
+      "path": "ayu-2023-07/page-0010.html",
+      "sha256": "1190b6cc9eda55bff1b45e6756bd22b29d4a427307d6a43ec047158ee387b99a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07&page=10"
+    },
+    {
+      "bytes": 95226,
+      "path": "ayu-2023-07/page-0011.html",
+      "sha256": "78b9e9c19ab87d48b2903480fc40e41e7af562c28c297dbeee6330aff4b8db11",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=07&page=11"
+    },
+    {
+      "bytes": 122703,
+      "path": "ayu-2023-08/page-0001.html",
+      "sha256": "c04c242895fe3f0070b6852f18146e2fa6a52060001ffea49ac6e256143f8eb4",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08"
+    },
+    {
+      "bytes": 127863,
+      "path": "ayu-2023-08/page-0002.html",
+      "sha256": "fbd620f56f689b68f62ef54036474f029f82ffed64c6cdc9bc5597bff539a647",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08&page=2"
+    },
+    {
+      "bytes": 123285,
+      "path": "ayu-2023-08/page-0003.html",
+      "sha256": "2e3d9656f4e4c38c663dd05ae64149aecc5c1fbdc7273939ad88adae791f1cf0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08&page=3"
+    },
+    {
+      "bytes": 117304,
+      "path": "ayu-2023-08/page-0004.html",
+      "sha256": "e0f5f87594b6e2c5fd4a89f4a2287561af071bc139c19850f3152a6b45085285",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08&page=4"
+    },
+    {
+      "bytes": 128814,
+      "path": "ayu-2023-08/page-0005.html",
+      "sha256": "a4998865df28e5daea8d8efa24f14c372521f2df877b4129c8a9648704d4b66a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08&page=5"
+    },
+    {
+      "bytes": 126892,
+      "path": "ayu-2023-08/page-0006.html",
+      "sha256": "2d113eaec195af8bf9048bcbccb9efc22d66a6b1f44f2ec6b1d29b286d59e343",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08&page=6"
+    },
+    {
+      "bytes": 127453,
+      "path": "ayu-2023-08/page-0007.html",
+      "sha256": "acc62f1936c963c3ac06edc7b5d635d78bf0563110e431e8b6e578e9918d559e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08&page=7"
+    },
+    {
+      "bytes": 138049,
+      "path": "ayu-2023-08/page-0008.html",
+      "sha256": "fa34e41e295fd20248894dc3b6a47fda64c812f35b2fb6973f5df5ed3cf7aed0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08&page=8"
+    },
+    {
+      "bytes": 128325,
+      "path": "ayu-2023-08/page-0009.html",
+      "sha256": "c42deed1808d1e804afc42269afe2fea3b65406caf9e807a3ac5b8abb7ecbab0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08&page=9"
+    },
+    {
+      "bytes": 129069,
+      "path": "ayu-2023-08/page-0010.html",
+      "sha256": "5b83e345c19e6dfa78b5743eaefdd17c4b369db1b8e3391e12547ccc8d351b20",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08&page=10"
+    },
+    {
+      "bytes": 82416,
+      "path": "ayu-2023-08/page-0011.html",
+      "sha256": "fea1a667bc68bb631a1ff29063e64c2ac748abeb55ef9028a66186679767a544",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=08&page=11"
+    },
+    {
+      "bytes": 123098,
+      "path": "ayu-2023-09/page-0001.html",
+      "sha256": "ae5df14c75b1f7947cfae6c6966edfb171dffb3ac80a070a9b494454d1e0101d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=09"
+    },
+    {
+      "bytes": 127219,
+      "path": "ayu-2023-09/page-0002.html",
+      "sha256": "2cef4778a737665cf20ed8c5a1b5ce2d064a282f2e877e7b17a2bddd8b8a7f4f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=09&page=2"
+    },
+    {
+      "bytes": 127091,
+      "path": "ayu-2023-09/page-0003.html",
+      "sha256": "ba9c37330631667a97aee599cf90e059bbf1a2eb388e9bc28a0231cb0e0904a0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=09&page=3"
+    },
+    {
+      "bytes": 118627,
+      "path": "ayu-2023-09/page-0004.html",
+      "sha256": "5e9675992026b06d2800a5a89274461c2e89ebbdf6a6a340c0d2655626f22e4f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=09&page=4"
+    },
+    {
+      "bytes": 119044,
+      "path": "ayu-2023-09/page-0005.html",
+      "sha256": "f0cf1c328f9d861c87b622f7eca3c99229ac73530cf96c04ddebf9fe8a178f16",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=09&page=5"
+    },
+    {
+      "bytes": 139128,
+      "path": "ayu-2023-09/page-0006.html",
+      "sha256": "3347232dca88975875d1183cae5da92af4fb5cafd06054943fd25039d8bf3f74",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=09&page=6"
+    },
+    {
+      "bytes": 72302,
+      "path": "ayu-2023-09/page-0007.html",
+      "sha256": "448ee4951f89541e6923925cfd9dd78a207329a194394866534d2d85d5893e72",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=09&page=7"
+    },
+    {
+      "bytes": 101949,
+      "path": "ayu-2023-10/page-0001.html",
+      "sha256": "2e22ff942ee001322d9997089351b3a2a7b0605c3f4babf25a353d906720fe4d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=10"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2023-11/page-0001.html",
+      "sha256": "551aaa107c1b7cf8b0e01dabc7d265a5768eadc0174e11ce672fd4c0928cff4b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=11"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2023-12/page-0001.html",
+      "sha256": "a06cf883b4c3d77cbae0c39bd66fd0a13d85680f48ba0eb6f7f30a86fe62034a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2023&choko_ms=12"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2024-01/page-0001.html",
+      "sha256": "1f82b053e3d2d03668be39f9415987a99db081f4fc25c0d11bf0515be5221766",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=01"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2024-02/page-0001.html",
+      "sha256": "a79e396bc80cac94cd42f221e965fa78bfa338b798c0aebbb7618efbeace3d8a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=02"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2024-03/page-0001.html",
+      "sha256": "6526b9d1a3d1f5ff11acb9885904bd668953059b74ab5c4654b5ea90310054cb",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=03"
+    },
+    {
+      "bytes": 64269,
+      "path": "ayu-2024-04/page-0001.html",
+      "sha256": "f053c3c3fc2e30f32a3dd3671e01de50e2ac5e97c0d6cbfa79f5974c06acdaef",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=04"
+    },
+    {
+      "bytes": 65089,
+      "path": "ayu-2024-05/page-0001.html",
+      "sha256": "4210928d8ad7e8b538f734969885aa15e9bd7b1c178c91446b36113b2cdff8db",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=05"
+    },
+    {
+      "bytes": 124003,
+      "path": "ayu-2024-06/page-0001.html",
+      "sha256": "de485a8f90ab71eb0064e535bb214850fc4ad74a3c20b6c31b270444b0c684d5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=06"
+    },
+    {
+      "bytes": 123145,
+      "path": "ayu-2024-06/page-0002.html",
+      "sha256": "af240ac47f23f4426a034d45fcf1f0aa3e7f31fc48f8dc73e897605f5d3c189a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=06&page=2"
+    },
+    {
+      "bytes": 139363,
+      "path": "ayu-2024-06/page-0003.html",
+      "sha256": "5ce95c55f2e88cc3d61ec765919f32f6b00f5e45d5f796eb5c56cd68b2dd0619",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=06&page=3"
+    },
+    {
+      "bytes": 124539,
+      "path": "ayu-2024-06/page-0004.html",
+      "sha256": "ebed863baccb885020c049cc03c89b103eda9dc418794e57182166efc4da1cea",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=06&page=4"
+    },
+    {
+      "bytes": 130410,
+      "path": "ayu-2024-06/page-0005.html",
+      "sha256": "ebaccb345abd5e234d2ed3bb029df559950935979286e04716a1bba3f7158504",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=06&page=5"
+    },
+    {
+      "bytes": 127833,
+      "path": "ayu-2024-06/page-0006.html",
+      "sha256": "65ab612f54a85a710aca5913f04024c01d428560f568032c65a00b4cbae219e5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=06&page=6"
+    },
+    {
+      "bytes": 82739,
+      "path": "ayu-2024-06/page-0007.html",
+      "sha256": "cc85018a2042c5749f90cab85c6e0f8833b5df4f07d1154f364ba8f718cf8c1e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=06&page=7"
+    },
+    {
+      "bytes": 125937,
+      "path": "ayu-2024-07/page-0001.html",
+      "sha256": "be8243dcab5447c99d74d2f84d07343785bc124ee07e7e93f380ee1d7510749e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07"
+    },
+    {
+      "bytes": 135589,
+      "path": "ayu-2024-07/page-0002.html",
+      "sha256": "88d1ed3847727c23b01ec79976a558d7086afe2d129651514dcef401d855cb68",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07&page=2"
+    },
+    {
+      "bytes": 125372,
+      "path": "ayu-2024-07/page-0003.html",
+      "sha256": "c21bafb9dd010d433fb79e82d1f3a9cb9ef98a0ae7508248716ecc559f0c2592",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07&page=3"
+    },
+    {
+      "bytes": 125629,
+      "path": "ayu-2024-07/page-0004.html",
+      "sha256": "43ff431974f5cee679e5dc2580ece48dc15885a0a43c336d07644bd99db84ed0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07&page=4"
+    },
+    {
+      "bytes": 128323,
+      "path": "ayu-2024-07/page-0005.html",
+      "sha256": "ebc9e6e2bcf08d1447e77f7289486afa7d07a6b8ca020b2762ce686a4e4bff5d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07&page=5"
+    },
+    {
+      "bytes": 131037,
+      "path": "ayu-2024-07/page-0006.html",
+      "sha256": "940b9e437d51d2446857011a4559eb8d038a55046dd6671d42728d3db2117aa8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07&page=6"
+    },
+    {
+      "bytes": 127621,
+      "path": "ayu-2024-07/page-0007.html",
+      "sha256": "6e8e82e1413a28f4ef9768aa96445777363a1fdb25bf19dc7e3a48965efbf589",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07&page=7"
+    },
+    {
+      "bytes": 126945,
+      "path": "ayu-2024-07/page-0008.html",
+      "sha256": "9db580c31e4ae072fb7e8db2f9e571c925a36dbc7530122111eec54339f19d7b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07&page=8"
+    },
+    {
+      "bytes": 128798,
+      "path": "ayu-2024-07/page-0009.html",
+      "sha256": "8fa829946f06b31efd01c8ce6152b5117847c61fc57577a7bebf5b1c634a5011",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07&page=9"
+    },
+    {
+      "bytes": 121699,
+      "path": "ayu-2024-07/page-0010.html",
+      "sha256": "6a25917617192ed990e204eb73ebf5258bdb95abde520b7a89a1fb8751856513",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07&page=10"
+    },
+    {
+      "bytes": 115558,
+      "path": "ayu-2024-07/page-0011.html",
+      "sha256": "32a655d71e3e749bedb6c8d4e7f50ba2c9104413fb10e246d5efd04455cd5772",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=07&page=11"
+    },
+    {
+      "bytes": 123262,
+      "path": "ayu-2024-08/page-0001.html",
+      "sha256": "24e4c4233baed9cf160d1d984ad6d78c5c7d30ce804d1a5212ca08b19e4cface",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=08"
+    },
+    {
+      "bytes": 132118,
+      "path": "ayu-2024-08/page-0002.html",
+      "sha256": "f395f7fb4d767b411d915a3efd7386d8880f2374bb11509b2bfccf608420fc87",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=08&page=2"
+    },
+    {
+      "bytes": 135448,
+      "path": "ayu-2024-08/page-0003.html",
+      "sha256": "2699c99e382c26bbe7c30c408769cb3efcbc59aa20039c4db49dac5d165432f6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=08&page=3"
+    },
+    {
+      "bytes": 125903,
+      "path": "ayu-2024-08/page-0004.html",
+      "sha256": "58af3954cc2775bda567b2b7424b07a12c75990affafcee534638e7a18cc42ae",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=08&page=4"
+    },
+    {
+      "bytes": 128840,
+      "path": "ayu-2024-08/page-0005.html",
+      "sha256": "b78c16dea33f6e7f93a9a12eee8f2b17bce19e95bcd512d86f27f489d4429492",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=08&page=5"
+    },
+    {
+      "bytes": 116077,
+      "path": "ayu-2024-08/page-0006.html",
+      "sha256": "976b19d114c2803357350865ef88a26237ab76d0e222a4905ba5025e9a5dd429",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=08&page=6"
+    },
+    {
+      "bytes": 138882,
+      "path": "ayu-2024-08/page-0007.html",
+      "sha256": "e6512842c626f336dc4da8966e2e427c414c22b566f9e038c053a07b532180c5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=08&page=7"
+    },
+    {
+      "bytes": 98599,
+      "path": "ayu-2024-08/page-0008.html",
+      "sha256": "aaa57394eb322913b8cfd70a15901571ba8ccd58a8fe7d1ce403792d195267d8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=08&page=8"
+    },
+    {
+      "bytes": 124793,
+      "path": "ayu-2024-09/page-0001.html",
+      "sha256": "a94d1c1c12d83d8baae21dd2faa423d551835b9cd7b43c2c75ba4a7444f27c34",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=09"
+    },
+    {
+      "bytes": 128089,
+      "path": "ayu-2024-09/page-0002.html",
+      "sha256": "e7abf59d551340334ccebb244725c643b4192f6ac7c9b225956619cc5457c2e2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=09&page=2"
+    },
+    {
+      "bytes": 121196,
+      "path": "ayu-2024-09/page-0003.html",
+      "sha256": "cd1e318c11305632e2da69776aa4066d4fc40f7e92d5d70b2b83b9338f3378eb",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=09&page=3"
+    },
+    {
+      "bytes": 128261,
+      "path": "ayu-2024-09/page-0004.html",
+      "sha256": "3d700f957914ffce9e1a14fad5c157ba96e6a16b2fa0a96fc0da2548376f936c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=09&page=4"
+    },
+    {
+      "bytes": 131856,
+      "path": "ayu-2024-09/page-0005.html",
+      "sha256": "b5ddab82ca759379b5393312fac8603897b26dcda0064360ab454ac36fdec5d9",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=09&page=5"
+    },
+    {
+      "bytes": 121975,
+      "path": "ayu-2024-09/page-0006.html",
+      "sha256": "2ce342f91b20cadb4ee3ce8251e1a3127b9696357f7d86ceebf064c5fbdcc485",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=09&page=6"
+    },
+    {
+      "bytes": 134814,
+      "path": "ayu-2024-09/page-0007.html",
+      "sha256": "ac5fc7ed86f6a64289debedaed40dca334b4bb47561d1f8c3b60ac0e4a1b274b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=09&page=7"
+    },
+    {
+      "bytes": 130782,
+      "path": "ayu-2024-09/page-0008.html",
+      "sha256": "8b8f52ca7b11b838d0d76e73f19c3c55e93a4e4b178c8dcf68d759c8381900d0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=09&page=8"
+    },
+    {
+      "bytes": 85346,
+      "path": "ayu-2024-09/page-0009.html",
+      "sha256": "30c80654c0c3f61c5131966712493b4133bab63304463f768dc4248ce34bb2b3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=09&page=9"
+    },
+    {
+      "bytes": 116623,
+      "path": "ayu-2024-10/page-0001.html",
+      "sha256": "9e4d13199079cc512c560b23d53e3189eea8d9ab6fe9a2cbd69835feae32c031",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=10"
+    },
+    {
+      "bytes": 89838,
+      "path": "ayu-2024-10/page-0002.html",
+      "sha256": "529935e492235872a1ce1c4974500c1c0e4fabace2dd4f69583b0b630513299d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 63150,
+      "path": "ayu-2024-11/page-0001.html",
+      "sha256": "69c629313a921697c4e170ec38e70948fb7ca4931def04bf0060d39f82779471",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=11"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2024-12/page-0001.html",
+      "sha256": "9410da84dab229e101aed3e76a3c4621ad0c849f68f51379afa112fa1e429adb",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2024&choko_ms=12"
+    },
     {
       "bytes": 58213,
       "path": "ayu-2025-01/page-0001.html",
@@ -225,6 +1098,125 @@
       "sha256": "e974809df9e4c4ea38d2077a17e2c40ec3d66bef22c75c3edf87f8bb9138f3b1",
       "source": "casting_staff_reports",
       "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=08&page=7"
+    },
+    {
+      "bytes": 131551,
+      "path": "ayu-2025-08/page-0008.html",
+      "sha256": "8d38a04d39f64de364467de4b4409d215332e2db4128a0bf107ebd7581b80bbc",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=08&page=8"
+    },
+    {
+      "bytes": 131100,
+      "path": "ayu-2025-08/page-0009.html",
+      "sha256": "2078a340f6928989f5704bd5fc26ec7c1f87429822eef98d1d594ac23d7e0281",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=08&page=9"
+    },
+    {
+      "bytes": 136374,
+      "path": "ayu-2025-08/page-0010.html",
+      "sha256": "57746302efaf68d92181dc1d251335540ff8d8f59df0c6bf659b22604a88e6f9",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=08&page=10"
+    },
+    {
+      "bytes": 63973,
+      "path": "ayu-2025-08/page-0011.html",
+      "sha256": "4119d8b5ce35bdb32141f7f5c0299e1782756f5e58ef7e7d4ff6b3f90c5ef25c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=08&page=11"
+    },
+    {
+      "bytes": 118493,
+      "path": "ayu-2025-09/page-0001.html",
+      "sha256": "f5598d98164055052555f9bf8351c0e415df3c752d97819ca2c0361513f6be9e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=09"
+    },
+    {
+      "bytes": 121727,
+      "path": "ayu-2025-09/page-0002.html",
+      "sha256": "ba929921de924b169c1921ccc34fac42c16736ecd4fa9429e4931d3a30a85f17",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=09&page=2"
+    },
+    {
+      "bytes": 117135,
+      "path": "ayu-2025-09/page-0003.html",
+      "sha256": "abcb198a2a45d8ebe8c6a176d6dc222a3ded4ff57d01f9197b324d20f4ffb992",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=09&page=3"
+    },
+    {
+      "bytes": 114572,
+      "path": "ayu-2025-09/page-0004.html",
+      "sha256": "51bb5ef5e52c251eed1be31e3969729e795b14b4dba15cf2a8614d785903ee97",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=09&page=4"
+    },
+    {
+      "bytes": 120814,
+      "path": "ayu-2025-09/page-0005.html",
+      "sha256": "0003f3ad88d7ece78bcbd3f6d22b3bebad7160fcca2cd8d0c17a629c49924b06",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=09&page=5"
+    },
+    {
+      "bytes": 138044,
+      "path": "ayu-2025-09/page-0006.html",
+      "sha256": "f89c5a10b77c4ec58230be015e8d75c9e9aecf620018d246c007a960ec00cf4c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=09&page=6"
+    },
+    {
+      "bytes": 120239,
+      "path": "ayu-2025-09/page-0007.html",
+      "sha256": "80a92bcb38835091d7dd660ab50fed03865c4cfb9fca96b8dc66756f216086ad",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=09&page=7"
+    },
+    {
+      "bytes": 90246,
+      "path": "ayu-2025-09/page-0008.html",
+      "sha256": "8bab5a5805db496748d57f2316f15d5b8d8cb25ef5ee606c1e77d146d87a6dcd",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=09&page=8"
+    },
+    {
+      "bytes": 129535,
+      "path": "ayu-2025-10/page-0001.html",
+      "sha256": "94785b17f2c7dfa80ec06e1f4573115babf32a328effe83340a30942124ec41b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=10"
+    },
+    {
+      "bytes": 121701,
+      "path": "ayu-2025-10/page-0002.html",
+      "sha256": "629e5234dcaf36b4849b603ece8f2e682a049ef4a0a11d7fcda4eb042969c47d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 117286,
+      "path": "ayu-2025-10/page-0003.html",
+      "sha256": "106179348def168b82012a966bc293cb92cd9e3ff911f2053c9337de3abfaf44",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=10&page=3"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2025-11/page-0001.html",
+      "sha256": "7afc76f598e31d4e727c007c27478e21f3e23b36d771e6cd6cc348c8525bb6e6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=11"
+    },
+    {
+      "bytes": 58213,
+      "path": "ayu-2025-12/page-0001.html",
+      "sha256": "67362216cf66a3ea3e6353a990bc91cf500a88e4bdcf36fc96fdeb30ddf59b2e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2025&choko_ms=12"
     },
     {
       "bytes": 58213,
@@ -535,6 +1527,888 @@
       "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%A2%E3%83%A6&choko_ys=2026&choko_ms=11"
     },
     {
+      "bytes": 58212,
+      "path": "carp-2024-01/page-0001.html",
+      "sha256": "43ce1183475b8f657e0ed706d1f645656e62cb42f40ed80603cd6f047de5ef58",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2024&choko_ms=01"
+    },
+    {
+      "bytes": 106053,
+      "path": "carp-2024-02/page-0001.html",
+      "sha256": "4fb520a21d60ca6fa322c0e21397bae682b51851011c095a84c33103aef84584",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2024&choko_ms=02"
+    },
+    {
+      "bytes": 109935,
+      "path": "carp-2024-03/page-0001.html",
+      "sha256": "c767d7df00c75f2c8e9f9884ca2af4b361ba89fda6255a6dd425bd0d295018db",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2024&choko_ms=03"
+    },
+    {
+      "bytes": 115742,
+      "path": "carp-2024-04/page-0001.html",
+      "sha256": "680641112b8bcfd56041e66a957aee913ccfdcf955f11e2e6a14304cfdcfc9b5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2024&choko_ms=04"
+    },
+    {
+      "bytes": 122497,
+      "path": "carp-2024-05/page-0001.html",
+      "sha256": "d800ffad1e1ce7c69bb5a6da2774fed4e2efb9fb92b1de2569090f65314585d7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2024&choko_ms=05"
+    },
+    {
+      "bytes": 68856,
+      "path": "carp-2024-05/page-0002.html",
+      "sha256": "5743bd73b2a5b3f3c54df3dd7b81d2b3567ce497565bdaa0f16480fc4e6f4b04",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B3%E3%82%A4&choko_ys=2024&choko_ms=05&page=2"
+    },
+    {
+      "bytes": 99546,
+      "path": "carp-2024-06/page-0001.html",
+      "sha256": "78eb2ab9fe6ced574a4f5c0b2bd776955bf9582c91a8f95c81f9b2a52eb798d2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2024&choko_ms=06"
+    },
+    {
+      "bytes": 110964,
+      "path": "carp-2025-01/page-0001.html",
+      "sha256": "4f25b4d07617d39e36eb25148f459d6ed880b5656cea1d8cebaf799cc320c1e1",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=01"
+    },
+    {
+      "bytes": 114308,
+      "path": "carp-2025-02/page-0001.html",
+      "sha256": "b654c8b71404899c0ec59ad680281e9af55b482688c8b0dbb55d9d06f27a73c9",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=02"
+    },
+    {
+      "bytes": 99120,
+      "path": "carp-2025-02/page-0002.html",
+      "sha256": "0ececa591c23ef3667d56909088816836a16ac75dcda9c142af5dffa48720cd3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=02&page=2"
+    },
+    {
+      "bytes": 118496,
+      "path": "carp-2025-03/page-0001.html",
+      "sha256": "5106c615f53612fb8ae89b1a2721abe46faac4cd5a42af315c85aa1244117314",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=03"
+    },
+    {
+      "bytes": 111275,
+      "path": "carp-2025-04/page-0001.html",
+      "sha256": "7e7212f519b77d05308acfdfc4b91c3a2adedfaa3dc40549186ecb51cf296ad8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=04"
+    },
+    {
+      "bytes": 87228,
+      "path": "carp-2025-05/page-0001.html",
+      "sha256": "aaa5ff311cfb5458c0d761c98337e85e5d149e876ddc442ad6e5f8448e8f0d46",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=05"
+    },
+    {
+      "bytes": 71481,
+      "path": "carp-2025-06/page-0001.html",
+      "sha256": "5031d8c257639a37fd17189e7bbcb56b18353131b419bc22c16821a2b20d86cd",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=06"
+    },
+    {
+      "bytes": 78150,
+      "path": "carp-2025-07/page-0001.html",
+      "sha256": "5275aa507fb4de15eeea6ce23a8ea5d64f68a4cdbe6e6c759a7a9752d6e59fa3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=07"
+    },
+    {
+      "bytes": 93868,
+      "path": "carp-2025-08/page-0001.html",
+      "sha256": "c635f3b7ec9ba5d44ea687ef91f5ac082de248385c9aa9e97b9ade4c83bbf2dc",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=08"
+    },
+    {
+      "bytes": 83280,
+      "path": "carp-2025-09/page-0001.html",
+      "sha256": "1ab2e8f9017268156b01449d98095d21fff9bf68139f04182a6a74f012594474",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=09"
+    },
+    {
+      "bytes": 86211,
+      "path": "carp-2025-10/page-0001.html",
+      "sha256": "6be85c57b1dc91df7d0d27fe89ff5d0d908c9db8107d8c82c8fdca9d4505f3ba",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=10"
+    },
+    {
+      "bytes": 93593,
+      "path": "carp-2025-11/page-0001.html",
+      "sha256": "a40931fb501d4295ebaee6a9e65d01e09b2ba9de5bcb64d816fbaba514629bde",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=11"
+    },
+    {
+      "bytes": 95158,
+      "path": "carp-2025-12/page-0001.html",
+      "sha256": "23d65186ec96e85287eadc6ba02a5c63a09e5cfbc5900dc36d1ab843795ea19b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2025&choko_ms=12"
+    },
+    {
+      "bytes": 98769,
+      "path": "carp-2026-01/page-0001.html",
+      "sha256": "1f882e927b7d777b451d193133cc91aa45609ec7d471be35314300511919f406",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=01"
+    },
+    {
+      "bytes": 81412,
+      "path": "carp-2026-02/page-0001.html",
+      "sha256": "a1e48853329b5d520764e106473f2d89cfd0bd823f4747ea449554c54576f3f7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=02"
+    },
+    {
+      "bytes": 96705,
+      "path": "carp-2026-03/page-0001.html",
+      "sha256": "5516f818e4dab034e8afb9614b853955e8b06bc1db9b4fa67ed7258e36524b2c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=03"
+    },
+    {
+      "bytes": 118538,
+      "path": "carp-2026-04/page-0001.html",
+      "sha256": "0962c0707ae4efb0dc9efb495ac67f42488652d8a5c042e855dc4bf049819a78",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=04"
+    },
+    {
+      "bytes": 73291,
+      "path": "carp-2026-05/page-0001.html",
+      "sha256": "8a930639e725d0ea7908ceee0518151a12bdfbb7d7af4558f4b2633e3949471b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=05"
+    },
+    {
+      "bytes": 71273,
+      "path": "carp-2026-06/page-0001.html",
+      "sha256": "ca6a7e782acf50596bc56dff24b48c1a70f6c79000c237f23732b3a9f23747cb",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=06"
+    },
+    {
+      "bytes": 76832,
+      "path": "carp-2026-07/page-0001.html",
+      "sha256": "96bd911a002bcb9f2e0c09e43dc8ffb4670461a3075fd9fef4680d6ee202c4f3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=07"
+    },
+    {
+      "bytes": 69369,
+      "path": "carp-2026-08/page-0001.html",
+      "sha256": "8218d8732382fced1a9bd602ef4d5c733ae688ca9672a01d1d966a0567137a46",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=08"
+    },
+    {
+      "bytes": 71033,
+      "path": "carp-2026-09/page-0001.html",
+      "sha256": "cab79169da39e6f3de4ab6497a001b58295e036712597af8d5eaae0dd08e67aa",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=09"
+    },
+    {
+      "bytes": 78767,
+      "path": "carp-2026-10/page-0001.html",
+      "sha256": "448e6b96b3543ac61eeb59d1603296d9fe37c68c41a40ef82ac94926103bf311",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=10"
+    },
+    {
+      "bytes": 86138,
+      "path": "carp-2026-11/page-0001.html",
+      "sha256": "9d5bff7a29c0beb90ef40e46db70b4e2de84f2a1fcf9698680b2bce50ab73b0c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B3%E3%82%A4&choko_ys=2026&choko_ms=11"
+    },
+    {
+      "bytes": 111504,
+      "path": "herabuna-2021-01/page-0001.html",
+      "sha256": "92e0dd8297731d09729ded4a659fd0e50b655e4c01ded61c40eca460fd45cfef",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=01"
+    },
+    {
+      "bytes": 90341,
+      "path": "herabuna-2021-01/page-0002.html",
+      "sha256": "0655c4da2e65df104124713885a5dbaccbe72c4364c7dea1cf4d72d8786be9d0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=01&page=2"
+    },
+    {
+      "bytes": 110965,
+      "path": "herabuna-2021-02/page-0001.html",
+      "sha256": "5d1002491bc555c43fadb4f84a95343377b5c34d0b82d543664dfdc4fef5c39d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=02"
+    },
+    {
+      "bytes": 68617,
+      "path": "herabuna-2021-02/page-0002.html",
+      "sha256": "ddc3c529dd4d07cfd17f6e35c9dc9d5ef207fef07c036d2d2e888ed9e892c66a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=02&page=2"
+    },
+    {
+      "bytes": 111911,
+      "path": "herabuna-2021-03/page-0001.html",
+      "sha256": "db738c503d64d865eed5b5fa8856c02bb881cc25681d4e9794fdd99f51a3b8ac",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=03"
+    },
+    {
+      "bytes": 114532,
+      "path": "herabuna-2021-03/page-0002.html",
+      "sha256": "68322c35b85d35e752e51718f6dfd4d8a2bd19149cad6b59e21f47aacac10253",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=03&page=2"
+    },
+    {
+      "bytes": 73010,
+      "path": "herabuna-2021-03/page-0003.html",
+      "sha256": "7cb5d6977e4ba29f8e782e07444f86b7fb738f1944e5fb1832530208b9d33aaf",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=03&page=3"
+    },
+    {
+      "bytes": 112250,
+      "path": "herabuna-2021-04/page-0001.html",
+      "sha256": "81f65740ab950e87a0dd589232e53471093a1c0b7620804f7dcb070792b77fdf",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=04"
+    },
+    {
+      "bytes": 116955,
+      "path": "herabuna-2021-04/page-0002.html",
+      "sha256": "400d3d0dd040ab841a0113656aebc657d400ffa97c386b7c952735b90f3de081",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=04&page=2"
+    },
+    {
+      "bytes": 120868,
+      "path": "herabuna-2021-04/page-0003.html",
+      "sha256": "f626b8bfab71d3ea9517db28abab1f7e07b3fb44077d2304de2f031e508d0da3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=04&page=3"
+    },
+    {
+      "bytes": 109642,
+      "path": "herabuna-2021-04/page-0004.html",
+      "sha256": "940cf5e722a72a20950d3604023045223a729385dc600bdbfb4b3f1d41c34669",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=04&page=4"
+    },
+    {
+      "bytes": 110122,
+      "path": "herabuna-2021-05/page-0001.html",
+      "sha256": "50f5be0139ace1a3e9960631635e421964ce58f785de0228450ba3c4eecfbef0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2021&choko_ms=05"
+    },
+    {
+      "bytes": 104938,
+      "path": "herabuna-2022-01/page-0001.html",
+      "sha256": "b8b4a1adb359767cbcb0bb8f929b885fe44a269ff2bb8a129cde2b5258ba67df",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=01"
+    },
+    {
+      "bytes": 105697,
+      "path": "herabuna-2022-02/page-0001.html",
+      "sha256": "0329de046890f9b5f45950353e5996b1bc78f0792bf39b28d3548e1622452a5d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=02"
+    },
+    {
+      "bytes": 127601,
+      "path": "herabuna-2022-03/page-0001.html",
+      "sha256": "78135e5438734570690ac122fcd7320751f5430d6a6281619e314e7e3659e8ee",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=03"
+    },
+    {
+      "bytes": 83251,
+      "path": "herabuna-2022-03/page-0002.html",
+      "sha256": "be0ba8288e9b277a33beedda1ac44d6b783a03916d76ecf45475c54f50e92aea",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=03&page=2"
+    },
+    {
+      "bytes": 128171,
+      "path": "herabuna-2022-04/page-0001.html",
+      "sha256": "16d8a6effe02a5c4e4b9a17ddf62da69038027668c690c83d976d25258001ff7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=04"
+    },
+    {
+      "bytes": 77021,
+      "path": "herabuna-2022-04/page-0002.html",
+      "sha256": "9b0203646e30d2d3c5fb0c273808eb0f831f13d70f93f7cbbd57cd86bb5f2fe6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=04&page=2"
+    },
+    {
+      "bytes": 116578,
+      "path": "herabuna-2022-05/page-0001.html",
+      "sha256": "7aaae35b4147a942380a836209ce620dcfea49b413734553d35e4477b8c4cba9",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=05"
+    },
+    {
+      "bytes": 130000,
+      "path": "herabuna-2022-05/page-0002.html",
+      "sha256": "ae93c5b77cb572c1261c4ebcce70f93c5ac49a46a0b7d9d8cbf61136af521ad7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=05&page=2"
+    },
+    {
+      "bytes": 86864,
+      "path": "herabuna-2022-05/page-0003.html",
+      "sha256": "8aebb35cf8f9975bad6380c949d0ea8b0848d2798fb26d6e7a10e84a9f85e229",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=05&page=3"
+    },
+    {
+      "bytes": 115921,
+      "path": "herabuna-2022-06/page-0001.html",
+      "sha256": "a059e07b265f44fe07ed48e76fe1d2cf8c7f435da1b2737dcee08171bb75eea0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=06"
+    },
+    {
+      "bytes": 117280,
+      "path": "herabuna-2022-06/page-0002.html",
+      "sha256": "a29c7bd6112a1353b67177d02a721fbba053be7ba103b05880e2d3cae12fc441",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=06&page=2"
+    },
+    {
+      "bytes": 63880,
+      "path": "herabuna-2022-06/page-0003.html",
+      "sha256": "bc339a74f051f722a77bfdffdc5abf4a25568b69e738f59e0b246d199e1336fc",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=06&page=3"
+    },
+    {
+      "bytes": 123745,
+      "path": "herabuna-2022-07/page-0001.html",
+      "sha256": "0e631971a35a49b43ae23912d583ee3b95dd68c3bd7419f8f78ad83b74b1495e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=07"
+    },
+    {
+      "bytes": 127380,
+      "path": "herabuna-2022-07/page-0002.html",
+      "sha256": "6c040d5bc25e98445e86a81c550ab2802ae712cf0e6328a2e7e406e1aee0db84",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=07&page=2"
+    },
+    {
+      "bytes": 111728,
+      "path": "herabuna-2022-07/page-0003.html",
+      "sha256": "1a27e9503fe9a5894f093d129a34ac5ad1a00ddec421b052e2434e3c8ef364ee",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=07&page=3"
+    },
+    {
+      "bytes": 119604,
+      "path": "herabuna-2022-08/page-0001.html",
+      "sha256": "8535a0ab54ed124a6bd0b66739a7a43ac40794aa421f0936af4020e219e50529",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=08"
+    },
+    {
+      "bytes": 124273,
+      "path": "herabuna-2022-08/page-0002.html",
+      "sha256": "80cc90d783c8f6c870edb704cc067b72035458a4423eef6ce0f44b0e798e2a62",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=08&page=2"
+    },
+    {
+      "bytes": 64894,
+      "path": "herabuna-2022-08/page-0003.html",
+      "sha256": "ea4203161ce7df02ea1e6dfad1fe51df780e9e46fa4604c72a34c880aad9acb2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=08&page=3"
+    },
+    {
+      "bytes": 122522,
+      "path": "herabuna-2022-09/page-0001.html",
+      "sha256": "67b4c2f2bbf984d488f3608482ace813ad1e9cadd75aa97093ca7244bfe4dbb4",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=09"
+    },
+    {
+      "bytes": 107111,
+      "path": "herabuna-2022-09/page-0002.html",
+      "sha256": "3e371e48a8265a474f646136a96ef721f486297eb175133168d92aa50bb6bdcd",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=09&page=2"
+    },
+    {
+      "bytes": 114902,
+      "path": "herabuna-2022-10/page-0001.html",
+      "sha256": "dbb3a14a1413e47e27d39333ae7bb2564e275db8b967d645cfc77e72678428b3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=10"
+    },
+    {
+      "bytes": 75999,
+      "path": "herabuna-2022-10/page-0002.html",
+      "sha256": "e9e089898ff696ea88ea2fcbb0c327e52ca83ebfeaeb7f89cf4c3abc26b24b03",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 118733,
+      "path": "herabuna-2022-11/page-0001.html",
+      "sha256": "b77f33b4b32110c15a2308892a3a8a9b4c4973e5d532cf94689e71203c2871d9",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=11"
+    },
+    {
+      "bytes": 68940,
+      "path": "herabuna-2022-11/page-0002.html",
+      "sha256": "03c4fbca5f61c54ea6967a4de61f7dd81d11900a2c6c112fb785cc19ad2280d1",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=11&page=2"
+    },
+    {
+      "bytes": 118239,
+      "path": "herabuna-2022-12/page-0001.html",
+      "sha256": "8fd3ecae6d90687bfc98788c06000ee49e240eeeb42da004411f59db47723969",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=12"
+    },
+    {
+      "bytes": 64014,
+      "path": "herabuna-2022-12/page-0002.html",
+      "sha256": "c85e6d857ce1f4cf416c98d4068a3bde9a0d9b238e62dedaa672939618e8bd30",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2022&choko_ms=12&page=2"
+    },
+    {
+      "bytes": 118060,
+      "path": "herabuna-2023-01/page-0001.html",
+      "sha256": "eac3c90631a598f6ea05bcb6702f9b36311a1db3ca207f68233adba29fb9a355",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=01"
+    },
+    {
+      "bytes": 115132,
+      "path": "herabuna-2023-02/page-0001.html",
+      "sha256": "75a3392ab69694da4e5c587bf58c0f9d56369099e1c84a98bbfc9cec8aa34c75",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=02"
+    },
+    {
+      "bytes": 88877,
+      "path": "herabuna-2023-02/page-0002.html",
+      "sha256": "38cd1f9cfdd0cca0fcb96ddd4598aafde9dadf9fbbb17e912fd0831b315ce398",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=02&page=2"
+    },
+    {
+      "bytes": 126224,
+      "path": "herabuna-2023-03/page-0001.html",
+      "sha256": "0449c924d035b78f5612c5d5aac8b364667875c6d54de34787613e9ea11d122f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=03"
+    },
+    {
+      "bytes": 105739,
+      "path": "herabuna-2023-03/page-0002.html",
+      "sha256": "314eab35a421a2d5a9674fe3e3fc88b7b2576d88b1831d312be9173194495036",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=03&page=2"
+    },
+    {
+      "bytes": 125565,
+      "path": "herabuna-2023-04/page-0001.html",
+      "sha256": "ba8278720ed4326c9c21a41cc052366909812e39567a887a79dc599f44c602a6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=04"
+    },
+    {
+      "bytes": 124298,
+      "path": "herabuna-2023-04/page-0002.html",
+      "sha256": "853ce6d7615da536de6f953feaad17a08b05b0cfdb5372fa930fff1346c37f80",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=04&page=2"
+    },
+    {
+      "bytes": 65776,
+      "path": "herabuna-2023-04/page-0003.html",
+      "sha256": "146bef9b08363a9711cd6773ad32c362371cb08238ecb473525f235c848ae5d3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=04&page=3"
+    },
+    {
+      "bytes": 118069,
+      "path": "herabuna-2023-05/page-0001.html",
+      "sha256": "eaccffc2728c6ffcb34ece536f7cd90b3ada4402ce7de9ea9f936e4a0721e8d4",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=05"
+    },
+    {
+      "bytes": 92347,
+      "path": "herabuna-2023-05/page-0002.html",
+      "sha256": "bbbd6ed0be5c07943d54d82287e9c6826c1c0366c213dadf7aedc3be83cca117",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=05&page=2"
+    },
+    {
+      "bytes": 129091,
+      "path": "herabuna-2023-06/page-0001.html",
+      "sha256": "2c2ac770b23b376cb5537df90e60be7711560d5efdeaae90a5bb00f92dafd9d2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=06"
+    },
+    {
+      "bytes": 123657,
+      "path": "herabuna-2023-06/page-0002.html",
+      "sha256": "909823865cccf335840ac69b0741d8b04afd3c80fda68a1befdee373bb752393",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=06&page=2"
+    },
+    {
+      "bytes": 82806,
+      "path": "herabuna-2023-06/page-0003.html",
+      "sha256": "6b730687d1721555273132c628da6dd77e9a061ee12a54c241fa4eda0d52448c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=06&page=3"
+    },
+    {
+      "bytes": 127256,
+      "path": "herabuna-2023-07/page-0001.html",
+      "sha256": "b58e1726f36054b70feb16acc99969c504a9f286dddd0b3a25162e802bd91dd9",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=07"
+    },
+    {
+      "bytes": 120843,
+      "path": "herabuna-2023-07/page-0002.html",
+      "sha256": "aadfa93947b8047e5becd8aaab719fc4828edde4f5eeea28d5d7c386b16f93c7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=07&page=2"
+    },
+    {
+      "bytes": 128231,
+      "path": "herabuna-2023-08/page-0001.html",
+      "sha256": "73286f8d3900ca8430c6392ea35e5910c61eb325b7b1065a3c6434659f989ed4",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=08"
+    },
+    {
+      "bytes": 98890,
+      "path": "herabuna-2023-08/page-0002.html",
+      "sha256": "9087c98136cb5572a437142c259d1101a1dec44c64f2de2de2eaaad66976f452",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=08&page=2"
+    },
+    {
+      "bytes": 135989,
+      "path": "herabuna-2023-09/page-0001.html",
+      "sha256": "72041bb8ccd55cc1042191730b941150bfd0d8687598ca54daad47ce43aa6463",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=09"
+    },
+    {
+      "bytes": 75926,
+      "path": "herabuna-2023-09/page-0002.html",
+      "sha256": "09ac38e69f6f75cbd5249c519a9ad75608c11c2c6b0e0b64b2e0b42b4e23af3b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=09&page=2"
+    },
+    {
+      "bytes": 121813,
+      "path": "herabuna-2023-10/page-0001.html",
+      "sha256": "078149ad0011146444c06f8033b9a07823ff578b870a0a284a14f8f5f3dc101e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=10"
+    },
+    {
+      "bytes": 118910,
+      "path": "herabuna-2023-10/page-0002.html",
+      "sha256": "dff5f6e6e8f98f4113ad92ec61528b1bb0bea5495e711e3194420a8de903f678",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 142102,
+      "path": "herabuna-2023-11/page-0001.html",
+      "sha256": "17461e30b93965495940ca68bf2623e033f15e888738f901ce41428f15d3fa91",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=11"
+    },
+    {
+      "bytes": 122482,
+      "path": "herabuna-2023-11/page-0002.html",
+      "sha256": "5c7bc63c99673dc8d9cbb4615920d1ebbab1e3f72e9ff20da072556590baf910",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=11&page=2"
+    },
+    {
+      "bytes": 142275,
+      "path": "herabuna-2023-12/page-0001.html",
+      "sha256": "b328921d2c78a131338bbd4e145eba352592c524f24e80288dec558ead3bbbc0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=12"
+    },
+    {
+      "bytes": 74171,
+      "path": "herabuna-2023-12/page-0002.html",
+      "sha256": "7d22f3f402b7db1521934386d6fe82c081490a2e8d7e2e2a5086de1c78408fc0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2023&choko_ms=12&page=2"
+    },
+    {
+      "bytes": 129169,
+      "path": "herabuna-2024-01/page-0001.html",
+      "sha256": "feb47db3343c7f98b9e974b8b93c197b84c9c142e01204b84fab7ae13dd259ec",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=01"
+    },
+    {
+      "bytes": 92068,
+      "path": "herabuna-2024-01/page-0002.html",
+      "sha256": "0d0c54c8c449eec52a1eefa3ea0c1aa1092f83a1682538422e9fb5212dc5e8ad",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=01&page=2"
+    },
+    {
+      "bytes": 140425,
+      "path": "herabuna-2024-02/page-0001.html",
+      "sha256": "d07351d8c74530509b234f164fbce1aba74e72a85fc4236d2396d3c27ce381d6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=02"
+    },
+    {
+      "bytes": 75792,
+      "path": "herabuna-2024-02/page-0002.html",
+      "sha256": "91acb9e9adf59f1b581cc78e85293951f1c116e70c9a096383ba919324215b64",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=02&page=2"
+    },
+    {
+      "bytes": 136044,
+      "path": "herabuna-2024-03/page-0001.html",
+      "sha256": "cb201bbde82029c7ff7606d64d685b6e3c7e3b9956895e44d8b338c8d9bcf364",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=03"
+    },
+    {
+      "bytes": 100525,
+      "path": "herabuna-2024-03/page-0002.html",
+      "sha256": "efd6df3e40b7431b547ec0a5d4d9e0c67142cd40a62666dc380c4e2206d4157f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=03&page=2"
+    },
+    {
+      "bytes": 136400,
+      "path": "herabuna-2024-04/page-0001.html",
+      "sha256": "772bf43063e16223e39402ddb436ed467ada0ed5ed11f63381b406574714cfcf",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=04"
+    },
+    {
+      "bytes": 135599,
+      "path": "herabuna-2024-04/page-0002.html",
+      "sha256": "8befa2dece936d5f2e65599d461b6ec42581dd73853cdefc1d371a2ffba1a806",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=04&page=2"
+    },
+    {
+      "bytes": 136032,
+      "path": "herabuna-2024-05/page-0001.html",
+      "sha256": "9e9eea7b709ee0255b1f36d5f67a0d203ccb975d1a10776727734d80ac3459e0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=05"
+    },
+    {
+      "bytes": 130004,
+      "path": "herabuna-2024-05/page-0002.html",
+      "sha256": "8aec12d7e130e1e0369261d2a86cf0c92ba68f411f3b8495d0fc828b7b10900c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=05&page=2"
+    },
+    {
+      "bytes": 92291,
+      "path": "herabuna-2024-05/page-0003.html",
+      "sha256": "c2d83124a4e317be2039c6c22188d230ab820e0d479421400e6154e9011faf49",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=05&page=3"
+    },
+    {
+      "bytes": 131212,
+      "path": "herabuna-2024-06/page-0001.html",
+      "sha256": "bf53d6707d927fc78dbdab95e0aa05df4b478b41791fac6fd7a732bc1e3055ac",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=06"
+    },
+    {
+      "bytes": 126048,
+      "path": "herabuna-2024-06/page-0002.html",
+      "sha256": "acedc1c5ce53dc3062314959a2aefc06723cd78d96f95fbe68b6f572e6eb25c9",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=06&page=2"
+    },
+    {
+      "bytes": 125873,
+      "path": "herabuna-2024-06/page-0003.html",
+      "sha256": "0191e66f0e0c61b5580b5e171be466ef8a8c6475f707a17335f765fb1b844060",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=06&page=3"
+    },
+    {
+      "bytes": 122635,
+      "path": "herabuna-2024-06/page-0004.html",
+      "sha256": "00442096b1d9df41583cd480a69bd391f79de135a137682270f88891a91c4467",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=06&page=4"
+    },
+    {
+      "bytes": 134189,
+      "path": "herabuna-2024-07/page-0001.html",
+      "sha256": "58af3964136d7ad944d234406ff68acbc68a2e5b6354268b13275cb82c5ff83d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=07"
+    },
+    {
+      "bytes": 121375,
+      "path": "herabuna-2024-07/page-0002.html",
+      "sha256": "860b9f25bf902d4766b7c70379fedcee18a51803ff71eb25cfe8335808fb944c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=07&page=2"
+    },
+    {
+      "bytes": 130447,
+      "path": "herabuna-2024-08/page-0001.html",
+      "sha256": "cd25bfeac00562e28a080498eb1b6f2dae232ca3ae0f02947c5cde0295d9a97f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=08"
+    },
+    {
+      "bytes": 96407,
+      "path": "herabuna-2024-08/page-0002.html",
+      "sha256": "614eb52f6d62cc8231bd1b71ecf326313836c8bca16db84c3f3277fa28934349",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=08&page=2"
+    },
+    {
+      "bytes": 128537,
+      "path": "herabuna-2024-09/page-0001.html",
+      "sha256": "46fa1781dbf1f60fb434bf77ccc28807966354d5e7feed2b0ac6bbca27212007",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=09"
+    },
+    {
+      "bytes": 109019,
+      "path": "herabuna-2024-09/page-0002.html",
+      "sha256": "9c1b767bb62c63808515e77851525a94cb329630adabe9bb293f2fd539bac928",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=09&page=2"
+    },
+    {
+      "bytes": 133917,
+      "path": "herabuna-2024-10/page-0001.html",
+      "sha256": "48baacfec4aaf99356f6e1ae557bdeb3d7dd18a831a73b6e924c029106487473",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=10"
+    },
+    {
+      "bytes": 124847,
+      "path": "herabuna-2024-10/page-0002.html",
+      "sha256": "e2c8d71558750d33131e291aa83aacabd598b2d7e9933c123020421ad22dab48",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 118596,
+      "path": "herabuna-2024-10/page-0003.html",
+      "sha256": "00da3ab97d8740ab4767b93cc22c6f08a3ade0f81d387e6122a36366df141a98",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=10&page=3"
+    },
+    {
+      "bytes": 126858,
+      "path": "herabuna-2024-11/page-0001.html",
+      "sha256": "a06a2f6ccd85fb332830d988a8a77d48f6064cb62c6cb9a80279c91e574201d7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=11"
+    },
+    {
+      "bytes": 125991,
+      "path": "herabuna-2024-11/page-0002.html",
+      "sha256": "0d48bc1a5f3856073576bca11236989e177dc12b228f2218420dba0371852d68",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=11&page=2"
+    },
+    {
+      "bytes": 134193,
+      "path": "herabuna-2024-11/page-0003.html",
+      "sha256": "366db6a61124530ddb7af25c1bee07ee4e6c7598c4fbaa15ccb41ff9de0b7758",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=11&page=3"
+    },
+    {
+      "bytes": 129653,
+      "path": "herabuna-2024-11/page-0004.html",
+      "sha256": "1dad8cfa420ce6776a3a3026298df2b7a437b50291ff4ba172d6f290f343fe49",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=11&page=4"
+    },
+    {
+      "bytes": 137942,
+      "path": "herabuna-2024-11/page-0005.html",
+      "sha256": "b8bcd8befeaa403a64b6e842a798873a0744176463bad917e4fada3a7d597d9c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=11&page=5"
+    },
+    {
+      "bytes": 135082,
+      "path": "herabuna-2024-12/page-0001.html",
+      "sha256": "8432d5b639b035fe97d86ce24557a29b62fc333a7f0c40a5da9395af0d293c0f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=12"
+    },
+    {
+      "bytes": 138051,
+      "path": "herabuna-2024-12/page-0002.html",
+      "sha256": "508c01d970d1e5e5440005ad7ac84865e50a524a7b4217179bc60ba22ff0886c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=12&page=2"
+    },
+    {
+      "bytes": 100073,
+      "path": "herabuna-2024-12/page-0003.html",
+      "sha256": "64cdf4bc4e4cc70bcd9afcd9403b68c61159f44bcd389be616c400d58456abf8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2024&choko_ms=12&page=3"
+    },
+    {
       "bytes": 122991,
       "path": "herabuna-2025-01/page-0001.html",
       "sha256": "69b7c1a22be90fd26443e4f4d3c17c0d0c28ac51c753f21b3f8ec23af38f1f3c",
@@ -666,6 +2540,111 @@
       "sha256": "091e24ea78da1ccf9355f8b517c153a067b50c1671d57d9d57587df080159523",
       "source": "casting_staff_reports",
       "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=07&page=2"
+    },
+    {
+      "bytes": 150064,
+      "path": "herabuna-2025-08/page-0001.html",
+      "sha256": "733cbd07c5d27c1e76a1e832885a94a70e460254a20991d8b633c9972609adc5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=08"
+    },
+    {
+      "bytes": 115158,
+      "path": "herabuna-2025-08/page-0002.html",
+      "sha256": "f0a10d8f160daf1df9076b58e0e036cddc28e103662c9422ddfd2c46074f681c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=08&page=2"
+    },
+    {
+      "bytes": 143020,
+      "path": "herabuna-2025-09/page-0001.html",
+      "sha256": "15ec09aa83061dc7ae4c986d24279d20dff1db9b42254a3fbd895dcbbc56b22b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=09"
+    },
+    {
+      "bytes": 136568,
+      "path": "herabuna-2025-09/page-0002.html",
+      "sha256": "d5b7271bdd5e5aab6918bd2f0d259b2eeeb26f4b060e17e34f3b2a7a133f26a6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=09&page=2"
+    },
+    {
+      "bytes": 104231,
+      "path": "herabuna-2025-09/page-0003.html",
+      "sha256": "3022d4300b15f4a3e35c8dd943bacd7b5e9562c5d22e4a8c9e860d459ea51ff7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=09&page=3"
+    },
+    {
+      "bytes": 130863,
+      "path": "herabuna-2025-10/page-0001.html",
+      "sha256": "eaa907e6dbfabd27012d839dc800d8e9c67cbff347d8df6a11ab26e1936a939c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=10"
+    },
+    {
+      "bytes": 125618,
+      "path": "herabuna-2025-10/page-0002.html",
+      "sha256": "d5db57fd5e7283de1fcf4db51386d85bbbbc65621991c7950411ce1c82fe7e66",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 114299,
+      "path": "herabuna-2025-10/page-0003.html",
+      "sha256": "d29670fba019afbe3d15c40c9e2e8a2642bd82d89963b19bc926ab4f83e3d076",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=10&page=3"
+    },
+    {
+      "bytes": 135345,
+      "path": "herabuna-2025-11/page-0001.html",
+      "sha256": "52b2c73b2f88500552ca26dcc500d0daaf9cfa134dad5c5e1ad21c164efb4c33",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=11"
+    },
+    {
+      "bytes": 137032,
+      "path": "herabuna-2025-11/page-0002.html",
+      "sha256": "8731c6e481fa69f540c38c0f363fdf5bbaf7299abec84193899d0fef2189f8ef",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=11&page=2"
+    },
+    {
+      "bytes": 150956,
+      "path": "herabuna-2025-11/page-0003.html",
+      "sha256": "6214109ebdf036dfa7e661e26fa92683db125872ddb0e13bcb59813db7139996",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=11&page=3"
+    },
+    {
+      "bytes": 114914,
+      "path": "herabuna-2025-11/page-0004.html",
+      "sha256": "fdcb3ab47e1c204a6a54d2f58e94b698efbf75337c81954918ed73a088df513f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=11&page=4"
+    },
+    {
+      "bytes": 131697,
+      "path": "herabuna-2025-12/page-0001.html",
+      "sha256": "5c0ca6f36ec27d5ee8d66056f5142c63d01544084277da60a33d65480124d7d3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=12"
+    },
+    {
+      "bytes": 134488,
+      "path": "herabuna-2025-12/page-0002.html",
+      "sha256": "0e37f0590b107d66d6f746cebf11c35c9be60ed153b377c24d2d8b9610d0f2e0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=12&page=2"
+    },
+    {
+      "bytes": 67319,
+      "path": "herabuna-2025-12/page-0003.html",
+      "sha256": "23a0c3e49e97bb6991de346183620bd6d7193d1d1cbb25af8d6fd8ba2aa9e823",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2025&choko_ms=12&page=3"
     },
     {
       "bytes": 134435,
@@ -864,6 +2843,510 @@
       "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%98%E3%83%A9%E3%83%96%E3%83%8A&choko_ys=2026&choko_ms=11&page=2"
     },
     {
+      "bytes": 71349,
+      "path": "sillago-2024-01/page-0001.html",
+      "sha256": "f154879b423d4f7a7f04d4c68b6b9acc5beba28afc48a9371265e9df2b9ce062",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=01"
+    },
+    {
+      "bytes": 58237,
+      "path": "sillago-2024-02/page-0001.html",
+      "sha256": "fd7aad214bf3e4b16cf1ce6db3747afffb4ad3dbf74b722681e9f00dd5a6b935",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=02"
+    },
+    {
+      "bytes": 77036,
+      "path": "sillago-2024-03/page-0001.html",
+      "sha256": "fda53e1a7767fcc606d7e4ba7cbd7dfef3c87cc38a35e74e36638d71157d9eb2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=03"
+    },
+    {
+      "bytes": 118844,
+      "path": "sillago-2024-04/page-0001.html",
+      "sha256": "ee6ebe949fc92073ef192395e6d06f27ffd80eb6f07df28cd35e5a9094959c79",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=04"
+    },
+    {
+      "bytes": 123644,
+      "path": "sillago-2024-04/page-0002.html",
+      "sha256": "9cb1ee7e70b327edece678e276c4d180c406b17c7c9c94ac390cd0d575f3ec18",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=04&page=2"
+    },
+    {
+      "bytes": 80470,
+      "path": "sillago-2024-04/page-0003.html",
+      "sha256": "b310761548a602b2215db772a17ee179815db8b56d0876ecd09975d802b7b2fd",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=04&page=3"
+    },
+    {
+      "bytes": 126788,
+      "path": "sillago-2024-05/page-0001.html",
+      "sha256": "6470806638313f0ee4b827bddd16ddaf367c66b4d9d71a9688446b19c4837a11",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=05"
+    },
+    {
+      "bytes": 127773,
+      "path": "sillago-2024-05/page-0002.html",
+      "sha256": "6d3fa4f4066b4608164a6ba123865421bd6168f4bbde52cae3754d58380dfb03",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=05&page=2"
+    },
+    {
+      "bytes": 77702,
+      "path": "sillago-2024-05/page-0003.html",
+      "sha256": "9c4bd8916b29e780b57403b302f4d5e759e136ea1a1ac754f05e13f4eef7d29f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=05&page=3"
+    },
+    {
+      "bytes": 119523,
+      "path": "sillago-2024-06/page-0001.html",
+      "sha256": "f1b7e2fb6f088404eac5e07c506aade5cecb150fe2880ec92c7cbc4e378ae4dd",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=06"
+    },
+    {
+      "bytes": 118930,
+      "path": "sillago-2024-06/page-0002.html",
+      "sha256": "512687fff52cd65244d126d8c37d56fe6ea4829a4ba8bd383fbc8628d175e064",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=06&page=2"
+    },
+    {
+      "bytes": 128071,
+      "path": "sillago-2024-06/page-0003.html",
+      "sha256": "4a15491f61dbe3c328e7bb8a452536f51f9dd49ed8f9866a33d76cc8e4fe3576",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=06&page=3"
+    },
+    {
+      "bytes": 116254,
+      "path": "sillago-2024-06/page-0004.html",
+      "sha256": "bff18bf0e11f2ca713e321766a3898ebb0aaab0ca23d9aaf36073e706d24a2c8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2024&choko_ms=06&page=4"
+    },
+    {
+      "bytes": 71030,
+      "path": "sillago-2025-01/page-0001.html",
+      "sha256": "385aaf6156f1a743e2427849b8c998d397de2d94d70feb97e629bafbe9a33d01",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=01"
+    },
+    {
+      "bytes": 104500,
+      "path": "sillago-2025-02/page-0001.html",
+      "sha256": "49fc84f5b14e2d86a8023647813749df0c960c451957c0c80fa75b21e8eaaac2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=02"
+    },
+    {
+      "bytes": 58237,
+      "path": "sillago-2025-03/page-0001.html",
+      "sha256": "0c59d5f0f854629f060f04c15b0be27ec9d83d4641d116fb695d0f57973cfbe0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=03"
+    },
+    {
+      "bytes": 124728,
+      "path": "sillago-2025-04/page-0001.html",
+      "sha256": "0ad3ee94345b6b70e567d9d7090fba04708b7123bbdfd32e899d4187741276b6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=04"
+    },
+    {
+      "bytes": 75667,
+      "path": "sillago-2025-04/page-0002.html",
+      "sha256": "045195c2cd393f8da2222bff25202c7709d010b997540ebe9d020bccfeae1f86",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=04&page=2"
+    },
+    {
+      "bytes": 128366,
+      "path": "sillago-2025-05/page-0001.html",
+      "sha256": "c53835f0b941c53abb1526216b940061913b518d5c938de17501a12de90753f7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=05"
+    },
+    {
+      "bytes": 129105,
+      "path": "sillago-2025-05/page-0002.html",
+      "sha256": "f7d4965d32065bbde5991fe6553973dd6c38f919abacf442249011c090ccc33b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=05&page=2"
+    },
+    {
+      "bytes": 133738,
+      "path": "sillago-2025-05/page-0003.html",
+      "sha256": "0a7f125ba8b449a411acfbfa45ce3edb3d5570eba3f7181614041efe5608f2f4",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=05&page=3"
+    },
+    {
+      "bytes": 94334,
+      "path": "sillago-2025-05/page-0004.html",
+      "sha256": "66699e676ed567e07ddc7ed1ea8b18bff7ffbe7723424f1d3ee7a301adb0f841",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=05&page=4"
+    },
+    {
+      "bytes": 113377,
+      "path": "sillago-2025-06/page-0001.html",
+      "sha256": "bf470dd5c7588eabf751d087b26216fad659c02d9051057158cf114124b930f3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=06"
+    },
+    {
+      "bytes": 124128,
+      "path": "sillago-2025-06/page-0002.html",
+      "sha256": "9187573a6efb02b8efca8848a6a245d80be3ff0c7def7ec77f870630c1d48fc6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=06&page=2"
+    },
+    {
+      "bytes": 115003,
+      "path": "sillago-2025-06/page-0003.html",
+      "sha256": "72c3f81cb2c481721bba1bb3720874e643af5075fb60e338695dbfe4944e5eff",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=06&page=3"
+    },
+    {
+      "bytes": 91660,
+      "path": "sillago-2025-06/page-0004.html",
+      "sha256": "da5d9cf74f0eeb640353df838431784baf69307e6e530532490308b2488bec86",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=06&page=4"
+    },
+    {
+      "bytes": 132325,
+      "path": "sillago-2025-07/page-0001.html",
+      "sha256": "da1e6e64db4cd8c9dd9b24467ada883b1f5028bcc1fb19094f0e2c1ce0ed151e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=07"
+    },
+    {
+      "bytes": 134654,
+      "path": "sillago-2025-07/page-0002.html",
+      "sha256": "e60413af103bac9f0b6513c711ef189384bc9358bb5ce9d92a5b9bf8539fe3d7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=07&page=2"
+    },
+    {
+      "bytes": 124458,
+      "path": "sillago-2025-07/page-0003.html",
+      "sha256": "e000f60df29f81847d29212896722fd9f8f663eac597b595a65c71c43211438c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=07&page=3"
+    },
+    {
+      "bytes": 133755,
+      "path": "sillago-2025-07/page-0004.html",
+      "sha256": "6c4adc3a2f99b4f3a8d4aec451125886cb3325b6995282e8bf281a7b8e36927b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=07&page=4"
+    },
+    {
+      "bytes": 116052,
+      "path": "sillago-2025-07/page-0005.html",
+      "sha256": "b8f5060e0d8ee9470405cb528dfc551697cc012cfd0b8d96bcbed8f604ef3ee7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=07&page=5"
+    },
+    {
+      "bytes": 92318,
+      "path": "sillago-2025-07/page-0006.html",
+      "sha256": "5891c4a5272500404c1e0540aaf9b9bb12006f59e1a082b033ce0208aeae6f78",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=07&page=6"
+    },
+    {
+      "bytes": 124562,
+      "path": "sillago-2025-08/page-0001.html",
+      "sha256": "2cd26145c537643951184ffc92ff02177d1fa9e0e9d4e506ce2f93156cb5a177",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=08"
+    },
+    {
+      "bytes": 121236,
+      "path": "sillago-2025-08/page-0002.html",
+      "sha256": "9a7d1e57d1f20d8547572b4fccd901e8680fe79972411d2e5f101ff609554684",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=08&page=2"
+    },
+    {
+      "bytes": 126114,
+      "path": "sillago-2025-08/page-0003.html",
+      "sha256": "d2012e746279d1b3f1813f2e4e6a20fa7dc308a1b9671cc7958c28223caeabdb",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=08&page=3"
+    },
+    {
+      "bytes": 141751,
+      "path": "sillago-2025-08/page-0004.html",
+      "sha256": "b427b7fb66755c9781ab1d7d18befa7a45734b66d30193f2e418eb55a403f050",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=08&page=4"
+    },
+    {
+      "bytes": 117282,
+      "path": "sillago-2025-08/page-0005.html",
+      "sha256": "29d8539872cea7b7e1eec0b18f0b5583ecb7864ce9aef24d060fbc873bbb8864",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=08&page=5"
+    },
+    {
+      "bytes": 125238,
+      "path": "sillago-2025-09/page-0001.html",
+      "sha256": "26a7691172c009dc4f3a2bd1057ca2bde966fb55ca441908b1f9800f47a5ee1f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=09"
+    },
+    {
+      "bytes": 134570,
+      "path": "sillago-2025-09/page-0002.html",
+      "sha256": "4396a675cdcc2489aee761d74b2b231b1734a3dfeadc0af84418183dd56af1ee",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=09&page=2"
+    },
+    {
+      "bytes": 122116,
+      "path": "sillago-2025-09/page-0003.html",
+      "sha256": "297c02d87e9a4b0a3d352a3e0c5f7a5c9e760cac604f44399a377c288f78263f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=09&page=3"
+    },
+    {
+      "bytes": 62757,
+      "path": "sillago-2025-09/page-0004.html",
+      "sha256": "62b046b4ee85a958e891f5e9026d1b342f47b749d5b21b9ed5cf4f50f4b2e191",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=09&page=4"
+    },
+    {
+      "bytes": 124294,
+      "path": "sillago-2025-10/page-0001.html",
+      "sha256": "b5e8a444cacb7f5c01ffaf817d0132b0c3f53dea1ce73755126aa249d82363ac",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=10"
+    },
+    {
+      "bytes": 63055,
+      "path": "sillago-2025-10/page-0002.html",
+      "sha256": "774d5021092f689c5a0b2c0892e68f09bd7609970ad381013d0a861cd8fbccff",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 122752,
+      "path": "sillago-2025-11/page-0001.html",
+      "sha256": "10c1bfdfc248ffe39a8cb0c55fa351a72f9641c2986a8f459704a507a334644d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=11"
+    },
+    {
+      "bytes": 92293,
+      "path": "sillago-2025-12/page-0001.html",
+      "sha256": "2a07e303dfb18828d9bbc60120cec37ac2a24e763a1221ed71f875f2eef6dc54",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2025&choko_ms=12"
+    },
+    {
+      "bytes": 74418,
+      "path": "sillago-2026-01/page-0001.html",
+      "sha256": "7d255c4195720764d4538dbda2235a34b06b245b505beca34d40d61e9a10ad8a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=01"
+    },
+    {
+      "bytes": 120174,
+      "path": "sillago-2026-02/page-0001.html",
+      "sha256": "287c86cd12124be1e5026be26c9908f4183d63fb20c18c5d1dcc44a726076b54",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=02"
+    },
+    {
+      "bytes": 84955,
+      "path": "sillago-2026-03/page-0001.html",
+      "sha256": "7913956b8ab34d1edc7eca6c0a346c81d86cd3c23391bbaaf34717a1fe323ea2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=03"
+    },
+    {
+      "bytes": 129327,
+      "path": "sillago-2026-04/page-0001.html",
+      "sha256": "248ce7e9fb09d2c4e205410c5ac38c7cc3a15d8d91734bd62a61686ebb3b7d10",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=04"
+    },
+    {
+      "bytes": 80592,
+      "path": "sillago-2026-04/page-0002.html",
+      "sha256": "8a77483b8e14ea5b92809630d94972c26b2dc8b51a57ec66bdde8b726f246f35",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=04&page=2"
+    },
+    {
+      "bytes": 123394,
+      "path": "sillago-2026-05/page-0001.html",
+      "sha256": "b3d73596a463b7e798fe87ebe37f7af70d2f5f837de86fddb4666c87191ef2e2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=05"
+    },
+    {
+      "bytes": 128951,
+      "path": "sillago-2026-05/page-0002.html",
+      "sha256": "bb76fcbc372e3aa521e6e2169f119375175f30aada05f014af6b451195ec30d8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=05&page=2"
+    },
+    {
+      "bytes": 140810,
+      "path": "sillago-2026-05/page-0003.html",
+      "sha256": "31b53716459addbc60c93927193a370b8c08efb44e2a35199e853a0b440bff84",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=05&page=3"
+    },
+    {
+      "bytes": 124579,
+      "path": "sillago-2026-05/page-0004.html",
+      "sha256": "d4b7be72d6a86285fcf86ed9df164ed72af079ce0182ddcde54fef633de77ec2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=05&page=4"
+    },
+    {
+      "bytes": 84432,
+      "path": "sillago-2026-05/page-0005.html",
+      "sha256": "8b3aca6ca8fc9439c5b65559573a33f3ca694499e4a016dd9eab59cbc4b91dcb",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=05&page=5"
+    },
+    {
+      "bytes": 116712,
+      "path": "sillago-2026-06/page-0001.html",
+      "sha256": "483636407e4bfd56f72e9584980b2700b48c6164425fec17abce15fbc780e5e6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=06"
+    },
+    {
+      "bytes": 126972,
+      "path": "sillago-2026-06/page-0002.html",
+      "sha256": "66371237c4db078bc25c82c41b1048474efc44cd2d8b34db70bc8407773cd923",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=06&page=2"
+    },
+    {
+      "bytes": 131333,
+      "path": "sillago-2026-06/page-0003.html",
+      "sha256": "c818fbb30d5fb1095d233c998e067c090fce25a8b974ee6f28172ad8a97e3553",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=06&page=3"
+    },
+    {
+      "bytes": 80203,
+      "path": "sillago-2026-06/page-0004.html",
+      "sha256": "a069378836e7b55c8975838def752d4a0c6941b452b1181c93e33d089157dbd2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=06&page=4"
+    },
+    {
+      "bytes": 137562,
+      "path": "sillago-2026-07/page-0001.html",
+      "sha256": "792ec6bef50e19c4516bcf55346c11204c2a21fd4b9e1cfbfe1aff00123393d5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=07"
+    },
+    {
+      "bytes": 147218,
+      "path": "sillago-2026-07/page-0002.html",
+      "sha256": "b54b8c5974072e4baaf245bc71c1577b86a664025e769e6342af74d0ab1f4cce",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=07&page=2"
+    },
+    {
+      "bytes": 152396,
+      "path": "sillago-2026-07/page-0003.html",
+      "sha256": "cb3aa5a8a216d1127aab117d962e411e7af480055c05eae03f61f8a22b3a406c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=07&page=3"
+    },
+    {
+      "bytes": 131973,
+      "path": "sillago-2026-07/page-0004.html",
+      "sha256": "c563b05b9c35bd06508ccc0b0ec446cf6d3063a8a5907fc479ecb6aec7b95c19",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=07&page=4"
+    },
+    {
+      "bytes": 130532,
+      "path": "sillago-2026-07/page-0005.html",
+      "sha256": "2bfe98130cac580e460809229b594a01f0071580308744509ad1db174ecd0066",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=07&page=5"
+    },
+    {
+      "bytes": 99414,
+      "path": "sillago-2026-07/page-0006.html",
+      "sha256": "553c7b7b722f0f29a9b2b093ed9077cf6640bd8c7a4b2fbc26dc0f072e532912",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=07&page=6"
+    },
+    {
+      "bytes": 126478,
+      "path": "sillago-2026-08/page-0001.html",
+      "sha256": "d3632c3f5bc7453710e40e7a11d3345f2baa3962dfce75b8bdaf4cb65c451800",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=08"
+    },
+    {
+      "bytes": 133757,
+      "path": "sillago-2026-08/page-0002.html",
+      "sha256": "24a51b76b09023aea86ec56b7c4d91d2815e7ed1cc57aa1915eeafcd21faa793",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=08&page=2"
+    },
+    {
+      "bytes": 90337,
+      "path": "sillago-2026-08/page-0003.html",
+      "sha256": "71b663cb21fd0d46ff25f48e7ade5a8db6dfeaa785cc38bd5005c616f1cb3780",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=08&page=3"
+    },
+    {
+      "bytes": 125968,
+      "path": "sillago-2026-09/page-0001.html",
+      "sha256": "51d23f0a85fd528a84201cbb47247f49b345c0b31d229fec3293a1b97d7401ef",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=09"
+    },
+    {
+      "bytes": 132078,
+      "path": "sillago-2026-10/page-0001.html",
+      "sha256": "9b14173fc9144619fa0d4ac3a003e5a1709e0a501249da8b5a1244843b931c8b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=10"
+    },
+    {
+      "bytes": 75355,
+      "path": "sillago-2026-10/page-0002.html",
+      "sha256": "012ff1b53e224800a87d82e2956f3b0176ff06f0d07cc77dfe6911bc060c71be",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 118053,
+      "path": "sillago-2026-11/page-0001.html",
+      "sha256": "017d020a943069af3a57fa8651862d54d2f11d7b32e2c7dae663451cc4988363",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%82%B7%E3%83%AD%E3%82%AE%E3%82%B9&choko_ys=2026&choko_ms=11"
+    },
+    {
       "bytes": 138825,
       "path": "wakasagi/page-0001.html",
       "sha256": "8d561cb8cdb3fb4dcbb3213326b73164f87678522789caebb2ca23c387422aaf",
@@ -1039,6 +3522,699 @@
       "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2020&choko_ms=01&page=4"
     },
     {
+      "bytes": 120195,
+      "path": "wakasagi-2021-01/page-0001.html",
+      "sha256": "b895d9e6679cba829dd42a3ef32e8b418ed7a99c41ebbeac0433a9953958938e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=01"
+    },
+    {
+      "bytes": 123138,
+      "path": "wakasagi-2021-01/page-0002.html",
+      "sha256": "e6abff3289c5c91e4367d2fdf29af38f61aa5115d93b9c1591286d15a42f1596",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=01&page=2"
+    },
+    {
+      "bytes": 100276,
+      "path": "wakasagi-2021-01/page-0003.html",
+      "sha256": "a77bdba2cdcf2077b41de5aed5a17887ecd9c822ead3d14398932c4a01368d7f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=01&page=3"
+    },
+    {
+      "bytes": 125632,
+      "path": "wakasagi-2021-02/page-0001.html",
+      "sha256": "6d5e26c6dbb3f0a954b188c9e55b07f8f326fcf73e3b84d258f3b6a661bd7fc0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=02"
+    },
+    {
+      "bytes": 117830,
+      "path": "wakasagi-2021-02/page-0002.html",
+      "sha256": "c3613815793a8578e92ae8dc5753a3d601ca779605a1c7c82de6abc75fccfdc5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=02&page=2"
+    },
+    {
+      "bytes": 119645,
+      "path": "wakasagi-2021-02/page-0003.html",
+      "sha256": "c0497ce761be4e6d9752b2e27f939f1efcb91e70485e3003393e479106e0f7a3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=02&page=3"
+    },
+    {
+      "bytes": 65380,
+      "path": "wakasagi-2021-02/page-0004.html",
+      "sha256": "9aefe76a9cbdf065311eb8e039a3c269091f1628e04e652a6e6509b38c4c7955",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=02&page=4"
+    },
+    {
+      "bytes": 127238,
+      "path": "wakasagi-2021-03/page-0001.html",
+      "sha256": "df855ed3ff87533adf66352b6493f3a131c11a8fb672c45ad4c8bf80c5f6934e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=03"
+    },
+    {
+      "bytes": 123524,
+      "path": "wakasagi-2021-03/page-0002.html",
+      "sha256": "d96459b527ca8f4aa90a3973239402d561763566dbc3b48df59e5c8f81f399b5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=03&page=2"
+    },
+    {
+      "bytes": 86707,
+      "path": "wakasagi-2021-03/page-0003.html",
+      "sha256": "0ca3098bb72a8c8183f26c410aad95ae3ef60304fbc8eb6998b891092cf0a457",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=03&page=3"
+    },
+    {
+      "bytes": 93451,
+      "path": "wakasagi-2021-04/page-0001.html",
+      "sha256": "12c92ba3b2de7d0201cc793eba8ac0f91e0f2974505cac136080cfe6130e8158",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2021&choko_ms=04"
+    },
+    {
+      "bytes": 126252,
+      "path": "wakasagi-2022-01/page-0001.html",
+      "sha256": "32145014613df3b752b72cf49d746621fa4dd8a3aa50b4059b20824406497f29",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=01"
+    },
+    {
+      "bytes": 117683,
+      "path": "wakasagi-2022-01/page-0002.html",
+      "sha256": "3bec322ede29bcc9ee11e5e99b0f7eac1ce28a1255bc1f7b6f89050fba518c5b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=01&page=2"
+    },
+    {
+      "bytes": 120945,
+      "path": "wakasagi-2022-01/page-0003.html",
+      "sha256": "b99183c60402f5f1b35e22d33b431f6c4d00b0faa8732cd01db9ff368960d3f9",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=01&page=3"
+    },
+    {
+      "bytes": 95841,
+      "path": "wakasagi-2022-01/page-0004.html",
+      "sha256": "7011703ad8b38dc76a3fdc6462b457e0514b95baeef663cdbcb6e255a20d87c8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=01&page=4"
+    },
+    {
+      "bytes": 125338,
+      "path": "wakasagi-2022-02/page-0001.html",
+      "sha256": "60354f2d5454a820e3ec0f165bfc96e2a5d2d5fe7d57c4b56f7303e986030913",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=02"
+    },
+    {
+      "bytes": 140108,
+      "path": "wakasagi-2022-02/page-0002.html",
+      "sha256": "3db6fb5162b6b63812d0176b185b81374bf5e303c35f838e2e15451bb919af22",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=02&page=2"
+    },
+    {
+      "bytes": 123172,
+      "path": "wakasagi-2022-02/page-0003.html",
+      "sha256": "8742c2272428e042e4fce6bb7ce7c9abc3a0e84c2bd37d2d84914f9d5beb4c47",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=02&page=3"
+    },
+    {
+      "bytes": 91287,
+      "path": "wakasagi-2022-02/page-0004.html",
+      "sha256": "580bd6dbba398a369218f59983bf5374d93a0e9fcf2e3258432db7009410ec22",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=02&page=4"
+    },
+    {
+      "bytes": 135778,
+      "path": "wakasagi-2022-03/page-0001.html",
+      "sha256": "88ab19a449a642479ebafa27335cd5e3259ff0d2d5f0d4b5e0c207089aed9484",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=03"
+    },
+    {
+      "bytes": 121764,
+      "path": "wakasagi-2022-03/page-0002.html",
+      "sha256": "0f73454423b6175941d2b4b90f165f1a9ed565048669a6b44d28a7c4d687aaf9",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=03&page=2"
+    },
+    {
+      "bytes": 124930,
+      "path": "wakasagi-2022-04/page-0001.html",
+      "sha256": "096b32bc84d09d9e8e97f22543bb51957bbbfbf2024f3fef8ea31baba722b0d7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=04"
+    },
+    {
+      "bytes": 63988,
+      "path": "wakasagi-2022-05/page-0001.html",
+      "sha256": "62c7454eafbb197d912f1410f25f04e3e2684fe2b8035f0804a4a0e83d986f53",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=05"
+    },
+    {
+      "bytes": 64289,
+      "path": "wakasagi-2022-06/page-0001.html",
+      "sha256": "d1fa4cf76623de7a7e5d909fd61b83099c88e0ab6b5bafa7abc4265552582ae8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=06"
+    },
+    {
+      "bytes": 58237,
+      "path": "wakasagi-2022-07/page-0001.html",
+      "sha256": "2c3cae7ad48a42038d65b3765d403e3305239cfeb42f02ea97528b487fbaf30c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=07"
+    },
+    {
+      "bytes": 58237,
+      "path": "wakasagi-2022-08/page-0001.html",
+      "sha256": "056fe50950d5cf3a7ae80c8e7cf2e1c157c2680902c45c575fcf63f9c97a8c4d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=08"
+    },
+    {
+      "bytes": 136240,
+      "path": "wakasagi-2022-09/page-0001.html",
+      "sha256": "82ba3616a1da6af451457921d78c5560241687dd87358c161bd6fe5e5c6b3e6f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=09"
+    },
+    {
+      "bytes": 132874,
+      "path": "wakasagi-2022-10/page-0001.html",
+      "sha256": "6b48a6e42c2ab1fac6c532164d613d26179e033805ca162f946fc8766a498e4f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=10"
+    },
+    {
+      "bytes": 145301,
+      "path": "wakasagi-2022-10/page-0002.html",
+      "sha256": "bb5052bae8d5ff1b8bed40ecb4ae438526981fb433a1702753fe555f42694fc5",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 127861,
+      "path": "wakasagi-2022-10/page-0003.html",
+      "sha256": "876b68a55a74041a20d89c918115e43d228d53f1dac42d769f07152896dc9e56",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=10&page=3"
+    },
+    {
+      "bytes": 92522,
+      "path": "wakasagi-2022-10/page-0004.html",
+      "sha256": "d0fd8815897579f681bd4d851ef05c7a61e00820372b7d3f043f051c6739a359",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=10&page=4"
+    },
+    {
+      "bytes": 124425,
+      "path": "wakasagi-2022-11/page-0001.html",
+      "sha256": "69f57a35a572212b74ececf6bafb8fab5efed93bbfdb3b41ee4bc17f5f2abd81",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=11"
+    },
+    {
+      "bytes": 123341,
+      "path": "wakasagi-2022-11/page-0002.html",
+      "sha256": "7f838958109de55258d29c53fd651dd36c6643360dd65183cdf77a75b201d729",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=11&page=2"
+    },
+    {
+      "bytes": 127469,
+      "path": "wakasagi-2022-11/page-0003.html",
+      "sha256": "ac1e7fb04f81a08967ceda9b6aa4f1883447570930bf282570995f9033c64284",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=11&page=3"
+    },
+    {
+      "bytes": 94755,
+      "path": "wakasagi-2022-11/page-0004.html",
+      "sha256": "8a1b4b851935a5a052b63f1c73a9529f45979ba06f40a2b54799a6291195aa46",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=11&page=4"
+    },
+    {
+      "bytes": 135568,
+      "path": "wakasagi-2022-12/page-0001.html",
+      "sha256": "99b52ac01a93d9ebe23673efab3ec184b708b1bc129836c56b66e427bbcd77e8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=12"
+    },
+    {
+      "bytes": 137498,
+      "path": "wakasagi-2022-12/page-0002.html",
+      "sha256": "d39353be341d2ec7fe4a88f67881c5af73bb577afd9bfa077c341c0bc34cf2c1",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=12&page=2"
+    },
+    {
+      "bytes": 131526,
+      "path": "wakasagi-2022-12/page-0003.html",
+      "sha256": "23cf48ff861b2dc7c074c2128e03660472099a36feaa754d9fb3946a464165ba",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=12&page=3"
+    },
+    {
+      "bytes": 64123,
+      "path": "wakasagi-2022-12/page-0004.html",
+      "sha256": "934198d01301ecbeccf58a5bdb465a3e119a53efbd0091dec5a52f33b6e49abd",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2022&choko_ms=12&page=4"
+    },
+    {
+      "bytes": 130460,
+      "path": "wakasagi-2023-01/page-0001.html",
+      "sha256": "66e91355901f49cf38b020476f9526b3b1d7e7fe229543efabaac6d946118a5d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=01"
+    },
+    {
+      "bytes": 146578,
+      "path": "wakasagi-2023-01/page-0002.html",
+      "sha256": "1c745695c0dd786c280efa68393514f9694428749bd2e5666a5227c2970a522b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=01&page=2"
+    },
+    {
+      "bytes": 133065,
+      "path": "wakasagi-2023-01/page-0003.html",
+      "sha256": "593eb86e80b438b189977f5780a3de76c70e1df825039c5fe8eabb624627b20b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=01&page=3"
+    },
+    {
+      "bytes": 131167,
+      "path": "wakasagi-2023-01/page-0004.html",
+      "sha256": "8de2b0caebf6968f43c4749d4e871fc770381bfd1c9c775bf300c6445e2e3720",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=01&page=4"
+    },
+    {
+      "bytes": 132541,
+      "path": "wakasagi-2023-02/page-0001.html",
+      "sha256": "b5176c07f0f1f9e05f6794098ab287dc77341c66066ca0d134c10fc348f768f7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=02"
+    },
+    {
+      "bytes": 133315,
+      "path": "wakasagi-2023-02/page-0002.html",
+      "sha256": "ada1a23058ceab52c5a083cf91a617e5fd523da815358ad38b09e3e850c7cb86",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=02&page=2"
+    },
+    {
+      "bytes": 132422,
+      "path": "wakasagi-2023-02/page-0003.html",
+      "sha256": "9e2eebdce2e15dd9ec926248cbb4413918ec1009e1ea68c75e6e3d665ef89f54",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=02&page=3"
+    },
+    {
+      "bytes": 128899,
+      "path": "wakasagi-2023-02/page-0004.html",
+      "sha256": "5a86f2c635dd9f0112b3bddc8b3bfa105a73a38f8435c71f87069355cf90d279",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=02&page=4"
+    },
+    {
+      "bytes": 125528,
+      "path": "wakasagi-2023-02/page-0005.html",
+      "sha256": "470580dcf68d5b34892f514f7ba35408d9b54448c473bd5f045902b367a1dc01",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=02&page=5"
+    },
+    {
+      "bytes": 138124,
+      "path": "wakasagi-2023-02/page-0006.html",
+      "sha256": "5efbb2e430a7c8c92dd9692c1f4e0b1ef258e859bb247ab49f0977912d13105a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=02&page=6"
+    },
+    {
+      "bytes": 94882,
+      "path": "wakasagi-2023-02/page-0007.html",
+      "sha256": "986d26fbada35e3ec41680f63e7af08a015b5773c09fa0de401db21eeb273c52",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=02&page=7"
+    },
+    {
+      "bytes": 124365,
+      "path": "wakasagi-2023-03/page-0001.html",
+      "sha256": "f4c40b020622a60f11d2a3c792fd05a7edf513ada5a79bdfba0dd3684356b85e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=03"
+    },
+    {
+      "bytes": 125672,
+      "path": "wakasagi-2023-03/page-0002.html",
+      "sha256": "4569af0a39d611da8169bbca621f96cf9823d70add5750bde1afe1a78f368c96",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=03&page=2"
+    },
+    {
+      "bytes": 64090,
+      "path": "wakasagi-2023-04/page-0001.html",
+      "sha256": "67b4c71d939705a8197ca419299eb5827857947496f6f8c63e1aa275241dcd54",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=04"
+    },
+    {
+      "bytes": 67100,
+      "path": "wakasagi-2023-05/page-0001.html",
+      "sha256": "d2208db5020cd8a45fc91d0813439178396c9686a4c258eeb930b8c0ef8b1a8e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=05"
+    },
+    {
+      "bytes": 77916,
+      "path": "wakasagi-2023-06/page-0001.html",
+      "sha256": "e8827cb9ce066319d40472216b129a6dbe93474fa4679afe419667651fb2bc4a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=06"
+    },
+    {
+      "bytes": 58237,
+      "path": "wakasagi-2023-07/page-0001.html",
+      "sha256": "b10a0c8e5c3fb6b959a6fcd709c78a548fe9c74ab650ec2e68dd4f8b50da47dd",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=07"
+    },
+    {
+      "bytes": 69374,
+      "path": "wakasagi-2023-08/page-0001.html",
+      "sha256": "5b9cc9d8a1e79ec167b3283e0a89f0530f2d752738d822d21bcb30f293019288",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=08"
+    },
+    {
+      "bytes": 111491,
+      "path": "wakasagi-2023-09/page-0001.html",
+      "sha256": "0b36161ed76b32940fa74a88d8839a3a7576a6f2631f490ad4dfd7df0281f3a6",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=09"
+    },
+    {
+      "bytes": 135645,
+      "path": "wakasagi-2023-10/page-0001.html",
+      "sha256": "2bb12abb23322a4347cce589ede6b2d4eaf88715c6bd4df161a7b767d3287c19",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=10"
+    },
+    {
+      "bytes": 147144,
+      "path": "wakasagi-2023-10/page-0002.html",
+      "sha256": "a5d102c9b68185a96dcb3e61864f4a1d6680630538fe897710e84522ee344ac7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 65603,
+      "path": "wakasagi-2023-10/page-0003.html",
+      "sha256": "fc264eda86b8674cad63c2ba7bb2a0ebc0c84d4197069ef5e97425888b517144",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=10&page=3"
+    },
+    {
+      "bytes": 138915,
+      "path": "wakasagi-2023-11/page-0001.html",
+      "sha256": "d7760a9d20edeeb49ef25a05633f1c0dc032c30735315a5280c39aa2b1ff5e49",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=11"
+    },
+    {
+      "bytes": 132013,
+      "path": "wakasagi-2023-11/page-0002.html",
+      "sha256": "a5b0c8cd14b29210b566c83efafd67e3769fa06659598e77cd8b00420de19727",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=11&page=2"
+    },
+    {
+      "bytes": 125847,
+      "path": "wakasagi-2023-11/page-0003.html",
+      "sha256": "7c04944279d93757588c3add1d9d18ec88914fe0222ba914e72e2cc9ff7378f8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=11&page=3"
+    },
+    {
+      "bytes": 131554,
+      "path": "wakasagi-2023-12/page-0001.html",
+      "sha256": "f928c7c7a17975797bbe1d9e0a6f3d8c619f73c8409b075a6fa23b3d5c4a4e32",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=12"
+    },
+    {
+      "bytes": 135943,
+      "path": "wakasagi-2023-12/page-0002.html",
+      "sha256": "cdabbaa2e366d7a7d2c9a20d1cffa2266865258a38e1167c2d4402ce55da0b59",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=12&page=2"
+    },
+    {
+      "bytes": 128849,
+      "path": "wakasagi-2023-12/page-0003.html",
+      "sha256": "246114b0cfd63f6ca710cc6a4f9915abf68e08f5f2bbaaabdf70230a316e296c",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=12&page=3"
+    },
+    {
+      "bytes": 126364,
+      "path": "wakasagi-2023-12/page-0004.html",
+      "sha256": "55cc915d95a506a57ff141c642f1b9b550edc1a37b2f43198178d7f2a340dc9a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=12&page=4"
+    },
+    {
+      "bytes": 81642,
+      "path": "wakasagi-2023-12/page-0005.html",
+      "sha256": "57f37e1f9f62b508d14b0918f73e2a0d3d0b1caa48be2deed9572c9bc9271c89",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2023&choko_ms=12&page=5"
+    },
+    {
+      "bytes": 133472,
+      "path": "wakasagi-2024-01/page-0001.html",
+      "sha256": "6e0c11a3555b664a7f7e06cdc5d6fb13330a78c0860926d4d678c591fc755766",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=01"
+    },
+    {
+      "bytes": 130580,
+      "path": "wakasagi-2024-01/page-0002.html",
+      "sha256": "1cc7ecadb225e22fec93b83d44f5614cc430a6411bca5199a443bb52079eeb20",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=01&page=2"
+    },
+    {
+      "bytes": 135230,
+      "path": "wakasagi-2024-01/page-0003.html",
+      "sha256": "d1e156d2878370fe8b97e6085e408597a2b3f82a51738acf9751aa468bd71b6e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=01&page=3"
+    },
+    {
+      "bytes": 90124,
+      "path": "wakasagi-2024-01/page-0004.html",
+      "sha256": "9f1869f0cb5e9b5d55facb46daf8eb1550f9824a55ad76754b128b04a004aff7",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=01&page=4"
+    },
+    {
+      "bytes": 145007,
+      "path": "wakasagi-2024-02/page-0001.html",
+      "sha256": "4dc6b95fee1ce7a729b2cf6b71f412924b966a805a809a7cfbc4085eadfa85e3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=02"
+    },
+    {
+      "bytes": 144768,
+      "path": "wakasagi-2024-02/page-0002.html",
+      "sha256": "6b2eab5ac2c11fb93a66db89048e382127ce7e7128eab16d13590599bac23f9f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=02&page=2"
+    },
+    {
+      "bytes": 140303,
+      "path": "wakasagi-2024-02/page-0003.html",
+      "sha256": "0b4923c0a7edb6552088217be2bb3d3d4349b68dc231e5a92f344a3965c2b21f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=02&page=3"
+    },
+    {
+      "bytes": 123099,
+      "path": "wakasagi-2024-02/page-0004.html",
+      "sha256": "6f84ebd9c81725631b34961572b727c07a4890f893e0e21ec96cbb26c37f4727",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=02&page=4"
+    },
+    {
+      "bytes": 118109,
+      "path": "wakasagi-2024-02/page-0005.html",
+      "sha256": "b7c9bb56870e235572f233a1bafab0981bcfe09e2485419f81ab711f84a19ca8",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=02&page=5"
+    },
+    {
+      "bytes": 134642,
+      "path": "wakasagi-2024-03/page-0001.html",
+      "sha256": "867ba6edc9d52189dd4caa3ea3698a8cc8fd65090aef1172e2beb8668307de24",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=03"
+    },
+    {
+      "bytes": 136782,
+      "path": "wakasagi-2024-03/page-0002.html",
+      "sha256": "8d96e587000e4e901596fd54f775a09d765b00331742875b77e435a007978130",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=03&page=2"
+    },
+    {
+      "bytes": 136524,
+      "path": "wakasagi-2024-03/page-0003.html",
+      "sha256": "eba4813c07d2bce03a25ba241b7e1386b22d4fabc74ec544fa85e5a7258bb4d3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=03&page=3"
+    },
+    {
+      "bytes": 81103,
+      "path": "wakasagi-2024-04/page-0001.html",
+      "sha256": "f41a16f5c6a985027b70cbf45a2781a246ef77c2cf9713ea4534be9ec2542fd0",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=04"
+    },
+    {
+      "bytes": 63459,
+      "path": "wakasagi-2024-05/page-0001.html",
+      "sha256": "96a1c2606b2b018cd5ad28f911224bbed6382d02fe1388cef6a355eb3922b515",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=05"
+    },
+    {
+      "bytes": 58237,
+      "path": "wakasagi-2024-06/page-0001.html",
+      "sha256": "3b94dff2fdde2af8dd2d2022754fdefa33ee35822dcd284e20bad61547d056f3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=06"
+    },
+    {
+      "bytes": 67328,
+      "path": "wakasagi-2024-07/page-0001.html",
+      "sha256": "e30a07aab615c0f814e7cee0a2101292193c925eb932928e9bdc9d6d4e31a484",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=07"
+    },
+    {
+      "bytes": 63797,
+      "path": "wakasagi-2024-08/page-0001.html",
+      "sha256": "25036d3c2499e0db7cbffbc7f8e582e9c49709837901c47be3798cdc9e6f88ca",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=08"
+    },
+    {
+      "bytes": 116381,
+      "path": "wakasagi-2024-09/page-0001.html",
+      "sha256": "d9d4e55c46bff6f0483385c3e3ebb373ab028e601c4c1627dd4aa4163a6cee8b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=09"
+    },
+    {
+      "bytes": 144981,
+      "path": "wakasagi-2024-10/page-0001.html",
+      "sha256": "11b8a906b09cd89b4e80401ddfea50645dbeaebba3035baf7012d3397a9a8e3d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=10"
+    },
+    {
+      "bytes": 169968,
+      "path": "wakasagi-2024-10/page-0002.html",
+      "sha256": "8cb360e6c7405c23c19c9067b2b5caa2a6ba7e2f96dcc4815469715e66392691",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 70165,
+      "path": "wakasagi-2024-10/page-0003.html",
+      "sha256": "98b367167511dbe24294e0f374d8a7d11e350db0280bcde136285546f3d67462",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=10&page=3"
+    },
+    {
+      "bytes": 126456,
+      "path": "wakasagi-2024-11/page-0001.html",
+      "sha256": "40adadbd871f01bd640f6efd72ab1581ee21d7d0ab787cbcd2c74ec0320dcbb4",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=11"
+    },
+    {
+      "bytes": 129498,
+      "path": "wakasagi-2024-11/page-0002.html",
+      "sha256": "4d5909f09274da66bb0c9aa775ee9d006c0f06c58afa55b4f9b542964b51c3d3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=11&page=2"
+    },
+    {
+      "bytes": 130577,
+      "path": "wakasagi-2024-11/page-0003.html",
+      "sha256": "7c87c6439a0f5b67a141d6a0312e727d0ea804873bb35a0192ffe202a050d6b3",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=11&page=3"
+    },
+    {
+      "bytes": 117503,
+      "path": "wakasagi-2024-11/page-0004.html",
+      "sha256": "52ffecf8e6ac9118fe9c17aa429edb0ee499ca792cad525302defc8d28abb1aa",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=11&page=4"
+    },
+    {
+      "bytes": 137297,
+      "path": "wakasagi-2024-12/page-0001.html",
+      "sha256": "fff9a5e8355d85cedeab3d35e69792bdb1e80091c70f2d0e420468252c46142e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=12"
+    },
+    {
+      "bytes": 140418,
+      "path": "wakasagi-2024-12/page-0002.html",
+      "sha256": "283a6a12100610e74cfb3f6d4d5466bf25f165ad5c7cf6599a06ff9dbe6d9f6b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=12&page=2"
+    },
+    {
+      "bytes": 134689,
+      "path": "wakasagi-2024-12/page-0003.html",
+      "sha256": "953f89935cf1ae224beadb14ff3f4898eef15d37758ebc8734862ba25a9d0283",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=12&page=3"
+    },
+    {
+      "bytes": 131297,
+      "path": "wakasagi-2024-12/page-0004.html",
+      "sha256": "276ff07ad65dc41b8c93735f9e7598b56dea50bcbbf2bf1769e5614aee685501",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=12&page=4"
+    },
+    {
+      "bytes": 111504,
+      "path": "wakasagi-2024-12/page-0005.html",
+      "sha256": "1bdec47c452e5f9a308cf2c648ba22ac21eed5f4b4eb6801d42968f3069c35e1",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2024&choko_ms=12&page=5"
+    },
+    {
       "bytes": 132543,
       "path": "wakasagi-2025-01/page-0001.html",
       "sha256": "b66d8a0c8f32d9e47214cf1f9d3f4ab3b03a80905658897e7c56ada9b6343ee6",
@@ -1135,6 +4311,125 @@
       "sha256": "9397325b3cf1f051580eab0b2a55888fc83f37b0046523368675a089223c060b",
       "source": "casting_staff_reports",
       "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=07"
+    },
+    {
+      "bytes": 58237,
+      "path": "wakasagi-2025-08/page-0001.html",
+      "sha256": "a94d1363b607dd27b5648f0dabf08e5c31005a496fa647fd4b5f646ed15c0ecb",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=08"
+    },
+    {
+      "bytes": 149066,
+      "path": "wakasagi-2025-09/page-0001.html",
+      "sha256": "b419f32fc1a9e8b7865cbedc2bf35f5f29b0159ddaaca71f2959cff44e35db1f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=09"
+    },
+    {
+      "bytes": 64625,
+      "path": "wakasagi-2025-09/page-0002.html",
+      "sha256": "0041210d2fe6a66bd9888b4e4ed4360deaa535ea2e28f7a6c8bbc86c5a23bc6a",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=09&page=2"
+    },
+    {
+      "bytes": 141978,
+      "path": "wakasagi-2025-10/page-0001.html",
+      "sha256": "f63ca7667992fa91392637df9ce07e55ea99c329a413508b4b6c1d4e4b22476b",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=10"
+    },
+    {
+      "bytes": 125668,
+      "path": "wakasagi-2025-10/page-0002.html",
+      "sha256": "8526fcb8809199adf4aeff7201ae4dbb30229dd04af50b35916c721cb4a3a754",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=10&page=2"
+    },
+    {
+      "bytes": 136517,
+      "path": "wakasagi-2025-10/page-0003.html",
+      "sha256": "d4be89c57356c2fae8a99780001b8386af20190eec875e705e7bb7842e5beb1d",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=10&page=3"
+    },
+    {
+      "bytes": 150617,
+      "path": "wakasagi-2025-11/page-0001.html",
+      "sha256": "5ed716bdec6646bf3a4630460f6f9b2daf85a06e66a6bf90c6aef68b18ffbe71",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=11"
+    },
+    {
+      "bytes": 150777,
+      "path": "wakasagi-2025-11/page-0002.html",
+      "sha256": "2463351273a3b03a30847ad2c68f50bd78a324a0f5fdc76cffda8fab59957224",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=11&page=2"
+    },
+    {
+      "bytes": 141207,
+      "path": "wakasagi-2025-11/page-0003.html",
+      "sha256": "ef5588952f1e4a0ed97b54feffb4f386259b8e231301a86fa8cd3a6e3d5c57ff",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=11&page=3"
+    },
+    {
+      "bytes": 139688,
+      "path": "wakasagi-2025-11/page-0004.html",
+      "sha256": "0c0970a4e1d56587505c84aac8c7c352928004e8528633a14647a8231d7e7aaf",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=11&page=4"
+    },
+    {
+      "bytes": 87894,
+      "path": "wakasagi-2025-11/page-0005.html",
+      "sha256": "7a983fcfe48cc5acae9d90dde8a59a07a7f8a897307401329c5c8ecbd6418175",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=11&page=5"
+    },
+    {
+      "bytes": 134237,
+      "path": "wakasagi-2025-12/page-0001.html",
+      "sha256": "44a42d633a0c3a9b11f0f9ffb928aa7e37f960b8e7fd51fe550abb731a571d06",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=12"
+    },
+    {
+      "bytes": 142105,
+      "path": "wakasagi-2025-12/page-0002.html",
+      "sha256": "8035a44f99edb9ba9f9131e33cd0fae308a13fa41ca28fd8ffbee1056ef85a4f",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=12&page=2"
+    },
+    {
+      "bytes": 132431,
+      "path": "wakasagi-2025-12/page-0003.html",
+      "sha256": "63e11102e702cc5d78177d85b781748dff59c2e92b847d3184330eb2f09dfd93",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=12&page=3"
+    },
+    {
+      "bytes": 137083,
+      "path": "wakasagi-2025-12/page-0004.html",
+      "sha256": "c6fe448c670df5bd23d47b1aebbdb2133d1fd053ea87488eaaf37b44c2d9d6f2",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=12&page=4"
+    },
+    {
+      "bytes": 143960,
+      "path": "wakasagi-2025-12/page-0005.html",
+      "sha256": "a1bb4ac128fe9e49b488e651b4543c74970df79899c62b2112257d38fe16965e",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=12&page=5"
+    },
+    {
+      "bytes": 107165,
+      "path": "wakasagi-2025-12/page-0006.html",
+      "sha256": "553953e1455705f6df48ba3c58a6a5c8f92cb5c6ef3bf90acfe771a8cdcc1016",
+      "source": "casting_staff_reports",
+      "url": "https://castingnet.jp/choka/search.php?pref=&fish=%E3%83%AF%E3%82%AB%E3%82%B5%E3%82%AE&choko_ys=2025&choko_ms=12&page=6"
     },
     {
       "bytes": 136092,
@@ -1292,69 +4587,90 @@
     }
   ],
   "attribution": "World Sports Co., Ltd., Casting staff fishing reports; per-report and per-snapshot source URLs retained. https://castingnet.jp/choka/",
+  "download_budget_bytes": 350000000,
+  "feeding_candidates": [
+    {
+      "group_candidate": "planktivores",
+      "scientific_name_candidate": "Hypomesus nipponensis",
+      "scope": "Zooplankton diet documented in Lake Suwa; regional diet and taxon resolution remain separate review steps.",
+      "source": "https://doi.org/10.1080/02705060.2005.9664946",
+      "source_label": "ワカサギ"
+    },
+    {
+      "group_candidate": "herbivores",
+      "scientific_name_candidate": "Plecoglossus altivelis",
+      "scope": "Freshwater periphyton feeding; marine larvae differ. Tomozuri territorial response must be separated from bait ingestion.",
+      "source": "https://doi.org/10.1038/s41598-025-02988-8",
+      "source_label": "アユ"
+    },
+    {
+      "group_candidate": "planktivores",
+      "scientific_name_candidate": "Carassius cuvieri",
+      "scope": "Phytoplankton feeding after ontogenetic shift; cultured strains, hybrids and local labels not automatically resolved.",
+      "source": "https://doi.org/10.3739/rikusui.38.19",
+      "source_label": "ヘラブナ"
+    },
+    {
+      "group_candidate": "mixed_feeders",
+      "scientific_name_candidate": "Cyprinus carpio",
+      "scope": "Existing reviewed typical carp profile; search results may also include other Japanese labels containing koi, so no automatic target/taxon assignment.",
+      "source": "https://www.fishbase.org/Ecology/Cyprinus_carpio",
+      "source_label": "コイ"
+    },
+    {
+      "group_candidate": "benthic_invertebrate_feeders",
+      "scientific_name_candidate": "Sillago japonica",
+      "scope": "Japanese angling-sized 115-245 mm fish mainly ate shrimps and polychaetes in Tateyama Bay; larvae/early juveniles and marine habitat must remain distinct.",
+      "source": "https://doi.org/10.11233/aquaculturesci1953.47.331",
+      "source_label": "シロギス"
+    }
+  ],
   "license": null,
   "rights_status": "public_factual_research_only_licence_unresolved_no_product_redistribution",
   "sampling": "Voluntarily published staff reports; unreported trips unknown, count ranges and party scope retained without synthetic individual sessions.",
-  "feeding_candidates": [
-    {
-      "source_label": "ワカサギ",
-      "scientific_name_candidate": "Hypomesus nipponensis",
-      "group_candidate": "planktivores",
-      "source": "https://doi.org/10.1080/02705060.2005.9664946",
-      "scope": "Zooplankton diet documented in Lake Suwa; regional diet and taxon resolution remain separate review steps."
-    },
-    {
-      "source_label": "アユ",
-      "scientific_name_candidate": "Plecoglossus altivelis",
-      "group_candidate": "herbivores",
-      "source": "https://doi.org/10.1038/s41598-025-02988-8",
-      "scope": "Freshwater periphyton feeding; marine larvae differ. Tomozuri territorial response must be separated from bait ingestion."
-    },
-    {
-      "source_label": "ヘラブナ",
-      "scientific_name_candidate": "Carassius cuvieri",
-      "group_candidate": "planktivores",
-      "source": "https://doi.org/10.3739/rikusui.38.19",
-      "scope": "Phytoplankton feeding after ontogenetic shift; cultured strains, hybrids and local labels not automatically resolved."
-    },
-    {
-      "source_label": "コイ",
-      "scientific_name_candidate": "Cyprinus carpio",
-      "group_candidate": "mixed_feeders",
-      "source": "https://www.fishbase.org/Ecology/Cyprinus_carpio",
-      "scope": "Existing reviewed typical carp profile; search results may also include other Japanese labels containing koi, so no automatic target/taxon assignment."
-    },
-    {
-      "source_label": "シロギス",
-      "scientific_name_candidate": "Sillago japonica",
-      "group_candidate": "benthic_invertebrate_feeders",
-      "source": "https://doi.org/10.11233/aquaculturesci1953.47.331",
-      "scope": "Japanese angling-sized 115-245 mm fish mainly ate shrimps and polychaetes in Tateyama Bay; larvae/early juveniles and marine habitat must remain distinct."
-    }
-  ],
   "screened": [
     {
       "id": "german_diaries_birdsong2025",
-      "url": "https://doi.org/10.1007/s11160-025-09971-6",
-      "status": "original_datasets_on_reasonable_request_not_downloaded",
+      "note": "Two German diary programs; repeated publications are not independent new source sessions. No contact sent.",
       "reported_trips": [
         12937,
         11248
       ],
-      "note": "Two German diary programs; repeated publications are not independent new source sessions. No contact sent."
+      "status": "original_datasets_on_reasonable_request_not_downloaded",
+      "url": "https://doi.org/10.1007/s11160-025-09971-6"
     },
     {
       "id": "ayu_nakagawa1993",
-      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2002/1002/kitada.pdf",
-      "status": "published_survey_aggregates_not_individual_logbooks",
+      "note": "Repeated anglers and fishing days form a cluster design; monthly summaries are not individual sessions.",
       "reported_returned_season_logbooks": 104,
-      "note": "Repeated anglers and fishing days form a cluster design; monthly summaries are not individual sessions."
+      "status": "published_survey_aggregates_not_individual_logbooks",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/2002/1002/kitada.pdf"
     },
     {
       "id": "numamoto_boat",
-      "url": "https://numamotoboat.main.jp/wakasagi/past.html",
+      "note": "Source reserves reproduction rights; sparse narrative reports not counted as a session dataset.",
       "status": "public_page_screened_no_bulk_collection",
-      "note": "Source reserves reproduction rights; sparse narrative reports not counted as a session dataset."
+      "url": "https://numamotoboat.main.jp/wakasagi/past.html"
+    },
+    {
+      "id": "shimano_ayu_results",
+      "note": "Official page reports 44 participants and three 90-minute rounds. PDF download and robots endpoint timed out. Scoring rules, live decoy inclusion and repeated rounds require validation; no sessions imported.",
+      "status": "published_full_cohort_pdf_seen_download_timeout",
+      "url": "https://fishingeventjp.shimano.com/2026/japan_cup/ayu/1277/result/"
+    },
+    {
+      "id": "brik_float_protocol_archive",
+      "note": "Archive includes Belarusian and international score sheets. Rule 2.1 permits unagreed reuse only non-commercially within the site or in BRIK interests; no bulk attachment collection or normalized participant records.",
+      "status": "restricted_reuse_no_bulk_collection",
+      "terms_url": "https://www.brik.org/rules",
+      "url": "https://www.brik.org/node/4315/page2"
+    },
+    {
+      "id": "fipsed2026_carp",
+      "note": "Current championship archive category page has no published individual result files in retrieved HTML; no result observations imported.",
+      "status": "public_metadata_no_result_files_found",
+      "url": "https://fips-ed.cips-fips.com/rules-cpt/2026-carp/"
     }
-  ]
+  ],
+  "version": "0.1.0"
 }
