@@ -42,6 +42,9 @@ final readonly class DiscoveryFunction
         if ($shape === DiscoveryShape::Log && $factorRange->minimum <= 0.0) {
             throw new InvalidArgumentException('Logarithmic function requires a positive domain.');
         }
+        if ($shape === DiscoveryShape::Gaussian && ($coefficientInterval->maximum >= 0.0 || $reference < $factorRange->minimum || $reference > $factorRange->maximum)) {
+            throw new InvalidArgumentException('Gaussian optimum requires negative curvature and an optimum inside the domain.');
+        }
     }
 
     /** @param array<string, mixed> $facts keys: country, method, month and the factor name */
@@ -77,7 +80,11 @@ final readonly class DiscoveryFunction
             return new DiscoveryEvaluation($this->id, DiscoveryStatus::OutOfDomain, null, null, [], $outside);
         }
         $x = (float) $value;
-        $z = $this->shape === DiscoveryShape::Log ? log($x) - $this->reference : $x - $this->reference;
+        $z = match ($this->shape) {
+            DiscoveryShape::Linear => $x - $this->reference,
+            DiscoveryShape::Log => log($x) - $this->reference,
+            DiscoveryShape::Gaussian => ($x - $this->reference) ** 2,
+        };
         $bounds = [exp($this->coefficientInterval->minimum * $z), exp($this->coefficientInterval->maximum * $z)];
         sort($bounds);
         $multiplier = exp($this->coefficient * $z);

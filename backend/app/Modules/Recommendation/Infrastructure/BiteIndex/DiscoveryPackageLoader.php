@@ -102,6 +102,7 @@ final class DiscoveryPackageLoader
             $months[] = $month;
         }
         $applicability->string('effort_unit');
+        $this->parameters($entry, $shape);
 
         return new DiscoveryFunction(
             $entry->string('id'),
@@ -116,6 +117,22 @@ final class DiscoveryPackageLoader
             $this->strings($applicability, 'methods'),
             $months,
         );
+    }
+
+    private function parameters(ResearchJson $entry, DiscoveryShape $shape): void
+    {
+        if ($shape !== DiscoveryShape::Gaussian) {
+            $entry->expect('parameters', null);
+
+            return;
+        }
+        $parameters = ResearchJson::object($entry->value('parameters'));
+        $sigma = $parameters->number('sigma');
+        $optimum = $parameters->number('optimum');
+        $coefficient = $entry->number('coefficient');
+        if ($sigma <= 0.0 || abs($optimum - $entry->number('reference')) > 1e-9 * max(1.0, abs($optimum)) || abs(-1.0 / (2.0 * $sigma ** 2) - $coefficient) > 1e-6 * abs($coefficient)) {
+            throw new InvalidArgumentException('Gaussian parameters inconsistent with the function.');
+        }
     }
 
     /** @return list<string> */

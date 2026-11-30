@@ -43,7 +43,7 @@ it('loads confirmed functions and matches the Python reference evaluation', func
     $package = (new DiscoveryPackageLoader())->load($json, $pin);
 
     expect($package->packageSha256)->toBe($pin)
-        ->and($package->functions)->toHaveCount(2)
+        ->and($package->functions)->toHaveCount(3)
         ->and($package->experimentalEntries)->toBe(1);
 
     foreach (discoveryCases() as $case) {
@@ -105,6 +105,10 @@ it('rejects functions without sufficient evidence or outside engine support', fu
         'duplicate function' => $functions[] = $functions[0],
         'hidden confirmed entry' => $data['experimental'] = [['id' => 'x', 'status' => 'confirmed']],
         'wrong format' => $data['format'] = 'fishtactix.candidate-sandbox/v1',
+        'gaussian positive curvature' => $functions[2] = [...$functions[2], 'coefficient' => 0.09, 'confidence_interval' => [0.05, 0.12]],
+        'gaussian optimum outside range' => $functions[2] = [...$functions[2], 'reference' => 300.0],
+        'gaussian inconsistent sigma' => $functions[2]['parameters'] = [...(array) $functions[2]['parameters'], 'sigma' => 5.0],
+        'parameters on linear' => $functions[0]['parameters'] = ['sigma' => 1.0],
     };
     $functions[0]['evidence'] = $evidence;
     $functions[0]['applicability'] = $applicability;
@@ -115,7 +119,8 @@ it('rejects functions without sufficient evidence or outside engine support', fu
     'experimental function', 'single source', 'unsupported shape', 'formula mismatch', 'interval spans zero',
     'coefficient outside interval', 'numeric string', 'identity link', 'index mapping', 'missing licence',
     'lowercase country', 'invalid month', 'reversed range', 'log non-positive domain', 'duplicate function',
-    'hidden confirmed entry', 'wrong format',
+    'hidden confirmed entry', 'wrong format', 'gaussian positive curvature',
+    'gaussian optimum outside range', 'gaussian inconsistent sigma', 'parameters on linear',
 ])->throws(InvalidArgumentException::class);
 
 it('rejects a non-numeric factor value at evaluation time', function (): void {
