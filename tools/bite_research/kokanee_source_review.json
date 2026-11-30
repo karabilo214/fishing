@@ -117,7 +117,7 @@
       }
     ],
     "single_schema_row_public_summary": {
-      "source_interview_key_sha256": "27287846cbbdf99252f50b6f90bece193fc690cfb3f6cc16ddfca7e77ceda930",
+      "source_interview_sha256": "27287846cbbdf99252f50b6f90bece193fc690cfb3f6cc16ddfca7e77ceda930",
       "project": "R5 Steelhead",
       "target_label": "Kokanee",
       "local_date": "2015-09-19",
