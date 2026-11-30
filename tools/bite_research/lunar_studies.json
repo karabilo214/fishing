@@ -1,0 +1,590 @@
+{
+  "format": "fishtactix.lunar-literature-review/v1",
+  "version": "0.1.0",
+  "searched_on": "2026-11-30",
+  "language": "en",
+  "scope": "Global literature; Eurasian freshwater pilot species prioritized.",
+  "coverage": "Targeted scoping review, not an exhaustive systematic review.",
+  "search_channels": [
+    "web search",
+    "publisher primary pages",
+    "PubMed",
+    "author and government repositories",
+    "Crossref metadata",
+    "reference chaining"
+  ],
+  "search_queries": [
+    "lunar phase recreational angling catch rate fish systematic review solunar",
+    "lunar phase catch rate freshwater fish pike perch carp scientific study",
+    "Popular solunar tables fail to predict fishing success trout fisheries data",
+    "Muskie lunacy lunar cycle angler catch muskellunge Vinson Angradi 2014 PLOS",
+    "\"lunar\" \"Cyprinus carpio\" angling catch",
+    "\"lunar\" \"Sander lucioperca\" activity",
+    "\"lunar phase\" \"Silurus glanis\"",
+    "\"lunar\" \"Perca fluviatilis\" catch study",
+    "\"lunar phase\" \"Rutilus rutilus\" \"Abramis\"",
+    "\"lunar phase\" \"Carassius\" feeding study",
+    "\"lunar\" \"Tinca tinca\" study",
+    "\"lunar\" \"Scardinius erythrophthalmus\" study",
+    "\"lunar phase\" \"Abramis brama\" study -site:fishradar.ai -site:mdu.lt",
+    "\"lunar phase\" \"Carassius carassius\" catch",
+    "\"lunar phase\" fish feeding \"meta-analysis\"",
+    "\"lunar phase\" \"Salmo salar\" angling catch",
+    "\"lunar phase\" \"Anguilla anguilla\" migration moonlight study",
+    "\"луны\" \"клев\" \"исследование\" щука",
+    "\"lunar phase\" fish catch 2025 2026 study freshwater",
+    "\"lunar\" \"Cyprinus carpio\" \"catch rate\""
+  ],
+  "search_log_limitations": [
+    "Selected executed queries, not all returned records or a complete screening-flow log.",
+    "No Scopus/Web of Science subscription search or comprehensive non-English/grey-literature search.",
+    "No exhaustive correction/retraction audit; verify before model release."
+  ],
+  "runtime_eligible": false,
+  "active_rules": 0,
+  "no_direct_cpue_found_in_this_search": [
+    "Rutilus rutilus",
+    "Scardinius erythrophthalmus",
+    "Carassius carassius",
+    "Cyprinus carpio",
+    "Tinca tinca",
+    "Abramis brama"
+  ],
+  "studies": [
+    {
+      "id": "L01",
+      "title": "Abiotic and fishing-related correlates of angling catch rates in pike (Esox lucius)",
+      "year": 2010,
+      "doi": "10.1016/j.fishres.2010.03.011",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0165783610000755",
+      "species": [
+        "Esox lucius"
+      ],
+      "outcome": "angling_cpue",
+      "access_reviewed": "abstract_and_indexed_primary_passages",
+      "finding": "Higher CPUE near new and full moon in a German lake.",
+      "limitations": [
+        "Single lake; no cross-waterbody validation established here.",
+        "Full tables and raw data not independently checked; no numerical coefficient extracted."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L02",
+      "title": "Muskie Lunacy: Does the Lunar Cycle Influence Angler Catch of Muskellunge (Esox masquinongy)?",
+      "year": 2014,
+      "doi": "10.1371/journal.pone.0098046",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0098046",
+      "species": [
+        "Esox masquinongy"
+      ],
+      "outcome": "reported_catch_counts",
+      "access_reviewed": "full_html_relevant_methods_results_discussion",
+      "finding": "341959 catches; modeled peak-day relative catch increase about 5% overall, up to 28% at night.",
+      "limitations": [
+        "Effort unavailable across the whole catch sample; effort itself was lunar-associated at Lake Vermilion.",
+        "Not a CPUE effect estimate and not evidence for Esox lucius."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L03",
+      "title": "Angler and environmental influences on walleye Sander vitreus and muskellunge Esox masquinongy angler catch in Escanaba Lake, Wisconsin 2003–2015",
+      "year": 2021,
+      "doi": "10.1371/journal.pone.0257882",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0257882",
+      "species": [
+        "Sander vitreus",
+        "Esox masquinongy"
+      ],
+      "outcome": "trip_success_and_positive_trip_cpue",
+      "access_reviewed": "full_html_relevant_methods_results_discussion",
+      "finding": "Lunar associations differ by species and hurdle component; effects are small.",
+      "limitations": [
+        "One lake; observational models.",
+        "Positive-trip CPUE is conditional on success, not overall expected catch.",
+        "Night fishing prohibited; cannot infer a direct night-light effect."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null,
+      "dataset_url": "https://osf.io/kecb2/",
+      "dataset_audit_status": "not_downloaded_or_licensed_in_this_review"
+    },
+    {
+      "id": "L04",
+      "title": "Popular solunar tables fail to predict fishing success in North American recreational freshwater trout fisheries",
+      "year": 2023,
+      "doi": "10.1007/s42452-023-05379-8",
+      "url": "https://link.springer.com/article/10.1007/s42452-023-05379-8",
+      "species": [
+        "Oncorhynchus mykiss",
+        "Oncorhynchus clarkii",
+        "Salmo trutta",
+        "Salvelinus fontinalis",
+        "Prosopium spp.",
+        "Salmo trutta × Salvelinus fontinalis",
+        "Salvelinus fontinalis × Salvelinus namaycush"
+      ],
+      "outcome": "pooled_angling_cpue",
+      "access_reviewed": "full_html_methods_results_discussion",
+      "finding": "361 trips on 221 dates, 1355.2 hours; no detected positive prediction from daily solunar ratings, phase or illumination.",
+      "limitations": [
+        "Single angler; pooled taxa and methods.",
+        "Log CPUE zero handling requires raw-data verification.",
+        "One minor-period relationship was negative.",
+        "Text states incorrect quarter-phase value for cos(2*phase); do not copy that description into code."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L05",
+      "title": "The effect of the moon phase and seasonality on the behaviour of pikeperch in the Elbe River",
+      "year": 2006,
+      "doi": null,
+      "url": "https://vuzv.cz/publikace/the-effect-of-the-moon-phase-and-seasonality-on-the-behaviour-of-pikeperch-in-the-elbe-river/",
+      "species": [
+        "Sander lucioperca"
+      ],
+      "outcome": "diurnal_movement_activity",
+      "access_reviewed": "author_institute_abstract",
+      "finding": "New moon and winter predict increased diurnal activity in the channelized Elbe.",
+      "limitations": [
+        "Movement is not angling CPUE.",
+        "Publisher PDF returned 404; institute PDF requires authentication."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L06",
+      "title": "Effects of abiotic factors on movements of pikeperch during pre-spawning and spawning season in a Baltic archipelago",
+      "year": 2007,
+      "doi": "10.1007/s10750-006-0410-y",
+      "url": "https://researchportal.helsinki.fi/en/publications/effects-of-abiotic-factors-on-movements-of-pikeperch-during-pre-s/",
+      "species": [
+        "Sander lucioperca"
+      ],
+      "outcome": "seasonal_catches_as_movement_proxy",
+      "access_reviewed": "author_university_abstract",
+      "finding": "April–June catches increased near new moon after detrending catches and temperature.",
+      "limitations": [
+        "Spawning context; not an all-season feeding rule.",
+        "Gear, effort denominator and full tables not verified here."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L07",
+      "title": "Fine-scale movement ecology of a freshwater top predator, Eurasian perch (Perca fluviatilis), in response to the abiotic environment over the course of a year",
+      "year": 2018,
+      "doi": "10.1111/eff.12393",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/eff.12393",
+      "species": [
+        "Perca fluviatilis"
+      ],
+      "outcome": "telemetry_movement",
+      "access_reviewed": "publisher_abstract",
+      "finding": "16 adult fish in one lake; lunar associations smaller than temperature and light associations.",
+      "limitations": [
+        "No angling CPUE.",
+        "No direction or numeric lunar feeding coefficient extracted from abstract."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L08",
+      "title": "Effects of lunar cycles on the activity patterns and depth use of a temperate sport fish, the largemouth bass, Micropterus salmoides",
+      "year": 2008,
+      "doi": "10.1111/j.1365-2400.2008.00634.x",
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1365-2400.2008.00634.x",
+      "species": [
+        "Micropterus salmoides"
+      ],
+      "outcome": "telemetry_movement_and_depth",
+      "access_reviewed": "publisher_abstract",
+      "finding": "Some lunar associations vary seasonally; no repeatable pattern in daily movement distance.",
+      "limitations": [
+        "Movement and depth are not angling CPUE.",
+        "Cannot simplify to either universal effect or universal absence."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L09",
+      "title": "Behaviour of the Apex Predator European Catfish (Silurus glanis) on a Recently Invaded Reservoir",
+      "year": 2025,
+      "doi": "10.1111/eff.12817",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/eff.12817",
+      "species": [
+        "Silurus glanis"
+      ],
+      "outcome": "daily_mean_acceleration_and_depth",
+      "access_reviewed": "full_html_methods_results_tables_2_3_4",
+      "finding": "10 adult fish at Belver; lunar illumination omitted from selected daily activity and depth GAMs.",
+      "limitations": [
+        "Online publication 2024-11-27; issue year 2025.",
+        "No angling CPUE; single reservoir; daily averages may mask within-night responses."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L10",
+      "title": "Does the Lunar Cycle Affect Reef Fish Catch Rates?",
+      "year": 2017,
+      "doi": "10.1080/02755947.2017.1293574",
+      "url": "https://repository.library.noaa.gov/view/noaa/59593",
+      "species": [
+        "Epinephelus morio",
+        "Lopholatilus chamaeleonticeps",
+        "Hyporthodus flavolimbatus",
+        "Lutjanus campechanus",
+        "Rhomboplites aurorubens"
+      ],
+      "outcome": "commercial_hook_cpue",
+      "access_reviewed": "full_pdf_methods_results_table_1_visually_checked",
+      "finding": "Species- and gear-dependent lunar associations; three species had no detected lunar effect.",
+      "limitations": [
+        "Commercial marine gear; cannot transfer to freshwater angling.",
+        "7520 bottom-longline and 37247 vertical-line sets refer to total-catch analyses, not each species."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null,
+      "species_findings": {
+        "Epinephelus morio": "Bottom longline peak near new moon; vertical-line peaks during waxing and waning phases.",
+        "Lopholatilus chamaeleonticeps": "Bottom longline peak near full moon.",
+        "Hyporthodus flavolimbatus": "No detected lunar effect.",
+        "Lutjanus campechanus": "No detected lunar effect.",
+        "Rhomboplites aurorubens": "No detected lunar effect."
+      }
+    },
+    {
+      "id": "L11",
+      "title": "The relative importance of lunar phase and environmental conditions on striped marlin (Tetrapturus audax) catches in sport fishing",
+      "year": 2008,
+      "doi": "10.1016/j.fishres.2008.04.005",
+      "url": "https://researchportal.helsinki.fi/en/publications/the-relative-importance-of-lunar-phase-and-environmental-conditio/",
+      "species": [
+        "Tetrapturus audax"
+      ],
+      "outcome": "sport_fishing_cpue",
+      "access_reviewed": "author_university_abstract",
+      "finding": "Lunar phase explains less than 1% of CPUE variance in 1987–1989 Baja California records.",
+      "limitations": [
+        "Variance explained is not percent catch change.",
+        "Historical taxon name retained from publication."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L12",
+      "title": "The lunar cycle does not influence catch rates or foraging success of neonatal reef sharks in an amphidromic nursery system",
+      "year": 2024,
+      "doi": "10.1007/s00338-024-02534-4",
+      "url": "https://link.springer.com/article/10.1007/s00338-024-02534-4",
+      "species": [
+        "Carcharhinus melanopterus",
+        "Negaprion acutidens"
+      ],
+      "outcome": "neonatal_catch_rates_and_stomach_contents",
+      "access_reviewed": "publisher_abstract",
+      "finding": "Moorea study did not support lunar entrainment of catch rates or blacktip reef shark foraging.",
+      "limitations": [
+        "Neonatal life stage; low-tidal-range nursery.",
+        "Stomach-content inference applies to blacktip reef sharks only."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L13",
+      "title": "Lunar periodicity and the timing of river entry in Atlantic salmon Salmo salar",
+      "year": 2009,
+      "doi": "10.1111/j.1095-8649.2009.02255.x",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20735561/",
+      "species": [
+        "Salmo salar"
+      ],
+      "outcome": "river_entry_timing",
+      "access_reviewed": "indexed_primary_abstract",
+      "finding": "Full-moon association in three Baltic rivers was very small relative to other variation.",
+      "limitations": [
+        "Migration timing from catch records, not lure feeding or universal catchability."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L14",
+      "title": "The relationship between the moon cycle and the orientation of glass eels (Anguilla anguilla) at sea",
+      "year": 2019,
+      "doi": "10.1098/rsos.190812",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31824702/",
+      "species": [
+        "Anguilla anguilla"
+      ],
+      "outcome": "glass_eel_orientation",
+      "access_reviewed": "indexed_primary_abstract",
+      "finding": "203 glass eels; orientation toward lunar azimuth at new moon under specified conditions.",
+      "limitations": [
+        "Not adult feeding; not catch rate.",
+        "Proposed electrical detection mechanism is a hypothesis, not established cause."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L15",
+      "title": "Importance of the Lunar Cycle on Mesopelagic Foraging by Atlantic Bluefin Tuna in the Upwelling Area of the Strait of Messina (Central Mediterranean Sea)",
+      "year": 2022,
+      "doi": "10.3390/ani12172261",
+      "url": "https://orbit.dtu.dk/en/publications/importance-of-the-lunar-cycle-on-mesopelagic-foraging-by-atlantic/",
+      "species": [
+        "Thunnus thynnus"
+      ],
+      "outcome": "diet_composition",
+      "access_reviewed": "author_university_abstract",
+      "finding": "Lunar irradiance and upwelling/current context associated with mesopelagic prey availability and diet.",
+      "limitations": [
+        "Highly site-specific hydrodynamics.",
+        "Diet composition is not a numerical angling catch-rate effect."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L16",
+      "title": "Timescapes of fear: exogenous and endogenous control of moonlight-mediated circalunar foraging rhythms in a weakly electric fish",
+      "year": 2026,
+      "doi": "10.1098/rsbl.2025.0704",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41919999/",
+      "species": [
+        "Gymnorhamphichthys rondoni"
+      ],
+      "outcome": "electric_discharge_based_activity_and_foraging_rhythm",
+      "access_reviewed": "primary_abstract_and_author_dataset_description",
+      "finding": "Field and laboratory observations indicate moonlight-suppressed activity and foraging in dark windows.",
+      "limitations": [
+        "Amazonian nocturnal electric fish; no recreational catch data.",
+        "Electric activity is not automatically food intake."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null,
+      "dataset_url": "https://doi.org/10.5061/dryad.9p8cz8wwx",
+      "dataset_audit_status": "metadata_only_not_reanalysed"
+    },
+    {
+      "id": "L17",
+      "title": "Moonlight controls lunar-phase-dependency and regular oscillation of clock gene expressions in a lunar-synchronized spawner fish, Goldlined spinefoot",
+      "year": 2018,
+      "doi": "10.1038/s41598-018-24538-1",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29670140/",
+      "species": [
+        "Siganus guttatus"
+      ],
+      "outcome": "clock_gene_expression_and_reproductive_rhythm",
+      "access_reviewed": "indexed_primary_abstract",
+      "finding": "Moonlight schedules affect lunar-related clock-gene expression in a first-quarter synchronized spawner.",
+      "limitations": [
+        "Mechanism of reproductive timing, not an angling or feeding effect."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "L18",
+      "title": "Coexisting in the Surf Zone: Age and Feeding Habits of the Spotted Seabass (Dicentrarchus punctatus) and European Seabass (Dicentrarchus labrax) on the Gulf of Cádiz Beaches (Southwest Iberian Peninsula)",
+      "year": 2024,
+      "doi": "10.3390/fishes9050173",
+      "url": "https://www.mdpi.com/2410-3888/9/5/173",
+      "species": [
+        "Dicentrarchus punctatus",
+        "Dicentrarchus labrax"
+      ],
+      "outcome": "diet_composition_and_age_distribution",
+      "access_reviewed": "full_html_relevant_results_sections_3_1_3_2",
+      "finding": "Species and outcome differ; D. labrax diet composition differs weakly by phase (ANOSIM R=0.038, p=0.021), age distribution does not (p=0.182).",
+      "limitations": [
+        "Diet composition is not feeding rate or CPUE.",
+        "Abstract and individual tests refer to different outcomes; avoid a single pooled direction."
+      ],
+      "review_role": "primary_assessed",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "R01",
+      "title": "Lunar cycle effects on pelagic predators and fisheries: insights into tuna, billfish, sharks, and rays",
+      "year": 2025,
+      "doi": "10.1007/s11160-024-09914-7",
+      "url": "https://link.springer.com/article/10.1007/s11160-024-09914-7",
+      "species": [],
+      "outcome": "multi_outcome_literature_synthesis",
+      "access_reviewed": "publisher_abstract_metadata_and_supplement_link",
+      "finding": "Review of 190 studies; associations vary across taxa and outcomes, with deeper vertical movements at greater illumination.",
+      "limitations": [
+        "Online publication 2024-12-19, issue year 2025.",
+        "The 190 underlying papers have not each been independently verified in this review."
+      ],
+      "review_role": "review_context",
+      "runtime_eligible": false,
+      "index_delta": null,
+      "supplement_url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11160-024-09914-7/MediaObjects/11160_2024_9914_MOESM1_ESM.xlsx"
+    },
+    {
+      "id": "R02",
+      "title": "Current knowledge of lunar synchronized spawning in fish",
+      "year": 2026,
+      "doi": "10.1080/07420528.2025.2591924",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/07420528.2025.2591924",
+      "species": [],
+      "outcome": "reproductive_literature_synthesis",
+      "access_reviewed": "publisher_abstract_and_metadata",
+      "finding": "Review of lunar spawning synchronization and potential perception mechanisms.",
+      "limitations": [
+        "Online publication 2025-12-09, issue year 2026.",
+        "Spawning is not catchability."
+      ],
+      "review_role": "review_context",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "X01",
+      "title": "Influence of lunar cycles on locomotor activity rhythms in tench (Tinca tinca) exposed to natural moonlight",
+      "year": 2004,
+      "doi": null,
+      "url": "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315640.pdf",
+      "species": [
+        "Tinca tinca"
+      ],
+      "outcome": "locomotor_activity",
+      "access_reviewed": "proceedings_front_matter_and_extended_abstract",
+      "finding": "Excluded from primary evidence: proceedings explicitly state no peer review and request not to cite as primary literature.",
+      "limitations": [
+        "Not angling CPUE; no weight or confirmed lunar rule derived."
+      ],
+      "review_role": "excluded_from_direct_lunar_bite_evidence",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "X02",
+      "title": "Influence of light intensity on plasma melatonin and locomotor activity rhythms in tench",
+      "year": 2005,
+      "doi": "10.1081/CBI-200038157",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15865322/",
+      "species": [
+        "Tinca tinca"
+      ],
+      "outcome": "artificial_light_melatonin_and_activity",
+      "access_reviewed": "indexed_primary_abstract",
+      "finding": "Light-intensity experiment, not a lunar-phase catchability experiment.",
+      "limitations": [
+        "Relevant to light physiology only; not a moon-calendar rule."
+      ],
+      "review_role": "excluded_from_direct_lunar_bite_evidence",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "Q01",
+      "title": "Lunar landings—Relationship between lunar phase and catch rates for an Australian gamefish-tournament fishery",
+      "year": 2007,
+      "doi": "10.1016/j.fishres.2007.07.011",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0165783607001634",
+      "species": [],
+      "outcome": "tournament_cpue",
+      "access_reviewed": "metadata_and_indexed_fragments_only",
+      "finding": "Pending full methods and species-specific tables; no effect size or species direction accepted here.",
+      "limitations": [
+        "Secondary summaries and indexed passages differ on which tests detected associations."
+      ],
+      "review_role": "pending_verification",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "Q02",
+      "title": "Activity Patterns of Some Clear Lake, Iowa, Fishes",
+      "year": 1950,
+      "doi": null,
+      "url": "https://scholarworks.uni.edu/pias/vol57/iss1/74/",
+      "species": [],
+      "outcome": "gillnet_activity_and_solunar_timing",
+      "access_reviewed": "primary_repository_metadata_only",
+      "finding": "Original paper identified; result currently cited by L04 but not independently verified from original pages.",
+      "limitations": [
+        "PDF retrieval failed; do not count as an independently checked negative study."
+      ],
+      "review_role": "pending_verification",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "Q03",
+      "title": "Linking lunar cycles to yellowfin tuna catchability: A multi-pathway ecological framework in the waters near the Marshall Islands",
+      "year": 2026,
+      "doi": null,
+      "url": "https://www.sciencedirect.com/science/article/pii/S235248552600407X",
+      "species": [
+        "Thunnus albacares"
+      ],
+      "outcome": "marine_catchability_path_model",
+      "access_reviewed": "indexed_publisher_description_only",
+      "finding": "Recent study located; effect direction and validation not accepted without methods/results.",
+      "limitations": [
+        "Publisher full text unavailable in this review."
+      ],
+      "review_role": "pending_verification",
+      "runtime_eligible": false,
+      "index_delta": null
+    },
+    {
+      "id": "Q04",
+      "title": "Fish migration and fish ramp assessment at a gauging station on a Mediterranean river (Catalonia, NE Iberian Peninsula)",
+      "year": 2017,
+      "doi": "10.23818/limn.36.13",
+      "url": "https://limnetica.net/documentos/limnetica/limnetica-36-2-p-427_0.pdf",
+      "species": [
+        "Cyprinus carpio",
+        "Barbus meridionalis",
+        "Squalius laietanus"
+      ],
+      "outcome": "fish_pass_migration",
+      "access_reviewed": "abstract_discussion_and_figure_captions",
+      "finding": "Migration study located; carp-specific lunar estimate not isolated or accepted.",
+      "limitations": [
+        "Two sampled months; season, flow and temperature differ.",
+        "Not angling CPUE."
+      ],
+      "review_role": "pending_verification",
+      "runtime_eligible": false,
+      "index_delta": null
+    }
+  ]
+}
