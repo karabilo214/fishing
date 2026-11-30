@@ -1,0 +1,86 @@
+{
+  "version": "0.1.0",
+  "download_budget_bytes": 24000000,
+  "target_per_group": 3000,
+  "groups": [
+    "piscivores",
+    "benthic_invertebrate_feeders",
+    "planktivores",
+    "herbivores",
+    "mixed_feeders"
+  ],
+  "assets": [
+    {
+      "source": "mosley2023",
+      "path": "mosley2023/fishSamplesIS.csv",
+      "url": "https://zenodo.org/api/records/8407883/files/fishSamplesIS.csv/content",
+      "bytes": 86656,
+      "sha256": "0b9a45cec41eb87b808f4cee3fcb2b3837b962ee192de4223280b508fb5005d3"
+    },
+    {
+      "source": "mosley2023",
+      "path": "mosley2023/fishInfoIS.csv",
+      "url": "https://zenodo.org/api/records/8407883/files/fishInfoIS.csv/content",
+      "bytes": 1669701,
+      "sha256": "29b750f2283c492e062dbc01b7c8a25536231827fdaeb66ff40efea54572f8dd"
+    },
+    {
+      "source": "mosley2023",
+      "path": "mosley2023/analysis.R",
+      "url": "https://zenodo.org/api/records/8407883/files/hookMemory_ManuscriptStats.R/content",
+      "bytes": 4840,
+      "sha256": "2db3c98abdca55e0e8028d8139c1fa29de4897ea9ac9440666122ad740a8f2a7"
+    },
+    {
+      "source": "salmon2015",
+      "path": "salmon2015/data.xlsx",
+      "url": "https://zenodo.org/api/records/4980180/files/Datasets%20for%20MS%20Dryad%20Repository.xlsx/content",
+      "bytes": 6407624,
+      "sha256": "d076c94beda4a57cfc423af2f9fbacb94034adde5251c1b60914c1146725ff61"
+    },
+    {
+      "source": "covid2023",
+      "path": "covid2023/source.zip",
+      "url": "https://zenodo.org/api/records/8072917/files/astaaudzi/covid_angling-publication.zip/content",
+      "bytes": 14125168,
+      "sha256": "9912abe4037d747ab122d5a33933187ee2f840bd9ff5b6b652095725ed0bc6e9"
+    }
+  ],
+  "sources": [
+    {
+      "id": "mosley2023",
+      "url": "https://zenodo.org/records/8407883",
+      "license": "CC-BY-4.0",
+      "region": "North America",
+      "status": "downloaded_protocol_review_pending"
+    },
+    {
+      "id": "salmon2015",
+      "url": "https://zenodo.org/records/4980180",
+      "license": "CC0-1.0",
+      "region": "Eurasia",
+      "status": "downloaded_capture_context_only"
+    },
+    {
+      "id": "covid2023",
+      "url": "https://zenodo.org/records/8072917",
+      "license": null,
+      "region": "Eurasia",
+      "status": "downloaded_aggregate_pressure_rights_review_pending"
+    }
+  ],
+  "queue": [
+    {
+      "id": "czech_daily_2025",
+      "url": "https://doi.org/10.1016/j.fishres.2025.107600",
+      "status": "raw_access_unresolved",
+      "reported_trips_lower_bound": 565000
+    },
+    {
+      "id": "german_release_2025",
+      "url": "https://doi.org/10.1007/s11160-025-09971-6",
+      "status": "data_on_reasonable_request",
+      "reported_records": 19558
+    }
+  ]
+}
