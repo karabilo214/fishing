@@ -1,0 +1,394 @@
+{
+  "format": "fishtactix.personal-elapsed-frozen-protocol/v1",
+  "frozen_before_new_source_review": true,
+  "module_path": "tools/bite_research/japan_personal_elapsed_candidates.py",
+  "module_sha256": "c1a327375750b77bbac97b35357d9c5aaa6ba735f5b4e7ed9f7f69258dc65609",
+  "tests_sha256": "4cf47cf72ae086758de1d6f1fb7b1fe36208e58decd2b1b3e3e4ecf200c8e0ef",
+  "rules": {
+    "actor": "Direct first-person syntactic binding in the same clause, or explicit current solo/companion-none plus a local ending quantity. Table author is never assumed.",
+    "endpoint": "Local ending cue, or explicit final-result marker. Plain total alone does not establish an endpoint.",
+    "elapsed": "Source reported clock seconds, not active rod effort; elapsed is not divided into phases and no rate is emitted.",
+    "guards": "Approximation/difference/rate/subtotal/other-actor/decoy-inclusive/multiday/correction/window-alignment remain explicit blockers; breaks/moves remain warnings unless a source clock conflict is explicit, never silently erased.",
+    "provenance": "Raw source SHA; normalized paragraph SHA and Unicode codepoint spans; structured fields carry field name and value SHA. Narrative and names stay private."
+  },
+  "development_reports": 240,
+  "development_gold_pins": [
+    {
+      "path": "tools/bite_research/japan_scope_review.json",
+      "sha256": "f1541e87da024c25577ab4b1f750c42a434f060747a50c18e5b85d36d977d0fd"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch2.json",
+      "sha256": "18177e8dff5f23d11ebba67a2148ba24246ec749a9a4c3225810bc904da3a537"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch3.json",
+      "sha256": "2d5bea98790f1dd56a8794dbfb72f0155bd3bb28c49f7c5b905bdc641d73db77"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch4.json",
+      "sha256": "8594e2847b21b517ee4121461625ba72d8a96d3a5f2af575983d1faf34b7f7f8"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch5.json",
+      "sha256": "3e4b508055826f860ed2c3b335a107f8fbf9582509f869d504d1551e3991d7d9"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch6.json",
+      "sha256": "3e5de0a8cb4f24721fa8ddfbb134dc49932fa5fe4f455705beec7e312f356643"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch7.json",
+      "sha256": "f4d486b78acb729bed07430ef1e53935658c888a2ef888f842f4fbd2c2b34fe6"
+    }
+  ],
+  "heldout_count": 48,
+  "seed": "fishtactix:personal-elapsed-heldout48:sourcehash:20261130:v1",
+  "queue_sha256": "c88aa7daff40aea1d4f48590f747cf6c7feeea2df625b7c2f740d376b6cb4c3c",
+  "excluded_review_id_set_sha256": "5d3f8bd3ea4c14a708fdeb64703c9aff8480185b1935ab949134e583bb5134b9",
+  "availability_clock_present_before_review": {
+    "ayu": 167,
+    "wakasagi": 52,
+    "herabuna": 76
+  },
+  "sampling_frame": "Frozen607 v2 priority queue, explicit target Ayu/Waka/Hera with reported clock, excluding240 reviewed sources. Random source-SHA order, no catch values/new-extractor flags/result used. This is candidate-queue validation, not random all-trip or all8922 accuracy.",
+  "selected_sources": [
+    {
+      "report_id": "3261113",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2019-06/page-0003.html",
+      "source_asset_sha256": "ace68b1d36a15b40bd5940c48529daed87d45f6fe2f8169c4c3335d47e12f2e2"
+    },
+    {
+      "report_id": "2940649",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2018-07/page-0010.html",
+      "source_asset_sha256": "3b96d0da22a28896d71477301d0fbeeca97febb81d2f9ae9dd5f85abaa8e0a84"
+    },
+    {
+      "report_id": "2668731",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2017-08/page-0003.html",
+      "source_asset_sha256": "24a965574c35b1b35d6e760a32b10f44cb84cce603503b1f6d4619055e0c16f8"
+    },
+    {
+      "report_id": "4804520",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2024-09/page-0008.html",
+      "source_asset_sha256": "8b8f52ca7b11b838d0d76e73f19c3c55e93a4e4b178c8dcf68d759c8381900d0"
+    },
+    {
+      "report_id": "4188421",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2022-07/page-0003.html",
+      "source_asset_sha256": "5496ba4d4a137208b19d3b7026abed1b95e17f42df7c1a1dc7f18f6fe25bc5eb"
+    },
+    {
+      "report_id": "3304974",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2019-08/page-0008.html",
+      "source_asset_sha256": "554a778f8db5025eec0b9212a8e9161c27af4b8ef986f943d379786c66f3a52c"
+    },
+    {
+      "report_id": "4526275",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2023-09/page-0003.html",
+      "source_asset_sha256": "ba9c37330631667a97aee599cf90e059bbf1a2eb388e9bc28a0231cb0e0904a0"
+    },
+    {
+      "report_id": "2623189",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2017-07/page-0009.html",
+      "source_asset_sha256": "5433d8f29847985cf1eac5b3b12c8664f1ae30dac9de58147e7e4b95fcc381e8"
+    },
+    {
+      "report_id": "4743871",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2024-06/page-0002.html",
+      "source_asset_sha256": "af240ac47f23f4426a034d45fcf1f0aa3e7f31fc48f8dc73e897605f5d3c189a"
+    },
+    {
+      "report_id": "4465346",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2023-07/page-0011.html",
+      "source_asset_sha256": "78b9e9c19ab87d48b2903480fc40e41e7af562c28c297dbeee6330aff4b8db11"
+    },
+    {
+      "report_id": "4531287",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2023-09/page-0002.html",
+      "source_asset_sha256": "2cef4778a737665cf20ed8c5a1b5ce2d064a282f2e877e7b17a2bddd8b8a7f4f"
+    },
+    {
+      "report_id": "4227783",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2022-09/page-0003.html",
+      "source_asset_sha256": "92caf2e0b591cbb219bb9199b66d6781202e90bf124444272efbadf142033439"
+    },
+    {
+      "report_id": "5088834",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2025-10/page-0002.html",
+      "source_asset_sha256": "629e5234dcaf36b4849b603ece8f2e682a049ef4a0a11d7fcda4eb042969c47d"
+    },
+    {
+      "report_id": "4441913",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2023-06/page-0005.html",
+      "source_asset_sha256": "89a441b8dd81ec383780be24bfc09dbfab5e1d3aadb291e986e875291a075fa1"
+    },
+    {
+      "report_id": "2954867",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2018-07/page-0006.html",
+      "source_asset_sha256": "36332e49ce746f0569661219276081634dfc396d3cd0b407587ae95c5532c855"
+    },
+    {
+      "report_id": "3863021",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2021-06/page-0001.html",
+      "source_asset_sha256": "f12ea4f6090f41f6ea107e1b8e998e89a5e33157b915aad1ccc44d3ff3455c46"
+    },
+    {
+      "report_id": "5010017",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2025-06/page-0003.html",
+      "source_asset_sha256": "2d731e7a875c0d90fd61778e052dd0a554b2cacb35a92ee96f5b77bc0141d777"
+    },
+    {
+      "report_id": "2936412",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2018-06/page-0001.html",
+      "source_asset_sha256": "1afc006919ac91514159c9a12d2d4a38d46a37cff81375e5914669a92de08ae1"
+    },
+    {
+      "report_id": "3895829",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2021-08/page-0003.html",
+      "source_asset_sha256": "520c48d93d68e0a7542ea5b87435520f90cbf04da0f25f6168831dfd170fbcb5"
+    },
+    {
+      "report_id": "5041245",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2025-07/page-0002.html",
+      "source_asset_sha256": "0b83a02283f5fedc2d29c3a87b9b1aa35ef10809765a297cd0e3ae84aa7ae212"
+    },
+    {
+      "report_id": "3351553",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2019-09/page-0001.html",
+      "source_asset_sha256": "77df5aac211859185a9813587c338f7481745fae302980e501a0e44e4b9eb4a3"
+    },
+    {
+      "report_id": "2937648",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2018-07/page-0012.html",
+      "source_asset_sha256": "cc0f71aa7dda45ee4dda833e3c8f459b69fe457f89c6e6349a331bd4d862d01b"
+    },
+    {
+      "report_id": "4800593",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2024-08/page-0002.html",
+      "source_asset_sha256": "f395f7fb4d767b411d915a3efd7386d8880f2374bb11509b2bfccf608420fc87"
+    },
+    {
+      "report_id": "3592365",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2020-08/page-0003.html",
+      "source_asset_sha256": "ff90a109d0f418560534f1cbcd9478d05006055baa8ef43c56eac043256527bb"
+    },
+    {
+      "report_id": "3377958",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2019-11/page-0003.html",
+      "source_asset_sha256": "fd6d6747462b34c37cc0fe607e749d3ce73e3f004c959962564c46a187f982a3"
+    },
+    {
+      "report_id": "3116525",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2018-12/page-0001.html",
+      "source_asset_sha256": "de0939c27d401aa899c25210bc76789268518b8b7df52ba7fedd9c131961f7a1"
+    },
+    {
+      "report_id": "4350071",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2023-02/page-0006.html",
+      "source_asset_sha256": "5efbb2e430a7c8c92dd9692c1f4e0b1ef258e859bb247ab49f0977912d13105a"
+    },
+    {
+      "report_id": "5347817",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2026-11/page-0003.html",
+      "source_asset_sha256": "05806cf4bd7241bec6cd775c7264b00ca11bf65404c3e1b904b5b153012621dd"
+    },
+    {
+      "report_id": "4865873",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2024-11/page-0003.html",
+      "source_asset_sha256": "7c87c6439a0f5b67a141d6a0312e727d0ea804873bb35a0192ffe202a050d6b3"
+    },
+    {
+      "report_id": "3766205",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2021-03/page-0003.html",
+      "source_asset_sha256": "0ca3098bb72a8c8183f26c410aad95ae3ef60304fbc8eb6998b891092cf0a457"
+    },
+    {
+      "report_id": "4649868",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2024-02/page-0003.html",
+      "source_asset_sha256": "0b4923c0a7edb6552088217be2bb3d3d4349b68dc231e5a92f344a3965c2b21f"
+    },
+    {
+      "report_id": "5328214",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2026-10/page-0002.html",
+      "source_asset_sha256": "17733a9e1b569a11ac3a8bde351f54d5c3b64ebd7f7764870000e66cbb88e055"
+    },
+    {
+      "report_id": "5344926",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2026-10/page-0001.html",
+      "source_asset_sha256": "7878d2aa40629bde095a36751316b82993bcd1f968e533d24c765c11a90c0e13"
+    },
+    {
+      "report_id": "3949169",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2021-10/page-0003.html",
+      "source_asset_sha256": "b532ceea65e16cb043eff4d397e8a4e06b8a65f3ff35a2c62ed1c3181e46496f"
+    },
+    {
+      "report_id": "3084651",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2018-12/page-0003.html",
+      "source_asset_sha256": "35a20ed2f00d2a50a0d3416ae8c4f5a3833b1fc0066b9578df2471baced687d6"
+    },
+    {
+      "report_id": "5166296",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2026-01/page-0001.html",
+      "source_asset_sha256": "05c0a67b0455b712de5c9114ab8996044e12669f4812c100d5bf6cb74e7aecf3"
+    },
+    {
+      "report_id": "5281634",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2026-07/page-0001.html",
+      "source_asset_sha256": "8022a6172c68f160ad605166268bcd9bd930cad277149fb09c1fd8e8b188bb98"
+    },
+    {
+      "report_id": "2643019",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2017-07/page-0001.html",
+      "source_asset_sha256": "c9a63a4ba30d9ebfaaab423bcd42843e82a47088286441f489eadfd2e925a1c8"
+    },
+    {
+      "report_id": "5099834",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2025-10/page-0002.html",
+      "source_asset_sha256": "d5db57fd5e7283de1fcf4db51386d85bbbbc65621991c7950411ce1c82fe7e66"
+    },
+    {
+      "report_id": "3712697",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2020-12/page-0002.html",
+      "source_asset_sha256": "fffd8447dda428a85762f3de5ba78a519ac49632025acc76c433f212f3abb04d"
+    },
+    {
+      "report_id": "3543043",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2020-06/page-0002.html",
+      "source_asset_sha256": "8bf10afa7d8032c6dc2a272c944b6a36214b529ef3de297027cf5720f8d86e45"
+    },
+    {
+      "report_id": "4054853",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2022-02/page-0001.html",
+      "source_asset_sha256": "0329de046890f9b5f45950353e5996b1bc78f0792bf39b28d3548e1622452a5d"
+    },
+    {
+      "report_id": "3787457",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "carp-2021-04/page-0001.html",
+      "source_asset_sha256": "daf70b4547ed5be0b3dbbf3430f482bfb067bae84b05c6510e4107af38273683"
+    },
+    {
+      "report_id": "5247045",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2026-06/page-0003.html",
+      "source_asset_sha256": "d98d16bd6d21e3f3af35b4a2078005c756eaff8cab60156df53fdab5f9079bfa"
+    },
+    {
+      "report_id": "4980651",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2025-05/page-0004.html",
+      "source_asset_sha256": "d8972b0013042931fb81cb66e45e3dabaed9f45db653c45c5689359524257ebc"
+    },
+    {
+      "report_id": "3176718",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2019-03/page-0001.html",
+      "source_asset_sha256": "d63df6345ab054cf71eacc7d3d2f632faed5ca6d8db5a635e6a4d26eb58fc65f"
+    },
+    {
+      "report_id": "4763294",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2024-07/page-0002.html",
+      "source_asset_sha256": "860b9f25bf902d4766b7c70379fedcee18a51803ff71eb25cfe8335808fb944c"
+    },
+    {
+      "report_id": "4509300",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2023-08/page-0001.html",
+      "source_asset_sha256": "73286f8d3900ca8430c6392ea35e5910c61eb325b7b1065a3c6434659f989ed4"
+    }
+  ],
+  "evaluation_plan": "Source-wise exact actor/count/endpoint/reported-elapsed tuple precision among proposed candidates, coverage over manually supported source tuples, Wilson95 binomial descriptive intervals. Zero predictions => precision/CI undefined, not100%. Report source-wise errors and exclusions. No rule edits after holdout reading. No new quotas/verified sessions/weights."
+}

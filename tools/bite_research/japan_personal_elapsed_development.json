@@ -1,0 +1,49 @@
+{
+  "format": "fishtactix.personal-elapsed-development/v1",
+  "split": "development240_not_heldout",
+  "gold_pins": [
+    {
+      "path": "tools/bite_research/japan_scope_review.json",
+      "sha256": "f1541e87da024c25577ab4b1f750c42a434f060747a50c18e5b85d36d977d0fd"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch2.json",
+      "sha256": "18177e8dff5f23d11ebba67a2148ba24246ec749a9a4c3225810bc904da3a537"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch3.json",
+      "sha256": "2d5bea98790f1dd56a8794dbfb72f0155bd3bb28c49f7c5b905bdc641d73db77"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch4.json",
+      "sha256": "8594e2847b21b517ee4121461625ba72d8a96d3a5f2af575983d1faf34b7f7f8"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch5.json",
+      "sha256": "3e4b508055826f860ed2c3b335a107f8fbf9582509f869d504d1551e3991d7d9"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch6.json",
+      "sha256": "3e5de0a8cb4f24721fa8ddfbb134dc49932fa5fe4f455705beec7e312f356643"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch7.json",
+      "sha256": "f4d486b78acb729bed07430ef1e53935658c888a2ef888f842f4fbd2c2b34fe6"
+    }
+  ],
+  "reports": 240,
+  "source_reports_with_any_quantity_fact": 217,
+  "reports_with_tuple_candidates": 6,
+  "tuples": 6,
+  "strict_existing_gold_tuple_agreements": 6,
+  "strict_existing_gold_tuple_disagreements": 0,
+  "selected_report_ids": [
+    "4053834",
+    "4773672",
+    "4510286",
+    "5310509",
+    "4260762",
+    "4510333"
+  ],
+  "no_new_quota": true
+}

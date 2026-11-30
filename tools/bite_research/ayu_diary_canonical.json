@@ -1,0 +1,347 @@
+{
+  "schema_version": "ayu-personal-canonical/v1",
+  "metadata_pins": [
+    {
+      "path": "tools/bite_research/ayu_personal_annual.py",
+      "sha256": "df5dd86f4d092c0503d8b51eb65c9c510697494dbed8ddf7c2433917ddd5b067"
+    },
+    {
+      "path": "tools/bite_research/ayu_personal_annual.json",
+      "sha256": "09dba04d6b82ef64eac453c16eaa0e651d26cc30126a8f7a7c58991dc829d6b4"
+    },
+    {
+      "path": "tools/bite_research/ayu_personal_diary.py",
+      "sha256": "3f4643598cfa628768ae0895cd22dae406855a68910bcd795eb8f614b6c16dd5"
+    },
+    {
+      "path": "tools/bite_research/ayu_personal_diary.json",
+      "sha256": "a43becc4dbd5017b0a3cdfb6806de7404ba0850588f6efaad476a77e8cf33bd6"
+    },
+    {
+      "path": "tools/bite_research/ayu_diary_admissibility.py",
+      "sha256": "1f8fc19f8756e03e5a210cff95c161cc2883bb83af4f998fbc6c1d0f363c04e8"
+    },
+    {
+      "path": "tools/bite_research/ayu_diary_admissibility.json",
+      "sha256": "9d89fbc303146ea22bac4097b1339ad0f87c49a3e5b3ec75030b5543ff8ccc6d"
+    },
+    {
+      "path": "tools/bite_research/japan_target_applicability_review.json",
+      "sha256": "7c5f49f24d72551e516b1a33eca71a365230c1cc838dcf7086b8e977e95d07c6"
+    },
+    {
+      "path": "tools/bite_research/japan_target_review.json",
+      "sha256": "f0b853d077f72dea3447f63252b1e47783e54e3184731206e857dc70514baab7"
+    }
+  ],
+  "source_assets": [
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2000.html",
+      "url": "https://ayunodendou.com/2000cyoukouki.html",
+      "sha256": "b5931b9a5292f7a97402736912b0cb0045e14593245d5644ff1284ec508dcf65",
+      "bytes": 31058
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2001.html",
+      "url": "https://ayunodendou.com/2001cyoukouki.html",
+      "sha256": "a966f2398ca77a7a8498f77ab17a46f90f9d5e474d4b09abb879db65eb9b7d26",
+      "bytes": 38111
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2002.html",
+      "url": "https://ayunodendou.com/2002cyoukouki.html",
+      "sha256": "26c5127763ccccdf583f2e8d5e9fa2827dc160f9442b8eb1193f3f4c817bd65e",
+      "bytes": 34514
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2003.html",
+      "url": "https://ayunodendou.com/2003cyoukouki.html",
+      "sha256": "94c63fa58a82f250d82b9a5324ceccb522187f50222f08fd93470ca1ffa5fba0",
+      "bytes": 31145
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2004.html",
+      "url": "https://ayunodendou.com/2004cyoukouki.html",
+      "sha256": "60f790d98301386efd4d50edd41a5e2daaeda62fd1a4e22939698a994f57eeaa",
+      "bytes": 37097
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2005.html",
+      "url": "https://ayunodendou.com/2005cyoukouki.html",
+      "sha256": "42804c16c51c4e60176790886e5a483661aaa35406be6d0f0ecb74d122cb8d92",
+      "bytes": 40023
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2006.html",
+      "url": "https://ayunodendou.com/2006cyoukouki.html",
+      "sha256": "af0768ccccbaed9812b04fd6dd577496bdb45022cae7ff80a98b757568fbf2d6",
+      "bytes": 37018
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2007.html",
+      "url": "https://ayunodendou.com/2007cyoukouki.html",
+      "sha256": "0632fd0a61a6576881d1468411314752317acbf8626fd8392f37df1794c6809e",
+      "bytes": 44064
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2009.html",
+      "url": "https://ayunodendou.com/2009cyoukouki.html",
+      "sha256": "fa1ffcb495537ff8ae9fdb45637c9f08b5d7e44e20f6cf199c1ebea346ee308a",
+      "bytes": 63376
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2010.html",
+      "url": "https://ayunodendou.com/2010cyoukouki.html",
+      "sha256": "1ebca20198479b638f493732c8e832ccad4091f26ccc272fc628779dbf6c1ac3",
+      "bytes": 62939
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2008.html",
+      "url": "https://ayunodendou.com/ayu-08/2008cyoukouki.html",
+      "sha256": "052b07ed22566d60c9bbc59fbaa6ad1794a0fc255e0634f0be776f58aab5e2f8",
+      "bytes": 51915
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2011.html",
+      "url": "https://ayunodendou.com/ayu-11/2011cyoukouki.html",
+      "sha256": "2b87eeb04916f5a5efe4eb3c47a57db1d056d117bbd22b8bce7d5c053a299636",
+      "bytes": 63513
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2012.html",
+      "url": "https://ayunodendou.com/ayu-12/2012cyoukouki.html",
+      "sha256": "eb330dadf32666feb960feb243ffd10110a4825999a47fa3cdd8646e6510f805",
+      "bytes": 56201
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2013.html",
+      "url": "https://ayunodendou.com/ayu-13/2013cyoukouki.html",
+      "sha256": "c095bdc285405bd1783e852887600e1280cf4044040fa3d77e184ca78ce47c4a",
+      "bytes": 60435
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2014.html",
+      "url": "https://ayunodendou.com/ayu-14/2014cyoukouki.html",
+      "sha256": "8034b9b6824522243354d1bf0651d68190294774b2e2a09f87c4767232443a74",
+      "bytes": 56917
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2015.html",
+      "url": "https://ayunodendou.com/ayu-15/2015cyoukouki.html",
+      "sha256": "b82fe5af9366c0b55ce2f6ab9408e9b58828920c3df7a81682ee2af431b58cc7",
+      "bytes": 67330
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2016.html",
+      "url": "https://ayunodendou.com/ayu-16/2016cyoukouki.html",
+      "sha256": "5b913d21b7ac30c9b3fc8b8efffa7b18bb284b38ef2a19fe95c913fb86f999ba",
+      "bytes": 49641
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2017.html",
+      "url": "https://ayunodendou.com/ayu-17/2017cyoukouki.html",
+      "sha256": "b88f10d5411bf1ffca1edec1ba43c53f4e1d925fb3f091305738d5bbff854c4f",
+      "bytes": 55627
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2018.html",
+      "url": "https://ayunodendou.com/ayu-18/2018cyoukouki.html",
+      "sha256": "21f3f29a0f622129a0f1018e5361d4ff80d813bdb4b20e1e041ab4055737c565",
+      "bytes": 51601
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2019.html",
+      "url": "https://ayunodendou.com/ayu-19/2019cyoukouki.html",
+      "sha256": "f27ce3eda7a9e02d1c7556d961fc475e12816e176ac31c7fa32e9a55051cbec9",
+      "bytes": 52053
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2020.html",
+      "url": "https://ayunodendou.com/ayu-20/2020cyoukouki.html",
+      "sha256": "4b1a5bfe2bf43227bd52ea6bfc3bf0f8bdf8df82da176f1bfa991c108b803e2b",
+      "bytes": 12291
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2021.html",
+      "url": "https://ayunodendou.com/ayu-21/2021cyoukouki.html",
+      "sha256": "583689bcaa3ce184d9afde2157bbe5838e3f090c51beef2837c35aca7b620cca",
+      "bytes": 37789
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2022.html",
+      "url": "https://ayunodendou.com/ayu-22/2022cyoukouki.html",
+      "sha256": "4e06c5957c9e5cffbd022a3b4b5ee2add9c2cde68c64a0014a7ae30ec479757e",
+      "bytes": 45676
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2023.html",
+      "url": "https://ayunodendou.com/ayu-23/2023cyoukouki.html",
+      "sha256": "e32e26eba6b3fc19f71afa8fd4a4c6f8f4034830ae58c7597922a1a4880f2c12",
+      "bytes": 42164
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2025.html",
+      "url": "https://ayunodendou.com/ayu-25/2025cyoukouki.html",
+      "sha256": "6a5eea6fecd1812e7690a448415d70c88dcf9e69021bce0fdae6bb4b9ed0ba02",
+      "bytes": 47288
+    },
+    {
+      "path": "ayu-personal-annual-rollout-20261130/annual2026.html",
+      "url": "https://ayunodendou.com/ayu-26/2026cyoukouki.html",
+      "sha256": "5ab1fe72ff3703a361721f81d00e92738edf6d87b8cea0534e1054f1f357c316",
+      "bytes": 44308
+    },
+    {
+      "path": "ayu-personal-diary-pilot-20261130/home.html",
+      "url": "https://ayunodendou.com/",
+      "sha256": "4ae98c0e22f12cf355985c8255aa2f38774fdeb98c4df9b5a7104a2a3c122301",
+      "bytes": 21744
+    },
+    {
+      "path": "ayu-personal-diary-pilot-20261130/annual2024.html",
+      "url": "https://ayunodendou.com/ayu-24/2024cyoukouki.html",
+      "sha256": "db92bb32cfb85baf8b18491c0955ef279f856ed3bbbeb0b2c42d3caf7ccb36f4",
+      "bytes": 45005
+    },
+    {
+      "path": "ayu-personal-diary-pilot-20261130/outing-may12.html",
+      "url": "https://ayunodendou.com/ayu-24/ayu-2024.05.12.html",
+      "sha256": "898a19c8fd6281b26f007195b3fafc4a3b6e7eb122cdb9e457d7da587e15be2e",
+      "bytes": 40630
+    },
+    {
+      "path": "ayu-personal-diary-pilot-20261130/competition-sep8.html",
+      "url": "https://ayunodendou.com/ayu-24/ayu-2024.09.08.html",
+      "sha256": "28ee6429ee0eccec7a3c272952f6c3583efddf61b6eae5741bed7afe41834f27",
+      "bytes": 38917
+    },
+    {
+      "path": "ayu-personal-diary-pilot-20261130/archive-index.html",
+      "url": "https://ayunodendou.com/ayunodendou_kako.html",
+      "sha256": "9418fcdfc0ae8a5bd64bca0429fbbb996a262eb525d493f719b2a4bbf4180941",
+      "bytes": 68561
+    }
+  ],
+  "biology_assets": [
+    {
+      "path": "ayu-personal-annual-rollout-20261130/ledger.json",
+      "sha256": "8e51f8e00b4de8a4bf43158a2f4fe3af05f2152b2de6f26167f2a9c97291257e"
+    },
+    {
+      "path": "japan-target-applicability-20261130/mie-ayu.html",
+      "sha256": "8ce0fe85256022b7c71acac385b7fa5f68afdd3cdb3d4f3190cc537605110c6c",
+      "bytes": 20912
+    }
+  ],
+  "expected_admissibility_counts": {
+    "fishing_outing": 985,
+    "personal_reported_catch_elapsed": 856,
+    "printed_zero_in_tier": 9,
+    "competition_context": 79,
+    "segmented_day": 1,
+    "scalar_quantity": 954,
+    "single_declared_elapsed": 917,
+    "multiple_clock_windows": 17,
+    "day_sensitive_eligible": 840,
+    "calendar_conflict": 18,
+    "source_units": 990,
+    "nonfishing_articles": 5,
+    "fishing_missing_scalar_quantity": 31,
+    "fishing_missing_single_declared_elapsed": 68,
+    "fishing_printed_zeros_all_tiers": 14
+  },
+  "source_biology_verdict": {
+    "taxon": "Plecoglossus altivelis",
+    "source_label": "アユ",
+    "typical_guild": "herbivores",
+    "scope": "Annual river field plus explicit river label supports ordinary angling-sized river-phase Ayu. Mie primary institute documents juvenile plankton then river attached-algae diet. No per-fish stomach, exclusive diet or individual age requirement. Non-river/unknown habitat gets no herb override. November river outing retained with unknown spawning stage.",
+    "primary_url": "https://www.pref.mie.lg.jp/suigi/hp/16181017494.htm",
+    "method": "Tomozuri territorial capture response, not necessarily feeding on bait. Unknown decoy inclusion remains source_reported quantity endpoint."
+  },
+  "actor_contract": "Single-owner personal annual diary; one author-day outing with quantity and aligned declared whole clock/duration. Annual schema and narrative spotcheck support personal actor without literal first-person per row.",
+  "rate_ready_protocol": "source_reported_personal_quantity_per_reported_elapsed",
+  "closure_basis": "Source annual outing row plus single declared whole window/duration; not measured rod time or proof of complete natural catch.",
+  "independence": "One repeatedly observed author; retain author/site-day for grouped splits. Published selection leaves total unreported trips unknown.",
+  "rights": "Copyright research quarantine; no product permission/prose/photo redistribution inferred.",
+  "quota_claimed": 0,
+  "verified_live_audit": {
+    "counts": {
+      "fishing_outing": 985,
+      "personal_reported_catch_elapsed": 856,
+      "printed_zero_in_tier": 9,
+      "competition_context": 79,
+      "segmented_day": 1,
+      "scalar_quantity": 954,
+      "single_declared_elapsed": 917,
+      "multiple_clock_windows": 17,
+      "day_sensitive_eligible": 840,
+      "calendar_conflict": 18,
+      "source_units": 990,
+      "nonfishing_articles": 5,
+      "fishing_missing_scalar_quantity": 31,
+      "fishing_missing_single_declared_elapsed": 68,
+      "fishing_printed_zeros_all_tiers": 14
+    },
+    "fishing_outings_by_month": {
+      "05": 104,
+      "06": 219,
+      "07": 222,
+      "08": 193,
+      "09": 172,
+      "10": 74,
+      "11": 1
+    },
+    "fishing_outings_by_year": {
+      "2000": 24,
+      "2001": 31,
+      "2002": 28,
+      "2003": 24,
+      "2004": 30,
+      "2005": 33,
+      "2006": 30,
+      "2007": 37,
+      "2008": 40,
+      "2009": 46,
+      "2010": 49,
+      "2011": 43,
+      "2012": 41,
+      "2013": 42,
+      "2014": 46,
+      "2015": 55,
+      "2016": 40,
+      "2017": 46,
+      "2018": 43,
+      "2019": 41,
+      "2020": 5,
+      "2021": 30,
+      "2022": 38,
+      "2023": 35,
+      "2024": 35,
+      "2025": 38,
+      "2026": 35
+    },
+    "typed_kinds": {
+      "angling_session": 856,
+      "angling_report": 129,
+      "non_fishing_diary_entry": 5
+    },
+    "rate_ready_protocol": "source_reported_personal_quantity_per_reported_elapsed",
+    "rate_ready_units": 856,
+    "river_typical_herb_context": 985,
+    "rate_ready_river_typical_herb_context": 856,
+    "used_source_assets": 31,
+    "new_download_bytes": 0,
+    "quota_claimed": 0
+  },
+  "api": "load_batch(repo_root,factory,data_root=None,review_path=None)->(990rows,audit,31deduplicated_source_assets); data_root is research-data directory, not repository root",
+  "canonical_fields": {
+    "region": "Unresolved",
+    "country": null,
+    "waterbody_key": "source-only coarse label SHA, no official waterbody identity",
+    "coordinates": null,
+    "timezone": null,
+    "effort_unit": "source_reported_elapsed_seconds",
+    "quantity_endpoint": "source_reported_quantity; unknown natural catch and decoy/inventory adjustment"
+  },
+  "standalone_module_sha256": "ca38df708c81ded3198f5cfeb4f50d41446165676abf8901a0abaecfa50acec1"
+}

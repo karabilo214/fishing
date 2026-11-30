@@ -1,0 +1,43 @@
+{
+  "format": "fishtactix.japan-scope-batch7-audit/v1",
+  "reviewed_reports": 48,
+  "previous_review_reports": 192,
+  "overlap_with_previous_review": 0,
+  "groups": {
+    "herbivores": {
+      "reviewed": 24,
+      "personal_quantity_clock": 20,
+      "closed": 9,
+      "bounded": 1,
+      "scopes": {
+        "individual": 20,
+        "unresolved": 4
+      }
+    },
+    "planktivores": {
+      "reviewed": 24,
+      "personal_quantity_clock": 20,
+      "closed": 17,
+      "bounded": 0,
+      "scopes": {
+        "unresolved": 3,
+        "individual": 20,
+        "individual_conflict": 1
+      }
+    }
+  },
+  "quota_added": 0,
+  "verified_sessions_added": 0,
+  "unknown_covariates_do_not_reject_whole_row": true,
+  "environmental_independence_established": false,
+  "source_assets_verified": 45,
+  "checked_shared_outing_pairs": 1,
+  "whole_trip_zero_outcomes": 0,
+  "phase_facts_preserved": 34,
+  "identical_repeated_target_table_reports": 1,
+  "elapsed_only_closed_or_bounded": 27,
+  "net_active_rod_time_required": false,
+  "whole_bite_probability_supported": false,
+  "review_sha256": "f4d486b78acb729bed07430ef1e53935658c888a2ef888f842f4fbd2c2b34fe6",
+  "selection_sha256": "2920cfa8ad58f23492a80e79e944cbebe2a1d0ea2bcecc2fbccec22a42277b6f"
+}

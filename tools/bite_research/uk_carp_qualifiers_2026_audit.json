@@ -1,0 +1,48 @@
+{
+  "format": "fishtactix.ukcp-three-qualifiers-audit/v1",
+  "requests": 3,
+  "actual_body_bytes": 61630,
+  "terminal_status": "approved_three_url_queue_exhausted",
+  "minimum_post_response_pause_seconds": 1.0065663340501487,
+  "published_pair_event_outcomes": 30,
+  "complete_published_rank_sequence_outcomes": 16,
+  "partial_leading_score_outcomes_not_full_cohorts": 14,
+  "event_clusters": 3,
+  "explicit_zero_eligible_scores_not_zero_bites": 2,
+  "omitted_capacity_entries_not_assigned_zero": 26,
+  "actual_clock_or_rodtime_inferred": false,
+  "quota_added": 0,
+  "groups_assigned": 0,
+  "source_published_pair_hashes": 29,
+  "by_event": {
+    "brasenose2_qualifier_20260501": {
+      "published_rows": 16,
+      "source_declared_capacity": null,
+      "published_roster_scope": "complete_published_rank_sequence_including_zeros"
+    },
+    "dartford_qualifier_20260612": {
+      "published_rows": 7,
+      "source_declared_capacity": 16,
+      "published_roster_scope": "partial_published_leading_rank_sequence"
+    },
+    "barston_qualifier_20260626": {
+      "published_rows": 7,
+      "source_declared_capacity": 24,
+      "published_roster_scope": "partial_published_leading_rank_sequence"
+    }
+  },
+  "response_statuses": {
+    "published_eligible_weight_score": 30
+  },
+  "network_forbidden_replay_passed": true,
+  "old32_source_records_unchanged": true,
+  "old9_assets_immutable_reverified": true,
+  "all5_event_published_score_outcomes": 62,
+  "all5_complete_published_rank_sequence_units": 48,
+  "all5_partial_leading_score_units": 14,
+  "all5_unique_reported_pair_hashes": 44,
+  "same_event_pair_source_outcome_duplicates": 0,
+  "review_sha256": "0201709e2686fca6c7fed7e6ea313eff55aa4c7da76fe80fa6c133166ec1795c",
+  "complete_private_export_sha256": "6f3a4376347bac2fad2410ffdc0155bdf9c01c3cf0f0ea322f08fd0977d9e215",
+  "partial_private_export_sha256": "2843eeccca817eda2c0de091d56a02d3ab623eca481d97f439d5f53eab644cf0"
+}

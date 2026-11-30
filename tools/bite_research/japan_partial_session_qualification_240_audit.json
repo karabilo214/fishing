@@ -1,0 +1,43 @@
+{
+  "format": "fishtactix.japan-partial-session-qualification-evidence/v1",
+  "source_reports_reviewed": 240,
+  "research_masks": {
+    "personal_ended_capture_count_reported_elapsed": 99,
+    "personal_ended_or_bounded_capture_count_reported_elapsed": 102,
+    "personal_quantity_reported_window_without_explicit_closure": 37,
+    "personal_bounded_capture_count_reported_elapsed": 3,
+    "closed_inventory_reported_elapsed_separate_endpoint": 1,
+    "closed_tally_reported_elapsed_separate_endpoint": 1,
+    "weight_endpoint_available_without_count_conversion": 1
+  },
+  "ended_or_bounded_capture_units_by_group": {
+    "planktivores": 53,
+    "benthic_invertebrate_feeders": 6,
+    "mixed_feeders": 6,
+    "herbivores": 37
+  },
+  "reported_window_only_capture_units_by_group": {
+    "planktivores": 15,
+    "herbivores": 22
+  },
+  "ended_or_bounded_response_kinds_not_automatically_pooled": {
+    "source_reported_count": 96,
+    "natural_capture": 6
+  },
+  "distinct_checked_link_clusters_inside_strong_view": 102,
+  "strong_view_has_external_or_internal_checked_peer_links": 2,
+  "decision": "Ended or explicitly bounded personal capture-count records with actor-aligned reported elapsed are usable source-conditional research units now. Do not require net rod time, per-fish diet or complete environmental covariates.",
+  "window_only": "A declared personal quantity/clock pair remains useful in a reported-window stratum. Explicit trip closure is less certain; do not silently promote it into a complete-trip probability denominator.",
+  "measurement_limits": "Natural capture, source-reported catch count, inventory, accepted tally, weight, decoy-inclusive score and stage outcomes retain their own basis. A stage never becomes a second session.",
+  "independence_limits": "Unique IDs or distinct checked clusters are not proof of statistical independence. Shared parties, unresolved waterbody/day peers and repeated authors require grouped validation and/or random effects.",
+  "probability_limits": "Publication selection leaves the unreported-trip denominator unknown. Landed-catch zero is not zero bites. These observations do not alone identify unconditional trip success, absolute bite probability or an independently validated index.",
+  "action": "Use versioned typed research views; retain unknown-feature masks, endpoint/method/target strata and source lineage. Freeze any automated qualification rules before a new blinded held-out sample. Do not call this development review held-out accuracy.",
+  "core_quota_changed": false,
+  "model_calls": 0,
+  "weights_changed": false,
+  "input_typed_export_sha256": "dbb9587ea5116ad00ea958f4a1d986d750ba0f0f3da184989d6bc48bb700458f",
+  "qualifier_module_sha256": "9bdb5215821e72919d5ad385c1edc4854eb685a211aa23247627d73b128d7d1a",
+  "source_report_rows": 240,
+  "source_phase_fact_items_not_session_units": 34,
+  "primary_profile_sidecar_applies_in_strong_view": 69
+}

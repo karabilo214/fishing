@@ -114,6 +114,32 @@ class SourceTargetReviewTests(unittest.TestCase):
         apply_noaa_target_review([generic], self.sha)
         self.assertEqual(generic["target_taxa"], [])
 
+    def test_mackerel_and_mullet_typical_profiles_are_not_exclusive_diet_claims(self):
+        cases = [
+            ("8850030302", "ATLANTIC MACKEREL", "Scomber scombrus", "planktivores"),
+            ("8836010101", "STRIPED MULLET", "Mugil cephalus", "herbivores"),
+            ("8836010102", "WHITE MULLET", "Mugil curema", "herbivores"),
+        ]
+        profiles = json.loads(NOAA_REVIEW.with_name("feeding_profiles.json").read_text())[
+            "profiles"
+        ]
+        for code, label, name, group in cases:
+            with self.subTest(code=code):
+                record = row(
+                    [code], [label], effort=2, rate_ready=True, outcomes={"reported_catch": 0}
+                )
+                apply_noaa_target_review([record], self.sha)
+                self.assertEqual(record["target_taxa"], [name])
+                self.assertEqual(record["effort"], 2)
+                self.assertEqual(record["outcomes"], {"reported_catch": 0})
+                profile = next(p for p in profiles if p["scientific_name"] == name)
+                self.assertEqual(profile["group"], group)
+                self.assertEqual(profile["status"], "reviewed_typical_profile")
+                self.assertNotIn("life_stage", record["context"])
+        generic = row(["8836010000"], ["MULLET FAMILY"], outcomes={"Mugil cephalus": 2})
+        apply_noaa_target_review([generic], self.sha)
+        self.assertEqual(generic["target_taxa"], [])
+
     def test_herring_family_and_incidental_herring_do_not_resolve_target(self):
         family = row(["noaa_sp_code:8747010000"], ["HERRING FAMILY"])
         incidental = row(["unknown"], ["ANYTHING"], outcomes={"Clupea harengus": 5})

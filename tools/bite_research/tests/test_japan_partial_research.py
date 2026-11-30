@@ -67,6 +67,30 @@ class PartialResearchTest(unittest.TestCase):
         self.assertNotIn("legacy_country", json.dumps(rows))
         self.assertEqual(0, audit["verified_sessions_created"])
 
+    def test_reviewed_phase_facts_are_retained_without_rebinding_units_or_whole_zero(self):
+        facts = [
+            {"kind": "personal_stage_zero", "count": 0, "unit": "target_fish", "locator": "stage"},
+            {"kind": "break_clock", "start": "12:00", "end": "13:30", "locator": "break"},
+            {
+                "kind": "approximate_last_hour_weight_kg",
+                "value": 2.5,
+                "unit": "kg",
+                "locator": "late",
+            },
+        ]
+        row = self.row(
+            individual_reported_count=4, table_target_count=4, reported_phase_facts=facts
+        )
+        output, audit = self.prepare(row)
+        self.assertEqual(output[0]["reviewed_phase_facts"], facts)
+        self.assertEqual(len(output[0]["responses"]), 1)
+        self.assertEqual(output[0]["responses"][0]["value"], 4)
+        self.assertEqual(audit["source_phase_fact_items_not_session_units"], 3)
+        output[0]["reviewed_phase_facts"][0]["count"] = 99
+        self.assertEqual(facts[0]["count"], 0)
+        legacy, _ = self.prepare()
+        self.assertNotIn("reviewed_phase_facts", legacy[0])
+
     def test_natural_only_explicit_no_decoy_subtraction(self):
         result = responses(
             self.row(

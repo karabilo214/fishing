@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "primary_metadata_screen_no_suitable_new_daily_rows",
+  "assets": {
+    "requests": 1,
+    "assets": [
+      {
+        "url": "https://zenodo.org/records/20127070",
+        "path": "pacu-growth-metadata.html",
+        "bytes_received": 142931,
+        "status": "complete",
+        "sha256": "713e1b3d587b232b9f543924d2ba72e40c1580915480b9a7274c1f9f2d50490b"
+      }
+    ]
+  },
+  "leads": [
+    {
+      "id": "india_galibore_1998_2012",
+      "doi": "10.1002/aqc.2543",
+      "primary_repository": "https://eprints.bournemouth.ac.uk/23329/",
+      "scope": "FormerGaliborecamp RiverCauvery KarnatakaIndia; sportanglercatch-effortrecords1998\u20132012,mandatoryC&R.",
+      "effort_evidence": "Primaryconference/publicationdescribes23620hourstotal; not23620independentsessions.",
+      "granularity": "Underlyinglogbooksexist; publishedworkanalysesindividualanglerability/random effects,numberandweightCPUE. Noactualdownloadedrawdiarytable/schema.",
+      "taxonomy": "Tor spp./bluefinnedversushumpbackedphenotypes are not automaticallyoneidentifiedspecies oronefeedinggroup; taxonomicchangesmatter.",
+      "access": "Initiallyprimaryindexedmetadatareadable; currentlandingAnubisAccessDenied. Stop,noPDFdirectroutebypass,nooutreach.",
+      "rights": "Universityrecorddoesnotlicenseallthirdpartymaterial; underlyingdatareuse notestablished.",
+      "decision": "Promisingrealdiarycohortbutcurrentlynotobtainablethroughverifiedordinarypublicroute."
+    },
+    {
+      "id": "india_mahseer_figshare6085982",
+      "doi": "10.6084/m9.figshare.6085982",
+      "primary_article": "https://doi.org/10.1371/journal.pone.0199328",
+      "unit": "Fishmorphometric/genetictaxonomicobservations, notcatch-efforttrips.",
+      "decision": "No download needed to reject asindependentsessionvolume; no guildinferredfrommahseerlabel."
+    },
+    {
+      "id": "brazil_pacu_growth_zenodo20127070",
+      "primary_url": "https://zenodo.org/records/20127070",
+      "article_doi": "10.1590/1982-0224-20160097",
+      "published_file": "source.pdf",
+      "published_bytes_rounded": "7.5MB",
+      "unit": "Plazi-liberatedjournalarticleandderivedtables about Piaractusmesopotamicussomaticgrowth,notrawdiaryrelease.",
+      "decision": "Metadatapinned,no7.5MBPDFdownloadorbulkproposalbecausewrongunit.",
+      "taxonomy": "ExactP.mesopotamicusnameknownbutnoautomaticherbprofileactivatedfrompaculabel."
+    },
+    {
+      "id": "brazil_tambacu_CandR2013",
+      "doi": "10.1590/S0100-204X2013000800035",
+      "primary_url": "https://www.scielo.br/j/pab/a/BM3hHvmgGZ7CkwrNwg8rpHP/",
+      "scope": "210pondrearedhybridfish,catch-release/stockingdensitytreatments,haematology/parasitologyoutcomes.",
+      "taxonomy": "Colossomamacropomum\u00d7Piaractusmesopotamicus hybrid; captivefeeding differsfromwildadultfruit-basedprofiles.",
+      "unit_warning": "210fish arenot210independentanglingsessions; treatment/pondfishmeasurementsnotnaturallyreplicatedtripdenominators.",
+      "decision": "No originalsessioncatch-effortfileestablished, notdownloaded."
+    },
+    {
+      "id": "brazil_colossoma_figshare11898033",
+      "doi": "10.6084/m9.figshare.11898033.v1",
+      "primary_article_doi": "10.1080/02757540.2024.2312872",
+      "unit": "Juveniledietaryacai/transportstress experiment,notanglinglogs.",
+      "decision": "No rawdownloadproposed; fruitincludedexperimentaldietdoesnotprovewildadultguildorcatchability."
+    },
+    {
+      "id": "brazil_pesque_pague_performance",
+      "primary_url": "https://revistas.usp.br/sa/pt_BR/article/view/22123",
+      "unit": "Establishmentperformance/economicmanagementsurvey, notdateanglercatch-effortdiary.",
+      "decision": "Venue/enterpriseobservationsnotconvertedintotrips."
+    }
+  ],
+  "repository_screen": "BoundedtargetedMendeley/Zenodo/Figshare/SciELO/universitysearch. Mendeleycataloguebibliography and AddtoMendeleybuttons not mistakenforactualdatafiles.",
+  "no_bulk_or_model_calls": true,
+  "no_outreach": true,
+  "new_raw_trip_rows": 0,
+  "quota_added": 0,
+  "core_mutations": false
+}

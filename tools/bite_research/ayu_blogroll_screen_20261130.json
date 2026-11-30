@@ -1,0 +1,66 @@
+{
+  "schema_version": "ayu-blogroll-screen/v1",
+  "source_blogroll_url": "https://ayunodendou.com/ayunodendou_link.htm",
+  "raw_assets": [
+    {
+      "url": "https://ayunodendou.com/ayunodendou_link.htm",
+      "path": "blogroll.html",
+      "sha256": "0af69607b343fba035d886e90f7cc35f532c41bb5911935a89cc8872a1daa9e7",
+      "bytes": 19621
+    }
+  ],
+  "policy_checks": [
+    {
+      "url": "https://www.mie-1fuji.com/robots.txt",
+      "status": 404
+    },
+    {
+      "url": "https://www.mie-1fuji.com/blog/index.html",
+      "status": 301
+    }
+  ],
+  "new_raw_body_bytes": 19621,
+  "new_raw_HTML": 1,
+  "published_other_domain_links": 13,
+  "candidates": [
+    {
+      "url": "https://tunuke.ehoh.net/",
+      "discovery": "literal blogroll http link; search service canonical https",
+      "title": "Gifu Ayu diary",
+      "status": "policy_barrier_no_score_download",
+      "primary_policy": "Homepage explicitly refuses copying/transcription/reposting",
+      "published_diary_link": "2021 annual diary visible but not fetched",
+      "quota": 0
+    },
+    {
+      "url": "https://www.ztv.ne.jp/kip-swv/",
+      "discovery": "literal blogroll http link; search service canonical https",
+      "status": "copyright_no_unpermitted_republication; no raw diary download",
+      "primary_policy": "Homepage reserves rights and refuses unauthorized content/image reproduction",
+      "structure": "Personal fishing archive; current posts moved to blog in2016, no annual rows verified",
+      "quota": 0
+    },
+    {
+      "url": "https://www.ccn.aitai.ne.jp/~kemesan/index.htm",
+      "discovery": "literal blogroll http link",
+      "status": "search-service decoding failure; no guessed charset/raw retry",
+      "quota": 0
+    },
+    {
+      "url": "https://www.mie-1fuji.com/blog/index.html",
+      "discovery": "literal published blogroll link",
+      "status": "promising primary dated personal outing index, rawGET301 no redirect followed",
+      "observed_structure": "Primary index contains2007–2026 dated outings; older dates link local detail pages;2022+ mostly external blog. Same-date segment links present, not multiple independent outings",
+      "policy": "robots404; no explicit collection prohibition found in indexed homepage; full reuse permission unknown",
+      "next_step": "Inspect published redirect Location/header and exact canonical policy before bounded factual detail pilot; do not count index links as sessions",
+      "quota": 0
+    },
+    {
+      "url": "https://ja-jp.facebook.com/MarusaOtori",
+      "status": "shop/fishery aggregate context, not personal annual sessions; not fetched",
+      "quota": 0
+    }
+  ],
+  "rights": "No new source admitted; linking permission is not data reuse permission. No names, prose or locations exported. Source web screening only; raw snapshot is blogroll SHA-pinned.",
+  "result": "No new verified raw personal session rows. One promising long dated personal archive requires permitted canonical detail pilot."
+}

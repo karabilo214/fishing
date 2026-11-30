@@ -1,0 +1,507 @@
+{
+  "source_counts": {
+    "reviewed": 48,
+    "manually_supported": 29,
+    "sources_with_retained_quantity_facts": 43,
+    "supported_but_not_proposed": 29
+  },
+  "tuple_precision": null,
+  "tuple_precision_wilson95": null,
+  "coverage_of_manually_supported": 0.0,
+  "coverage_wilson95": [
+    0,
+    0.11696979849974075
+  ],
+  "proposal_fraction_of_sample": 0.0,
+  "component_agreements_among_proposed": {
+    "single_quantity": 0,
+    "actor": 0,
+    "count": 0,
+    "endpoint": 0,
+    "elapsed": 0,
+    "response_kind": 0
+  },
+  "exact_errors": [],
+  "ci_unit": "source_report_descriptive_binomial_not_proven_independent_outings",
+  "quota_added": 0,
+  "format": "fishtactix.personal-elapsed-heldout-audit/v1",
+  "protocol_sha256": "f70c58e430cd2668b9f5656f27c27116ec8df130d1597501dd86b394c3bedbaa",
+  "extractor_sha256": "c1a327375750b77bbac97b35357d9c5aaa6ba735f5b4e7ed9f7f69258dc65609",
+  "heldout_review_sha256": "0c9bcb7fd7c118f261526889617f371962e6c8a53e14bfbbbf1bd147c2db2246",
+  "split": "48new_sources_excludes240_development",
+  "source_group_bounds": "Casting staff candidate-queue Japanese Ayu/Waka/Hera; not random all-trip success/bite prediction or Eurasian transfer validation",
+  "model_calls": 0,
+  "new_downloads": 0,
+  "method": "Current Codex agent manually reviewed all selected sources before running frozen extractor predictions; no independent external adjudicator. This holdout is now consumed for evaluation, not a future holdout.",
+  "selection_reproduced": true,
+  "network_forbidden_replay_identical": true,
+  "missed_supported_sources": [
+    {
+      "report_id": "2940649",
+      "source_asset_sha256": "3b96d0da22a28896d71477301d0fbeeca97febb81d2f9ae9dd5f85abaa8e0a84",
+      "profile_id": "ayu",
+      "personal_count": 18,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 0,
+      "matching_fact_guards": [],
+      "failure_class": "no_prose_quantity_equal_to_reviewed_outcome_table_or_context_needed"
+    },
+    {
+      "report_id": "4804520",
+      "source_asset_sha256": "8b8f52ca7b11b838d0d76e73f19c3c55e93a4e4b178c8dcf68d759c8381900d0",
+      "profile_id": "ayu",
+      "personal_count": 1,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 2,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "3304974",
+      "source_asset_sha256": "554a778f8db5025eec0b9212a8e9161c27af4b8ef986f943d379786c66f3a52c",
+      "profile_id": "ayu",
+      "personal_count": 9,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "4526275",
+      "source_asset_sha256": "ba9c37330631667a97aee599cf90e059bbf1a2eb388e9bc28a0231cb0e0904a0",
+      "profile_id": "ayu",
+      "personal_count": 13,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "2623189",
+      "source_asset_sha256": "5433d8f29847985cf1eac5b3b12c8664f1ae30dac9de58147e7e4b95fcc381e8",
+      "profile_id": "ayu",
+      "personal_count": 6,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "4743871",
+      "source_asset_sha256": "af240ac47f23f4426a034d45fcf1f0aa3e7f31fc48f8dc73e897605f5d3c189a",
+      "profile_id": "ayu",
+      "personal_count": 9,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "4465346",
+      "source_asset_sha256": "78b9e9c19ab87d48b2903480fc40e41e7af562c28c297dbeee6330aff4b8db11",
+      "profile_id": "ayu",
+      "personal_count": 7,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "multiple_day_scope_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "4531287",
+      "source_asset_sha256": "2cef4778a737665cf20ed8c5a1b5ce2d064a282f2e877e7b17a2bddd8b8a7f4f",
+      "profile_id": "ayu",
+      "personal_count": 6,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "4441913",
+      "source_asset_sha256": "89a441b8dd81ec383780be24bfc09dbfab5e1d3aadb291e986e875291a075fa1",
+      "profile_id": "ayu",
+      "personal_count": 11,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 0,
+      "matching_fact_guards": [],
+      "failure_class": "no_prose_quantity_equal_to_reviewed_outcome_table_or_context_needed"
+    },
+    {
+      "report_id": "3863021",
+      "source_asset_sha256": "f12ea4f6090f41f6ea107e1b8e998e89a5e33157b915aad1ccc44d3ff3455c46",
+      "profile_id": "ayu",
+      "personal_count": 25,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_final_result",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "5010017",
+      "source_asset_sha256": "2d731e7a875c0d90fd61778e052dd0a554b2cacb35a92ee96f5b77bc0141d777",
+      "profile_id": "ayu",
+      "personal_count": 15,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "2936412",
+      "source_asset_sha256": "1afc006919ac91514159c9a12d2d4a38d46a37cff81375e5914669a92de08ae1",
+      "profile_id": "ayu",
+      "personal_count": 11,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 0,
+      "matching_fact_guards": [],
+      "failure_class": "no_prose_quantity_equal_to_reviewed_outcome_table_or_context_needed"
+    },
+    {
+      "report_id": "3895829",
+      "source_asset_sha256": "520c48d93d68e0a7542ea5b87435520f90cbf04da0f25f6168831dfd170fbcb5",
+      "profile_id": "ayu",
+      "personal_count": 20,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_final_result",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "5041245",
+      "source_asset_sha256": "0b83a02283f5fedc2d29c3a87b9b1aa35ef10809765a297cd0e3ae84aa7ae212",
+      "profile_id": "ayu",
+      "personal_count": 39,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 0,
+      "matching_fact_guards": [],
+      "failure_class": "no_prose_quantity_equal_to_reviewed_outcome_table_or_context_needed"
+    },
+    {
+      "report_id": "3351553",
+      "source_asset_sha256": "77df5aac211859185a9813587c338f7481745fae302980e501a0e44e4b9eb4a3",
+      "profile_id": "ayu",
+      "personal_count": 13,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "4800593",
+      "source_asset_sha256": "f395f7fb4d767b411d915a3efd7386d8880f2374bb11509b2bfccf608420fc87",
+      "profile_id": "ayu",
+      "personal_count": 6,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 0,
+      "matching_fact_guards": [],
+      "failure_class": "no_prose_quantity_equal_to_reviewed_outcome_table_or_context_needed"
+    },
+    {
+      "report_id": "3592365",
+      "source_asset_sha256": "ff90a109d0f418560534f1cbcd9478d05006055baa8ef43c56eac043256527bb",
+      "profile_id": "ayu",
+      "personal_count": 10,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "noncurrent_or_intended"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "3377958",
+      "source_asset_sha256": "fd6d6747462b34c37cc0fe607e749d3ce73e3f004c959962564c46a187f982a3",
+      "profile_id": "wakasagi",
+      "personal_count": 209,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_final_result",
+      "matching_numeric_fact_count": 2,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "3116525",
+      "source_asset_sha256": "de0939c27d401aa899c25210bc76789268518b8b7df52ba7fedd9c131961f7a1",
+      "profile_id": "wakasagi",
+      "personal_count": 21,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "4350071",
+      "source_asset_sha256": "5efbb2e430a7c8c92dd9692c1f4e0b1ef258e859bb247ab49f0977912d13105a",
+      "profile_id": "wakasagi",
+      "personal_count": 7,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "endpoint_unresolved",
+        "noncurrent_or_intended"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "4865873",
+      "source_asset_sha256": "7c87c6439a0f5b67a141d6a0312e727d0ea804873bb35a0192ffe202a050d6b3",
+      "profile_id": "wakasagi",
+      "personal_count": 5,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 2,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "4649868",
+      "source_asset_sha256": "0b4923c0a7edb6552088217be2bb3d3d4349b68dc231e5a92f344a3965c2b21f",
+      "profile_id": "wakasagi",
+      "personal_count": 207,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "3949169",
+      "source_asset_sha256": "b532ceea65e16cb043eff4d397e8a4e06b8a65f3ff35a2c62ed1c3181e46496f",
+      "profile_id": "wakasagi",
+      "personal_count": 93,
+      "response_kind": "source_reported_count",
+      "endpoint": "bounded_interval_result",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "5166296",
+      "source_asset_sha256": "05c0a67b0455b712de5c9114ab8996044e12669f4812c100d5bf6cb74e7aecf3",
+      "profile_id": "wakasagi",
+      "personal_count": 558,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_final_result",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "5281634",
+      "source_asset_sha256": "8022a6172c68f160ad605166268bcd9bd930cad277149fb09c1fd8e8b188bb98",
+      "profile_id": "herabuna",
+      "personal_count": 31,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved",
+        "endpoint_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "5099834",
+      "source_asset_sha256": "d5db57fd5e7283de1fcf4db51386d85bbbbc65621991c7950411ce1c82fe7e66",
+      "profile_id": "herabuna",
+      "personal_count": 7,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 0,
+      "matching_fact_guards": [],
+      "failure_class": "no_prose_quantity_equal_to_reviewed_outcome_table_or_context_needed"
+    },
+    {
+      "report_id": "3712697",
+      "source_asset_sha256": "fffd8447dda428a85762f3de5ba78a519ac49632025acc76c433f212f3abb04d",
+      "profile_id": "herabuna",
+      "personal_count": 4,
+      "response_kind": "natural_capture_count",
+      "endpoint": "bounded_interval_result",
+      "matching_numeric_fact_count": 0,
+      "matching_fact_guards": [],
+      "failure_class": "no_prose_quantity_equal_to_reviewed_outcome_table_or_context_needed"
+    },
+    {
+      "report_id": "3176718",
+      "source_asset_sha256": "d63df6345ab054cf71eacc7d3d2f632faed5ca6d8db5a635e6a4d26eb58fc65f",
+      "profile_id": "herabuna",
+      "personal_count": 10,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_ending",
+      "matching_numeric_fact_count": 1,
+      "matching_fact_guards": [
+        "actor_unresolved"
+      ],
+      "failure_class": "retained_quantity_does_not_satisfy_local_semantic_tuple_rules"
+    },
+    {
+      "report_id": "4509300",
+      "source_asset_sha256": "73286f8d3900ca8430c6392ea35e5910c61eb325b7b1065a3c6434659f989ed4",
+      "profile_id": "herabuna",
+      "personal_count": 52,
+      "response_kind": "source_reported_count",
+      "endpoint": "explicit_final_result",
+      "matching_numeric_fact_count": 0,
+      "matching_fact_guards": [],
+      "failure_class": "no_prose_quantity_equal_to_reviewed_outcome_table_or_context_needed"
+    }
+  ],
+  "miss_reason_counts": {
+    "no_prose_quantity_equal_to_reviewed_outcome_table_or_context_needed": 8,
+    "retained_quantity_does_not_satisfy_local_semantic_tuple_rules": 21
+  },
+  "development_overlap_exact_report_ids": 0,
+  "development_overlap_author_day_candidates": 0,
+  "development_overlap_exact_public_place_day_candidates": 0,
+  "same_place_day_is_not_duplicate": true,
+  "recommendation": "Do not promote this frozen version to automatic qualification: zero complete proposals and insufficient coverage. Retained partial quantities and source spans can support review. Any broader actor-continuity/table binding rules require a new version and fresh heldout after using these48 as development.",
+  "by_profile": {
+    "ayu": {
+      "source_counts": {
+        "reviewed": 24,
+        "manually_supported": 17,
+        "sources_with_retained_quantity_facts": 23,
+        "supported_but_not_proposed": 17
+      },
+      "tuple_precision": null,
+      "tuple_precision_wilson95": null,
+      "coverage_of_manually_supported": 0.0,
+      "coverage_wilson95": [
+        0,
+        0.1843181350088518
+      ],
+      "proposal_fraction_of_sample": 0.0,
+      "component_agreements_among_proposed": {
+        "single_quantity": 0,
+        "actor": 0,
+        "count": 0,
+        "endpoint": 0,
+        "elapsed": 0,
+        "response_kind": 0
+      },
+      "exact_errors": [],
+      "ci_unit": "source_report_descriptive_binomial_not_proven_independent_outings",
+      "quota_added": 0
+    },
+    "wakasagi": {
+      "source_counts": {
+        "reviewed": 12,
+        "manually_supported": 7,
+        "sources_with_retained_quantity_facts": 10,
+        "supported_but_not_proposed": 7
+      },
+      "tuple_precision": null,
+      "tuple_precision_wilson95": null,
+      "coverage_of_manually_supported": 0.0,
+      "coverage_wilson95": [
+        0,
+        0.35433043506668743
+      ],
+      "proposal_fraction_of_sample": 0.0,
+      "component_agreements_among_proposed": {
+        "single_quantity": 0,
+        "actor": 0,
+        "count": 0,
+        "endpoint": 0,
+        "elapsed": 0,
+        "response_kind": 0
+      },
+      "exact_errors": [],
+      "ci_unit": "source_report_descriptive_binomial_not_proven_independent_outings",
+      "quota_added": 0
+    },
+    "herabuna": {
+      "source_counts": {
+        "reviewed": 12,
+        "manually_supported": 5,
+        "sources_with_retained_quantity_facts": 10,
+        "supported_but_not_proposed": 5
+      },
+      "tuple_precision": null,
+      "tuple_precision_wilson95": null,
+      "coverage_of_manually_supported": 0.0,
+      "coverage_wilson95": [
+        0,
+        0.43448246478317476
+      ],
+      "proposal_fraction_of_sample": 0.0,
+      "component_agreements_among_proposed": {
+        "single_quantity": 0,
+        "actor": 0,
+        "count": 0,
+        "endpoint": 0,
+        "elapsed": 0,
+        "response_kind": 0
+      },
+      "exact_errors": [],
+      "ci_unit": "source_report_descriptive_binomial_not_proven_independent_outings",
+      "quota_added": 0
+    }
+  }
+}

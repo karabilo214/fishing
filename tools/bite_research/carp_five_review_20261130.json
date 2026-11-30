@@ -1,0 +1,280 @@
+{
+  "format_version": 1,
+  "selection": {
+    "selection_before_fetch": true,
+    "method": "Five year strata; minimum SHA256(carp-stratified-v1|literal href) within each year, not outcome selected.",
+    "prior_registry_sha256": "b749e867e1f73ead1f10474f41f09a837b333f00caff8a97f5f34cb10cfa5adc",
+    "selected": [
+      {
+        "year_stratum": 2004,
+        "literal_href": "04/04-807.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/04/04-807.html"
+      },
+      {
+        "year_stratum": 2009,
+        "literal_href": "2009/09-0712.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2009/09-0712.html"
+      },
+      {
+        "year_stratum": 2014,
+        "literal_href": "2014/new014-0831.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2014/new014-0831.html"
+      },
+      {
+        "year_stratum": 2019,
+        "literal_href": "2019/19-0515.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2019/19-0515.html"
+      },
+      {
+        "year_stratum": 2025,
+        "literal_href": "2025/25-0511.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2025/25-0511.html"
+      }
+    ],
+    "budget_bytes": 500000
+  },
+  "assets": [
+    {
+      "path": "article-0.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/04/04-807.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "12661",
+      "bytes": 12661,
+      "sha256": "5b58f00cdbcdcbbbbd3e202403c78f59e69ba7d66bfd13d10d0cc326f9171190"
+    },
+    {
+      "path": "article-1.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2009/09-0712.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "20077",
+      "bytes": 20077,
+      "sha256": "111d59b553f7438d35f623413a75fce82e463dddbdf606a0be834df50cbeca47"
+    },
+    {
+      "path": "article-2.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2014/new014-0831.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "25181",
+      "bytes": 25181,
+      "sha256": "16392ac64f0b4865cb3095e84b21313ae55b54e71a0eb71903605c7c3d7054dc"
+    },
+    {
+      "path": "article-3.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2019/19-0515.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "21604",
+      "bytes": 21604,
+      "sha256": "512c5b2d7ca2d4edcf6ff5718ce4a0386c6191f857602d700e01ebc719263c04"
+    },
+    {
+      "path": "article-4.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2025/25-0511.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "56260",
+      "bytes": 56260,
+      "sha256": "2d1c09f4036ae1430d285dc9fd3025f6a4429b65aea5775655b5c581a67de891"
+    }
+  ],
+  "total_new_bytes": 135783,
+  "facts": [
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "04/04-807.html",
+      "source_url": "https://carpfishingroad.main.jp/carpfishing_diary/04/04-807.html",
+      "source_sha256": "5b58f00cdbcdcbbbbd3e202403c78f59e69ba7d66bfd13d10d0cc326f9171190",
+      "year_evidence": "Explicit parent annual section; source title when present corroborates.",
+      "date_start": "2004-08-07",
+      "date_end": "2004-08-08",
+      "source_time_header": "8月7日~8月8日 7日午後3時~8日午後12時",
+      "outing_unit": "One article-defined outing; multi-day not split",
+      "source_target_label": "鯉",
+      "target_taxa": [],
+      "feeding_group_candidate": "mixed_pending_common_name_taxonomy_review",
+      "actor_scope": "Principal personal diary reporter; companions not pooled",
+      "reported_catch_count": null,
+      "landed_carp_lower_bound": 1,
+      "lower_bound_not_whole_total": true,
+      "explicit_landed_zero": false,
+      "reported_net_rod_seconds": null,
+      "reported_whole_clock_seconds": null,
+      "whole_clock_not_active_fishing": true,
+      "source_notes": "Year-to-date twentieth fish is not20outingfish. Afternoon12notation ambiguous; no elapsed guess.",
+      "fate": "Individual release evidence where present; whole outing fate unknown",
+      "author_cluster_sha256": "ca93fc72631e7cf13672f0e80956dd704925bee42c3156b56ae545b90250b8fa",
+      "country": null,
+      "quota_eligible": false,
+      "use_masks": {
+        "dated_outing": true,
+        "catch_positive_presence": true,
+        "exact_whole_total": false,
+        "exact_whole_clock_window": false,
+        "direct_rate_calibration": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2009/09-0712.html",
+      "source_url": "https://carpfishingroad.main.jp/carpfishing_diary/2009/09-0712.html",
+      "source_sha256": "111d59b553f7438d35f623413a75fce82e463dddbdf606a0be834df50cbeca47",
+      "year_evidence": "Explicit parent annual section; source title when present corroborates.",
+      "date_start": "2009-07-12",
+      "date_end": "2009-07-12",
+      "source_time_header": "7月12日;午前10時すぎ~午後8時",
+      "outing_unit": "One article-defined outing; multi-day not split",
+      "source_target_label": "鯉",
+      "target_taxa": [],
+      "feeding_group_candidate": "mixed_pending_common_name_taxonomy_review",
+      "actor_scope": "Principal personal diary reporter; companions not pooled",
+      "reported_catch_count": null,
+      "landed_carp_lower_bound": 1,
+      "lower_bound_not_whole_total": true,
+      "explicit_landed_zero": false,
+      "reported_net_rod_seconds": null,
+      "reported_whole_clock_seconds": null,
+      "whole_clock_not_active_fishing": true,
+      "source_notes": "Companions catch fish separately. Approximate start10past; notexact10. No borrowed group fish count.",
+      "fate": "Individual release evidence where present; whole outing fate unknown",
+      "author_cluster_sha256": "ca93fc72631e7cf13672f0e80956dd704925bee42c3156b56ae545b90250b8fa",
+      "country": null,
+      "quota_eligible": false,
+      "use_masks": {
+        "dated_outing": true,
+        "catch_positive_presence": true,
+        "exact_whole_total": false,
+        "exact_whole_clock_window": false,
+        "direct_rate_calibration": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2014/new014-0831.html",
+      "source_url": "https://carpfishingroad.main.jp/carpfishing_diary/2014/new014-0831.html",
+      "source_sha256": "16392ac64f0b4865cb3095e84b21313ae55b54e71a0eb71903605c7c3d7054dc",
+      "year_evidence": "Explicit parent annual section; source title when present corroborates.",
+      "date_start": "2014-08-30",
+      "date_end": "2014-08-31",
+      "source_time_header": "8月30日16時~8月31日17時",
+      "outing_unit": "One article-defined outing; multi-day not split",
+      "source_target_label": "鯉",
+      "target_taxa": [],
+      "feeding_group_candidate": "mixed_pending_common_name_taxonomy_review",
+      "actor_scope": "Principal personal diary reporter; companions not pooled",
+      "reported_catch_count": null,
+      "landed_carp_lower_bound": 2,
+      "lower_bound_not_whole_total": true,
+      "explicit_landed_zero": false,
+      "reported_net_rod_seconds": null,
+      "reported_whole_clock_seconds": 90000,
+      "whole_clock_not_active_fishing": true,
+      "source_notes": "Two landed principal fish evidenced; prior-trip smallcarp and earlier failures excluded.",
+      "fate": "Individual release evidence where present; whole outing fate unknown",
+      "author_cluster_sha256": "ca93fc72631e7cf13672f0e80956dd704925bee42c3156b56ae545b90250b8fa",
+      "country": null,
+      "quota_eligible": false,
+      "use_masks": {
+        "dated_outing": true,
+        "catch_positive_presence": true,
+        "exact_whole_total": false,
+        "exact_whole_clock_window": true,
+        "direct_rate_calibration": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2019/19-0515.html",
+      "source_url": "https://carpfishingroad.main.jp/carpfishing_diary/2019/19-0515.html",
+      "source_sha256": "512c5b2d7ca2d4edcf6ff5718ce4a0386c6191f857602d700e01ebc719263c04",
+      "year_evidence": "Explicit parent annual section; source title when present corroborates.",
+      "date_start": "2019-05-15",
+      "date_end": "2019-05-16",
+      "source_time_header": "5月15日~5月16日",
+      "outing_unit": "One article-defined outing; multi-day not split",
+      "source_target_label": "鯉",
+      "target_taxa": [],
+      "feeding_group_candidate": "mixed_pending_common_name_taxonomy_review",
+      "actor_scope": "Principal personal diary reporter; companions not pooled",
+      "reported_catch_count": null,
+      "landed_carp_lower_bound": 1,
+      "lower_bound_not_whole_total": true,
+      "explicit_landed_zero": false,
+      "reported_net_rod_seconds": null,
+      "reported_whole_clock_seconds": null,
+      "whole_clock_not_active_fishing": true,
+      "source_notes": "Prior failed outing described in introduction is not this outing zero. Bycatch not added to carp.",
+      "fate": "Individual release evidence where present; whole outing fate unknown",
+      "author_cluster_sha256": "ca93fc72631e7cf13672f0e80956dd704925bee42c3156b56ae545b90250b8fa",
+      "country": null,
+      "quota_eligible": false,
+      "use_masks": {
+        "dated_outing": true,
+        "catch_positive_presence": true,
+        "exact_whole_total": false,
+        "exact_whole_clock_window": false,
+        "direct_rate_calibration": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2025/25-0511.html",
+      "source_url": "https://carpfishingroad.main.jp/carpfishing_diary/2025/25-0511.html",
+      "source_sha256": "2d1c09f4036ae1430d285dc9fd3025f6a4429b65aea5775655b5c581a67de891",
+      "year_evidence": "Explicit parent annual section; source title when present corroborates.",
+      "date_start": "2025-05-11",
+      "date_end": "2025-05-13",
+      "source_time_header": "5月11日12時~30分;5月13日18時05分",
+      "outing_unit": "One article-defined outing; multi-day not split",
+      "source_target_label": "鯉",
+      "target_taxa": [],
+      "feeding_group_candidate": "mixed_pending_common_name_taxonomy_review",
+      "actor_scope": "Principal personal diary reporter; companions not pooled",
+      "reported_catch_count": null,
+      "landed_carp_lower_bound": 9,
+      "lower_bound_not_whole_total": true,
+      "explicit_landed_zero": false,
+      "reported_net_rod_seconds": null,
+      "reported_whole_clock_seconds": null,
+      "whole_clock_not_active_fishing": true,
+      "source_notes": "Ninth carp reported; failed tenth is not tenth landed. Start header12時~30分 malformed/ambiguous, not12:30guess.",
+      "fate": "Individual release evidence where present; whole outing fate unknown",
+      "author_cluster_sha256": "ca93fc72631e7cf13672f0e80956dd704925bee42c3156b56ae545b90250b8fa",
+      "country": null,
+      "quota_eligible": false,
+      "use_masks": {
+        "dated_outing": true,
+        "catch_positive_presence": true,
+        "exact_whole_total": false,
+        "exact_whole_clock_window": false,
+        "direct_rate_calibration": false
+      }
+    }
+  ],
+  "rights": "Prior source policy and robots404 proof pinned in selection prior registry; copyrighted source, private facts-only quarantine, no open reuse licence.",
+  "product_export": false,
+  "training_export": false,
+  "automatic_quota": 0,
+  "audit": {
+    "articles": 5,
+    "multi_day_outings": 4,
+    "positive_carp_presence": 5,
+    "exact_whole_totals": 0,
+    "exact_elapsed_whole_windows": 1,
+    "explicit_landed_zeros": 0
+  },
+  "bulk_roi_proposal": {
+    "automatic_all247_crawl": false,
+    "next_sample_articles": 15,
+    "max_wire_bytes": 1000000,
+    "method": "Preselect literal links by year strata plus zero-title strata independent of catch size; manual scope/count review before scalable extraction.",
+    "reason": "Gooddatecoverage/personalcontext; narrative quantity/companion/previousouting ambiguities mean generic regex would overcount. More useful for presence/conditional lower-bound analysis than precise CPUE until scope review."
+  }
+}

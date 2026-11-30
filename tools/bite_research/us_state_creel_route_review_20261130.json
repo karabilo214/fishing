@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "published_route_and_real_derivative_screen_no_new_sessions",
+  "assets": [
+    {
+      "path": "research-data/us-state-creel-next-20261130/CreelMN.csv",
+      "bytes": 102525,
+      "sha256": "fa9fe2ae8055ddc0cb829258e519f5bc9b4bc497c9e1b15da6c7affb7eb0ab2f"
+    },
+    {
+      "path": "research-data/us-state-creel-next-20261130/DATA_HANDLING.md",
+      "bytes": 3969,
+      "sha256": "d0840a561f0b32a370dae20fc2dbd3cbb9e6502604f3a3ffe190724a3831c3cc"
+    },
+    {
+      "path": "research-data/us-state-creel-next-20261130/R_creel-connection-api.R",
+      "bytes": 77573,
+      "sha256": "11feb34332dcac1d3a997e2f502ce3421892dbaf117cbb0fe41347835a88d96b"
+    },
+    {
+      "path": "research-data/us-state-creel-next-20261130/R_creel-discovery.R",
+      "bytes": 7242,
+      "sha256": "e5712af8e269f95a6473059335d1726340e4c441e7abd7ba73fe17cbd05553cf"
+    },
+    {
+      "path": "research-data/us-state-creel-next-20261130/api-history-full.json",
+      "bytes": 161221,
+      "sha256": "52c403d1e2af0e97d0bdc96df551b85a9509071d695307c811a698f367b3354c"
+    },
+    {
+      "path": "research-data/us-state-creel-next-20261130/api-history.json",
+      "bytes": 41551,
+      "sha256": "37c479e9bd475e64123846c27827c63f7bfe1963ee4de01e64655d8f247d919c"
+    },
+    {
+      "path": "research-data/us-state-creel-next-20261130/connect-tree.json",
+      "bytes": 27310,
+      "sha256": "699c4f667621de474bde38bb3e2317106cfcfb7861432e36e703caa47c615636"
+    },
+    {
+      "path": "research-data/us-state-creel-next-20261130/creelmn-audit.json",
+      "bytes": 400,
+      "sha256": "f20e5442d1ebec8bda525e044b97781245a312117abe9c5c5970d6421d5ce982"
+    },
+    {
+      "path": "research-data/us-state-creel-next-20261130/historic-api.R",
+      "bytes": 8415,
+      "sha256": "7a66133f54a8a9d19a31778d67de108aa02f1f4922fe743ab44ed23425c6d593"
+    },
+    {
+      "path": "research-data/us-state-creel-next-20261130/unl-endpoint-check.json",
+      "bytes": 321,
+      "sha256": "f46739fb795592cb685a83d99af30ce60f70bb7f9bd04a3bf21d32306986f4de"
+    },
+    {
+      "path": "research-data/us-state-creel-next-20261130/vignettes_getting-started.Rmd",
+      "bytes": 13001,
+      "sha256": "e8259e3c0770e9eb91e644a044ce3eefa7c3992165d6808e0c7f7b37f834c7df"
+    }
+  ],
+  "budgets": {
+    "metadata_bytes": 341003,
+    "metadata_cap": 1000000,
+    "actual_csv_bytes": 102525,
+    "actual_pilot_cap": 1000000
+  },
+  "unl": {
+    "prior_review": "tools/bite_research/us_freshwater_unl_followup_20261130.json",
+    "new_primary_repo": "https://github.com/chrischizinski/tidycreel.connect",
+    "current_commit": "606541c51f23979d6b3c66230d87534e85e6ac8b",
+    "historical_commit": "b219f9bd8099ef5be654916c56cd3d6ebdf3aa36",
+    "historic_file": "R/creel-connection-api.R",
+    "published_route": "AnalysisData/CatchRecords",
+    "published_uid_parameter": "Creel_UIDs",
+    "published_base": "http://creelsurvey.unl.edu/api/",
+    "https_scheme_evidence": "Previouslyobservedserver301toHTTPS preservedinpriorreview.",
+    "public_survey_id_source": "Primarybookexample and samehistoricpackageexample, notinvented/retrievedfromauth.",
+    "endpoint_check": {
+      "published_path": "AnalysisData/CatchRecords",
+      "published_parameter": "Creel_UIDs",
+      "example_survey_sha256": "75cca99448f1f89a8c2e709cec2227650e0374b634a8f8c2591d6d000257f6ce",
+      "method": "GET",
+      "auth": false,
+      "redirects_allowed": false,
+      "cap": 1000000,
+      "error_type": "HTTPError",
+      "http_status": 404
+    },
+    "conclusion": "Precisedocumentedroute returned404withoutredirect/auth. DoesnotestablishwholeAPIabsent. GetCatchData prose is not proof literalURLGetCatchData; no guessedroute requested.",
+    "current_package_scope": "Agency-agnostic connector ships noagencyendpoint/fieldnames; DATA_HANDLINGstatesnodatasetandallfixtures synthetic. MITsoftwarelicence doesnotlicensedata."
+  },
+  "creelmn": {
+    "primary_code": "https://github.com/fishR-Core-Team/FSAdata",
+    "documentation": "https://fishr-core-team.github.io/FSAdata/reference/index.html",
+    "published_source": "Cook et al.2001 Creel limits in Minnesota: a proposal for change. Fisheries26:19\u201326.",
+    "audit": {
+      "url": "https://raw.githubusercontent.com/fishR-Core-Team/FSAdata/main/data-raw/CreelMN.csv",
+      "bytes": 102525,
+      "sha256": "fa9fe2ae8055ddc0cb829258e519f5bc9b4bc497c9e1b15da6c7affb7eb0ab2f",
+      "columns": [
+        "species",
+        "harvest"
+      ],
+      "rows": 14550,
+      "species_counts": {
+        "WAE": 6653,
+        "LMB": 1146,
+        "NOP": 1761,
+        "Crappie": 1392,
+        "Sunfish": 1983,
+        "YEP": 1615
+      }
+    },
+    "unit": "Derivedspecies-harvest observations reconstructedfrompublishedfrequencytables, notsourceinterviewIDs.",
+    "value": "Realhistoricalharvestdistribution, notartificialrandomtoy; canretainpartialaggregateevidence separately.",
+    "limits": [
+      "Onlyspeciesandharvestcolumns; nolake/date/effort/party/method/actualcatchtotal.",
+      "Sunfish/Crappie generic labels notforcedintoscientificspecies.",
+      "Zero harvest doesnotmeanzerocatch.",
+      "Expandedtablefrequencies cannotbeclaimed14550independentnewtriprecords or matchedtoweather."
+    ],
+    "decision": "Noquota/noadapterintegration; derivativecountsquarantined."
+  },
+  "other_state_screen": [
+    {
+      "state": "WI",
+      "primary": "https://dnr.wisconsin.gov/topic/Fishing/data/infosystem",
+      "finding": "AgencyconfirmsinterviewsstoredinFMIS; publishedlinks areTreatyCreelSummary/bySpecies/bySpeciesYear. NoactualpublicindividualinterviewCSVlinkestablishedhere."
+    },
+    {
+      "state": "MN",
+      "finding": "PriorSaukindexbarrier not retried; newCreelMNderivative reviewedabove."
+    },
+    {
+      "state": "TN",
+      "finding": "Boundedpublishedservice/websearch didnotlocateanoriginalindividualcreelCSV/ArcGISinterviewservice. Thisisnotproofdataabsence."
+    },
+    {
+      "state": "MI",
+      "published_service": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/ArcGIS/rest/services/Creel_Survey_Location_Information/FeatureServer",
+      "finding": "ActualpublishedservicecontainsCreelSites/CreelSurveyArea geometries, notanglerinterviews; noundocumentedlayer/queryguess."
+    }
+  ],
+  "quota_added": 0,
+  "new_independent_sessions": 0,
+  "next_step": "Seekanotherprimaryreleaseorlegitimatelyupdateddocumentedservice; avoidrepeat404/403anddo notclaimfrequencyexpansionsasseparateobservations."
+}

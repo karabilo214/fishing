@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "reviewed_on": "2026-11-30",
   "source_id": "noaa_mrip2024",
   "source_archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
@@ -85,14 +85,51 @@
       "feeding_source": "https://dlnr.hawaii.gov/dar/files/2016/03/Fishing_in_Hawaii.pdf#page=70",
       "review_status": "reviewed_typical_profile",
       "review_evidence_file": "noaa_mullet_herb_target_review_20261130.json"
+    },
+    {
+      "source_code": "8850030302",
+      "expected_source_label": "ATLANTIC MACKEREL",
+      "scientific_name": "Scomber scombrus",
+      "identity_source": "https://www.fisheries.noaa.gov/species/atlantic-mackerel",
+      "feeding_source": "https://doi.org/10.1016/j.pocean.2018.04.014",
+      "review_status": "reviewed_typical_profile",
+      "review_evidence_file": "atlantic_mackerel_typical_profile_review_20261130.json"
+    },
+    {
+      "source_code": "8836010101",
+      "expected_source_label": "STRIPED MULLET",
+      "scientific_name": "Mugil cephalus",
+      "identity_source": "https://rivers.dwer.wa.gov.au/species/mugil-cephalus/",
+      "feeding_source": "https://tropicalstudies.org/rbt/attachments/volumes/vol50-1/30-S%C3%A1nchez_Stomach.pdf",
+      "review_status": "reviewed_typical_profile",
+      "review_evidence_file": "mullet_typical_profile_reassessment_20261130.json"
+    },
+    {
+      "source_code": "8836010102",
+      "expected_source_label": "WHITE MULLET",
+      "scientific_name": "Mugil curema",
+      "identity_source": "https://www.lsu.edu/seagrantfish/biological/misc/whitemullet.htm",
+      "feeding_source": "https://tropicalstudies.org/rbt/attachments/volumes/vol50-1/30-S%C3%A1nchez_Stomach.pdf",
+      "review_status": "reviewed_typical_profile",
+      "review_evidence_file": "mullet_typical_profile_reassessment_20261130.json"
     }
   ],
-  "not_force_assigned": [
+  "not_force_assigned": [],
+  "additional_candidate_review_sha256": "e12b2f0998565a04e4b28affa4b71097ebc1556f45331e1544ed5d6047cde1ea",
+  "superseded_reasoning": [
     {
       "source_label": "ATLANTIC MACKEREL",
-      "reason": "Plankton dominates some contexts, but fish, shrimp and squid also occur; investigate seasonal and regional diet instead of assigning universal exclusive plankton feeding.",
-      "primary_source": "https://www.fisheries.noaa.gov/species/atlantic-mackerel"
+      "review_evidence_file": "atlantic_mackerel_typical_profile_review_20261130.json",
+      "decision": "Exclusive diet is not required for any typical profile; direct Northwest Atlantic feeding study supports a bounded nonexclusive planktivore profile."
+    },
+    {
+      "source_labels": [
+        "STRIPED MULLET",
+        "WHITE MULLET"
+      ],
+      "frozen_previous_review": "noaa_mullet_herb_target_review_20261130.json",
+      "review_evidence_file": "mullet_typical_profile_reassessment_20261130.json",
+      "decision": "Incidental animal food or uncertain detrital origin alone does not establish mixed-guild dominance; typical benthic algal primary-consumer profile retained with explicit detritivory trait."
     }
-  ],
-  "additional_candidate_review_sha256": "e12b2f0998565a04e4b28affa4b71097ebc1556f45331e1544ed5d6047cde1ea"
+  ]
 }

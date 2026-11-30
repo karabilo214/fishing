@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "status": "bounded_rollout_proposal_not_executed",
+  "source": "ayunodendou_personal_annual_diary",
+  "published_year_scope": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "existing_body_years": [
+    2024
+  ],
+  "remaining_head_requests": 26,
+  "head_statuses": {
+    "200": 26
+  },
+  "published_content_length_sum_bytes": 1214094,
+  "max_page_content_length": 67330,
+  "heads": [
+    {
+      "url": "https://ayunodendou.com/2000cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "31058",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:14:04 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/2001cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "38111",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:14:04 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/2002cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "34514",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:14:04 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/2003cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "31145",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:14:05 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/2004cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "37097",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:14:05 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/2005cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "40023",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:14:05 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/2006cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "37018",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:14:06 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/2007cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "44064",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:14:06 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/2009cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "63376",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:14:18 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/2010cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "62939",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:14:34 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-08/2008cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "51915",
+      "content_type": "text/html",
+      "last_modified": "Tue, 15 Apr 2025 07:38:59 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-11/2011cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "63513",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:15:19 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-12/2012cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "56201",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:15:36 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-13/2013cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "60435",
+      "content_type": "text/html",
+      "last_modified": "Fri, 07 Nov 2014 04:15:37 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-14/2014cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "56917",
+      "content_type": "text/html",
+      "last_modified": "Tue, 17 Feb 2015 06:56:15 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-15/2015cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "67330",
+      "content_type": "text/html",
+      "last_modified": "Sun, 25 Oct 2015 22:40:11 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-16/2016cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "49641",
+      "content_type": "text/html",
+      "last_modified": "Sun, 23 Oct 2016 23:03:55 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-17/2017cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "55627",
+      "content_type": "text/html",
+      "last_modified": "Mon, 19 Mar 2018 01:54:42 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-18/2018cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "51601",
+      "content_type": "text/html",
+      "last_modified": "Wed, 17 Apr 2019 01:39:18 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-19/2019cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "52053",
+      "content_type": "text/html",
+      "last_modified": "Sun, 29 Sep 2019 21:41:49 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-20/2020cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "12291",
+      "content_type": "text/html",
+      "last_modified": "Thu, 25 Jun 2020 22:20:33 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-21/2021cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "37789",
+      "content_type": "text/html",
+      "last_modified": "Sun, 10 Oct 2021 22:17:52 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-22/2022cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "45676",
+      "content_type": "text/html",
+      "last_modified": "Sat, 29 Oct 2022 04:04:05 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-23/2023cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "42164",
+      "content_type": "text/html",
+      "last_modified": "Mon, 09 Oct 2023 02:18:15 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-25/2025cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "47288",
+      "content_type": "text/html",
+      "last_modified": "Fri, 01 May 2026 05:27:08 GMT"
+    },
+    {
+      "url": "https://ayunodendou.com/ayu-26/2026cyoukouki.html",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "44308",
+      "content_type": "text/html",
+      "last_modified": "Wed, 14 Oct 2026 07:09:37 GMT"
+    }
+  ],
+  "head_manifest_sha256": "a75cc5c3064aed77505b03bae042b328d951eee33bc006eeab7ae23358d1c2bf",
+  "proposed_rollout": {
+    "maximum_new_requests": 26,
+    "maximum_new_body_bytes": 1500000,
+    "maximum_page_bytes": 100000,
+    "minimum_seconds_between_requests": 1,
+    "retries": 0,
+    "photos_video_downloads": 0,
+    "stop_on": [
+      "401",
+      "403",
+      "429",
+      "unexpected_redirect",
+      "budgetexhausted",
+      "bodylengthorSHAinconsistency"
+    ],
+    "scope": "Onlyliteralpublishedannualpages2000\u20132026excludingalreadycached2024; no guessed1999URLs.",
+    "normalization": "Separateyearschemaauditbeforecombining; outingdayoneunit, authorclusterconstant, repeatedsamepost/daydedup, source_reportedcounts, decoyunknownnotminus2.",
+    "rights": "Remainresearchquarantine, nofullproseredistribution/productlicenceclaim.",
+    "quota": "No promisedquota beforeactualrow/schema/scopeaudit."
+  },
+  "overlap_coordination": "Otheragentcachedsame2024/home/archive and3detailbodies; onepublicsourceonly. Reusepinsoromitduplicateinventory, notnewcohort.",
+  "pilot_api": "ayu_personal_diary.load_pilot(rawroot)->(35rows,audit), currentlyonlyverified2024schema.",
+  "new_annual_bodies_downloaded": 0
+}

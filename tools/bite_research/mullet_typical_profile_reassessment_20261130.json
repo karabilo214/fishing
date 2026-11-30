@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "status": "independent_primary_biology_reassessment_stable",
+  "supersedes_reason_only": "Earlier noaa_mullet_herb_target_review_20261130.json conservative mixed recommendation; original frozen file unchanged.",
+  "source_id": "noaa_mrip2024",
+  "archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+  "entries": [
+    {
+      "source_code": "noaa_sp_code:8836010101",
+      "source_label": "STRIPED MULLET",
+      "interviews": 56,
+      "rate_ready_sessions": 25,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 25,
+      "scientific_name": "Mugil cephalus",
+      "recommended_group": "herbivores",
+      "profile_scope": "reviewed_typical_algal_detritivore_not_exclusive",
+      "verdict": "A typical microalgal/detrital primary-consumer profile fits the herbivores group better than automatically assigning mixed merely because detritus and incidental animals occur. This is an ecological grouping, not a claim all detritus is plant-derived.",
+      "traits": [
+        "benthic_microalgae",
+        "detritivory",
+        "sediment_surface_feeding",
+        "incidental_or_variable_small_animals"
+      ],
+      "life_stage_caveat": "Larval zooplanktivory is separate; no per-individual stomach or confirmedadult measurement required for typical species profile. Unknown sampled-stage retained."
+    },
+    {
+      "source_code": "noaa_sp_code:8836010102",
+      "source_label": "WHITE MULLET",
+      "interviews": 15,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1,
+      "scientific_name": "Mugil curema",
+      "recommended_group": "herbivores",
+      "profile_scope": "reviewed_typical_algal_detritivore_not_exclusive",
+      "verdict": "A typical microalgal/detrital primary-consumer profile fits the herbivores group better than automatically assigning mixed merely because detritus and incidental animals occur. This is an ecological grouping, not a claim all detritus is plant-derived.",
+      "traits": [
+        "benthic_microalgae",
+        "detritivory",
+        "sediment_surface_feeding",
+        "incidental_or_variable_small_animals"
+      ],
+      "life_stage_caveat": "Larval zooplanktivory is separate; no per-individual stomach or confirmedadult measurement required for typical species profile. Unknown sampled-stage retained."
+    }
+  ],
+  "target_union_audit": {
+    "raw_unique_interviews": 59,
+    "rate_ready_unique_interviews": 26,
+    "rate_ready_distinct_party_clusters": 26,
+    "individual_source_counts_not_additive": true
+  },
+  "primary_evidence": [
+    {
+      "url": "https://tropicalstudies.org/rbt/attachments/volumes/vol50-1/30-S%C3%A1nchez_Stomach.pdf",
+      "title": "Stomach content analysis of Mugil cephalus and Mugil curema with emphasis on diatoms in the Tamiahua lagoon, Mexico",
+      "publication": "Revista de Biologia Tropical50(1):245\u2013252,2002",
+      "asset": "tamiahua2002.pdf",
+      "locator": "Methods p245; Results p246; Discussion pp248\u2013249",
+      "summary": "Year-long sampling analyzed96 stomachs per species in a southwestern Gulf of Mexico lagoon. Benthic diatoms dominated both diets; other microscopic animal taxa occurred. The paper reports97percent diatoms, based on microscopic food-category analysis; this is not established biomass, assimilated energy, or carbon contribution. Adult cephalus algal/detrital feeding is described separately from ontogenetic zooplankton feeding. Sediment and detritus also support microbial/meiofaunal nutrition.",
+      "sample_size": 192,
+      "stage_limit": "Sampled fish length/age distributions were not reported in the inspected methods; do not label all192 confirmedadult.",
+      "geographical_relevance": "Gulf of Mexico lagoon, much closer to NOAA westernAtlantic target domain than a foreign freshwater-only study."
+    },
+    {
+      "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=7618",
+      "title": "The Striped Mullet, Mugil cephalus Linnaeus; Fish Bulletin113",
+      "status": "Primaryofficialindexedtextreviewed; directURLError no retry",
+      "summary": "Food-habits section characterizes adults as feeding on diatoms, filamentous algae, plant fibres and detritus, with occasional small animals. Original SaltonSea examination25tracts,9withfood, agreed with this pattern. Regional/historical evidence, not a contemporary Atlantic sample."
+    },
+    {
+      "url": "https://rivers.dwer.wa.gov.au/species/mugil-cephalus/",
+      "asset": "wa-sea-mullet.html",
+      "authority": "GovernmentWesternAustralia with FisheriesWesternAustralia",
+      "summary": "Official species account lists detritus, diatoms and algae, with occasional crustaceans/bivalves. Sand is a grinding substrate; ingested sediment is not itself proof of animal-food dominance."
+    },
+    {
+      "url": "https://www.lsu.edu/seagrantfish/biological/misc/whitemullet.htm",
+      "asset_reused": "research-data/noaa-herb-target-review-20261130/white-mullet.html",
+      "sha256": "725e7bbec526120410a5f46985c70f0481af2ba0f9cd446537693551649b0a7a",
+      "summary": "LSUSeaGrant identifies M.curema and algae, tiny animals and detritus. This broader description does not negate direct Gulf study diatom dominance."
+    }
+  ],
+  "classification_reasoning": [
+    "Herbivore here means a typical algal primary-consumer feeding guild, not exclusive plants. Detritivory remains an explicit trait, not relabelled as100percentplantdetritus.",
+    "Mixed should describe a substantial multi-guild feeding pattern, not any incidentalanimal or uncertaindetritus origin. Reviewed evidence does not demonstrate that mixed is a better default for these adult typical profiles.",
+    "These are bottom-surface microalgae rather than an automatic water-columnplanktivore classification.",
+    "Retain region, season, ontogeny and salinity; adults can occur across marine/estuarine/freshwater habitats, but NOAA current survey remains marine.",
+    "GEAR1 naturalbitevspossible snagging uncertainty retained without blanketveto.",
+    "No profile/core/coefficients updated; parent decides activation and union with existing reviewedgroups."
+  ],
+  "assets": {
+    "requests": 3,
+    "assets": [
+      {
+        "url": "https://tropicalstudies.org/rbt/attachments/volumes/vol50-1/30-S%C3%A1nchez_Stomach.pdf",
+        "path": "tamiahua2002.pdf",
+        "bytes_received": 144132,
+        "status": "complete",
+        "sha256": "0f0f1ddd4d4a6b4eb6f533f0ee85ba8120a18397b68dea416c16da80f4172803"
+      },
+      {
+        "url": "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=7618",
+        "path": "cdfw-striped-mullet.pdf",
+        "status": "error",
+        "error_type": "URLError"
+      },
+      {
+        "url": "https://rivers.dwer.wa.gov.au/species/mugil-cephalus/",
+        "path": "wa-sea-mullet.html",
+        "bytes_received": 12052,
+        "status": "complete",
+        "sha256": "99934ec9278ca0e1c8aa4a0b6ba919089140dc0a58efe3a2d7ba80de071670f1"
+      }
+    ],
+    "bytes_received": 156184
+  },
+  "quota_added": 0
+}

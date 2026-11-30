@@ -89,7 +89,7 @@ def unit(source, key, kind, region, waterbody, **values):
         "kind": kind,
         "region": region,
         "country": None,
-        "waterbody_key": waterbody,
+        "waterbody_key": waterbody if waterbody is not None else f"unresolved:{source}:{key}",
         "local_date": None,
         "outcomes": {},
         "target_taxa": [],
@@ -881,10 +881,7 @@ def summarise(records, profiles, groups):
                     cluster = row["context"].get("party_cluster_hash") or row["context"].get(
                         "probable_shared_outing_cluster_hash"
                     )
-                    if (
-                        row["source_id"] in {"noaa_mrip2022", "noaa_mrip2023", "noaa_mrip2024"}
-                        and not cluster
-                    ):
+                    if row["source_id"].startswith("noaa_mrip") and not cluster:
                         directed[row["region"] + ":independence_unresolved_units"].add(key)
                     else:
                         quota_key = (row["source_id"], cluster or row["unit_key"])
@@ -1285,11 +1282,50 @@ def main(argv=None):
         if annotation["report_id"] in scope_by_id:
             raise ValueError("Japanese sixth scope batch overlaps prior review")
         scope_by_id[annotation["report_id"]] = annotation
+    from .japan_scope_batch7 import REVIEW as JAPAN_SCOPE_BATCH7_REVIEW
+    from .japan_scope_batch7 import SELECTION as JAPAN_SCOPE_BATCH7_SELECTION
+    from .japan_scope_batch7 import review_batch as review_japan_scope_batch7
+    from .japan_scope_batch7 import verify_previous_pins as verify_japan_scope_batch7_previous
+    from .japan_scope_batch7 import verify_queue_selection as verify_japan_scope_batch7_queue
+
+    japan_scope_batch7_selection = json.loads(JAPAN_SCOPE_BATCH7_SELECTION.read_text())
+    batch7_previous = verify_japan_scope_batch7_previous(
+        HERE.parents[1], japan_scope_batch7_selection
+    )
+    verify_japan_scope_batch7_queue(
+        (
+            args.data / "japan-scope-candidates-v2-20261130/new-priority-candidates.json"
+        ).read_bytes(),
+        japan_scope_batch7_selection,
+        {r["report_id"] for r in batch7_previous},
+    )
+    scope_batch7_records, japan_scope_batch7_audit = review_japan_scope_batch7(
+        japan_root,
+        json.loads(JAPAN_SCOPE_BATCH7_REVIEW.read_text()),
+        {"reports": batch7_previous},
+        json.loads(JAPAN_CATALOGUE.read_text()),
+        json.loads(JAPAN_REVIEW.read_text()),
+        japan_scope_batch7_selection,
+    )
+    for annotation in scope_batch7_records:
+        if annotation["report_id"] in scope_by_id:
+            raise ValueError("Japanese seventh scope batch overlaps prior review")
+        scope_by_id[annotation["report_id"]] = annotation
     for row in japan_records:
         if row["unit_key"] in scope_by_id:
             row["context"]["scope_review"] = scope_by_id[row["unit_key"]]
     japan_shared_outing_groups = apply_probable_shared_outing_clusters(
-        japan_records, scope_batch2_records
+        japan_records,
+        scope_batch2_records
+        + [
+            {
+                "report_id": r["report_id"],
+                "probable_shared_outing_with_prior_report_ids": [
+                    peer["report_id"] for peer in r["checked_peer_links"]
+                ],
+            }
+            for r in scope_batch7_records
+        ],
     )
     japan_anchor_path = HERE / "japan_waterbody_anchors.json"
     japan_anchor_payload = json.loads(japan_anchor_path.read_text())
@@ -1414,6 +1450,60 @@ def main(argv=None):
             "attribution": "NOAA Fisheries MRIP public-use historical interview pilot, 2022/2023.",
         }
         for asset in historical_assets
+    ]
+    from .noaa_trait_extension import apply_overlays as apply_noaa_trait_extension
+    from .noaa_trait_extension import load_extension as load_noaa_trait_extension
+
+    trait_rows, trait_overlays, trait_audit = load_noaa_trait_extension(
+        historical_root,
+        unit,
+        existing_records=historical_rows,
+        repo_root=HERE.parents[1],
+        data_root=args.data,
+    )
+    inventory_sha256 = {asset["sha256"] for asset in inventory}
+    if any(a["sha256"] not in inventory_sha256 for a in trait_audit["reused_archive_assets"]):
+        raise ValueError("NOAA trait extension must reuse inventoried archives")
+    trait_audit["taxonomy_overlays_applied"] = apply_noaa_trait_extension(
+        historical_rows, trait_overlays
+    )
+    records += trait_rows
+    from .noaa_recent_pilot import SNAPSHOT as NOAA_RECENT_SNAPSHOT
+    from .noaa_recent_pilot import load_batch as load_noaa_recent_pilot
+    from .noaa_trait_extension import checked_pins as verify_noaa_extension_pins
+
+    recent_snapshot = json.loads(NOAA_RECENT_SNAPSHOT.read_text())
+    recent_pins = (
+        recent_snapshot["target_mapping_review"]["biology_evidence"]
+        + recent_snapshot["target_mapping_review"]["reused_primary_biology_assets"]
+    )
+    baseline = recent_snapshot["five_target_baseline"]
+    recent_pins += [
+        {"path": baseline[key], "sha256": baseline[key + "_sha256"]}
+        for key in ("public_code", "public_snapshot", "private_freeze_proof")
+    ]
+    protocol = recent_snapshot["protocol_evidence"]
+    recent_pins.append(
+        {
+            "path": protocol["variable_definitions_path"],
+            "sha256": protocol["variable_definitions_sha256"],
+        }
+    )
+    verify_noaa_extension_pins({"pins": recent_pins}, HERE.parents[1], args.data)
+    recent_root = args.data / "noaa-recent-pilot-20261130"
+    recent_rows, recent_audit, recent_assets = load_noaa_recent_pilot(
+        recent_root, unit, metadata_root=args.data / "noaa-20261130"
+    )
+    records += recent_rows
+    inventory += [
+        {
+            **asset,
+            "root": str(recent_root.relative_to(args.data)),
+            "source": f"noaa_mrip{asset['year']}",
+            "license": "US-public-domain",
+            "attribution": "NOAA Fisheries MRIP public-use interviews, 2020/2021/2025; borrowed observations explicitly masked.",
+        }
+        for asset in recent_assets
     ]
     eurasia_root = args.data / "eurasia-new-20261130"
     eurasia_records, eurasia_audit, eurasia_assets = load_eurasia_pilot(
@@ -1589,6 +1679,13 @@ def main(argv=None):
                 "license": "unresolved_research_quarantine_no_product_export",
             }
         )
+    from .ayu_diary_canonical import load_batch as load_ayu_diary
+
+    ayu_rows, ayu_audit, ayu_assets = load_ayu_diary(HERE.parents[1], unit, data_root=args.data)
+    records += ayu_rows
+    for asset in ayu_assets:
+        relative = Path(asset["path"])
+        inventory.append({**asset, "root": str(relative.parent), "path": relative.name})
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -1687,6 +1784,18 @@ def main(argv=None):
             "noaa_sessions": noaa_audit,
             "noaa_target_review": noaa_target_audit,
             "noaa_historical_pilot": historical_audit,
+            "noaa_trait_extension": trait_audit,
+            "noaa_recent_pilot": recent_audit,
+            "ayu_personal_annual_diary": ayu_audit,
+            "ayu_personal_annual_diary_review_sha256": hashlib.sha256(
+                (HERE / "ayu_diary_canonical.json").read_bytes()
+            ).hexdigest(),
+            "noaa_recent_snapshot_sha256": hashlib.sha256(
+                NOAA_RECENT_SNAPSHOT.read_bytes()
+            ).hexdigest(),
+            "noaa_trait_extension_review_sha256": hashlib.sha256(
+                (HERE / "noaa_trait_extension.json").read_bytes()
+            ).hexdigest(),
             "noaa_historical_snapshot_sha256": hashlib.sha256(
                 historical_snapshot_path.read_bytes()
             ).hexdigest(),
@@ -1716,6 +1825,13 @@ def main(argv=None):
             "japan_scope_batch4": japan_scope_batch4_audit,
             "japan_scope_batch5": japan_scope_batch5_audit,
             "japan_scope_batch6": japan_scope_batch6_audit,
+            "japan_scope_batch7": japan_scope_batch7_audit,
+            "japan_scope_batch7_review_sha256": hashlib.sha256(
+                JAPAN_SCOPE_BATCH7_REVIEW.read_bytes()
+            ).hexdigest(),
+            "japan_scope_batch7_selection_sha256": hashlib.sha256(
+                JAPAN_SCOPE_BATCH7_SELECTION.read_bytes()
+            ).hexdigest(),
             "himemasu_monthly_import": himemasu_audit,
             "japan_scope_batch6_review_sha256": hashlib.sha256(
                 JAPAN_SCOPE_BATCH6_REVIEW.read_bytes()

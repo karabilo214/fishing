@@ -1,0 +1,445 @@
+{
+  "format_version": 1,
+  "parent_registry": "carp_table_pilot_20261130.json",
+  "parent_registry_sha256": "c3660150832b234ecf70e618f4e47768a99870e95b6ae8c287319cbac258f29a",
+  "records": [
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2005/05-0514.html",
+      "source_sha256": "5efc9aecc340e7f2a54406924771ea3a01e8ca57433c40180e6c1cc10f0fe5c6",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": 8,
+      "principal_landed_carp_lower_bound": null,
+      "companion_landed_components": [
+        {
+          "source_label": "鯉",
+          "count": 3
+        }
+      ],
+      "reported_whole_window_seconds": null,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": true,
+      "multiday": false,
+      "source_review_note": "Explicit conclusion separates principal8 from companion3;15bites includes losses and is not15landed.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": true,
+        "principal_positive_lower_bound": false,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": false,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2006/06-1006.html",
+      "source_sha256": "ff04755046f938adcc1c68394df4648f3ce1488249aedea2f0913a9d90b2dd83",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": null,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": null,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": true,
+      "multiday": true,
+      "source_review_note": "Header ends22:00; body says weather forced departure10:00. No whole count proven; no application-sized fish is notcatchzero.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": false,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": false,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2007/07-0708.html",
+      "source_sha256": "1a42770c39aab801c0b28c4825a288d750913097ada1ddf16b4f0861ad2c99c1",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": 1,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": null,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": true,
+      "multiday": false,
+      "source_review_note": "Principal landed70cm carp at final packing; released. Earlier or companion events not pooled.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": true,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": false,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2009/09-0620.html",
+      "source_sha256": "890ad023657ba385a23b99e4a55ac62709472053fc796a3c6b7ca409ff8f2863",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": 1,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": 75600,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Principal45cm carp explicitly avoidsblank; other50cm fish and30cm fish belong companions. Futureblankprediction not currentzero.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": true,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": true,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2010/10-0619.html",
+      "source_sha256": "c39f5a29fc66b54555c82e6167174be9ef297196037715c17ac27312971c85f3",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": 3,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": 75600,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Principal thirdcarp evidenced; nine/ten snails explicitly excluded; Ugui bycatch notcarp.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": true,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": true,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2011/new011-0716.html",
+      "source_sha256": "fa42b19ae7f58510e6127e345c818e9f435f34f9e36d8b56597d3a76384f750f",
+      "target_labels": [
+        "鯉",
+        "ソウギョ"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Multiwater/multitarget stages; do not pool",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": null,
+      "companion_landed_components": [
+        {
+          "source_label": "ソウギョ",
+          "count": 1,
+          "size_cm": 92
+        }
+      ],
+      "reported_whole_window_seconds": 82800,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Explicit joint plan grasscarp stage at secondwater; companion firstgrasscarp92cm, not narrator catch. Earliercarpwaterstage distinct; no commoncarpwholecount inferred.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": false,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": true,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2012/new012-1110.html",
+      "source_sha256": "76e9424eee51a666be672e74dfe717807af8851f0a3c7c9a63e76040ea1cb735",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": 1,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": 90000,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Principal50cm carp explicitly landed afterwait; no exactwholecount inferred.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": true,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": true,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2013/new013-1005.html",
+      "source_sha256": "1253ced935f2ca0003aef89355850ca5fd27ceef344373f4fd7dbc10c0d4b22c",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": 1,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": 86400,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Principalcarp landed nearend with youngcompanion helping; companion subsequentlostfish not added.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": true,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": true,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2014/new014-0617.html",
+      "source_sha256": "0660f59fbd25f0f68535227c734ea3fb6eadea0eb34860087e8a1d5015b0b326",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": 3,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": 93600,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Principal thirdcarp landed with companionnetting; otheranglerfish notpooled.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": true,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": true,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2015/015-0627.html",
+      "source_sha256": "22301606e06c239853a4269cfa2864fc00f655ccfe88fa2f4edbed61ff48dd12",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": null,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": 86400,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Companioncrucian/otherfish and losthit do not proveprincipalcarpzero; principal outcomeunknown.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": false,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": true,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2016/16-0507.html",
+      "source_sha256": "d19d0c96094550a3a1a560fa8cc2139c49c91a58c98c54545f52030422c4d0fd",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": 0,
+      "principal_landed_carp_lower_bound": null,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": 86400,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Explicit currentouting endedblank; future retry separate. Principalcatchzero source outcome, not zerobites claim.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": true,
+        "principal_positive_lower_bound": false,
+        "principal_explicit_landed_zero": true,
+        "has_reported_clock_window": true,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2017/17-0506.html",
+      "source_sha256": "ed8b1beaf457c712bf9b86e52ac8ebc8295c113ba1886fbf43b513a0dfe18f7e",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": 4,
+      "principal_landed_carp_lower_bound": null,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": 86400,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Explicit closing summary fourcarp>60cm; future fifth/sixth hypothetical, fifthnevercame. Exactwholeprincipal4.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": true,
+        "principal_positive_lower_bound": false,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": true,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2018/18-0728.html",
+      "source_sha256": "857aef851c65a69a88f09e253b4ce0f6daf634556ab897e0488641383fa240a1",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": 1,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": 86400,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Current80cmcarp landed; initialblankexpectation overturned, Ugui bycatch separate.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": true,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": true,
+        "direct_net_effort_rate": false
+      }
+    },
+    {
+      "source_id": "carpfishingroad_personal_diary",
+      "report_id": "2019/19-0428.html",
+      "source_sha256": "b1d654e84ed523abd83e1c0fd4688f1600f2d2eef3f09cdafdb67b6ed284ba01",
+      "target_labels": [
+        "鯉"
+      ],
+      "scientific_target_taxa": [],
+      "target_scope": "Principal carp intention from personal diary context",
+      "principal_landed_carp_exact": null,
+      "principal_landed_carp_lower_bound": 1,
+      "companion_landed_components": [],
+      "reported_whole_window_seconds": null,
+      "whole_window_not_active_rod_time": true,
+      "clock_conflict": false,
+      "multiday": true,
+      "source_review_note": "Principal firstcarp landed; companion2ndcarp notprincipal; later principal lostfish not landed.",
+      "fate": "Partial individual release statements only; whole catch fate unresolved",
+      "quantity_scope": "Principal exact/lowerbound separately; no sum with companions/bycatch/year totals",
+      "actor": "Source narrator; companions separately excluded",
+      "quota_eligible": false,
+      "review_masks": {
+        "principal_exact_count": false,
+        "principal_positive_lower_bound": true,
+        "principal_explicit_landed_zero": false,
+        "has_reported_clock_window": false,
+        "direct_net_effort_rate": false
+      }
+    }
+  ],
+  "audit": {
+    "reviewed_articles": 14,
+    "exact_principal_totals": 3,
+    "explicit_principal_zeros": 1,
+    "positive_lower_bounds": 8,
+    "unknown_principal_count": 3,
+    "multiday_outings": 12,
+    "reported_whole_windows": 10,
+    "automatic_quota": 0
+  },
+  "rights": "Private facts-only quarantine, no new HTTP. Parent sourcepolicy and raw SHA retained.",
+  "product_export": false,
+  "training_export": false,
+  "limitations": [
+    "Source common names kept without fabricated scientific/genetic lineage.",
+    "No sourcecountry/point/depth assigned.",
+    "One report has explicit grasscarp targetstage and companioncatch; not allcarpdiary means commoncarp.",
+    "Whole clock is not netrod effort.",
+    "Unknowns retain reports, notzeros."
+  ]
+}

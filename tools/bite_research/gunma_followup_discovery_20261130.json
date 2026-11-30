@@ -1,0 +1,117 @@
+{
+  "format_version": 1,
+  "source_id": "gunma_gunmer_annual_summary",
+  "parent_registry": "gunma_ayu_diary_discovery_20261130.json",
+  "parent_registry_sha256": "4f135a69a3292d044c78be955b17325b1e3b634a8183b299ceb5b51becc23b35",
+  "new_job_budget_bytes": 1000000,
+  "new_job_received_bytes": 356873,
+  "assets": [
+    {
+      "path": "sitemap.xml",
+      "url": "https://www.gunma-gunmer.com/sitemap.xml",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 1031,
+      "sha256": "08744880e508bab6f0b54b2b10418c6758c32afce8ccbf906c4283cd7ba391df"
+    },
+    {
+      "path": "post-sitemap.xml",
+      "url": "https://www.gunma-gunmer.com/post-sitemap.xml",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 113365,
+      "sha256": "68f2af7d2a4f4e9caba9ebfcca20ff8b140c168d9f4e9e70ff8ca5825baeb855"
+    },
+    {
+      "path": "gunma2025-end.html",
+      "url": "https://www.gunma-gunmer.com/nankangyokyou-kannagawa-september-16-2025",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 104704,
+      "sha256": "518e58f1cef6def59ea7b635d2f9830a39f164912b0b8ba5bc9f1ab34b0e2585"
+    },
+    {
+      "path": "gunma2023-end.html",
+      "url": "https://www.gunma-gunmer.com/gunmagyokyou-tonegawa-october-early-2-2023",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 137773,
+      "sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246"
+    }
+  ],
+  "robots_reused": {
+    "path": "research-data/asia-ayudiary-discovery-20261130/gunma-robots.txt",
+    "sha256": "d1b58fa2470ae58aec7ae5632060462bb6af5f393aeea7f4a3f30a9bc948db01"
+  },
+  "policy": "Robots-published sitemap followed. No authentication, redirects, failed-request retries or guessed annual URLs. Reuse licence unestablished: private research facts only; product/training export false.",
+  "product_export": false,
+  "training_export": false,
+  "sitemap_inventory": {
+    "published_post_urls": 453,
+    "url_year_markers_not_trip_counts": {
+      "2022": 10,
+      "2023": 66,
+      "2024": 89,
+      "2025": 25,
+      "2026": 0
+    },
+    "scope_warning": "These are post URLs, not independent sessions; annual summaries repeat across posts. Author says Ayu started2023; no evidence for 2010–22 annual series."
+  },
+  "new2025_exact_rows": {
+    "count": 19,
+    "unique_dates": 19,
+    "date_range": [
+      "2025-06-07",
+      "2025-09-16"
+    ],
+    "masks": {
+      "dated_report": 19,
+      "reported_numeric_catch": 19,
+      "explicit_reported_zero": 2,
+      "reported_clock_intervals": 19,
+      "reported_duration": 19,
+      "count_exposure_association_candidate": 19
+    },
+    "automatic_quota": 0,
+    "parser": "gunma_ayu_diary.parse_gunma_summary(existing stable module; unchanged)",
+    "row_provenance": "source SHA + annual row ordinal; do not add matching rows from another post as independent trips"
+  },
+  "2023_partial_lead": {
+    "date_header_candidates": 40,
+    "year_counts": {
+      "2015": 1,
+      "2023": 39
+    },
+    "status": "Not parsed into exact dated trips. Includes 2015 historical entry and early/mid/late-month dates; preserve date precision and approximate duration, never fabricate calendar day.",
+    "next_action": "Offline dedicated parser for partial month-period observations plus review of published individual detail links if exact dates actually stated. Do not bulk all66posts."
+  },
+  "source_contract_review": {
+    "personal_source_context": "One narrator cumulative annual fishing-history sequence, self-reported rate and hours; annual heading explicitly Ayu. Personal source-reported outcomes supported by schema context without literal first-person pronoun each row.",
+    "party_exceptions": "Current2024 detail explicitly includes companion; do not assume every count excludes companion without targeted review. Keep actor-specific mask unresolved per row.",
+    "zero": "All82 exact dated rows2024+2025 report positive fishing duration and numeric count, including30zeros. These are source-reported fishing outcomes, not non-fishing days.",
+    "catch_basis": "Decoy inclusion/natural fish/retained/released remain unknown. Does not invalidate source-reported numeric count.",
+    "method": "Tomozuri, lure and korogashi/snagging differ; catch is not automatically feeding response."
+  },
+  "next_download_proposal": {
+    "new_annual_downloads_needed": 0,
+    "reason": "2025latest sitemap record and2023endseason summary nowcached;2026AyuURLs notfound in453publishedpostlist. Offline2023partial parser has higher value than redundant detailbulk."
+  },
+  "report_asset": {
+    "path": "gunma2025-end.html",
+    "url": "https://www.gunma-gunmer.com/nankangyokyou-kannagawa-september-16-2025",
+    "method": "GET",
+    "redirect_followed": false,
+    "status": 200,
+    "reported_content_length": null,
+    "bytes": 104704,
+    "sha256": "518e58f1cef6def59ea7b635d2f9830a39f164912b0b8ba5bc9f1ab34b0e2585"
+  }
+}

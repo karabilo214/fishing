@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "new_public_release_screen_no_trip_microdata_found",
+  "prior_screen_checked": "tools/bite_research/open_diary_candidates_20261130.json",
+  "not_repeated": [
+    "QLDstatewidediaryprivate/aggregates",
+    "WAexistingdiarycatalogue",
+    "IMASstatewidereports",
+    "NZMARLINrec_dataaccess"
+  ],
+  "new_leads": [
+    {
+      "id": "nz_doc_dryad2026_displacement",
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.qfttdz0xb",
+      "published": "2026-05-13",
+      "actual_published_file_sizes": {
+        "data.zip": "874.66KB",
+        "sc_recfish.zip": "482.24KB",
+        "full_release": "50.13MB"
+      },
+      "schema": "RecFishVessKm2_HG.tif vessel-densityclasses at1kmgrid; habitat rasters; predictedkahawai/snapperhabitatsuitability; Zonationfeature/outputCSVs.",
+      "unit": "Spatialcell/modelscenario, not anglertrip/diary",
+      "rights": "Siteadvertisesreuse, datasetlicencescope not separatelyverifiedbecause unsuitabletripunit.",
+      "decision": "NoZIPdownloadproposed.847cells are not847sessions; no speciescatch/elapsedanglerhours/party/date/wholezero rows established.",
+      "possible_other_use": "Contextualfishingpressure/habitatlead only, requiresseparateprovenance/resolutionreview."
+    },
+    {
+      "id": "nsw2023_24_newpublic2025release",
+      "url": "https://www.dpird.nsw.gov.au/about-us/publications/pdi/2025/recreational-and-charter-fishing",
+      "schema": "PublicXLSXlabel NSWRecreationalFishingEffortOverTime; publishedestimatesparticipation,fisherdays,catchspecies totals.",
+      "unit": "Weightedstatewide/yearlyestimates, notindividualtrips",
+      "decision": "No rawmicrodatapublishedlink established. Officialwebindexedreadable; direct403 recorded,noretry/nobypass.",
+      "method_evidence": "https://www.dpi.nsw.gov.au/__data/assets/pdf_file/0005/1394969/NSW-Recreational-Fisheries-Monitoring-Program-Survey-of-recreational-fishing-in-NSW-201920-~-Fisheries-Final-Report-Series-No-161.pdf",
+      "unit_warning": "Originaldiaryevents splitonedaybytarget/method/region/waterbodychange; evenfutureopenrowsmustclustertrip/householdmembers ratherthanassumeoneeventoneindependenttrip."
+    },
+    {
+      "id": "sa2021_22_phone_appcomparison",
+      "url": "https://pir.sa.gov.au/fishing-and-aquaculture/recreational-fishing/support-education-and-consultation/rec-fishing-survey",
+      "primary_report": "https://www.pir.sa.gov.au/__data/assets/pdf_file/0007/471724/Recreational_Fishing_Survey_FRDC_Project_Report.pdf",
+      "schema": "Phone-diary probabilitysample vsvoluntaryappcatch-effortcomparisons, March2021\u2013February2022; publicreportsandestimates.",
+      "decision": "No public originalanonymisedtripfile established; direct403page recorded,no retry/bypass. Noreportbulkdownload.",
+      "app_scope": "PersonaldiaryonlysharedwithPIRSAwhenmandatoryorvoluntaryreportsubmitted; notassumedcompletezeroeventcoverage.",
+      "rights": "No rawmicrodatadistributionlicence found; reportaccessdoesnotlicenseunpublishedresponses."
+    }
+  ],
+  "assets": {
+    "requests": 3,
+    "bytes_received": 70704,
+    "assets": [
+      {
+        "url": "https://datadryad.org/dataset/doi:10.5061/dryad.qfttdz0xb",
+        "path": "nz-dryad.html",
+        "bytes_received": 70704,
+        "status": "complete",
+        "sha256": "ca4ded9c6029c16e7cba75a3ff71dd77964606f16b47f4d809275da6890f71a0"
+      },
+      {
+        "url": "https://www.dpird.nsw.gov.au/about-us/publications/pdi/2025/recreational-and-charter-fishing",
+        "path": "nsw2025.html",
+        "status": "error",
+        "error_type": "HTTPError",
+        "http_status": 403
+      },
+      {
+        "url": "https://pir.sa.gov.au/fishing-and-aquaculture/recreational-fishing/support-education-and-consultation/rec-fishing-survey",
+        "path": "sa-survey.html",
+        "status": "error",
+        "error_type": "HTTPError",
+        "http_status": 403
+      }
+    ]
+  },
+  "biological_scope": "No groupingfromgenericgarfish/mulletlabels; new datasets mustprovideexacttaxa and species-specificadultdietreview beforeguildmapping.",
+  "bulk_download_proposal": null,
+  "new_raw_trip_rows": 0,
+  "quota_added": 0,
+  "next_action": "Search another open original cohort ratherthanretryknownblockedstatewidediaryprogrammes; publicspatial/weightedproductsdo notfillherbivorequota."
+}

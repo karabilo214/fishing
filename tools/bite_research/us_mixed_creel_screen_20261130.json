@@ -1,0 +1,36 @@
+{
+  "format": "fishtactix.source-screen/v1",
+  "reviewed_on": "2026-11-30",
+  "quota_claimed": 0,
+  "sources": [
+    {
+      "id": "lake_jennings_2018_2019",
+      "metadata_url": "https://publish.data.ca.gov/dataset/angler-surveys-lake-jennings-san-diego-2018-2019",
+      "provider": "California Department of Fish and Wildlife",
+      "declared_license": "Creative Commons Attribution; metadata says no restrictions on public use",
+      "scope": "Access-point angler effort, target species and catch; channel catfish included in metadata tags, not proof of target-specific microdata.",
+      "resources": [
+        {
+          "url": "https://data.cnra.ca.gov/dataset/3c78af20-77ec-4de0-a061-6048dd85ee3d/resource/e45bc99f-df98-4536-89a6-80f4f7f71057/download/lake-jennings-creel-2018-2019-cdfw-dmp-metadata-worksheet.xlsx",
+          "observed_web_status": 403
+        },
+        {
+          "url": "https://data.cnra.ca.gov/dataset/3c78af20-77ec-4de0-a061-6048dd85ee3d/resource/a87e55c7-fae0-4643-ad85-d8110e82e4e9/download/jenning-pivot-2018-2019.zip",
+          "observed_web_status": 403
+        }
+      ],
+      "decision": "No retry or bypass; raw unit structure unknown. No sessions counted."
+    },
+    {
+      "id": "missouri_catfish_creel2002",
+      "metadata_url": "https://research.mdc.mo.gov/metadata/catfish-creel",
+      "decision": "Metadata refers to internal network Access/text files, not public downloadable microdata. Mailing counts are not fishing sessions. No contact sent."
+    },
+    {
+      "id": "michigan_great_lakes_creel",
+      "metadata_url": "https://www.michigan.gov/dnr/managing-resources/fisheries/creel",
+      "published_catalog_url": "https://gis-midnr.opendata.arcgis.com/search?q=creel",
+      "decision": "Bounded metadata/schema investigation delegated; aggregates and individual interviews must be distinguished."
+    }
+  ]
+}

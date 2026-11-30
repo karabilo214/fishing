@@ -1,0 +1,254 @@
+{
+  "format": "fishtactix.noaa-next-historical-proposal/v1",
+  "reviewed_on": "2026-11-30",
+  "status": "Proposal only. Archive GETs require parent authorization; no archive bodies downloaded.",
+  "download_authorized": false,
+  "archive_body_bytes_downloaded": 0,
+  "new_job_root_proposal": "research-data/noaa-historical-pilot2-20261130",
+  "head_observations": [
+    {
+      "year": 2020,
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2020_csv.zip",
+      "method": "HEAD",
+      "credentials": false,
+      "redirect_followed": false,
+      "status": 200,
+      "content_length": 9993329,
+      "content_type": "application/zip",
+      "last_modified": "Mon, 31 Aug 2026 13:44:01 GMT",
+      "etag": null
+    },
+    {
+      "year": 2021,
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2021_csv.zip",
+      "method": "HEAD",
+      "credentials": false,
+      "redirect_followed": false,
+      "status": 200,
+      "content_length": 9171979,
+      "content_type": "application/zip",
+      "last_modified": "Mon, 31 Aug 2026 13:44:04 GMT",
+      "etag": null
+    },
+    {
+      "year": 2025,
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2025_csv.zip",
+      "method": "HEAD",
+      "credentials": false,
+      "redirect_followed": false,
+      "status": 200,
+      "content_length": 8820988,
+      "content_type": "application/zip",
+      "last_modified": "Mon, 31 Aug 2026 13:44:13 GMT",
+      "etag": null
+    }
+  ],
+  "published_links_proof": {
+    "path": "research-data/noaa-historical-pilot-20261130/index.html",
+    "bytes": 4454,
+    "sha256": "eb651debd9c7e237f86c9d7bd27e25aa80587f8084181af7cd9f0da0abe3256f"
+  },
+  "policy_lineage": {
+    "path": "research-data/noaa-historical-pilot-20261130/manifest.json",
+    "sha256": "f0fccc1e716a47b7053669f099487e27fd9d0e65266dc569182020986fe170cc",
+    "robots_observation": [
+      {
+        "url": "https://apps-st.fisheries.noaa.gov/robots.txt",
+        "status": 404
+      }
+    ]
+  },
+  "source_pins": [
+    {
+      "path": "research-data/noaa-historical-next-plan-20261130/head-observations.json",
+      "bytes": 1770,
+      "sha256": "ce68b77135c5289b1698edc3d703211df1702f9aaa2ce88a1415f9beb9c321b2"
+    },
+    {
+      "path": "research-data/noaa-20261130/variables.xls",
+      "bytes": 130048,
+      "sha256": "e7798d12a950969faeb17ca297474c6bb3cec7eae0b9ef815c50858d87ce8f99"
+    },
+    {
+      "path": "research-data/noaa-20261130/readme.pdf",
+      "bytes": 151041,
+      "sha256": "1c724309c2cd2e7a49c79dd610f6e1c11bd1ae07ad0ceb79aeddae8ae1971bfb"
+    },
+    {
+      "path": "tools/bite_research/noaa_historical_pilot_snapshot_20261130.json",
+      "bytes": 14660,
+      "sha256": "3c868463da4308f60b0c0e39a8234b91163a0058ade5f9d67ad24860826decc9"
+    }
+  ],
+  "scope": {
+    "years": [
+      2025,
+      2021,
+      2020
+    ],
+    "maximum_archives": 3,
+    "wire_body_cap_bytes": 30000000,
+    "known_archive_content_lengths_total": 27986296,
+    "remaining_budget_before_new_metadata": 2013704,
+    "per_archive_unpacked_limit_bytes": 200000000,
+    "sequential_minimum_interval_seconds": 1,
+    "no_automatic_budget_growth": true,
+    "no_changes_to_previous_job_or_ledger": true
+  },
+  "order_and_rationale": [
+    {
+      "year": 2025,
+      "priority": 1,
+      "reason": "Most recent full-year published archive, current post-redesign sampling period, no preliminary filename. Exact observed coverage and finality still verified from archive/source metadata."
+    },
+    {
+      "year": 2021,
+      "priority": 2,
+      "reason": "Comparable modern columns expected, but COVID sampling disruptions and reused observations require observed-record preflight."
+    },
+    {
+      "year": 2020,
+      "priority": 3,
+      "reason": "COVID interruptions across20states and data substitutions create the greatest risk of apparent new observations that were actually collected in2018/2019."
+    }
+  ],
+  "target_mapping_scope": {
+    "mappings_reference": "tools/bite_research/noaa_historical_pilot_snapshot_20261130.json#target_mapping_review",
+    "exact_five": [
+      {
+        "source_code": "8777020105",
+        "expected_label": "CHANNEL CATFISH",
+        "taxon": "Ictalurus punctatus",
+        "group": "mixed_feeders"
+      },
+      {
+        "source_code": "8776010101",
+        "expected_label": "COMMON CARP",
+        "taxon": "Cyprinus carpio",
+        "group": "mixed_feeders"
+      },
+      {
+        "source_code": "8747010201",
+        "expected_label": "ATLANTIC HERRING",
+        "taxon": "Clupea harengus",
+        "group": "planktivores"
+      },
+      {
+        "source_code": "8849010108",
+        "expected_label": "EYESTRIPED SURGEONFISH",
+        "taxon": "Acanthurus dussumieri",
+        "group": "herbivores"
+      },
+      {
+        "source_code": "8849010118",
+        "expected_label": "CONVICT TANG",
+        "taxon": "Acanthurus triostegus",
+        "group": "herbivores"
+      }
+    ],
+    "identity_rule": "Verify exact code AND label independently in each newly pinned archive. Reference unchanged biological evidence only for biology; never reuse a2024archive SHA as identity proof for another year.",
+    "prospective_plank_targets_not_activated": [
+      {
+        "source_code": "8747010401",
+        "label": "ATLANTIC MENHADEN",
+        "taxon": "Brevoortia tyrannus",
+        "evidence": "Existing noaa_missing_guild_review already supports typical plankton filter feeding, but snagging vs feeding-strike uncertainty remains.2024contains120ready interviews/73parties; not automatic bite quota."
+      },
+      {
+        "source_code": "8747010701",
+        "label": "ATLANTIC THREAD HERRING",
+        "taxon": null,
+        "evidence": "2024audit has4ready/4parties. Needs separate identity, typical feeding and capture-method review; family/genus labels not substituted."
+      },
+      {
+        "source_code": "8835281201",
+        "label": "MACKEREL SCAD",
+        "taxon": null,
+        "evidence": "2024audit has8ready/8parties; require exact taxonomic and dietary review. Generic opelu genus regulations are not species proof."
+      }
+    ],
+    "unmapped": "Keep generic catfish, bullhead, carp ambiguities, herring family, menhaden genus and other unreviewed targets unresolved. Outcomes never define intended target."
+  },
+  "expected_benefit": {
+    "basis": "Observed exact-five candidates from already cached2022/2023/2024, not an estimate obtained from unseen new archives.",
+    "observed_ready_parties_by_group_2022_to_2024": {
+      "mixed_feeders": [
+        48,
+        45,
+        79
+      ],
+      "planktivores": [
+        18,
+        36,
+        29
+      ],
+      "herbivores": [
+        5,
+        9,
+        17
+      ]
+    },
+    "same_three_year_yield_reference_only": {
+      "mixed_feeders": 172,
+      "planktivores": 83,
+      "herbivores": 31
+    },
+    "interpretation": "If the three new years resembled the observed three-year block, these are useful planning reference magnitudes by group. They are not promised additions, confidence intervals, global independent totals or inferred quota. COVID exclusions and method changes can sharply lower yield.",
+    "limits": "Three more marine years will not meet3000 herbivores or establish freshwater transfer. New rows may improve temporal coverage but not fix missing depth, oxygen, vegetation or fishing position."
+  },
+  "schema_qualification_before_normalization": [
+    "After authorized download, verify file SHA, actual body size, ZIP member count and per-archive declared unpacked total before reading CSV; do not extract media or arbitrary paths.",
+    "Verify each trip/catch partition actual YEAR/WAVE and required columns. Use existing prepare with actual year only after preflight.",
+    "Require explicit presence and documented semantics of IMP_REC, GEAR, CELLTYPE, ADD_HRS, CATCH, SEP_FISH, CNTRBTRS, HRSF, PRIM1/PRIM2, ID_CODE, PRT_CODE and relevant unadjusted catch fields. Missing or unrecognized protocol fields remain quarantined/partial, not silently assigned modern completion.",
+    "CAL2026 IMP_REC codebook documents0 and source missing-value code as observed and1as imputed. A missing column or other undocumented value is not equivalent to a documented observed sentinel. Preserve source raw status.",
+    "2020/2021imputed observations can retain original2018/2019 ID_CODE. Record original collection year separately; exclude imputed records from strict quota, and never pretend identifier date is currentyear.",
+    "Reject/mark unmatched ID calendar-year evidence rather than inventing dates. Synthetic MONTH99 effort-only rows are not observed trips.",
+    "Keep hook-and-line, individual allocation, completion, positive effort and explicit count masks unchanged. Unknown method/completion does not become ready.",
+    "Create distinct actual-year sourceIDs and year/wave-aware party hashes. Check union against previous jobs; retain possible repeat anglers as unknown.",
+    "Unknown age does not claim adulthood. Known early Channel Catfish juvenile evidence requires stage-specific interpretation.",
+    "No force of North America for Hawaii: source state FIPS remains geography evidence, Hawaii is Oceania; inland mode is not freshwater/lake proof."
+  ],
+  "comparison_with_earlier_grouped_archives": [
+    {
+      "archive": "ps_1981_1989_csv.zip",
+      "published_directory_size": "27M (rounded server index, not exact HEAD)",
+      "period": "1981–1989,9years",
+      "assessment": "Potentially more years per byte and may fit30MB, but older sampling/identifier/completion schema is not yet inspected. The official template guidance is for2004onward. Historical target-code continuity and sampling geography are unverified.",
+      "decision": "Separate later schema-first proposal; do not favor it solely because it contains9years. No body downloaded."
+    },
+    {
+      "archive": "ps_2005_2009_csv.zip",
+      "published_directory_size": "38M (rounded server index)",
+      "period": "2005–2009,5years",
+      "assessment": "Directory size alone exceeds this30,000,000byte budget. Also predates2013Wave2 APAIS redesign and involves pseudo-weight calibration.",
+      "decision": "Out of scope for current budget, unless a separately published smaller resource is later proposed; no splitting or quota reset."
+    }
+  ],
+  "official_protocol_references": [
+    {
+      "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+      "finding": "Published directory links, year/wave organization, syntheticMONTH99 records, and template guidance for2004andlater."
+    },
+    {
+      "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/marine-recreational-information-program-milestones",
+      "finding": "2020COVID caused20states to suspend/reduce/modify APAIS; at-sea headboat sampling remained suspended."
+    },
+    {
+      "url": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-estimate-updates",
+      "finding": "NOAA filled2020and2021 catch-data gaps with2018/2019observations. Source index evidence reviewed; no broad page copy or dataset download."
+    },
+    {
+      "url": "https://media.fisheries.noaa.gov/2023-05/MRIP-Survey-Design-Statistical-Methods-April-2023.pdf#page=105",
+      "finding": "New APAIS from2013Wave2; pseudo-weights for2004–early2013 MRFFS intercept observations. No PDF downloaded in this proposal."
+    }
+  ],
+  "stop_rules": [
+    "No archive GET until parent approves concrete proposal.",
+    "Fresh HEAD or GET mismatch with expected size requires re-audit, not silent pin replacement.",
+    "Any401/403/429 or login/redirect stops that host; no retry loop or alternate transport.",
+    "Cumulative30MB body cap includes metadata and partial/error reads where any body is read; prior jobs are read-only lineage, not budget reset.",
+    "One approved job only, at most3archives; no automatic expansion to grouped decades or2026preliminary."
+  ],
+  "quota_added": 0,
+  "coefficients_trained": false
+}

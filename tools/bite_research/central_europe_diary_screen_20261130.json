@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "primary_trip_granularity_screen_no_new_raw_sessions",
+  "requests": {
+    "requests": 2,
+    "bytes_received": 0,
+    "assets": [
+      {
+        "url": "https://www.mdpi.com/2410-3888/11/9/520",
+        "path": "poland-leader2026.html",
+        "status": "error",
+        "error_type": "HTTPError",
+        "http_status": 403
+      },
+      {
+        "url": "https://datadryad.org/dataset/doi:10.5061/dryad.9ghx3ffkw",
+        "path": "czech-dryad2022.html",
+        "status": "error",
+        "error_type": "HTTPError",
+        "http_status": 404
+      }
+    ]
+  },
+  "request_log_sha256": "15bae0cf4eef0e7d6cc15e5f92e6c966697eca57897e52ee89996f7bfd9a484b",
+  "new_leads": [
+    {
+      "id": "poland_float_leader2026",
+      "doi": "10.3390/fishes11090520",
+      "primary_url": "https://www.mdpi.com/2410-3888/11/9/520",
+      "source_scope": "33tripsin12Masurianlakes2020,oneangler,4alternating30minblocks/trip;2hactivevs2.5helapsed;2826fish9species.",
+      "unit_review": "132blocksdependentwithin33trips;fisharenotsessions.",
+      "source_data_statement": "Originalcontributionsinthearticle; furtherinquiriesauthor; noSupplementaryMaterials/rawfilelinkseen.",
+      "published_granularity": "Pooledleader/speciesresults, notseparate33tripcatchcounts/dates.",
+      "access": "Web-renderedprimaryreviewed; direct403logged,noretry/bypass.",
+      "value": "Relevantcontrolledcyprinidmethod/denominatorevidence, noindependent-sessionquotauntiltriprowsactuallypublished."
+    },
+    {
+      "id": "czech_dryad_population_densities2022",
+      "doi": "10.5061/dryad.9ghx3ffkw",
+      "primary_article": "https://doi.org/10.1002/ece3.9107",
+      "source_scope": "In-situhabitatmanagementexperiment browntrout/cruciancarp populationdensitychanges oncontrol/adjustedwaters.",
+      "unit_review": "Ecologicalpopulationdensity/siteperiod, notanglertripcatch-effort.",
+      "access": "CurrentdirectDryadlanding404; noalternateendpointortransportused; articlePMCbrowserchallenge notbypassed.",
+      "quota_added": 0
+    },
+    {
+      "id": "hungary_career_lost_gear2025",
+      "doi": "10.1002/2688-8319.70123",
+      "published_data_doi": "10.5061/dryad.7pvmcvf6k",
+      "unit_review": "Individualquestionnairerespondent lifetimegear-lossrecollection, notdate/party/catch-effortsession.",
+      "decision": "Openrepositorypointerexistsbutunhelpfultripunit, nobulkdownload."
+    },
+    {
+      "id": "hungary_bigheadedcarp2025",
+      "doi": "10.5334/cstp.780",
+      "primary_url": "https://reference-global.com/article/10.5334/cstp.780?tab=article",
+      "unit_review": "Facebookanglergroups/questionnaires/photos mapHypophthalmichthysdistribution. Individualoccurrence orreportedfish notcompletedcatchframewithobservedeffort.",
+      "decision": "Do not turnpresencepostsintotrips, intentorzeros; no rawbulk."
+    },
+    {
+      "id": "czech_daily2025_existing_unresolved",
+      "doi": "10.1016/j.fishres.2025.107600",
+      "prior_registry": "tools/bite_research/group_sources.json",
+      "title": "How fishing regulations, free time, seasonality and angler characteristics shape daily fishing pressure and angling success",
+      "unit_review": "Promisingreportedday-basedcatch-effort; actualrawschema/accessstillunresolved.",
+      "access": "PrimaryDOIordinarywebtoolinaccessible; no guessedrepositoryorprotectedendpoint. Noexistingbarrierretries."
+    }
+  ],
+  "incidental_other_guild_lead": {
+    "doi": "10.1111/fme.70108",
+    "data_doi": "10.6084/m9.figshare.33425521",
+    "scope": "Northernpikecontrolledcast-dayexperiment,notmixed/herb;potentialfishingpressureevidence.",
+    "status": "Notdownloaded,prioritisedrequesteddeficits."
+  },
+  "known_duplicates_not_downloaded": [
+    "Monk2017Zenodo5025223",
+    "Klefoth2017Zenodo4938046",
+    "RecoveryDryad80gb5mm5q"
+  ],
+  "principles": [
+    "Unknownhoursarenotblanketvetoifsourceexplicitlymeasuresfishingday; nonewday-basedrawrowsobtainedhere.",
+    "Unknowntargetcanberetainedwithsourcecatchframe/method/selection; nointentderivedfromcaughtspecies.",
+    "Noannualwaterbodysummariesorindividualfishcountedasindependentsessions."
+  ],
+  "new_sessions": 0,
+  "quota_added": 0,
+  "core_mutations": false
+}

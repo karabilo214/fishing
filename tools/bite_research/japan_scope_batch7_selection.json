@@ -1,0 +1,444 @@
+{
+  "format": "fishtactix.japan-scope-batch7-selection/v1",
+  "selected_before_source_reading": true,
+  "seed": "fishtactix:japan-scope-batch7:sourcehash:20261130:v1",
+  "queue_sha256": "c88aa7daff40aea1d4f48590f747cf6c7feeea2df625b7c2f740d376b6cb4c3c",
+  "excluded_gold_count": 192,
+  "previous_review_id_set_sha256": "bf020c56f0386849f0c326ebfd9ce48700a68e78645fab836d06fa760bcb5005",
+  "previous_review_pins": [
+    {
+      "path": "tools/bite_research/japan_scope_review.json",
+      "sha256": "f1541e87da024c25577ab4b1f750c42a434f060747a50c18e5b85d36d977d0fd"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch2.json",
+      "sha256": "18177e8dff5f23d11ebba67a2148ba24246ec749a9a4c3225810bc904da3a537"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch3.json",
+      "sha256": "2d5bea98790f1dd56a8794dbfb72f0155bd3bb28c49f7c5b905bdc641d73db77"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch4.json",
+      "sha256": "8594e2847b21b517ee4121461625ba72d8a96d3a5f2af575983d1faf34b7f7f8"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch5.json",
+      "sha256": "3e4b508055826f860ed2c3b335a107f8fbf9582509f869d504d1551e3991d7d9"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch6.json",
+      "sha256": "3e5de0a8cb4f24721fa8ddfbb134dc49932fa5fe4f455705beec7e312f356643"
+    }
+  ],
+  "selection_rule": "24Ayu/12Wakasagi/12Herabuna from unreviewed pinned candidate queue. Tier0=source clock plus explicit-none companion metadata flag; tier1=clock; tier2=remaining. Tie SHA256(seed:source_asset_sha256:report_id). No catch value, result success, count/ending evidence, model score or narrative is inspected for selection.",
+  "availability_before_source_reading": {
+    "ayu": {
+      "unreviewed_candidates": 267,
+      "metadata_clock_tiers": {
+        "1": 191,
+        "2": 76
+      }
+    },
+    "wakasagi": {
+      "unreviewed_candidates": 121,
+      "metadata_clock_tiers": {
+        "1": 64,
+        "2": 57
+      }
+    },
+    "herabuna": {
+      "unreviewed_candidates": 145,
+      "metadata_clock_tiers": {
+        "2": 57,
+        "1": 88
+      }
+    }
+  },
+  "selected_source_assets": [
+    {
+      "report_id": "4510333",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2023-08/page-0003.html",
+      "source_asset_sha256": "2e3d9656f4e4c38c663dd05ae64149aecc5c1fbdc7273939ad88adae791f1cf0",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3845165",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2021-06/page-0002.html",
+      "source_asset_sha256": "fe2c00e6ea17c98241b9194a3da208d745ccf4cbd1a594fbe63b02b8a93d70ee",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3249025",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2019-06/page-0005.html",
+      "source_asset_sha256": "733044cc1dd6866736c13178c400608913e974420c1da9098b3637eeb424d71c",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3308967",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2019-08/page-0007.html",
+      "source_asset_sha256": "9861b3ed098726c10b7358137e65c2316033ee2124244ec18ab3334ac82b2286",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4190541",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2022-07/page-0001.html",
+      "source_asset_sha256": "96979b8b95b2b6d656e73495ba63c9bd1119d924cb88d5b785f0c8b3a4ae1912",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "2927606",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2018-06/page-0003.html",
+      "source_asset_sha256": "5a0819ed0b9fbc102a65fadb6a32badae8248210c09badbdfeb8f4199beba653",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "5009997",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2025-06/page-0003.html",
+      "source_asset_sha256": "2d731e7a875c0d90fd61778e052dd0a554b2cacb35a92ee96f5b77bc0141d777",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4495415",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2023-08/page-0009.html",
+      "source_asset_sha256": "c42deed1808d1e804afc42269afe2fea3b65406caf9e807a3ac5b8abb7ecbab0",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3248601",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2019-06/page-0005.html",
+      "source_asset_sha256": "733044cc1dd6866736c13178c400608913e974420c1da9098b3637eeb424d71c",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "5274937",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2026-07/page-0008.html",
+      "source_asset_sha256": "614d96976128fafb92bdab28253fb06e957c02f429ec96643dbbb8b5d69259f7",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3332586",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2019-09/page-0005.html",
+      "source_asset_sha256": "7f169432046a3a36f08675ec8d1cc0f0a04030c17f1295653bfba673b0badb8a",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "5306203",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2026-08/page-0001.html",
+      "source_asset_sha256": "019a927b63301cc3df6d0555fb2c9ca36d5a852ceb0ea2153088270061ae0360",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4524029",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2023-09/page-0005.html",
+      "source_asset_sha256": "f0cf1c328f9d861c87b622f7eca3c99229ac73530cf96c04ddebf9fe8a178f16",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4460330",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2023-06/page-0001.html",
+      "source_asset_sha256": "b4a54bcdd2623acd93314498e824bb9564b46f3aa9b169b19df9dfda0c5ed15e",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4147402",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2022-06/page-0004.html",
+      "source_asset_sha256": "a3e7f5868e2162f745da8f2b0c7454327c2d3490dedc0dc73686cf8caa28906d",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "5280471",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2026-07/page-0006.html",
+      "source_asset_sha256": "fad372ddb5d06fba845fc7ebee979a39f147798eb88056304b9674dcdab8a643",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4172220",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2022-07/page-0006.html",
+      "source_asset_sha256": "acf5da978c184e48001ed54e7b76a6da5b0f74aac238a76449adc9910e794b7d",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "5002030",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2025-06/page-0004.html",
+      "source_asset_sha256": "27fa479622588e853862ee00e2038673cc53cf2541ee5315dc822670ad4173b8",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3348078",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2019-09/page-0002.html",
+      "source_asset_sha256": "4cd1ef12298f3814762063f24566b79a1edf749df4e37cdda164af77ab4f363f",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "5330554",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2026-10/page-0002.html",
+      "source_asset_sha256": "903b42efcbf408c9a1d4e1953b406499156cd3165f2706430022953017703b97",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4994568",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2025-05/page-0001.html",
+      "source_asset_sha256": "b780f1dcc946db3662c565eedc62230db1590bc78b185e28eef0958374976bd1",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4740091",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2024-06/page-0003.html",
+      "source_asset_sha256": "5ce95c55f2e88cc3d61ec765919f32f6b00f5e45d5f796eb5c56cd68b2dd0619",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4178134",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2022-07/page-0004.html",
+      "source_asset_sha256": "d50cca7ce3370bf6b867dd710c4c9b068d2a1f4f6ba5b8bd09a455d2fbe043f7",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3261807",
+      "profile_id": "ayu",
+      "group_candidate": "herbivores",
+      "source_asset_path": "ayu-2019-06/page-0002.html",
+      "source_asset_sha256": "28ac615823e16ce109380ddf44e4d74b8190861c3257e3f662ddf76db889f576",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4331359",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2023-01/page-0004.html",
+      "source_asset_sha256": "8de2b0caebf6968f43c4749d4e871fc770381bfd1c9c775bf300c6445e2e3720",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3390024",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2019-11/page-0002.html",
+      "source_asset_sha256": "a07df81c988f6626099bdebc4db26ea2af639c63e36bdcffe0d1605b1b7f72cf",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "2494795",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2017-02/page-0001.html",
+      "source_asset_sha256": "b0dbe14db899496ef2ec552f12967d647ee1d215da7f58f9a407f47036d02b69",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4653072",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2024-02/page-0002.html",
+      "source_asset_sha256": "6b2eab5ac2c11fb93a66db89048e382127ce7e7128eab16d13590599bac23f9f",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3740708",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2021-01/page-0001.html",
+      "source_asset_sha256": "b895d9e6679cba829dd42a3ef32e8b418ed7a99c41ebbeac0433a9953958938e",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4049285",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2022-02/page-0003.html",
+      "source_asset_sha256": "8742c2272428e042e4fce6bb7ce7c9abc3a0e84c2bd37d2d84914f9d5beb4c47",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4032217",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2022-01/page-0003.html",
+      "source_asset_sha256": "b99183c60402f5f1b35e22d33b431f6c4d00b0faa8732cd01db9ff368960d3f9",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3716357",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2020-12/page-0001.html",
+      "source_asset_sha256": "476dfca2faeac0e47f66f0d56d0cb724af84159881fb640128eaedb84dd55810",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4661112",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2024-03/page-0003.html",
+      "source_asset_sha256": "eba4813c07d2bce03a25ba241b7e1386b22d4fabc74ec544fa85e5a7258bb4d3",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3951109",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2021-10/page-0002.html",
+      "source_asset_sha256": "f8587cdf8a67ed4c6e8eda131a0864296c85f2be7dd81a274711afd6ecdb27bf",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3976829",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2021-11/page-0004.html",
+      "source_asset_sha256": "40ae6cd8b3cf56d41a0f3109cb531371493993c1eaad1ee832ed80e0bdc49e6c",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3719428",
+      "profile_id": "wakasagi",
+      "group_candidate": "planktivores",
+      "source_asset_path": "wakasagi-2020-12/page-0001.html",
+      "source_asset_sha256": "476dfca2faeac0e47f66f0d56d0cb724af84159881fb640128eaedb84dd55810",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "5338049",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2026-10/page-0001.html",
+      "source_asset_sha256": "a47e32e8c4fe34002fac174a7dd0a5eaad2356ebfca519dd0c13fb9f61e79aca",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "2817475",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2018-02/page-0002.html",
+      "source_asset_sha256": "f95bb1ab161154c73cb7f56a9593c01d7c8f633c7177b922d404ad38cfae73ea",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "2817509",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2018-02/page-0002.html",
+      "source_asset_sha256": "f95bb1ab161154c73cb7f56a9593c01d7c8f633c7177b922d404ad38cfae73ea",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4625038",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2024-01/page-0002.html",
+      "source_asset_sha256": "0d0c54c8c449eec52a1eefa3ea0c1aa1092f83a1682538422e9fb5212dc5e8ad",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4350047",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2023-02/page-0002.html",
+      "source_asset_sha256": "38cd1f9cfdd0cca0fcb96ddd4598aafde9dadf9fbbb17e912fd0831b315ce398",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4738234",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2024-06/page-0003.html",
+      "source_asset_sha256": "0191e66f0e0c61b5580b5e171be466ef8a8c6475f707a17335f765fb1b844060",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4961292",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2025-04/page-0002.html",
+      "source_asset_sha256": "c91c35144d9ab2471c7cbfef7adf1b19e29594d51c77eaddaacdfdab250bf692",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4751109",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2024-06/page-0001.html",
+      "source_asset_sha256": "bf53d6707d927fc78dbdab95e0aa05df4b478b41791fac6fd7a732bc1e3055ac",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4984993",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2025-05/page-0003.html",
+      "source_asset_sha256": "5940e1cb9a727c09de860c6955cb9aa4107be35b3086cc94def28db5270bc26d",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "5201721",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2026-03/page-0001.html",
+      "source_asset_sha256": "c4354c569867940851beded9f3cb9f25d48c4c1daf6a858af7cdd347c7321dd7",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "3708203",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2020-12/page-0002.html",
+      "source_asset_sha256": "fffd8447dda428a85762f3de5ba78a519ac49632025acc76c433f212f3abb04d",
+      "selection_tier": 1
+    },
+    {
+      "report_id": "4872771",
+      "profile_id": "herabuna",
+      "group_candidate": "planktivores",
+      "source_asset_path": "herabuna-2024-11/page-0001.html",
+      "source_asset_sha256": "a06a2f6ccd85fb332830d988a8a77d48f6064cb62c6cb9a80279c91e574201d7",
+      "selection_tier": 1
+    }
+  ]
+}

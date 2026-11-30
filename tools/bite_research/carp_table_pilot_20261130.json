@@ -1,0 +1,265 @@
+{
+  "format_version": 1,
+  "selection": {
+    "selection_before_fetch": true,
+    "seed": "carp15-v1",
+    "method": "One minimum seeded SHA literal href per annual stratum2005–2019, excluding all old cached articles; no outcome size selection.",
+    "selected": [
+      {
+        "year": 2005,
+        "href": "2005/05-0514.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2005/05-0514.html"
+      },
+      {
+        "year": 2006,
+        "href": "2006/06-1006.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2006/06-1006.html"
+      },
+      {
+        "year": 2007,
+        "href": "2007/07-0708.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2007/07-0708.html"
+      },
+      {
+        "year": 2008,
+        "href": "2008/08-1031.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2008/08-1031.html"
+      },
+      {
+        "year": 2009,
+        "href": "2009/09-0620.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2009/09-0620.html"
+      },
+      {
+        "year": 2010,
+        "href": "2010/10-0619.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2010/10-0619.html"
+      },
+      {
+        "year": 2011,
+        "href": "2011/new011-0716.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2011/new011-0716.html"
+      },
+      {
+        "year": 2012,
+        "href": "2012/new012-1110.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2012/new012-1110.html"
+      },
+      {
+        "year": 2013,
+        "href": "2013/new013-1005.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2013/new013-1005.html"
+      },
+      {
+        "year": 2014,
+        "href": "2014/new014-0617.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2014/new014-0617.html"
+      },
+      {
+        "year": 2015,
+        "href": "2015/015-0627.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2015/015-0627.html"
+      },
+      {
+        "year": 2016,
+        "href": "2016/16-0507.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2016/16-0507.html"
+      },
+      {
+        "year": 2017,
+        "href": "2017/17-0506.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2017/17-0506.html"
+      },
+      {
+        "year": 2018,
+        "href": "2018/18-0728.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2018/18-0728.html"
+      },
+      {
+        "year": 2019,
+        "href": "2019/19-0428.html",
+        "url": "https://carpfishingroad.main.jp/carpfishing_diary/2019/19-0428.html"
+      }
+    ],
+    "budget_bytes": 1000000,
+    "policy_parent_sha256": "b749e867e1f73ead1f10474f41f09a837b333f00caff8a97f5f34cb10cfa5adc",
+    "zero_title_qa": {
+      "href": "2009/09-0712.html",
+      "title": "やる気ゼロから",
+      "status": "Already cached, excluded new download. Motivation zero is NOT landed catch zero. No other literal title matched explicit blank/zero patterns in cached index."
+    }
+  },
+  "assets": [
+    {
+      "path": "article-0.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2005/05-0514.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "40160",
+      "bytes": 40160,
+      "sha256": "5efc9aecc340e7f2a54406924771ea3a01e8ca57433c40180e6c1cc10f0fe5c6"
+    },
+    {
+      "path": "article-1.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2006/06-1006.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "25943",
+      "bytes": 25943,
+      "sha256": "ff04755046f938adcc1c68394df4648f3ce1488249aedea2f0913a9d90b2dd83"
+    },
+    {
+      "path": "article-2.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2007/07-0708.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "48503",
+      "bytes": 48503,
+      "sha256": "1a42770c39aab801c0b28c4825a288d750913097ada1ddf16b4f0861ad2c99c1"
+    },
+    {
+      "path": "article-3.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2008/08-1031.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 404,
+      "location": null
+    },
+    {
+      "path": "article-4.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2009/09-0620.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "15091",
+      "bytes": 15091,
+      "sha256": "890ad023657ba385a23b99e4a55ac62709472053fc796a3c6b7ca409ff8f2863"
+    },
+    {
+      "path": "article-5.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2010/10-0619.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "26211",
+      "bytes": 26211,
+      "sha256": "c39f5a29fc66b54555c82e6167174be9ef297196037715c17ac27312971c85f3"
+    },
+    {
+      "path": "article-6.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2011/new011-0716.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "26752",
+      "bytes": 26752,
+      "sha256": "fa42b19ae7f58510e6127e345c818e9f435f34f9e36d8b56597d3a76384f750f"
+    },
+    {
+      "path": "article-7.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2012/new012-1110.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "14419",
+      "bytes": 14419,
+      "sha256": "76e9424eee51a666be672e74dfe717807af8851f0a3c7c9a63e76040ea1cb735"
+    },
+    {
+      "path": "article-8.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2013/new013-1005.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "37198",
+      "bytes": 37198,
+      "sha256": "1253ced935f2ca0003aef89355850ca5fd27ceef344373f4fd7dbc10c0d4b22c"
+    },
+    {
+      "path": "article-9.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2014/new014-0617.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "42599",
+      "bytes": 42599,
+      "sha256": "0660f59fbd25f0f68535227c734ea3fb6eadea0eb34860087e8a1d5015b0b326"
+    },
+    {
+      "path": "article-10.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2015/015-0627.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "11524",
+      "bytes": 11524,
+      "sha256": "22301606e06c239853a4269cfa2864fc00f655ccfe88fa2f4edbed61ff48dd12"
+    },
+    {
+      "path": "article-11.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2016/16-0507.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "17215",
+      "bytes": 17215,
+      "sha256": "d19d0c96094550a3a1a560fa8cc2139c49c91a58c98c54545f52030422c4d0fd"
+    },
+    {
+      "path": "article-12.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2017/17-0506.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "18089",
+      "bytes": 18089,
+      "sha256": "ed8b1beaf457c712bf9b86e52ac8ebc8295c113ba1886fbf43b513a0dfe18f7e"
+    },
+    {
+      "path": "article-13.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2018/18-0728.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "29031",
+      "bytes": 29031,
+      "sha256": "857aef851c65a69a88f09e253b4ce0f6daf634556ab897e0488641383fa240a1"
+    },
+    {
+      "path": "article-14.html",
+      "url": "https://carpfishingroad.main.jp/carpfishing_diary/2019/19-0428.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "19403",
+      "bytes": 19403,
+      "sha256": "b1d654e84ed523abd83e1c0fd4688f1600f2d2eef3f09cdafdb67b6ed284ba01"
+    }
+  ],
+  "new_received_bytes": 372138,
+  "adapter_sha256": "1396ac75b1655c5cbbbe9df6cec9b76ec146b7572243ea75ad9794b090b0c43d",
+  "audit": {
+    "attempts": 15,
+    "received_articles": 14,
+    "dead_link_404": 1,
+    "dated_headers": 14,
+    "time_headers": 13,
+    "exact_whole_totals": 0,
+    "automatic_quota": 0,
+    "date_header_differs_url_example": "2014/new014-0617.html explicitly reports May31–June1, filename not used as session date"
+  },
+  "product_export": false,
+  "training_export": false,
+  "rights": "Private facts-only quarantine; inherited prior robots404/copyright/no-explicit-ban screen pinned in selection. No redirect or failed URL retry.",
+  "limitations": [
+    "14receivedarticles are report candidates, not quota.",
+    "Outcomes require body scope review; absent header outcome notzero.",
+    "Dates/header and sourceclock kept even whencatchunknown.",
+    "One literal2008link returned404; noalternate/guessedreplacement.",
+    "2009zero-title QA alreadycached motivationzero is not fishzero."
+  ],
+  "next_action": "Offline outcome scope review of these14cached articles before further crawling. Prioritise tail conclusions and per-caption actor identity, not keyword sums."
+}

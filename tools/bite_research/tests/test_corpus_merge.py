@@ -11,6 +11,14 @@ from tools.bite_research import corpus_merge as corpus
 
 
 class CorpusMergeTests(unittest.TestCase):
+    def test_missing_waterbody_keeps_record_without_inventing_shared_location(self):
+        first = corpus.unit("diary", "one", "non_fishing_diary_entry", "Unresolved", None)
+        second = corpus.unit("diary", "two", "angling_report", "Unresolved", None)
+        self.assertEqual(first["waterbody_key"], "unresolved:diary:one")
+        self.assertNotEqual(first["waterbody_key"], second["waterbody_key"])
+        with tempfile.TemporaryDirectory() as directory:
+            corpus.write_store(Path(directory) / "corpus.sqlite", [first, second], [])
+
     def test_same_source_identity_deduplicates_but_conflict_fails(self):
         row = corpus.unit("one", "trip", "angling_session", "Eurasia", "lake")
         self.assertEqual(len(corpus.deduplicate([row, row.copy()])), 1)
@@ -153,7 +161,7 @@ class CorpusMergeTests(unittest.TestCase):
                 }
             ]
         }
-        for year in (2022, 2023):
+        for year in (2020, 2021, 2022, 2023, 2024, 2025):
             with self.subTest(year=year):
                 record = corpus.unit(
                     f"noaa_mrip{year}",

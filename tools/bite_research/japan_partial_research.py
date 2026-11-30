@@ -7,6 +7,7 @@ this module does not parse narratives, access SQLite, or infer natural captures.
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import sqlite3
@@ -393,6 +394,11 @@ def prepare_records(
         disposition = row.get("capture_disposition") or {}
         output.append(
             {
+                **(
+                    {"reviewed_phase_facts": copy.deepcopy(row["reported_phase_facts"])}
+                    if "reported_phase_facts" in row
+                    else {}
+                ),
                 "source_key": key,
                 "source_id": row["source_id"],
                 "report_id": row["report_id"],
@@ -564,6 +570,9 @@ def prepare_records(
         },
         "unique_source_keys": len(set(keys)),
         "response_measurements_not_sessions": sum(counts.values()),
+        "source_phase_fact_items_not_session_units": sum(
+            len(row.get("reviewed_phase_facts", [])) for row in output
+        ),
         "response_kinds": dict(counts),
         "count_clock_rows_by_response_kind_not_poolable": dict(
             Counter(

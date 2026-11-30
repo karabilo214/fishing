@@ -1,0 +1,118 @@
+{
+  "schema_version": "ayu-blogroll-policy-schema/v2",
+  "supersedes_policy_classification_in": "tools/bite_research/ayu_blogroll_screen_20261130.json",
+  "correction": "Copyright and reproduction restrictions are not explicit automated-access bans. Earlier policy_barrier wording was too broad. Numeric factual private research remains quarantined; commercial reuse rights not inferred.",
+  "assets": [
+    {
+      "path": "ztv-home.html",
+      "url": "https://www.ztv.ne.jp/kip-swv/",
+      "sha256": "f7f400717595bbaa53095b2512b0fd0c480273e96d65f077d06bd7376f9a302a",
+      "bytes": 5607,
+      "content_type": "text/html"
+    },
+    {
+      "path": "tunuke-home.html",
+      "url": "https://tunuke.ehoh.net/",
+      "sha256": "c8a7b9539db480e09183871da73b21758b0f847eb113ef527ed3f9915eed6439",
+      "bytes": 6840,
+      "content_type": "text/html"
+    },
+    {
+      "path": "tunuke-annual2021.html",
+      "url": "https://tunuke.ehoh.net/mypageayunikki2021.html",
+      "sha256": "e1f3c2aa29604dd5bbe6042edc762e578182740bf056bfe23ef31f689ba1dba1",
+      "bytes": 7259,
+      "content_type": "text/html"
+    },
+    {
+      "path": "ztv-fishing-index.html",
+      "url": "https://www.ztv.ne.jp/kip-swv/tsuri-1.html",
+      "sha256": "fc9328db901b787b3795e382b3438c1486c38ce15c29fa3a85bd22bfa99875c2",
+      "bytes": 3799,
+      "content_type": "text/html"
+    },
+    {
+      "path": "ztv-diary-index.html",
+      "url": "https://www.ztv.ne.jp/kip-swv/tsuri-diarycontents.html",
+      "bytes": 2855,
+      "sha256": "a214ed44eeda3a2e0971fadcff0107c2de9425f411825d8a0fb86fcafef281c2",
+      "content_type": "text/html"
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://www.ztv.ne.jp/robots.txt",
+      "status": 404
+    },
+    {
+      "url": "https://www.ztv.ne.jp/kip-swv/",
+      "status": 200
+    },
+    {
+      "url": "https://tunuke.ehoh.net/robots.txt",
+      "status": 404
+    },
+    {
+      "url": "https://tunuke.ehoh.net/",
+      "status": 200
+    },
+    {
+      "url": "https://tunuke.ehoh.net/mypageayunikki2021.html",
+      "status": 200
+    },
+    {
+      "url": "https://www.ztv.ne.jp/kip-swv/tsuri-1.html",
+      "status": 200
+    },
+    {
+      "url": "https://www.ztv.ne.jp/kip-swv/tsuri-diarycontents.html",
+      "status": 200
+    }
+  ],
+  "actual_body_bytes": 26360,
+  "HTML_fetched": 5,
+  "new_sessions": 0,
+  "quota_claimed": 0,
+  "sources": [
+    {
+      "source": "ztv-personal-diary",
+      "homepage": "https://www.ztv.ne.jp/kip-swv/",
+      "robots": "404, not evidence of explicit access permission",
+      "exact_policy": "本サイトの内容及び画像の無断転載は、お断りいたします。",
+      "policy_scope": "Unauthorized republication of contents/images; no explicit bot/automated access/AI training prohibition found on inspected home. No prose/photos exported.",
+      "charset": "No declared charset in three ZTV headers/meta. ASCII hrefs extracted directly from raw bytes. CP932 strict candidate used only for manual policy transcription, explicitly inferred not declared. No diary facts normalized under guessed encoding.",
+      "actual_structure": "Published personal diary index links15annual pages2000–2014 on a different host; no quantity/effort rows fetched yet.",
+      "published_annual_urls": [
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary2014.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2013_box/tsuri-diary2013.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2012_box/tsuri-diary2012.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2011_box/tsuri-diary2011.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2010_box/tsuri-diary2010.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2009_box/tsuri-diary2009.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2008_box/tsuri-diary2008.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2007_box/tsuri-diary2007.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2006_box/tsuri-diary2006.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2005_box/tsuri-diary2005.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2004_box/tsuri-diary2004.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2003_box/tsuri-diary2003.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2002_box/tsuri-diary2002.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2001_box/tsuri-diary2001.html",
+        "https://kimamanatsurishi.sakura.ne.jp/tsuri2000_box/tsuri-diary2000-1.html"
+      ],
+      "next_bounded_pilot": "Check new host robots/policy and one literal published annual page <=100KB, no media. First test annual record schema and actor/time/quantity before rollout."
+    },
+    {
+      "source": "tunuke-personal-diary",
+      "homepage": "https://tunuke.ehoh.net/",
+      "robots": "404",
+      "exact_policy": "著作権は当HP管理者にあり、複製、転記、転載などはお断りします",
+      "policy_scope": "Copyright/copy/transcription/republication restriction, not explicitly a ban on reading numerical facts or automated access. Research quarantine.",
+      "charset": "HTML declares UTF-8, decoded strict",
+      "published_annual_url": "https://tunuke.ehoh.net/mypageayunikki2021.html",
+      "actual_structure": "Narrative annual retrospective, not date/quantity/effort table. Approximate personal16fish? and one-hour partial zero mentioned; gift fish and nonfishing material present. Do not convert partial zero to whole trip zero. Personal prose not redistributed.",
+      "readiness": "No new structured sessions admitted. Different year may differ, but not fetched or assumed.",
+      "access_note": "Public200 HTML contained optional challenge-platform script; no script execution, bypass or further requests attempted."
+    }
+  ],
+  "rights": "Numeric facts only, private research quarantine, no commercial/republication permission inferred, no people names/contact/private coordinates or full narratives exported."
+}

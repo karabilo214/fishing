@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "independent_primary_biology_review_stable",
+  "source_target": {
+    "source_code": "noaa_sp_code:8850030302",
+    "source_label": "ATLANTIC MACKEREL",
+    "interviews": 1520,
+    "rate_ready_sessions": 1349,
+    "ready_zero_sessions": 273,
+    "rate_ready_identified_party_clusters": 723
+  },
+  "source_id": "noaa_mrip2024",
+  "archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+  "scientific_name": "Scomber scombrus",
+  "verdict": {
+    "recommended_group": "planktivores",
+    "profile_scope": "reviewed_typical_profile_not_exclusive",
+    "decision": "A typical zooplankton-feeding profile is scientifically defensible for Northwest Atlantic angling-size Atlantic mackerel. Replace the earlier exclusive-diet objection; retain seasonal, regional, size and prey-availability variation.",
+    "required_caveats": [
+      "Substantial larval-fish ingestion is documented; profile does not mean every prey is zooplankton.",
+      "Mysids and shrimp are not automatically all pelagic zooplankton; retain prey traits rather than converting every crustacean to plankton.",
+      "No per-fish stomach/adult confirmation required for a typical profile; individual stage is unknown unless observed.",
+      "Fishing with bait/lures may elicit a response different from ambient naturaldiet; profile is not causalproof of a bite mechanism.",
+      "NorthwestAtlantic evidence is stronger than substituting Icelandic diet; no automatic freshwater or Eurasia coefficient transfer."
+    ]
+  },
+  "primary_evidence": [
+    {
+      "url": "https://www.fisheries.noaa.gov/species/atlantic-mackerel",
+      "asset": "noaa-species.html",
+      "locator": "Biology bullet on feeding",
+      "summary": "NOAA identifies Scomber scombrus and heavy consumption of copepods, krill and shrimp, with squid, fish and ascidians also eaten. This supports a nonexclusive crustacean-oriented typical profile."
+    },
+    {
+      "url": "https://repository.library.noaa.gov/view/noaa/57267/noaa_57267_DS1.pdf",
+      "doi": "10.1016/j.pocean.2018.04.014",
+      "asset": "feeding-dynamics2018.pdf",
+      "locator": "Methods lines140\u2013149; Results lines262\u2013281; Table1 manuscript p35",
+      "summary": "NEFSC shelf surveys sampled spring2013/2014 and fall2014/2015 from Gulf of Maine to Cape Hatteras. Mackerel diets shifted from spring copepod dominance to fall Neomysis dominance; spring sand-lance larvae supplied32percent of diet biomass. Samples were102 stomachs; cruise mean fork lengths232\u2013272mm. This is direct evidence for zooplankton-oriented feeding alongside material piscivory, not larval-only inference.",
+      "sample_counts": [
+        19,
+        33,
+        25,
+        25
+      ],
+      "cruise_mean_fork_lengths_mm": [
+        253,
+        246,
+        232,
+        272
+      ],
+      "sampling_limit": "Four cruises, not all seasons/years/angling techniques. Broad region/depth effects reported; not all1349targetinterviews measured for diet."
+    },
+    {
+      "url": "https://d23h0vhsm26o6d.cloudfront.net/6.-Report_-Food-Habits-of-NEUS-Fishery-Council-Managed-Species-December-16-2024.pdf",
+      "status": "web_index_and_initial_metadata_only_later403_no_bypass",
+      "summary": "NEFSC2000\u20132022 food-habits synthesis has substantial unidentified remains in small-mackerel diets. Larger-fish quantitative table was not verified here; unknown remains cannot establish either plankton or fish dominance."
+    }
+  ],
+  "counterevidence_assessment": "Direct US evidence documents32percent spring larvalfish biomass, so significant piscivory is real. Reviewed direct study still describes copepod/Neomysis dominated seasonal diets. No verified result in this review establishes fish or benthic squid dominance across a substantial portion of the actual target frame; this is a bounded evidence statement, not proof of absence.",
+  "independence": "Existing target counts are per interview and identified ready party cluster, not species/fish rows.723 ready parties are candidate quota contribution before union with other reviewed targets; never sum across overlapping target groups blindly.",
+  "assets": {
+    "assets": [
+      {
+        "url": "https://repository.library.noaa.gov/view/noaa/57267/noaa_57267_DS1.pdf",
+        "path": "feeding-dynamics2018.pdf",
+        "bytes": 2074108,
+        "status": "complete",
+        "sha256": "7423996f4000334a4db5647a82c43f8369b7a8a99744ff66352f9b98b0ccf9e9"
+      },
+      {
+        "url": "https://www.fisheries.noaa.gov/species/atlantic-mackerel",
+        "path": "noaa-species.html",
+        "bytes": 250555,
+        "status": "complete",
+        "sha256": "923bcc4d4df5132d8d6cdf7122f4ca1f85921f3961df3762c4a45fc05ad50604"
+      }
+    ],
+    "bytes_received": 2324663
+  },
+  "quota_added": 0,
+  "core_or_profile_mutations": false
+}

@@ -1,0 +1,369 @@
+{
+  "format": "fishtactix.uk-carp-event-pilot-review/v1",
+  "reviewed_on": "2026-11-30",
+  "raw_root": "research-data/bcac-screen-20261130",
+  "metadata_budget_bytes": 500000,
+  "metadata_bytes_downloaded": 303447,
+  "ranked_raw_event_html_bytes": 41222,
+  "raw_final_sheet_budget_bytes": 100000,
+  "assets": [
+    {
+      "url": "https://www.britishcarpchamps.co.uk/robots.txt",
+      "path": "bcac-robots.txt",
+      "status": 202,
+      "bytes": 178,
+      "sha256": "e34d2c008babd8b642aa02401a71c352cdbdbd81b8a775e1b0140f8691ac61e3",
+      "role": "captcha_interstitial_not_valid_robots_or_results"
+    },
+    {
+      "url": "https://www.britishcarpchamps.co.uk/2026-bcac-results-draws/",
+      "path": "bcac-results2026.html",
+      "status": 202,
+      "bytes": 194,
+      "sha256": "7ff0841198f776a30c3d53e71bd0b0b3f134d1af0df580fe74656a241c9a5c7c",
+      "role": "captcha_interstitial_not_valid_robots_or_results"
+    },
+    {
+      "url": "https://anglingtrust.net/wp-content/uploads/2026/03/AT-BCAC-RULES-UPDATED-MARCH-2026.pdf",
+      "path": "at-bcac2026-rules.pdf",
+      "status": 200,
+      "bytes": 121066,
+      "sha256": "78ad9a33346e096a1ca53328f6b272a03f470887e1278c673c11d49e4b693cb5",
+      "role": "public_source"
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/robots.txt",
+      "path": "ukcp-robots.txt",
+      "status": 200,
+      "bytes": 55,
+      "sha256": "e144061dadd22768b8377e8060d037ddf639491518c29fa7af2cd9130db0f30b",
+      "role": "public_source"
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/rules",
+      "path": "ukcp-rules.html",
+      "status": 200,
+      "bytes": 46577,
+      "sha256": "d591846502d1901fda28942ec0c425ad91b67a4ed26231a53fa9f9e413af545e",
+      "role": "public_source"
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/history",
+      "path": "ukcp-history.html",
+      "status": 200,
+      "bytes": 64207,
+      "sha256": "0d9d363f468d326b78301bbbfe2275b3e15e76b0273d64e82d075775efb0b915",
+      "role": "public_source"
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/privacy",
+      "path": "ukcp-privacy.html",
+      "status": 200,
+      "bytes": 29948,
+      "sha256": "2b6ff43bdbd5d5f54c103e43ccf1afa2b5417e2729ace23b0aed928eb8e49f5d",
+      "role": "public_source"
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/dartford-lakes-brooklands-championships-final-2026",
+      "path": "ukcp-dartford-final2026.html",
+      "status": 200,
+      "bytes": 20282,
+      "sha256": "333b72f26b9ea86dd2e57638d76a8810d7d1ef2884713fdf1be5a5ea89201e88",
+      "role": "public_source"
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/berners-hall-uk-carp-championships-qualifier-a",
+      "path": "ukcp-berners-qualifier2026.html",
+      "status": 200,
+      "bytes": 20940,
+      "sha256": "6e55a031c929cf938544f5a7b590d5c3af10e5b3e50be8cde1d2045a756c6c1e",
+      "role": "public_source"
+    }
+  ],
+  "participant_salt_sha256": "b74aca0e44d3829d96525d4b118d2bc5e506082b52fc548143187c7560a41a92",
+  "events": [
+    {
+      "event_id": "dartford_brooklands_final_20260918",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/dartford-lakes-brooklands-championships-final-2026",
+      "source_asset_path": "ukcp-dartford-final2026.html",
+      "source_asset_sha256": "333b72f26b9ea86dd2e57638d76a8810d7d1ef2884713fdf1be5a5ea89201e88",
+      "history_link_path": "/lakes/dartford-lakes-brooklands-championships-final-2026",
+      "source_calendar_dates": [
+        "2026-09-18",
+        "2026-09-20"
+      ],
+      "reviewed_published_rank_count": 16,
+      "declared_roster_size": 16,
+      "event_specific_declared_48h": true,
+      "locators": [
+        "16 pairs",
+        "48 hours",
+        "September 18, 2026",
+        "September 20, 2026"
+      ],
+      "source_conflicts": [
+        "Final page contains copied qualifier text:4pairs qualify toFinal and splitBrooklands/Baldwins layout; do not infer actualwaterbody allocation",
+        "JSON-LD EventScheduled conflicts with completed history and published finalresults; actualclockunknown"
+      ]
+    },
+    {
+      "event_id": "berners_hall_qualifier_20260417",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/berners-hall-uk-carp-championships-qualifier-a",
+      "source_asset_path": "ukcp-berners-qualifier2026.html",
+      "source_asset_sha256": "6e55a031c929cf938544f5a7b590d5c3af10e5b3e50be8cde1d2045a756c6c1e",
+      "history_link_path": "/lakes/berners-hall-uk-carp-championships-qualifier-a",
+      "source_calendar_dates": [
+        "2026-04-17",
+        "2026-04-19"
+      ],
+      "reviewed_published_rank_count": 16,
+      "declared_roster_size": null,
+      "event_specific_declared_48h": false,
+      "locators": [
+        "April 17, 2026",
+        "April 19, 2026"
+      ],
+      "source_conflicts": [
+        "Source rank10 weight1lb0oz contradicts current rule minimumonefish>5lb if currentrule applies; retain1lb, do not correct",
+        "Event body lacks explicit48hstatement; current general rules nominal48h permit host-timing differences",
+        "JSON-LD EventScheduled stale/conflicting versus completed history and publishedresults; actualclockunknown"
+      ]
+    }
+  ],
+  "policy": {
+    "bcac_results_host": "202captcha forrobots andnormalpublishedresultsURL; bodies not validrobotdirectives/resultdata. No captcha/refresh followed, no furtherrequests tohost, no access-rightclaim.",
+    "anglingtrust_robots": "404; officialMarch2026rulesPDF200 obtainedwithoutredirect/retry. No collection/reuse permissioninferred.",
+    "ukcp_robots": "200 sitemap-only file, no disallow directives; no sitemapcrawl performed.",
+    "ukcp_terms": "Footer Terms&Conditions link is placeholder#; publicPrivacy page inspected, no open reuse licence established. Bounded factualresearch only, private raw/nameexport prohibited; no contacts made.",
+    "robots_and_terms_are_not_reuse_licences": true
+  },
+  "bcac_primary_rule_review": {
+    "source_url": "https://anglingtrust.net/wp-content/uploads/2026/03/AT-BCAC-RULES-UPDATED-MARCH-2026.pdf",
+    "source_asset_sha256": "78ad9a33346e096a1ca53328f6b272a03f470887e1278c673c11d49e4b693cb5",
+    "locators": [
+      "rule2.2 qualifier48h programme, venue-specific draw/fishingtimes",
+      "rule6.22 eligiblefish",
+      "rule6.24 finishhorn with10min landinggrace",
+      "rule6.25 totalweight andfishcount tie-break"
+    ],
+    "eligible_source_labels": [
+      "Leather",
+      "Common",
+      "Mirror",
+      "Ghost Carp",
+      "Koi",
+      "Grass Carp",
+      "F1 carp"
+    ],
+    "minimum_mass_lb_strictly_greater_than": 5,
+    "whole_mixed_guild_not_assigned": "Grasscarp/F1 ineligible for universalcommoncarp/mixed label without species-aware resultrecords; rule names remain sourceprotocol. No rawBCACroster acquired.",
+    "actual_completed_48h_source_confirmed": false
+  },
+  "ukcp_primary_rule_review": {
+    "source_url": "https://www.ukcarppromotions.co.uk/rules",
+    "source_asset_sha256": "d591846502d1901fda28942ec0c425ad91b67a4ed26231a53fa9f9e413af545e",
+    "locators": [
+      "rule4 eliminator48h programme; qualifier timing maydiffer by host",
+      "rule29 eligibleLeather/Common/Mirror/GhostCarp>5lb, noKoi",
+      "rule39 finishhorn; hookedfish10minlandinggrace"
+    ],
+    "allowed_source_labels": [
+      "Leather",
+      "Common",
+      "Mirror",
+      "Ghost Carp"
+    ],
+    "koi_excluded": true,
+    "minimum_mass_lb_strictly_greater_than": 5,
+    "historical_event_version_binding": "Current rules not independently version-bound toApril/September2026; sourcequalifier1lbscore conflicts withcurrentminimum. No corrections or inferredfishcount.",
+    "biological_mapping": "Common/mirror/leather/ghost labels are narrower thanBCAC list; no feedinggroup or individualtaxonomy assigned by thispilot. Rootcan review againstexistingCyprinusprofile withrule-version caveat."
+  },
+  "exposure_interpretation": "Dartford16finalpairs have source-conditional kg per one completed team-event of explicitly declared48hformat. Actualstart/end androdhours remain null. Weight outcomes retained evenwithoutcounts/O2/depth. Berners16publishedpairs retained, nominal48h onlygeneralrule; event-specific48h unconfirmed. No actualhour-normalised claim.",
+  "archive": {
+    "source_url": "https://www.ukcarppromotions.co.uk/history",
+    "source_asset_sha256": "0d9d363f468d326b78301bbbfe2275b3e15e76b0273d64e82d075775efb0b915",
+    "dated_completed_cards": 17,
+    "year_counts": {
+      "2026": 11,
+      "2025": 6
+    },
+    "type_counts": {
+      "singles": 8,
+      "payouts": 2,
+      "championship_pairs": 5,
+      "mixed_pairs": 1,
+      "parent_child": 1
+    },
+    "published_event_urls": [
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/willow-park-singles-qualifier-2026",
+        "source_title": "Willow Park Singles Qualifier 2026",
+        "source_listed_start_date": "September 25, 2026",
+        "event_type_candidate": "singles",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/lyons-drove-fishery---uk-carp-payouts-2026",
+        "source_title": "Lyons Drove Fishery - UK CARP PAYOUTS 2026",
+        "source_listed_start_date": "May 8, 2026",
+        "event_type_candidate": "payouts",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026-final",
+        "source_title": "Brasenose 1 – Linear Fisheries – Singles 2026 Final",
+        "source_listed_start_date": "November 13, 2026",
+        "event_type_candidate": "singles",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026",
+        "source_title": "Brasenose 1 – Linear Fisheries – Singles 2026",
+        "source_listed_start_date": "October 23, 2026",
+        "event_type_candidate": "singles",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---singles-2026",
+        "source_title": "Brasenose 2 – Linear Fisheries – Singles 2026",
+        "source_listed_start_date": "October 16, 2026",
+        "event_type_candidate": "singles",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/billys---norton-disney---singles-2026",
+        "source_title": "Billy’s – Norton Disney – Singles 2026",
+        "source_listed_start_date": "October 2, 2026",
+        "event_type_candidate": "singles",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/turners-lake---norton-disney---uk-carp-singles-final",
+        "source_title": "Turners Lake – Norton Disney - SINGLES FINAL",
+        "source_listed_start_date": "September 26, 2025",
+        "event_type_candidate": "singles",
+        "year": 2025,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---uk-carp-singles-qualifier",
+        "source_title": "Brasenose 2 - Linear Fisheries - SINGLES QUALIFIER",
+        "source_listed_start_date": "July 25, 2025",
+        "event_type_candidate": "singles",
+        "year": 2025,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---uk-carp-singles-qualifier",
+        "source_title": "Brasenose 1 - Linear Fisheries - SINGLES QUALIFIER",
+        "source_listed_start_date": "August 15, 2025",
+        "event_type_candidate": "singles",
+        "year": 2025,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/dartford-lakes-brooklands-championships-final-2026",
+        "source_title": "Dartford Lakes Brooklands CHAMPIONSHIPS FINAL 2026",
+        "source_listed_start_date": "September 18, 2026",
+        "event_type_candidate": "championship_pairs",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": true
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2-uk-carp-championships-qualifier-b",
+        "source_title": "Brasenose 2 (Championships QUALIFIER A)",
+        "source_listed_start_date": "May 1, 2026",
+        "event_type_candidate": "championship_pairs",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/dartford-lakes-brooklands-baldwins-qualifier-b",
+        "source_title": "Dartford Lakes Brooklands & Baldwins (QUALIFIER B)",
+        "source_listed_start_date": "June 12, 2026",
+        "event_type_candidate": "championship_pairs",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/berners-hall-uk-carp-championships-qualifier-a",
+        "source_title": "Berners Hall (UK Carp Championships QUALIFIER A)",
+        "source_listed_start_date": "April 17, 2026",
+        "event_type_candidate": "championship_pairs",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": true
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/barston-uk-carp-championships-qualifier-b",
+        "source_title": "Barston (UK Carp Championships QUALIFIER A)",
+        "source_listed_start_date": "June 26, 2026",
+        "event_type_candidate": "championship_pairs",
+        "year": 2026,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/billy-s-lake-embryo-norton-disney-mixed-pairs",
+        "source_title": "Billy's Lake - EMBRYO NORTON DISNEY - Mixed Pairs",
+        "source_listed_start_date": "August 22, 2025",
+        "event_type_candidate": "mixed_pairs",
+        "year": 2025,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/crowsheath-fishery-essex-uk-carp-parent-child-u16-s",
+        "source_title": "Crowsheath Fishery Essex - PARENT & CHILD U16’s",
+        "source_listed_start_date": "August 1, 2025",
+        "event_type_candidate": "parent_child",
+        "year": 2025,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      },
+      {
+        "url": "https://www.ukcarppromotions.co.uk/lakes/oxlease-lake",
+        "source_title": "Oxlease Lake - Linear Fisheries - UK CARP PAYOUTS (DOUBLES)",
+        "source_listed_start_date": "May 30, 2025",
+        "event_type_candidate": "payouts",
+        "year": 2025,
+        "list_scope": "dated_completed_history_card_not_2027_related_widget",
+        "event_body_reviewed": false
+      }
+    ],
+    "future2027_related_widgets_excluded": true
+  },
+  "bounded_next_source_plan": {
+    "requires_root_review_before_expansion": true,
+    "maximum_new_event_html": 3,
+    "maximum_new_body_bytes": 300000,
+    "maximum_per_body_bytes": 100000,
+    "urls": [
+      "https://www.ukcarppromotions.co.uk/lakes/brasenose-2-uk-carp-championships-qualifier-b",
+      "https://www.ukcarppromotions.co.uk/lakes/dartford-lakes-brooklands-baldwins-qualifier-b",
+      "https://www.ukcarppromotions.co.uk/lakes/barston-uk-carp-championships-qualifier-b"
+    ],
+    "selection": "Allthree remainingdated2026championship-pairs qualifiers fromverifiedpublishedhistory, not result-sized selection. Reuse currentpolicy/rules/history SHA, no allsite/pagination/API crawl.",
+    "checks": "Expectedfullrankroster incl explicitzeros, weightsunits, pairedidentity,eventdate,declaredformat/closure,sourcecontradictions,currentrule5lb anomaly, actualtiming optionalunknown. Noautomaticgroups/quotas."
+  },
+  "quota_added": 0,
+  "model_calls": 0
+}

@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "meaning": "Typical feeding profiles, not observations of diet or universal species membership.",
   "profiles": [
     {
@@ -161,6 +161,49 @@
       ],
       "review_evidence_file": "noaa_mullet_herb_target_review_20261130.json",
       "scope": "Typical larger-fish algal feeding; not measured diet, proven adulthood or exclusive plants for each catch. Hawaiian marine evidence does not establish freshwater transfer. Source gear and outcome masks remain unchanged; no subspecies assigned."
+    },
+    {
+      "scientific_name": "Scomber scombrus",
+      "group": "planktivores",
+      "status": "reviewed_typical_profile",
+      "source": "https://doi.org/10.1016/j.pocean.2018.04.014",
+      "additional_sources": [
+        "https://www.fisheries.noaa.gov/species/atlantic-mackerel"
+      ],
+      "review_evidence_file": "atlantic_mackerel_typical_profile_review_20261130.json",
+      "scope": "Typical nonexclusive zooplankton-oriented feeding of Northwest Atlantic angling-sized fish. Seasonal fish larvae and other prey remain material; mysids/shrimp are not all automatically pelagic plankton. No per-fish diet, adulthood or Eurasian transfer is inferred."
+    },
+    {
+      "scientific_name": "Mugil cephalus",
+      "group": "herbivores",
+      "status": "reviewed_typical_profile",
+      "source": "https://tropicalstudies.org/rbt/attachments/volumes/vol50-1/30-S%C3%A1nchez_Stomach.pdf",
+      "additional_sources": [
+        "https://rivers.dwer.wa.gov.au/species/mugil-cephalus/"
+      ],
+      "review_evidence_file": "mullet_typical_profile_reassessment_20261130.json",
+      "scope": "Typical benthic microalgal/detrital primary-consumer profile, not exclusive plants or all detritus being plant-derived. Incidental animals, ontogeny, salinity and region remain relevant. Unknown age stays unknown; no natural feeding bite is inferred from hook-and-line gear.",
+      "feeding_traits": [
+        "benthic_microalgae",
+        "detritivory",
+        "sediment_surface_feeding"
+      ]
+    },
+    {
+      "scientific_name": "Mugil curema",
+      "group": "herbivores",
+      "status": "reviewed_typical_profile",
+      "source": "https://tropicalstudies.org/rbt/attachments/volumes/vol50-1/30-S%C3%A1nchez_Stomach.pdf",
+      "additional_sources": [
+        "https://www.lsu.edu/seagrantfish/biological/misc/whitemullet.htm"
+      ],
+      "review_evidence_file": "mullet_typical_profile_reassessment_20261130.json",
+      "scope": "Typical benthic microalgal/detrital primary-consumer profile, not exclusive plants or all detritus being plant-derived. Incidental animals, ontogeny, salinity and region remain relevant. The microscopic diatom percentage is not assimilated mass/energy or proven adult sampling.",
+      "feeding_traits": [
+        "benthic_microalgae",
+        "detritivory",
+        "sediment_surface_feeding"
+      ]
     }
   ],
   "study_overrides": [

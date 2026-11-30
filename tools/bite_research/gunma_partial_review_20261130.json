@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "report_asset": {
+    "path": "gunma2023-end.html",
+    "url": "https://www.gunma-gunmer.com/gunmagyokyou-tonegawa-october-early-2-2023",
+    "method": "GET",
+    "redirect_followed": false,
+    "status": 200,
+    "reported_content_length": null,
+    "bytes": 137773,
+    "sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246"
+  },
+  "adapter_sha256": "3b53fd9add2dc9d1f7b55f0c5c6d9865bf333759331ff68f2fd066290a1b5340",
+  "base_adapter_sha256": "0b600b0102a6d2cf39e35155ec26f0953e6fb8fff9bd622cc8cad3f28ae6ccfd",
+  "rows": 48,
+  "year_counts": {
+    "2015": 1,
+    "2023": 47
+  },
+  "masks": {
+    "reported_count": 48,
+    "reported_duration": 47,
+    "count_exposure_association_candidate": 47,
+    "explicit_reported_zero": 8
+  },
+  "date_precision_counts": {
+    "month_period": 48
+  },
+  "rights": "Unestablished; private facts-only research quarantine. See immutable Gunma followup source inventory.",
+  "product_export": false,
+  "training_export": false,
+  "automatic_quota": 0,
+  "unit": "Source-numbered individual diary entry; no statistical summary treated as new trip. Repeated author grouped validation required.",
+  "limitations": [
+    "Month periods not precise dates; cannot link daily weather or lunar phase.",
+    "Source-reported quantities; decoy/retained/released unknown.",
+    "Personal diary context supports principal reporter, companion exceptions require report review.",
+    "Methods include lure/tomozuri/snagging; no universal feeding interpretation.",
+    "Initial quantity not summed with caught species components.",
+    "2015 record remains2015; exact date never borrowed from post publication."
+  ]
+}

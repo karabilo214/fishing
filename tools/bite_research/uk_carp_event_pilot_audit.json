@@ -1,0 +1,23 @@
+{
+  "format": "fishtactix.uk-carp-event-pilot-audit/v1",
+  "source_team_events": 32,
+  "event_clusters": 2,
+  "positive_weight_scores": 21,
+  "explicit_zero_eligible_scores_not_no_bites": 11,
+  "source_conditional_team_event_declared48h_units": 16,
+  "independently_verified_actual48h_or_rodtime_units": 0,
+  "below_current_minimum_threshold_source_conflicts": 1,
+  "reported_pair_hashes": 26,
+  "cross_event_repeated_reported_pair_hashes_not_identity_proof": 6,
+  "raw_assets_verified": 9,
+  "metadata_body_bytes": 303447,
+  "quota_added": 0,
+  "feeding_groups_assigned": 0,
+  "new_requests_during_replay": 0,
+  "review_sha256": "ef53e0ac63d759114076a5df634bcb450495282f4a7c4172bd58e466d5020642",
+  "typed_private_export_sha256": "1c29270c9b538ced00aed1235c5fb77835bf71fe8692cb580e9137fd2ec21b8e",
+  "network_forbidden_replay_identical": true,
+  "raw_ranked_event_html_bytes": 41222,
+  "elapsed_interpretation": "16Dartford finalpairs: kg per completed eventofdeclared48hformat, not verifiedactual48h.16Berners qualifierpairs: publishedweights retained, general-rule nominal48h only; event-specific48h unknown.",
+  "next_proposal": "3remaining published2026championship-pairs qualifierURLs listed inreview; <=3HTML/300000bodybytes, no bulkuntilrootreview."
+}

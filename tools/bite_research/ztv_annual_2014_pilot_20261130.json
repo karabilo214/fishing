@@ -1,0 +1,225 @@
+{
+  "schema_version": "ztv-personal-annual-screen/v1",
+  "status": "public primary annual index fetched; not a numerical annual results table",
+  "ledger": {
+    "requests": [
+      {
+        "url": "https://kimamanatsurishi.sakura.ne.jp/robots.txt",
+        "status": 404
+      },
+      {
+        "url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary2014.html",
+        "status": 200
+      }
+    ],
+    "assets": [
+      {
+        "url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary2014.html",
+        "path": "annual2014.html",
+        "sha256": "c2f401ef50bc2a95ff05eb3864643df833ed82aca218a5ea867a1a7f637910c0",
+        "bytes": 7935,
+        "content_type": "text/html"
+      }
+    ],
+    "status": "complete"
+  },
+  "published_source": "tools/bite_research/ayu_blogroll_policy_schema_20261130.json",
+  "encoding_review": {
+    "header_charset": null,
+    "meta_charset": null,
+    "strict_utf8_valid": false,
+    "strict_euc_jp_valid": false,
+    "strict_shift_jis_valid": true,
+    "strict_cp932_valid": true,
+    "shift_jis_cp932_same_text": false,
+    "status": "Explicitly inferred Shift-JIS/CP932-compatible manual source review, no silent replacement. Dates corroborated by visible anchor labels and ASCII literal detail URLs, not invented from URL alone. Canonical normalization deferred."
+  },
+  "source_policy": {
+    "robots_status": 404,
+    "automated_access_ban_found": false,
+    "no_auth_or_script_execution": true,
+    "previous_same_owner_home_quote": "本サイトの内容及び画像の無断転載は、お断りいたします。",
+    "meaning": "No unauthorized republication of text/images; not explicit denial of numeric private research access. Does not grant commercial database reuse or bulk copying permission. New-host annual page supplies no separate licence.",
+    "research_storage_scope": "Private pinned raw pilot for verification and minimal factual metadata; no prose/photos redistributed. Rights remain quarantine pending reuse review.",
+    "product_export_enabled": false
+  },
+  "unit_review": {
+    "index_reports": 14,
+    "single_calendar_day_report_links": 7,
+    "multiple_calendar_day_report_links": 7,
+    "independent_sessions_confirmed": 0,
+    "aligned_personal_count_elapsed_rows": 0,
+    "whole_zero_confirmed": 0,
+    "whole_count_missing": 14,
+    "elapsed_missing": 14,
+    "actor": "Site owner personal narrative diary context, some companions/other catches mentioned; per-outcome actor not automatically owner",
+    "target": "Mixed seasonal angling archive; do not assign Ayu to all report headings, particularly early-May entry. Exact source-target statement required from details.",
+    "time": "Narrative teaser departure/road/arrival times do not establish fishing exposure",
+    "catch": "Approximate other-person catch mention is not owner catch; no counting teaser numerals as personal outcomes",
+    "multi_day": "One index link can represent multiple days/sites, never automatically one independent day or several sessions",
+    "selection_bias": "Published selected author reports, repeated owner/site; unreported outing denominator unknown"
+  },
+  "candidates": [
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary141004.html",
+      "source_anchor_sha256": "8c952aabb60cac8f58204e0a407c76703851ef1cde1c110eb4c2566385c5f40f",
+      "reported_start_date": "2014-10-04",
+      "reported_end_date": "2014-10-04",
+      "multiple_days": false,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140920.html",
+      "source_anchor_sha256": "876a836775aaa4bd5693a2c917a232a22912a82008d25cdeb29edcc6fa17cbc8",
+      "reported_start_date": "2014-09-20",
+      "reported_end_date": "2014-09-21",
+      "multiple_days": true,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140913.html",
+      "source_anchor_sha256": "b92cecfafb79cd1d30be3cd8aea929c158628cf944a2b41020cc6498051d3f6b",
+      "reported_start_date": "2014-09-13",
+      "reported_end_date": "2014-09-14",
+      "multiple_days": true,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140829.html",
+      "source_anchor_sha256": "f7b83875fc124d73928928a332e50b756526da050fc97d5f8bb858d9a1649f51",
+      "reported_start_date": "2014-08-29",
+      "reported_end_date": "2014-08-31",
+      "multiple_days": true,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140802.html",
+      "source_anchor_sha256": "7a51cd7f5e9e089837e167a1f2c84e25b2e3da3a030013dfcdde239e50f21f5c",
+      "reported_start_date": "2014-08-02",
+      "reported_end_date": "2014-08-03",
+      "multiple_days": true,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140726.html",
+      "source_anchor_sha256": "b80714c70cb61bee4c4a06d414cf95772b7f0e1f5378c53a105282bba3e4682a",
+      "reported_start_date": "2014-07-26",
+      "reported_end_date": "2014-07-26",
+      "multiple_days": false,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140719.html",
+      "source_anchor_sha256": "6a97d651de435ed852e82e0452353c63598ec18a647daab19cfbd893025bb6da",
+      "reported_start_date": "2014-07-19",
+      "reported_end_date": "2014-07-20",
+      "multiple_days": true,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140712.html",
+      "source_anchor_sha256": "11f6ad5db5d18f423346515cd8062b023c10f2c6f361f37a2e20a4327a0fefcf",
+      "reported_start_date": "2014-07-12",
+      "reported_end_date": "2014-07-12",
+      "multiple_days": false,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140706.html",
+      "source_anchor_sha256": "bae890dad27636329d28f62a5e580f3c8e65fc85b06b38f6a22f4eabaf3a2a9f",
+      "reported_start_date": "2014-07-06",
+      "reported_end_date": "2014-07-06",
+      "multiple_days": false,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140628.html",
+      "source_anchor_sha256": "5eca58f39b6be7bb95e8e48549f50ae5df3ed67bd816815affb5e435470f33d6",
+      "reported_start_date": "2014-06-28",
+      "reported_end_date": "2014-06-28",
+      "multiple_days": false,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140614.html",
+      "source_anchor_sha256": "25b5c9e2af4f48d51d5b444cb579a3a759f875ef2cc324ab7f01eab5de7c2678",
+      "reported_start_date": "2014-06-14",
+      "reported_end_date": "2014-06-15",
+      "multiple_days": true,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140607.html",
+      "source_anchor_sha256": "d4d79a1f709c349911182288f47e02f5d88c6bca3819a5b6cccad28a3448deb1",
+      "reported_start_date": "2014-06-07",
+      "reported_end_date": "2014-06-07",
+      "multiple_days": false,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140531.html",
+      "source_anchor_sha256": "894c88b5a8c3021d8f9ca5a3fd338ad2e2bacea94bb327afd744f7e2f7cb8210",
+      "reported_start_date": "2014-05-31",
+      "reported_end_date": "2014-06-01",
+      "multiple_days": true,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    },
+    {
+      "published_detail_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140504.html",
+      "source_anchor_sha256": "a15e5aae1ce83bca91af814bb8afb00f6b2ebb586f7fe80c3ccedb62c70bc8b2",
+      "reported_start_date": "2014-05-04",
+      "reported_end_date": "2014-05-04",
+      "multiple_days": false,
+      "kind": "published_report_index_candidate_not_session",
+      "reported_personal_catch": null,
+      "reported_elapsed_seconds": null,
+      "target_taxa": []
+    }
+  ],
+  "next_step": {
+    "proposal": "One or two literal detailed HTML reports, preferably single-day2014-10-04 and2014-07-26, each cap100KB after same-host policy, no images. Test personal catch/clock closure before any annual bulk.",
+    "download_not_yet_authorized_or_attempted": true
+  },
+  "new_quota": 0,
+  "new_HTTP_requests": 2,
+  "new_actual_body_bytes": 7935
+}

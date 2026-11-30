@@ -1,0 +1,119 @@
+{
+  "schema_version": "ztv-detail-pilot/v1",
+  "status": "two primary details reviewed; low return for automatic quantitative session collection",
+  "ledger": {
+    "requests": [
+      {
+        "url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary141004.html",
+        "status": 200
+      },
+      {
+        "url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140726.html",
+        "status": 200
+      }
+    ],
+    "assets": [
+      {
+        "url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary141004.html",
+        "path": "141004.html",
+        "bytes": 2474,
+        "sha256": "29e9eecfb81980510715fb5a5ca09720d91b819c7caa01d60f8d70a68e64804c",
+        "content_type": "text/html"
+      },
+      {
+        "url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140726.html",
+        "path": "140726.html",
+        "bytes": 2813,
+        "sha256": "1fb1c6f67659670c9dad63bf3afc45ad617384e4557a23e881b189cd033611fb",
+        "content_type": "text/html"
+      }
+    ],
+    "spent": 5287,
+    "status": "complete"
+  },
+  "unit_grain": "one published report, not every photo/fish/stage",
+  "encoding": "No header/meta charset. Shift-JIS/CP932-compatible strict review, no replacement; see prior annual encoding evidence.",
+  "actor_review": "Own first-person fishing statements found; companions catches not transferred to owner.",
+  "reviewed_reports": [
+    {
+      "source_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary141004.html",
+      "source_asset_sha256": "29e9eecfb81980510715fb5a5ca09720d91b819c7caa01d60f8d70a68e64804c",
+      "local_date": "2014-10-04",
+      "actor_scope": "personal",
+      "actor_short_evidence": "自分は",
+      "target_common_label": "アユ",
+      "method_label": "友釣り",
+      "source_personal_total_count": null,
+      "source_count_bounds": null,
+      "source_elapsed_seconds": null,
+      "reported_clock": null,
+      "not_fishing_clock": "14:00 is an announced water release, not catch or end-time.",
+      "closure": "Annual season-ending statement, but no numeric total or aligned effort in inspected HTML.",
+      "whole_zero_confirmed": false,
+      "factual_research_value": "target/method/personal capture qualitative and source-reported hydrological context; no rate denominator"
+    },
+    {
+      "source_url": "https://kimamanatsurishi.sakura.ne.jp/tsuri2014_box/tsuri-diary140726.html",
+      "source_asset_sha256": "1fb1c6f67659670c9dad63bf3afc45ad617384e4557a23e881b189cd033611fb",
+      "local_date": "2014-07-26",
+      "actor_scope": "personal",
+      "actor_short_evidence": "自分は",
+      "target_common_label": null,
+      "target_scope": "Ayu-compatible live-decoy context, but no literal species label in fetched detail; no forced exact taxon from context alone.",
+      "source_personal_total_count": null,
+      "partial_stage_first_fish_count": 1,
+      "partial_stage_fish_size_m": 0.16,
+      "whole_count_upper_bound": null,
+      "reported_personal_end_local_clock": "17:30",
+      "reported_later_restart_local_clock_approximate": "14:00",
+      "reported_start_clock": null,
+      "source_elapsed_seconds": null,
+      "clock_scope": "Whole outing start missing; lunch pause and afternoon restart, companion16:30 departure differs from own17:30. No automatic3.5h whole effort.",
+      "whole_zero_confirmed": false,
+      "factual_research_value": "personal lowerbound and end clock, missing total/start; not full catch/exposure session",
+      "source_reported_capture_event_lower_bound": 1,
+      "capture_event_basis": "First hooked fish (掛かった１匹), source-reported capture response, not verified landed natural-catch total",
+      "landed_natural_count": null
+    }
+  ],
+  "counts": {
+    "reports_reviewed": 2,
+    "personal_actor_supported": 2,
+    "explicit_ayu_target": 1,
+    "exact_whole_personal_total": 0,
+    "whole_elapsed": 0,
+    "aligned_count_elapsed": 0,
+    "whole_zeros": 0,
+    "partial_positive_lowerbound": 1
+  },
+  "rights": "Prior same-owner restriction is unauthorized republication, not explicit numeric-access ban. robots404, no auth/bypass. Private minimal facts only; product rights not established.",
+  "new_quota": 0,
+  "decision": "Do not expand narrative archive automatically; pivot to annual tabular sources.",
+  "alternatives_primary_schema_screen": [
+    {
+      "url": "https://kotarouayu.blog.jp/archives/cat_421844.html",
+      "primary_discovery": "Existing primary2024annual table reviewed through search service; no raw archive fetched yet",
+      "schema": "ordinal/date/river/catch/cumulative catch/actual hours/cumulative hours/detail link/competition",
+      "observed2024": "25 declared outings,26 factual rows because one same-day second river;5 competition days including two printedzero scores;20 ordinary outing candidates before policy/raw/date review. Never use cumulative columns as pertrip outcomes.",
+      "actor": "Personal retrospective narration and25outing total support author context",
+      "potential": "Primary text says blog since2005, but published annual URLs still need enumeration, not guessed year sequence.",
+      "next_step": "robots/platform/source policy then one bounded exact annual article/table pilot <=150KB; pin totals, duplicated day/competition columns before any rollout.",
+      "raw_download_attempted": false
+    },
+    {
+      "url": "https://www.ayutomoturi.jp/fishing.record2023.html",
+      "primary_discovery": "Primary annual record page read through search service; no raw downloaded",
+      "schema": "month/day,river,weather,waterlevelrelativecm,algae state,catch,sizecm,hours;declared annualtotal24days90hours314fish",
+      "observed2023": "25 visible rows, one duplicatedJuly25 two rivers;24declared days. Numeric day ledger suitable for day-cluster review, not25 independent days.",
+      "potential": "Published past-year annual links visible;2021/2022summaryidentical needs copy audit, not assumed duplicate or automatic new cohort.",
+      "next_step": "robots/terms and one bounded2023HTML source-pinned pilot; verify actual hours definitions and personal owner/competition/decoy basis.",
+      "raw_download_attempted": false
+    },
+    {
+      "url": "https://ayumasa.la.coocan.jp/masasabu3.rei08.htm",
+      "schema_from_search": "date/timewindow/river/catch/diary/comment annualtable",
+      "access": "Search-service directopen403; no retry/bypass and no raw attempted",
+      "next_step": "Do not pursue this blocked route now."
+    }
+  ]
+}

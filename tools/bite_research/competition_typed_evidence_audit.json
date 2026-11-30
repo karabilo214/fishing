@@ -1,0 +1,95 @@
+{
+  "format": "fishtactix.competition-typed-evidence-audit/v1",
+  "sources": {
+    "israfish_competitions": {
+      "source_units": 303,
+      "grain_counts": {
+        "team_event": 280,
+        "participant_event": 23
+      },
+      "event_clusters": 22,
+      "published_numeric_weight_outcomes": 299,
+      "team_event_weight_per_reported_clock": 0,
+      "participant_event_weight_per_reported_clock": 0,
+      "event_aggregate_weight_per_reported_duration": 0,
+      "source_count_available": 303,
+      "explicit_zero_weight_scores_not_zero_bites": 13,
+      "dnw_unknown": 0
+    },
+    "iznajar2026": {
+      "source_units": 175,
+      "grain_counts": {
+        "competition_event_aggregate": 175
+      },
+      "event_clusters": 175,
+      "published_numeric_weight_outcomes": 175,
+      "team_event_weight_per_reported_clock": 0,
+      "participant_event_weight_per_reported_clock": 0,
+      "event_aggregate_weight_per_reported_duration": 175,
+      "source_count_available": 159,
+      "explicit_zero_weight_scores_not_zero_bites": 0,
+      "dnw_unknown": 0
+    },
+    "swac_match_pilot": {
+      "source_units": 37,
+      "grain_counts": {
+        "participant_event": 37
+      },
+      "event_clusters": 2,
+      "published_numeric_weight_outcomes": 34,
+      "team_event_weight_per_reported_clock": 0,
+      "participant_event_weight_per_reported_clock": 0,
+      "event_aggregate_weight_per_reported_duration": 0,
+      "source_count_available": 0,
+      "explicit_zero_weight_scores_not_zero_bites": 0,
+      "dnw_unknown": 3
+    },
+    "ua_livefish_pilot": {
+      "source_units": 14,
+      "grain_counts": {
+        "team_event": 14
+      },
+      "event_clusters": 1,
+      "published_numeric_weight_outcomes": 14,
+      "team_event_weight_per_reported_clock": 0,
+      "participant_event_weight_per_reported_clock": 0,
+      "event_aggregate_weight_per_reported_duration": 0,
+      "source_count_available": 14,
+      "explicit_zero_weight_scores_not_zero_bites": 3,
+      "dnw_unknown": 0
+    }
+  },
+  "total_source_units": 529,
+  "verified_raw_assets": 41,
+  "new_downloads": 0,
+  "new_model_calls": 0,
+  "quota_added": 0,
+  "verification": "All raw asset bytes/SHA and old parser/catalogue pins checked; final controls preserved; no team/member/day/weighing expansion",
+  "independence": "Shared events require grouped validation; anonymous within-event IDs do not establish cross-event team/person identity. Repeated venue/season still dependent.",
+  "not_required_for_outcome_retention": [
+    "fish_count_when_weight_is_reported",
+    "measured_net_active_rod_time",
+    "dissolved_oxygen",
+    "point_depth",
+    "vegetation"
+  ],
+  "limitations": "Weight is a scoring response, not fish count or bites. Planned schedules, weighing timestamps and result-update stamps are not actual fishing clocks. Competition-selected catches and unknown eligibility thresholds limit external transfer.",
+  "review_sha256": "2515cc145c7e6a6496facbd749669d0c744ec3a51d988a09eca4f5d25cc78742",
+  "verified_raw_asset_bytes": 1842371,
+  "typed_export_sha256": "4b04af532b33b421dcc3ee00864f4b1639b15f09a7fdc35c7047809685ddf20b",
+  "public_source_controls": {
+    "ukraine_teams": 14,
+    "ukraine_weighed_scoring_fish": 47,
+    "ukraine_scored_mass_kg": 185.98,
+    "spain_retroactively_reported_duration_seconds": 14400,
+    "spain_event_rows": 175,
+    "spain_species_count_rows": 159,
+    "israfish_catalogued_events": 29,
+    "israfish_structured_events": 22,
+    "israfish_missing_tables_unknown_not_zero": 7,
+    "swac_result_sheets": 2,
+    "swac_numeric_weights": 34,
+    "swac_dnw_unknown": 3
+  },
+  "network_forbidden_replay_passed": true
+}

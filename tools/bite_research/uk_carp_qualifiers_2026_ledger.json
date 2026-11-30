@@ -1,0 +1,44 @@
+{
+  "format": "fishtactix.ukcp-three-qualifiers-ledger/v1",
+  "plan_sha256": "c7c003aa1967b1d583abcb26a832b5de74d4dc62fc90137fa6bbc9d2c731988c",
+  "actual_body_bytes": 61630,
+  "requests": [
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2-uk-carp-championships-qualifier-b",
+      "path": "qualifier-1.html",
+      "request_started_monotonic": 3007070.137683791,
+      "maximum_body_bytes": 100000,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2-uk-carp-championships-qualifier-b",
+      "bytes": 20884,
+      "sha256": "71c9ddf8b5a0da37f5c58214a1c73595ea620d7b5b1746d0f25ab549c0966c92",
+      "request_finished_monotonic": 3007070.30252375
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/dartford-lakes-brooklands-baldwins-qualifier-b",
+      "path": "qualifier-2.html",
+      "request_started_monotonic": 3007071.309149708,
+      "maximum_body_bytes": 100000,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/dartford-lakes-brooklands-baldwins-qualifier-b",
+      "bytes": 20412,
+      "sha256": "8b4eb21f59d799a94a7ef7b18c26c379cea650fa21b17a8f5dae298fa84ec289",
+      "request_finished_monotonic": 3007071.472771041
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/barston-uk-carp-championships-qualifier-b",
+      "path": "qualifier-3.html",
+      "request_started_monotonic": 3007072.479337375,
+      "maximum_body_bytes": 100000,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/barston-uk-carp-championships-qualifier-b",
+      "bytes": 20334,
+      "sha256": "8663433dd22320aff76fb34c08fce7768b37b26c7473d4e41453647eb155d6c8",
+      "request_finished_monotonic": 3007072.760550583
+    }
+  ],
+  "terminal_status": "approved_three_url_queue_exhausted"
+}

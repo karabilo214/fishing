@@ -1,0 +1,453 @@
+{
+  "format": "fishtactix.competition-typed-evidence-review/v1",
+  "reviewed_on": "2026-11-30",
+  "scope": "Read-only review of existing Israfish, Ukraine LiveFish, Spain Iznajar and SWAC cohorts. No new downloads; no core/quota/weight edits.",
+  "public_dependency_pins": [
+    {
+      "path": "tools/bite_research/israfish_sources.json",
+      "sha256": "46a53438d06ca5a3070e27373733f1716c9680faded39212d2f7c4d2a6e5125a"
+    },
+    {
+      "path": "tools/bite_research/israfish.py",
+      "sha256": "b37297763fb0b3e161fd175b73277f01a5193c21c026ce1391b8ab2d883248b5"
+    },
+    {
+      "path": "tools/bite_research/regional_sources.json",
+      "sha256": "b9a9b22818c897c58b85333f2ffaa28a5d5c144055030d48d869906fba7e247a"
+    },
+    {
+      "path": "tools/bite_research/session_sources.json",
+      "sha256": "db2a1414c936898952a3402ba4f1adc5ed9d7ebd619644d99451a96fa1f8145d"
+    },
+    {
+      "path": "tools/bite_research/swac_competitions_review.json",
+      "sha256": "4b72eceb59c384014310522e76ac2a579470be98dca251b4b964a73d67e3e7c7"
+    },
+    {
+      "path": "tools/bite_research/swac_competitions.py",
+      "sha256": "982ce95d09661f47fcf9096947094741b6c9633a3bbf94b1de15c44243429d66"
+    }
+  ],
+  "assets": [
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 106019,
+      "license": null,
+      "path": "research-data/israfish-20261130/index-all.html",
+      "public_year_filter": "all",
+      "sha256": "19fb6c6517b665361e0e55eedb022478b55c2930ac31672356c8247e218e3077",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/index.php?lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 13023,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-1.html",
+      "sha256": "692ffdc48f452e778e1fdc4c1d5b926f800fb7a7728b438ad64d8d83a48d1361",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=1&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 12390,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-52.html",
+      "sha256": "950535b86aa07119e6f48474678864872e75cbc6c992ccfb7bf9049e8b703402",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=52&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 15465,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-48.html",
+      "sha256": "822ec45ad83a0e9e736c8c8629f95f52e950536ec2af82898e7c5371a4c3b8cf",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=48&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 11320,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-49.html",
+      "sha256": "f31fa39cfaa8d225bd9f79c932acd39b04880919f620e7fe7401fb0a5e4a72f7",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=49&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 8925,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-45.html",
+      "sha256": "d861dc8f22dd270d6a22f8ece98ba893c2803ad2de50619cdf0fa169e60fa941",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=45&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 14829,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-38.html",
+      "sha256": "7e619b6615ef2bf24bffd8303202ec5eb8d7e97cb6bdd7270fa661cc28c9fd93",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=38&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 11757,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-41.html",
+      "sha256": "867e1f4172b2f58c2ded2b0f193a9a4d515e8fdea73d1f47acba6d2fbdeb0482",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=41&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 13173,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-6.html",
+      "sha256": "634ff8d070a494bed4cb461aa754182c1666bff898e9e7358dd9e181d14636ed",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=6&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 10805,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-4.html",
+      "sha256": "94f392ed3ccd64de426aa78ed5d10f6ab3edcefe78ee65c9cc8dbf45a1ff3b55",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=4&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 11773,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-5.html",
+      "sha256": "bb8c258058c6b81885f1762d52ec6a40949ed24b88fd216ba818efcf267d2b55",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=5&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 7695,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-57.html",
+      "sha256": "cdae32a5f59b0d59a8006d2004fb7ddace0007f65c0ba6717355476b1ae9a781",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=57&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 16281,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-53.html",
+      "sha256": "079ebb410ce7563b106f0cfdb01fb1548db4703b4917f529435b14b2e1d1d754",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=53&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 17688,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-61.html",
+      "sha256": "f4cf799f1998cd883861dc447d95e204818533fbf9e07f1630496a33c1163fef",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=61&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 9535,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-59.html",
+      "sha256": "3a2dafa54f6b3736d6996edaa204414360dfa0d184f82479a9f10cc89a8713c5",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=59&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 15780,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-60.html",
+      "sha256": "cc2d5203bc15e15e2549ce3c7f472aabaabeca054036b41566c8e40703196438",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=60&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 18102,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-54.html",
+      "sha256": "6a0e243f8cdf3b5e1bd31286b40f710ae28406f258151fb16009ae6daaa51f4d",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=54&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 8796,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-69.html",
+      "sha256": "80a768beeeefe6e977124ff56d553e97ca4e8425016d2ed4a65a451e50a4465d",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=69&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 9310,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-71.html",
+      "sha256": "d9c9c71cf7bbd55b5033b8f362ca7d9101bc71757c62c83e23fa441d8007376c",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=71&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 19840,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-70.html",
+      "sha256": "2881939daf3b6e72486cdb9b5fa4145150819137350fe8840741f2047f63a971",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=70&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 25710,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-55.html",
+      "sha256": "94c67b48a0ecb49b221d83eca48b39025ef47b45cbacbc09331ffaa99dec14f7",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=55&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 23018,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-68.html",
+      "sha256": "422b3f4dc43bfe3ab32caa60d3e92073bb2910f4b04ee6617783466ac9969a17",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=68&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 23570,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-56.html",
+      "sha256": "48e137fb5f00c5ff3011f26e613a8cd60242746aa302dbc361e7252afc3e0655",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=56&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 22725,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-73.html",
+      "sha256": "a509e44b98fdf64d955c90d32db5bb32c6437273c443c75381493f6e61f6bb0d",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=73&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 20226,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-72.html",
+      "sha256": "2b9156c29cf953f1c4b09c8e3f7c2b49bac9a6fe93955ae1904ed669ceaa7ff6",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=72&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 24080,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-63.html",
+      "sha256": "cfa28b58f5c4c24d0404ed77193f41146f7e2dfd5ef79fb332f531f96d94d90b",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=63&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 9835,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-64.html",
+      "sha256": "06d2fb715a53c300ee12b1dd41f009ac89f50acc2ba5b946dd755c165c91d9ba",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=64&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 8883,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-65.html",
+      "sha256": "ee612b5475bbb4f57c0a53d4e00803fe02283575b7da793340d80d64773a2f13",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=65&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 11062,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-66.html",
+      "sha256": "3bf0dc839dcc45e646bf4ec11f6ff4026374602e09e9d2cc248b22d5329e6737",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=66&lang=ru"
+    },
+    {
+      "attribution": "IsraFish Club public competition portal",
+      "bytes": 17015,
+      "license": null,
+      "path": "research-data/israfish-20261130/result-62.html",
+      "sha256": "51ea59943720695c3086d8d95c038547a5306470ebc58761889c567bc50b00b1",
+      "source": "israfish_competitions",
+      "url": "https://israfish.co.il/API/public/results_table.php?competition_id=62&lang=ru"
+    },
+    {
+      "source": "ua_livefish_pilot",
+      "path": "research-data/group-collection/regional-screen/livefish-stalker.html",
+      "url": "https://livefish.ai/tournaments/stalker-2026-11-14",
+      "bytes": 64653,
+      "sha256": "a49de799133fd2f2db34b1d65a4c6684e5fa5883dc6bd4fde177fc7ad855dc4d"
+    },
+    {
+      "source": "ua_livefish_pilot",
+      "path": "research-data/group-collection/regional-screen/livefish-current-protocol.json",
+      "url": "https://fishlive-api.vercel.app/api/tournaments/stalker-2026-11-14/protocol/current",
+      "bytes": 28088,
+      "sha256": "63a4517df7ec5476aebbaf562b29bccfec22fb305af740ff630275ca28b0652d"
+    },
+    {
+      "path": "research-data/session-expansion/iznajar2026/README.md",
+      "url": "https://zenodo.org/api/records/23126098/files/README.md/content",
+      "bytes": 6976,
+      "sha256": "ebbcf0991e1fba88794abde9025ebc6dd7ffa7be394f3d2e828ef45b92f68305"
+    },
+    {
+      "path": "research-data/session-expansion/iznajar2026/zenodo_deposit.zip",
+      "url": "https://zenodo.org/api/records/23126098/files/zenodo_deposit.zip/content",
+      "bytes": 225751,
+      "sha256": "a52c3aee9c1766c692cf78fd548a7dc5bff0403dbafe4b0285da62b943641c46"
+    },
+    {
+      "path": "research-data/saffron-walden-pilot-20261130/robots.txt",
+      "url": "https://saffronwaldenanglingclub.org/robots.txt",
+      "kind": "policy",
+      "bytes": 656,
+      "sha256": "1c8164f6cec0b76841c6dc81cfb2dace86192e6a795cf76e0f45c9d05af79855"
+    },
+    {
+      "path": "research-data/saffron-walden-pilot-20261130/legal.html",
+      "url": "https://saffronwaldenanglingclub.org/legal/",
+      "kind": "policy",
+      "bytes": 93109,
+      "sha256": "1f8be4fc6b1b05c739ea5a0c11a7d0bc7291bcc6653e4d23f75c42ebe97290aa"
+    },
+    {
+      "path": "research-data/saffron-walden-pilot-20261130/match-rules.html",
+      "url": "https://saffronwaldenanglingclub.org/match-fishing-rules/",
+      "kind": "protocol",
+      "bytes": 102006,
+      "sha256": "563dc6053342650e1cff2719ae336c94755db3bb5c9e400177f32dfa3d727d52"
+    },
+    {
+      "path": "research-data/saffron-walden-pilot-20261130/bordeaux20260517-results.jpg",
+      "url": "https://saffronwaldenanglingclub.org/wp-content/uploads/2026/05/results-1.jpg",
+      "kind": "results_sheet",
+      "bytes": 331780,
+      "sha256": "0c4fa293903a485cb54b2beb270cebeadae85c4eb85c7e80f3853caf1c94a148"
+    },
+    {
+      "path": "research-data/saffron-walden-pilot-20261130/lawn20251116-results.jpg",
+      "url": "https://saffronwaldenanglingclub.org/wp-content/uploads/2025/11/results-1.jpg",
+      "kind": "results_sheet",
+      "bytes": 169816,
+      "sha256": "b215eeb67f75be66d8c28b8e9257c69d86ba7921b5daddcda8fb7a179b7ba7bd"
+    },
+    {
+      "path": "research-data/flemish-ea-screen-20261130/swac-bordeaux20260517.html",
+      "url": "https://saffronwaldenanglingclub.org/2026/05/17/match-result-bordeaux-pit-sunday-17th-may/",
+      "kind": "reused_primary_event",
+      "bytes": 137920,
+      "sha256": "2263def6f474cbd7cf52432c0ab4d125e2a662cfc770cae6dd844b146ed3c992"
+    },
+    {
+      "path": "research-data/flemish-ea-screen-20261130/swac-silvers20251116.html",
+      "url": "https://saffronwaldenanglingclub.org/2025/11/16/match-result-lawn-farm-2/",
+      "kind": "reused_primary_event",
+      "bytes": 142986,
+      "sha256": "b0af84bbf53338b5cf76e2836e6b7a308504a41c31246af03e34fcc8e1eee8a8"
+    }
+  ],
+  "findings": [
+    {
+      "source_id": "iznajar2026",
+      "source_url": "https://zenodo.org/records/23126098",
+      "proof_asset": "research-data/session-expansion/iznajar2026/README.md",
+      "locator": "Data dictionary / competitions_2008_2025.csv / source data origin",
+      "short_quote": "All competitions lasted 4 h.",
+      "meaning": "Retrospective source assertion about held competitions, not only a future programme. Supports whole-event reported duration14400s for175 final event aggregate mass observations. Actual local start/end clock times remain unknown. No team/angler identities; do not create individual sessions from published means, participant totals, quantiles or species columns.159 species-count events,16 without species counts retain biomass.",
+      "declared_species_rules": "Count columns identify Cyprinus carpio and Luciobarbus sclateri; no assumption that recorded species equal each participant explicit target or that biomass is partitioned by species. Minimum size/eligible mass unknown.",
+      "rights": "DataCC-BY4.0; preserve dataset/provider attribution."
+    },
+    {
+      "source_id": "ua_livefish_pilot",
+      "source_url": "https://livefish.ai/tournaments/stalker-2026-11-14",
+      "proof_assets": [
+        "research-data/group-collection/regional-screen/livefish-stalker.html",
+        "research-data/group-collection/regional-screen/livefish-current-protocol.json"
+      ],
+      "locators": [
+        "embedded public initialTournament.status=FINISHED",
+        "regulations.tournamentStartAt /tournamentFinishAt are schedule fields",
+        "weighIns.startedAt is weighing-session start, not tournament fishing start",
+        "protocol teams[].team.id /fishCount /totalWeight /fish[].id"
+      ],
+      "meaning": "Final closed protocol14teams,47weighed scoringfish;3explicit zero scored outcomes, not3proven zero-catch/bite trips. Planned28h retained as planned exposure only. Latest weighedAt12:31:19Z follows planned12:00Z finish; weighing is not capture or independent session. Actual tournament start/finish, suspensions and per-team participation duration not confirmed.",
+      "declared_species_rules": {
+        "scorable_species_codes": [
+          "CARP",
+          "GRASS_CARP",
+          "CRUCIAN",
+          "STURGEON",
+          "TENCH"
+        ],
+        "minimum_mass_kg": 0,
+        "minimum_length_cm": null,
+        "allowed_rods": 2,
+        "allowed_team_members_range": [
+          1,
+          1
+        ],
+        "meaning": "Allowed one-person team does not silently change official team unit or prove actual member effort."
+      },
+      "rights": "Existing single-public-protocol factual research quarantine; source terms require permission for larger collection. No new collection/export rights claimed."
+    },
+    {
+      "source_id": "israfish_competitions",
+      "source_url": "https://israfish.co.il/API/public/index.php?lang=ru",
+      "proof_asset": "research-data/israfish-20261130/index-all.html",
+      "locators": [
+        "completed tournament cards /dates",
+        "results_table participant_unit_id source links /count and weight headers /control totals"
+      ],
+      "meaning": "29catalogued events,22structured result events,7without result tables are unknown notzero.303team/participant result units; dates-only event calendars and result updated-time do not establish fishing start/finish. Keep quantitative count/mass despite missing clocks; within-event identity from source unit ID, no identity linking across events by common team name. No default72h or date-difference midnight exposure.",
+      "declared_species_rules": "Some headers distinguish carp/grasscarp bigfish, but full scored-catch composition and event-specific thresholds unverified. Do not infer all total weight is carp or generic minimum weight from another event.",
+      "rights": "Existing public factual research only; licence unresolved, no product export."
+    },
+    {
+      "source_id": "swac_match_pilot",
+      "proof_assets": [
+        "research-data/flemish-ea-screen-20261130/swac-bordeaux20260517.html",
+        "research-data/flemish-ea-screen-20261130/swac-silvers20251116.html",
+        "research-data/saffron-walden-pilot-20261130/match-rules.html"
+      ],
+      "locators": [
+        "two official retrospective match reports and original score sheets",
+        "match rules UpdatedMay2026; no historical pilot-date clock assigned"
+      ],
+      "meaning": "37participant-event score rows,34numeric weights and3DNWunknown,2eventclusters. Participant rows are notteams. lb.oz is pounds+ounces, not decimal pounds. Current calendar otherdates does not establish either pilot actual elapsed. Bordeaux current scorecap makes score different from uncapped biomass; historical applicability unknown.",
+      "declared_species_rules": "Broadmatch category retained; no fishcount/guild inferred. Current finish signal permits up to15min to land already-hooked fish; not a universal15min added exposure. Minimumsize unknown.",
+      "rights": "No open reuse licence; existing private factual research, no raw public redistribution."
+    }
+  ],
+  "protocol": "Outputresponse and exposure are separate masks. kg and fishcount never pooled, DNW neverzero, no splitting team/event into anglers/days/weighings. O2/depth/netrodtime absence does not reject valid score outcomes. Any same-event validation must be grouped; source reported elapsed is permitted when retrospectively established.",
+  "quota_added": 0
+}

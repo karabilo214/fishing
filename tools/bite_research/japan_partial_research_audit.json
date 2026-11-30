@@ -56,6 +56,7 @@
   },
   "unique_source_keys": 192,
   "response_measurements_not_sessions": 210,
+  "source_phase_fact_items_not_session_units": 0,
   "response_kinds": {
     "source_reported_count": 168,
     "party": 6,
@@ -96,9 +97,9 @@
   "weights_changed": false,
   "quota_added": 0,
   "verified_sessions_created": 0,
-  "corpus_snapshot_sha256": "f95456b6f05e58303ccfe83e14df262cda8c28354b9fccad692b19df366246e8",
-  "corpus_bytes": 1650962432,
-  "corpus_inventory_payload_sha256": "b8bc3ab1c4f03924cd2d2e414dee7f12cecae571b1d654444c57fc4ac0de9148",
+  "corpus_snapshot_sha256": "3429c0e4f4cf59044ca527cdef54ece5a7a0803abe97e9bb8121f70ef6d734d7",
+  "corpus_bytes": 1692725248,
+  "corpus_inventory_payload_sha256": "0654cab976fe61bcc17f93322518f816318d8f17b5ed2f1a68710364a15ec5bc",
   "readonly_transaction": true,
   "snapshot_before_after_equal": true,
   "input_review_manifests": [
@@ -134,5 +135,5 @@
     }
   ],
   "applicability_sha256": "7c5f49f24d72551e516b1a33eca71a365230c1cc838dcf7086b8e977e95d07c6",
-  "export_module_sha256": "c4a429cff8e4634363573975b1ffc3cd3b242aa7bbbd1e1e6880cb791419efc9"
+  "export_module_sha256": "5e48c190342be8cbdda76c91045fa3d992dd329c4ec25acf38926ad86d332450"
 }

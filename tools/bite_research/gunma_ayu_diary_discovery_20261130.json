@@ -1,0 +1,63 @@
+{
+  "format_version": 1,
+  "source_id": "gunma_gunmer_annual_summary",
+  "report_asset": {
+    "path": "gunma2024-summary.html",
+    "url": "https://www.gunma-gunmer.com/gunmagyokyou-tonegawa-october-17-2024",
+    "redirect_followed": false,
+    "status": 200,
+    "bytes": 121884,
+    "sha256": "ca1ed675f61a982f87fef12b3bf4ac777b68ad42a8b6d6bf9973b779caadfa6a"
+  },
+  "robots_asset": {
+    "path": "gunma-robots.txt",
+    "url": "https://www.gunma-gunmer.com/robots.txt",
+    "redirect_followed": false,
+    "status": 200,
+    "bytes": 122,
+    "sha256": "d1b58fa2470ae58aec7ae5632060462bb6af5f393aeea7f4a3f30a9bc948db01"
+  },
+  "adapter_sha256": "0b600b0102a6d2cf39e35155ec26f0953e6fb8fff9bd622cc8cad3f28ae6ccfd",
+  "policy": {
+    "robots": "Public post allowed; wp-admin disallowed. No crawl delay specified; sequential >=1s used.",
+    "terms_screen": "No explicit automation/extraction ban or reuse licence found in fetched public post. No linked terms detected. This is not an open licence.",
+    "rights": "Unestablished; private research facts-only quarantine.",
+    "product_export": false,
+    "training_export": false
+  },
+  "audit": {
+    "dated_report_rows": 63,
+    "distinct_dates": 63,
+    "use_masks": {
+      "dated_report": 63,
+      "reported_numeric_catch": 63,
+      "reported_clock_intervals": 63,
+      "reported_duration": 63,
+      "count_exposure_association_candidate": 63,
+      "explicit_reported_zero": 28
+    },
+    "automatic_quota": 0,
+    "date_range": [
+      "2024-06-01",
+      "2024-10-17"
+    ],
+    "reported_duration_vs_clock_disagreements": 5
+  },
+  "interpretation": {
+    "target": "Annual heading explicitly Ayu; not automatically a reviewed scientific taxon or feeding profile.",
+    "actor": "Principal diary context; party/personal and individual day group scope require review; repeated narrator author hash is a validation cluster.",
+    "quantity": "Source-reported count, not guaranteed natural newly caught fish; decoy inclusion/retained/released unresolved. Explicit zero kept as reported zero.",
+    "method": "Tomozuri/lure/korogashi may differ; do not treat all outcomes as direct feeding bites.",
+    "water": "Reported gauge/river level, not fish depth; gauge datum unknown.",
+    "effort": "Reported duration and clock interval kept separately; discrepancies retained. No clock union or stage sum.",
+    "geography": "Broad river label only; Japanese-language site is not country evidence.",
+    "privacy": "No prose, personal names, contacts or precise fishing positions in derived rows."
+  },
+  "partial_use": [
+    "Date/count association",
+    "Reported count vs reported exposure association (actor/method/decoy unresolved)",
+    "Weather/hydrology requires independent linked provenance, not fabricated values"
+  ],
+  "next_action": "Review 63 existing dated rows actor/method/decoy/outcome context before calibration; discover published annual summary links from this source in a separate authorised bounded job. No inferred URL crawling.",
+  "overlap_excluded": "Ayunodendou private discovery overlaps sibling-owned pilot; no second public source inventory or quota."
+}

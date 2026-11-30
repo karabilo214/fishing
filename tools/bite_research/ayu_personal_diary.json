@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "status": "pinned35day_personal_diary_research_pilot",
+  "source_id": "jpn_ayu_dendou2024",
+  "source_url": "https://ayunodendou.com/ayu-24/2024cyoukouki.html",
+  "assets": [
+    {
+      "path": "home.html",
+      "url": "https://ayunodendou.com/",
+      "bytes": 21744,
+      "sha256": "4ae98c0e22f12cf355985c8255aa2f38774fdeb98c4df9b5a7104a2a3c122301"
+    },
+    {
+      "path": "annual2024.html",
+      "url": "https://ayunodendou.com/ayu-24/2024cyoukouki.html",
+      "bytes": 45005,
+      "sha256": "db92bb32cfb85baf8b18491c0955ef279f856ed3bbbeb0b2c42d3caf7ccb36f4"
+    },
+    {
+      "path": "outing-may12.html",
+      "url": "https://ayunodendou.com/ayu-24/ayu-2024.05.12.html",
+      "bytes": 40630,
+      "sha256": "898a19c8fd6281b26f007195b3fafc4a3b6e7eb122cdb9e457d7da587e15be2e"
+    },
+    {
+      "path": "competition-sep8.html",
+      "url": "https://ayunodendou.com/ayu-24/ayu-2024.09.08.html",
+      "bytes": 38917,
+      "sha256": "28ee6429ee0eccec7a3c272952f6c3583efddf61b6eae5741bed7afe41834f27"
+    },
+    {
+      "path": "archive-index.html",
+      "url": "https://ayunodendou.com/ayunodendou_kako.html",
+      "bytes": 68561,
+      "sha256": "9418fcdfc0ae8a5bd64bca0429fbbb996a262eb525d493f719b2a4bbf4180941"
+    }
+  ],
+  "policy": {
+    "robots_status": 404,
+    "robots_meaning": "Unavailable, not affirmativepermission or accessdenial.",
+    "homepage_copyright": "All Rights Reserved",
+    "explicit_collection_ban_found": false,
+    "open_reuse_licence": null,
+    "product_export_enabled": false,
+    "scope": "Smallfactualresearchpilotonly; nofullprose/photos/video/precisefishingcoordsredistributed."
+  },
+  "actor_review": "Singleauthor annual outingledger withdate/river/quantity/clock; May12narrative repeats53fishmatchesannual53. Contextsupportsactorpersonalwithoutrequiringfirstpersonineveryrow.",
+  "spotchecks": [
+    {
+      "ordinal": 1,
+      "date": "2024-05-12",
+      "detail_asset": "outing-may12.html",
+      "source_count": 53,
+      "scope": "Authorreported53caught; no explicituniversaldecoyrule. Doesnotlicenseapplyingnaturalnetbasisallrows."
+    },
+    {
+      "ordinal": 28,
+      "date": "2024-09-08",
+      "detail_asset": "competition-sep8.html",
+      "scope": "Annualledgerreportsqualifying12/final6,2.5h/2h; stagesstaywithinonedayandnotaddedintonewcatchwithoutcountbasisproof."
+    }
+  ],
+  "non_fishing_exclusion": {
+    "printed_date": "2024-06-25",
+    "ordinal": "--",
+    "table_description": "coolerboxcomparison",
+    "reason": "Quantity/timeare--, comparisonarticle not numberedouting; excludedfrom35rowcount."
+  },
+  "unknowns": [
+    "Netcatchvsdecoys/inventorynotuniversallyconfirmed.",
+    "Reportedclockwindowisnotactivegearinwater; noautomaticbreaksubtraction.",
+    "Multistagecompetitionordifferentvenueswithinonedaynotindependentsessions.",
+    "Rawrelativewaterlevel+10/+25hasnounitorreferencelevelconfirmed; notabsoluteriverheight.",
+    "Malformedsize15–2cmretainedraw,notcorrected.",
+    "Dateweekdayconflictsflagged,notfixed.",
+    "NoJapan countryinferencefromhost/languagealone.",
+    "Repeatedauthorclusterandsite/dayclusterretainedforvalidation split."
+  ],
+  "published_annual_urls": [
+    "https://ayunodendou.com/2000cyoukouki.html",
+    "https://ayunodendou.com/2001cyoukouki.html",
+    "https://ayunodendou.com/2002cyoukouki.html",
+    "https://ayunodendou.com/2003cyoukouki.html",
+    "https://ayunodendou.com/2004cyoukouki.html",
+    "https://ayunodendou.com/2005cyoukouki.html",
+    "https://ayunodendou.com/2006cyoukouki.html",
+    "https://ayunodendou.com/2007cyoukouki.html",
+    "https://ayunodendou.com/2009cyoukouki.html",
+    "https://ayunodendou.com/2010cyoukouki.html",
+    "https://ayunodendou.com/ayu-08/2008cyoukouki.html",
+    "https://ayunodendou.com/ayu-11/2011cyoukouki.html",
+    "https://ayunodendou.com/ayu-12/2012cyoukouki.html",
+    "https://ayunodendou.com/ayu-13/2013cyoukouki.html",
+    "https://ayunodendou.com/ayu-14/2014cyoukouki.html",
+    "https://ayunodendou.com/ayu-15/2015cyoukouki.html",
+    "https://ayunodendou.com/ayu-16/2016cyoukouki.html",
+    "https://ayunodendou.com/ayu-17/2017cyoukouki.html",
+    "https://ayunodendou.com/ayu-18/2018cyoukouki.html",
+    "https://ayunodendou.com/ayu-19/2019cyoukouki.html",
+    "https://ayunodendou.com/ayu-20/2020cyoukouki.html",
+    "https://ayunodendou.com/ayu-21/2021cyoukouki.html",
+    "https://ayunodendou.com/ayu-22/2022cyoukouki.html",
+    "https://ayunodendou.com/ayu-23/2023cyoukouki.html",
+    "https://ayunodendou.com/ayu-24/2024cyoukouki.html",
+    "https://ayunodendou.com/ayu-25/2025cyoukouki.html",
+    "https://ayunodendou.com/ayu-26/2026cyoukouki.html"
+  ],
+  "published_years": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "rollout_status": "Noadditionalannualbodiesdownloaded; proposedreadonlyHEADinventorythenboundedrolloutrequiresrootreview.",
+  "new_quota": 0
+}

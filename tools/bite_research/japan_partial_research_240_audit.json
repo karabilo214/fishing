@@ -1,0 +1,145 @@
+{
+  "format": "fishtactix.japan-typed-partial-research-audit/v1",
+  "source_report_rows": 240,
+  "by_candidate_group": {
+    "piscivores": {
+      "report_rows": 0,
+      "primary_applicability_rows": 0,
+      "view_masks": {}
+    },
+    "benthic_invertebrate_feeders": {
+      "report_rows": 10,
+      "primary_applicability_rows": 0,
+      "view_masks": {
+        "personal_count_clock": 6,
+        "personal_closed_count_clock": 6,
+        "party_outcome": 3
+      }
+    },
+    "planktivores": {
+      "report_rows": 118,
+      "primary_applicability_rows": 49,
+      "view_masks": {
+        "personal_count_clock": 69,
+        "personal_closed_count_clock": 54,
+        "party_outcome": 2,
+        "any_stage": 2
+      }
+    },
+    "herbivores": {
+      "report_rows": 94,
+      "primary_applicability_rows": 40,
+      "view_masks": {
+        "personal_count_clock": 60,
+        "personal_closed_count_clock": 37,
+        "any_stage": 8,
+        "personal_bounded_count_clock": 1
+      }
+    },
+    "mixed_feeders": {
+      "report_rows": 16,
+      "primary_applicability_rows": 6,
+      "view_masks": {
+        "party_outcome": 1,
+        "personal_count_clock": 6,
+        "personal_bounded_count_clock": 2,
+        "personal_closed_count_clock": 4,
+        "personal_weight": 1
+      }
+    },
+    "unmapped": {
+      "report_rows": 2,
+      "primary_applicability_rows": 0,
+      "view_masks": {
+        "any_stage": 2
+      }
+    }
+  },
+  "unique_source_keys": 240,
+  "response_measurements_not_sessions": 258,
+  "source_phase_fact_items_not_session_units": 34,
+  "response_kinds": {
+    "source_reported_count": 216,
+    "party": 6,
+    "natural_capture": 11,
+    "decoy_inclusive": 3,
+    "stage": 19,
+    "inventory": 1,
+    "tally": 1,
+    "weight": 1
+  },
+  "count_clock_rows_by_response_kind_not_poolable": {
+    "source_reported_count": 130,
+    "natural_capture": 9,
+    "inventory": 1,
+    "tally": 1
+  },
+  "view_masks": {
+    "personal_count_clock": 141,
+    "personal_closed_count_clock": 101,
+    "party_outcome": 6,
+    "personal_bounded_count_clock": 3,
+    "any_stage": 12,
+    "personal_weight": 1
+  },
+  "primary_applicability_rows": 95,
+  "split_clusters_from_checked_links_only": 238,
+  "checked_strong_links": 3,
+  "verified_public_lake_context_rows": 40,
+  "rules": [
+    "No incompatible responses are pooled; source report identity is never expanded.",
+    "Feature absence/unknown is not a zero physical value and does not discard a row.",
+    "Reported elapsed is an exposure protocol, not measured net active effort.",
+    "No generic rate-ready or strict-quota flag is generated.",
+    "No legacy country JP or unverified geographic coordinates are copied.",
+    "Source-selected reports do not establish unconditional trip/bite probability."
+  ],
+  "model_calls": 0,
+  "weights_changed": false,
+  "quota_added": 0,
+  "verified_sessions_created": 0,
+  "corpus_snapshot_sha256": "3429c0e4f4cf59044ca527cdef54ece5a7a0803abe97e9bb8121f70ef6d734d7",
+  "corpus_bytes": 1692725248,
+  "corpus_inventory_payload_sha256": "0654cab976fe61bcc17f93322518f816318d8f17b5ed2f1a68710364a15ec5bc",
+  "readonly_transaction": true,
+  "snapshot_before_after_equal": true,
+  "input_review_manifests": [
+    {
+      "review": "japan_scope_review.json",
+      "review_sha256": "f1541e87da024c25577ab4b1f750c42a434f060747a50c18e5b85d36d977d0fd",
+      "derived_sha256": "06da520774a2b2a97aaa34daa91500e6f8ff8506198be1d6b57d4d1abc4825f2"
+    },
+    {
+      "review": "japan_scope_batch2.json",
+      "review_sha256": "18177e8dff5f23d11ebba67a2148ba24246ec749a9a4c3225810bc904da3a537",
+      "derived_sha256": "e117882b476378d0af96ec831a5666d6b6fc597fa89fdbd51ddf38dcdc30089b"
+    },
+    {
+      "review": "japan_scope_batch3.json",
+      "review_sha256": "2d5bea98790f1dd56a8794dbfb72f0155bd3bb28c49f7c5b905bdc641d73db77",
+      "derived_sha256": "4a6d329ae539a7949f8f85fc7215bccbe0243c96e4cc657afd9d58f4bf151b9f"
+    },
+    {
+      "review": "japan_scope_batch4.json",
+      "review_sha256": "8594e2847b21b517ee4121461625ba72d8a96d3a5f2af575983d1faf34b7f7f8",
+      "derived_sha256": "a4973d455ec3bd3bfcd818c07846c791669d03548bfdb5d548335179a5898290"
+    },
+    {
+      "review": "japan_scope_batch5.json",
+      "review_sha256": "3e4b508055826f860ed2c3b335a107f8fbf9582509f869d504d1551e3991d7d9",
+      "derived_sha256": "4db3841b5b6c97871ebbeee4484f7b73e675bc068d5c7dced053809abd37f2e4"
+    },
+    {
+      "review": "japan_scope_batch6.json",
+      "review_sha256": "3e5de0a8cb4f24721fa8ddfbb134dc49932fa5fe4f455705beec7e312f356643",
+      "derived_sha256": "3be2b11cc3e57d3fe15ec6258ef33ad8d92474bde40d2993208729bd7042fdac"
+    },
+    {
+      "review": "japan_scope_batch7.json",
+      "review_sha256": "f4d486b78acb729bed07430ef1e53935658c888a2ef888f842f4fbd2c2b34fe6",
+      "derived_sha256": "5a66d8b31ca0d4aeaf443d27fec836c67a081be39f5cbf43c099d373831793e2"
+    }
+  ],
+  "applicability_sha256": "7c5f49f24d72551e516b1a33eca71a365230c1cc838dcf7086b8e977e95d07c6",
+  "export_module_sha256": "5e48c190342be8cbdda76c91045fa3d992dd329c4ec25acf38926ad86d332450"
+}

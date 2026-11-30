@@ -1,0 +1,82 @@
+{
+  "format_version": 1,
+  "source_id": "michigan_dnr_creel_screen",
+  "assets": [
+    {
+      "path": "robots.txt",
+      "url": "https://gis-midnr.opendata.arcgis.com/robots.txt",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "206",
+      "bytes": 206,
+      "sha256": "90fd593809d29c34f8acbc13dc663f8053f7fda74863680d374a1c33ee78ac91"
+    },
+    {
+      "path": "catalogue.html",
+      "url": "https://gis-midnr.opendata.arcgis.com/search?q=creel",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "59871",
+      "bytes": 59871,
+      "sha256": "87b8404ed5e09eef373be517541df883064be1692b760e5d653418edd81caabd"
+    },
+    {
+      "path": "services3-robots.txt",
+      "url": "https://services3.arcgis.com/robots.txt",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 403,
+      "location": null
+    },
+    {
+      "path": "dnr2-robots.txt",
+      "url": "https://www2.dnr.state.mi.us/robots.txt",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 403,
+      "location": null
+    }
+  ],
+  "ordinary_request_count": 4,
+  "wire_bytes": 60077,
+  "budget": {
+    "bytes": 1000000,
+    "requests": 10
+  },
+  "primary_sources": [
+    {
+      "url": "https://www.michigan.gov/dnr/managing-resources/fisheries/creel",
+      "finding": "Official source confirms trip duration, target species and catch are collected in interviews; public data link points toDNRArcGIScatalogue."
+    },
+    {
+      "url": "https://www2.dnr.state.mi.us/publications/pdfs/ArcGISOnline/metadataForms/DNR20160080_Statewide%20Creel%20Database.pdf",
+      "finding": "Primary metadata accessed through web index identifies Access database: estimated total hours, harvest and catch, byspecies/month/fishingmode/port; not interview microdata. Binary retrieval not attempted afterhostrobots403."
+    },
+    {
+      "url": "https://www2.dnr.state.mi.us/Publications/pdfs/DNRFishLibrary/FisheriesReports/FR049.pdf",
+      "finding": "2025primary report distinguishes21,140anglerinterviews and29,117effortcounts from publishedmonthly/seasonal estimates; interviewcount is not obtainedrawcount."
+    }
+  ],
+  "catalogue": "JavaScript shellcached59871B, no microdatafieldtable inHTML. No wholelayer downloaded.",
+  "indexed_location_layer": {
+    "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/ArcGIS/rest/services/Creel_Survey_Location_Information/FeatureServer",
+    "finding": "Indexed published service identifies CreelSites/CreelSurveyArea, not personalinterviews. No schemaGET afterservices3robots403."
+  },
+  "access_halts": [
+    "services3.arcgis.com robots403; nofeatureserverquery",
+    "www2.dnr.state.mi.us robots403; noPDFGET"
+  ],
+  "collection_audit_note": "HubrobotsreturnedCrawl-delay60. Initial nextcatalogue request was issuedafter1s beforecorrectlyaccountingforthisnewdirective. No furtherhostrequestsafterfinding; futurecollector mustapply60s. No sessionrowsrequested.",
+  "records_obtained": 0,
+  "quota": 0,
+  "mixed_target_schema": "No public interviewtarget/channelcatfish/commoncarp fields confirmed; no inference from aggregate speciescolumns.",
+  "next_action": "Michiganpublicaggregatebranch nothighROIfortripquota. Request-free screening of other primary rawreleases needed; noauth/403bypass/contact.",
+  "excluded_alternatives": [
+    "MissouriinternalNASnotpublic",
+    "JenningsCA403notretried",
+    "MasterAnglerpositivefishawardnottripdataset"
+  ],
+  "product_export": false
+}

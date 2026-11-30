@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "scope_years": [
+    2022,
+    2023
+  ],
+  "pins": [
+    {
+      "path": "tools/bite_research/atlantic_mackerel_typical_profile_review_20261130.json",
+      "sha256": "44ac97d8dedc3fe92d01e2d3e38c3093d5fb496f4ec70ca17f24c8f33a42764b"
+    },
+    {
+      "path": "tools/bite_research/mullet_typical_profile_reassessment_20261130.json",
+      "sha256": "3a0b61f764143b1b4f579bd0086ee9d24cc5f9b845103654e294d0ea4f576f6e"
+    },
+    {
+      "path": "research-data/atlantic-mackerel-review-20261130/feeding-dynamics2018.pdf",
+      "sha256": "7423996f4000334a4db5647a82c43f8369b7a8a99744ff66352f9b98b0ccf9e9"
+    },
+    {
+      "path": "research-data/atlantic-mackerel-review-20261130/noaa-species.html",
+      "sha256": "923bcc4d4df5132d8d6cdf7122f4ca1f85921f3961df3762c4a45fc05ad50604"
+    },
+    {
+      "path": "research-data/mullet-diet-review-20261130/tamiahua2002.pdf",
+      "sha256": "0f0f1ddd4d4a6b4eb6f533f0ee85ba8120a18397b68dea416c16da80f4172803"
+    },
+    {
+      "path": "research-data/mullet-diet-review-20261130/wa-sea-mullet.html",
+      "sha256": "99934ec9278ca0e1c8aa4a0b6ba919089140dc0a58efe3a2d7ba80de071670f1"
+    },
+    {
+      "path": "research-data/noaa-herb-target-review-20261130/white-mullet.html",
+      "sha256": "725e7bbec526120410a5f46985c70f0481af2ba0f9cd446537693551649b0a7a"
+    },
+    {
+      "path": "tools/bite_research/noaa_sessions.py",
+      "sha256": "4c44a102cf2c5b94026253c37e593be5908cac279e89c8ef71e5428c0778edff"
+    },
+    {
+      "path": "tools/bite_research/noaa_historical_pilot.py",
+      "sha256": "148c45a9d6d9dcb2ad423b060fb8db87d23bfdfcecb95b09d8d25b104ade85f0"
+    },
+    {
+      "path": "tools/bite_research/noaa_historical_pilot_snapshot_20261130.json",
+      "sha256": "3c868463da4308f60b0c0e39a8234b91163a0058ade5f9d67ad24860826decc9"
+    },
+    {
+      "path": "research-data/noaa-20261130/variables.xls",
+      "sha256": "e7798d12a950969faeb17ca297474c6bb3cec7eae0b9ef815c50858d87ce8f99"
+    },
+    {
+      "path": "research-data/noaa-20261130/readme.pdf",
+      "sha256": "1c724309c2cd2e7a49c79dd610f6e1c11bd1ae07ad0ceb79aeddae8ae1971bfb"
+    }
+  ],
+  "archive_pins": {
+    "2022": "21a1551c95bfc47403198c482444a206257e10cdb23766e8b8a164371b6d5583",
+    "2023": "9d57b34b55f96d321b512782b59b4b5e8bb3f3f2373515eb2776545c04b65803"
+  },
+  "inventory": "Reuse existing historical archive inventory; no duplicate assets.",
+  "verified_live_counts": {
+    "combined": {
+      "targets": {
+        "noaa_sp_code:8850030302": {
+          "label": "ATLANTIC MACKEREL",
+          "raw_interviews": 2779,
+          "ready_interviews": 2179,
+          "ready_party_clusters": 1235,
+          "ready_whole_interview_zeros": 478
+        },
+        "noaa_sp_code:8836010101": {
+          "label": "STRIPED MULLET",
+          "raw_interviews": 132,
+          "ready_interviews": 50,
+          "ready_party_clusters": 44,
+          "ready_whole_interview_zeros": 17
+        },
+        "noaa_sp_code:8836010102": {
+          "label": "WHITE MULLET",
+          "raw_interviews": 50,
+          "ready_interviews": 10,
+          "ready_party_clusters": 9,
+          "ready_whole_interview_zeros": 2
+        }
+      },
+      "union_interviews": 2921,
+      "union_ready_interviews": 2235,
+      "union_ready_party_clusters": 1284
+    },
+    "frozen_old_interviews": 216,
+    "additions": 2921,
+    "taxonomy_overlays": 0,
+    "new_inventory_entries": 0,
+    "new_download_bytes": 0
+  }
+}
