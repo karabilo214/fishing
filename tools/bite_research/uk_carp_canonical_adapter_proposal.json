@@ -1,0 +1,127 @@
+{
+  "format": "fishtactix.ukcp-canonical-adapter-proposal/v1",
+  "status": "Design proposal only; no canonical importer, core integration, guild assignment, quota or coefficients activated.",
+  "provider": {
+    "source_id": "uk_carp_promotions_pilot",
+    "display_name": "UK Carp Promotions",
+    "provider_count": 1,
+    "collection_jobs_are_not_new_providers": true
+  },
+  "verified_source_review_pins": [
+    {
+      "path": "tools/bite_research/uk_carp_event_pilot_review.json",
+      "sha256": "ef53e0ac63d759114076a5df634bcb450495282f4a7c4172bd58e466d5020642"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_qualifiers_2026_review.json",
+      "sha256": "0201709e2686fca6c7fed7e6ea313eff55aa4c7da76fe80fa6c133166ec1795c"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_singles_2026_review.json",
+      "sha256": "bbd2d1fa88e5725b97e691d57431400fc39594a99f43098d5a03b8f221cf389f"
+    }
+  ],
+  "actual_checked_cohort": {
+    "published_outcome_rows": 212,
+    "event_clusters": 13,
+    "pair_event_rows": 62,
+    "single_event_label_rows": 150,
+    "unambiguous_single_angler_event_rows": 149,
+    "ambiguous_pair_like_label_inside_single_event_rows": 1,
+    "positive_weight_scores": 133,
+    "explicit_zero_eligible_weight_scores": 79,
+    "complete_published_rank_sequence_unambiguous_actor_rows": 190,
+    "complete_published_rank_sequence_ambiguous_actor_rows": 1,
+    "partial_positive_leading_score_rows": 21,
+    "pair_reported_label_hashes": 44,
+    "single_reported_label_hashes_including_ambiguous": 90,
+    "independently_verified_actual_duration_rows": 0,
+    "original_source_outcome_id_duplicates": 0
+  },
+  "private_typed_input_pins": [
+    {
+      "role": "pair_pilot",
+      "path": "research-data/bcac-screen-20261130/typed-team-events.jsonl",
+      "sha256": "1c29270c9b538ced00aed1235c5fb77835bf71fe8692cb580e9137fd2ec21b8e",
+      "rows": 32
+    },
+    {
+      "role": "pair_qualifiers_complete",
+      "path": "research-data/uk-carp-qualifiers-20261130/complete-published-team-events.jsonl",
+      "sha256": "6f3a4376347bac2fad2410ffdc0155bdf9c01c3cf0f0ea322f08fd0977d9e215",
+      "rows": 16
+    },
+    {
+      "role": "pair_qualifiers_partial",
+      "path": "research-data/uk-carp-qualifiers-20261130/partial-leading-results-not-complete-rosters.jsonl",
+      "sha256": "2843eeccca817eda2c0de091d56a02d3ab623eca481d97f439d5f53eab644cf0",
+      "rows": 14
+    },
+    {
+      "role": "singles",
+      "path": "research-data/uk-carp-singles-20261130/typed-singles-event-outcomes.jsonl",
+      "sha256": "05799f719cea929235a80de26b5c4a739a7902107b3c5fd70d280f6aad8e25ce",
+      "rows": 150
+    }
+  ],
+  "proposed_api": {
+    "module": "tools/bite_research/uk_carp_cohort.py (not created yet)",
+    "signature": "load_ukcp_cohort(project_root, data_root, salt, *, approved_reviews=None) -> (canonical_rows, audit, verified_asset_inventory)",
+    "operation": "Read-only replay the three existing producers and their immutable plans, ledgers, ancestor pins and source HTML. Canonicalize only verified returned rows. No new fetching or raw mutation.",
+    "core_integration": "Use one canonical source adapter once; do not append canonical copies alongside job-specific imported rows. Preserve all prior source_outcome_sha256 identifiers as aliases, with explicit conflict checks."
+  },
+  "canonical_grains": {
+    "pair_event": "One reported pair in one event, never its two members, dates, weighing visits or fish.",
+    "single_event": "One unambiguous source-reported singles entrant in one event.",
+    "source_actor_event_ambiguous": "One published score row whose paired label conflicts with a singles event. Keep it; exclude it from single-actor views. Do not split it into two people."
+  },
+  "identity_and_versioning": {
+    "provider_id": "Retain the existing UKCP source_id; job IDs are provenance, not additional datasets to stack.",
+    "event_id": "Canonical source URL plus source-declared event calendar dates and event type; URL B/title A is an alias warning, not a second event.",
+    "outcome_id": "Retain existing source_outcome_sha256; require uniqueness by canonical event and typed reported-actor hash.",
+    "source_revision": "Bind every outcome to original HTML SHA and rank locator. Future revised facts replace a source revision, never create another fishing event.",
+    "cross_event_actor_link": "HMAC equality links identical source-reported labels only; it does not prove real-person identity. Pair and singles namespaces stay distinct. Pair members are not automatically linked to singles entrants.",
+    "missing_identity": "Do not fill identity from leaderboard rank, capacity or another event."
+  },
+  "canonical_response": {
+    "kind": "eligible_competition_weight_score",
+    "source_units": "Keep integer pounds and ounces, including literal zero. Convert via exact Decimal constants into kg; conversion precision is not measurement accuracy.",
+    "mass_kg_exact_decimal": "Derive from preserved source lb/oz, not from an already rounded analysis float.",
+    "fish_count": null,
+    "zero_semantics": "Zero eligible scored mass, not no bites, no captures, no sub-threshold fish or no participation. DNW/missing remains unknown.",
+    "scoring_censoring": "Current UKCP rules allow named common/leather/mirror/ghost forms above5lb and exclude koi. Preserve strict > threshold and event-version applicability. The two observed1lb scores remain source conflicts, not corrections.",
+    "taxonomy": "No feeding group or individual caught taxon from a carp heading alone. Source rule eligibility and the existing species profile require separate review.",
+    "population_effect": "No retained/released mass or fish removals inferred from competition weight."
+  },
+  "canonical_exposure": {
+    "denominator": "One source-reported entrant event under its declared format, with separate pair and singles strata.",
+    "reported_format_hours": 48,
+    "format_evidence_levels": [
+      "Direct event-body48h statement plus completed history and published results",
+      "Current general nominal48h qualifier rule; event-specific timing exception or applicability unresolved"
+    ],
+    "actual_start": null,
+    "actual_end": null,
+    "actual_elapsed_seconds": null,
+    "net_active_rod_seconds": null,
+    "interpretation": "No actual kg/hour or rod-hours are invented. Unknown actual clocks do not erase valid weight per reported-format event outcomes."
+  },
+  "canonical_qualification_masks": {
+    "published_weight_score": "All212 numeric source outcomes, retaining actor/selection/protocol warnings.",
+    "fixed_declared48h_single_event_score": "149 unambiguous singles outcomes, including7 positive-only partial-publication rows; those7 are not complete-roster denominator evidence.",
+    "complete_published_single_roster_view": "142 unambiguous singles rows from published lists that include explicit zeros. Initial entrant census remains independently unverified.",
+    "complete_published_pair_roster_view": "48 pair-event rows in complete published rank sequences; event-specific48h versus general nominal48h remains an additional mask.",
+    "partial_leading_score_view": "21 source rows (14 pair and7 singles) kept separately; do not invent omitted scores from advertised capacity.",
+    "ambiguous_actor_view": "One published singles-event score with a pair-like label, retained outside single-actor qualification.",
+    "all_unknown_feature_masks": "Oxygen, point depth, vegetation, observed diet and measured rod-time remain null; each limits its own factor analysis, not retention of the entire outcome."
+  },
+  "validation_design": {
+    "event_dependence": "Group all observations from the same event together;212 outcomes are not212 independent environmental replications.",
+    "actor_dependence": "Use conservative repeated reported-label clusters as an additional split constraint. Pair/singles cross-grain membership remains unknown, so do not claim cross-grain independence.",
+    "protocol_comparability": "Stratify by event type, season/year, venue, roster-publication selection, rule applicability, threshold and direct versus nominal format evidence. Pair and single weights cannot be pooled as identical effort.",
+    "sample_frame": "Official published competition results, selected anglers and regulated eligible fish. No unconditional recreational-trip or bite-probability accuracy claim.",
+    "new_rules": "A future guild/format decision and heldout evaluation must be recorded separately; this adapter proposal does not train any weights."
+  },
+  "rights": "Existing private factual-research quarantine retained. No open source-content/product-export permission was established by robots, privacy or public accessibility.",
+  "next_step": "Root may approve implementation of the read-only canonical adapter and choose explicit research masks after reviewing guild and protocol comparability. No further history crawl is needed for the13 approved pair/singles events; mixed/payout/parent-child and2027 future cards remain outside this cohort."
+}

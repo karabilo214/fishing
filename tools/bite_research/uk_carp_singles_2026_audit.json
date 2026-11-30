@@ -1,0 +1,84 @@
+{
+  "format": "fishtactix.ukcp-eight-singles-audit/v1",
+  "requests": 8,
+  "actual_body_bytes": 165718,
+  "terminal_status": "approved_eight_url_queue_exhausted",
+  "minimum_post_response_pause_seconds": 1.000302208121866,
+  "published_actor_event_weight_rows": 150,
+  "source_conditional_single_event_of_declared48h_rows": 149,
+  "complete_published_single_roster_view_rows": 142,
+  "actor_ambiguous_rows_preserved": 1,
+  "positive_weight_rows": 84,
+  "explicit_zero_eligible_scores_not_zero_bites": 66,
+  "below_current_minimum_source_conflicts": 1,
+  "event_clusters": 8,
+  "reported_actor_hashes_not_verified_people": 90,
+  "actual_clock_inferred": false,
+  "quota_added": 0,
+  "feeding_groups_assigned": 0,
+  "by_event": {
+    "willow_singles_20260925": {
+      "rows": 7,
+      "source_capacity_claim": 18,
+      "source_capacity_unit": "pairs",
+      "published_roster_scope": "positive_only_leading_scores_roster_unresolved"
+    },
+    "brasenose1_singles_final_20261113": {
+      "rows": 21,
+      "source_capacity_claim": 25,
+      "source_capacity_unit": "anglers",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores"
+    },
+    "brasenose1_singles_20261023": {
+      "rows": 23,
+      "source_capacity_claim": 28,
+      "source_capacity_unit": "people",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores"
+    },
+    "brasenose2_singles_20261016": {
+      "rows": 24,
+      "source_capacity_claim": 24,
+      "source_capacity_unit": "people",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores"
+    },
+    "billys_singles_20261002": {
+      "rows": 15,
+      "source_capacity_claim": null,
+      "source_capacity_unit": null,
+      "published_roster_scope": "published_rank_sequence_including_zero_scores"
+    },
+    "turners_singles_final_20250926": {
+      "rows": 12,
+      "source_capacity_claim": 12,
+      "source_capacity_unit": "man",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores"
+    },
+    "brasenose2_singles_20250725": {
+      "rows": 24,
+      "source_capacity_claim": 24,
+      "source_capacity_unit": "people",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores"
+    },
+    "brasenose1_singles_20250815": {
+      "rows": 24,
+      "source_capacity_claim": 24,
+      "source_capacity_unit": "people",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores"
+    }
+  },
+  "outcome_kinds": {
+    "published_eligible_competition_weight_score": 150
+  },
+  "network_forbidden_replay_passed": true,
+  "pure_loader_no_writes": true,
+  "typed_private_export_sha256": "05799f719cea929235a80de26b5c4a739a7902107b3c5fd70d280f6aad8e25ce",
+  "review_sha256": "bbd2d1fa88e5725b97e691d57431400fc39594a99f43098d5a03b8f221cf389f",
+  "source_actor_scope_conflicts": [
+    {
+      "source_event_id": "brasenose2_singles_20250725",
+      "source_rank": 16,
+      "source_asset_sha256": "d4896f36e408ca77c5bad60028cfab3fc61dc4f9c6ee078942341e9ed7760d0f",
+      "reason": "pair-like source label inside singles event; one ambiguous row, not two anglers"
+    }
+  ]
+}

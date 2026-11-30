@@ -1,0 +1,164 @@
+{
+  "format": "fishtactix.ukcp-canonical-cohort-audit/v1",
+  "source_records": 212,
+  "provider_count": 1,
+  "event_clusters": 13,
+  "actor_grains": {
+    "pair_event": 62,
+    "single_angler_event": 149,
+    "ambiguous_source_actor_event": 1
+  },
+  "positive_weight_scores": 133,
+  "explicit_zero_eligible_scores": 79,
+  "complete_published_unambiguous_roster_rows": 190,
+  "partial_leading_score_rows": 21,
+  "direct_declared48h_unambiguous_rows": 165,
+  "general_nominal48h_unambiguous_rows": 46,
+  "current_threshold_conflict_rows": 2,
+  "typical_group_candidates": {
+    "mixed_feeders": 212
+  },
+  "actual_hour_rates_created": 0,
+  "new_sessions_from_members_days_fish_or_weighings": 0,
+  "source_outcome_duplicates": 0,
+  "quota_added": 0,
+  "main_merge_modified": false,
+  "raw_assets_verified": 20,
+  "raw_asset_bytes": 530795,
+  "producer_audits": {
+    "pair_pilot": {
+      "format": "fishtactix.uk-carp-event-pilot-audit/v1",
+      "source_team_events": 32,
+      "event_clusters": 2,
+      "positive_weight_scores": 21,
+      "explicit_zero_eligible_scores_not_no_bites": 11,
+      "source_conditional_team_event_declared48h_units": 16,
+      "independently_verified_actual48h_or_rodtime_units": 0,
+      "below_current_minimum_threshold_source_conflicts": 1,
+      "reported_pair_hashes": 26,
+      "cross_event_repeated_reported_pair_hashes_not_identity_proof": 6,
+      "raw_assets_verified": 9,
+      "metadata_body_bytes": 303447,
+      "quota_added": 0,
+      "feeding_groups_assigned": 0,
+      "new_requests_during_replay": 0
+    },
+    "pair_qualifiers": {
+      "format": "fishtactix.ukcp-three-qualifiers-audit/v1",
+      "requests": 3,
+      "actual_body_bytes": 61630,
+      "terminal_status": "approved_three_url_queue_exhausted",
+      "minimum_post_response_pause_seconds": 1.0065663340501487,
+      "published_pair_event_outcomes": 30,
+      "complete_published_rank_sequence_outcomes": 16,
+      "partial_leading_score_outcomes_not_full_cohorts": 14,
+      "event_clusters": 3,
+      "explicit_zero_eligible_scores_not_zero_bites": 2,
+      "omitted_capacity_entries_not_assigned_zero": 26,
+      "actual_clock_or_rodtime_inferred": false,
+      "quota_added": 0,
+      "groups_assigned": 0,
+      "source_published_pair_hashes": 29,
+      "by_event": {
+        "brasenose2_qualifier_20260501": {
+          "published_rows": 16,
+          "source_declared_capacity": null,
+          "published_roster_scope": "complete_published_rank_sequence_including_zeros"
+        },
+        "dartford_qualifier_20260612": {
+          "published_rows": 7,
+          "source_declared_capacity": 16,
+          "published_roster_scope": "partial_published_leading_rank_sequence"
+        },
+        "barston_qualifier_20260626": {
+          "published_rows": 7,
+          "source_declared_capacity": 24,
+          "published_roster_scope": "partial_published_leading_rank_sequence"
+        }
+      },
+      "response_statuses": {
+        "published_eligible_weight_score": 30
+      }
+    },
+    "singles": {
+      "format": "fishtactix.ukcp-eight-singles-audit/v1",
+      "requests": 8,
+      "actual_body_bytes": 165718,
+      "terminal_status": "approved_eight_url_queue_exhausted",
+      "minimum_post_response_pause_seconds": 1.000302208121866,
+      "published_actor_event_weight_rows": 150,
+      "source_conditional_single_event_of_declared48h_rows": 149,
+      "complete_published_single_roster_view_rows": 142,
+      "actor_ambiguous_rows_preserved": 1,
+      "positive_weight_rows": 84,
+      "explicit_zero_eligible_scores_not_zero_bites": 66,
+      "below_current_minimum_source_conflicts": 1,
+      "event_clusters": 8,
+      "reported_actor_hashes_not_verified_people": 90,
+      "actual_clock_inferred": false,
+      "quota_added": 0,
+      "feeding_groups_assigned": 0,
+      "by_event": {
+        "willow_singles_20260925": {
+          "rows": 7,
+          "source_capacity_claim": 18,
+          "source_capacity_unit": "pairs",
+          "published_roster_scope": "positive_only_leading_scores_roster_unresolved"
+        },
+        "brasenose1_singles_final_20261113": {
+          "rows": 21,
+          "source_capacity_claim": 25,
+          "source_capacity_unit": "anglers",
+          "published_roster_scope": "published_rank_sequence_including_zero_scores"
+        },
+        "brasenose1_singles_20261023": {
+          "rows": 23,
+          "source_capacity_claim": 28,
+          "source_capacity_unit": "people",
+          "published_roster_scope": "published_rank_sequence_including_zero_scores"
+        },
+        "brasenose2_singles_20261016": {
+          "rows": 24,
+          "source_capacity_claim": 24,
+          "source_capacity_unit": "people",
+          "published_roster_scope": "published_rank_sequence_including_zero_scores"
+        },
+        "billys_singles_20261002": {
+          "rows": 15,
+          "source_capacity_claim": null,
+          "source_capacity_unit": null,
+          "published_roster_scope": "published_rank_sequence_including_zero_scores"
+        },
+        "turners_singles_final_20250926": {
+          "rows": 12,
+          "source_capacity_claim": 12,
+          "source_capacity_unit": "man",
+          "published_roster_scope": "published_rank_sequence_including_zero_scores"
+        },
+        "brasenose2_singles_20250725": {
+          "rows": 24,
+          "source_capacity_claim": 24,
+          "source_capacity_unit": "people",
+          "published_roster_scope": "published_rank_sequence_including_zero_scores"
+        },
+        "brasenose1_singles_20250815": {
+          "rows": 24,
+          "source_capacity_claim": 24,
+          "source_capacity_unit": "people",
+          "published_roster_scope": "published_rank_sequence_including_zero_scores"
+        }
+      },
+      "outcome_kinds": {
+        "published_eligible_competition_weight_score": 150
+      }
+    }
+  },
+  "source_scope_current_rule_only": true,
+  "historical_rule_version_binding": "uncertain_not_a_blanket_outcome_rejection",
+  "genetic_individual_diet_measurements_required": false,
+  "network_forbidden_replay_passed": true,
+  "pure_loader_no_writes": true,
+  "canonical_private_export_sha256": "f487c30dbafd33aace946ac712e598cb79e42f908e9ee85c577c65d4c986792e",
+  "review_sha256": "39a2b0c1e05d1ae7b26e2543336e73cd4326e51ffc5fb115722eb28e89e0de3b",
+  "canonical_module_sha256": "6d68aeac56a2ff6c827370be9659165eb1f0128112654c94ad54fbff3f96ccbb"
+}

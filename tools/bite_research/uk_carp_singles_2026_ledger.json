@@ -1,0 +1,96 @@
+{
+  "format": "fishtactix.ukcp-eight-singles-ledger/v1",
+  "plan_sha256": "41ee2df8cb1809caaf0000f4821df0ecb9ec30a7734f0e34a8824a94e8a7ba18",
+  "actual_body_bytes": 165718,
+  "requests": [
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/willow-park-singles-qualifier-2026",
+      "path": "singles-1.html",
+      "request_started_monotonic": 3008743.532762125,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/willow-park-singles-qualifier-2026",
+      "bytes": 20105,
+      "sha256": "547c760d11ab27e989dabe6ae2b264c68b17d4d31d53f4370ed0d7ff6763a903",
+      "request_finished_monotonic": 3008744.414251708
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026-final",
+      "path": "singles-2.html",
+      "request_started_monotonic": 3008745.418258625,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026-final",
+      "bytes": 20595,
+      "sha256": "f0b5115a2fd3ac79c8cdfb7222476ce2b24cb9a63f353abe08b559c44bbbdbc7",
+      "request_finished_monotonic": 3008745.698873458
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026",
+      "path": "singles-3.html",
+      "request_started_monotonic": 3008746.709135458,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026",
+      "bytes": 21225,
+      "sha256": "5d60b358d798c0439da4d361ee76689463a9d3b409de3b18a21f165d28294123",
+      "request_finished_monotonic": 3008746.837450083
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---singles-2026",
+      "path": "singles-4.html",
+      "request_started_monotonic": 3008747.847808,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---singles-2026",
+      "bytes": 21116,
+      "sha256": "2912fd2f970037aabcba10eaf48c9167608d9a4a073c711073ae7c784c186083",
+      "request_finished_monotonic": 3008748.364587375
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/billys---norton-disney---singles-2026",
+      "path": "singles-5.html",
+      "request_started_monotonic": 3008749.366490833,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/billys---norton-disney---singles-2026",
+      "bytes": 20428,
+      "sha256": "250fa0713e8d41699d4bc54c940d3fcc13511ac6fadd3ff81b9c3a5926d0a62d",
+      "request_finished_monotonic": 3008750.695068583
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/turners-lake---norton-disney---uk-carp-singles-final",
+      "path": "singles-6.html",
+      "request_started_monotonic": 3008751.695370791,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/turners-lake---norton-disney---uk-carp-singles-final",
+      "bytes": 19952,
+      "sha256": "4e0056e1c7044677c01bf705c8447f6e1041e128f60d62b086fd78c5b6518177",
+      "request_finished_monotonic": 3008751.863931958
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---uk-carp-singles-qualifier",
+      "path": "singles-7.html",
+      "request_started_monotonic": 3008752.864247333,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---uk-carp-singles-qualifier",
+      "bytes": 21117,
+      "sha256": "d4896f36e408ca77c5bad60028cfab3fc61dc4f9c6ee078942341e9ed7760d0f",
+      "request_finished_monotonic": 3008753.064432
+    },
+    {
+      "url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---uk-carp-singles-qualifier",
+      "path": "singles-8.html",
+      "request_started_monotonic": 3008754.065445416,
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---uk-carp-singles-qualifier",
+      "bytes": 21180,
+      "sha256": "910960a33a00b7e84fbc9024df452ad8a64da983e5e9b056117eb9684135bb19",
+      "request_finished_monotonic": 3008754.254538958
+    }
+  ],
+  "terminal_status": "approved_eight_url_queue_exhausted"
+}

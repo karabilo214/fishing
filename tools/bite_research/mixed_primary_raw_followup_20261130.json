@@ -1,0 +1,72 @@
+{
+  "format_version": 1,
+  "screen": "mixed_primary_raw_followup",
+  "scope": "Primary scientific/state/repository sources for individual mixed-target trips; metadata only, no archive download.",
+  "direct_metadata_bytes": 0,
+  "new_session_rows": 0,
+  "quota": 0,
+  "results": [
+    {
+      "url": "https://link.springer.com/article/10.1007/s11160-025-09971-6",
+      "status": "Existing registered source reidentified and excluded from new-source counts",
+      "evidence": "Primary Dataavailability: originaldatasets availablefromauthorbasedonreasonablerequest. Methods have trip timing/location/effort/socialgroup/target/catch/harvest/release.",
+      "public_download_url": null,
+      "file_size": null,
+      "raw_ready": false
+    },
+    {
+      "url": "https://www.agrar.hu-berlin.de/de/institut/departments/dntw/jp_bfm/publ_html/beardmore_cjfas_2015/@@download/file/Beardmore%20et%20al.%20CJFAS%202015.pdf",
+      "status": "Scientific description, not publictripfile",
+      "evidence": "525anglers8438freshwatertrips, from648diaries12937trips; carp/coarsegroup includesroach/bream. These are studycounts, not obtainedraw. New2025primary confirmsunderlying German diarynot openly released.",
+      "public_download_url": null,
+      "raw_ready": false
+    },
+    {
+      "url": "https://www.bigfishdiary.com/catchRecords",
+      "status": "Potential personalstructuredcarpdiary, webfetch406; noalternate/retry/hostworkaround",
+      "evidence": "Indexedsite says MySQLtripentry records fishspecies/size/catchtime; tripduration/sessiongrain/numericalvolume/policy unverified. Fishrowsnottripcounts.",
+      "public_download_url": null,
+      "raw_ready": false
+    },
+    {
+      "url": "https://github.com/evanbooher-wdfw/CreelPointEstimate/blob/main/CreelPointEstimate_Dev_D13test.Rmd",
+      "status": "Existing WDFWcode lineage alreadyregistered; not independentnewsource",
+      "existing_registry": "wdfw_inland_sources.json",
+      "raw_ready": false
+    },
+    {
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.4pr3r",
+      "status": "Existing experimental source already session_sources; noarchive downloaded",
+      "evidence": "FishingCatchAllFish71.86KB containsangler/site/species/landedlost/bait/rod; FishingEffort34.88KB site/start/end/rod/bait. Entire613.76MB primarilytelemetry. Experimentnotnaturaltripquota.",
+      "public_download_landing": "https://datadryad.org/dataset/doi:10.5061/dryad.4pr3r",
+      "raw_ready": false
+    },
+    {
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.80gb5mm5q",
+      "status": "Existingrelease_recovery_primary_lead and central_europe registry; NOTnew",
+      "evidence": "CC0,30.47KBREADME,1.26GBarchive;CarpCatch11events/9carp,PerchCatch20events/14perch. Eventrowsnottriprows; no effortdenominatordiscovered.",
+      "public_download_landing": "https://datadryad.org/dataset/doi:10.5061/dryad.80gb5mm5q",
+      "raw_ready": false
+    },
+    {
+      "url": "https://academic.oup.com/najfm/article/45/4/646/8182498",
+      "status": "New scientific restrictionevidence, inappropriate trip source",
+      "evidence": "Virginia commercialBlueCatfish economicparticipation; dataexplicitlynotpublicforprivacy. Commercialrevenuesandgearsnotrecreationaltripobservations.",
+      "public_download_url": null,
+      "raw_ready": false
+    },
+    {
+      "url": "https://data.mendeley.com/datasets/zx9j5927ps/2",
+      "status": "Newopenrepositorybutineligibleexperiment",
+      "evidence": "CCBY4; smallRDatafishvulnerability/reproductiveeggs Serranusscriba experimental tanks, notmixedtargettrips.",
+      "raw_ready": false
+    }
+  ],
+  "negative_controls": [
+    "CreelCat knownaggregatecatalogue not14729individualtrips;403sourcesnotretried.",
+    "tidycreel example_interviews/toyrecords notempiricalnewtripdata.",
+    "iFiske existingfishreportdatasetnotnewtripdenominator.",
+    "No scientific name, effort or target filled fromcatchalone."
+  ],
+  "conclusion": "No newly verified openly downloadable thousands-of-individual-mixed-trip dataset in this bounded screen. German8438lead is scientificallyrealbutrequest-only; no contacts sent. Prefer next primary release metadata or authorised existingrawcache extension over repeating theseDOIs."
+}

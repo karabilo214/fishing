@@ -1,0 +1,68 @@
+{
+  "format": "fishtactix.source-place-country-review/v1",
+  "source_id": "ayu_personal_annual_diary",
+  "raw_asset": {
+    "url": "https://www.mlit.go.jp/river/toukei_chousa/kasen/jiten/nihon_kawa/0509_kiso/0509_kiso_00.html",
+    "path": "kiso-nagara.html",
+    "status": 200,
+    "bytes": 15324,
+    "sha256": "780d637756a0b45b7e9d9e9c7a362bb0f8b289fa05ee00749e93ec5762691c4e"
+  },
+  "raw_root": "ayu-country-reference-20261130",
+  "country": "JP",
+  "region": "Eurasia",
+  "exact_single_river_labels": [
+    "長良川郡上",
+    "長良川中央",
+    "長良川中央区",
+    "長良川中央管内",
+    "長良川",
+    "長良川郡上白鳥",
+    "長良川郡上大和",
+    "長良川下流",
+    "長良川郡上白鳥～大和"
+  ],
+  "basis": "Source diary names Nagara River with Gujo/central/lower sections; primary MLIT Japan river directory locates Nagara from Gujo in Gifu to Mie. Country-level association only. Compound labels excluded; no resolved official waterbody ID, fishing point or clock timezone.",
+  "primary_facts": [
+    "Nagara rises at Dainichigatake in Gujo, Gifu.",
+    "Flows south through Gifu to Ise Bay in Mie."
+  ],
+  "constraints": {
+    "coordinates_added": false,
+    "weather_join_added": false,
+    "depth_added": false,
+    "timezone_added": false,
+    "quota_increase_claimed": false
+  },
+  "fetch_audit": {
+    "attempts": [
+      {
+        "url": "https://www.mlit.go.jp/robots.txt",
+        "status": 404
+      },
+      {
+        "url": "https://www.mlit.go.jp/river/toukei_chousa/kasen/jiten/nihon_kawa/0509_kiso/0509_kiso_00.html",
+        "path": "kiso-nagara.html",
+        "status": 200,
+        "bytes": 15324,
+        "sha256": "780d637756a0b45b7e9d9e9c7a362bb0f8b289fa05ee00749e93ec5762691c4e"
+      },
+      {
+        "url": "https://www.pref.gifu.lg.jp/robots.txt",
+        "path": "gifu-rivers.html.robots.txt",
+        "status": 200,
+        "bytes": 105,
+        "sha256": "76dccbcccc8557d7ea1e69d5dedf5ad1f885c182dbe5cea1e10d7dc89014f0dd"
+      },
+      {
+        "url": "https://www.pref.gifu.lg.jp/page/20630.html",
+        "error": "ResponseExceededCap",
+        "body_bytes_observed": 200001,
+        "body_saved": false,
+        "retried": false
+      }
+    ],
+    "retry_or_redirect_followed": false,
+    "gifu_page_exceeded_cap": "Response stopped at200001bytes; no saved page, no retry, not used as evidence."
+  }
+}

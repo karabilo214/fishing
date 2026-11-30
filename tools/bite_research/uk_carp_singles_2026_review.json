@@ -1,0 +1,212 @@
+{
+  "format": "fishtactix.ukcp-eight-singles-review/v1",
+  "reviewed_on": "2026-11-30",
+  "raw_root": "research-data/uk-carp-singles-20261130",
+  "plan_sha256": "41ee2df8cb1809caaf0000f4821df0ecb9ec30a7734f0e34a8824a94e8a7ba18",
+  "ledger_sha256": "77132dfea47e467ac9298766631ea476649b320a2dd30774fd72af6633dec86a",
+  "participant_salt_sha256": "b74aca0e44d3829d96525d4b118d2bc5e506082b52fc548143187c7560a41a92",
+  "events": [
+    {
+      "event_id": "willow_singles_20260925",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/willow-park-singles-qualifier-2026",
+      "source_asset_path": "singles-1.html",
+      "source_asset_sha256": "547c760d11ab27e989dabe6ae2b264c68b17d4d31d53f4370ed0d7ff6763a903",
+      "source_calendar_dates": [
+        "2026-09-25",
+        "2026-09-27"
+      ],
+      "reviewed_published_rank_count": 7,
+      "source_capacity_claim": 18,
+      "source_capacity_unit": "pairs",
+      "published_roster_scope": "positive_only_leading_scores_roster_unresolved",
+      "locators": [
+        "18 pairs",
+        "48 hours",
+        "September 25, 2026",
+        "September 27, 2026"
+      ],
+      "source_conflicts": [
+        "JSON-LD EventScheduled stale/conflicting withdatedcompleted-history andpublishedresults; noactualclockinferred",
+        "SourceSinglesheading andindividualranklabels conflict withcopied18pairs capacitytext; do not createpairs or11missingindividualzeros"
+      ]
+    },
+    {
+      "event_id": "brasenose1_singles_final_20261113",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026-final",
+      "source_asset_path": "singles-2.html",
+      "source_asset_sha256": "f0b5115a2fd3ac79c8cdfb7222476ce2b24cb9a63f353abe08b559c44bbbdbc7",
+      "source_calendar_dates": [
+        "2026-11-13",
+        "2026-11-15"
+      ],
+      "reviewed_published_rank_count": 21,
+      "source_capacity_claim": 25,
+      "source_capacity_unit": "anglers",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores",
+      "locators": [
+        "25 anglers",
+        "48 hours",
+        "November 13, 2026",
+        "November 15, 2026"
+      ],
+      "source_conflicts": [
+        "JSON-LD EventScheduled stale/conflicting withdatedcompleted-history andpublishedresults; noactualclockinferred",
+        "Advertised25anglercapacity versus21publishedscores inclzeros;4unrepresentedcapacityslots notprovenactualstarters orzeroresults"
+      ]
+    },
+    {
+      "event_id": "brasenose1_singles_20261023",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026",
+      "source_asset_path": "singles-3.html",
+      "source_asset_sha256": "5d60b358d798c0439da4d361ee76689463a9d3b409de3b18a21f165d28294123",
+      "source_calendar_dates": [
+        "2026-10-23",
+        "2026-10-25"
+      ],
+      "reviewed_published_rank_count": 23,
+      "source_capacity_claim": 28,
+      "source_capacity_unit": "people",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores",
+      "locators": [
+        "28 people",
+        "48 HOURS",
+        "October 23, 2026",
+        "October 25, 2026"
+      ],
+      "source_conflicts": [
+        "JSON-LD EventScheduled stale/conflicting withdatedcompleted-history andpublishedresults; noactualclockinferred",
+        "Advertised28personcapacity versus23publishedscores inclzeros;5unrepresentedcapacityslots notprovenactualstarters orzeroresults",
+        "25manfinal reference concernsfuturefinal, notcurrentqualifierdenominator"
+      ]
+    },
+    {
+      "event_id": "brasenose2_singles_20261016",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---singles-2026",
+      "source_asset_path": "singles-4.html",
+      "source_asset_sha256": "2912fd2f970037aabcba10eaf48c9167608d9a4a073c711073ae7c784c186083",
+      "source_calendar_dates": [
+        "2026-10-16",
+        "2026-10-18"
+      ],
+      "reviewed_published_rank_count": 24,
+      "source_capacity_claim": 24,
+      "source_capacity_unit": "people",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores",
+      "locators": [
+        "24 people",
+        "48 HOURS",
+        "October 16, 2026",
+        "October 18, 2026"
+      ],
+      "source_conflicts": [
+        "JSON-LD EventScheduled stale/conflicting withdatedcompleted-history andpublishedresults; noactualclockinferred",
+        "25manfinal reference concernsfuturefinal, notcurrent24personqualifierdenominator"
+      ]
+    },
+    {
+      "event_id": "billys_singles_20261002",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/billys---norton-disney---singles-2026",
+      "source_asset_path": "singles-5.html",
+      "source_asset_sha256": "250fa0713e8d41699d4bc54c940d3fcc13511ac6fadd3ff81b9c3a5926d0a62d",
+      "source_calendar_dates": [
+        "2026-10-02",
+        "2026-10-04"
+      ],
+      "reviewed_published_rank_count": 15,
+      "source_capacity_claim": null,
+      "source_capacity_unit": null,
+      "published_roster_scope": "published_rank_sequence_including_zero_scores",
+      "locators": [
+        "48 hours",
+        "October 2, 2026",
+        "October 4, 2026"
+      ],
+      "source_conflicts": [
+        "JSON-LD EventScheduled stale/conflicting withdatedcompleted-history andpublishedresults; noactualclockinferred",
+        "Noindependentlyverifiedinitialentrylist;15publishedrankedresults includezeros"
+      ]
+    },
+    {
+      "event_id": "turners_singles_final_20250926",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/turners-lake---norton-disney---uk-carp-singles-final",
+      "source_asset_path": "singles-6.html",
+      "source_asset_sha256": "4e0056e1c7044677c01bf705c8447f6e1041e128f60d62b086fd78c5b6518177",
+      "source_calendar_dates": [
+        "2025-09-26",
+        "2025-09-28"
+      ],
+      "reviewed_published_rank_count": 12,
+      "source_capacity_claim": 12,
+      "source_capacity_unit": "man",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores",
+      "locators": [
+        "12 man",
+        "48 hours",
+        "September 26, 2025",
+        "September 28, 2025"
+      ],
+      "source_conflicts": [
+        "JSON-LD EventScheduled stale/conflicting withdatedcompleted-history andpublishedresults; noactualclockinferred",
+        "Currentrules notindependentlyversionbound to2025final"
+      ]
+    },
+    {
+      "event_id": "brasenose2_singles_20250725",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---uk-carp-singles-qualifier",
+      "source_asset_path": "singles-7.html",
+      "source_asset_sha256": "d4896f36e408ca77c5bad60028cfab3fc61dc4f9c6ee078942341e9ed7760d0f",
+      "source_calendar_dates": [
+        "2025-07-25",
+        "2025-07-27"
+      ],
+      "reviewed_published_rank_count": 24,
+      "source_capacity_claim": 24,
+      "source_capacity_unit": "people",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores",
+      "locators": [
+        "24 people",
+        "48 HOURS",
+        "July 25, 2025",
+        "July 27, 2025"
+      ],
+      "source_conflicts": [
+        "JSON-LD EventScheduled stale/conflicting withdatedcompleted-history andpublishedresults; noactualclockinferred",
+        "Onepair-likesourcelabel insideSinglesranklist; preserveoneambiguousactorrow, no2memberexpansion",
+        "Source1lb0ozscore belowcurrent>5lbminimum; historicalruleapplicabilityunverified, do notcorrect",
+        "12manfinal reference isfuturefinal, notcurrentqualifierdenominator"
+      ]
+    },
+    {
+      "event_id": "brasenose1_singles_20250815",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---uk-carp-singles-qualifier",
+      "source_asset_path": "singles-8.html",
+      "source_asset_sha256": "910960a33a00b7e84fbc9024df452ad8a64da983e5e9b056117eb9684135bb19",
+      "source_calendar_dates": [
+        "2025-08-15",
+        "2025-08-17"
+      ],
+      "reviewed_published_rank_count": 24,
+      "source_capacity_claim": 24,
+      "source_capacity_unit": "people",
+      "published_roster_scope": "published_rank_sequence_including_zero_scores",
+      "locators": [
+        "24 people",
+        "48 HOURS",
+        "August 15, 2025",
+        "August 17, 2025"
+      ],
+      "source_conflicts": [
+        "JSON-LD EventScheduled stale/conflicting withdatedcompleted-history andpublishedresults; noactualclockinferred",
+        "12manfinal reference isfuturefinal, notcurrentqualifierdenominator"
+      ]
+    }
+  ],
+  "source_scope": "Exactly8datedcompletedhistorySINGLES URLs2025–2026. One sourceactor-event; notpair/member/day/weighing/fish expansion. Noimages/newhosts/auth/redirect/retry. Noquota/coreedit.",
+  "duration": "All8bodies state48hformat; actualstart/end/elapsed/rodtimeunknown. Useweight peronecompletedsourceeventofdeclaredformat, neverclaimmeasuredactualkg/hour.",
+  "eligibility": "CurrentUKCPcommon/leather/mirror/ghostcarp>5lb,noKoi sourceprotocol retained withoutautomatictaxon/guild assignment. Currentrules notindependentlyversionbound tohistorical2025/2026events; observed1lbscoreconflict kept.",
+  "roster": "Publishedfullranklists includingexplicitzeros differfromadvertisedcapacity; capacityslots notactualparticipants. Willow7positive-onlyindividualresults with18pairs copiedtext ispartialscope. Sevenotherlists includezeros; initialentrantlistsnotindependentlycrosschecked. Onepair-likelabel insideSingles list remainsactor-ambiguousoneunit.",
+  "privacy": "Sourceactorlabels HMACpseudonymised; no personalnames/contacts/precisepositions orfullprose exported. Cross-eventmatchingreportedlabelnotproofrealidentity. Pairmemberidentitynotjoinedtosinglelabels.",
+  "rights": "Existingpolicy/protocol sourceSHAs reused andverified; noopenreuse/productexportpermissionestablished, privatefactualresearchonly.",
+  "canonical_adapter_proposal_path": "tools/bite_research/uk_carp_canonical_adapter_proposal.json",
+  "quota_added": 0
+}

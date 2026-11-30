@@ -1,0 +1,263 @@
+{
+  "format_version": 1,
+  "canonical_registry_sha256": "6c8fb5a34b4edc2a99dd55e48c1cfd613649e076b545593641246095077a700f",
+  "review_scope": "Offline existing cached primary bodies only; noHTTP/noautooverride.",
+  "unknown_count": 36,
+  "rows": [
+    {
+      "report_id": "2015:source-sequence:0:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 8780,
+      "source_water_level_label": null,
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:1:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 8812,
+      "source_water_level_label": "0.2m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:2:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 8850,
+      "source_water_level_label": "0.24m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:3:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 8890,
+      "source_water_level_label": "0.19m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:4:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 8930,
+      "source_water_level_label": "0.18m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:5:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 8976,
+      "source_water_level_label": "0.26m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:6:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9040,
+      "source_water_level_label": "0.22m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:7:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9085,
+      "source_water_level_label": "0.19m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:8:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9132,
+      "source_water_level_label": "0.15m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:9:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9174,
+      "source_water_level_label": "0.15m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:11:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9276,
+      "source_water_level_label": "0.14m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:12:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9322,
+      "source_water_level_label": "0.1m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:13:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9361,
+      "source_water_level_label": "0.08m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:14:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9401,
+      "source_water_level_label": "0.08m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:15:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9441,
+      "source_water_level_label": "0.08m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:16:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9487,
+      "source_water_level_label": "0.11m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:17:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9527,
+      "source_water_level_label": "0.09m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:18:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9574,
+      "source_water_level_label": "0.09m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:19:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9614,
+      "source_water_level_label": "0.09m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:21:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9708,
+      "source_water_level_label": "0.2m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:22:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9752,
+      "source_water_level_label": "0.29m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:23:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9792,
+      "source_water_level_label": "0.33m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:24:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9838,
+      "source_water_level_label": "0.21m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:25:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9883,
+      "source_water_level_label": "0.17m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:26:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9923,
+      "source_water_level_label": "0.17m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:27:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 9969,
+      "source_water_level_label": "0.13m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:28:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 10009,
+      "source_water_level_label": "0.12m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:29:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 10052,
+      "source_water_level_label": "0.11m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:30:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 10092,
+      "source_water_level_label": "0.09m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:32:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 10187,
+      "source_water_level_label": "0.14m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:33:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 10236,
+      "source_water_level_label": "0.09m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:34:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 10276,
+      "source_water_level_label": "0.23m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:35:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 10316,
+      "source_water_level_label": "0.19m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:36:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 10356,
+      "source_water_level_label": "0.15m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:38:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 10461,
+      "source_water_level_label": "0.13m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    },
+    {
+      "report_id": "2023:source-sequence:41:date:partial",
+      "source_sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "source_header_offset": 10612,
+      "source_water_level_label": "0.15m",
+      "decision": "No row-bound explicit river label recovered from cached primary summary. Do not inherit currentarticle river as allannualrowswater."
+    }
+  ],
+  "source_contract": "Historical annual block crosses multiple explicit rivers in otherrows (Kanna/Tone/Watarase). Currentarticle river cannot resolve unlabelled earlier outings; sourcegauge alone has unknown station/datum.",
+  "recovered_river_overrides": 0,
+  "next_action": "Preserve sourceconditional quantity/time; habitatunknown blocks onlyriverherbprofile, notwholeobservation. Need explicit dateddetail corroboration or sourcegroupheader before new habitat assignment."
+}

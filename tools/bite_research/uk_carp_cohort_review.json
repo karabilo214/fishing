@@ -1,0 +1,114 @@
+{
+  "format": "fishtactix.ukcp-canonical-cohort-review/v1",
+  "reviewed_on": "2026-11-30",
+  "producer_and_review_pins": [
+    {
+      "path": "tools/bite_research/uk_carp_event_pilot.py",
+      "sha256": "3cc4ba3f165276d15a67ea5b60c753739f67e1ba0efd67b111f6a71d3baf6441"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_event_pilot_review.json",
+      "sha256": "ef53e0ac63d759114076a5df634bcb450495282f4a7c4172bd58e466d5020642"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_qualifiers_2026.py",
+      "sha256": "16c90f9488cf85241bdd2872cfe8ae0c08f911894606beda87906c0e61c0185e"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_qualifiers_2026_plan.json",
+      "sha256": "c7c003aa1967b1d583abcb26a832b5de74d4dc62fc90137fa6bbc9d2c731988c"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_qualifiers_2026_ledger.json",
+      "sha256": "49e9c598bdbad50ee1487fafe78bd512e33d3fe2d85159e723c1034125ae14f2"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_qualifiers_2026_review.json",
+      "sha256": "0201709e2686fca6c7fed7e6ea313eff55aa4c7da76fe80fa6c133166ec1795c"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_singles_2026.py",
+      "sha256": "29c4f694d43945384a5e48d2f7ee1943e39ddeb60361919933c1dfd7fa799e77"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_singles_2026_plan.json",
+      "sha256": "41ee2df8cb1809caaf0000f4821df0ecb9ec30a7734f0e34a8824a94e8a7ba18"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_singles_2026_ledger.json",
+      "sha256": "77132dfea47e467ac9298766631ea476649b320a2dd30774fd72af6633dec86a"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_singles_2026_review.json",
+      "sha256": "bbd2d1fa88e5725b97e691d57431400fc39594a99f43098d5a03b8f221cf389f"
+    }
+  ],
+  "participant_salt_sha256": "b74aca0e44d3829d96525d4b118d2bc5e506082b52fc548143187c7560a41a92",
+  "feeding_profile_record_sha256": "081adf4b356da4d5cff6458f29bd885d5bdb02b503aab53c43a870a66ef8c76c",
+  "expected_source_records": 212,
+  "expected_events": 13,
+  "source_provider_count": 1,
+  "rule_scope": {
+    "source_url": "https://www.ukcarppromotions.co.uk/rules",
+    "source_asset_sha256": "d591846502d1901fda28942ec0c425ad91b67a4ed26231a53fa9f9e413af545e",
+    "locator": "Rule29; closed allowed names and strict minimum weight",
+    "allowed_labels": [
+      "Leather",
+      "Common",
+      "Mirror",
+      "Ghost Carp"
+    ],
+    "explicit_exclusion": [
+      "Koi"
+    ],
+    "outside_closed_allowed_list": [
+      "Grass carp",
+      "F1 carp",
+      "Crucian carp"
+    ],
+    "outside_list_semantics": "These names are not allowed by the closed Only list. UKCP does not contain explicit NoGrass/NoF1 phrases. Do not substitute BCAC rule6.22, which includes grass/F1.",
+    "minimum_mass_lb": 5,
+    "operator": "strictly_greater_than",
+    "historical_rule_version_binding": "uncertain; preserve and stratify rather than reject every weight outcome"
+  },
+  "taxon_trait_scope": {
+    "operational_taxon": "Cyprinus carpio",
+    "taxon_role": "Typical common-carp variety profile under UK fisheries terminology; not an individual genotype or observed stomach record.",
+    "varieties": [
+      "Common",
+      "Mirror",
+      "Leather",
+      "Ghost Carp"
+    ],
+    "typical_group": "mixed_feeders",
+    "profile_status": "reviewed_typical_profile",
+    "profile_source": "https://www.fishbase.org/Ecology/Cyprinus_carpio",
+    "profile_scope": "Plants, detritus and benthic organisms; study-specific benthivory may override this profile.",
+    "primary_taxonomy_references": [
+      {
+        "url": "https://www.gov.uk/government/publications/koi-herpesvirus-khv/koi-herpesvirus-khv",
+        "publisher": "Cefas / GOV.UK",
+        "locator": "Opening species/varieties description, updated25June2026",
+        "meaning": "Government fisheries guidance treats mirror, leather and ghost as common-carp varieties; competition exclusion of koi is a separate eligibility rule.",
+        "checked_via": "Primary page opened via web tool2026-11-30; no local raw-HTML SHA claimed.",
+        "licence": "Page states Open Government Licence3.0, except otherwise stated."
+      },
+      {
+        "url": "https://www.fao.org/4/Y2406E/y2406e02.htm",
+        "publisher": "FAO",
+        "locator": "Introduction and morphological characterisation/scaliness of common-carp strains",
+        "meaning": "Confirms Cyprinus carpio and mirror/leather scale forms within common-carp strains.",
+        "checked_via": "Primary page opened via web tool2026-11-30; no local raw-HTML SHA claimed."
+      }
+    ],
+    "individual_genetic_diet_measurement_required": false,
+    "life_stage_and_population_scope": "Publishedeligible-weight events under >5lb rule support angling-size typical profile. Two1lb source anomalies retain threshold conflicts and historical-rule uncertainty; no inferred exact age or diet.",
+    "quota_activation": false
+  },
+  "exposure_protocol": "E=1source-reported single-event or pair-event of reported format; ambiguous sourceactor stays its own grain. Direct48h event text and general nominal48h rules are distinct evidence masks. Actualelapsed/rodtime remain null. No actualkg/hour derived.",
+  "response_protocol": "Preserve one original source_outcome_sha256, source lb/oz and exact Decimal conversion. Zero means zeroeligible score, not no bites/allfish. Positive-only published subsets and advertised capacities do not create missingzero sessions.",
+  "split_protocol": "Group by event and typed reported actor label; labels are not verified people, pairmember-to-single linkage is unknown.13eventclusters, not212independentenvironmental observations.",
+  "rights": "Existingprivate factualresearch quarantine; sourcecontent/productexportpermission not established.",
+  "integration": "Standalone adapter only, no corpus/mainmerge edits or automatic quota. Caller must not append canonical copies alongside previously imported job-specific aliases.",
+  "quota_added": 0
+}

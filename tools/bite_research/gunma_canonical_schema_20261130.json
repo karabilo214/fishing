@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "source_assets": [
+    {
+      "path": "asia-ayudiary-discovery-20261130/gunma2024-summary.html",
+      "url": "https://www.gunma-gunmer.com/gunmagyokyou-tonegawa-october-17-2024",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 121884,
+      "sha256": "ca1ed675f61a982f87fef12b3bf4ac777b68ad42a8b6d6bf9973b779caadfa6a",
+      "kind": "exact"
+    },
+    {
+      "path": "gunma-metadata-followup-20261130/gunma2025-end.html",
+      "url": "https://www.gunma-gunmer.com/nankangyokyou-kannagawa-september-16-2025",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 104704,
+      "sha256": "518e58f1cef6def59ea7b635d2f9830a39f164912b0b8ba5bc9f1ab34b0e2585",
+      "kind": "exact"
+    },
+    {
+      "path": "gunma-metadata-followup-20261130/gunma2023-end.html",
+      "url": "https://www.gunma-gunmer.com/gunmagyokyou-tonegawa-october-early-2-2023",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 137773,
+      "sha256": "ff870028936e31e91099cc8e559a7b4959187521dcf70ebd0489c62451c8e246",
+      "kind": "partial"
+    }
+  ],
+  "biology_asset": {
+    "path": "japan-target-applicability-20261130/mie-ayu.html",
+    "bytes": 20912,
+    "sha256": "8ce0fe85256022b7c71acac385b7fa5f68afdd3cdb3d4f3190cc537605110c6c",
+    "url": "https://www.pref.mie.lg.jp/suigi/hp/16181017494.htm"
+  },
+  "actor_review": "Cached annual cumulative fishing record and personal narrative support principal source-reportedcatch/elapsed without personal pronoun in each row. Not direct naturalcatch/decoyremoved guarantee.",
+  "feeding_review": "Mie official institute:juvenile plankton to river attachedalgae. Apply typicalherb onlyexplicitriverlabel; noindividualstomach/age demand, noinventedhabitat.",
+  "unit": "One numbered annual diary outing, keyed byyear+sequence+explicitdate. Duplicate sequence ondistinctdates kept. Three distinctannualblocks only; copiedsummaryonotherposts excluded.",
+  "rights": "Reuse unestablished, no explicit extraction prohibition found in cachedsource; privatefactsquarantine only.",
+  "product_export": false,
+  "training_export": false,
+  "quota": 0,
+  "protocol": "source_reported_personal_ayu_quantity_per_declared_elapsed; notnetrodtime, independentenvironmentaltruth or guaranteedfishing-success probability.",
+  "date_rule": "monthperiod sourcewords preserved, local_dateNone; historical2015stays2015.",
+  "bycatch_rule": "Explicit species components separate, never addto initialtargetquantity.",
+  "audit": {
+    "rows": 130,
+    "years": {
+      "2024": 63,
+      "2025": 19,
+      "2015": 1,
+      "2023": 47
+    },
+    "masks": {
+      "source_reported_personal_quantity_elapsed": 130,
+      "exact_calendar_date": 82,
+      "day_weather_link_candidate": 82,
+      "river_phase_feeding_profile": 94,
+      "source_reported_numeric_zero": 38,
+      "single_clock_elapsed_disagrees": 9,
+      "multiple_clock_windows": 3,
+      "partial_calendar_source_conditional": 48
+    },
+    "travel_included_elapsed": 1
+  },
+  "adapter_sha256": "c7101a9500076e74e27a8a96b80be5f9279c16d1673033dffde207b70dda704e"
+}

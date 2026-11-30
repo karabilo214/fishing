@@ -1,0 +1,38 @@
+{
+  "format": "fishtactix.feeding-profile-candidate/v1",
+  "reviewed_on": "2026-11-30",
+  "scientific_name": "Ictalurus furcatus",
+  "noaa_exact_code": "8777020102",
+  "noaa_exact_label": "BLUE CATFISH",
+  "candidate_typical_group": "mixed_feeders",
+  "decision": "Biologically supported generalist/omnivorous candidate; retain major size and tributary variation. Not activated by this review alone.",
+  "government_source_asset": {
+    "root": "blue-catfish-profile-20261130",
+    "url": "https://www.dnr.sc.gov/fish/species/bluecatfish.html",
+    "path": "sc-blue-catfish.html",
+    "status": 200,
+    "bytes": 9448,
+    "sha256": "0fab49ce40f2c0fa23eeb52094a6745d59c00af2a1fef693953e7cb773010405"
+  },
+  "government_fact_summary": "South Carolina DNR reports aquatic invertebrates, fish and plant material in the diet, and river and reservoir habitat.",
+  "primary_research": {
+    "url": "https://www.mdpi.com/2410-3888/11/10/597",
+    "doi": "10.3390/fishes11100597",
+    "evidence_access": "Primary journal page reviewed through web tool; not yet pinned as a local raw asset.",
+    "study_region": "Nanticoke River and Marshyhope Creek, Maryland",
+    "nonempty_stomachs": 363,
+    "stomach_sampling_period": "2021-10/2022-11",
+    "summary": "Seasonal and size-dependent diet includes fish, plant seeds and invertebrates. Local shift toward piscivory near563mm total length; authors report other tributaries shift around550–900mm. These are local findings, not a universal length threshold.",
+    "interpretation_limits": "Stomach presence/biomass and assimilated isotope diet differ; plant material need not contribute equally to tissue. Unknown target population size is not observed adult piscivory or measured individual diet."
+  },
+  "blocked_source": {
+    "url": "https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=740",
+    "web_status": 403,
+    "retried": false,
+    "used_as_local_pin": false
+  },
+  "technical_next_step": "Review exact target mapping and size/region context before a new append-only offline extraction from cached archives. Do not mutate frozen historical extractions or assign species from bycatch.",
+  "no_new_session_units": true,
+  "coefficients_changed": false,
+  "global_profile_activated": false
+}

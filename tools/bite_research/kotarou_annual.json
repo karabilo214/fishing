@@ -1,0 +1,175 @@
+{
+  "schema_version": "kotarou-annual-quarantined-pilot/v1",
+  "status": "EXPLICIT_AUTOMATED_COLLECTION_BAN; audit_only_no_admission",
+  "automated_collection_prohibited_without_prior_consent": true,
+  "assets": [
+    {
+      "source": "kotarou",
+      "kind": "annual",
+      "url": "https://kotarouayu.blog.jp/archives/29910410.html",
+      "path": "kotarou-annual.html",
+      "bytes": 129190,
+      "sha256": "e91eae11318e99fb15f9c0d8dde8c719da49951f8245fa884d909b0dd5312f42",
+      "content_type": "text/html; charset=UTF-8 from HTMLmeta"
+    },
+    {
+      "source": "kotarou-platform-policy",
+      "kind": "policy",
+      "url": "https://www.livedoor.com/rules/",
+      "path": "livedoor-rules.html",
+      "bytes": 39931,
+      "sha256": "b3d9b2612b958cb57e40cc622ece58d0bf5eec242bc90f7eb444ade4640396dc",
+      "content_type": "text/html; charset=UTF-8"
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://kotarouayu.blog.jp/robots.txt",
+      "status": 404
+    },
+    {
+      "url": "https://kotarouayu.blog.jp/archives/29910410.html",
+      "status": 200
+    },
+    {
+      "url": "https://www.ayutomoturi.jp/robots.txt",
+      "status": null,
+      "error": "urllib connection timeout30s; no response body, no retry; annual not attempted"
+    },
+    {
+      "url": "https://www.livedoor.com/rules/",
+      "status": 200
+    }
+  ],
+  "actual_new_body_bytes": 169121,
+  "expected_counts": {
+    "source_rows": 26,
+    "author_day_units": 25,
+    "single_river_days": 24,
+    "multi_river_days": 1,
+    "competition_days": 5,
+    "ordinary_reported_count_elapsed_days": 20,
+    "printed_zero_source_rows": 2,
+    "ordinary_printed_zero_days": 0,
+    "missing_count_source_rows": 0,
+    "missing_elapsed_source_rows": 0,
+    "source_rows_count_sum_audit_only": 698,
+    "valid_gregorian_dates": 25,
+    "new_quota_claimed": 0
+  },
+  "schema_audit": {
+    "source_rows": 26,
+    "author_day_units": 25,
+    "single_river_days": 24,
+    "multi_river_days": 1,
+    "competition_days": 5,
+    "ordinary_reported_count_elapsed_days": 20,
+    "printed_zero_source_rows": 2,
+    "ordinary_printed_zero_days": 0,
+    "missing_count_source_rows": 0,
+    "missing_elapsed_source_rows": 0,
+    "source_rows_count_sum_audit_only": 698,
+    "source_rows_hours_sum_audit_only": 145.0,
+    "valid_gregorian_dates": 25,
+    "weekday_conflict_check": "No weekday printed in annual table; not falsely declared checked",
+    "published_annual_links": [
+      {
+        "url": "https://kotarouayu.blog.jp/archives/29910410.html",
+        "label": "あゆ友釣り釣果一覧2024"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/35381382.html",
+        "label": "あゆ友釣り釣果一覧2026"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_410191.html",
+        "label": "あゆ友釣り釣果一覧2023 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_304263.html",
+        "label": "あゆ友釣り釣果一覧2022 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_232063.html",
+        "label": "あゆ友釣り釣果一覧2021 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_140270.html",
+        "label": "あゆ友釣り釣果一覧2020 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14571.html",
+        "label": "あゆ友釣り釣果一覧2019 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14568.html",
+        "label": "あゆ友釣り釣果一覧2018 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14565.html",
+        "label": "あゆ友釣り釣果一覧2017 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14562.html",
+        "label": "あゆ友釣り釣果一覧2016 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14558.html",
+        "label": "あゆ友釣り釣果一覧2015 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14554.html",
+        "label": "あゆ友釣り釣果一覧2014 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14551.html",
+        "label": "あゆ友釣り釣果一覧2013 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14547.html",
+        "label": "あゆ友釣り釣果一覧2012 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14544.html",
+        "label": "あゆ友釣り釣果一覧2011 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14541.html",
+        "label": "あゆ友釣り釣果一覧2010 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14537.html",
+        "label": "あゆ友釣り釣果一覧2009 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14534.html",
+        "label": "あゆ友釣り釣果一覧2008 (1)"
+      },
+      {
+        "url": "https://kotarouayu.blog.jp/archives/cat_14532.html",
+        "label": "あゆ友釣り釣果一覧2007 (1)"
+      }
+    ],
+    "new_quota_claimed": 0
+  },
+  "source_actor": "Personal annual retrospective explicitly states25outings698fish; table26segments sums698/145hours. One two-river day not two independent outings.",
+  "quantity_basis": "source_reported; cumulative fields controls only, not pertrip quantities. Competition and decoy inclusion separate; not verified natural catch.",
+  "exposure": "Declared actual hours, not measured net rod-time.20ordinary count/elapsed candidates scientifically useful but policy-blocked admission.",
+  "calendar": "Annual2024heading+month/day Gregorian validation; table prints no weekday so no invented weekday check.",
+  "policy": {
+    "url": "https://www.livedoor.com/rules/",
+    "locator": "1.3禁止事由; prior-consent automated acquisition prohibition",
+    "short_quote": "当社の事前の承諾を得ることなく、自動化された手段",
+    "meaning": "Explicitly prohibits obtaining platform content using automated scraping/programs/tools/robots without prior consent. Stop; no indirect retrieval, rerouting or tools to circumvent.",
+    "raw_policy_path": "livedoor-rules.html",
+    "rights": "Neither public visibility nor robots404 overrides this explicit source restriction. No quotas/corpus/export.",
+    "discovery_timing": "Annual downloaded after robots404; literal terms URL found within downloaded annual footer. Terms fetched and collection stopped immediately after review."
+  },
+  "published_multi_year_queue_status": "Metadata-only published links preserved in schema audit; BLOCKED, not executable rollout queue. No guessed years/URLs.",
+  "other_source": {
+    "url": "https://www.ayutomoturi.jp/fishing.record2023.html",
+    "robots_url": "https://www.ayutomoturi.jp/robots.txt",
+    "status": "connection_timeout30s at robots; no retry, annual not attempted, no adapter fabricated"
+  },
+  "new_quota": 0
+}

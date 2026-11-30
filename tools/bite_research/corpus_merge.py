@@ -1682,8 +1682,33 @@ def main(argv=None):
     from .ayu_diary_canonical import load_batch as load_ayu_diary
 
     ayu_rows, ayu_audit, ayu_assets = load_ayu_diary(HERE.parents[1], unit, data_root=args.data)
+    from .ayu_country import REVIEW as AYU_COUNTRY_REVIEW
+    from .ayu_country import attach as attach_ayu_country
+
+    ayu_country_audit = attach_ayu_country(ayu_rows, args.data)
+    ayu_country_review = json.loads(AYU_COUNTRY_REVIEW.read_text())
+    ayu_assets.append(
+        {
+            **ayu_country_review["raw_asset"],
+            "path": str(
+                Path(ayu_country_review["raw_root"]) / ayu_country_review["raw_asset"]["path"]
+            ),
+            "source": "ayu_personal_annual_diary",
+            "license": "government_reference_research_review",
+            "product_export_enabled": False,
+        }
+    )
     records += ayu_rows
     for asset in ayu_assets:
+        relative = Path(asset["path"])
+        inventory.append({**asset, "root": str(relative.parent), "path": relative.name})
+    from .gunma_session_bridge import load_batch as load_gunma_sessions
+
+    gunma_rows, gunma_audit, gunma_assets = load_gunma_sessions(args.data, unit)
+    for row in gunma_rows:
+        row["context"]["source_archive_country_is_not_fishing_country"] = True
+    records += gunma_rows
+    for asset in gunma_assets:
         relative = Path(asset["path"])
         inventory.append({**asset, "root": str(relative.parent), "path": relative.name})
     country_by_source = {
@@ -1787,6 +1812,11 @@ def main(argv=None):
             "noaa_trait_extension": trait_audit,
             "noaa_recent_pilot": recent_audit,
             "ayu_personal_annual_diary": ayu_audit,
+            "ayu_country_context": ayu_country_audit,
+            "gunma_personal_ayu": gunma_audit,
+            "gunma_session_bridge_review_sha256": hashlib.sha256(
+                (HERE / "gunma_session_bridge_20261130.json").read_bytes()
+            ).hexdigest(),
             "ayu_personal_annual_diary_review_sha256": hashlib.sha256(
                 (HERE / "ayu_diary_canonical.json").read_bytes()
             ).hexdigest(),

@@ -1,0 +1,68 @@
+{
+  "format": "fishtactix.ukcp-eight-singles-plan/v1",
+  "maximum_html": 8,
+  "maximum_actual_body_bytes": 320000,
+  "maximum_per_body_bytes": 40000,
+  "minimum_post_response_pause_seconds": 1,
+  "no_retries": true,
+  "no_redirects": true,
+  "no_images": true,
+  "no_authentication": true,
+  "ancestor_pins": [
+    {
+      "path": "tools/bite_research/uk_carp_qualifiers_2026_review.json",
+      "sha256": "0201709e2686fca6c7fed7e6ea313eff55aa4c7da76fe80fa6c133166ec1795c"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_event_pilot_review.json",
+      "sha256": "ef53e0ac63d759114076a5df634bcb450495282f4a7c4172bd58e466d5020642"
+    },
+    {
+      "path": "research-data/bcac-screen-20261130/bcac-robots.txt",
+      "sha256": "e34d2c008babd8b642aa02401a71c352cdbdbd81b8a775e1b0140f8691ac61e3"
+    },
+    {
+      "path": "research-data/bcac-screen-20261130/bcac-results2026.html",
+      "sha256": "7ff0841198f776a30c3d53e71bd0b0b3f134d1af0df580fe74656a241c9a5c7c"
+    },
+    {
+      "path": "research-data/bcac-screen-20261130/at-bcac2026-rules.pdf",
+      "sha256": "78ad9a33346e096a1ca53328f6b272a03f470887e1278c673c11d49e4b693cb5"
+    },
+    {
+      "path": "research-data/bcac-screen-20261130/ukcp-robots.txt",
+      "sha256": "e144061dadd22768b8377e8060d037ddf639491518c29fa7af2cd9130db0f30b"
+    },
+    {
+      "path": "research-data/bcac-screen-20261130/ukcp-rules.html",
+      "sha256": "d591846502d1901fda28942ec0c425ad91b67a4ed26231a53fa9f9e413af545e"
+    },
+    {
+      "path": "research-data/bcac-screen-20261130/ukcp-history.html",
+      "sha256": "0d9d363f468d326b78301bbbfe2275b3e15e76b0273d64e82d075775efb0b915"
+    },
+    {
+      "path": "research-data/bcac-screen-20261130/ukcp-privacy.html",
+      "sha256": "2b6ff43bdbd5d5f54c103e43ccf1afa2b5417e2729ace23b0aed928eb8e49f5d"
+    },
+    {
+      "path": "research-data/bcac-screen-20261130/ukcp-dartford-final2026.html",
+      "sha256": "333b72f26b9ea86dd2e57638d76a8810d7d1ef2884713fdf1be5a5ea89201e88"
+    },
+    {
+      "path": "research-data/bcac-screen-20261130/ukcp-berners-qualifier2026.html",
+      "sha256": "6e55a031c929cf938544f5a7b590d5c3af10e5b3e50be8cde1d2045a756c6c1e"
+    }
+  ],
+  "urls": [
+    "https://www.ukcarppromotions.co.uk/lakes/willow-park-singles-qualifier-2026",
+    "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026-final",
+    "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026",
+    "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---singles-2026",
+    "https://www.ukcarppromotions.co.uk/lakes/billys---norton-disney---singles-2026",
+    "https://www.ukcarppromotions.co.uk/lakes/turners-lake---norton-disney---uk-carp-singles-final",
+    "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---uk-carp-singles-qualifier",
+    "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---uk-carp-singles-qualifier"
+  ],
+  "selection": "All8datedcompletedhistorySINGLES2025/2026 approvedbeforefetch, not selectedonweight/success. Related2027widgets,pairs,payouts,parentchild,mixedexcluded."
+}
