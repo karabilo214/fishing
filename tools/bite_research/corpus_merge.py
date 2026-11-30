@@ -24,6 +24,7 @@ from . import group_corpus, session_corpus
 from .discovery import datasets
 from .discovery.environment import OpenMeteoArchive
 from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
+from .everglades import load_batch as load_everglades
 from .expansion_batch import load_batch
 from .field_surveys import load_batch as load_field_surveys
 from .lure_trials import load_batch as load_lure_trials
@@ -722,7 +723,7 @@ def write_store(path, records, inventory):
             )
             db.executemany(
                 "INSERT INTO units VALUES (?,?,?,?,?,?)",
-                [
+                (
                     (
                         r["source_id"],
                         r["unit_key"],
@@ -732,7 +733,7 @@ def write_store(path, records, inventory):
                         canonical(r),
                     )
                     for r in records
-                ],
+                ),
             )
             db.execute("INSERT INTO metadata VALUES (?,?)", ("inventory", canonical(inventory)))
         pending.replace(path)
@@ -773,6 +774,11 @@ def main(argv=None):
         "--fetch-wdfw-inland",
         action="store_true",
         help="Fetch the complete pinned WDFW inland interview/catch/gear cohort.",
+    )
+    parser.add_argument(
+        "--fetch-everglades",
+        action="store_true",
+        help="Fetch pinned NPS boat-survey catches, QA flags, metadata and area polygons.",
     )
     args = parser.parse_args(argv)
     group, expansion = args.data / "group-collection", args.data / "session-expansion"
@@ -856,6 +862,12 @@ def main(argv=None):
     )
     records += wdfw_records
     inventory += [{**asset, "root": str(wdfw_root.relative_to(args.data))} for asset in wdfw_assets]
+    nps_root = args.data / "everglades-20261130"
+    nps_records, nps_audit, nps_assets = load_everglades(
+        nps_root, unit, fetch=args.fetch_everglades
+    )
+    records += nps_records
+    inventory += [{**asset, "root": str(nps_root.relative_to(args.data))} for asset in nps_assets]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -878,6 +890,7 @@ def main(argv=None):
             "lure_trials": lure_audit,
             "pole_skill": pole_audit,
             "wdfw_inland": wdfw_audit,
+            "everglades": nps_audit,
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),

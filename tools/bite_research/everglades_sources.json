@@ -1,0 +1,47 @@
+{
+  "version": "0.1.0",
+  "download_budget_bytes": 180000000,
+  "assets": [
+    {
+      "source": "everglades2026",
+      "path": "EVER_creel_fishing_areas.csv",
+      "url": "https://irma.nps.gov/DataStore/DownloadFile/759622?Reference=2318429",
+      "bytes": 14559,
+      "sha256": "6cd4ea9710d489d5bcc75bb865424333dd2530a31dd1e18b0b97a5cff5fb91a5"
+    },
+    {
+      "source": "everglades2026",
+      "path": "EVER_creel_rec_metadata.xml",
+      "url": "https://irma.nps.gov/DataStore/DownloadFile/759625?Reference=2318429",
+      "bytes": 1681904,
+      "sha256": "9c2f1acaade4cb9f7028846a91f8ee5b2725663447b8294badf9e48cd1b272ac"
+    },
+    {
+      "source": "everglades2026",
+      "path": "EVER_creel_rec_catch.csv",
+      "url": "https://irma.nps.gov/DataStore/DownloadFile/759623?Reference=2318429",
+      "bytes": 127011583,
+      "sha256": "4f216fe72cdafb9131fc3b6b38a70e211c25ba5768df7ee4083a983f70d0beca"
+    },
+    {
+      "source": "everglades2026",
+      "path": "EVER_creel_rec_catch_flags.csv",
+      "url": "https://irma.nps.gov/DataStore/DownloadFile/759624?Reference=2318429",
+      "bytes": 46645498,
+      "sha256": "961df733acb6b18a683489546e0f1b8f3f3c3791de2da4969b5c6c03346b98e8"
+    }
+  ],
+  "attribution": "National Park Service (2026), Recreational fishing catch and effort in Everglades National Park, 1980-2025. NPS DataStore reference 2318429; https://irma.nps.gov/DataStore/Reference/Profile/2318429.",
+  "license": "CC0-1.0",
+  "license_source": "https://catalog.data.gov/dataset/recreational-fishing-catch-and-effort-in-everglades-national-park-1980-2025-data-package",
+  "scope": "All obtained catch rows and corresponding QA flags; marine and estuarine boat surveys, not freshwater or Eurasia. Trailer counts not needed for present source-level catch/effort audit.",
+  "geometry": "Fishing area polygons use NAD83 / UTM17N (EPSG26917), not point depth coordinates.",
+  "privacy": "Normalized records exclude angler residence, trip origin and interviewer/staff identifiers.",
+  "caveats": [
+    "Catalog claims >270000 surveys; obtained catch file has 209585 documented location/date/number key groups. Audit reports actual keys, not the claim.",
+    "People count can mean anglers or all onboard; use boat-hours and preserve the ambiguity.",
+    "Source hours are rounded; no false minute-level fishing timestamps.",
+    "Did not fish is not a zero fishing trip; No fish caught is a distinct source sentinel.",
+    "Detailed quality flags retained; irrelevant covariate warnings do not erase otherwise useful catch/boat-effort data."
+  ]
+}
