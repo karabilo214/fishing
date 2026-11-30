@@ -54,7 +54,9 @@ def depth_range(label):
 # Survey suffixes that are not part of a lake's name: water level reference ("(N60+75.80)",
 # ", N60+21.39"), basin of a split lake ("(p)" north, "(e)" south, "(i)" east, "(l)" west),
 # survey notes ("(ump.kasv.)") and repeat counters ("x2").
-_NAME_SUFFIX = re.compile(r"\s*(\((?:[^()]*N\d{2}[^()]*|[peilm]|ump\.kasv\.)\)|,?\s*N\d{2}[+ ]?[\d.]*)\s*(x\d+)?\s*$")
+_NAME_SUFFIX = re.compile(
+    r"\s*(\((?:[^()]*N\d{2}[^()]*|[peilm]|ump\.kasv\.)\)|,?\s*N\d{2}[+ ]?[\d.]*)\s*(x\d+)?\s*$"
+)
 
 
 def lake_name(survey_name):

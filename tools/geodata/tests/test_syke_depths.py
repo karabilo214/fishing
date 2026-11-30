@@ -65,7 +65,9 @@ class SykeDepthsTest(unittest.TestCase):
                 self.assertIsNone(lake_name(title))
 
     def test_rivers_without_lake_reference_get_no_lake_name(self):
-        p = feature(1, record(JarviTunnu=None, SyvMitta_1="Puujoki (N60+79.80)"), SQUARE)["properties"]
+        p = feature(1, record(JarviTunnu=None, SyvMitta_1="Puujoki (N60+79.80)"), SQUARE)[
+            "properties"
+        ]
         self.assertIsNone(p["lake_name"])
         self.assertEqual(feature(1, record(), SQUARE)["properties"]["lake_name"], "Kyyvesi")
 
