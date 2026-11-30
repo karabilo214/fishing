@@ -27,6 +27,7 @@ from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
 from .everglades import load_batch as load_everglades
 from .expansion_batch import load_batch
 from .field_surveys import load_batch as load_field_surveys
+from .japan_reports import load_batch as load_japan_reports
 from .lure_trials import load_batch as load_lure_trials
 from .pole_skill import load_batch as load_pole_skill
 from .wdfw_inland import load_batch as load_wdfw_inland
@@ -780,6 +781,11 @@ def main(argv=None):
         action="store_true",
         help="Fetch pinned NPS boat-survey catches, QA flags, metadata and area polygons.",
     )
+    parser.add_argument(
+        "--fetch-japan-reports",
+        action="store_true",
+        help="Fetch pinned Japanese staff-report snapshots.",
+    )
     args = parser.parse_args(argv)
     group, expansion = args.data / "group-collection", args.data / "session-expansion"
     first = json.loads(session_corpus.CATALOGUE.read_text())
@@ -868,6 +874,14 @@ def main(argv=None):
     )
     records += nps_records
     inventory += [{**asset, "root": str(nps_root.relative_to(args.data))} for asset in nps_assets]
+    japan_root = args.data / "japan-reports-20261130"
+    japan_records, japan_audit, japan_assets = load_japan_reports(
+        japan_root, unit, fetch=args.fetch_japan_reports
+    )
+    records += japan_records
+    inventory += [
+        {**asset, "root": str(japan_root.relative_to(args.data))} for asset in japan_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -891,6 +905,7 @@ def main(argv=None):
             "pole_skill": pole_audit,
             "wdfw_inland": wdfw_audit,
             "everglades": nps_audit,
+            "japan_reports": japan_audit,
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),
