@@ -1,0 +1,39 @@
+{
+  "format": "fishtactix.ukcp-pair-admissibility-review/v1",
+  "status": "Scientific/technical admissibility proposal only; no bridge/readiness/quota/core changes.",
+  "reviewed_on": "2026-11-30",
+  "source_basis": {
+    "canonical_review_path": "tools/bite_research/uk_carp_cohort_review.json",
+    "canonical_review_sha256": "39a2b0c1e05d1ae7b26e2543336e73cd4326e51ffc5fb115722eb28e89e0de3b",
+    "UKCP_rule_url": "https://www.ukcarppromotions.co.uk/rules",
+    "UKCP_rule_sha256": "d591846502d1901fda28942ec0c425ad91b67a4ed26231a53fa9f9e413af545e",
+    "primary_protocol_locators": {
+      "rule4": "general nominal48h qualifier format, host timing exceptions allowed",
+      "rule27": "one pair/angler total event weight numerator",
+      "rule29": "eligible named carp forms, strictly>5lb current threshold",
+      "rule42": "competition finish signal",
+      "rule43": "already-hooked fish landing grace, not additional effort"
+    },
+    "primary_completed_event_bindings": "Each decision retains event-specific official results URL, rawHTML SHA and published rank locator. The same source URL/date-bound event has a completed-history card and ranked weight outcome. This is not an all-site/year pooled statistic.",
+    "locator_erratum_path": "tools/bite_research/uk_carp_rule_locator_erratum.json"
+  },
+  "verdict": "A source-bound positive final pair weight in one completed named event is admissible evidence of a fished party outing with E=1party-event and an eligible-weight-score endpoint. competition_team kind and unknown rod-hours alone are not scientific reasons to reject it. This party grain is compatible with the party-cluster concept already used forNOAA, but the endpoint and exposure units remain different.",
+  "numerator_denominator_alignment": "Numerator is that exact reported pair total weight in the named event, not a member, day, weighing visit or fish count. Denominator is one reported completed party-event of its source protocol, not measured actual48h, person-hours or rod-hours. Direct event-body48h declaration and current general nominal48h format are separate masks.",
+  "positive_only_publication": "Partial leading-score publication does not negate occurrence of a positive fished party event. Retain such observations in a zero-truncated/selection-aware positive-weight stratum. It cannot supply omitted zero outcomes or unconditional trip/bite probabilities. Ordinary diary publication is also selective; selective reporting is a modelling/frame limitation, not an automatic non-session verdict.",
+  "zero_scores": "A published0lb0oz is a valid zero eligible-score entry. With no independent attendance/active-fishing statement it does not prove the party fished, prove a natural zero-catch/bite outing, or distinguish no-show, sub-threshold fish and no eligible landed fish. Retain these entries with attendance unknown.",
+  "threshold_and_guild": "Current UKCP rule29 and reviewed common-carp varieties support the typical mixed candidate profile without individual genotype or stomach measurements. Historical rule version remains uncertain. One positive pair1lb source score conflicts with the current>5lb eligibility threshold and remains positive source evidence with a conflict mask, not a corrected weight. A stricter root threshold-policy mask is reported separately.",
+  "counting_proposal": "Count one source event+reported-pair cluster per admissible observed party outing, not two anglers and not every weighing/day. Repeated pair labels in different events may represent different outings and do not collapse automatically to one lifetime actor. All49 positive party-event candidates remain a proposal; root decides whether and how sourceconditional observations enter quotas.",
+  "validation": "Grouped by event and reported pair actor; same-event parties are not independent environmental replications. Neither raw49positive outcomes nor62score entries imply49/62 ecological replicates. Event-actor connected components are reported for conservative split planning. Never pool kg/event with fish/hour or call an event-format outcome actual CPUEhours.",
+  "proposed_masks": [
+    "positive_fished_party_event",
+    "positive_current_threshold_unconflicted",
+    "positive_complete_published_roster",
+    "positive_only_selected_stratum",
+    "direct_event48h_format_positive",
+    "general_nominal48h_format_positive",
+    "zero_score_entry_attendance_unknown"
+  ],
+  "quota_added": 0,
+  "factory_rate_ready_changed": false,
+  "mainmerge_changed": false
+}

@@ -830,6 +830,39 @@ def feeding_profile(name, profiles):
     return next((p for p in profiles["profiles"] if p["scientific_name"] == name), None)
 
 
+def qualified_party_event(row):
+    """Admit a verified fished party event while preserving its score/event units."""
+    if row["kind"] != "competition_team" or not row["rate_ready"]:
+        return False
+    from .uk_carp_weight_event_qualification import PROTOCOL
+
+    context = row["context"]
+    qualification = context.get("weight_event_qualification", {})
+    mass = row["outcomes"].get("eligible_competition_weight", {}).get("mass_kg")
+    return (
+        row["source_id"] == "uk_carp_promotions_pilot"
+        and type(row["effort"]) in (int, float)
+        and row["effort"] == 1
+        and row["effort_unit"] == "source_reported_pair_event"
+        and context.get("qualification_protocol") == PROTOCOL
+        and context.get("verified_party_event_session") is True
+        and bool(context.get("party_session_cluster_hash"))
+        and type(mass) in (int, float)
+        and math.isfinite(mass)
+        and mass > 0
+        and all(
+            qualification.get(key) is True
+            for key in (
+                "broad_sourceconditional_weight_event_mask",
+                "source_positive_weight",
+                "source_completed_event_supported",
+                "numerator_denominator_aligned_E1",
+                "reviewed_common_carp_scope_bound",
+            )
+        )
+    )
+
+
 def summarise(records, profiles, groups):
     result = {
         "units_by_kind": dict(Counter(r["kind"] for r in records)),
@@ -849,6 +882,7 @@ def summarise(records, profiles, groups):
         fish, conditional = 0, 0
         directed = defaultdict(set)
         worldwide_directed, worldwide_ready, worldwide_quota = set(), set(), set()
+        quota_protocols = defaultdict(set)
         for row in records:
             if row["kind"] == "reported_fish":
                 for name in row["outcomes"]:
@@ -858,7 +892,8 @@ def summarise(records, profiles, groups):
                             fish += 1
                         else:
                             conditional += 1
-            if row["kind"] not in SESSION_KINDS:
+            party_event = qualified_party_event(row)
+            if row["kind"] not in SESSION_KINDS and not party_event:
                 continue
             assigned = {
                 p["group"]
@@ -877,9 +912,12 @@ def summarise(records, profiles, groups):
             if row["rate_ready"]:
                 directed[row["region"] + ":rate_ready_units"].add(key)
                 worldwide_ready.add(key)
-                if row["kind"] == "angling_session":
-                    cluster = row["context"].get("party_cluster_hash") or row["context"].get(
-                        "probable_shared_outing_cluster_hash"
+                if row["kind"] == "angling_session" or party_event:
+                    cluster = (
+                        row["context"].get("party_cluster_hash")
+                        or row["context"].get("probable_shared_outing_cluster_hash")
+                        or row["context"].get("verified_event_session_cluster_hash")
+                        or row["context"].get("party_session_cluster_hash")
                     )
                     if row["source_id"].startswith("noaa_mrip") and not cluster:
                         directed[row["region"] + ":independence_unresolved_units"].add(key)
@@ -887,6 +925,7 @@ def summarise(records, profiles, groups):
                         quota_key = (row["source_id"], cluster or row["unit_key"])
                         directed[row["region"] + ":quota_session_units"].add(quota_key)
                         worldwide_quota.add(quota_key)
+                        quota_protocols[row.get("effort_unit") or "unspecified"].add(quota_key)
                 else:
                     directed[row["region"] + ":derived_day_units"].add(key)
         counts = {k: len(v) for k, v in sorted(directed.items())}
@@ -899,6 +938,9 @@ def summarise(records, profiles, groups):
             "worldwide_directed_units": len(worldwide_directed),
             "worldwide_rate_ready_units": len(worldwide_ready),
             "worldwide_quota_session_units": len(worldwide_quota),
+            "worldwide_quota_session_units_by_effort_unit": {
+                protocol: len(keys) for protocol, keys in sorted(quota_protocols.items())
+            },
             "worldwide_remaining": max(0, 3000 - len(worldwide_quota)),
         }
     return result
@@ -1711,6 +1753,62 @@ def main(argv=None):
     for asset in gunma_assets:
         relative = Path(asset["path"])
         inventory.append({**asset, "root": str(relative.parent), "path": relative.name})
+    from .noaa_2015_2019_sessions import load_batch as load_noaa_combined_mixed
+
+    combined_rows, combined_audit, combined_assets = load_noaa_combined_mixed(
+        HERE.parents[1], unit, data_root=args.data
+    )
+    existing_identities = {(row["source_id"], row["unit_key"]) for row in records}
+    if any((row["source_id"], row["unit_key"]) in existing_identities for row in combined_rows):
+        raise ValueError("Combined historical cohort overlaps an existing source identity")
+    records += combined_rows
+    inventory += [{**asset, "root": "noaa-2015-2019-pilot-20261130"} for asset in combined_assets]
+    from .noaa_2015_2019_carp_channel_addon import apply_overlays as apply_combined_addon
+    from .noaa_2015_2019_carp_channel_addon import load_extension as load_combined_addon
+
+    addon_rows, addon_overlays, addon_audit, addon_assets = load_combined_addon(
+        unit, records, root=HERE.parents[1], data_root=args.data
+    )
+    if addon_assets:
+        raise ValueError("Offline combined addon must reuse the registered archive")
+    addon_audit["taxonomy_overlays_applied"] = apply_combined_addon(records, addon_overlays)
+    records += addon_rows
+    from .noaa_2015_2019_mugil_addon import apply_overlays as apply_combined_mugil
+    from .noaa_2015_2019_mugil_addon import load_extension as load_combined_mugil
+
+    mugil_rows, mugil_overlays, mugil_audit, mugil_assets = load_combined_mugil(
+        unit, records, root=HERE.parents[1], data_root=args.data
+    )
+    if mugil_assets:
+        raise ValueError("Offline mullet addon must reuse the registered archive")
+    mugil_audit["taxonomy_overlays_applied"] = apply_combined_mugil(records, mugil_overlays)
+    records += mugil_rows
+    from .uk_carp_weight_event_qualification import load_batch as load_ukcp_weight_events
+
+    ukcp_rows, ukcp_audit, ukcp_assets = load_ukcp_weight_events(args.data, HERE.parents[1], unit)
+    records += ukcp_rows
+    for asset in ukcp_assets:
+        relative = Path(asset["path"])
+        inventory.append(
+            {
+                **asset,
+                "root": str(relative.parent),
+                "path": relative.name,
+                "source": "uk_carp_promotions_pilot",
+                "license": "source_specific_factual_research_quarantine",
+                "product_export_enabled": False,
+            }
+        )
+    from .noaa_mixed_extension import apply_overlays as apply_noaa_mixed_extension
+    from .noaa_mixed_extension import load_extension as load_noaa_mixed_extension
+
+    mixed_rows, mixed_overlays, mixed_audit, mixed_assets = load_noaa_mixed_extension(
+        unit, records, root=HERE.parents[1], data_root=args.data
+    )
+    if any(a["sha256"] not in {x["sha256"] for x in inventory} for a in mixed_assets):
+        raise ValueError("Mixed extension introduced an unregistered archive")
+    mixed_audit["taxonomy_overlays_applied"] = apply_noaa_mixed_extension(records, mixed_overlays)
+    records += mixed_rows
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -1814,6 +1912,26 @@ def main(argv=None):
             "ayu_personal_annual_diary": ayu_audit,
             "ayu_country_context": ayu_country_audit,
             "gunma_personal_ayu": gunma_audit,
+            "noaa_combined_2015_2019_mixed": combined_audit,
+            "noaa_combined_2015_2019_carp_channel": addon_audit,
+            "noaa_combined_2015_2019_mugil": mugil_audit,
+            "noaa_combined_2015_2019_mugil_review_sha256": hashlib.sha256(
+                (HERE / "noaa_2015_2019_mugil_addon.json").read_bytes()
+            ).hexdigest(),
+            "noaa_combined_2015_2019_carp_channel_review_sha256": hashlib.sha256(
+                (HERE / "noaa_2015_2019_carp_channel_addon.json").read_bytes()
+            ).hexdigest(),
+            "noaa_combined_2015_2019_review_sha256": hashlib.sha256(
+                (HERE / "noaa_2015_2019_sessions.json").read_bytes()
+            ).hexdigest(),
+            "ukcp_weight_events": ukcp_audit,
+            "ukcp_weight_event_qualification_review_sha256": hashlib.sha256(
+                (HERE / "uk_carp_weight_event_qualification_review.json").read_bytes()
+            ).hexdigest(),
+            "noaa_mixed_exact_target_extension": mixed_audit,
+            "noaa_mixed_exact_target_review_sha256": hashlib.sha256(
+                (HERE / "noaa_mixed_extension.json").read_bytes()
+            ).hexdigest(),
             "gunma_session_bridge_review_sha256": hashlib.sha256(
                 (HERE / "gunma_session_bridge_20261130.json").read_bytes()
             ).hexdigest(),

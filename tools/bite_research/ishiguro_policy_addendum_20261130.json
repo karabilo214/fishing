@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "supersedes_interpretation_not_source": "ishiguro_policy_screen_20261130.json",
+  "old_screen_sha256": "8db118f2f35abf9176519b412871572e2d59a6e337b1b3d202fa08d9d8698df9",
+  "actual_user_agent": "FishTactix public metadata research",
+  "evidence": "Original /tmp/ishiguro_metadata.py Requestheader, createdbefore initialrobotsGET; unchanged forcontinuation. No403/authblock/UA switch occurred.",
+  "script_sha256": "05214f18892c7285b6e9ae31d80bcbb9187d77bb3d8d45f7b6a6023adf9fee47",
+  "robots_sha256": "3b0bbbf926fd908bb52c51e410f072e4e7e3a5030c5842b899c5230cb667e3d4",
+  "interpretation_correction": "Named GPTBot disallow is not universalAI/allautomationban. Currentactualclientmatcheswildcard, whichpermits published/enjoy/fishing/path. Previoushaltwasoverbroadinterpretation, notplaintextpolicy.",
+  "primary_references": [
+    "https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.1",
+    "https://developers.openai.com/api/docs/bots"
+  ],
+  "scope": "RFCproducttokenmatching; OpenAI distinguishesGPTBottrainingcrawlerfromuser-triggeredclients. Nofoundationtraining/productlicence inferred.",
+  "robots_allows_actual_client_path": true,
+  "remaining_budget": "Atmost3additionalGET and497544bodybytes, detailHTML≤300KB; sameUA/no redirects/retries/403429bypass; footertermsmustbechecked."
+}

@@ -1,0 +1,159 @@
+{
+  "format": "fishtactix.casting-ayu-report-window-protocol-proposal/v1",
+  "status": "Proposal only. No new qualifier, mainmerge, rate_ready or quota activation; existing gold/heldout/extractors remain immutable.",
+  "proposed_protocol_enum": "casting_ayu_source_reported_outing_quantity_per_declared_window_v1",
+  "evidence_pins": [
+    {
+      "path": "tools/bite_research/casting_report_schema_selection.json",
+      "sha256": "4b396fc2d28ee7d4b8e264e41d8c21d93021e8929ee0cccf23a148d97489fdab"
+    },
+    {
+      "path": "tools/bite_research/casting_report_schema_review.json",
+      "sha256": "ac349f30087ef4ee7a996daa6ca70eaa6bdcd9670553a5dfdbbde6256f49dd2b"
+    },
+    {
+      "path": "tools/bite_research/casting_report_schema_audit.json",
+      "sha256": "66d25290de603e3f4d54b7111261d67814b2f53a880f2d5ebb0a56bf2fae38e8"
+    }
+  ],
+  "candidate_frame": {
+    "source_id": "casting_staff_reports",
+    "reports": 1182,
+    "explicit_source_target_labels": [
+      "アユ",
+      "鮎",
+      "鮎友釣り",
+      "アユ友釣り"
+    ],
+    "standard_target_labels_do_not_prove_biological_adulthood": true,
+    "source_location_screen": "contains川; screening only, not a universal river/habitat proof",
+    "quantity": "Exactly one directly reported Ayu target table entry with integer source point; keep other-species bycatch separate.",
+    "declared_window": "Parsed positive source時間, not measured rod/person effort.",
+    "excluded_multi_ayu_entry_reports": [
+      "2681730",
+      "4835670"
+    ],
+    "explicit_source_point_zero_rows_in_this_frame": 0,
+    "negative_frame_warning": "All1182 point outcomes are positive. This is a positive-publication quantity-magnitude reserve, not an unconditional success/bite-probability backtest. Ranges0…N and absent target rows are not zero trips."
+  },
+  "response_contract": {
+    "unit": "One source-reported current outing/report quantity under its declared window; not automatically one individual, one natural-catch count or one independently observed trip.",
+    "quantity_kind": "exact_source_reported_target_point",
+    "original_units": "Preserve source_taxon/source_count/source_size and source reported_total. Exact reported point is not exact natural-capture semantics.",
+    "target_link": "Use explicit source釣種 and matching per-taxon target row. A caught/bycatch Ayu does not establish directed Ayu intent.",
+    "reported_quantity": "Keep the table point itself, not sums of narrative stages, subtraction of decoys, arithmetic averages or per-person division.",
+    "response_field_proposal": "source_reported_ayu_quantity.quantity, precision, source_components, typed_response_basis; do not call it natural_fish_count or feeding_bites."
+  },
+  "exposure_contract": {
+    "value": "reported_window_seconds from source時間",
+    "unit": "source_reported_outing_window_seconds",
+    "interpretation": "A claimed report/outing window, including disclosed breaks or non-active visit phases. Never person_seconds, rod_seconds or proof of constant fishing.",
+    "optional_rate_name": "source_reported_quantity_per_declared_window_hour, only after alignment review; this is not per-angler natural CPUE.",
+    "calendar": "Preserve source day and declared clock string. Do not fabricate next-day wrap, multiply by number of narrative dates, or substitute scouting/road-trip start for source fishing時間.",
+    "empty_or_nonpositive_window": "Retain quantity/report, leave this quantity/window protocol unqualified."
+  },
+  "actor_scope": {
+    "default": "report_outing_actor_scope_unknown",
+    "personal_pronoun_required": false,
+    "literal_final_closure_sentence_required": false,
+    "companion_absence": "Unknown, not solo.",
+    "companion_presence": "Context only, not proof of a shared total, party size, source count ownership or per-person numerator.",
+    "party_shared_total": "Allow a separate report/party-outing response stratum when a current-outcome phrase explicitly binds Npeople and a shared quantity; keep N as context, do not divide.",
+    "reporter_unknown": "20frame1184 records lack author hashes. Keep source-report identity/fields and actor-unknown masks; do not invent authors or make them one shared actor."
+  },
+  "required_source_bindings": [
+    "unique source reportID and URL",
+    "pinned raw HTML SHA and source report block identity",
+    "source day/time/target/location and target quantity row from that same block",
+    "one direct target point entry, no target-row mixture",
+    "no explicit known contradiction to one current source-outing/window response; otherwise preserve unaligned components"
+  ],
+  "guarded_exceptions": [
+    {
+      "guard": "multiple_target_rows",
+      "action": "Block single-target-point protocol; preserve every row and its reported sizes/ranges without sum/dedup.",
+      "source_examples": [
+        "2681730:9and9 different size rows",
+        "4835670:11and5 rows"
+      ]
+    },
+    {
+      "guard": "explicit_current_multi_outing_or_multiday_pool",
+      "action": "Block one-outing/one-window alignment unless the source explicitly maps quantity and clock to one current outing. Keep report/components; no date-based session multiplication.",
+      "source_example": "4835670 explicitly13/14Oct consecutive trips with two target rows and one08–14 field."
+    },
+    {
+      "guard": "prior_day_comparison_or_current_second_day",
+      "action": "Do not reject solely for昨日/前日/2日目. Distinguish comparison/current day from an actual pooled multi-visit outcome.",
+      "source_example": "3243957 describes current狩野川2日目; yesterday comparison does not make26 a two-day sum."
+    },
+    {
+      "guard": "calendar_or_clock_component_conflict",
+      "action": "If current target quantity explicitly includes fish before/after the declared window, another day, or an incompatible phase and mapping is unresolved, keep raw data but block aligned-window view. Do not silently repair dates/start/end."
+    },
+    {
+      "guard": "breaks_and_same_outing_moves",
+      "action": "Retain declared window and interruptions as features; no automatic veto or invented net-active-time subtraction. For multiple sites, keep outing-level data but block a single-waterbody covariate join unless site-specific attribution is sourced.",
+      "source_example": "4514685 reports11:00–12:30 break inside07:30–16:30; table14/declared9h is a report-window endpoint."
+    },
+    {
+      "guard": "teaching_competition_or_other_in_window_phase",
+      "action": "A reported visit window can include teaching/waiting or another competition phase. Mark context, not automatically call it personal active effort; block only a known numerator outside-window mismatch.",
+      "source_example": "5070029 table11, weighing14including3decoys, qualifier2.5h versus declared3.5h visit. Preserve table11, score14 and decoy3 separately."
+    },
+    {
+      "guard": "party_inclusive_tally_or_decoy_context",
+      "action": "Keep a separate typed reported tally stratum. No per-person division, decoy subtraction or inference that bait price/offer equals actual initial stock. Mere mention ofオトリ does not prove quantity inclusion.",
+      "source_example": "3308385 explicitly2人で合計込み24; keep24 with party/inclusive/live-decoy context."
+    },
+    {
+      "guard": "nonexhaustive_narrative_captures_or_subtotals",
+      "action": "The absence of an exhaustive personal final number does not erase a directly reported source point. Keep count-basis uncertainty and never replace table total by sums of mentioned stages.",
+      "source_examples": [
+        "3308913 table5 with partial capture/loss narrative; natural-versus-inventory basis unresolved",
+        "4442208 table22 versus nonexhaustive morning5/final-hour5; do not replace22 by10"
+      ]
+    },
+    {
+      "guard": "foul_hooking_or_territorial_method",
+      "action": "Retain source-reported activity quantity with method context. It is not observed feeding ingestion or bite count; do not pool distinct methods uncritically.",
+      "source_example": "4442208 mentions accidentally hooked Ayu; tomozuri can measure territorial response."
+    },
+    {
+      "guard": "planned_cancelled_or_no_fishing_record",
+      "action": "Preserve report/quantities, but a clearly planned-only/cancelled non-outing must not become a verified fished outing merely from a time field or absent catch row. No absence→zero conversion."
+    }
+  ],
+  "uncertainty_strata": [
+    "direct source-table point over source declared current outing window; actor/capture basis unknown",
+    "explicit party/shared inclusive tally under the report window",
+    "competition or live-decoy/inventory context with source point retained separately",
+    "possible foul-hooking/territorial capture method response",
+    "unknown quantity basis or non-exhaustive narrative, source point preserved",
+    "unaligned multi-outing/component/calendar report; no single-window qualification",
+    "range-only or missing-window observations retained outside this exact-point/window frame"
+  ],
+  "biological_group_scope": {
+    "candidate": "Plecoglossus altivelis river-phase typical profile may support a conditional herbivore group after habitat/life-form review.",
+    "not_required": "Measured stomach contents, individual genetics, measuredO2 or precise bottom depth are not universal prerequisites to a typical profile or reported quantity.",
+    "not_forced": "Juvenile/small-Ayu labels, unknown habitat, literal川 inside a city/place name, lake/sea contexts, or source size0–0 placeholders do not establish an adult freshwater herbivore.",
+    "method": "Separate tomozuri/territorial aggression from feeding ingestion and lure/other methods.",
+    "profile_sources": "Reuse existing japan_target_review and japan_target_applicability_review constraints; do not silently alter feeding_profiles or apply a universal all-stage profile."
+  },
+  "dependence_and_duplicates": {
+    "source_unit": "One retained source report/current-outing response, not individual fish, actor count, components or days.",
+    "strong_checks": "Check same source reportID and exact raw source variants; actor/date/exact-place repetitions are potential shared outing evidence, not automatic duplicates.",
+    "frame_diagnostics": "6records share an author/date/exact-place peer;65 share exact-place/day peers; missingauthor20. No ecological independence from report count.",
+    "validation": "Group source event/report and reported actor plus checked shared-outing links; same waterbody/date does not by itself prove one party."
+  },
+  "implementation_proposal": {
+    "next_action": "Implement a NEWsource-specific report-window preparer/validator only if root approves; never retune frozen personal extractors or consumed heldout labels.",
+    "offline_only": "Use existing cached pinned HTML and source metadata; no additional crawl is needed for this frame.",
+    "first_outputs": "All1182 source records with raw components/window/explicit target, typed response basis, actor/habitat/method uncertainty and known contradiction guards; ranges/multi-entry records remain separate partial data.",
+    "pilot": "Freeze new rules/producerSHA before an additional independent review sample; compare source-contract alignment, not old personal/natural-count accuracy.",
+    "activation": "Separate root decision required for protocol qualification/quotas. No rate_ready or mainmerge changes in this proposal."
+  },
+  "quota_added": 0,
+  "old_gold_or_heldout_changed": false,
+  "accuracy_claim": false
+}

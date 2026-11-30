@@ -1,0 +1,125 @@
+{
+  "format": "fishtactix.casting-report-schema12-selection/v1",
+  "selected_before_source_body_review": true,
+  "seed": "fishtactix:casting-report-schema12:sourcehash:20261130:v1",
+  "excluded_previous_review_count": 288,
+  "excluded_previous_review_pins": [
+    {
+      "path": "tools/bite_research/japan_scope_review.json",
+      "sha256": "f1541e87da024c25577ab4b1f750c42a434f060747a50c18e5b85d36d977d0fd"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch2.json",
+      "sha256": "18177e8dff5f23d11ebba67a2148ba24246ec749a9a4c3225810bc904da3a537"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch3.json",
+      "sha256": "2d5bea98790f1dd56a8794dbfb72f0155bd3bb28c49f7c5b905bdc641d73db77"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch4.json",
+      "sha256": "8594e2847b21b517ee4121461625ba72d8a96d3a5f2af575983d1faf34b7f7f8"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch5.json",
+      "sha256": "3e4b508055826f860ed2c3b335a107f8fbf9582509f869d504d1551e3991d7d9"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch6.json",
+      "sha256": "3e5de0a8cb4f24721fa8ddfbb134dc49932fa5fe4f455705beec7e312f356643"
+    },
+    {
+      "path": "tools/bite_research/japan_scope_batch7.json",
+      "sha256": "f4d486b78acb729bed07430ef1e53935658c888a2ef888f842f4fbd2c2b34fe6"
+    },
+    {
+      "path": "tools/bite_research/japan_personal_elapsed_heldout_review.json",
+      "sha256": "0c9bcb7fd7c118f261526889617f371962e6c8a53e14bfbbbf1bd147c2db2246"
+    }
+  ],
+  "excluded_id_set_sha256": "12930df9be84e916d0c70ab83ce2cf6b456bedbac48d3ca8e678b6f27cb15883",
+  "source_index_path": "research-data/japan-scope-candidates-v2-20261130/candidate-flags.json",
+  "source_index_sha256": "63c52311bb98b953af3a7620045b8e344d807e1a06f67352c65eaeaf2f16d121",
+  "sqlite_source_rows": 8977,
+  "sqlite_transaction_stable_no_writes": true,
+  "sqlite_source_metadata_view_sha256": "477cb5bb84253a7f88f5f91bda78dee18237f79245a5388c15b2c8140b17ade3",
+  "frame_count": 1184,
+  "frame_unreviewed_count": 1102,
+  "frame_rule": "Explicit source釣種 exactlyアユ/鮎/鮎友釣り/アユ友釣り; source釣り場など contains川; at leastone exactpointAyu tableentry andpositivedeclaredwindow. This is metadata scope, not verified biologicaladult or riverhabitat. Multi-Ayutablerows retained separate.",
+  "sampling_rule": "First12 ranked bySHA256(seed:sourceSHA:reportID), excludingall288 reviewed sources. No narrative/resultmagnitude/success/firstperson/closure/companion criteria used.",
+  "selected_sources": [
+    {
+      "report_id": "3243957",
+      "source_target_label": "アユ",
+      "source_asset_path": "ayu-2019-05/page-0001.html",
+      "source_asset_sha256": "5fc14c5b21c61580573c93987217e495fa12462b6bc02f2ec9045841a52ed2f9"
+    },
+    {
+      "report_id": "5070029",
+      "source_target_label": "鮎友釣り",
+      "source_asset_path": "ayu-2025-09/page-0006.html",
+      "source_asset_sha256": "f89c5a10b77c4ec58230be015e8d75c9e9aecf620018d246c007a960ec00cf4c"
+    },
+    {
+      "report_id": "4514685",
+      "source_target_label": "アユ友釣り",
+      "source_asset_path": "ayu-2023-08/page-0001.html",
+      "source_asset_sha256": "c04c242895fe3f0070b6852f18146e2fa6a52060001ffea49ac6e256143f8eb4"
+    },
+    {
+      "report_id": "4233228",
+      "source_target_label": "アユ",
+      "source_asset_path": "ayu-2022-09/page-0002.html",
+      "source_asset_sha256": "1a07a253531d5e7e4ce21f540382fc410db81dd9aed9e22f9b9b67effc05a797"
+    },
+    {
+      "report_id": "3304194",
+      "source_target_label": "アユ",
+      "source_asset_path": "ayu-2019-07/page-0001.html",
+      "source_asset_sha256": "bfa62ac04d55eaab6ef34dd04786d76e7b37c43f246bc10116cad598d0cf1a04"
+    },
+    {
+      "report_id": "3308913",
+      "source_target_label": "アユ",
+      "source_asset_path": "ayu-2019-08/page-0006.html",
+      "source_asset_sha256": "b500c87bfd9c446b2939d79b1ae0117e721932fdf54c08659141b764d6f1627c"
+    },
+    {
+      "report_id": "3308385",
+      "source_target_label": "鮎",
+      "source_asset_path": "ayu-2019-08/page-0006.html",
+      "source_asset_sha256": "b500c87bfd9c446b2939d79b1ae0117e721932fdf54c08659141b764d6f1627c"
+    },
+    {
+      "report_id": "3275158",
+      "source_target_label": "鮎友釣り",
+      "source_asset_path": "ayu-2019-07/page-0009.html",
+      "source_asset_sha256": "bc836fe35def836c60d40ca3e28676262c75d7cb276ed252e9f625baf78b5dc0"
+    },
+    {
+      "report_id": "4141114",
+      "source_target_label": "鮎友釣り",
+      "source_asset_path": "ayu-2022-06/page-0005.html",
+      "source_asset_sha256": "acc228a1b97b3cd083a7e72c9e723896b53fd0ee025b67615807770ee87f2fb5"
+    },
+    {
+      "report_id": "5276035",
+      "source_target_label": "鮎友釣り",
+      "source_asset_path": "ayu-2026-07/page-0007.html",
+      "source_asset_sha256": "f528e980566aeeaf6dd9f52dfd931edd5680eaf994fdd95df4e64d22143a8232"
+    },
+    {
+      "report_id": "4442208",
+      "source_target_label": "アユ友釣り",
+      "source_asset_path": "ayu-2023-06/page-0005.html",
+      "source_asset_sha256": "89a441b8dd81ec383780be24bfc09dbfab5e1d3aadb291e986e875291a075fa1"
+    },
+    {
+      "report_id": "4835670",
+      "source_target_label": "鮎友釣り",
+      "source_asset_path": "ayu-2024-10/page-0001.html",
+      "source_asset_sha256": "9e4d13199079cc512c560b23d53e3189eea8d9ab6fe9a2cbd69835feae32c031"
+    }
+  ],
+  "not_heldout_accuracy_or_new_quota": true
+}

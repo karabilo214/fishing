@@ -1,0 +1,446 @@
+{
+  "format": "fishtactix.casting-source-report-schema-review/v1",
+  "selection_sha256": "4b396fc2d28ee7d4b8e264e41d8c21d93021e8929ee0cccf23a148d97489fdab",
+  "reviewed_on": "2026-11-30",
+  "scope": "Read-only cached published schema and12preselected primaryreports. NoHTTP, newdownloads, oldgold/extractor/heldout changes, accuracy claim or quota activation.",
+  "published_schema_contract": {
+    "report_container": "One identified result_detail/reportID binds source day, source釣行者, source location, explicit釣種 and時間 with per-taxon result_table rows. This supports one published report response and its declared time field, not automatically one physical outing, one angler or net effort.",
+    "合計": "A source table row total/point, contrasted with ranges. It does not itself prove individual ownership, natural-capture count, exclusion of live decoys, final inventory definition or a single-day outing.",
+    "時間": "Use as source-declared window protocol, retaining breaks, scouting/context and stage conflicts. Do not upgrade to net active rodtime or assume all components in a multi-visit report share this one window.",
+    "釣行者_and_companions": "Field ties staff outing reporter identity to report; no personal names exported. Missingcompanions is not solo. Presence of another angler is not automatically a shared-catch total.",
+    "sparse_narrative": "Literal私foreachcount and an explicit closing sentence are not necessary to retain an already bound source-reported table quantity/time protocol. They may still be necessary for the stronger exact personal/natural-catch endpoint.",
+    "prior_guidance_review_only": {
+      "prior_review_path": "tools/bite_research/japan_scope_review.json",
+      "primary_url_from_prior_review": "https://castingnet.jp/news/detail.php?no=2",
+      "status": "Priorreviewfinding only; no pinned local instruction/submission-contract page located or downloaded in this task. Do not claim a formal universal submission rule beyond observed published schema."
+    }
+  },
+  "admissibility_proposal": {
+    "new_response_unit": "source_reported_report_quantity_over_declared_window",
+    "generic_source_point_view": "A directly reported exact target row plus declared positive window may be useful without explicit personal-final prose. Actor-scope, decoy/tally, method, interruption and publication selection stay separate features.",
+    "typed_exceptions": "Party/inclusive tally and competition-score contexts retain raw quantities but are not blindly pooled with generic reported counts. Multi-outing/component-window ambiguity preserves the record but blocks single-quantity/single-window alignment.",
+    "biological_scope": "Explicitsource釣種 anchors intent, not caughtspecies inference. Juvenile/small-Ayu labels, unknown habitat or size do not automatically receive herbivore status. River word川 is only metadata screening; all12sample habitats were read, not all1184. Tomozuri territorial/aggressive hook response is not proof of feeding ingestion.",
+    "ranges": "Retain source bounds as bounds, never midpoint/sum or new sessions.",
+    "unknown_covariates": "MissingO2/depth/vegetation/netrodtime limits those checks, not retention of an otherwise defined source quantity/window.",
+    "independence": "Unique reports are not proven independent outings; group author/date/sourceplace and checked shared-outing evidence separately. Do not silently collapse equal source quantities or multiply party/day components.",
+    "quota": "No quota/rate_ready/core changes; root may define a separate source-report protocol after source-specific review. Existing personal/natural gold and consumed heldout stay untouched."
+  },
+  "reports": [
+    {
+      "report_id": "3243957",
+      "local_date": "2019-05-31",
+      "explicit_source_target_label": "アユ",
+      "source_time_label": "8：00～15：30",
+      "reported_window_seconds": 27000,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "8 - 16 cm",
+          "source_count": "合計 26 匹",
+          "reported_total": 26,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "狩野川",
+      "companions_status": "not_reported",
+      "response_kind": "source_reported_target_quantity",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "狩野川2日目",
+        "昨日と同じ",
+        "アユのサイズが小さくなった"
+      ],
+      "meaning": "Current second-day report, not an explicit pooled two-day total. Table26 is directly reported despite no literal personal final26 in prose.",
+      "flags": [
+        "prior_day_comparison_not_current_multiday_pool"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "5070029",
+      "local_date": "2025-09-07",
+      "explicit_source_target_label": "鮎友釣り",
+      "source_time_label": "8：00～11：30",
+      "reported_window_seconds": 12600,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "12 - 21 cm",
+          "source_count": "合計 11 匹",
+          "reported_total": 11,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "小川",
+      "companions_status": "nonempty_declaration",
+      "response_kind": "source_reported_target_quantity_with_competition_tally_context",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "予選は２時間半のオトリ込み釣果勝負",
+        "オトリ３込みの14でウェイイン"
+      ],
+      "meaning": "Table11 and narrative weighing14 including3decoys are separate source quantities. Do not derive11 by subtraction; it already exists in table. Declared3.5h visit includes competition-phase context, not proved2.5h own active fishing.",
+      "flags": [
+        "competition_phase_context",
+        "decoy_inclusive_score_separate_from_table_quantity",
+        "declared_visit_window_not_individual_active_effort"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "4514685",
+      "local_date": "2023-08-31",
+      "explicit_source_target_label": "アユ友釣り",
+      "source_time_label": "７：３０-１６：３０",
+      "reported_window_seconds": 32400,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "18 - 27 cm",
+          "source_count": "合計 14 匹",
+          "reported_total": 14,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "鬼怒川",
+      "companions_status": "not_reported",
+      "response_kind": "source_reported_target_quantity",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "１１時に休憩",
+        "１２：３０に再開"
+      ],
+      "meaning": "Table14 over declared9h window is a usable source-report protocol with90min break preserved. No measured net rodtime or literal finalcount required for this endpoint.",
+      "flags": [
+        "explicit_break_not_removed_from_declared_window"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "4233228",
+      "local_date": "2022-09-17",
+      "explicit_source_target_label": "アユ",
+      "source_time_label": "9：00～16：00",
+      "reported_window_seconds": 25200,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "16 - 25 cm",
+          "source_count": "合計 16 匹",
+          "reported_total": 16,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "小川",
+      "companions_status": "not_reported",
+      "response_kind": "source_reported_target_quantity",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "午前中ぽつぽつ",
+        "夕方15時過ぎにスイッチが入る"
+      ],
+      "meaning": "Table16 and declared09–16 window belong to the identified report; sparse narrative has neither explicit personal16 nor a closing sentence. Not grounds to erase source fields.",
+      "flags": [
+        "report_quantity_actor_scope_not_individually_established"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "3304194",
+      "local_date": "2019-07-31",
+      "explicit_source_target_label": "アユ",
+      "source_time_label": "９：３０～１６：３０",
+      "reported_window_seconds": 25200,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "18 - 22 cm",
+          "source_count": "合計 27 匹",
+          "reported_total": 27,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "箒川",
+      "companions_status": "not_reported",
+      "response_kind": "source_reported_target_quantity",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "午前中１５匹",
+        "１２匹追加して終了"
+      ],
+      "meaning": "Direct source table27 is consistent with narrated15+12. Retain table27 as reported, not an invented sum-based new observation. Same river-site moves remain context.",
+      "flags": [
+        "same_river_site_moves"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "3308913",
+      "local_date": "2019-08-06",
+      "explicit_source_target_label": "アユ",
+      "source_time_label": "７：００－１３：００",
+      "reported_window_seconds": 21600,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "18 - 22 cm",
+          "source_count": "合計 5 匹",
+          "reported_total": 5,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "神通川",
+      "companions_status": "nonempty_declaration",
+      "response_kind": "source_reported_target_quantity_count_basis_unresolved",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "２匹とったところで",
+        "ストップフィッシングとしました"
+      ],
+      "meaning": "Table5 remains the source point. Narrative mentions some captures and losses without an exhaustive final count; decoy inclusion is not established and no alternative total is inferred.",
+      "flags": [
+        "natural_capture_vs_inventory_basis_unresolved",
+        "nonempty_companions_does_not_define_table_ownership"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "3308385",
+      "local_date": "2019-08-06",
+      "explicit_source_target_label": "鮎",
+      "source_time_label": "8:00～18:00",
+      "reported_window_seconds": 36000,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "16 - 21 cm",
+          "source_count": "合計 24 匹",
+          "reported_total": 24,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "神流川",
+      "companions_status": "nonempty_declaration",
+      "response_kind": "source_reported_party_inclusive_tally_live_decoy_context",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "一時中断はありました",
+        "2人で合計込み24匹で終了"
+      ],
+      "meaning": "Explicit two-person inclusive total24 agrees with table24; live-decoy context and unspecified initial inventory prevent natural/per-person interpretation. Keep24, no division by2 or decoy subtraction.",
+      "flags": [
+        "explicit_party_two",
+        "inclusive_count_with_live_decoy_context",
+        "weather_interruption"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "3275158",
+      "local_date": "2019-07-02",
+      "explicit_source_target_label": "鮎友釣り",
+      "source_time_label": "7：00～16：00",
+      "reported_window_seconds": 32400,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "12 - 20 cm",
+          "source_count": "合計 53 匹",
+          "reported_total": 53,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "桧木内川",
+      "companions_status": "not_reported",
+      "response_kind": "source_reported_target_quantity",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "解禁二日目",
+        "それでも1時まで31匹"
+      ],
+      "meaning": "Table53 is reported total,13:00count31 is a subtotal. Opening-day history and two anglers present do not establish a pooled two-day count or shared catch ownership.",
+      "flags": [
+        "prior_opening_day_comparison",
+        "narrative_subtotal_not_final_total",
+        "two_anglers_present_not_automatically_party_scope"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "4141114",
+      "local_date": "2022-06-01",
+      "explicit_source_target_label": "鮎友釣り",
+      "source_time_label": "１２時～１５時",
+      "reported_window_seconds": 10800,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "15 - 18 cm",
+          "source_count": "合計 2 匹",
+          "reported_total": 2,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "久慈川",
+      "companions_status": "not_reported",
+      "response_kind": "source_reported_target_quantity",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "流心の向こう側を釣る感じで流すと２尾",
+        "納竿としました"
+      ],
+      "meaning": "Current two target fish align with reported12–15 window. Earlier06:00 reconnaissance at other rivers is not added as fishing effort.",
+      "flags": [
+        "earlier_reconnaissance_not_fishing_window"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "5276035",
+      "local_date": "2026-07-14",
+      "explicit_source_target_label": "鮎友釣り",
+      "source_time_label": "09：00～16：00",
+      "reported_window_seconds": 25200,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "14 - 21 cm",
+          "source_count": "合計 17 匹",
+          "reported_total": 17,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "万江川",
+      "companions_status": "not_reported",
+      "response_kind": "source_reported_target_quantity",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "移動を繰り返して足で稼ぐ",
+        "美鮎を食べるのが楽しみ"
+      ],
+      "meaning": "Table17 over declared09–16 is retained without personal-count/closing phrases. Future eating intention does not prove17retained or population removal.",
+      "flags": [
+        "same_river_site_moves",
+        "retention_not_observed_from_intention"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "4442208",
+      "local_date": "2023-06-05",
+      "explicit_source_target_label": "アユ友釣り",
+      "source_time_label": "10：00～17：00",
+      "reported_window_seconds": 25200,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "10 - 18 cm",
+          "source_count": "合計 22 匹",
+          "reported_total": 22,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "那珂川",
+      "companions_status": "not_reported",
+      "response_kind": "source_reported_target_quantity_possible_foul_hooking_context",
+      "report_quantity_declared_window_supported": true,
+      "locators": [
+        "ポロポロ間違って引っかかる鮎も含め",
+        "午前中で５ピキ",
+        "良型５匹追加で終了"
+      ],
+      "meaning": "Direct target table22 remains separate from bycatch and non-exhaustive five/five stages. Narrative mentions accidental hooking; reported outcome is not a measure of feeding bites.",
+      "flags": [
+        "possible_foul_hooking_in_reported_count",
+        "subtotals_not_summed_to_replace_direct_table_total"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    },
+    {
+      "report_id": "4835670",
+      "local_date": "2024-10-14",
+      "explicit_source_target_label": "鮎友釣り",
+      "source_time_label": "8：00～14：00",
+      "reported_window_seconds": 21600,
+      "source_quantity_components": [
+        {
+          "source_taxon": "アユ",
+          "source_size": "15 - 20 cm",
+          "source_count": "合計 11 匹",
+          "reported_total": 11,
+          "reported_range": null
+        },
+        {
+          "source_taxon": "アユ",
+          "source_size": "12 - 20 cm",
+          "source_count": "合計 5 匹",
+          "reported_total": 5,
+          "reported_range": null
+        }
+      ],
+      "source_waterbody_fragment": "中津川",
+      "companions_status": "not_reported",
+      "response_kind": "multi_outing_report_quantity_components_window_unresolved",
+      "report_quantity_declared_window_supported": false,
+      "locators": [
+        "10月13日、14日と2日連続",
+        "両日とも3連休のため"
+      ],
+      "meaning": "One source report bundles two dates and two Ayu table rows11/5, with one08–14 time field. Do not sum16, multiply window by2 or invent row-to-date mapping/two sessions.",
+      "flags": [
+        "explicit_two_outings_in_one_report",
+        "multiple_target_quantity_components",
+        "component_date_window_alignment_unresolved"
+      ],
+      "source_river_habitat_supported_in_this_sample": true,
+      "biological_adult_not_proved_by_target_label": true,
+      "observed_individual_diet": null,
+      "herbivore_quota_added": 0,
+      "natural_catch_or_per_angler_rate_ready": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "meaning": "Typical feeding profiles, not observations of diet or universal species membership.",
   "profiles": [
     {
@@ -204,6 +204,24 @@
         "detritivory",
         "sediment_surface_feeding"
       ]
+    },
+    {
+      "scientific_name": "Ictalurus furcatus",
+      "group": "mixed_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.dnr.sc.gov/fish/species/bluecatfish.html",
+      "source_asset_sha256": "0fab49ce40f2c0fa23eeb52094a6745d59c00af2a1fef693953e7cb773010405",
+      "review_evidence_file": "blue_catfish_typical_profile_review_20261130.json",
+      "scope": "Broad typical generalist profile with animal and plant foods; not an individual diet observation. Large fish can be mainly piscivorous, with locally varying size transitions (not a universal length threshold). Preserve unknown size, region and food availability rather than assuming adult or juvenile status."
+    },
+    {
+      "scientific_name": "Lagodon rhomboides",
+      "group": "mixed_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/stoner_1.pdf",
+      "source_asset_sha256": "743982caa6a34ad2a919e9091bf39439abed2569df30224ba0c2ebdb973580b1",
+      "review_evidence_file": "pinfish_spadefish_typical_profile_review_20261130.json",
+      "scope": "Typical context-dependent generalist; plant and animal contributions vary strongly with vegetation, size, season and region. Adult-sized fish can be predominantly herbivorous at vegetated sites and carnivorous elsewhere. No exclusive diet or measured individual adulthood implied."
     }
   ],
   "study_overrides": [

@@ -1,0 +1,83 @@
+{
+  "schema_version": "noaa-2017-2019-plan/v1",
+  "status": "closed_before_archiveGET; literal individualyearURLs absent from pinnedindex; combinedarchive exceedsoriginalbudget",
+  "years": [
+    2019,
+    2018,
+    2017
+  ],
+  "targets": {
+    "noaa_sp_code:8777020102": {
+      "source_label": "BLUE CATFISH",
+      "scientific_name": "Ictalurus furcatus",
+      "candidate_typical_group": "mixed_feeders"
+    },
+    "noaa_sp_code:8835430201": {
+      "source_label": "PINFISH",
+      "scientific_name": "Lagodon rhomboides",
+      "candidate_typical_group": "mixed_feeders"
+    }
+  },
+  "pins": [
+    {
+      "path": "tools/bite_research/pinfish_spadefish_typical_profile_review_20261130.json",
+      "sha256": "119510cc76064a84e277e3a73cbb4ccfa2c23850cea58801100a7a28a93f56bc"
+    },
+    {
+      "path": "tools/bite_research/blue_catfish_typical_profile_review_20261130.json",
+      "sha256": "65ce5ceee0a5c3ce40898eb5c2ca272ce49319680a50aeda302bee516ebdfe8e"
+    },
+    {
+      "path": "tools/bite_research/noaa_sessions.py",
+      "sha256": "4c44a102cf2c5b94026253c37e593be5908cac279e89c8ef71e5428c0778edff"
+    },
+    {
+      "path": "tools/bite_research/noaa_recent_pilot.py",
+      "sha256": "afe4a95cd2110de7cde6188907fd742a070420364bf8b39cefe7809314dd3ba3"
+    },
+    {
+      "path": "tools/bite_research/noaa_unmapped_target_frequency.py",
+      "sha256": "ab60385bf9e57b3c60b368943c3ae0309815e907ce05e8ece11959c08dfe5655"
+    },
+    {
+      "path": "tools/bite_research/noaa_unmapped_target_frequency_20261130.json",
+      "sha256": "17a24eaca617c134b17b99ad910033e38014271c6ae983654a1b2e9856db8852"
+    },
+    {
+      "path": "research-data/pinfish-spadefish-primary-20261130/stoner_1.pdf",
+      "sha256": "743982caa6a34ad2a919e9091bf39439abed2569df30224ba0c2ebdb973580b1"
+    },
+    {
+      "path": "research-data/blue-catfish-profile-20261130/sc-blue-catfish.html",
+      "sha256": "0fab49ce40f2c0fa23eeb52094a6745d59c00af2a1fef693953e7cb773010405"
+    },
+    {
+      "path": "research-data/noaa-20261130/readme.pdf",
+      "sha256": "1c724309c2cd2e7a49c79dd610f6e1c11bd1ae07ad0ceb79aeddae8ae1971bfb"
+    },
+    {
+      "path": "research-data/pinfish-spadefish-primary-20261130/hayse.pdf",
+      "sha256": "fc22db50bb41fbaa436e0a41baef490883c65e4d1e170a7dfb86de2bfb1ca88c"
+    }
+  ],
+  "official_index_pin": {
+    "path": "research-data/noaa-historical-pilot-20261130/index.html",
+    "sha256": "eb651debd9c7e237f86c9d7bd27e25aa80587f8084181af7cd9f0da0abe3256f"
+  },
+  "published_archive": {
+    "published_url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2015_2019_csv.zip",
+    "method": "HEAD",
+    "status": 200,
+    "headers": {
+      "Content-Length": "39265836",
+      "Content-Type": "application/zip",
+      "Last-Modified": "Mon, 31 Aug 2026 13:43:58 GMT",
+      "ETag": null,
+      "Accept-Ranges": "bytes"
+    }
+  },
+  "original_compressed_cap": 30000000,
+  "archiveGETs": 0,
+  "schema": "Not observed; do not assume individual-yearlayout or invent URLs.",
+  "superseding_job": "Separate approved2015\u20132019combinedarchivejob; thisproposalremainsimmutable."
+}

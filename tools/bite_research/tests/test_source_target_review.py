@@ -24,6 +24,31 @@ class SourceTargetReviewTests(unittest.TestCase):
     def setUp(self):
         self.sha = json.loads(NOAA_REVIEW.read_text())["source_archive_sha256"]
 
+    def test_new_mixed_profiles_require_exact_targets_not_bycatch_or_unknown_catfish(self):
+        profiles = json.loads(NOAA_REVIEW.with_name("feeding_profiles.json").read_text())[
+            "profiles"
+        ]
+        for code, label, name in [
+            ("8777020102", "BLUE CATFISH", "Ictalurus furcatus"),
+            ("8835430201", "PINFISH", "Lagodon rhomboides"),
+        ]:
+            with self.subTest(code=code):
+                record = row(
+                    [code], [label], effort=2, rate_ready=True, outcomes={"reported_catch": 0}
+                )
+                before = copy.deepcopy(record)
+                apply_noaa_target_review([record], self.sha)
+                self.assertEqual(record["target_taxa"], [name])
+                self.assertEqual(record["effort"], before["effort"])
+                self.assertEqual(record["outcomes"], before["outcomes"])
+                profile = next(p for p in profiles if p["scientific_name"] == name)
+                self.assertEqual(profile["group"], "mixed_feeders")
+                self.assertEqual(profile["status"], "reviewed_typical_profile")
+                self.assertNotIn("life_stage", record["context"])
+        record = row([], [], outcomes={"Ictalurus furcatus": {"count": 2}})
+        apply_noaa_target_review([record], self.sha)
+        self.assertEqual(record["target_taxa"], [])
+
     def test_explicit_codes_resolve_once_without_changing_effort_or_outcomes(self):
         record = row(
             ["noaa_sp_code:8835430101", "noaa_sp_code:8835430101"],

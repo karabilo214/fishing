@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "reviewed_on": "2026-11-30",
   "source_id": "noaa_mrip2024",
   "source_archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
@@ -112,6 +112,24 @@
       "feeding_source": "https://tropicalstudies.org/rbt/attachments/volumes/vol50-1/30-S%C3%A1nchez_Stomach.pdf",
       "review_status": "reviewed_typical_profile",
       "review_evidence_file": "mullet_typical_profile_reassessment_20261130.json"
+    },
+    {
+      "source_code": "8777020102",
+      "expected_source_label": "BLUE CATFISH",
+      "scientific_name": "Ictalurus furcatus",
+      "identity_source": "https://www.dnr.sc.gov/fish/species/bluecatfish.html",
+      "feeding_source": "https://www.dnr.sc.gov/fish/species/bluecatfish.html",
+      "review_status": "reviewed_typical_profile",
+      "review_evidence_file": "blue_catfish_typical_profile_review_20261130.json"
+    },
+    {
+      "source_code": "8835430201",
+      "expected_source_label": "PINFISH",
+      "scientific_name": "Lagodon rhomboides",
+      "identity_source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/stoner_1.pdf",
+      "feeding_source": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/stoner_1.pdf",
+      "review_status": "reviewed_typical_profile",
+      "review_evidence_file": "pinfish_spadefish_typical_profile_review_20261130.json"
     }
   ],
   "not_force_assigned": [],

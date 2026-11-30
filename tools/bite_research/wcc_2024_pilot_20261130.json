@@ -1,0 +1,64 @@
+{
+  "format_version": 1,
+  "assets": [
+    {
+      "url": "https://www.worldcarpclassic.com/robots.txt",
+      "path": "current-rules.html.robots.txt",
+      "status": 200,
+      "bytes": 487,
+      "sha256": "5fb9d7f415cf3d89dfdc8c5b04489c2a0ff231b519b35ca6d98380f60cf17ff6"
+    },
+    {
+      "url": "https://www.worldcarpclassic.com/wcc-event-home/wcc-event-rules/",
+      "path": "current-rules.html",
+      "status": 200,
+      "bytes": 150410,
+      "sha256": "421ccfa52434070fd6d5922721d10649841a30ac31f28e768dba9bd4a63a7455"
+    },
+    {
+      "url": "https://www.worldcarpclassic.com/media-center-home/media-results-wcc-home/wcc-live-leaderboard-2024/",
+      "path": "leaderboard2024.html",
+      "status": 200,
+      "bytes": 178269,
+      "sha256": "6186b52ca7a6b7ad68292f3fbd2bb6e04862f78b353bedf565a1b8e29968f4a6"
+    }
+  ],
+  "adapter_sha256": "accdeda9fdc856bc15f00ed08fb04bae087085dbb839be57b7f726f6c6b5b63f",
+  "audit": {
+    "primary_entries": 106,
+    "unique_pegs": 106,
+    "positive_scores": 45,
+    "explicit_zero_scores": 61,
+    "blank_scores": 0,
+    "positive_displayed_fish_slots": 86,
+    "component_sum_matches_score": 104,
+    "roster_separator_person_counts": {
+      "2": 11,
+      "3": 95
+    },
+    "ambiguous_unit_slots": 2,
+    "nonempty_displayed_slots": 88
+  },
+  "primary_page": "https://www.worldcarpclassic.com/media-center-home/media-results-wcc-home/wcc-live-leaderboard-2024/",
+  "source_unit": "One ranked party entry; notindividualangler/day/fish. 106listedentries NOT106verifiedcompletedfishingtrips.",
+  "secondary_table_audit": {
+    "section_leader_rows": 8,
+    "section_leaders_match_primary_pegs": 8,
+    "team_event_group_headers": 16,
+    "team_event_entry_rows": 32,
+    "independent_sessions_added": 0
+  },
+  "rules_scope": "Cached CURRENT rulesF02 namesCyprinuscarpio and8kg; no2024textinrulesbodyverified. Cannotbind2024taxon/cutoff/completion/catch-and-release. Historical2004grasscarppermission notedbyparent also warns against timelessspeciesassumption.",
+  "score_scope": "Three displayedfishmassslots whose sum matches score; primary2024page notcompletecatchfile. Exact2024best3rule/cutoff proof absent; no fullcatchmass/count fromtheseweights.",
+  "zero_scope": "61printedscorezeros. No sourcefish-countzero, no explicitallcatchzero, no fishingduration/completion proven. DNF/DNSstatusnotpresent is notproofparticipation.",
+  "calendar": "Onlycompetitionyear2024 explicit inpageheading; exactfishingdates/hoursnotin cachedprimarytables. Filename/postdate/currentrulesnotactualcalendarproof.",
+  "country": "Sourceentrycountryaffiliation retained; nevermappedto venuecountry orindividualnationality.",
+  "convenience_sample": "Outcome-aware sourcepilot; not heldout or blind preselectedvalidation.",
+  "rights": "Publicpageaccessonly; reusepermissionnotestablished. Privatefacts-onlyquarantine, no names/contact/fullprose/media exported.",
+  "product_export": false,
+  "training_export": false,
+  "strict_quota": 0,
+  "new_http": 0,
+  "next_action": "Need published2024eventrules/actualduration/finalcompletionandqualifiedfishledger beforeoutcomeCPUE. Currentrosterscoretableusefulonlycensoredcompetitionresponse, notnaturalbiteorindividualtrips.",
+  "weight_typo_review": "Two sourcecells13.2gs/9.5gs have unknownunit. Rawweightslots retained; not silentlycorrectedtokgs.104rowsnumericcomponentssumtoscore;2cannotunitvalidate."
+}

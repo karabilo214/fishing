@@ -1,0 +1,38 @@
+{
+  "format": "fishtactix.ukcp-party-admissibility-audit/v1",
+  "reviewed_pair_event_records": 62,
+  "source_positive_fished_party_event_candidates": 49,
+  "proposed_sourceconditional_mixed_party_session_candidates": 49,
+  "proposed_positive_threshold_unconflicted_mask": 48,
+  "positive_complete_published_roster_party_candidates": 35,
+  "positive_only_selected_party_candidates_retained": 14,
+  "direct_event48h_positive_party_candidates": 11,
+  "nominal_general48h_positive_party_candidates": 38,
+  "zero_score_entries_attendance_unknown_not_natural_zeros": 13,
+  "source_positive_threshold_conflicts_retained": 1,
+  "event_clusters_not_independent_sessions": 5,
+  "reported_pair_actor_hashes_not_person_count": 44,
+  "candidate_party_event_clusters": 49,
+  "event_actor_graph_components_for_conservative_splitting": 1,
+  "all_kind_or_rodtime_blanket_rejections": 0,
+  "quota_added": 0,
+  "factory_rate_ready_or_mainmerge_changed": false,
+  "scope": "Admissibility proposal, not quota activation. Positive-only reporting limits probability calibration, not evidence that a published positive party event occurred.",
+  "primary_protocol_verified": {
+    "source": "UK Carp Promotions pinned rules",
+    "locators": {
+      "nominal_qualifier_format": "rule4",
+      "event_weight_numerator": "rule27",
+      "species_and_minimum_weight": "rule29",
+      "finish_signal": "rule42",
+      "already_hooked_landing_grace_not_extra_exposure": "rule43"
+    }
+  },
+  "review_sha256": "ef3c1b80b7b93e5cae660679e3f839118277f7a29697416e19c63400f9d6c4f4",
+  "source_decisions_sha256": "8815c49b0e19277706e93e791b437326322b145b76cc9dc286f16957451f6c39",
+  "module_sha256": "b2eda02474f696e45c6ed38eda85eb7bb2eaf55486d7ec41b9bff0aa0cb3f481",
+  "locator_erratum_sha256": "3e780896a4a7838e88dff6b0b40d3140b21d4f22bcffed4d1260182e88be2675",
+  "network_forbidden_pure_replay_passed": true,
+  "frozen_factory_export_unchanged_sha256": "0009ca2ae1de4e4cbc1f34f0b6435e433d714072490ac063e63d4c29974fefef",
+  "proposed_masks_not_applied_to_factory_or_core": true
+}

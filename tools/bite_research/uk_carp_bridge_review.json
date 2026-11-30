@@ -1,0 +1,29 @@
+{
+  "format": "fishtactix.ukcp-factory-bridge-review/v1",
+  "canonical_pins": [
+    {
+      "path": "tools/bite_research/uk_carp_cohort.py",
+      "sha256": "6d68aeac56a2ff6c827370be9659165eb1f0128112654c94ad54fbff3f96ccbb"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_cohort_review.json",
+      "sha256": "39a2b0c1e05d1ae7b26e2543336e73cd4326e51ffc5fb115722eb28e89e0de3b"
+    }
+  ],
+  "expected_source_units": 212,
+  "expected_event_clusters": 13,
+  "factory_contract": "load_batch(data_root, root, factory) -> rows,audit,inventory. One source outcome remains one row. No corpus/mainmerge modifications.",
+  "kinds": {
+    "single_angler_event": "angling_session",
+    "pair_event": "competition_team",
+    "ambiguous_source_actor_event": "competition_entry"
+  },
+  "exposure": "E=1source_reported_individual_event orsource_reported_pair_event. Ambiguousactor has no individual/pair effortassigned. Declared/nominal48h context stays separate from exposure; neveractualseconds/rodhours.",
+  "outcomes": "Eligiblecompetitionweightscore only; exactlb/oz conversion retained; count/retained/released remainNone. Zeroeligible weight notno bites/allfish. Positive-only partialpublication remainsflagged, no omittedzeros.",
+  "group_override": "mixed_feeders only when canonicalreviewedCyprinuscarpio typicalprofile and pinnedUKCPrule29 closedvariety scope agree. Historicalruleversion andthresholdconflicts remainflags, notcorrected facts.",
+  "country": "GB only from source-bound SportsEvent.location.address.addressCountry withmatchingURL/dateinterval andnonemptyvenuename. Company/footeraddress orUKoperator/domain cannot establish fishingcountry. Noanglercoordinates oraddressdetails exported.",
+  "local_date": "None for these multidayevent observations; full sourcecalendarstart/end dates preservedincontext, neverturnedintoseparatedays.",
+  "rate_ready": false,
+  "quota_added": 0,
+  "integration": "Root will review sourceconditionalqualification/quotas before any mainmerge or readiness change."
+}

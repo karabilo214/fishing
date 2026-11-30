@@ -1,0 +1,195 @@
+{
+  "format": "fishtactix.ukcp-positive-weight-event-qualification-review/v1",
+  "root_decision_on": "2026-11-30",
+  "root_decision": "Accept source-bound positive unambiguous completed single and pair events as sourceconditional eligible-weight/E1 fished sessions. Positive-only publication remains selection-aware. Zero scores with unknown attendance and ambiguous actor rows remain not ready. Preserve threshold-conflicting positive source scores in a broad mask, with a separate unconflicted mask.",
+  "protocol_enum": "ukcp_positive_eligible_weight_per_source_reported_completed_event_v1",
+  "rate_ready_definition": "Only eligible-weight per one source-reported completed event format. Not fish/hour, actual48h, rodhours, natural zero-catch/bite or unconditional trip probability.",
+  "frozen_source_pins": [
+    {
+      "path": "tools/bite_research/uk_carp_bridge.py",
+      "sha256": "b918e94c44f1fa037c4705df3600adedb7e830ae698aaa0fe9db5141e27af3d0"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_bridge_review.json",
+      "sha256": "9bb4ae282c07ea402c8de1099b8eda256236b7b69b296359d7fbbf2bca831a92"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_pair_admissibility.py",
+      "sha256": "b2eda02474f696e45c6ed38eda85eb7bb2eaf55486d7ec41b9bff0aa0cb3f481"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_pair_admissibility_review.json",
+      "sha256": "ef3c1b80b7b93e5cae660679e3f839118277f7a29697416e19c63400f9d6c4f4"
+    },
+    {
+      "path": "tools/bite_research/uk_carp_rule_locator_erratum.json",
+      "sha256": "3e780896a4a7838e88dff6b0b40d3140b21d4f22bcffed4d1260182e88be2675"
+    }
+  ],
+  "approved_completed_event_bindings": [
+    {
+      "event_cluster_hash": "a99dcdcd27de624d4135baa7e2b91ac696509d5680d961d1ff516d38aa3bc820",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/dartford-lakes-brooklands-championships-final-2026",
+      "source_asset_sha256": "333b72f26b9ea86dd2e57638d76a8810d7d1ef2884713fdf1be5a5ea89201e88",
+      "source_calendar_dates": [
+        "2026-09-18",
+        "2026-09-20"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "8c0a30fe9b549150f203f4d4fb80259961c09bd8babf0eb262512ac8516c79bf",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/berners-hall-uk-carp-championships-qualifier-a",
+      "source_asset_sha256": "6e55a031c929cf938544f5a7b590d5c3af10e5b3e50be8cde1d2045a756c6c1e",
+      "source_calendar_dates": [
+        "2026-04-17",
+        "2026-04-19"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "a7eb08932a5c6740ead82298d9414916a4bc7e3a44bbd5abee26dc77b80a1752",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2-uk-carp-championships-qualifier-b",
+      "source_asset_sha256": "71c9ddf8b5a0da37f5c58214a1c73595ea620d7b5b1746d0f25ab549c0966c92",
+      "source_calendar_dates": [
+        "2026-05-01",
+        "2026-05-03"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "f071be9447d45de4f3c9a5a14f4339dbccb442bdd5475d1af0c5f63c250fdad4",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/dartford-lakes-brooklands-baldwins-qualifier-b",
+      "source_asset_sha256": "8b4eb21f59d799a94a7ef7b18c26c379cea650fa21b17a8f5dae298fa84ec289",
+      "source_calendar_dates": [
+        "2026-06-12",
+        "2026-06-14"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "c96f43923b177de3a49559fccdb971b1114aa442749aa145ec311f8da87a71af",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/barston-uk-carp-championships-qualifier-b",
+      "source_asset_sha256": "8663433dd22320aff76fb34c08fce7768b37b26c7473d4e41453647eb155d6c8",
+      "source_calendar_dates": [
+        "2026-06-26",
+        "2026-06-28"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "1c0a25fe9006f4853e1bf5ec1e7284ae642f95b2fb20d5b081dcd0f03a429f22",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/willow-park-singles-qualifier-2026",
+      "source_asset_sha256": "547c760d11ab27e989dabe6ae2b264c68b17d4d31d53f4370ed0d7ff6763a903",
+      "source_calendar_dates": [
+        "2026-09-25",
+        "2026-09-27"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "06fcf72ba52fa9bfe4fd192b0cf54072ed1a764d0a950ec6bd4b9d2fdcc10846",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026-final",
+      "source_asset_sha256": "f0b5115a2fd3ac79c8cdfb7222476ce2b24cb9a63f353abe08b559c44bbbdbc7",
+      "source_calendar_dates": [
+        "2026-11-13",
+        "2026-11-15"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "955e51ae107661986540599eb78fc88b61a0244d8ab02fdbe51fc25ca62654ac",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---singles-2026",
+      "source_asset_sha256": "5d60b358d798c0439da4d361ee76689463a9d3b409de3b18a21f165d28294123",
+      "source_calendar_dates": [
+        "2026-10-23",
+        "2026-10-25"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "7f29160ef02dc469290c951c5005adb245294823a6f6804732d8e7067832b44b",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---singles-2026",
+      "source_asset_sha256": "2912fd2f970037aabcba10eaf48c9167608d9a4a073c711073ae7c784c186083",
+      "source_calendar_dates": [
+        "2026-10-16",
+        "2026-10-18"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "b0b663d8fe849c140a5199579e99ae03703210c9401a59f524635d598ad48996",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/billys---norton-disney---singles-2026",
+      "source_asset_sha256": "250fa0713e8d41699d4bc54c940d3fcc13511ac6fadd3ff81b9c3a5926d0a62d",
+      "source_calendar_dates": [
+        "2026-10-02",
+        "2026-10-04"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "62857ab6549399a037a32894dd3decfcfafc8695f8688570815b04ac517a1097",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/turners-lake---norton-disney---uk-carp-singles-final",
+      "source_asset_sha256": "4e0056e1c7044677c01bf705c8447f6e1041e128f60d62b086fd78c5b6518177",
+      "source_calendar_dates": [
+        "2025-09-26",
+        "2025-09-28"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "43458ce05665e886a0f835d29fae2b7857f6fb7e966e4f3cbc55fcee81f4e3f5",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-2---linear-fisheries---uk-carp-singles-qualifier",
+      "source_asset_sha256": "d4896f36e408ca77c5bad60028cfab3fc61dc4f9c6ee078942341e9ed7760d0f",
+      "source_calendar_dates": [
+        "2025-07-25",
+        "2025-07-27"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    },
+    {
+      "event_cluster_hash": "db9ce9a7be60daeadc2746563ced2a065f23162215e888bb066140bb1f78966b",
+      "source_url": "https://www.ukcarppromotions.co.uk/lakes/brasenose-1---linear-fisheries---uk-carp-singles-qualifier",
+      "source_asset_sha256": "910960a33a00b7e84fbc9024df452ad8a64da983e5e9b056117eb9684135bb19",
+      "source_calendar_dates": [
+        "2025-08-15",
+        "2025-08-17"
+      ],
+      "closure_basis": "dated_completed_history_card_and_source_ranked_event_weight_results"
+    }
+  ],
+  "expected_records": 212,
+  "expected_weight_event_ready_rows": 133,
+  "expected_ready_pairs": 49,
+  "expected_ready_singles": 84,
+  "expected_unconflicted_threshold_mask": 131,
+  "expected_zero_scores_unknown_attendance_not_ready": 79,
+  "qualification_requirements": [
+    "positive exact source lb/oz weight",
+    "unambiguous single or pair grain with matching source kind",
+    "E=1 and source_reported_individual_event or source_reported_pair_event",
+    "source outcome URL/SHA/rank binding",
+    "approved completed event binding matched by event/hash/URL/date interval",
+    "reviewed UKCP common-carp target scope and typical mixed profile"
+  ],
+  "pair_context_contract": {
+    "verified_party_event_session": true,
+    "qualification_protocol": "ukcp_positive_eligible_weight_per_source_reported_completed_event_v1",
+    "effort": 1,
+    "effort_unit": "source_reported_pair_event",
+    "kind": "competition_team",
+    "party_session_cluster_hash": "SHA256 event plus typed reported actor; one party-event, not members/days/weighings"
+  },
+  "single_context_contract": {
+    "verified_individual_event_session": true,
+    "effort": 1,
+    "effort_unit": "source_reported_individual_event",
+    "kind": "angling_session",
+    "individual_event_session_cluster_hash": "SHA256 event plus typed reported actor"
+  },
+  "root_counting_helper_gate": "Only explicitly certified protocol/grain records are candidates for counting. Root integrates the wrapper and extends the helper; this sidecar does not modify mainmerge or quotas.",
+  "zero_and_ambiguity": "Retain all212records/types and all source weights. No omitted-zero creation from capacity. Ambiguous rows stay competition_entry and do not become individual or paired sessions.",
+  "split_constraints": "Event, typed reported actor and conservative event-actor component IDs retained. Pair/singles cross-grain membership is unknown, not ecological independence.",
+  "frozen_bridge_and_admissibility_unchanged": true,
+  "mainmerge_modified": false
+}

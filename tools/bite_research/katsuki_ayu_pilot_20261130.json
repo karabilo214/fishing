@@ -1,0 +1,111 @@
+{
+  "format_version": 1,
+  "assets": [
+    {
+      "path": "robots.txt",
+      "url": "https://www.ps-katsuki.co.jp/robots.txt",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 404,
+      "location": null
+    },
+    {
+      "path": "annual2006.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2006.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "194861",
+      "bytes": 194861,
+      "sha256": "dc365f5c36e2aeafeb8fd866ff0ec03b3a524f91563ef7e9b9584b1d522b7219"
+    },
+    {
+      "path": "ayu-top.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/top.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "145873",
+      "bytes": 145873,
+      "sha256": "24731ff67b930279fe60da8d92e4ed9dca3594dff9e92e4007a5292ec87a5f18"
+    },
+    {
+      "path": "home.html",
+      "url": "https://www.ps-katsuki.co.jp/index.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "27257",
+      "bytes": 27257,
+      "sha256": "9f9a099bfcf0bc04bf88a71ebc5e9fa4388c0d157b64e95c5877b4fb46b57c1d"
+    }
+  ],
+  "report_asset": {
+    "path": "annual2006.html",
+    "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2006.html",
+    "method": "GET",
+    "redirect_followed": false,
+    "status": 200,
+    "reported_content_length": "194861",
+    "bytes": 194861,
+    "sha256": "dc365f5c36e2aeafeb8fd866ff0ec03b3a524f91563ef7e9b9584b1d522b7219"
+  },
+  "actual_user_agent": "FishTactix public metadata research",
+  "get_attempts": 4,
+  "known_received_body_bytes": 367991,
+  "policy": {
+    "robots": "404missing; no retry. Actualprojectclientunchanged, >=1s betweenordinaryrequests.",
+    "fetched_primary_scope": "Publishedannual2006→literal../top.html→literal/index.html;4GETtotal. No explicitautomation/commercial-use restriction found on these cached pages; homepagecopyright noted. No licence/permission inferred.",
+    "product_export": false,
+    "training_export": false,
+    "rights": "Privatefacts-onlyquarantine, reuseunestablished. Noallannualcrawl."
+  },
+  "encoding": "Declaredx-sjis; decodeCP932strict. NoUnicodefallbackcorruption.",
+  "primary_year_proof": "Visible2006 名張川・周辺河川あゆ情報 heading, notfilename-only.",
+  "audit": {
+    "named_angler_reports": 145,
+    "condition_rows_with_nine_cells": 1,
+    "declared_exact_dates": 145,
+    "scalar_quantities": 144,
+    "explicit_scalar_zeros": 0,
+    "source_conditional_quantity_elapsed": 139,
+    "multiple_clock_windows": 1,
+    "stage_quantity_window_candidates": 1,
+    "unknown_elapsed": 6,
+    "private_actor_clusters": 112,
+    "source_rows_by_cellcount": {
+      "2": 1,
+      "9": 147,
+      "3": 2,
+      "1": 6
+    },
+    "quota": 0,
+    "repeated_actor_label_day_clusters": 0,
+    "same_actor_date_fact_signature_repeats": 0,
+    "date_range": [
+      "2006-06-11",
+      "2006-09-18"
+    ]
+  },
+  "source_contract": "DedicatedAyu annualtable, per-rownamedangler/date/river/time/catch/size andoptionalconditiontext. Namedanglerlabel supports sourcepersonalquantity/window; suffixlessstoreconditionrow excluded. No literalfirstperson demanded.",
+  "structure": {
+    "rowspan_count": 0,
+    "missing_dates_in_actor_reports": 0,
+    "two_3cell_rows": "Dated conditionbulletins, notnamedangleroutings.",
+    "six_1cell_rows": "Conditions/openingnotes, notindependenttrips.",
+    "two_stage_row": "One namedangler/date with2windows/20+8counts; retainedasonepartialreport, not2sessions or inventedwholecount."
+  },
+  "quantity_scope": "Personal source-reportedcatch, decoyinclusion/naturalcatchbasis unknown;0scalarzerosobserved, publicationselection unmeasured. Not allfishingtrips frame.",
+  "clock_scope": "139singlequantity+declaredsinglewindow/elapsed candidates;6unknownelapsedreports retained. One explicitapprox5h, notforcedsumofmultiplewindows.",
+  "privacy": "Rawsourcecontainsnames/address/precisepoints, allremainprivate. Parserignoresaddress/point/prose; privateHMACclusters requireprivate32bytekey, no row/HMAC output inpublicregistry. Aggregatecluster countislabelclustersnotverifiedpeople.",
+  "group_validation": "Repeatedactor/site/date groupingrequired; sourcefull-labelHMACcannotresolvealiasesorhomonyms. Noactorcount-as-independentmultiplier.",
+  "coverage_queue": [
+    {
+      "url": "http://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou1.html",
+      "origin": "LiteralpublishedAyutoplink, no GETinthisjob. Noinventedyearpaths."
+    }
+  ],
+  "next_proposal": "Boundedmetadataonlycurrentliteralindexandpolicy-links ifpublished, beforeotherannualbodycollection.146ninecellrows≠146trips,145actorreports/139sourceconditionalcandidates. Noquotaactivated.",
+  "quota": 0,
+  "adapter_sha256": "6a97d0dfbcfe80ce9d14e4571ba3999b792b1b5bfe27d015c76a3a34adb27c74"
+}

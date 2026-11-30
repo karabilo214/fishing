@@ -98,9 +98,9 @@
   "weights_changed": false,
   "quota_added": 0,
   "verified_sessions_created": 0,
-  "corpus_snapshot_sha256": "071b20570236e6f06b0a85a3417655dd32541ea5c899cc43b3d7507ce447b471",
-  "corpus_bytes": 1693409280,
-  "corpus_inventory_payload_sha256": "bc19edea8f16b0e980a35bbb2a833141468d27017e163513a708458a325fe17f",
+  "corpus_snapshot_sha256": "b1448676c0ba479dd54b80c1731969ebdccf054c8951564e659dbccb53bcee7a",
+  "corpus_bytes": 1707106304,
+  "corpus_inventory_payload_sha256": "e73a61834c7419fad6a9b9c5d98dae9ea80e7397fc946f4b92b05385adaf0ba0",
   "readonly_transaction": true,
   "snapshot_before_after_equal": true,
   "input_review_manifests": [

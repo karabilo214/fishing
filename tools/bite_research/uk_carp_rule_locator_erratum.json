@@ -1,0 +1,20 @@
+{
+  "format": "fishtactix.ukcp-rule-locator-erratum/v1",
+  "reviewed_on": "2026-11-30",
+  "superseded_review_path": "tools/bite_research/uk_carp_event_pilot_review.json",
+  "superseded_review_sha256": "ef53e0ac63d759114076a5df634bcb450495282f4a7c4172bd58e466d5020642",
+  "superseded_field": "ukcp_primary_rule_review.locators[2]",
+  "superseded_locator": "rule39 finishhorn; hookedfish10minlandinggrace",
+  "correct_source_url": "https://www.ukcarppromotions.co.uk/rules",
+  "correct_source_asset_path": "research-data/bcac-screen-20261130/ukcp-rules.html",
+  "correct_source_sha256": "d591846502d1901fda28942ec0c425ad91b67a4ed26231a53fa9f9e413af545e",
+  "correct_locators": {
+    "finish_horn": "rule42",
+    "already_hooked_fish_10minute_landing_grace": "rule43",
+    "event_weight_numerator": "rule27",
+    "nominal48h_qualifier_format": "rule4",
+    "species_minimum_weight": "rule29"
+  },
+  "meaning": "The old UKCP rule-number locator39 was wrong. The pinned source clauses42/43 support finish/landing-grace statements. This supersedes the locator only; no source body, scores, event identities, eligibility rule29, actual-clock claims or access/reuse permissions change. Landing grace is not automatically added to event exposure.",
+  "old_artifacts_remain_immutable": true
+}

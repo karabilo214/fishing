@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "purpose": "Separately authorised completion of published substantivepolicy; notresetofprior500KBledger.",
+  "assets": [
+    {
+      "path": "terms-basic.html",
+      "url": "https://www.ishiguro-gr.com/rule/basic/",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 174302,
+      "sha256": "e964c02d2d99179f82b518d808653a4651fb97222754f67f6cdaa26a0891bb76"
+    }
+  ],
+  "actual_user_agent": "FishTactix public metadata research",
+  "user_agent_unchanged": true,
+  "requests": 1,
+  "received_bytes": 174302,
+  "budget_bytes": 300000,
+  "parent_exhausted_ledger_sha256": "5e23cb1547a1810c8ad7e9aac64892ecd7b70783fe3734de9bf7619ac0122369",
+  "parent_exhausted_received_bytes": 500000,
+  "robots_interpretation": "NamedGPTBotbanisnotallautomationban; unchangedactualclientmatchedwildcard. Seeishiguro_policy_addendum_20261130.json.",
+  "primary_terms_url": "https://www.ishiguro-gr.com/rule/basic/",
+  "locator": "第7条(サービス利用にあたっての順守事項)",
+  "factual_restrictions": [
+    "Services commercial use prohibited exceptwhencompanyhaspreviouslyapproved.",
+    "Unauthorized copying/reproduction/translation/transfer of websitecontent restricted, alongside othercontentreuse restrictions.",
+    "Unauthorized collection/storage ofothercustomerspersonal/history/characteristicinformation prohibited."
+  ],
+  "automation_scope": "No literal robot/scraping/allautomaticcollection clause found in fullcachedbasicterms. Do not conflate commercial/reproductionrestrictionswithnamedrobotsrule.",
+  "decision": "Do notexpandcollectionforFishTactixcommercialprojectwithoutsourcepermission/clearscope. Boundedpilot remainsresearchquarantine, notproduct/trainingdata.",
+  "single_pilot_status": "One staffpersonalAyu sourceconditional41/5h remains documentedscientificcandidate, notactivated/reused commercially. Nonewfishpagesdownloaded.",
+  "product_export": false,
+  "training_export": false,
+  "strict_quota": 0,
+  "next_action": "Preferalternatepermissiblesource. Permissiondiscussionwouldrequireuserinstruction; noexternalcontacts sent."
+}

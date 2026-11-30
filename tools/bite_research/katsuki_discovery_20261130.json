@@ -1,0 +1,353 @@
+{
+  "format_version": 1,
+  "parent_pilot_registry_sha256": "0db10778829dbdb04861ff692eb71ed455fbfe0b7caa9c4a9a447c098293103a",
+  "job_assets": [
+    {
+      "path": "published-current.html",
+      "url": "http://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou1.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 301,
+      "location": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou1.html"
+    },
+    {
+      "path": "published-current-https.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou1.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "597",
+      "bytes": 597,
+      "sha256": "36926c43cc28c848bf792ffa2f4de4ea8fbd574c905c8a4f3a80b7cb05ddd840"
+    },
+    {
+      "path": "published-frame-menu.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou4.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "8674",
+      "bytes": 8674,
+      "sha256": "4fe3dd52a193e849864e8e030a0ba45c55f66150535de21afb7a0b46b60a0b93"
+    },
+    {
+      "path": "annual2025-published.html",
+      "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2025.html",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "64428",
+      "bytes": 64428,
+      "sha256": "267cb6102a29aca74bcf9130040db2bb708444d26f2df4d87832f6501c9da8f6"
+    }
+  ],
+  "get_attempts": 4,
+  "received_html_bytes": 73699,
+  "cached_href_audit": {
+    "verified_pages": [
+      "annual2006.html",
+      "ayu-top.html",
+      "home.html"
+    ],
+    "literal_current_link": "http://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou1.html",
+    "published_annual_links_found": 0,
+    "robots_sitemap": "Initialrobots404; no sitemap disclosed.",
+    "warning": "Do not guessmissingyearURLpatterns fromannual2006filename."
+  },
+  "redirect_decision": {
+    "status": 301,
+    "location": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou1.html",
+    "followed": false,
+    "next_get_requires_parent_explicit_decision": false,
+    "parent_explicit_standalone_https_get_approved": true,
+    "automatic_followed": false
+  },
+  "canonical_bridge_proposal": {
+    "input": "Verifiedannual2006 primaryHTML+existingprivateactorHMACkey; frozenparser unchanged.",
+    "records": 145,
+    "one_actor_report_one_unit": true,
+    "kind": "angling_session",
+    "rate_ready_protocol": "source_reported_named_angler_quantity_per_declared_window_or_elapsed",
+    "expected_scalar_quantity_elapsed": 139,
+    "missing_or_multiple_elapsed_preserved_reports": 6,
+    "stage_vectors": "One two-window20+8report remainsonepartialunit; nofullscalarorindependentstage-sessionclaims.",
+    "effort_unit": "source_reported_elapsed_seconds",
+    "quantity_endpoint": "source_reported; naturalcatch/decoyexclusion notguaranteed",
+    "primary_biology_pin": {
+      "path": "japan-target-applicability-20261130/mie-ayu.html",
+      "bytes": 20912,
+      "sha256": "8ce0fe85256022b7c71acac385b7fa5f68afdd3cdb3d4f3190cc537605110c6c",
+      "url": "https://www.pref.mie.lg.jp/suigi/hp/16181017494.htm"
+    },
+    "habitat_mask": "SourceAyuannualtable+explicitriverfield -> typicalanglingriverphaseherb only; nojuvenileage/individualdiet/exclusivefeeding claim. Noactualoverrideuntilbridgeapproved.",
+    "author_cluster": "Reuse sameprivateHMACkey; HMACrowsremainprivate, aggregate112labelclustersnotverifiedpeople; groupedvalidation/sourcealiasunknown.",
+    "privacy": "No homeaddress, individualname, preciseplacecolumn, unrestrictedproseorphoto inbridge/publicartifacts. Publicaggregatesonly.",
+    "country": null,
+    "coordinates": null,
+    "source_splitting": "Onecohort/annualtable, no copiedsummaryornote/actor/countmultiplication.",
+    "inventory": "Annualrawdataasset plusseparatelypinnedpolicy/sourcecontext/Miebiology assets; noextraHTTP.",
+    "rights": "Unestablishedcopyrightprivatequarantine, product/trainingfalse/noautomaticstrictquota."
+  },
+  "product_export": false,
+  "training_export": false,
+  "quota": 0,
+  "published_queue": {
+    "origin_asset_sha256": "4fe3dd52a193e849864e8e030a0ba45c55f66150535de21afb7a0b46b60a0b93",
+    "source_frame_url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou4.html",
+    "literal_links_count": 58,
+    "unique_page_urls": 55,
+    "duplicate_link_occurrences": 3,
+    "urls": [
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2026.html",
+        "source_anchor_label": "2026 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2026_1.html",
+        "source_anchor_label": "2026 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2026_2.html",
+        "source_anchor_label": "2026 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2025.html",
+        "source_anchor_label": "2025 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2025_1.html",
+        "source_anchor_label": "2025 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2025_2.html",
+        "source_anchor_label": "2025 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2024.html",
+        "source_anchor_label": "2024 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2024_1.html",
+        "source_anchor_label": "2024 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2024_2.html",
+        "source_anchor_label": "2024 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2023.html",
+        "source_anchor_label": "2023 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2023_1.html",
+        "source_anchor_label": "2023 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2023_2.html",
+        "source_anchor_label": "2023 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2022.html",
+        "source_anchor_label": "2022 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2022_1.html",
+        "source_anchor_label": "2022 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2022_2.html",
+        "source_anchor_label": "2022 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2021.html",
+        "source_anchor_label": "2021 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2021_1.html",
+        "source_anchor_label": "2021 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2021_2.html",
+        "source_anchor_label": "2021 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2020.html",
+        "source_anchor_label": "2020 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2020_1.html",
+        "source_anchor_label": "2020 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2020_2.html",
+        "source_anchor_label": "2020 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2019.html",
+        "source_anchor_label": "2019 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2019_1.html",
+        "source_anchor_label": "2019 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2019_2.html",
+        "source_anchor_label": "2019 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2018_2.html",
+        "source_anchor_label": ""
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2018.html",
+        "source_anchor_label": "2018 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2018_1.html",
+        "source_anchor_label": "2018 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2017.html",
+        "source_anchor_label": "2017 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2017_1.html",
+        "source_anchor_label": "2017 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2017_2.html",
+        "source_anchor_label": "2017 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2016.html",
+        "source_anchor_label": "2016 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2016_1.html",
+        "source_anchor_label": "2016 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2016_2.html",
+        "source_anchor_label": "2016 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2015.html",
+        "source_anchor_label": "2015 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2015_1.html",
+        "source_anchor_label": "2015 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2015_2.html",
+        "source_anchor_label": "2015 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2014.html",
+        "source_anchor_label": "2014 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2014_1.html",
+        "source_anchor_label": "2014 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2014_2.html",
+        "source_anchor_label": "2014 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2013.html",
+        "source_anchor_label": "2013 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2013_1.html",
+        "source_anchor_label": "2013 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2013_2.html",
+        "source_anchor_label": "2013 その他周辺釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2012.html",
+        "source_anchor_label": "2012 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2012_1.html",
+        "source_anchor_label": "2012 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2012_2.html",
+        "source_anchor_label": "2012 曽爾川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2011_2.html",
+        "source_anchor_label": "2011 長瀬太郎生川長瀬支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2011_3.html",
+        "source_anchor_label": "2011 長瀬太郎生川太郎生支部鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2011.html",
+        "source_anchor_label": "2011 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2010.html",
+        "source_anchor_label": "2010 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2009.html",
+        "source_anchor_label": "2009 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2008.html",
+        "source_anchor_label": "2008 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2007.html",
+        "source_anchor_label": "2007 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2006.html",
+        "source_anchor_label": "2006 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou2005.html",
+        "source_anchor_label": "2005 名張川鮎釣りファイル"
+      },
+      {
+        "url": "https://www.ps-katsuki.co.jp/01ayu/jyouhou/jyouhou.html",
+        "source_anchor_label": "2004 名張川鮎釣りファイル"
+      }
+    ],
+    "scope": "Suffixesaremostlyriver-area categories, NOTassumedseason/datepartitions. Legacyjyouhou.html hasnovisibleyearproofyet; do notassign2004frompattern.",
+    "not_session_count": true
+  },
+  "one_additional_schema": {
+    "html_rows": 110,
+    "row_cell_count_histogram": {
+      "1": 6,
+      "2": 97,
+      "9": 6,
+      "3": 1
+    },
+    "nine_column_data_rows": 5,
+    "nine_column_named_actor_rows": 3,
+    "scalar_exact_quantity_rows": 2,
+    "approx_quantity_rows": 1,
+    "missing_or_unconfirmed_time_rows": 2,
+    "visible_2025_heading": true,
+    "rowspan_count": 0,
+    "validated_new_sessions": 0,
+    "blank_nine_column_form_rows": 2,
+    "named_date_quantity_rows": 3,
+    "full_body_row_grain_status": "Notall97two-cellrowsclassified; no fabricateddaily/sessioncounts."
+  },
+  "new_schema_caution": "2025 Nabariannual structurally differs from2006: mostly2cellarticle/conditionrows plus5structured9cellrows; source39etc notparsedintoindependenttrips. Approxcounts/timeunknown retainedcandidates; frozen2006parsermustnotblindlyapply. NoPIIexport.",
+  "bounded_next_plan": {
+    "limit_new_html": 3,
+    "wire_bytes": 800000,
+    "source_pages": "Selectthree literal already-publishedyear-only primarypages representingolder/middle/newer(2005,2010,2019), beforecatches; cached2006/2025notredownloaded. Eachmax300KB, no guessedlinks.",
+    "purpose": "Validatecohortgrain, policy/schema and actualvolume acrosshistoricalrange; no fullqueuecrawlbeforethis.",
+    "not_autorun": true
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": "pinfish-spadefish-primary-verdict/v1",
+  "reviewed_on": "2026-11-30",
+  "status": "primary_source_typical_profile_review; no global activation",
+  "counts_source_sha256": "17a24eaca617c134b17b99ad910033e38014271c6ae983654a1b2e9856db8852",
+  "assets": [
+    {
+      "path": "research-data/pinfish-spadefish-primary-20261130/stoner_1.pdf",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/stoner_1.pdf",
+      "bytes": 1167504,
+      "sha256": "743982caa6a34ad2a919e9091bf39439abed2569df30224ba0c2ebdb973580b1",
+      "status": 200
+    },
+    {
+      "path": "research-data/pinfish-spadefish-primary-20261130/hayse.pdf",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/hayse.pdf",
+      "bytes": 1021984,
+      "sha256": "fc22db50bb41fbaa436e0a41baef490883c65e4d1e170a7dfb86de2bfb1ca88c",
+      "status": 200
+    }
+  ],
+  "new_primary_body_bytes": 2189488,
+  "bibliographic_reuse": "Factual review and limited numeric findings; full papers remain ignored local evidence, no redistribution licence inferred.",
+  "verdicts": [
+    {
+      "exact_source_code": "8835430201",
+      "exact_source_label": "PINFISH",
+      "scientific_name": "Lagodon rhomboides",
+      "recommended_typical_group": "mixed_feeders",
+      "profile_status": "reviewed_typical_profile_candidate",
+      "basis": "Positive regional, seasonal and size-dependent generalist feeding evidence supports a broad mixed profile; no requirement for exclusive diet, confirmed adulthood or individual stomach observations.",
+      "primary": {
+        "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/stoner_1.pdf",
+        "citation": "Stoner1980, Fishery Bulletin78(2):337–352",
+        "locators": [
+          "p341Table2; adult-sized>80mmSL station contrast",
+          "pp346–347Discussion/Table7; CrystalRiver contrast"
+        ],
+        "diet_metric": "percent stomach-content dry weight, not frequency or assimilated energy",
+        "plant_percent_by_station_over80mmSL": [
+          6.0,
+          63.3,
+          84.3,
+          91.7
+        ],
+        "low_vegetation_station_bivalve_percent": 81.3,
+        "scope": "ApalacheeBayFlorida; table values vary sharply among sites. Paper also documents contrasting CrystalRiver adult-sized carnivory.",
+        "meaning": "Material plant and animal pathways vary with vegetation, season and size; a universal adult-herbivore assignment is narrower than demonstrated ecology."
+      },
+      "official_corroboration": {
+        "url": "https://tpwd.texas.gov/huntwild/wild/species/index.phtml?o=pinfish",
+        "access": "Primary official page read through web; no local body download",
+        "locator": "LifeHistory",
+        "summary": "Adults consume invertebrate and other animal foods plus plant material; Gulf/Atlantic coastal context."
+      },
+      "limits": [
+        "Herbivory can dominate vegetated larger-fish strata; retain habitat/size/season effects, do not assert every fish eats both pathways.",
+        "Unknown size is not a biological veto and does not establish juvenile or adult diet.",
+        "Marine/brackish target frame; no freshwater transfer or exact dietary percentage assigned to each angler."
+      ],
+      "frequency_six_years": {
+        "raw_target_interviews": 238,
+        "strict_ready_observed_interviews": 204,
+        "strict_ready_observed_party_clusters": 189
+      }
+    },
+    {
+      "exact_source_code": "8835520101",
+      "exact_source_label": "ATLANTIC SPADEFISH",
+      "scientific_name": "Chaetodipterus faber",
+      "recommended_typical_group": "benthic_invertebrate_feeders",
+      "profile_status": "reviewed_typical_profile_candidate; negative_control_for_herb_mixed_gap",
+      "basis": "Typical US natural diet is predominantly attached/benthic animals; occasional algae does not force a mixed/herbivore classification.",
+      "primary": {
+        "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/fish-bull/hayse.pdf",
+        "citation": "Hayse1990, Fishery Bulletin88(1):67–83",
+        "locators": [
+          "p81Appendix totalAlgae and attached animals",
+          "p71Table1 hookline using jellyfishbait"
+        ],
+        "study_region": "SouthCarolina1985–1987",
+        "nets_and_spears_nonempty_stomachs": 155,
+        "natural_algae_frequency_percent": 12.9,
+        "natural_algae_volume_percent": 2.33,
+        "natural_hydroid_volume_percent": 26.53,
+        "natural_anthozoan_volume_percent": 18.35,
+        "natural_polychaete_volume_percent": 24.14,
+        "natural_sponge_volume_percent": 13.25,
+        "hookline_jellyfish_bait_sample_stomachs": 27,
+        "hookline_jellyfish_volume_percent": 98.66,
+        "meaning": "Jellyfish-heavy baited stomachs are a method-conditioned diet observation, not proof that natural target population is plankton-specialist. Natural prey emphasize attached invertebrates."
+      },
+      "limits": [
+        "Regional/size variation retained; this verdict concerns the US target frame, not every Brazilian juvenile or global habitat.",
+        "Nonexclusive typical diet; no per-fish gut/age proof required.",
+        "Jellyfish occurrence, volume, bait consumption and natural foraging are different quantities."
+      ],
+      "frequency_six_years": {
+        "raw_target_interviews": 754,
+        "strict_ready_observed_interviews": 395,
+        "strict_ready_observed_party_clusters": 221
+      }
+    }
+  ],
+  "visual_QA": [
+    "HaysePDFpage15(print81) appendix confirms algae12.90F/2.33V, hydroids26.53V etc.",
+    "StonerPDFpage5(print341) Table2 confirms80mmSL station plant percentages and dryweight unit."
+  ],
+  "global_profiles_changed": false,
+  "target_mappings_changed": false,
+  "quota_claimed": 0
+}

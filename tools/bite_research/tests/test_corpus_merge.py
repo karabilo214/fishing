@@ -93,6 +93,54 @@ class CorpusMergeTests(unittest.TestCase):
         self.assertEqual(record["outcomes"]["Micropterus nigricans"]["count"], 0)
         self.assertIn("design_discrepancy_unresolved", record["flags"])
 
+    def test_verified_positive_party_events_count_once_without_turning_scores_into_hours(self):
+        from tools.bite_research.uk_carp_weight_event_qualification import PROTOCOL
+
+        record = corpus.unit(
+            "uk_carp_promotions_pilot",
+            "entry",
+            "competition_team",
+            "Eurasia",
+            "venue",
+            target_group_override="mixed_feeders",
+            effort=1,
+            effort_unit="source_reported_pair_event",
+            rate_ready=True,
+            outcomes={"eligible_competition_weight": {"mass_kg": 4.5, "count": None}},
+            context={
+                "qualification_protocol": PROTOCOL,
+                "verified_party_event_session": True,
+                "party_session_cluster_hash": "one-event-one-party",
+                "weight_event_qualification": {
+                    "broad_sourceconditional_weight_event_mask": True,
+                    "source_positive_weight": True,
+                    "source_completed_event_supported": True,
+                    "numerator_denominator_aligned_E1": True,
+                    "reviewed_common_carp_scope_bound": True,
+                },
+            },
+        )
+        duplicate = dict(record, unit_key="same-party-repeated-source-entry")
+        invalid = dict(record, unit_key="unqualified", context={})
+        zero = dict(record, unit_key="unknown-attendance-zero", rate_ready=False)
+        rows = [record, duplicate, invalid, zero]
+        result = corpus.summarise(rows, {"profiles": []}, ["mixed_feeders"])["groups"][
+            "mixed_feeders"
+        ]
+        self.assertEqual(result["worldwide_quota_session_units"], 1)
+        self.assertEqual(
+            result["worldwide_quota_session_units_by_effort_unit"],
+            {"source_reported_pair_event": 1},
+        )
+        self.assertFalse(corpus.qualified_party_event(dict(record, effort=48)))
+        self.assertFalse(corpus.qualified_party_event(dict(record, effort_unit="hours")))
+        for mass in [0, -1, float("nan"), True]:
+            changed = dict(record, outcomes={"eligible_competition_weight": {"mass_kg": mass}})
+            self.assertFalse(corpus.qualified_party_event(changed))
+        self.assertEqual(record["kind"], "competition_team")
+        self.assertEqual(record["effort_unit"], "source_reported_pair_event")
+        self.assertIsNone(record["outcomes"]["eligible_competition_weight"]["count"])
+
     def test_capture_rows_and_daily_units_do_not_fill_session_quota(self):
         profile = {
             "profiles": [

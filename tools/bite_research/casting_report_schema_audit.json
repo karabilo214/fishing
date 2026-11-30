@@ -1,0 +1,104 @@
+{
+  "format": "fishtactix.casting-source-report-schema-sample-audit/v1",
+  "sample_reports": 12,
+  "single_source_quantity_declared_window_supported": 11,
+  "response_kinds": {
+    "source_reported_target_quantity": 7,
+    "source_reported_target_quantity_with_competition_tally_context": 1,
+    "source_reported_target_quantity_count_basis_unresolved": 1,
+    "source_reported_party_inclusive_tally_live_decoy_context": 1,
+    "source_reported_target_quantity_possible_foul_hooking_context": 1,
+    "multi_outing_report_quantity_components_window_unresolved": 1
+  },
+  "companion_statuses": {
+    "not_reported": 9,
+    "nonempty_declaration": 3
+  },
+  "source_assets_verified": 11,
+  "previous_gold_or_heldout_relabeled": false,
+  "accuracy_claim": false,
+  "quota_added": 0,
+  "metadata_coverage": {
+    "casting_source_reports": 8977,
+    "ayu_labelled_reports": 2323,
+    "ayu_labelled_with_positive_declared_window": 1606,
+    "ayu_exact_point_entries": 2018,
+    "ayu_range_entries_kept_separate": 291,
+    "ayu_exact_point_reports": 2011,
+    "ayu_range_reports": 291,
+    "explicit_juvenile_or_small_ayu_target_reports_not_forced_herbivore": 20,
+    "exact_adult_type_label_reports": 1883,
+    "river_word_exact_point_window_frame": 1184,
+    "single_ayu_table_entry_in_frame": 1182,
+    "multiple_ayu_table_entries_in_frame": 2,
+    "multiple_entry_diagnostics": [
+      {
+        "report_id": "2681730",
+        "components": [
+          {
+            "reported_range": null,
+            "reported_total": 9,
+            "source_count": "合計 9 匹",
+            "source_size": "18 - 22 cm",
+            "source_taxon": "アユ"
+          },
+          {
+            "reported_range": null,
+            "reported_total": 9,
+            "source_count": "合計 9 匹",
+            "source_size": "16 - 20 cm",
+            "source_taxon": "アユ"
+          }
+        ],
+        "quantity_summed_or_deduplicated": false
+      },
+      {
+        "report_id": "4835670",
+        "components": [
+          {
+            "reported_range": null,
+            "reported_total": 11,
+            "source_count": "合計 11 匹",
+            "source_size": "15 - 20 cm",
+            "source_taxon": "アユ"
+          },
+          {
+            "reported_range": null,
+            "reported_total": 5,
+            "source_count": "合計 5 匹",
+            "source_size": "12 - 20 cm",
+            "source_taxon": "アユ"
+          }
+        ],
+        "quantity_summed_or_deduplicated": false
+      }
+    ],
+    "habitat_and_biological_adult_not_inferred_from_metadata_word_alone": true,
+    "source_report_contract_not_personal_CPUE": true,
+    "quota_added": 0
+  },
+  "dependency_metadata_audit": {
+    "frame_reports": 1184,
+    "author_date_exact_place_groups": 1161,
+    "records_with_same_author_date_exact_place_peer": 6,
+    "exact_place_date_groups": 1150,
+    "records_with_same_place_date_peer": 65,
+    "source_field_conflict_report_count": 0,
+    "same_place_day_or_author_day_not_automatic_duplicate": true,
+    "ecological_independence_established": false,
+    "missing_grouping_fields": {
+      "author_hash": 20,
+      "local_date": 0,
+      "source_location": 0
+    }
+  },
+  "selection_sha256": "4b396fc2d28ee7d4b8e264e41d8c21d93021e8929ee0cccf23a148d97489fdab",
+  "review_sha256": "ac349f30087ef4ee7a996daa6ca70eaa6bdcd9670553a5dfdbbde6256f49dd2b",
+  "reviewed_private_records_sha256": "1d2688d9f3eef2b709bf30a2695bde83bb6ace65345615a29abd06b672188c02",
+  "previous_review_reports_excluded": 288,
+  "no_new_HTTP": true,
+  "no_frozen_extractor_changes": true,
+  "frozen_extractor_sha256": "c1a327375750b77bbac97b35357d9c5aaa6ba735f5b4e7ed9f7f69258dc65609",
+  "source_catalogue_sha256": "d36eb1e6317cabe3e66106711a1aaf8bdd28a6f25d5299107ec233c79c11ff39",
+  "network_forbidden_pure_replay_passed": true
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 1,
+  "source_id": "ishiguro_staff_reports",
+  "assets": [
+    {
+      "path": "robots.txt",
+      "url": "https://www.ishiguro-gr.com/robots.txt",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "2456",
+      "bytes": 2456,
+      "sha256": "3b0bbbf926fd908bb52c51e410f072e4e7e3a5030c5842b899c5230cb667e3d4"
+    }
+  ],
+  "source_candidates": [
+    "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=40512",
+    "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=35180"
+  ],
+  "decision": "HALT_AUTOMATED_COLLECTION_EXPLICIT_BOT_POLICY",
+  "primary_policy": {
+    "url": "https://www.ishiguro-gr.com/robots.txt",
+    "sha256": "3b0bbbf926fd908bb52c51e410f072e4e7e3a5030c5842b899c5230cb667e3d4",
+    "applicable_explicit_directive": "User-agent: GPTBot\nDisallow: /",
+    "other_bots": "Bytespider/SemrushBot/AhrefsBot also disallowed. General-useragentpermissions do not override explicitnamedbotban.",
+    "body_download_after_directive": false,
+    "permission_required_before_new_automated_source_collection": true
+  },
+  "requests": 1,
+  "new_received_bytes": 2456,
+  "source_report_html_obtained": 0,
+  "parsed_source_sessions": 0,
+  "quota": 0,
+  "schema_status": "Unverified actual HTML: sourceindexsearchsnippet suggests structured釣行日/釣行時間/釣魚/釣り方/釣果 fields, but searchsnippet is not obtained source row; party/target/decoy/fullquantity/window alignment not established.",
+  "privacy": "No names/contact/coordinates/prose exported.",
+  "source_priority": "PotentialAyu source but cannotproceed undercurrentexplicitbotrestriction; no alternateagent/endpoint/cachebypass.",
+  "product_export": false,
+  "training_export": false
+}

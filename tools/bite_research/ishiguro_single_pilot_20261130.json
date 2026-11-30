@@ -1,0 +1,79 @@
+{
+  "format_version": 1,
+  "report_asset": {
+    "path": "detail40512.html",
+    "url": "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=40512",
+    "method": "GET",
+    "redirect_followed": false,
+    "status": 200,
+    "reported_content_length": null,
+    "bytes": 201553,
+    "sha256": "9022aedcff38ab282685c527171cd19deb0cf13a35791180e52a6cc6f307bf51"
+  },
+  "job_ledger": [
+    {
+      "path": "robots.txt",
+      "url": "https://www.ishiguro-gr.com/robots.txt",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": "2456",
+      "bytes": 2456,
+      "sha256": "3b0bbbf926fd908bb52c51e410f072e4e7e3a5030c5842b899c5230cb667e3d4"
+    },
+    {
+      "path": "detail40512.html",
+      "url": "https://www.ishiguro-gr.com/enjoy/fishing/detail.php?id=40512",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 201553,
+      "sha256": "9022aedcff38ab282685c527171cd19deb0cf13a35791180e52a6cc6f307bf51"
+    },
+    {
+      "path": "terms.html",
+      "url": "https://www.ishiguro-gr.com/rule/",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 145269,
+      "sha256": "9ca220503947a1661967058b70877b4cd927f2b45d6f46a7762b27a6cec1828a"
+    },
+    {
+      "path": "terms-basic.html",
+      "url": "https://www.ishiguro-gr.com/rule/basic/",
+      "method": "GET",
+      "redirect_followed": false,
+      "status": 200,
+      "reported_content_length": null,
+      "bytes": 150722,
+      "budget_limit_hit": true
+    }
+  ],
+  "actual_user_agent": "FishTactix public metadata research",
+  "http_get_count": 4,
+  "wire_body_bytes": 500000,
+  "policy_addendum": "ishiguro_policy_addendum_20261130.json",
+  "policy_incomplete": true,
+  "terms_review": "Footer/rule/ obtained is index linkingliteral/rule/basic/. FourthGET basicreadreachedremaining150722Bcap withoutprobingbeyondbudget; incompletebodynotstored, fullsubstantiveconditionsunverified. No assertionrobotsallowimpliesreuselicence.",
+  "budget_stop": true,
+  "source_review": {
+    "one_primary_outing": true,
+    "date": "2024-08-15",
+    "source_table_window": "08:00–14:00",
+    "source_declared_fishing_seconds": 18000,
+    "quantity": 41,
+    "target_context": "Ownnarrative explicitAyuouting plus tomozuri, notcatch-onlyinference.",
+    "actor": "Principalstafffirstpersonreport, no group tallydeclared; sourceconditionalpersonaloutcome, decoyinclusionunknown.",
+    "time_alignment": "Title/bodyboth5h41; table6hwindowpreserved independently; lunch+laterstormcontextexplainsactivitywindow neednot equalelapsed.",
+    "typical_habitat_candidate": "ExplicitKuzuryuRiver, noage/coordsinvented. Mieprofilecouldapplyonlyafterseparatereview; nofeedingoverridehere.",
+    "coverage": "Publictableincludesdate/time/method/species/catch/size; relatedreporttables/footer excluded. BroaderAyuvolumeunknown, noallsourcecrawl."
+  },
+  "adapter_sha256": "bfa9fb2c524c067030146184d29c92b501d0c54748663ca001bf3714f2bdafeb",
+  "product_export": false,
+  "training_export": false,
+  "quota": 0,
+  "next_action": "Resolvecompletepublishedtermswithnewexplicitbudgetbeforeanyexpansion; noadditionalrequestunderexhaustedjob."
+}
