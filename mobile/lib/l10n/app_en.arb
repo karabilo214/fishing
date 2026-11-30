@@ -219,5 +219,24 @@
   "skyRain": "Rain",
   "skySleet": "Sleet",
   "skySnow": "Snow",
-  "skyThunder": "Thunderstorm"
+  "skyThunder": "Thunderstorm",
+  "mapNotForNavigation": "Not for navigation",
+  "mapTapHint": "Tap a lake to see its depths",
+  "mapUnnamedWaterbody": "Unnamed waterbody",
+  "mapNoWaterbody": "No known waterbody here",
+  "mapOffline": "No connection: waterbody details are not available right now",
+  "depthModeMeasured": "Measured depths",
+  "depthModeGeneral": "Overall depth only, no depth map",
+  "depthModeNone": "No measured depths",
+  "depthDeepest": "Deepest zone",
+  "depthMean": "Average depth",
+  "depthEstimate": "estimate",
+  "depthSources": "Sources: {sources}",
+  "@depthSources": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  }
 }

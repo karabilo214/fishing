@@ -122,6 +122,58 @@
                 }
             }
         },
+        "/map/basemaps": {
+            "get": {
+                "operationId": "basemap.index",
+                "summary": "Base map styles, best first; the app falls back down the list. Available without an account",
+                "tags": [
+                    "Basemap"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `BasemapResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/BasemapResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/bootstrap": {
             "get": {
                 "operationId": "bootstrap.bootstrap",
@@ -1569,6 +1621,58 @@
                     "deletion_scheduled_for"
                 ],
                 "title": "AccountResource"
+            },
+            "BasemapResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "style_url": {
+                        "type": "string",
+                        "description": "MapLibre style JSON URL."
+                    },
+                    "attribution": {
+                        "type": "string",
+                        "description": "Must stay visible on the map."
+                    },
+                    "offline": {
+                        "type": "object",
+                        "description": "Limits for offline downloads; null means the provider sets none.",
+                        "properties": {
+                            "max_tiles": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "max_bytes": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "max_parallel": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "max_tiles",
+                            "max_bytes",
+                            "max_parallel"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "style_url",
+                    "attribution",
+                    "offline"
+                ],
+                "title": "BasemapResource"
             },
             "ConfirmDeletionRequest": {
                 "type": "object",

@@ -12,6 +12,7 @@ import 'package:fishtactix/features/auth/presentation/reset_password_screen.dart
 import 'package:fishtactix/features/auth/presentation/verify_email_screen.dart';
 import 'package:fishtactix/features/auth/presentation/welcome_screen.dart';
 import 'package:fishtactix/features/home/presentation/home_screen.dart';
+import 'package:fishtactix/features/map/presentation/map_screen.dart';
 import 'package:fishtactix/features/profile/presentation/profile_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -131,13 +132,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _, shell) => MainShell(navigationShell: shell),
         branches: [
           _branch(AppRoutes.home, (_) => const HomeScreen()),
-          _branch(
-            AppRoutes.map,
-            (context) => SectionPlaceholder(
-              title: AppLocalizations.of(context).navMap,
-              icon: Icons.map_outlined,
-            ),
-          ),
+          _branch(AppRoutes.map, (_) => const MapScreen()),
           _branch(
             AppRoutes.fishing,
             (context) => SectionPlaceholder(

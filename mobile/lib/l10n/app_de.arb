@@ -164,5 +164,17 @@
   "skyRain": "Regen",
   "skySleet": "Schneeregen",
   "skySnow": "Schnee",
-  "skyThunder": "Gewitter"
+  "skyThunder": "Gewitter",
+  "mapNotForNavigation": "Nicht zur Navigation",
+  "mapTapHint": "Tippen Sie auf einen See, um die Tiefen zu sehen",
+  "mapUnnamedWaterbody": "Gewässer ohne Namen",
+  "mapNoWaterbody": "Hier ist kein bekanntes Gewässer",
+  "mapOffline": "Keine Verbindung: Gewässerdaten sind gerade nicht verfügbar",
+  "depthModeMeasured": "Gemessene Tiefen",
+  "depthModeGeneral": "Nur Gesamttiefe, keine Tiefenkarte",
+  "depthModeNone": "Keine gemessenen Tiefen",
+  "depthDeepest": "Tiefste Zone",
+  "depthMean": "Mittlere Tiefe",
+  "depthEstimate": "Schätzung",
+  "depthSources": "Quellen: {sources}"
 }

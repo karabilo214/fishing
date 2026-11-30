@@ -1,0 +1,249 @@
+import 'dart:async';
+
+import 'package:fishtactix/core/network/app_failure.dart';
+import 'package:fishtactix/core/units/display_units.dart';
+import 'package:fishtactix/core/units/display_units_provider.dart';
+import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/features/map/data/map_repository.dart';
+import 'package:fishtactix/features/map/domain/map_models.dart';
+import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
+import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
+import 'package:fishtactix/l10n/generated/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:maplibre_gl/maplibre_gl.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Map (§6, roadmap 2.4.2): the base map from the provider registry and,
+/// for a tapped waterbody, its depth mode and measured depth zones.
+class MapScreen extends ConsumerStatefulWidget {
+  const new({super.key});
+
+  @override
+  ConsumerState<MapScreen> createState() => _MapScreenState();
+}
+
+sealed class _Selection {
+  const new();
+}
+
+class _Nothing extends _Selection {
+  const new();
+}
+
+class _Loading extends _Selection {
+  const new();
+}
+
+class _Missing extends _Selection {
+  const new();
+}
+
+class _Offline extends _Selection {
+  const new();
+}
+
+class _Found extends _Selection {
+  const new(this.summary, this.depths);
+
+  final WaterbodySummary summary;
+  final WaterbodyDepths depths;
+}
+
+class _MapScreenState extends ConsumerState<MapScreen> {
+  static const _source = 'depth-zones';
+  static const _fill = 'depth-zones-fill';
+  static const _line = 'depth-zones-line';
+
+  /// Lighter is shallower; by the lower bound of each measured class.
+  static const List<Object> _depthColor = [
+    'interpolate',
+    ['linear'],
+    ['get', 'depth_min_m'],
+    0,
+    '#cfe8f3',
+    3,
+    '#8cc4e0',
+    10,
+    '#3d8fc4',
+    20,
+    '#1f5f99',
+    40,
+    '#0b3460',
+  ];
+
+  Basemap? _basemap;
+  MapLibreMapController? _controller;
+  bool _styleLoaded = false;
+  _Selection _selection = const _Nothing();
+  int _request = 0;
+
+  MapRepository get _repo => ref.read(mapRepositoryProvider);
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadBasemap());
+  }
+
+  Future<void> _loadBasemap() async {
+    final saved = await _repo.savedBasemap();
+    if (!mounted) {
+      return;
+    }
+    setState(() => _basemap = saved);
+    try {
+      final fresh = await _repo.refreshBasemap();
+      if (mounted && fresh.styleUrl != saved.styleUrl) {
+        setState(() {
+          _styleLoaded = false;
+          _basemap = fresh;
+        });
+      }
+    } on AppFailure {
+      // Offline: keep the saved or built-in base map.
+    }
+  }
+
+  Future<void> _select(LatLng at) async {
+    final request = ++_request;
+    setState(() => _selection = const _Loading());
+    _Selection next;
+    try {
+      final summary = await _repo.waterbodyAt(at.latitude, at.longitude);
+      next = summary == null
+          ? const _Missing()
+          : _Found(summary, await _repo.depths(summary.id));
+    } on NetworkFailure {
+      next = const _Offline();
+    } on AppFailure {
+      next = const _Missing();
+    }
+    if (!mounted || request != _request) {
+      return;
+    }
+    setState(() => _selection = next);
+    await _showZones(next is _Found ? next.depths : null);
+  }
+
+  Future<void> _clear() async {
+    _request++;
+    setState(() => _selection = const _Nothing());
+    await _showZones(null);
+  }
+
+  Future<void> _showZones(WaterbodyDepths? depths) async {
+    final controller = _controller;
+    if (controller == null || !_styleLoaded) {
+      return;
+    }
+    final ids = await controller.getLayerIds();
+    if (ids.contains(_fill)) {
+      await controller.removeLayer(_fill);
+      await controller.removeLayer(_line);
+      await controller.removeSource(_source);
+    }
+    if (depths == null || !depths.hasZones) {
+      return;
+    }
+    await controller.addGeoJsonSource(_source, depths.zones);
+    await controller.addFillLayer(
+      _source,
+      _fill,
+      const FillLayerProperties(fillColor: _depthColor, fillOpacity: 0.6),
+    );
+    await controller.addLineLayer(
+      _source,
+      _line,
+      const LineLayerProperties(lineColor: '#0b3460', lineWidth: 0.6),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final basemap = _basemap;
+    final point = ref.watch(weatherFactsProvider).value?.point;
+    final units = ref.watch(displayUnitsProvider).value ?? const DisplayUnits();
+    final format = MeasurementFormatter(units: units, l10n: l10n);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.navMap)),
+      body: basemap == null
+          ? const Center(child: CircularProgressIndicator())
+          : Stack(
+              children: [
+                MapLibreMap(
+                  key: ValueKey(basemap.styleUrl),
+                  styleString: basemap.styleUrl,
+                  initialCameraPosition: point == null
+                      ? const CameraPosition(target: LatLng(55, 25), zoom: 3.5)
+                      : CameraPosition(
+                          target: LatLng(point.latitude, point.longitude),
+                          zoom: 10,
+                        ),
+                  onMapCreated: (controller) => _controller = controller,
+                  onStyleLoadedCallback: () {
+                    _styleLoaded = true;
+                    final selection = _selection;
+                    unawaited(
+                      _showZones(selection is _Found ? selection.depths : null),
+                    );
+                  },
+                  onMapClick: (_, at) => unawaited(_select(at)),
+                  // Kept clear of the card at the bottom: the attribution
+                  // must stay visible (ADR-0016).
+                  attributionButtonPosition: AttributionButtonPosition.topLeft,
+                  rotateGesturesEnabled: false,
+                  tiltGesturesEnabled: false,
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: SafeArea(child: _panel(context, format)),
+                ),
+              ],
+            ),
+    );
+  }
+
+  Widget _panel(BuildContext context, MeasurementFormatter format) {
+    final l10n = AppLocalizations.of(context);
+    return switch (_selection) {
+      _Nothing() => _Hint(text: l10n.mapTapHint, icon: Icons.touch_app),
+      _Loading() => const Padding(
+        padding: EdgeInsets.all(24),
+        child: CircularProgressIndicator(),
+      ),
+      _Missing() => _Hint(text: l10n.mapNoWaterbody, icon: Icons.water),
+      _Offline() => _Hint(text: l10n.mapOffline, icon: Icons.cloud_off),
+      _Found(:final summary, :final depths) => WaterbodyCard(
+        summary: summary,
+        depths: depths,
+        format: format,
+        onClose: () => unawaited(_clear()),
+      ),
+    };
+  }
+}
+
+class _Hint extends StatelessWidget {
+  const new({required this.text, required this.icon});
+
+  final String text;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.all(12),
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon),
+          const SizedBox(width: 12),
+          Flexible(child: Text(text)),
+        ],
+      ),
+    ),
+  );
+}

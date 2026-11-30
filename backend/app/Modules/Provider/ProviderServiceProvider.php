@@ -12,10 +12,13 @@ use App\Modules\Provider\Application\ProviderRegistry;
 use App\Shared\Contracts\Providers\ProviderCache;
 use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 
 /** Registry of external data providers, guarded calls and the shared data cache (roadmap 2.1). */
 final class ProviderServiceProvider extends ModuleServiceProvider
@@ -61,6 +64,7 @@ final class ProviderServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
 
+        RateLimiter::for('basemaps', static fn(Request $request): Limit => Limit::perMinute(30)->by('basemaps:' . $request->ip()));
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->call(function (): void {
                 $this->app->make(ProviderJournal::class)->prune(

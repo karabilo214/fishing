@@ -164,5 +164,17 @@
   "skyRain": "Дождь",
   "skySleet": "Мокрый снег",
   "skySnow": "Снег",
-  "skyThunder": "Гроза"
+  "skyThunder": "Гроза",
+  "mapNotForNavigation": "Не для навигации",
+  "mapTapHint": "Нажмите на водоём, чтобы увидеть глубины",
+  "mapUnnamedWaterbody": "Водоём без названия",
+  "mapNoWaterbody": "Здесь нет известного водоёма",
+  "mapOffline": "Нет связи: данные о водоёме сейчас недоступны",
+  "depthModeMeasured": "Измеренные глубины",
+  "depthModeGeneral": "Только общая глубина, карты глубин нет",
+  "depthModeNone": "Измеренных глубин нет",
+  "depthDeepest": "Самая глубокая зона",
+  "depthMean": "Средняя глубина",
+  "depthEstimate": "оценка",
+  "depthSources": "Источники: {sources}"
 }

@@ -164,5 +164,17 @@
   "skyRain": "Дощ",
   "skySleet": "Мокрий сніг",
   "skySnow": "Сніг",
-  "skyThunder": "Гроза"
+  "skyThunder": "Гроза",
+  "mapNotForNavigation": "Не для навігації",
+  "mapTapHint": "Натисніть на водойму, щоб побачити глибини",
+  "mapUnnamedWaterbody": "Водойма без назви",
+  "mapNoWaterbody": "Тут немає відомої водойми",
+  "mapOffline": "Немає зв'язку: дані про водойму зараз недоступні",
+  "depthModeMeasured": "Виміряні глибини",
+  "depthModeGeneral": "Лише загальна глибина, карти глибин немає",
+  "depthModeNone": "Виміряних глибин немає",
+  "depthDeepest": "Найглибша зона",
+  "depthMean": "Середня глибина",
+  "depthEstimate": "оцінка",
+  "depthSources": "Джерела: {sources}"
 }

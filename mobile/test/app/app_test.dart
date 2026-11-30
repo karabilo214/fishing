@@ -126,7 +126,8 @@ void main() {
       );
     }
 
-    await tester.tap(find.descendant(of: bar, matching: find.text('Map')));
+    // The map itself is a native view; the fishing section is a placeholder.
+    await tester.tap(find.descendant(of: bar, matching: find.text('Fishing')));
     await tester.pumpAndSettle();
     expect(
       find.text('This section is coming in a future update.'),
