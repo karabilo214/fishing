@@ -1,0 +1,48 @@
+{
+  "version": "0.1.0",
+  "download_budget_bytes": 30000000,
+  "assets": [
+    {
+      "source": "wdfw_inland",
+      "path": "interviews.json",
+      "url": "https://data.wa.gov/resource/rpax-ahqm.json?%24select=interview_id%2Ccreel_event_id%2Cevent_date%2Cwater_body%2Cfishery_name%2Cangler_count%2Cpole_count%2Ctrip_status%2Cfishing_start_time%2Cfishing_end_time%2Cinterview_time%2Ctarget_species%2Cpreviously_interviewed%2Cfish_from_boat%2Clocation_id%2Cangler_type%2Ctrip_guided%2Cboat_used&%24where=project_name%3D%27R5+Inland+Fish%27+AND+event_date+%3C+%272026-11-30%27&%24order=interview_id&%24limit=100000",
+      "bytes": 6970000,
+      "sha256": "797003538ea61402c12f64211f105b1bb83c9854091d113719aed2bd5a93b086",
+      "rows": 19774,
+      "dataset_id": "rpax-ahqm",
+      "expected_count_at_download": 19774
+    },
+    {
+      "source": "wdfw_inland",
+      "path": "catches.json",
+      "url": "https://data.wa.gov/resource/6y4e-8ftk.json?%24select=catch_id%2Cinterview_id%2Cevent_date%2Cwater_body%2Cspecies%2Cfate%2Clife_stage%2Cfish_count%2Cgear_type%2Cfork_length_cm%2Ctotal_length_in&%24where=project_name%3D%27R5+Inland+Fish%27+AND+event_date+%3C+%272026-11-30%27&%24order=catch_id&%24limit=100000",
+      "bytes": 6058282,
+      "sha256": "31c8b374a376b8bcb0f0c0d03512982e70d74716bd65570b2006c86810b3d4ec",
+      "rows": 23750,
+      "dataset_id": "6y4e-8ftk",
+      "expected_count_at_download": 23750
+    },
+    {
+      "source": "wdfw_inland",
+      "path": "gear.json",
+      "url": "https://data.wa.gov/resource/d2ks-afhz.json?%24select=gear_id%2Cinterview_id%2Cevent_date%2Cwater_body%2Cangling_method%2Cangling_gear%2Chook_count%2Cbarbed_hook_status&%24where=project_name%3D%27R5+Inland+Fish%27+AND+event_date+%3C+%272026-11-30%27&%24order=gear_id&%24limit=100000",
+      "bytes": 3615039,
+      "sha256": "2105f8b789a5f87bb42b9211ded4e67ba4b12d6e065aafe7b77a2e9f9551c53b",
+      "rows": 19655,
+      "dataset_id": "d2ks-afhz",
+      "expected_count_at_download": 19655
+    }
+  ],
+  "attribution": "Washington Department of Fish and Wildlife, public freshwater creel analysis views on Data.WA: rpax-ahqm interviews, 6y4e-8ftk catch, d2ks-afhz gear. R5 Inland Fish project, event dates before 2026-11-30.",
+  "rights_status": "public_government_dataset_explicit_licence_unresolved_not_product_released",
+  "privacy": "Server-side select omits residence, postal codes, contact information and all free-text comments.",
+  "scope": "Complete selected project cohort; not all WDFW interviews. No catch details were truncated to top species.",
+  "zero_interpretation_reference": "https://github.com/evanbooher-wdfw/CreelPointEstimate/blob/d866b0b6c7d8489ee6fee811548bf7039382d658/CreelPointEstimate_Dev.Rmd",
+  "zero_interpretation": "Provider analysis left-joins catch to interviews and replaces an empty catch group with no_catch=0; source code does not prove every survey field has equal detection/reporting quality.",
+  "differences_from_provider_analysis": [
+    "Do not impute missing life stage as Adult.",
+    "Do not impute missing boat status as bank.",
+    "Do not substitute interview time as fishing end for completed-trip exposure.",
+    "Incomplete and previously interviewed records retained separately from rate-ready completed trips."
+  ]
+}

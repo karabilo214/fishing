@@ -1,0 +1,71 @@
+{
+  "version": "0.1.0",
+  "download_budget_bytes": 500000,
+  "assets": [
+    {
+      "source": "pole_skill2025",
+      "path": "AnglingExperienceDataset.xlsx",
+      "url": "https://raw.githubusercontent.com/rfutamura/AnglerSkill/a59ca903e70cc74ee86863fba7d729bd082d872b/AnglingExperienceDataset.xlsx",
+      "bytes": 266340,
+      "sha256": "0d651318f1b30838acef8aa8c0491008e7833666e4e4f50d379cc51f88d8fecb"
+    },
+    {
+      "source": "pole_skill2025",
+      "path": "readme.txt",
+      "url": "https://raw.githubusercontent.com/rfutamura/AnglerSkill/a59ca903e70cc74ee86863fba7d729bd082d872b/readme.txt",
+      "bytes": 3426,
+      "sha256": "37c81c2e0a8117682c859dbe295719a981e8a67738e9eab64ad67692dc8d80dc"
+    },
+    {
+      "source": "pole_skill2025",
+      "path": "AnglingExp_script.Rmd",
+      "url": "https://raw.githubusercontent.com/rfutamura/AnglerSkill/a59ca903e70cc74ee86863fba7d729bd082d872b/AnglingExp_script.Rmd",
+      "bytes": 14169,
+      "sha256": "56256f8aa2fb9e8098aa1b2ecce7d16de3b8251a4d16e11ae989d2ce2fbccb9f"
+    }
+  ],
+  "attribution": "Futamura et al. (2025), Impacts of angler skill and hook size on catch and welfare outcomes in freshwater recreational pole fishing. https://doi.org/10.1093/najfmt/vqaf086; author data https://github.com/rfutamura/AnglerSkill, commit a59ca903e70cc74ee86863fba7d729bd082d872b.",
+  "license": null,
+  "rights_status": "explicit_data_licence_not_found_public_author_research_deposit_only",
+  "screened": [
+    {
+      "id": "hotfishin_division1_2025",
+      "url": "https://www.hotfishin.com/terms-and-conditions/",
+      "status": "automated_extraction_prohibited_B2_not_imported",
+      "finding": "One public results page screened; further retrieval and corpus extraction stopped after terms review. No angler rows imported."
+    },
+    {
+      "id": "polish_float_leader2026",
+      "url": "https://doi.org/10.3390/fishes11090520",
+      "status": "article_aggregates_only_raw_sessions_not_obtained",
+      "reported_trips": 33,
+      "reported_fish": 2826,
+      "reported_lakes": 12
+    },
+    {
+      "id": "french_bait_inputs2025",
+      "url": "https://doi.org/10.1111/fme.12802",
+      "status": "data_on_request_no_contact_sent"
+    },
+    {
+      "id": "barbel2025",
+      "url": "https://doi.org/10.1016/j.fishres.2024.107224",
+      "status": "existing_candidate_data_on_request_not_new_sessions"
+    },
+    {
+      "id": "carp_diel2021",
+      "url": "https://doi.org/10.1016/j.fishres.2021.106086",
+      "status": "four_country_competition_study_raw_tables_not_located"
+    },
+    {
+      "id": "carassius_distribution2023",
+      "url": "https://zenodo.org/records/8098951",
+      "status": "article_pdf_not_raw_trip_dataset"
+    },
+    {
+      "id": "carassius_records2024",
+      "url": "https://zenodo.org/records/10910514",
+      "status": "article_pdf_record_size_selection_not_raw_trip_dataset"
+    }
+  ]
+}

@@ -27,6 +27,8 @@ from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
 from .expansion_batch import load_batch
 from .field_surveys import load_batch as load_field_surveys
 from .lure_trials import load_batch as load_lure_trials
+from .pole_skill import load_batch as load_pole_skill
+from .wdfw_inland import load_batch as load_wdfw_inland
 
 HERE = Path(__file__).resolve().parent
 PROFILES = HERE / "feeding_profiles.json"
@@ -762,6 +764,16 @@ def main(argv=None):
         action="store_true",
         help="Fetch pinned paired-lure trials and pike contact records.",
     )
+    parser.add_argument(
+        "--fetch-pole-skill",
+        action="store_true",
+        help="Fetch pinned pole-angling interval and capture tables.",
+    )
+    parser.add_argument(
+        "--fetch-wdfw-inland",
+        action="store_true",
+        help="Fetch the complete pinned WDFW inland interview/catch/gear cohort.",
+    )
     args = parser.parse_args(argv)
     group, expansion = args.data / "group-collection", args.data / "session-expansion"
     first = json.loads(session_corpus.CATALOGUE.read_text())
@@ -832,6 +844,18 @@ def main(argv=None):
     )
     records += lure_records
     inventory += [{**asset, "root": str(lure_root.relative_to(args.data))} for asset in lure_assets]
+    pole_root = args.data / "pole-skill-20261130"
+    pole_records, pole_audit, pole_assets = load_pole_skill(
+        pole_root, unit, xlsx_table, fetch=args.fetch_pole_skill
+    )
+    records += pole_records
+    inventory += [{**asset, "root": str(pole_root.relative_to(args.data))} for asset in pole_assets]
+    wdfw_root = args.data / "wdfw-inland-20261130"
+    wdfw_records, wdfw_audit, wdfw_assets = load_wdfw_inland(
+        wdfw_root, unit, fetch=args.fetch_wdfw_inland
+    )
+    records += wdfw_records
+    inventory += [{**asset, "root": str(wdfw_root.relative_to(args.data))} for asset in wdfw_assets]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -852,6 +876,8 @@ def main(argv=None):
             "expansion_batch": batch_audit,
             "field_surveys": field_audit,
             "lure_trials": lure_audit,
+            "pole_skill": pole_audit,
+            "wdfw_inland": wdfw_audit,
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),
