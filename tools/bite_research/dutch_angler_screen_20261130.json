@@ -3,7 +3,7 @@
   "source_id": "dutch_angler_occurrence_screen",
   "title": "Dutch angler fish catches 1994-2024",
   "doi": "10.15468/4jkwnw",
-  "dataset_key": "3297cb0b-d149-464a-91f2-2359a1d37b6e",
+  "dataset_uuid": "3297cb0b-d149-464a-91f2-2359a1d37b6e",
   "publisher_metadata_url": "https://api.gbif.org/v1/dataset/3297cb0b-d149-464a-91f2-2359a1d37b6e",
   "licence": "CC BY-NC 4.0",
   "product_export_allowed": false,
