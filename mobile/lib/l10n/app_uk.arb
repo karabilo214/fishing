@@ -205,5 +205,10 @@
   "durationMinutes": "{minutes} хв",
   "durationHoursMinutes": "{hours} год {minutes} хв",
   "waterbodyNoRoad": "Маршрут дорогами не знайдено",
-  "mapLastKnownLocation": "Показано останнє відоме місце"
+  "mapLastKnownLocation": "Показано останнє відоме місце",
+  "favoritesTitle": "Обрані водойми",
+  "favoriteAdd": "Додати до обраного",
+  "favoriteRemove": "Прибрати з обраного",
+  "favoritesEmpty": "Натисніть зірочку в картці водойми, щоб вона з’явилася тут.",
+  "favoriteAdded": "Додано {date}"
 }

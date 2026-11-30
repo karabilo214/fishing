@@ -10,6 +10,7 @@ import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
+import 'generated/schema_v5.dart' as v5;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -146,6 +147,40 @@ void main() {
         expect(card.name, 'Kyyvesi');
         expect(card.details, isNull);
         expect(card.weather, isNull);
+      },
+    );
+  });
+
+  test('migration from v4 to v5 keeps the saved waterbodies', () async {
+    const cards = [
+      v4.WaterbodyCardsData(
+        id: 'w1',
+        name: 'Kyyvesi',
+        outline: '{}',
+        minLatitude: 61,
+        minLongitude: 27,
+        maxLatitude: 62,
+        maxLongitude: 28,
+        depths: '{}',
+        fetchedAt: '2026-11-30T10:00:00.000Z',
+        viewedAt: '2026-11-30T10:00:00.000Z',
+      ),
+    ];
+
+    await verifier.testWithDataIntegrity(
+      oldVersion: 4,
+      newVersion: 5,
+      createOld: v4.DatabaseAtV4.new,
+      createNew: v5.DatabaseAtV5.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) =>
+          batch.insertAll(oldDb.waterbodyCards, cards),
+      validateItems: (newDb) async {
+        expect(
+          (await newDb.select(newDb.waterbodyCards).get()).single.name,
+          'Kyyvesi',
+        );
+        expect(await newDb.select(newDb.favoriteWaterbodies).get(), isEmpty);
       },
     );
   });

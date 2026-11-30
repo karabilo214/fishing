@@ -308,6 +308,8 @@ void main() {
       WaterbodyDetails? details,
       double? distanceM,
       TravelEstimate? travel,
+      bool? favorite,
+      VoidCallback? onToggleFavorite,
     }) async {
       final l10n = await AppLocalizations.delegate.load(const Locale('en'));
       await tester.pumpWidget(
@@ -329,6 +331,8 @@ void main() {
               details: details,
               distanceM: distanceM,
               travel: travel,
+              favorite: favorite,
+              onToggleFavorite: onToggleFavorite,
               onClose: () {},
             ),
           ),
@@ -378,6 +382,28 @@ void main() {
       );
       expect(find.text('Reservoir · 12.3\u00a0km²'), findsOneWidget);
       expect(find.text('≈ 23\u00a0km from you'), findsOneWidget);
+    });
+
+    testWidgets('the star adds and removes a favourite', (tester) async {
+      var toggles = 0;
+      await show(
+        tester,
+        WaterbodyDepths.fromJson(depthsJson()),
+        favorite: false,
+        onToggleFavorite: () => toggles++,
+      );
+      await tester.tap(find.byTooltip('Add to favourites'));
+      expect(toggles, 1);
+
+      await show(
+        tester,
+        WaterbodyDepths.fromJson(depthsJson()),
+        favorite: true,
+      );
+      expect(find.byTooltip('Remove from favourites'), findsOneWidget);
+
+      await show(tester, WaterbodyDepths.fromJson(depthsJson()));
+      expect(find.byIcon(Icons.star_border), findsNothing);
     });
 
     testWidgets('travel time is rounded to 5 minutes', (tester) async {

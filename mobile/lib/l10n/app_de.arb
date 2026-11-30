@@ -205,5 +205,10 @@
   "durationMinutes": "{minutes} Min.",
   "durationHoursMinutes": "{hours} Std. {minutes} Min.",
   "waterbodyNoRoad": "Keine Straßenroute gefunden",
-  "mapLastKnownLocation": "Letzter bekannter Standort"
+  "mapLastKnownLocation": "Letzter bekannter Standort",
+  "favoritesTitle": "Lieblingsgewässer",
+  "favoriteAdd": "Zu Favoriten hinzufügen",
+  "favoriteRemove": "Aus Favoriten entfernen",
+  "favoritesEmpty": "Tippen Sie auf den Stern einer Gewässerkarte, um es hier zu speichern.",
+  "favoriteAdded": "Hinzugefügt am {date}"
 }

@@ -4,6 +4,9 @@ import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
+import 'package:fishtactix/features/favorites/domain/favorite_waterbody.dart';
+import 'package:fishtactix/features/favorites/presentation/favorites_sheet.dart';
 import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/offline_area.dart';
@@ -288,6 +291,50 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     );
   }
 
+  Future<void> _openFavorites(String ownerId) async {
+    final picked = await showModalBottomSheet<FavoriteWaterbody>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => FavoritesSheet(ownerId: ownerId),
+    );
+    final lat = picked?.latitude;
+    final lon = picked?.longitude;
+    if (!mounted || lat == null || lon == null) {
+      return;
+    }
+    final at = LatLng(lat, lon);
+    await _controller?.animateCamera(CameraUpdate.newLatLngZoom(at, 11));
+    await _select(at);
+  }
+
+  Future<void> _toggleFavorite(
+    String ownerId,
+    WaterbodyFacts facts,
+    bool favorite,
+  ) {
+    final details = facts.details;
+    final bounds = facts.outline?.bounds;
+    return ref
+        .read(favoritesRepositoryProvider)
+        .setFavorite(
+          ownerId,
+          waterbodyId: facts.summary.id,
+          favorite: !favorite,
+          name: facts.summary.name,
+          latitude:
+              details?.centroidLatitude ??
+              (bounds == null
+                  ? null
+                  : (bounds.minLatitude + bounds.maxLatitude) / 2),
+          longitude:
+              details?.centroidLongitude ??
+              (bounds == null
+                  ? null
+                  : (bounds.minLongitude + bounds.maxLongitude) / 2),
+        );
+  }
+
   Future<void> _openOfflineAreas(Basemap basemap) async {
     final controller = _controller;
     if (controller == null) {
@@ -322,11 +369,18 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final point = ref.watch(weatherFactsProvider).value?.point;
     final units = ref.watch(displayUnitsProvider).value ?? const DisplayUnits();
     final format = MeasurementFormatter(units: units, l10n: l10n);
+    final owner = ref.watch(favoritesOwnerProvider);
 
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.navMap),
         actions: [
+          if (owner != null)
+            IconButton(
+              tooltip: l10n.favoritesTitle,
+              icon: const Icon(Icons.star_outline),
+              onPressed: () => unawaited(_openFavorites(owner)),
+            ),
           if (basemap != null)
             IconButton(
               tooltip: l10n.offlineMapsTitle,
@@ -419,24 +473,46 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       ),
       _Missing() => _Hint(text: l10n.mapNoWaterbody, icon: Icons.water),
       _Offline() => _Hint(text: l10n.mapOffline, icon: Icons.cloud_off),
-      _Found(:final facts, :final offline) => WaterbodyCard(
-        summary: facts.summary,
-        depths: facts.depths,
+      _Found(:final facts, :final offline) => _card(
+        facts,
+        offline: offline,
         format: format,
-        savedAt: offline ? facts.fetchedAt : null,
-        details: facts.details,
-        distanceM: switch ((facts.outline, userPoint)) {
-          (final outline?, final point?) => outline.distanceMeters(
-            point.latitude,
-            point.longitude,
-          ),
-          _ => null,
-        },
-        weather: facts.weather,
-        travel: _travel[facts.summary.id],
-        onClose: () => unawaited(_clear()),
+        userPoint: userPoint,
       ),
     };
+  }
+
+  Widget _card(
+    WaterbodyFacts facts, {
+    required bool offline,
+    required MeasurementFormatter format,
+    required GridPoint? userPoint,
+  }) {
+    final owner = ref.watch(favoritesOwnerProvider);
+    final favorite = owner == null
+        ? null
+        : ref.watch(isFavoriteProvider((owner, facts.summary.id))).value;
+    return WaterbodyCard(
+      summary: facts.summary,
+      depths: facts.depths,
+      format: format,
+      savedAt: offline ? facts.fetchedAt : null,
+      details: facts.details,
+      distanceM: switch ((facts.outline, userPoint)) {
+        (final outline?, final point?) => outline.distanceMeters(
+          point.latitude,
+          point.longitude,
+        ),
+        _ => null,
+      },
+      weather: facts.weather,
+      travel: _travel[facts.summary.id],
+      favorite: favorite,
+      onToggleFavorite: owner == null || favorite == null
+          ? null
+          : () => unawaited(_toggleFavorite(owner, facts, favorite)),
+      onClose: () => unawaited(_clear()),
+    );
   }
 }
 

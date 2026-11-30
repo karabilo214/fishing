@@ -349,5 +349,17 @@
     }
   },
   "waterbodyNoRoad": "No road route found",
-  "mapLastKnownLocation": "Showing your last known location"
+  "mapLastKnownLocation": "Showing your last known location",
+  "favoritesTitle": "Favourite waterbodies",
+  "favoriteAdd": "Add to favourites",
+  "favoriteRemove": "Remove from favourites",
+  "favoritesEmpty": "Tap the star on a waterbody card to keep it here.",
+  "favoriteAdded": "Added on {date}",
+  "@favoriteAdded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

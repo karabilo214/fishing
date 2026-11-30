@@ -954,7 +954,8 @@
                                                     "type": "string",
                                                     "enum": [
                                                         "profile",
-                                                        "preferences"
+                                                        "preferences",
+                                                        "favorite_waterbody"
                                                     ]
                                                 },
                                                 "id": {

@@ -3198,6 +3198,479 @@ class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
   }
 }
 
+class $FavoriteWaterbodiesTable extends FavoriteWaterbodies
+    with TableInfo<$FavoriteWaterbodiesTable, FavoriteWaterbodyRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FavoriteWaterbodiesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _waterbodyIdMeta = const VerificationMeta(
+    'waterbodyId',
+  );
+  @override
+  late final GeneratedColumn<String> waterbodyId = GeneratedColumn<String>(
+    'waterbody_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _latitudeMeta = const VerificationMeta(
+    'latitude',
+  );
+  @override
+  late final GeneratedColumn<double> latitude = GeneratedColumn<double>(
+    'latitude',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _longitudeMeta = const VerificationMeta(
+    'longitude',
+  );
+  @override
+  late final GeneratedColumn<double> longitude = GeneratedColumn<double>(
+    'longitude',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _addedAtMeta = const VerificationMeta(
+    'addedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> addedAt = GeneratedColumn<DateTime>(
+    'added_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    userId,
+    waterbodyId,
+    name,
+    latitude,
+    longitude,
+    addedAt,
+    version,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'favorite_waterbodies';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FavoriteWaterbodyRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('waterbody_id')) {
+      context.handle(
+        _waterbodyIdMeta,
+        waterbodyId.isAcceptableOrUnknown(
+          data['waterbody_id']!,
+          _waterbodyIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_waterbodyIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    }
+    if (data.containsKey('latitude')) {
+      context.handle(
+        _latitudeMeta,
+        latitude.isAcceptableOrUnknown(data['latitude']!, _latitudeMeta),
+      );
+    }
+    if (data.containsKey('longitude')) {
+      context.handle(
+        _longitudeMeta,
+        longitude.isAcceptableOrUnknown(data['longitude']!, _longitudeMeta),
+      );
+    }
+    if (data.containsKey('added_at')) {
+      context.handle(
+        _addedAtMeta,
+        addedAt.isAcceptableOrUnknown(data['added_at']!, _addedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_addedAtMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId, waterbodyId};
+  @override
+  FavoriteWaterbodyRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FavoriteWaterbodyRow(
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      waterbodyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}waterbody_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      ),
+      latitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}latitude'],
+      ),
+      longitude: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}longitude'],
+      ),
+      addedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}added_at'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+    );
+  }
+
+  @override
+  $FavoriteWaterbodiesTable createAlias(String alias) {
+    return $FavoriteWaterbodiesTable(attachedDatabase, alias);
+  }
+}
+
+class FavoriteWaterbodyRow extends DataClass
+    implements Insertable<FavoriteWaterbodyRow> {
+  final String userId;
+  final String waterbodyId;
+  final String? name;
+  final double? latitude;
+  final double? longitude;
+  final DateTime addedAt;
+
+  /// Server version; 0 until the server confirms it.
+  final int version;
+  const FavoriteWaterbodyRow({
+    required this.userId,
+    required this.waterbodyId,
+    this.name,
+    this.latitude,
+    this.longitude,
+    required this.addedAt,
+    required this.version,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['user_id'] = Variable<String>(userId);
+    map['waterbody_id'] = Variable<String>(waterbodyId);
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
+    if (!nullToAbsent || latitude != null) {
+      map['latitude'] = Variable<double>(latitude);
+    }
+    if (!nullToAbsent || longitude != null) {
+      map['longitude'] = Variable<double>(longitude);
+    }
+    map['added_at'] = Variable<DateTime>(addedAt);
+    map['version'] = Variable<int>(version);
+    return map;
+  }
+
+  FavoriteWaterbodiesCompanion toCompanion(bool nullToAbsent) {
+    return FavoriteWaterbodiesCompanion(
+      userId: Value(userId),
+      waterbodyId: Value(waterbodyId),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      latitude: latitude == null && nullToAbsent
+          ? const Value.absent()
+          : Value(latitude),
+      longitude: longitude == null && nullToAbsent
+          ? const Value.absent()
+          : Value(longitude),
+      addedAt: Value(addedAt),
+      version: Value(version),
+    );
+  }
+
+  factory FavoriteWaterbodyRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FavoriteWaterbodyRow(
+      userId: serializer.fromJson<String>(json['userId']),
+      waterbodyId: serializer.fromJson<String>(json['waterbodyId']),
+      name: serializer.fromJson<String?>(json['name']),
+      latitude: serializer.fromJson<double?>(json['latitude']),
+      longitude: serializer.fromJson<double?>(json['longitude']),
+      addedAt: serializer.fromJson<DateTime>(json['addedAt']),
+      version: serializer.fromJson<int>(json['version']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'userId': serializer.toJson<String>(userId),
+      'waterbodyId': serializer.toJson<String>(waterbodyId),
+      'name': serializer.toJson<String?>(name),
+      'latitude': serializer.toJson<double?>(latitude),
+      'longitude': serializer.toJson<double?>(longitude),
+      'addedAt': serializer.toJson<DateTime>(addedAt),
+      'version': serializer.toJson<int>(version),
+    };
+  }
+
+  FavoriteWaterbodyRow copyWith({
+    String? userId,
+    String? waterbodyId,
+    Value<String?> name = const Value.absent(),
+    Value<double?> latitude = const Value.absent(),
+    Value<double?> longitude = const Value.absent(),
+    DateTime? addedAt,
+    int? version,
+  }) => FavoriteWaterbodyRow(
+    userId: userId ?? this.userId,
+    waterbodyId: waterbodyId ?? this.waterbodyId,
+    name: name.present ? name.value : this.name,
+    latitude: latitude.present ? latitude.value : this.latitude,
+    longitude: longitude.present ? longitude.value : this.longitude,
+    addedAt: addedAt ?? this.addedAt,
+    version: version ?? this.version,
+  );
+  FavoriteWaterbodyRow copyWithCompanion(FavoriteWaterbodiesCompanion data) {
+    return FavoriteWaterbodyRow(
+      userId: data.userId.present ? data.userId.value : this.userId,
+      waterbodyId: data.waterbodyId.present
+          ? data.waterbodyId.value
+          : this.waterbodyId,
+      name: data.name.present ? data.name.value : this.name,
+      latitude: data.latitude.present ? data.latitude.value : this.latitude,
+      longitude: data.longitude.present ? data.longitude.value : this.longitude,
+      addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
+      version: data.version.present ? data.version.value : this.version,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FavoriteWaterbodyRow(')
+          ..write('userId: $userId, ')
+          ..write('waterbodyId: $waterbodyId, ')
+          ..write('name: $name, ')
+          ..write('latitude: $latitude, ')
+          ..write('longitude: $longitude, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('version: $version')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    userId,
+    waterbodyId,
+    name,
+    latitude,
+    longitude,
+    addedAt,
+    version,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FavoriteWaterbodyRow &&
+          other.userId == this.userId &&
+          other.waterbodyId == this.waterbodyId &&
+          other.name == this.name &&
+          other.latitude == this.latitude &&
+          other.longitude == this.longitude &&
+          other.addedAt == this.addedAt &&
+          other.version == this.version);
+}
+
+class FavoriteWaterbodiesCompanion
+    extends UpdateCompanion<FavoriteWaterbodyRow> {
+  final Value<String> userId;
+  final Value<String> waterbodyId;
+  final Value<String?> name;
+  final Value<double?> latitude;
+  final Value<double?> longitude;
+  final Value<DateTime> addedAt;
+  final Value<int> version;
+  final Value<int> rowid;
+  const FavoriteWaterbodiesCompanion({
+    this.userId = const Value.absent(),
+    this.waterbodyId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.latitude = const Value.absent(),
+    this.longitude = const Value.absent(),
+    this.addedAt = const Value.absent(),
+    this.version = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FavoriteWaterbodiesCompanion.insert({
+    required String userId,
+    required String waterbodyId,
+    this.name = const Value.absent(),
+    this.latitude = const Value.absent(),
+    this.longitude = const Value.absent(),
+    required DateTime addedAt,
+    this.version = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : userId = Value(userId),
+       waterbodyId = Value(waterbodyId),
+       addedAt = Value(addedAt);
+  static Insertable<FavoriteWaterbodyRow> custom({
+    Expression<String>? userId,
+    Expression<String>? waterbodyId,
+    Expression<String>? name,
+    Expression<double>? latitude,
+    Expression<double>? longitude,
+    Expression<DateTime>? addedAt,
+    Expression<int>? version,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (userId != null) 'user_id': userId,
+      if (waterbodyId != null) 'waterbody_id': waterbodyId,
+      if (name != null) 'name': name,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
+      if (addedAt != null) 'added_at': addedAt,
+      if (version != null) 'version': version,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FavoriteWaterbodiesCompanion copyWith({
+    Value<String>? userId,
+    Value<String>? waterbodyId,
+    Value<String?>? name,
+    Value<double?>? latitude,
+    Value<double?>? longitude,
+    Value<DateTime>? addedAt,
+    Value<int>? version,
+    Value<int>? rowid,
+  }) {
+    return FavoriteWaterbodiesCompanion(
+      userId: userId ?? this.userId,
+      waterbodyId: waterbodyId ?? this.waterbodyId,
+      name: name ?? this.name,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      addedAt: addedAt ?? this.addedAt,
+      version: version ?? this.version,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (waterbodyId.present) {
+      map['waterbody_id'] = Variable<String>(waterbodyId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (latitude.present) {
+      map['latitude'] = Variable<double>(latitude.value);
+    }
+    if (longitude.present) {
+      map['longitude'] = Variable<double>(longitude.value);
+    }
+    if (addedAt.present) {
+      map['added_at'] = Variable<DateTime>(addedAt.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FavoriteWaterbodiesCompanion(')
+          ..write('userId: $userId, ')
+          ..write('waterbodyId: $waterbodyId, ')
+          ..write('name: $name, ')
+          ..write('latitude: $latitude, ')
+          ..write('longitude: $longitude, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('version: $version, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3209,6 +3682,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $WaterbodyCardsTable waterbodyCards = $WaterbodyCardsTable(this);
+  late final $FavoriteWaterbodiesTable favoriteWaterbodies =
+      $FavoriteWaterbodiesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3220,6 +3695,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     preferences,
     weatherSnapshots,
     waterbodyCards,
+    favoriteWaterbodies,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -4852,6 +5328,273 @@ typedef $$WaterbodyCardsTableProcessedTableManager =
       WaterbodyCardRow,
       PrefetchHooks Function()
     >;
+typedef $$FavoriteWaterbodiesTableCreateCompanionBuilder =
+    FavoriteWaterbodiesCompanion Function({
+      required String userId,
+      required String waterbodyId,
+      Value<String?> name,
+      Value<double?> latitude,
+      Value<double?> longitude,
+      required DateTime addedAt,
+      Value<int> version,
+      Value<int> rowid,
+    });
+typedef $$FavoriteWaterbodiesTableUpdateCompanionBuilder =
+    FavoriteWaterbodiesCompanion Function({
+      Value<String> userId,
+      Value<String> waterbodyId,
+      Value<String?> name,
+      Value<double?> latitude,
+      Value<double?> longitude,
+      Value<DateTime> addedAt,
+      Value<int> version,
+      Value<int> rowid,
+    });
+
+class $$FavoriteWaterbodiesTableFilterComposer
+    extends Composer<_$AppDatabase, $FavoriteWaterbodiesTable> {
+  $$FavoriteWaterbodiesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get latitude => $composableBuilder(
+    column: $table.latitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get longitude => $composableBuilder(
+    column: $table.longitude,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get addedAt => $composableBuilder(
+    column: $table.addedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FavoriteWaterbodiesTableOrderingComposer
+    extends Composer<_$AppDatabase, $FavoriteWaterbodiesTable> {
+  $$FavoriteWaterbodiesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get latitude => $composableBuilder(
+    column: $table.latitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get longitude => $composableBuilder(
+    column: $table.longitude,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get addedAt => $composableBuilder(
+    column: $table.addedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FavoriteWaterbodiesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FavoriteWaterbodiesTable> {
+  $$FavoriteWaterbodiesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<double> get latitude =>
+      $composableBuilder(column: $table.latitude, builder: (column) => column);
+
+  GeneratedColumn<double> get longitude =>
+      $composableBuilder(column: $table.longitude, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+}
+
+class $$FavoriteWaterbodiesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FavoriteWaterbodiesTable,
+          FavoriteWaterbodyRow,
+          $$FavoriteWaterbodiesTableFilterComposer,
+          $$FavoriteWaterbodiesTableOrderingComposer,
+          $$FavoriteWaterbodiesTableAnnotationComposer,
+          $$FavoriteWaterbodiesTableCreateCompanionBuilder,
+          $$FavoriteWaterbodiesTableUpdateCompanionBuilder,
+          (
+            FavoriteWaterbodyRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FavoriteWaterbodiesTable,
+              FavoriteWaterbodyRow
+            >,
+          ),
+          FavoriteWaterbodyRow,
+          PrefetchHooks Function()
+        > {
+  $$FavoriteWaterbodiesTableTableManager(
+    _$AppDatabase db,
+    $FavoriteWaterbodiesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FavoriteWaterbodiesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FavoriteWaterbodiesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$FavoriteWaterbodiesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> userId = const Value.absent(),
+                Value<String> waterbodyId = const Value.absent(),
+                Value<String?> name = const Value.absent(),
+                Value<double?> latitude = const Value.absent(),
+                Value<double?> longitude = const Value.absent(),
+                Value<DateTime> addedAt = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FavoriteWaterbodiesCompanion(
+                userId: userId,
+                waterbodyId: waterbodyId,
+                name: name,
+                latitude: latitude,
+                longitude: longitude,
+                addedAt: addedAt,
+                version: version,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String userId,
+                required String waterbodyId,
+                Value<String?> name = const Value.absent(),
+                Value<double?> latitude = const Value.absent(),
+                Value<double?> longitude = const Value.absent(),
+                required DateTime addedAt,
+                Value<int> version = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FavoriteWaterbodiesCompanion.insert(
+                userId: userId,
+                waterbodyId: waterbodyId,
+                name: name,
+                latitude: latitude,
+                longitude: longitude,
+                addedAt: addedAt,
+                version: version,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FavoriteWaterbodiesTable, FavoriteWaterbodyRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FavoriteWaterbodiesTable,
+                    FavoriteWaterbodyRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FavoriteWaterbodiesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FavoriteWaterbodiesTable,
+      FavoriteWaterbodyRow,
+      $$FavoriteWaterbodiesTableFilterComposer,
+      $$FavoriteWaterbodiesTableOrderingComposer,
+      $$FavoriteWaterbodiesTableAnnotationComposer,
+      $$FavoriteWaterbodiesTableCreateCompanionBuilder,
+      $$FavoriteWaterbodiesTableUpdateCompanionBuilder,
+      (
+        FavoriteWaterbodyRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FavoriteWaterbodiesTable,
+          FavoriteWaterbodyRow
+        >,
+      ),
+      FavoriteWaterbodyRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -4868,4 +5611,6 @@ class $AppDatabaseManager {
       $$WeatherSnapshotsTableTableManager(_db, _db.weatherSnapshots);
   $$WaterbodyCardsTableTableManager get waterbodyCards =>
       $$WaterbodyCardsTableTableManager(_db, _db.waterbodyCards);
+  $$FavoriteWaterbodiesTableTableManager get favoriteWaterbodies =>
+      $$FavoriteWaterbodiesTableTableManager(_db, _db.favoriteWaterbodies);
 }

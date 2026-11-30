@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Modules\Waterbody;
 
+use App\Modules\Waterbody\Application\Sync\FavoriteWaterbodySyncEntity;
 use App\Modules\Waterbody\Application\WaterbodyRoutes;
 use App\Modules\Waterbody\Infrastructure\Console\ImportBathymetryCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodiesCommand;
 use App\Modules\Waterbody\Infrastructure\Google\GoogleRoutes;
 use App\Shared\Contracts\Providers\ProviderCache;
 use App\Shared\Contracts\Providers\ProviderCalls;
+use App\Shared\Contracts\Sync\SyncEntity;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\Application;
@@ -33,6 +35,7 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
             $app->make(ProviderCalls::class),
             $app->make(ProviderCache::class),
         ));
+        $this->app->tag([FavoriteWaterbodySyncEntity::class], SyncEntity::TAG);
     }
 
     public function boot(): void

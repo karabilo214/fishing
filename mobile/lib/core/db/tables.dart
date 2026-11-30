@@ -117,3 +117,22 @@ class WaterbodyCards extends Table {
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
+
+/// Favourite waterbodies (roadmap 2.3.6). A guest's stay on the phone; an
+/// account's are synchronised as entity "favorite_waterbody". Name and point
+/// let the list work before a waterbody is opened again.
+@DataClassName('FavoriteWaterbodyRow')
+class FavoriteWaterbodies extends Table {
+  TextColumn get userId => text()();
+  TextColumn get waterbodyId => text()();
+  TextColumn get name => text().nullable()();
+  RealColumn get latitude => real().nullable()();
+  RealColumn get longitude => real().nullable()();
+  DateTimeColumn get addedAt => dateTime()();
+
+  /// Server version; 0 until the server confirms it.
+  IntColumn get version => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {userId, waterbodyId};
+}

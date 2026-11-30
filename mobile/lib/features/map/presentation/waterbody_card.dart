@@ -22,6 +22,8 @@ class WaterbodyCard extends StatelessWidget {
     this.distanceM,
     this.weather,
     this.travel,
+    this.favorite,
+    this.onToggleFavorite,
     super.key,
   });
 
@@ -46,6 +48,10 @@ class WaterbodyCard extends StatelessWidget {
 
   /// By car from the user's position; null until known or without a network.
   final TravelEstimate? travel;
+
+  /// Null hides the star (no owner yet).
+  final bool? favorite;
+  final VoidCallback? onToggleFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +78,17 @@ class WaterbodyCard extends StatelessWidget {
                     style: theme.textTheme.titleLarge,
                   ),
                 ),
+                if (favorite case final bool isFavorite)
+                  IconButton(
+                    tooltip: isFavorite
+                        ? l10n.favoriteRemove
+                        : l10n.favoriteAdd,
+                    icon: Icon(
+                      isFavorite ? Icons.star : Icons.star_border,
+                      color: isFavorite ? Colors.amber.shade700 : null,
+                    ),
+                    onPressed: onToggleFavorite,
+                  ),
                 IconButton(
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   icon: const Icon(Icons.close),
