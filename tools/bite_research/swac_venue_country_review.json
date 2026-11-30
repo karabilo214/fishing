@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "source_bound_country_review_only",
+  "raw_root": "research-data/swac-venue-country-20261130",
+  "assets": [
+    {
+      "path": "club-waters.html",
+      "url": "https://saffronwaldenanglingclub.org/our-waters/",
+      "bytes": 138194,
+      "sha256": "5f1555b6e983940d634ed45d068e0b51f9922cad432021f01ed913f326b8bcd9"
+    },
+    {
+      "path": "lawn-home.html",
+      "url": "https://lawnfishery.co.uk/",
+      "bytes": 12166,
+      "sha256": "bf2fa74173304c9b70bbe52530efc4cf75e5c19b00fbd9ccb6c356a8ccf8a88c"
+    },
+    {
+      "path": "lawn-lakes.html",
+      "url": "https://lawnfishery.co.uk/the-lakes/",
+      "bytes": 12181,
+      "sha256": "52afd94a3a595076228d477e29dd6acd8329526701448d248ded8ccd58af5b5f"
+    }
+  ],
+  "download_audit": {
+    "new_html_requests": 3,
+    "new_bytes": 162541,
+    "html_limit": 4,
+    "byte_limit": 500000
+  },
+  "matches": [
+    {
+      "event_id": "swac20260517_bordeaux",
+      "source_field": "Bordeaux Pit",
+      "event_html_sha256": "2263def6f474cbd7cf52432c0ab4d125e2a662cfc770cae6dd844b146ed3c992",
+      "country": "GB",
+      "region": "Eurasia",
+      "proof_asset": "club-waters.html",
+      "proof": "Official club waters page names Bordeaux Pit between Littlebury and Little Chesterford in its Essex/Cambridgeshire waters, with British National Grid TL512414.",
+      "scope": "Venue complex only; large lake versus stock pond not resolved."
+    },
+    {
+      "event_id": "swac20251116_lawn",
+      "source_field": "Lawn Farm - Willow Lake",
+      "event_html_sha256": "b0af84bbf53338b5cf76e2836e6b7a308504a41c31246af03e34fcc8e1eee8a8",
+      "country": "GB",
+      "region": "Eurasia",
+      "proof_assets": [
+        "lawn-home.html",
+        "lawn-lakes.html"
+      ],
+      "proof": "Official fishery home locates Lawn Farm Fishery at Elsworth, Cambridgeshire; its lakes page explicitly names Willow Lake.",
+      "scope": "Named lake within official public fishery.",
+      "review_display_label": "Lawn Farm – Willow Lake"
+    }
+  ],
+  "limitations": [
+    "Country follows source-bound official venue evidence, not website domain or participant address.",
+    "No coordinates, angler positions, depth, actual method, catch fate, duration, targets or feeding groups inferred.",
+    "Stock lists and venue maximum depths are not session observations.",
+    "No new sessions or quota; attaches only to existing 37 participant entries.",
+    "No open reuse licence established; original source rights quarantine remains."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "baseline_reports": 8922,
+  "extension_reports": 64,
+  "existing_source_overlap_preserved": 9,
+  "new_source_identities_relative_to_baseline": 55,
+  "source_union_reports": 8977,
+  "already_integrated_additions_skipped": 0,
+  "returned_additions": 55,
+  "existing_records_mutated": false,
+  "quota_added": 0,
+  "effort_inferred": false,
+  "verified_sessions_created": 0,
+  "format": "fishtactix.himemasu-readonly-import-audit/v1",
+  "pure_replay_equal": true,
+  "writes": 0,
+  "network_calls": 0,
+  "source_pages": 203,
+  "rights_status": "public_factual_research_only_licence_unresolved",
+  "loader_network_and_writes_explicitly_forbidden": true,
+  "collection_state_before_after_equal": true,
+  "inventory_assets": 203,
+  "inventory_bytes": 12290716
+}

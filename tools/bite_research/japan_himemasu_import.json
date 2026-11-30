@@ -1,0 +1,50 @@
+{
+  "format": "fishtactix.himemasu-readonly-import-contract/v1",
+  "inputs": {
+    "plan": {
+      "path": "tools/bite_research/japan_himemasu_collection_plan.json",
+      "sha256": "568feccb4a816771f6cfd20dbf30e6bbb5a33d1ec141634ba1ac290593bec355"
+    },
+    "snapshot": {
+      "path": "tools/bite_research/japan_himemasu_collection_snapshot.json",
+      "sha256": "065a4e84c0fb400b8b6e981cfecd749857de03e5625d4b82dccff1bd6ee43ae0"
+    },
+    "audit": {
+      "path": "tools/bite_research/japan_himemasu_collection_audit.json",
+      "sha256": "e47d893c1cac920c0394f4e6de92a0817e0059a51c05ccd87a6839d6d4ee1d07"
+    },
+    "erratum": {
+      "path": "tools/bite_research/himemasu_policy_erratum_20261130.json",
+      "sha256": "da21ddffc089f91fdbc2cca4fae68f7a3f7da3389e0a09a50c79d67ac238c274"
+    },
+    "baseline_catalogue": {
+      "path": "tools/bite_research/japan_report_sources.json",
+      "sha256": "d36eb1e6317cabe3e66106711a1aaf8bdd28a6f25d5299107ec233c79c11ff39"
+    }
+  },
+  "expected_source_counts": {
+    "baseline_reports": 8922,
+    "extension_reports": 64,
+    "existing_source_overlap_preserved": 9,
+    "new_source_identities_relative_to_baseline": 55,
+    "source_union_reports": 8977
+  },
+  "integration": "Append returned additions after existing Casting baseline. Do not replace existing records, scope reviews, effort or profiles; run existing geography review after all imports.",
+  "integration_order": [
+    "Load the existing8922 Casting baseline and its existing scope/review enrichments normally.",
+    "Call this adapter with the complete records list; it returns additions only and never mutates existing records.",
+    "Append additions and asset inventory; attach the returned import audit under a separate report key.",
+    "Apply existing retailer geography review after all source imports. New rows deliberately start with country=None/region=Unresolved; archive origin is not fishing geography.",
+    "Keep source-reported clocks in context; no effort/group/quota is inferred. Apply any future reviewed profile/scope policy separately."
+  ],
+  "integration_call_example": [
+    "from .japan_himemasu_import import load_batch as load_himemasu_additions",
+    "additions, himemasu_audit, himemasu_assets = load_himemasu_additions(",
+    "    project_root, unit, existing_records=records, data_root=args.data,",
+    ")",
+    "records.extend(additions)",
+    "inventory.extend(himemasu_assets)"
+  ],
+  "data_root_semantics": "project_root resolves public code/sidecar pins; data_root resolves recorded research-data/... prefixes and may have any directory name.",
+  "asset_inventory_semantics": "All203source pages are provenance inputs, including171confirmed-empty archive months, not session rows. Two raw pages were reused; inventory bytes are12290716 whereas newly downloadedHTMLbytes were12142091."
+}

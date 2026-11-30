@@ -881,7 +881,10 @@ def summarise(records, profiles, groups):
                     cluster = row["context"].get("party_cluster_hash") or row["context"].get(
                         "probable_shared_outing_cluster_hash"
                     )
-                    if row["source_id"] == "noaa_mrip2024" and not cluster:
+                    if (
+                        row["source_id"] in {"noaa_mrip2022", "noaa_mrip2023", "noaa_mrip2024"}
+                        and not cluster
+                    ):
                         directed[row["region"] + ":independence_unresolved_units"].add(key)
                     else:
                         quota_key = (row["source_id"], cluster or row["unit_key"])
@@ -1316,6 +1319,21 @@ def main(argv=None):
     inventory += [
         {**asset, "root": str(japan_root.relative_to(args.data))} for asset in japan_assets
     ]
+    from .japan_himemasu_import import load_batch as load_himemasu_additions
+
+    himemasu_rows, himemasu_audit, himemasu_assets = load_himemasu_additions(
+        HERE.parents[1], unit, existing_records=records, data_root=args.data
+    )
+    records += himemasu_rows
+    inventory += [
+        {
+            **asset,
+            "root": str(Path(asset["path"]).parent),
+            "path": Path(asset["path"]).name,
+            "license": "unresolved_research_quarantine_no_product_export",
+        }
+        for asset in himemasu_assets
+    ]
     nies_root = args.data / "nies-fish-20261130"
     nies_records, nies_audit, nies_assets = load_nies_fish(
         nies_root, unit, xlsx_table, fetch=args.fetch_nies_fish
@@ -1359,6 +1377,44 @@ def main(argv=None):
     noaa_target_audit = apply_noaa_target_review(noaa_records, noaa_audit["archive_sha256"])
     records += noaa_records
     inventory += [{**asset, "root": str(noaa_root.relative_to(args.data))} for asset in noaa_assets]
+    from .noaa_historical_pilot import load_pilot as load_noaa_historical_pilot
+
+    historical_snapshot_path = HERE / "noaa_historical_pilot_snapshot_20261130.json"
+    historical_snapshot = json.loads(historical_snapshot_path.read_text())
+    for pin in (
+        historical_snapshot["source_pins"]
+        + historical_snapshot["target_mapping_review"]["dlnr_primary_assets"]
+    ):
+        path = Path(pin["path"])
+        if path.is_absolute() or ".." in path.parts:
+            raise ValueError("Unsafe historical source evidence path")
+        resolved = (
+            args.data.joinpath(*path.parts[1:])
+            if path.parts[0] == "research-data"
+            else HERE.parents[1] / path
+        )
+        session_corpus.verify(resolved.read_bytes(), pin)
+    for pin in historical_snapshot["target_mapping_review"]["biology_evidence_unchanged"]:
+        path = Path(pin["path"])
+        if path.is_absolute() or ".." in path.parts:
+            raise ValueError("Unsafe historical biology evidence path")
+        if hashlib.sha256((HERE.parents[1] / path).read_bytes()).hexdigest() != pin["sha256"]:
+            raise ValueError("Historical biological target review changed")
+    historical_root = args.data / "noaa-historical-pilot-20261130"
+    historical_rows, historical_audit, historical_assets = load_noaa_historical_pilot(
+        historical_root, unit
+    )
+    records += historical_rows
+    inventory += [
+        {
+            **asset,
+            "root": str(historical_root.relative_to(args.data)),
+            "source": f"noaa_mrip{asset['year']}",
+            "license": "US-public-domain",
+            "attribution": "NOAA Fisheries MRIP public-use historical interview pilot, 2022/2023.",
+        }
+        for asset in historical_assets
+    ]
     eurasia_root = args.data / "eurasia-new-20261130"
     eurasia_records, eurasia_audit, eurasia_assets = load_eurasia_pilot(
         eurasia_root, unit, fetch=args.fetch_eurasia_pilot
@@ -1513,6 +1569,9 @@ def main(argv=None):
     swac_rows, swac_audit, swac_assets = load_swac_competitions(
         swac_root, unit, repo_root=HERE.parents[1], data_root=args.data
     )
+    from .swac_competitions import attach_venue_country as attach_swac_venue_country
+
+    swac_country_audit = attach_swac_venue_country(swac_rows, HERE.parents[1], data_root=args.data)
     records += swac_rows
     for asset in swac_assets:
         path = Path(asset["path"])
@@ -1627,6 +1686,10 @@ def main(argv=None):
             ).hexdigest(),
             "noaa_sessions": noaa_audit,
             "noaa_target_review": noaa_target_audit,
+            "noaa_historical_pilot": historical_audit,
+            "noaa_historical_snapshot_sha256": hashlib.sha256(
+                historical_snapshot_path.read_bytes()
+            ).hexdigest(),
             "noaa_target_review_sha256": hashlib.sha256(NOAA_REVIEW.read_bytes()).hexdigest(),
             "japan_preparation": japan_preparation_audit,
             "japan_target_review_sha256": hashlib.sha256(JAPAN_REVIEW.read_bytes()).hexdigest(),
@@ -1642,6 +1705,7 @@ def main(argv=None):
             "retailer_weather_v2": retailer_weather_v2_audit,
             "bunbun_scope_batch2": bunbun_scope_audit,
             "swac_competitions": swac_audit,
+            "swac_venue_countries": swac_country_audit,
             "japan_waterbody_anchors": japan_anchor_audit,
             "japan_waterbody_anchors_sha256": hashlib.sha256(
                 japan_anchor_path.read_bytes()
@@ -1652,6 +1716,7 @@ def main(argv=None):
             "japan_scope_batch4": japan_scope_batch4_audit,
             "japan_scope_batch5": japan_scope_batch5_audit,
             "japan_scope_batch6": japan_scope_batch6_audit,
+            "himemasu_monthly_import": himemasu_audit,
             "japan_scope_batch6_review_sha256": hashlib.sha256(
                 JAPAN_SCOPE_BATCH6_REVIEW.read_bytes()
             ).hexdigest(),

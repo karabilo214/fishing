@@ -90,6 +90,30 @@ class SourceTargetReviewTests(unittest.TestCase):
         apply_noaa_target_review(records, self.sha)
         self.assertTrue(all(r["target_taxa"] == [] for r in records))
 
+    def test_exact_surgeonfish_targets_are_typical_herbivores_without_stage_inference(self):
+        profiles = json.loads(NOAA_REVIEW.with_name("feeding_profiles.json").read_text())[
+            "profiles"
+        ]
+        cases = [
+            ("8849010108", "EYESTRIPED SURGEONFISH", "Acanthurus dussumieri"),
+            ("8849010118", "CONVICT TANG", "Acanthurus triostegus"),
+        ]
+        for code, label, name in cases:
+            with self.subTest(code=code):
+                record = row(
+                    [code], [label], effort=3600, rate_ready=True, outcomes={"reported_catch": 0}
+                )
+                apply_noaa_target_review([record], self.sha)
+                self.assertEqual(record["target_taxa"], [name])
+                profile = next(p for p in profiles if p["scientific_name"] == name)
+                self.assertEqual(profile["group"], "herbivores")
+                self.assertEqual(profile["status"], "reviewed_typical_profile")
+                self.assertNotIn("life_stage", record["context"])
+                self.assertEqual(record["outcomes"], {"reported_catch": 0})
+        generic = row(["8849010000"], ["SURGEONFISH FAMILY"])
+        apply_noaa_target_review([generic], self.sha)
+        self.assertEqual(generic["target_taxa"], [])
+
     def test_herring_family_and_incidental_herring_do_not_resolve_target(self):
         family = row(["noaa_sp_code:8747010000"], ["HERRING FAMILY"])
         incidental = row(["unknown"], ["ANYTHING"], outcomes={"Clupea harengus": 5})

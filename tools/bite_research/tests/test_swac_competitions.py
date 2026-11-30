@@ -116,3 +116,85 @@ class PilotLoaderTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VenueCountryTests(unittest.TestCase):
+    def fixture(self, root):
+        folder = root / "data" / "venues"
+        folder.mkdir(parents=True)
+        (folder / "official.html").write_bytes(b"Official public venue")
+        review = dict(
+            raw_root="research-data/venues",
+            assets=[dict(path="official.html", bytes=21, sha256=sha(b"Official public venue"))],
+            matches=[
+                dict(
+                    event_id="event",
+                    source_field="Named lake",
+                    event_html_sha256="source-event",
+                    country="GB",
+                    region="Eurasia",
+                    proof_asset="official.html",
+                )
+            ],
+        )
+        record = dict(
+            source_id="swac_match_pilot",
+            country=None,
+            region="Unresolved",
+            effort=None,
+            outcomes={"score": None},
+            context=dict(
+                source_event_cluster="event",
+                waterbody_source_label="Named lake",
+                source_event_sha256="source-event",
+            ),
+        )
+        return review, record
+
+    def test_exact_official_venue_country_without_position_effort_or_zero(self):
+        from tools.bite_research.swac_competitions import attach_venue_country
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            review, record = self.fixture(root)
+            result = attach_venue_country([record], root, data_root=root / "data", review=review)
+            self.assertEqual(result["confirmed_existing_entries"], 1)
+            self.assertEqual(record["country"], "GB")
+            self.assertEqual(record["region"], "Eurasia")
+            self.assertIsNone(record["effort"])
+            self.assertEqual(record["outcomes"], {"score": None})
+            self.assertNotIn("coordinates", record["context"])
+            attach_venue_country([record], root, data_root=root / "data", review=review)
+
+    def test_changed_raw_evidence_fails_before_mutation(self):
+        import copy
+
+        from tools.bite_research.swac_competitions import attach_venue_country
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            review, record = self.fixture(root)
+            before = copy.deepcopy(record)
+            (root / "data/venues/official.html").write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                attach_venue_country([record], root, data_root=root / "data", review=review)
+            self.assertEqual(record, before)
+
+    def test_late_source_conflict_is_atomic_and_foreign_rows_untouched(self):
+        import copy
+
+        from tools.bite_research.swac_competitions import attach_venue_country
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            review, record = self.fixture(root)
+            conflict = copy.deepcopy(record)
+            conflict["context"]["source_event_sha256"] = "other"
+            records = [record, conflict]
+            before = copy.deepcopy(records)
+            with self.assertRaises(ValueError):
+                attach_venue_country(records, root, data_root=root / "data", review=review)
+            self.assertEqual(records, before)
+            foreign = {"source_id": "other"}
+            attach_venue_country([foreign], root, data_root=root / "data", review=review)
+            self.assertEqual(foreign, {"source_id": "other"})

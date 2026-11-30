@@ -143,6 +143,35 @@ class CorpusMergeTests(unittest.TestCase):
         self.assertEqual(group["worldwide_rate_ready_units"], 3)
         self.assertEqual(group["worldwide_remaining"], 2999)
 
+    def test_historical_noaa_missing_party_does_not_become_independent_session(self):
+        profiles = {
+            "profiles": [
+                {
+                    "scientific_name": "Clupea harengus",
+                    "group": "planktivores",
+                    "status": "reviewed_typical_profile",
+                }
+            ]
+        }
+        for year in (2022, 2023):
+            with self.subTest(year=year):
+                record = corpus.unit(
+                    f"noaa_mrip{year}",
+                    "trip",
+                    "angling_session",
+                    "North America",
+                    "US:unresolved",
+                    target_taxa=["Clupea harengus"],
+                    rate_ready=True,
+                    context={"party_cluster_hash": None},
+                )
+                group = corpus.summarise([record], profiles, ["planktivores"])["groups"][
+                    "planktivores"
+                ]
+                self.assertEqual(group["worldwide_rate_ready_units"], 1)
+                self.assertEqual(group["worldwide_quota_session_units"], 0)
+                self.assertEqual(group["North America:independence_unresolved_units"], 1)
+
     def test_one_ukrainian_post_cannot_be_reimported_under_a_different_review_id(self):
         rows = [
             corpus.unit(

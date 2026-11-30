@@ -196,3 +196,72 @@ def load_batch(raw_root, factory=None, *, catalogue=None, repo_root=ROOT, data_r
         new_network_requests=0,
     )
     return output, audit, assets
+
+
+def attach_venue_country(records, root, *, data_root=None, review=None):
+    """Verify official venue evidence before attaching country-only context."""
+    review_path = Path(__file__).with_name("swac_venue_country_review.json")
+    payload = (
+        review_path.read_bytes() if review is None else json.dumps(review, sort_keys=True).encode()
+    )
+    review = json.loads(payload)
+    recorded = Path(review["raw_root"])
+    if recorded.is_absolute() or ".." in recorded.parts or recorded.parts[0] != "research-data":
+        raise ValueError("Unsafe venue evidence root")
+    source_root = Path(data_root or Path(root) / "research-data").joinpath(*recorded.parts[1:])
+    assets = {}
+    for asset in review["assets"]:
+        relative = Path(asset["path"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("Unsafe venue asset path")
+        raw = (source_root / relative).read_bytes()
+        if len(raw) != asset["bytes"] or sha(raw) != asset["sha256"]:
+            raise ValueError("Venue evidence SHA/length changed")
+        if asset["path"] in assets:
+            raise ValueError("Duplicate venue evidence asset")
+        assets[asset["path"]] = asset
+    matches = {m["event_id"]: m for m in review["matches"]}
+    if len(matches) != len(review["matches"]):
+        raise ValueError("Duplicate venue match")
+    pending = []
+    for record in records:
+        if record["source_id"] != "swac_match_pilot":
+            continue
+        context = record["context"]
+        match = matches.get(context["source_event_cluster"])
+        if (
+            match is None
+            or match["source_field"] != context["waterbody_source_label"]
+            or match["event_html_sha256"] != context["source_event_sha256"]
+            or match["country"] != "GB"
+            or match["region"] != "Eurasia"
+        ):
+            raise ValueError("Competition row is not bound to reviewed venue")
+        proofs = match.get("proof_assets", [match.get("proof_asset")])
+        if not proofs or any(path not in assets for path in proofs):
+            raise ValueError("Venue proof asset missing")
+        evidence = {
+            "review_sha256": sha(payload),
+            "source_event_cluster": match["event_id"],
+            "source_event_sha256": match["event_html_sha256"],
+            "country": "GB",
+            "spatial_role": "official_venue_country_only_not_angler_position",
+            "proof_asset_sha256": [assets[path]["sha256"] for path in proofs],
+        }
+        existing = context.get("reviewed_venue_country")
+        if (
+            record.get("country") not in {None, "GB"}
+            or record.get("region") not in {"Unresolved", "Eurasia"}
+            or (existing is not None and existing != evidence)
+        ):
+            raise ValueError("Conflicting existing venue geography")
+        pending.append((record, evidence))
+    for record, evidence in pending:
+        record.update(country="GB", region="Eurasia")
+        record["context"]["reviewed_venue_country"] = evidence
+    return {
+        "confirmed_existing_entries": len(pending),
+        "source_assets_verified": len(assets),
+        "quota_added": 0,
+        "positions_or_effort_changed": False,
+    }

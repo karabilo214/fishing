@@ -1,0 +1,121 @@
+{
+  "format": "fishtactix.canada-freshwater-discovery/v1",
+  "reviewed_on": "2026-11-30",
+  "scope": "Metadata-first screen of BC, Ontario, Quebec, Minnesota and Wisconsin freshwater trips for mixed feeders, planktivores and herbivores.",
+  "raw_sessions_obtained": 0,
+  "quota_added": 0,
+  "product_export_enabled": false,
+  "metadata_bytes_cached": 63888,
+  "assets": [
+    {
+      "path": "research-data/canada-freshwater-discovery-20261130/bc-robots.txt",
+      "url": "https://catalogue.data.gov.bc.ca/robots.txt",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 263,
+      "sha256": "1cd2aca146874c1d52cc03c3ed838088073dc5d59a1a6ee670c18acf2aeeef40"
+    },
+    {
+      "path": "research-data/canada-freshwater-discovery-20261130/usgs-kokanee-robots.txt",
+      "url": "https://pubs.usgs.gov/robots.txt",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 34,
+      "sha256": "df13bf0ac4c68eb5196014d6f05a881f68161b7faeedfdd79fe8770767f86836"
+    },
+    {
+      "path": "research-data/canada-freshwater-discovery-20261130/usgs-kokanee.html",
+      "url": "https://pubs.usgs.gov/publication/70228268",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 63591,
+      "sha256": "a0811e9840ce5361d861fdc0aa6257d8179a3dee9956f7a8fad165178622745c"
+    },
+    {
+      "path": "research-data/canada-freshwater-discovery-20261130/minnesota-creel-index-robots.txt",
+      "url": "https://www.dnr.state.mn.us/robots.txt",
+      "redirect_followed": false,
+      "status": 403,
+      "location": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "bc_catalogue_policy",
+      "published_api_docs": "https://bcgov.github.io/data-publication/pages/dps_bcdc_api_w_common_calls.html",
+      "robots_url": "https://catalogue.data.gov.bc.ca/robots.txt",
+      "status": "automation_api_disallowed_stopped_before_query",
+      "finding": "Live robots.txt disallows /api/ and /client-api/ and specifies a 10-second crawl delay. The documented package_search request was not sent.",
+      "action": "Inspect independently published public dataset pages when found. No catalogue search was run, so no absence claim is justified."
+    },
+    {
+      "id": "idaho_kokanee_2016_2017",
+      "primary_url": "https://pubs.usgs.gov/publication/70228268",
+      "doi": "10.1002/nafm.10395",
+      "title": "Influence of population density and length structure on angler catch rate in kokanee fisheries",
+      "publisher": "USGS publicationrecord for agency/university study",
+      "target": "Explicit Kokanee in five Idaho fisheries during 2016 and 2017.",
+      "protocol_evidence": "The primary abstract describes comparisons of creel, trawl and gill-net samples, density, length and angler catch rates. Net catches cannot be treated as angling trips.",
+      "raw_schema_verified": false,
+      "raw_rights": "Not established. Government metadata hosting does not license unpublished interview rows.",
+      "blocker": "The USGS publication record links to the publisher and citations, with no raw data release or interview table. The publisher link led to an inaccessible CDN. Public code search found no additional data link.",
+      "action": "Follow a separately published raw release or institutional data record if found. No external contact was sent."
+    },
+    {
+      "id": "afc_lac_saint_pierre_2022_2023",
+      "primary_urls": [
+        "https://afclacst-pierre.org/projets/",
+        "https://afclacst-pierre.org/profil-du-pecheur/accueil/",
+        "https://afclacst-pierre.org/blogue/202203/projet-sensibilisation-peche-dhiver-2021-2022/"
+      ],
+      "candidate_targets": "Carp and channel catfish are locally relevant, but no target-level raw rows were obtained.",
+      "finding": "Primary project descriptions advertise voluntary effort/catch surveys in 2022–2023 and personalized fishing statistics. The member homepage advertises personal statistics rather than a public research download.",
+      "blocker": "Subsequent ordinary requests returned a browser challenge. No challenge or member authentication was bypassed.",
+      "raw_schema_verified": false,
+      "rights": "No public raw-data reuse basis established. Personal account statistics do not authorize access to other anglers records.",
+      "action": "Look for a separately published research dataset or report appendix; do not extract member profiles."
+    },
+    {
+      "id": "ontario_2020_survey",
+      "primary_url": "https://www.ontario.ca/page/summary-results-2020-recreational-fishing-survey-ontario",
+      "government_report_url": "https://files.ontario.ca/mnrf-2020-recreational-fishing-survey-results-en-2023-06-14.pdf",
+      "finding": "Published descriptions concern annual fishing activity, catch, harvest and preferences. They do not establish dated individual trips. The report uses a catfish family grouping rather than exact Channel Catfish.",
+      "blocker": "An ordinary primary-page request returned 403. No retry or authentication bypass; no raw trip download identified.",
+      "raw_schema_verified": false
+    },
+    {
+      "id": "minnesota_creel_index",
+      "primary_url": "https://www.dnr.state.mn.us/areas/fisheries/saukrapids/creelsurvey.html",
+      "finding": "The primary DNR index publishes 13 PDF summary/final report links for Sauk, Maple, Clearwater, Buffalo and Pulaski lakes. No CSV/XLS interview table is linked.",
+      "blocker": "The local robots.txt request returned 403; the subsequent index GET was not issued. No retry. A primary web-rendered index was reviewed earlier.",
+      "raw_schema_verified": false
+    },
+    {
+      "id": "wisconsin_1990_2017_harvest",
+      "primary_publication": "https://doi.org/10.1002/fsh.10486",
+      "finding": "The paper describes 267 lakes during 1990–2017 and annual lake harvest estimation. It describes underlying WDNR creel data as unpublished. An EDI citation alone does not establish individual trip rows; no raw download was made.",
+      "status": "schema_not_verified_no_quota"
+    },
+    {
+      "id": "mycatch_movement_dryad_2022",
+      "primary_url": "https://datadryad.org/dataset/doi:10.5061/dryad.6m905qg3j",
+      "candidate_small_metadata": "README: 8.13 KB; Angler_Data: 53.04 KB; all files: 6.51 MB.",
+      "finding": "Primary metadata concerns angler movement and subbasin traffic in Alberta, including missing trip reporting. Catch, effort and target fields were not established from the landing page.",
+      "blocker": "The published README download returned 403. No alternate API or transport was used.",
+      "raw_schema_verified": false
+    },
+    {
+      "id": "mycatch_exemplary_survey_existing_exclusion",
+      "primary_url": "https://datadryad.org/dataset/doi:10.5061/dryad.1vhhmgr3m",
+      "existing_registry": "tools/bite_research/session_sources.json",
+      "finding": "The primary landing-page README explicitly says the 1,500 samples are artificially created and randomly shuffled examples, not actual individual responses. They are not 1,500 real trips.",
+      "download": "The published README download returned 403. The accessible landing page already gives the synthetic-data warning. No CSV was downloaded."
+    }
+  ],
+  "constraints": [
+    "No new MRIP years or Pacific MRFSS downloads.",
+    "No core, profile, target mapping or corpus modifications.",
+    "Aggregates, examples, fish counts and movement records were not counted as independent trips.",
+    "This screen establishes selected source constraints; it does not prove that no Canadian or US raw data exists."
+  ]
+}

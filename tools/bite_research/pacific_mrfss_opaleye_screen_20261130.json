@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "status": "metadata_verified_archive_download_pending_parent_review",
+  "source_id_candidate": "noaa_pacific_mrfss_historical",
+  "raw_root": "research-data/pacific-mrfss-screen-20261130",
+  "evidence": {
+    "assets": [
+      {
+        "path": "pacific-csv-index.html",
+        "url": "https://www.st.nmfs.noaa.gov/st1/recreational/MRFSS_Survey_Data/Intercept/Pacific/CSV/",
+        "bytes": 3872,
+        "sha256": "7bc50697d80c8483875a5f5e1f42cf2abf09c15da44ddf600c4730f4bac7bb31"
+      },
+      {
+        "path": "data-structures.pdf",
+        "url": "https://www.st.nmfs.noaa.gov/st1/recreational/pubs/data_users/chap_2.pdf",
+        "bytes": 20068,
+        "sha256": "4583dbba2298161a01de4c9fb7eadf199db71930cbb07ccf585dfef43ffe36b0"
+      },
+      {
+        "path": "biology.html",
+        "url": "https://cdfwmarine.wordpress.com/2024/03/13/creature-feature-opaleye/",
+        "bytes": 158284,
+        "sha256": "4097f22e99f9327079d4beafd41b5cbde837bf87406a33472413e0405a3a0c2f"
+      }
+    ],
+    "archive_head": {
+      "url": "https://www.st.nmfs.noaa.gov/st1/recreational/MRFSS_Survey_Data/Intercept/Pacific/CSV/int1995_PC.zip",
+      "method": "HEAD",
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/zip",
+        "Content-Length": "1125066",
+        "Last-Modified": "Thu, 16 Aug 2012 18:13:59 GMT"
+      }
+    }
+  },
+  "official_catalogue": "https://www.st.nmfs.noaa.gov/st1/recreational/MRFSS_Survey_Data/Intercept/Pacific/CSV/",
+  "availability": {
+    "csv_years_published": [
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006
+    ],
+    "requested_historical_window": "1980–2003; published CSV directory directly verifies 1993–2003 subset only",
+    "smallest_archive_1993_2003": "int1995_PC.zip",
+    "body_downloaded": false
+  },
+  "biology": {
+    "source": "https://cdfwmarine.wordpress.com/2024/03/13/creature-feature-opaleye/",
+    "source_authority": "California Department of Fish and Wildlife Marine Management News",
+    "source_label": "OPALEYE",
+    "scientific_name": "Girella nigricans",
+    "typical_profile": "marine algal grazer with invertebrate intake",
+    "conditionality": "Not exclusive plant diet. Geographic/temperature variation reported in Behrens and Lafferty 2012; PMC encounter was a browser challenge and was not bypassed.",
+    "primary_research_lead": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3448717/",
+    "salinity_domain": "marine",
+    "transfer_limit": "Does not establish freshwater coefficients or automatic transfer to Eurasian fish."
+  },
+  "schema_primary": {
+    "url": "https://www.st.nmfs.noaa.gov/st1/recreational/pubs/data_users/chap_2.pdf",
+    "I1": "One angler/trip interview; hours fished, gear, target species, catch presence/absence, contributor count and linked record totals.",
+    "I2": "Unavailable catch by species/disposition; NUM_FISH additive, species self-reported.",
+    "I3": "Available catch fish measurements; FISHINSP repeated across measurements of a species and NOT additive.",
+    "I4": "Links combined available catch to another interview; cannot assign a personal zero from missing own catch.",
+    "I6": "Links interviews to first interview of fishing party, introduced 1991; cluster rather than treating each as independent.",
+    "privacy": "Raw ID_CODE includes interviewer/date identifiers; do not publicly export.",
+    "date_limit": "Interview date is not established actual fishing start or full active window.",
+    "pending": "Actual 1995 CSV headers, year-specific target codes, hook-and-line gear, completion, individual allocation and explicit whole-zero masks require archive inspection."
+  },
+  "proposed_bounded_pilot": {
+    "archive": "int1995_PC.zip",
+    "published_url": "https://www.st.nmfs.noaa.gov/st1/recreational/MRFSS_Survey_Data/Intercept/Pacific/CSV/int1995_PC.zip",
+    "head_content_length": 1125066,
+    "maximum_download_bytes": 1200000,
+    "maximum_archives": 1,
+    "maximum_uncompressed_bytes": 30000000,
+    "no_retries": true,
+    "stop_on_http_barrier": true,
+    "purpose": "Inspect original CSV schema, California opaleye target interview count, effort/gear/party/zero masks; do not add catch-derived targets or claim quota before review."
+  },
+  "rights": {
+    "authority": "Official NOAA public download directory",
+    "open_licence_text_verified": false,
+    "status": "Public access established; dataset-specific reuse/disclaimer review remains pending before product use."
+  },
+  "quota_new": 0,
+  "limitations": [
+    "No archive downloaded and no session count claimed.",
+    "No CRFS R7 aggregated blocks used.",
+    "Directory includes 2004–2006, but requested pilot intentionally within historical pre-2004 period.",
+    "Halfmoon and sea chub are not assigned a feeding group or species mapping in this review."
+  ]
+}

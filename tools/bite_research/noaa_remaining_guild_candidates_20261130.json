@@ -1,0 +1,2613 @@
+{
+  "schema_version": 1,
+  "source": "noaa_mrip2024",
+  "archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+  "status": "candidate_screen_no_group_activation",
+  "all_target_label_count": 280,
+  "complete_target_count_catalogue": [
+    {
+      "source_code": "noaa_sp_code:8835020102",
+      "source_label": "STRIPED BASS",
+      "interviews": 12494,
+      "rate_ready_sessions": 11424,
+      "ready_zero_sessions": 4740,
+      "rate_ready_identified_party_clusters": 7154
+    },
+    {
+      "source_code": "noaa_sp_code:8835440901",
+      "source_label": "RED DRUM",
+      "interviews": 9771,
+      "rate_ready_sessions": 8310,
+      "ready_zero_sessions": 2115,
+      "rate_ready_identified_party_clusters": 5148
+    },
+    {
+      "source_code": "noaa_sp_code:8857030301",
+      "source_label": "SUMMER FLOUNDER",
+      "interviews": 8856,
+      "rate_ready_sessions": 7928,
+      "ready_zero_sessions": 1755,
+      "rate_ready_identified_party_clusters": 4214
+    },
+    {
+      "source_code": "noaa_sp_code:8835440102",
+      "source_label": "SPOTTED SEATROUT",
+      "interviews": 6339,
+      "rate_ready_sessions": 4851,
+      "ready_zero_sessions": 1228,
+      "rate_ready_identified_party_clusters": 3089
+    },
+    {
+      "source_code": "noaa_sp_code:8835020301",
+      "source_label": "BLACK SEA BASS",
+      "interviews": 4852,
+      "rate_ready_sessions": 3861,
+      "ready_zero_sessions": 250,
+      "rate_ready_identified_party_clusters": 1228
+    },
+    {
+      "source_code": "noaa_sp_code:8835250101",
+      "source_label": "BLUEFISH",
+      "interviews": 3246,
+      "rate_ready_sessions": 2951,
+      "ready_zero_sessions": 1350,
+      "rate_ready_identified_party_clusters": 2188
+    },
+    {
+      "source_code": "noaa_sp_code:8839010101",
+      "source_label": "TAUTOG",
+      "interviews": 2859,
+      "rate_ready_sessions": 2457,
+      "ready_zero_sessions": 458,
+      "rate_ready_identified_party_clusters": 1390
+    },
+    {
+      "source_code": "noaa_sp_code:8835430101",
+      "source_label": "SCUP",
+      "interviews": 2479,
+      "rate_ready_sessions": 2114,
+      "ready_zero_sessions": 405,
+      "rate_ready_identified_party_clusters": 1157
+    },
+    {
+      "source_code": "noaa_sp_code:8835010105",
+      "source_label": "COMMON SNOOK",
+      "interviews": 2163,
+      "rate_ready_sessions": 1914,
+      "ready_zero_sessions": 382,
+      "rate_ready_identified_party_clusters": 1229
+    },
+    {
+      "source_code": "noaa_sp_code:8835430301",
+      "source_label": "SHEEPSHEAD",
+      "interviews": 1941,
+      "rate_ready_sessions": 1484,
+      "ready_zero_sessions": 371,
+      "rate_ready_identified_party_clusters": 1031
+    },
+    {
+      "source_code": "noaa_sp_code:8850030502",
+      "source_label": "SPANISH MACKEREL",
+      "interviews": 2300,
+      "rate_ready_sessions": 1457,
+      "ready_zero_sessions": 357,
+      "rate_ready_identified_party_clusters": 1184
+    },
+    {
+      "source_code": "noaa_sp_code:8850030302",
+      "source_label": "ATLANTIC MACKEREL",
+      "interviews": 1520,
+      "rate_ready_sessions": 1349,
+      "ready_zero_sessions": 273,
+      "rate_ready_identified_party_clusters": 723
+    },
+    {
+      "source_code": "noaa_sp_code:8850030402",
+      "source_label": "BLUEFIN TUNA",
+      "interviews": 1130,
+      "rate_ready_sessions": 1019,
+      "ready_zero_sessions": 465,
+      "rate_ready_identified_party_clusters": 441
+    },
+    {
+      "source_code": "noaa_sp_code:8857030300",
+      "source_label": "LEFTEYE FLOUNDER GENUS",
+      "interviews": 1041,
+      "rate_ready_sessions": 955,
+      "ready_zero_sessions": 229,
+      "rate_ready_identified_party_clusters": 567
+    },
+    {
+      "source_code": "noaa_sp_code:8850030501",
+      "source_label": "KING MACKEREL",
+      "interviews": 1379,
+      "rate_ready_sessions": 874,
+      "ready_zero_sessions": 262,
+      "rate_ready_identified_party_clusters": 546
+    },
+    {
+      "source_code": "noaa_sp_code:8791031301",
+      "source_label": "HADDOCK",
+      "interviews": 1200,
+      "rate_ready_sessions": 834,
+      "ready_zero_sessions": 16,
+      "rate_ready_identified_party_clusters": 211
+    },
+    {
+      "source_code": "noaa_sp_code:8835360102",
+      "source_label": "GRAY SNAPPER",
+      "interviews": 1292,
+      "rate_ready_sessions": 762,
+      "ready_zero_sessions": 123,
+      "rate_ready_identified_party_clusters": 567
+    },
+    {
+      "source_code": "noaa_sp_code:8835440801",
+      "source_label": "BLACK DRUM",
+      "interviews": 856,
+      "rate_ready_sessions": 721,
+      "ready_zero_sessions": 204,
+      "rate_ready_identified_party_clusters": 503
+    },
+    {
+      "source_code": "noaa_sp_code:8835290101",
+      "source_label": "DOLPHIN",
+      "interviews": 1393,
+      "rate_ready_sessions": 714,
+      "ready_zero_sessions": 270,
+      "rate_ready_identified_party_clusters": 347
+    },
+    {
+      "source_code": "noaa_sp_code:8738020201",
+      "source_label": "ATLANTIC TARPON",
+      "interviews": 716,
+      "rate_ready_sessions": 690,
+      "ready_zero_sessions": 246,
+      "rate_ready_identified_party_clusters": 440
+    },
+    {
+      "source_code": "noaa_sp_code:8835260101",
+      "source_label": "COBIA",
+      "interviews": 674,
+      "rate_ready_sessions": 561,
+      "ready_zero_sessions": 190,
+      "rate_ready_identified_party_clusters": 319
+    },
+    {
+      "source_code": "noaa_sp_code:8835440702",
+      "source_label": "ATLANTIC CROAKER",
+      "interviews": 623,
+      "rate_ready_sessions": 511,
+      "ready_zero_sessions": 84,
+      "rate_ready_identified_party_clusters": 335
+    },
+    {
+      "source_code": "noaa_sp_code:8835440600",
+      "source_label": "KINGFISH GENUS",
+      "interviews": 561,
+      "rate_ready_sessions": 500,
+      "ready_zero_sessions": 86,
+      "rate_ready_identified_party_clusters": 405
+    },
+    {
+      "source_code": "noaa_sp_code:8850030202",
+      "source_label": "ATLANTIC BONITO",
+      "interviews": 596,
+      "rate_ready_sessions": 497,
+      "ready_zero_sessions": 141,
+      "rate_ready_identified_party_clusters": 344
+    },
+    {
+      "source_code": "noaa_sp_code:8835440401",
+      "source_label": "SPOT",
+      "interviews": 558,
+      "rate_ready_sessions": 485,
+      "ready_zero_sessions": 90,
+      "rate_ready_identified_party_clusters": 364
+    },
+    {
+      "source_code": "noaa_sp_code:8835280901",
+      "source_label": "FLORIDA POMPANO",
+      "interviews": 489,
+      "rate_ready_sessions": 464,
+      "ready_zero_sessions": 146,
+      "rate_ready_identified_party_clusters": 435
+    },
+    {
+      "source_code": "noaa_sp_code:8791030402",
+      "source_label": "ATLANTIC COD",
+      "interviews": 591,
+      "rate_ready_sessions": 449,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 86
+    },
+    {
+      "source_code": "noaa_sp_code:8850030102",
+      "source_label": "LITTLE TUNNY",
+      "interviews": 478,
+      "rate_ready_sessions": 445,
+      "ready_zero_sessions": 132,
+      "rate_ready_identified_party_clusters": 328
+    },
+    {
+      "source_code": "noaa_sp_code:8835360000",
+      "source_label": "SNAPPER FAMILY",
+      "interviews": 620,
+      "rate_ready_sessions": 415,
+      "ready_zero_sessions": 101,
+      "rate_ready_identified_party_clusters": 330
+    },
+    {
+      "source_code": "noaa_sp_code:8791030901",
+      "source_label": "POLLOCK",
+      "interviews": 541,
+      "rate_ready_sessions": 392,
+      "ready_zero_sessions": 7,
+      "rate_ready_identified_party_clusters": 99
+    },
+    {
+      "source_code": "noaa_sp_code:8850030400",
+      "source_label": "TUNA GENUS",
+      "interviews": 735,
+      "rate_ready_sessions": 352,
+      "ready_zero_sessions": 156,
+      "rate_ready_identified_party_clusters": 156
+    },
+    {
+      "source_code": "noaa_sp_code:8835010100",
+      "source_label": "SNOOK GENUS",
+      "interviews": 379,
+      "rate_ready_sessions": 350,
+      "ready_zero_sessions": 130,
+      "rate_ready_identified_party_clusters": 252
+    },
+    {
+      "source_code": "noaa_sp_code:8850030601",
+      "source_label": "WAHOO",
+      "interviews": 470,
+      "rate_ready_sessions": 337,
+      "ready_zero_sessions": 133,
+      "rate_ready_identified_party_clusters": 204
+    },
+    {
+      "source_code": "noaa_sp_code:8835360107",
+      "source_label": "RED SNAPPER",
+      "interviews": 2976,
+      "rate_ready_sessions": 335,
+      "ready_zero_sessions": 61,
+      "rate_ready_identified_party_clusters": 161
+    },
+    {
+      "source_code": "noaa_sp_code:8835020101",
+      "source_label": "WHITE PERCH",
+      "interviews": 448,
+      "rate_ready_sessions": 317,
+      "ready_zero_sessions": 101,
+      "rate_ready_identified_party_clusters": 231
+    },
+    {
+      "source_code": "noaa_sp_code:8850030403",
+      "source_label": "YELLOWFIN TUNA",
+      "interviews": 399,
+      "rate_ready_sessions": 293,
+      "ready_zero_sessions": 129,
+      "rate_ready_identified_party_clusters": 149
+    },
+    {
+      "source_code": "noaa_sp_code:8835360103",
+      "source_label": "MUTTON SNAPPER",
+      "interviews": 281,
+      "rate_ready_sessions": 197,
+      "ready_zero_sessions": 35,
+      "rate_ready_identified_party_clusters": 150
+    },
+    {
+      "source_code": "noaa_sp_code:8857030304",
+      "source_label": "SOUTHERN FLOUNDER",
+      "interviews": 249,
+      "rate_ready_sessions": 192,
+      "ready_zero_sessions": 51,
+      "rate_ready_identified_party_clusters": 151
+    },
+    {
+      "source_code": "noaa_sp_code:8777020102",
+      "source_label": "BLUE CATFISH",
+      "interviews": 214,
+      "rate_ready_sessions": 182,
+      "ready_zero_sessions": 78,
+      "rate_ready_identified_party_clusters": 145
+    },
+    {
+      "source_code": "noaa_sp_code:8835440601",
+      "source_label": "SOUTHERN KINGFISH",
+      "interviews": 234,
+      "rate_ready_sessions": 178,
+      "ready_zero_sessions": 43,
+      "rate_ready_identified_party_clusters": 153
+    },
+    {
+      "source_code": "noaa_sp_code:1000000002",
+      "source_label": "UNIDENTIFIED SHARKS",
+      "interviews": 178,
+      "rate_ready_sessions": 169,
+      "ready_zero_sessions": 41,
+      "rate_ready_identified_party_clusters": 95
+    },
+    {
+      "source_code": "noaa_sp_code:8835280311",
+      "source_label": "BLUEFIN TREVALLY",
+      "interviews": 162,
+      "rate_ready_sessions": 150,
+      "ready_zero_sessions": 89,
+      "rate_ready_identified_party_clusters": 148
+    },
+    {
+      "source_code": "noaa_sp_code:8850060101",
+      "source_label": "SAILFISH",
+      "interviews": 210,
+      "rate_ready_sessions": 148,
+      "ready_zero_sessions": 51,
+      "rate_ready_identified_party_clusters": 69
+    },
+    {
+      "source_code": "noaa_sp_code:8791031001",
+      "source_label": "RED HAKE",
+      "interviews": 196,
+      "rate_ready_sessions": 143,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 22
+    },
+    {
+      "source_code": "noaa_sp_code:8708020000",
+      "source_label": "REQUIEM SHARK FAMILY",
+      "interviews": 169,
+      "rate_ready_sessions": 139,
+      "ready_zero_sessions": 33,
+      "rate_ready_identified_party_clusters": 65
+    },
+    {
+      "source_code": "noaa_sp_code:8835440104",
+      "source_label": "WEAKFISH",
+      "interviews": 182,
+      "rate_ready_sessions": 137,
+      "ready_zero_sessions": 32,
+      "rate_ready_identified_party_clusters": 80
+    },
+    {
+      "source_code": "noaa_sp_code:8835160602",
+      "source_label": "LARGEMOUTH BASS",
+      "interviews": 135,
+      "rate_ready_sessions": 135,
+      "ready_zero_sessions": 40,
+      "rate_ready_identified_party_clusters": 96
+    },
+    {
+      "source_code": "noaa_sp_code:8835440106",
+      "source_label": "SAND SEATROUT",
+      "interviews": 217,
+      "rate_ready_sessions": 132,
+      "ready_zero_sessions": 20,
+      "rate_ready_identified_party_clusters": 103
+    },
+    {
+      "source_code": "noaa_sp_code:8857042001",
+      "source_label": "WINTER FLOUNDER",
+      "interviews": 151,
+      "rate_ready_sessions": 126,
+      "ready_zero_sessions": 61,
+      "rate_ready_identified_party_clusters": 76
+    },
+    {
+      "source_code": "noaa_sp_code:8835280601",
+      "source_label": "BIGEYE SCAD",
+      "interviews": 133,
+      "rate_ready_sessions": 125,
+      "ready_zero_sessions": 41,
+      "rate_ready_identified_party_clusters": 123
+    },
+    {
+      "source_code": "noaa_sp_code:8860020201",
+      "source_label": "GRAY TRIGGERFISH",
+      "interviews": 611,
+      "rate_ready_sessions": 123,
+      "ready_zero_sessions": 14,
+      "rate_ready_identified_party_clusters": 50
+    },
+    {
+      "source_code": "noaa_sp_code:8747010401",
+      "source_label": "ATLANTIC MENHADEN",
+      "interviews": 129,
+      "rate_ready_sessions": 120,
+      "ready_zero_sessions": 22,
+      "rate_ready_identified_party_clusters": 73
+    },
+    {
+      "source_code": "noaa_sp_code:8835280000",
+      "source_label": "JACK FAMILY",
+      "interviews": 127,
+      "rate_ready_sessions": 120,
+      "ready_zero_sessions": 66,
+      "rate_ready_identified_party_clusters": 110
+    },
+    {
+      "source_code": "noaa_sp_code:8835380101",
+      "source_label": "TRIPLETAIL",
+      "interviews": 128,
+      "rate_ready_sessions": 116,
+      "ready_zero_sessions": 52,
+      "rate_ready_identified_party_clusters": 64
+    },
+    {
+      "source_code": "noaa_sp_code:8835020501",
+      "source_label": "GAG",
+      "interviews": 230,
+      "rate_ready_sessions": 105,
+      "ready_zero_sessions": 14,
+      "rate_ready_identified_party_clusters": 64
+    },
+    {
+      "source_code": "noaa_sp_code:8835280310",
+      "source_label": "GIANT TREVALLY",
+      "interviews": 106,
+      "rate_ready_sessions": 103,
+      "ready_zero_sessions": 62,
+      "rate_ready_identified_party_clusters": 101
+    },
+    {
+      "source_code": "noaa_sp_code:8777020105",
+      "source_label": "CHANNEL CATFISH",
+      "interviews": 112,
+      "rate_ready_sessions": 102,
+      "ready_zero_sessions": 48,
+      "rate_ready_identified_party_clusters": 75
+    },
+    {
+      "source_code": "noaa_sp_code:8835360401",
+      "source_label": "YELLOWTAIL SNAPPER",
+      "interviews": 288,
+      "rate_ready_sessions": 98,
+      "ready_zero_sessions": 7,
+      "rate_ready_identified_party_clusters": 63
+    },
+    {
+      "source_code": "noaa_sp_code:8835360501",
+      "source_label": "VERMILION SNAPPER",
+      "interviews": 1079,
+      "rate_ready_sessions": 91,
+      "ready_zero_sessions": 10,
+      "rate_ready_identified_party_clusters": 35
+    },
+    {
+      "source_code": "noaa_sp_code:8835280902",
+      "source_label": "PERMIT",
+      "interviews": 87,
+      "rate_ready_sessions": 82,
+      "ready_zero_sessions": 27,
+      "rate_ready_identified_party_clusters": 59
+    },
+    {
+      "source_code": "noaa_sp_code:8835440602",
+      "source_label": "GULF KINGFISH",
+      "interviews": 87,
+      "rate_ready_sessions": 79,
+      "ready_zero_sessions": 28,
+      "rate_ready_identified_party_clusters": 74
+    },
+    {
+      "source_code": "noaa_sp_code:8739010103",
+      "source_label": "SMALLMOUTH BONEFISH",
+      "interviews": 78,
+      "rate_ready_sessions": 78,
+      "ready_zero_sessions": 51,
+      "rate_ready_identified_party_clusters": 78
+    },
+    {
+      "source_code": "noaa_sp_code:8835440603",
+      "source_label": "NORTHERN KINGFISH",
+      "interviews": 79,
+      "rate_ready_sessions": 78,
+      "ready_zero_sessions": 21,
+      "rate_ready_identified_party_clusters": 63
+    },
+    {
+      "source_code": "noaa_sp_code:8850030404",
+      "source_label": "BLACKFIN TUNA",
+      "interviews": 167,
+      "rate_ready_sessions": 77,
+      "ready_zero_sessions": 18,
+      "rate_ready_identified_party_clusters": 44
+    },
+    {
+      "source_code": "noaa_sp_code:8857000000",
+      "source_label": "UNIDENTIFIED FLOUNDER OR SOLE",
+      "interviews": 78,
+      "rate_ready_sessions": 73,
+      "ready_zero_sessions": 13,
+      "rate_ready_identified_party_clusters": 63
+    },
+    {
+      "source_code": "noaa_sp_code:8739010101",
+      "source_label": "BONEFISH",
+      "interviews": 76,
+      "rate_ready_sessions": 72,
+      "ready_zero_sessions": 26,
+      "rate_ready_identified_party_clusters": 55
+    },
+    {
+      "source_code": "noaa_sp_code:8835280301",
+      "source_label": "YELLOW JACK",
+      "interviews": 87,
+      "rate_ready_sessions": 71,
+      "ready_zero_sessions": 7,
+      "rate_ready_identified_party_clusters": 69
+    },
+    {
+      "source_code": "noaa_sp_code:8835280303",
+      "source_label": "CREVALLE JACK",
+      "interviews": 77,
+      "rate_ready_sessions": 70,
+      "ready_zero_sessions": 20,
+      "rate_ready_identified_party_clusters": 49
+    },
+    {
+      "source_code": "noaa_sp_code:8835020408",
+      "source_label": "RED GROUPER",
+      "interviews": 394,
+      "rate_ready_sessions": 69,
+      "ready_zero_sessions": 17,
+      "rate_ready_identified_party_clusters": 34
+    },
+    {
+      "source_code": "noaa_sp_code:8738010000",
+      "source_label": "TARPON FAMILY",
+      "interviews": 67,
+      "rate_ready_sessions": 62,
+      "ready_zero_sessions": 27,
+      "rate_ready_identified_party_clusters": 36
+    },
+    {
+      "source_code": "noaa_sp_code:8791031101",
+      "source_label": "CUSK",
+      "interviews": 126,
+      "rate_ready_sessions": 62,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 34
+    },
+    {
+      "source_code": "noaa_sp_code:8850030000",
+      "source_label": "MACKEREL FAMILY",
+      "interviews": 93,
+      "rate_ready_sessions": 59,
+      "ready_zero_sessions": 16,
+      "rate_ready_identified_party_clusters": 46
+    },
+    {
+      "source_code": "noaa_sp_code:8857030000",
+      "source_label": "LEFTEYE FLOUNDER FAMILY",
+      "interviews": 81,
+      "rate_ready_sessions": 57,
+      "ready_zero_sessions": 21,
+      "rate_ready_identified_party_clusters": 51
+    },
+    {
+      "source_code": "noaa_sp_code:8777000000",
+      "source_label": "UNIDENTIFIED CATFISHES",
+      "interviews": 69,
+      "rate_ready_sessions": 55,
+      "ready_zero_sessions": 29,
+      "rate_ready_identified_party_clusters": 50
+    },
+    {
+      "source_code": "noaa_sp_code:8821010109",
+      "source_label": "NORTHERN SNAKEHEAD",
+      "interviews": 56,
+      "rate_ready_sessions": 49,
+      "ready_zero_sessions": 19,
+      "rate_ready_identified_party_clusters": 35
+    },
+    {
+      "source_code": "noaa_sp_code:8835020000",
+      "source_label": "SEA BASS FAMILY",
+      "interviews": 118,
+      "rate_ready_sessions": 49,
+      "ready_zero_sessions": 7,
+      "rate_ready_identified_party_clusters": 31
+    },
+    {
+      "source_code": "noaa_sp_code:8857030302",
+      "source_label": "GULF FLOUNDER",
+      "interviews": 47,
+      "rate_ready_sessions": 46,
+      "ready_zero_sessions": 10,
+      "rate_ready_identified_party_clusters": 35
+    },
+    {
+      "source_code": "noaa_sp_code:8837010104",
+      "source_label": "GREAT BARRACUDA",
+      "interviews": 100,
+      "rate_ready_sessions": 45,
+      "ready_zero_sessions": 18,
+      "rate_ready_identified_party_clusters": 35
+    },
+    {
+      "source_code": "noaa_sp_code:8707040401",
+      "source_label": "THRESHER SHARK",
+      "interviews": 43,
+      "rate_ready_sessions": 43,
+      "ready_zero_sessions": 8,
+      "rate_ready_identified_party_clusters": 17
+    },
+    {
+      "source_code": "noaa_sp_code:8861010201",
+      "source_label": "NORTHERN PUFFER",
+      "interviews": 51,
+      "rate_ready_sessions": 43,
+      "ready_zero_sessions": 18,
+      "rate_ready_identified_party_clusters": 39
+    },
+    {
+      "source_code": "noaa_sp_code:8835440000",
+      "source_label": "DRUM FAMILY",
+      "interviews": 42,
+      "rate_ready_sessions": 40,
+      "ready_zero_sessions": 22,
+      "rate_ready_identified_party_clusters": 24
+    },
+    {
+      "source_code": "noaa_sp_code:8850030401",
+      "source_label": "ALBACORE",
+      "interviews": 42,
+      "rate_ready_sessions": 40,
+      "ready_zero_sessions": 12,
+      "rate_ready_identified_party_clusters": 21
+    },
+    {
+      "source_code": "noaa_sp_code:8835360112",
+      "source_label": "LANE SNAPPER",
+      "interviews": 205,
+      "rate_ready_sessions": 39,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 20
+    },
+    {
+      "source_code": "noaa_sp_code:8835280306",
+      "source_label": "BLUE RUNNER",
+      "interviews": 38,
+      "rate_ready_sessions": 38,
+      "ready_zero_sessions": 9,
+      "rate_ready_identified_party_clusters": 36
+    },
+    {
+      "source_code": "noaa_sp_code:8835400102",
+      "source_label": "WHITE GRUNT",
+      "interviews": 429,
+      "rate_ready_sessions": 37,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 19
+    },
+    {
+      "source_code": "noaa_sp_code:8708020500",
+      "source_label": "REQUIEM SHARK GENUS",
+      "interviews": 40,
+      "rate_ready_sessions": 36,
+      "ready_zero_sessions": 8,
+      "rate_ready_identified_party_clusters": 18
+    },
+    {
+      "source_code": "noaa_sp_code:8826010169",
+      "source_label": "ACADIAN REDFISH",
+      "interviews": 66,
+      "rate_ready_sessions": 35,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 17
+    },
+    {
+      "source_code": "noaa_sp_code:8835440100",
+      "source_label": "SEATROUT GENUS",
+      "interviews": 44,
+      "rate_ready_sessions": 35,
+      "ready_zero_sessions": 15,
+      "rate_ready_identified_party_clusters": 19
+    },
+    {
+      "source_code": "noaa_sp_code:8701000000",
+      "source_label": "UNIDENTIFIED SHARK OR RAY",
+      "interviews": 56,
+      "rate_ready_sessions": 33,
+      "ready_zero_sessions": 8,
+      "rate_ready_identified_party_clusters": 24
+    },
+    {
+      "source_code": "noaa_sp_code:8738010101",
+      "source_label": "LADYFISH",
+      "interviews": 33,
+      "rate_ready_sessions": 31,
+      "ready_zero_sessions": 7,
+      "rate_ready_identified_party_clusters": 20
+    },
+    {
+      "source_code": "noaa_sp_code:8835020400",
+      "source_label": "GROUPER GENUS EPINEPHELUS",
+      "interviews": 69,
+      "rate_ready_sessions": 31,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 22
+    },
+    {
+      "source_code": "noaa_sp_code:8835430201",
+      "source_label": "PINFISH",
+      "interviews": 34,
+      "rate_ready_sessions": 30,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 25
+    },
+    {
+      "source_code": "noaa_sp_code:8835520101",
+      "source_label": "ATLANTIC SPADEFISH",
+      "interviews": 46,
+      "rate_ready_sessions": 30,
+      "ready_zero_sessions": 10,
+      "rate_ready_identified_party_clusters": 18
+    },
+    {
+      "source_code": "noaa_sp_code:8747010201",
+      "source_label": "ATLANTIC HERRING",
+      "interviews": 29,
+      "rate_ready_sessions": 29,
+      "ready_zero_sessions": 23,
+      "rate_ready_identified_party_clusters": 29
+    },
+    {
+      "source_code": "noaa_sp_code:8835280800",
+      "source_label": "AMBERJACK GENUS",
+      "interviews": 96,
+      "rate_ready_sessions": 29,
+      "ready_zero_sessions": 6,
+      "rate_ready_identified_party_clusters": 14
+    },
+    {
+      "source_code": "noaa_sp_code:8839010901",
+      "source_label": "HOGFISH",
+      "interviews": 183,
+      "rate_ready_sessions": 29,
+      "ready_zero_sessions": 6,
+      "rate_ready_identified_party_clusters": 14
+    },
+    {
+      "source_code": "noaa_sp_code:8850030500",
+      "source_label": "MACKEREL GENUS",
+      "interviews": 66,
+      "rate_ready_sessions": 28,
+      "ready_zero_sessions": 8,
+      "rate_ready_identified_party_clusters": 19
+    },
+    {
+      "source_code": "noaa_sp_code:8835280801",
+      "source_label": "GREATER AMBERJACK",
+      "interviews": 321,
+      "rate_ready_sessions": 25,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 18
+    },
+    {
+      "source_code": "noaa_sp_code:8836010101",
+      "source_label": "STRIPED MULLET",
+      "interviews": 56,
+      "rate_ready_sessions": 25,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 25
+    },
+    {
+      "source_code": "noaa_sp_code:8747010000",
+      "source_label": "HERRING FAMILY",
+      "interviews": 27,
+      "rate_ready_sessions": 23,
+      "ready_zero_sessions": 11,
+      "rate_ready_identified_party_clusters": 21
+    },
+    {
+      "source_code": "noaa_sp_code:8838010106",
+      "source_label": "SIX-FINGERED THREADFIN",
+      "interviews": 25,
+      "rate_ready_sessions": 23,
+      "ready_zero_sessions": 12,
+      "rate_ready_identified_party_clusters": 23
+    },
+    {
+      "source_code": "noaa_sp_code:8777180202",
+      "source_label": "HARDHEAD CATFISH",
+      "interviews": 27,
+      "rate_ready_sessions": 21,
+      "ready_zero_sessions": 6,
+      "rate_ready_identified_party_clusters": 14
+    },
+    {
+      "source_code": "noaa_sp_code:8755010000",
+      "source_label": "TROUT FAMILY",
+      "interviews": 27,
+      "rate_ready_sessions": 20,
+      "ready_zero_sessions": 5,
+      "rate_ready_identified_party_clusters": 15
+    },
+    {
+      "source_code": "noaa_sp_code:8791040101",
+      "source_label": "SILVER HAKE",
+      "interviews": 29,
+      "rate_ready_sessions": 20,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 8
+    },
+    {
+      "source_code": "noaa_sp_code:8835390201",
+      "source_label": "IRISH POMPANO",
+      "interviews": 21,
+      "rate_ready_sessions": 19,
+      "ready_zero_sessions": 5,
+      "rate_ready_identified_party_clusters": 19
+    },
+    {
+      "source_code": "noaa_sp_code:8835020500",
+      "source_label": "GROUPER GENUS MYCTEROPERCA",
+      "interviews": 52,
+      "rate_ready_sessions": 18,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 11
+    },
+    {
+      "source_code": "noaa_sp_code:8835160601",
+      "source_label": "SMALLMOUTH BASS",
+      "interviews": 18,
+      "rate_ready_sessions": 18,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 14
+    },
+    {
+      "source_code": "noaa_sp_code:8850040101",
+      "source_label": "SWORDFISH",
+      "interviews": 23,
+      "rate_ready_sessions": 17,
+      "ready_zero_sessions": 12,
+      "rate_ready_identified_party_clusters": 9
+    },
+    {
+      "source_code": "noaa_sp_code:8835020401",
+      "source_label": "GOLIATH GROUPER",
+      "interviews": 20,
+      "rate_ready_sessions": 16,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 10
+    },
+    {
+      "source_code": "noaa_sp_code:8835400201",
+      "source_label": "PIGFISH",
+      "interviews": 19,
+      "rate_ready_sessions": 16,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 9
+    },
+    {
+      "source_code": "noaa_sp_code:8850060000",
+      "source_label": "BILLFISH FAMILY",
+      "interviews": 26,
+      "rate_ready_sessions": 16,
+      "ready_zero_sessions": 15,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8708020401",
+      "source_label": "SMOOTH DOGFISH",
+      "interviews": 26,
+      "rate_ready_sessions": 15,
+      "ready_zero_sessions": 9,
+      "rate_ready_identified_party_clusters": 12
+    },
+    {
+      "source_code": "noaa_sp_code:8708020507",
+      "source_label": "BLACKTIP SHARK",
+      "interviews": 21,
+      "rate_ready_sessions": 15,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 12
+    },
+    {
+      "source_code": "noaa_sp_code:8710010201",
+      "source_label": "SPINY DOGFISH",
+      "interviews": 15,
+      "rate_ready_sessions": 15,
+      "ready_zero_sessions": 5,
+      "rate_ready_identified_party_clusters": 12
+    },
+    {
+      "source_code": "noaa_sp_code:8849010108",
+      "source_label": "EYESTRIPED SURGEONFISH",
+      "interviews": 18,
+      "rate_ready_sessions": 15,
+      "ready_zero_sessions": 7,
+      "rate_ready_identified_party_clusters": 15
+    },
+    {
+      "source_code": "noaa_sp_code:8850030405",
+      "source_label": "BIGEYE TUNA",
+      "interviews": 19,
+      "rate_ready_sessions": 15,
+      "ready_zero_sessions": 13,
+      "rate_ready_identified_party_clusters": 4
+    },
+    {
+      "source_code": "noaa_sp_code:8850060201",
+      "source_label": "BLUE MARLIN",
+      "interviews": 20,
+      "rate_ready_sessions": 15,
+      "ready_zero_sessions": 9,
+      "rate_ready_identified_party_clusters": 7
+    },
+    {
+      "source_code": "noaa_sp_code:8850060301",
+      "source_label": "WHITE MARLIN",
+      "interviews": 27,
+      "rate_ready_sessions": 15,
+      "ready_zero_sessions": 6,
+      "rate_ready_identified_party_clusters": 6
+    },
+    {
+      "source_code": "noaa_sp_code:8835200201",
+      "source_label": "YELLOW PERCH",
+      "interviews": 14,
+      "rate_ready_sessions": 14,
+      "ready_zero_sessions": 6,
+      "rate_ready_identified_party_clusters": 11
+    },
+    {
+      "source_code": "noaa_sp_code:8835360100",
+      "source_label": "SNAPPER GENUS",
+      "interviews": 15,
+      "rate_ready_sessions": 14,
+      "ready_zero_sessions": 7,
+      "rate_ready_identified_party_clusters": 8
+    },
+    {
+      "source_code": "noaa_sp_code:8835400000",
+      "source_label": "GRUNT FAMILY",
+      "interviews": 19,
+      "rate_ready_sessions": 14,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 12
+    },
+    {
+      "source_code": "noaa_sp_code:8861010000",
+      "source_label": "PUFFER FAMILY",
+      "interviews": 16,
+      "rate_ready_sessions": 14,
+      "ready_zero_sessions": 5,
+      "rate_ready_identified_party_clusters": 13
+    },
+    {
+      "source_code": "noaa_sp_code:8708030101",
+      "source_label": "BONNETHEAD",
+      "interviews": 13,
+      "rate_ready_sessions": 13,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 7
+    },
+    {
+      "source_code": "noaa_sp_code:8836010100",
+      "source_label": "MULLET GENUS",
+      "interviews": 26,
+      "rate_ready_sessions": 13,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 12
+    },
+    {
+      "source_code": "noaa_sp_code:8708020301",
+      "source_label": "ATLANTIC SHARPNOSE SHARK",
+      "interviews": 19,
+      "rate_ready_sessions": 12,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 6
+    },
+    {
+      "source_code": "noaa_sp_code:8791031000",
+      "source_label": "HAKE GENUS",
+      "interviews": 13,
+      "rate_ready_sessions": 12,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 5
+    },
+    {
+      "source_code": "noaa_sp_code:8835160600",
+      "source_label": "BASS GENUS",
+      "interviews": 12,
+      "rate_ready_sessions": 12,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 8
+    },
+    {
+      "source_code": "noaa_sp_code:8850030101",
+      "source_label": "SKIPJACK TUNA",
+      "interviews": 13,
+      "rate_ready_sessions": 12,
+      "ready_zero_sessions": 6,
+      "rate_ready_identified_party_clusters": 7
+    },
+    {
+      "source_code": "noaa_sp_code:8708020503",
+      "source_label": "SANDBAR SHARK",
+      "interviews": 12,
+      "rate_ready_sessions": 11,
+      "ready_zero_sessions": 5,
+      "rate_ready_identified_party_clusters": 10
+    },
+    {
+      "source_code": "noaa_sp_code:8747010103",
+      "source_label": "HICKORY SHAD",
+      "interviews": 11,
+      "rate_ready_sessions": 11,
+      "ready_zero_sessions": 5,
+      "rate_ready_identified_party_clusters": 11
+    },
+    {
+      "source_code": "noaa_sp_code:8708020601",
+      "source_label": "BLUE SHARK",
+      "interviews": 10,
+      "rate_ready_sessions": 10,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8713050000",
+      "source_label": "STINGRAY FAMILY",
+      "interviews": 16,
+      "rate_ready_sessions": 10,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 10
+    },
+    {
+      "source_code": "noaa_sp_code:8777180101",
+      "source_label": "GAFFTOPSAIL CATFISH",
+      "interviews": 13,
+      "rate_ready_sessions": 10,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 8
+    },
+    {
+      "source_code": "noaa_sp_code:8835450102",
+      "source_label": "YELLOWSTRIPE GOATFISH",
+      "interviews": 22,
+      "rate_ready_sessions": 10,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 10
+    },
+    {
+      "source_code": "noaa_sp_code:8835220000",
+      "source_label": "TILEFISH FAMILY",
+      "interviews": 16,
+      "rate_ready_sessions": 9,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 4
+    },
+    {
+      "source_code": "noaa_sp_code:8835281202",
+      "source_label": "ROUND SCAD",
+      "interviews": 9,
+      "rate_ready_sessions": 9,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 9
+    },
+    {
+      "source_code": "noaa_sp_code:8835360704",
+      "source_label": "PINK SNAPPER",
+      "interviews": 9,
+      "rate_ready_sessions": 9,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 6
+    },
+    {
+      "source_code": "noaa_sp_code:8857041902",
+      "source_label": "ATLANTIC HALIBUT",
+      "interviews": 11,
+      "rate_ready_sessions": 9,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 7
+    },
+    {
+      "source_code": "noaa_sp_code:8707040501",
+      "source_label": "SHORTFIN MAKO",
+      "interviews": 8,
+      "rate_ready_sessions": 8,
+      "ready_zero_sessions": 5,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8713050100",
+      "source_label": "STINGRAY GENUS",
+      "interviews": 8,
+      "rate_ready_sessions": 8,
+      "ready_zero_sessions": 8,
+      "rate_ready_identified_party_clusters": 8
+    },
+    {
+      "source_code": "noaa_sp_code:8777020000",
+      "source_label": "BULLHEAD CATFISH FAMILY",
+      "interviews": 8,
+      "rate_ready_sessions": 8,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 8
+    },
+    {
+      "source_code": "noaa_sp_code:8826020100",
+      "source_label": "SEAROBIN GENUS",
+      "interviews": 9,
+      "rate_ready_sessions": 8,
+      "ready_zero_sessions": 7,
+      "rate_ready_identified_party_clusters": 8
+    },
+    {
+      "source_code": "noaa_sp_code:8835020300",
+      "source_label": "SEA BASS GENUS",
+      "interviews": 8,
+      "rate_ready_sessions": 8,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 7
+    },
+    {
+      "source_code": "noaa_sp_code:8835281201",
+      "source_label": "MACKEREL SCAD",
+      "interviews": 11,
+      "rate_ready_sessions": 8,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 8
+    },
+    {
+      "source_code": "noaa_sp_code:8707040302",
+      "source_label": "PORBEAGLE",
+      "interviews": 7,
+      "rate_ready_sessions": 7,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8708020502",
+      "source_label": "BULL SHARK",
+      "interviews": 11,
+      "rate_ready_sessions": 7,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 4
+    },
+    {
+      "source_code": "noaa_sp_code:8713070301",
+      "source_label": "COWNOSE RAY",
+      "interviews": 17,
+      "rate_ready_sessions": 7,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 7
+    },
+    {
+      "source_code": "noaa_sp_code:8747010101",
+      "source_label": "AMERICAN SHAD",
+      "interviews": 7,
+      "rate_ready_sessions": 7,
+      "ready_zero_sessions": 5,
+      "rate_ready_identified_party_clusters": 7
+    },
+    {
+      "source_code": "noaa_sp_code:8815020000",
+      "source_label": "RIBBONFISH FAMILY",
+      "interviews": 8,
+      "rate_ready_sessions": 7,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 6
+    },
+    {
+      "source_code": "noaa_sp_code:8835290100",
+      "source_label": "DOLPHIN GENUS",
+      "interviews": 7,
+      "rate_ready_sessions": 7,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8835360101",
+      "source_label": "CUBERA SNAPPER",
+      "interviews": 8,
+      "rate_ready_sessions": 7,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 7
+    },
+    {
+      "source_code": "noaa_sp_code:8835360115",
+      "source_label": "BLACKTAIL SNAPPER",
+      "interviews": 7,
+      "rate_ready_sessions": 7,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 7
+    },
+    {
+      "source_code": "noaa_sp_code:8835430000",
+      "source_label": "PORGY FAMILY",
+      "interviews": 32,
+      "rate_ready_sessions": 7,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 6
+    },
+    {
+      "source_code": "noaa_sp_code:8747010105",
+      "source_label": "ALEWIFE",
+      "interviews": 6,
+      "rate_ready_sessions": 6,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 4
+    },
+    {
+      "source_code": "noaa_sp_code:8835020505",
+      "source_label": "SCAMP",
+      "interviews": 30,
+      "rate_ready_sessions": 6,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8835360801",
+      "source_label": "GREEN JOBFISH",
+      "interviews": 11,
+      "rate_ready_sessions": 6,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 5
+    },
+    {
+      "source_code": "noaa_sp_code:8835620104",
+      "source_label": "BLACKSPOT SERGEANT",
+      "interviews": 22,
+      "rate_ready_sessions": 6,
+      "ready_zero_sessions": 6,
+      "rate_ready_identified_party_clusters": 6
+    },
+    {
+      "source_code": "noaa_sp_code:8708020501",
+      "source_label": "DUSKY SHARK",
+      "interviews": 5,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 5
+    },
+    {
+      "source_code": "noaa_sp_code:8713000000",
+      "source_label": "UNIDENTIFIED SKATE OR RAY",
+      "interviews": 5,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 5
+    },
+    {
+      "source_code": "noaa_sp_code:8826011401",
+      "source_label": "LIONFISH",
+      "interviews": 25,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 5
+    },
+    {
+      "source_code": "noaa_sp_code:8826020102",
+      "source_label": "STRIPED SEAROBIN",
+      "interviews": 7,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 5
+    },
+    {
+      "source_code": "noaa_sp_code:8835290102",
+      "source_label": "POMPANO DOLPHIN",
+      "interviews": 7,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835441101",
+      "source_label": "SAND DRUM",
+      "interviews": 5,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 5
+    },
+    {
+      "source_code": "noaa_sp_code:8835510104",
+      "source_label": "GRAY CHUB",
+      "interviews": 13,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 5
+    },
+    {
+      "source_code": "noaa_sp_code:8836010000",
+      "source_label": "MULLET FAMILY",
+      "interviews": 23,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 5
+    },
+    {
+      "source_code": "noaa_sp_code:8842020103",
+      "source_label": "ATLANTIC WOLFFISH",
+      "interviews": 5,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 4
+    },
+    {
+      "source_code": "noaa_sp_code:8850020201",
+      "source_label": "ATLANTIC CUTLASSFISH",
+      "interviews": 9,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 5
+    },
+    {
+      "source_code": "noaa_sp_code:8713040113",
+      "source_label": "CLEARNOSE SKATE",
+      "interviews": 4,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8741000000",
+      "source_label": "UNIDENTIFIED EEL",
+      "interviews": 4,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8747010701",
+      "source_label": "ATLANTIC THREAD HERRING",
+      "interviews": 6,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 4
+    },
+    {
+      "source_code": "noaa_sp_code:8747010804",
+      "source_label": "SCALED SARDINE",
+      "interviews": 4,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8776010101",
+      "source_label": "COMMON CARP",
+      "interviews": 6,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 4
+    },
+    {
+      "source_code": "noaa_sp_code:8835020502",
+      "source_label": "BLACK GROUPER",
+      "interviews": 18,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8835160700",
+      "source_label": "CRAPPIE GENUS",
+      "interviews": 4,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8835360304",
+      "source_label": "LONGTAILED RED SNAPPER",
+      "interviews": 4,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8850030301",
+      "source_label": "CHUB MACKEREL",
+      "interviews": 4,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8707030101",
+      "source_label": "SAND TIGER",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8708020504",
+      "source_label": "BLACKNOSE SHARK",
+      "interviews": 5,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8710010000",
+      "source_label": "DOGFISH SHARK",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8747010400",
+      "source_label": "MENHADEN GENUS",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8747013301",
+      "source_label": "GOLDSPOT HERRING",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8803020000",
+      "source_label": "NEEDLEFISH FAMILY",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8804040101",
+      "source_label": "SHEEPSHEAD MINNOW",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8835020100",
+      "source_label": "TEMPERATE BASS GENUS",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8835020411",
+      "source_label": "SNOWY GROUPER",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835140101",
+      "source_label": "HAWAIIAN FLAGTAIL",
+      "interviews": 12,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8835170101",
+      "source_label": "BIGEYE",
+      "interviews": 6,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835280701",
+      "source_label": "LOOKDOWN",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8835281001",
+      "source_label": "ATLANTIC MOONFISH",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8835360302",
+      "source_label": "RUBY SNAPPER",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8835400100",
+      "source_label": "GRUNT GENUS",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8835430401",
+      "source_label": "SPOTTAIL PINFISH",
+      "interviews": 5,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8835440103",
+      "source_label": "SILVER SEATROUT",
+      "interviews": 9,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8835450507",
+      "source_label": "BLUE GOATFISH",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8835510000",
+      "source_label": "SEA CHUB FAMILY",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8839010201",
+      "source_label": "CUNNER",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8839010806",
+      "source_label": "PEACOCK RAZORFISH",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8839030000",
+      "source_label": "PARROTFISH FAMILY",
+      "interviews": 11,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 3
+    },
+    {
+      "source_code": "noaa_sp_code:8851010201",
+      "source_label": "BARRELFISH",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8860020000",
+      "source_label": "TRIGGERFISH FAMILY",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8707040101",
+      "source_label": "WHITE SHARK",
+      "interviews": 2,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8708020201",
+      "source_label": "TIGER SHARK",
+      "interviews": 2,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8755010305",
+      "source_label": "ATLANTIC SALMON",
+      "interviews": 2,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8777020101",
+      "source_label": "WHITE CATFISH",
+      "interviews": 2,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8777020104",
+      "source_label": "BROWN BULLHEAD",
+      "interviews": 2,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8777180000",
+      "source_label": "SEA CATFISH FAMILY",
+      "interviews": 2,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8810080203",
+      "source_label": "BIGSCALE SOLDIERFISH",
+      "interviews": 5,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8835160000",
+      "source_label": "SUNFISH FAMILY",
+      "interviews": 2,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835160702",
+      "source_label": "BLACK CRAPPIE",
+      "interviews": 4,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835360104",
+      "source_label": "SCHOOLMASTER",
+      "interviews": 2,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835360114",
+      "source_label": "BLUESTRIPE SNAPPER",
+      "interviews": 2,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8837010100",
+      "source_label": "BARRACUDA GENUS",
+      "interviews": 5,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8849010118",
+      "source_label": "CONVICT TANG",
+      "interviews": 25,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8849010200",
+      "source_label": "UNICORN SURGEONFISH GENUS",
+      "interviews": 2,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8850030503",
+      "source_label": "CERO",
+      "interviews": 5,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 2
+    },
+    {
+      "source_code": "noaa_sp_code:8707020101",
+      "source_label": "NURSE SHARK",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8708020801",
+      "source_label": "LEMON SHARK",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8708030100",
+      "source_label": "HAMMERHEAD SHARK GENUS",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8729010100",
+      "source_label": "STURGEON GENUS",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8741010101",
+      "source_label": "AMERICAN EEL",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8741120101",
+      "source_label": "CONGER EEL",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8747010801",
+      "source_label": "FALSE PILCHARD",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8755010306",
+      "source_label": "BROWN TROUT",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8755010404",
+      "source_label": "BROOK TROUT",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8791030000",
+      "source_label": "COD FAMILY",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8803010201",
+      "source_label": "BALLYHOO",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8804040203",
+      "source_label": "MUMMICHOG",
+      "interviews": 2,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8805020302",
+      "source_label": "ATLANTIC SILVERSIDE",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8810080000",
+      "source_label": "SQUIRRELFISH FAMILY",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8826010301",
+      "source_label": "BLACKBELLY ROSEFISH",
+      "interviews": 2,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8826020000",
+      "source_label": "SEAROBIN FAMILY",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8831020000",
+      "source_label": "SCULPIN FAMILY",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835020103",
+      "source_label": "HYBRID STRIPED BASS",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835020305",
+      "source_label": "ROCK SEA BASS",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835020405",
+      "source_label": "YELLOWEDGE GROUPER",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835021000",
+      "source_label": "SAND PERCH GENUS",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835160509",
+      "source_label": "REDEAR SUNFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835160701",
+      "source_label": "WHITE CRAPPIE",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835220104",
+      "source_label": "BLUELINE TILEFISH",
+      "interviews": 8,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835220201",
+      "source_label": "TILEFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835270000",
+      "source_label": "REMORA FAMILY",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835280201",
+      "source_label": "AFRICAN POMPANO",
+      "interviews": 8,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835280803",
+      "source_label": "ALMACO JACK",
+      "interviews": 9,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835282802",
+      "source_label": "LEATHERBACK",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835450000",
+      "source_label": "GOATFISH FAMILY",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835450505",
+      "source_label": "MANYBAR GOATFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835610499",
+      "source_label": "TILAPIA",
+      "interviews": 2,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8835640401",
+      "source_label": "STOCKY HAWKFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8836010102",
+      "source_label": "WHITE MULLET",
+      "interviews": 15,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8837010106",
+      "source_label": "HELLERS BARRACUDA",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8838010100",
+      "source_label": "THREADFIN GENUS",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8839010302",
+      "source_label": "SPANISH HOGFISH",
+      "interviews": 4,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8849010201",
+      "source_label": "BLUE SPINE UNICORNFISH",
+      "interviews": 3,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8849010203",
+      "source_label": "PALETAIL UNICORNFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8850030103",
+      "source_label": "KAWAKAWA",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1
+    },
+    {
+      "source_code": "noaa_sp_code:8708030104",
+      "source_label": "GREAT HAMMERHEAD",
+      "interviews": 2,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8747011003",
+      "source_label": "SPANISH SARDINE",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8804040000",
+      "source_label": "KILLIFISH FAMILY",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8804040207",
+      "source_label": "GULF KILLIFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835024612",
+      "source_label": "PEACOCK GROUPER",
+      "interviews": 2,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835160504",
+      "source_label": "BLUEGILL",
+      "interviews": 2,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835170102",
+      "source_label": "GLASSEYE SNAPPER",
+      "interviews": 2,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835280804",
+      "source_label": "BANDED RUDDERFISH",
+      "interviews": 9,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835281301",
+      "source_label": "RAINBOW RUNNER",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835360301",
+      "source_label": "QUEEN SNAPPER",
+      "interviews": 2,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835390000",
+      "source_label": "MOJARRA FAMILY",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835400101",
+      "source_label": "TOMTATE",
+      "interviews": 7,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835420301",
+      "source_label": "BIGEYE EMPEROR",
+      "interviews": 5,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835430508",
+      "source_label": "LITTLEHEAD PORGY",
+      "interviews": 5,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835430602",
+      "source_label": "RED PORGY",
+      "interviews": 17,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835450504",
+      "source_label": "WHITESADDLE GOATFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835450506",
+      "source_label": "YELLOWBARBEL GOATFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835510102",
+      "source_label": "BERMUDA CHUB",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8839010301",
+      "source_label": "SPOTFIN HOGFISH",
+      "interviews": 2,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8839010808",
+      "source_label": "BLACKSIDE RAZORFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8839030151",
+      "source_label": "REDLIP PARROTFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8849010301",
+      "source_label": "BLACK SURGEONFISH",
+      "interviews": 2,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8849010302",
+      "source_label": "GOLDRING SURGEONFISH",
+      "interviews": 2,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8860020502",
+      "source_label": "OCEAN TRIGGERFISH",
+      "interviews": 6,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8861010202",
+      "source_label": "CHECKERED PUFFER",
+      "interviews": 2,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0
+    }
+  ],
+  "focused_biology_review": [
+    {
+      "source_code": "noaa_sp_code:8835280601",
+      "source_label": "BIGEYE SCAD",
+      "interviews": 133,
+      "rate_ready_sessions": 125,
+      "ready_zero_sessions": 41,
+      "rate_ready_identified_party_clusters": 123,
+      "regions": {
+        "Oceania": 129,
+        "North America": 4
+      },
+      "ready_regions": {
+        "Oceania": 121,
+        "North America": 4
+      },
+      "scientific_name": "Selar crumenophthalmus",
+      "biology_status": "conditional_planktivore_with_regional_piscivory",
+      "primary_url": "https://repository.library.noaa.gov/view/noaa/12861/noaa_12861_DS1.pdf#page=192",
+      "rationale": "NOAA2015 says primarily large zooplankton at night; however NOAA1986 Hawaiian account tr38opt p104 says bulk small fishes and crustaceans.121of125readyinterviews are Hawaii, so do not extrapolate SoutheastUS typical profile universally. Retain nocturnal water-column feeding and regional plankton/fish mixture; root biological review needed before exclusivequota."
+    },
+    {
+      "source_code": "noaa_sp_code:8835281201",
+      "source_label": "MACKEREL SCAD",
+      "interviews": 11,
+      "rate_ready_sessions": 8,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 8,
+      "regions": {
+        "Oceania": 11
+      },
+      "ready_regions": {
+        "Oceania": 8
+      },
+      "scientific_name": "Decapterus macarellus",
+      "biology_status": "typical_planktivore",
+      "primary_url": "https://dlnr.hawaii.gov/dar/files/2014/04/jacks11.pdf#page=1",
+      "rationale": "Official Hawaiian jacks guide exact name: diurnal/nocturnal zooplankton especially small crustaceans.8readyHawaii/8party. Typical planktivore supported without exclusive100percentdiet requirement."
+    },
+    {
+      "source_code": "noaa_sp_code:8835281202",
+      "source_label": "ROUND SCAD",
+      "interviews": 9,
+      "rate_ready_sessions": 9,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 9,
+      "regions": {
+        "North America": 9
+      },
+      "ready_regions": {
+        "North America": 9
+      },
+      "scientific_name": "Decapterus punctatus",
+      "biology_status": "pending_primary_diet",
+      "primary_url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/bigeye-scad/",
+      "rationale": "FWC bigeye page distinguishes Round scad as D.punctatus. Do not substitute Asian Decapterus maruadsi research for this exactAtlantic target;9ready awaitdietreview."
+    },
+    {
+      "source_code": "noaa_sp_code:8835430201",
+      "source_label": "PINFISH",
+      "interviews": 34,
+      "rate_ready_sessions": 30,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 25,
+      "regions": {
+        "North America": 34
+      },
+      "ready_regions": {
+        "North America": 30
+      },
+      "scientific_name": "Lagodon rhomboides",
+      "biology_status": "adult_typical_herbivore_juvenile_carnivore",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11228864/",
+      "rationale": "Scientific2024 paper explicitly adult primarily herbivorous vs larval/juvenile exclusively carnivorous first8\u20139months, citing Darcy1985/Stoner1980.30ready/25parties have source stage unknown; do not require stomach perindividual, retain profile stagecondition. Commonbait-target context may include juveniles."
+    },
+    {
+      "source_code": "noaa_sp_code:8835520101",
+      "source_label": "ATLANTIC SPADEFISH",
+      "interviews": 46,
+      "rate_ready_sessions": 30,
+      "ready_zero_sessions": 10,
+      "rate_ready_identified_party_clusters": 18,
+      "regions": {
+        "North America": 46
+      },
+      "ready_regions": {
+        "North America": 30
+      },
+      "scientific_name": "Chaetodipterus faber",
+      "biology_status": "negative_control_generalist_benthic_not_typical_planktivore",
+      "primary_url": "https://safmc.net/species/spadefish/",
+      "rationale": "Primary SAFMC calls extremely generalized reef feeding; UF lists benthicinvertebrates with occasionalplankton/jellyfishtentacles.30ready/18party not added toherb/plank because schoolingandoccasionalplankton are insufficient."
+    },
+    {
+      "source_code": "noaa_sp_code:8747010101",
+      "source_label": "AMERICAN SHAD",
+      "interviews": 7,
+      "rate_ready_sessions": 7,
+      "ready_zero_sessions": 5,
+      "rate_ready_identified_party_clusters": 7,
+      "regions": {
+        "North America": 7
+      },
+      "ready_regions": {
+        "North America": 7
+      },
+      "scientific_name": "Alosa sapidissima",
+      "biology_status": "typical_planktivore_migration_context",
+      "primary_url": "https://www.fws.gov/sites/default/files/documents/american-shad.pdf",
+      "rationale": "FWSfilterfeedingmainlycopepods/mysidswithoccasionalfish.7ready/7party; spawningriverresponsemaynotrepresentactivefeeding,retainseason/habitat context."
+    },
+    {
+      "source_code": "noaa_sp_code:8747010105",
+      "source_label": "ALEWIFE",
+      "interviews": 6,
+      "rate_ready_sessions": 6,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 4,
+      "regions": {
+        "North America": 6
+      },
+      "ready_regions": {
+        "North America": 6
+      },
+      "scientific_name": "Alosa pseudoharengus",
+      "biology_status": "typical_planktivore_with_size_habitat_variation",
+      "primary_url": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/alewife.php",
+      "rationale": "VIMS primarily particulatefeedingplanktivore, sizechange microtomacrozooplankton, adultshrimp/smallfish; marineversuslandlockedcontext separate.6ready/4party."
+    },
+    {
+      "source_code": "noaa_sp_code:8747010701",
+      "source_label": "ATLANTIC THREAD HERRING",
+      "interviews": 6,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 4,
+      "regions": {
+        "North America": 6
+      },
+      "ready_regions": {
+        "North America": 4
+      },
+      "scientific_name": "Opisthonema oglinum",
+      "biology_status": "typical_planktivore",
+      "primary_url": "https://repository.library.noaa.gov/view/noaa/5931/noaa_5931_DS1.pdf",
+      "rationale": "NOAA speciesaccountfilterfeedsprimarilyzooplankton; FWC includes smallfish/crabs/shrimp.4ready/4party. No100percentexclusivity requirement."
+    },
+    {
+      "source_code": "noaa_sp_code:8747010801",
+      "source_label": "FALSE PILCHARD",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1,
+      "regions": {
+        "North America": 1
+      },
+      "ready_regions": {
+        "North America": 1
+      },
+      "scientific_name": null,
+      "biology_status": "pending_primary_diet",
+      "primary_url": null,
+      "rationale": "1ready/1party; not automatically classified from family."
+    },
+    {
+      "source_code": "noaa_sp_code:8747010804",
+      "source_label": "SCALED SARDINE",
+      "interviews": 4,
+      "rate_ready_sessions": 4,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3,
+      "regions": {
+        "North America": 4
+      },
+      "ready_regions": {
+        "North America": 4
+      },
+      "scientific_name": null,
+      "biology_status": "pending_primary_diet",
+      "primary_url": null,
+      "rationale": "4ready/3party; not automatically classified from family."
+    },
+    {
+      "source_code": "noaa_sp_code:8747013301",
+      "source_label": "GOLDSPOT HERRING",
+      "interviews": 3,
+      "rate_ready_sessions": 3,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 3,
+      "regions": {
+        "Oceania": 3
+      },
+      "ready_regions": {
+        "Oceania": 3
+      },
+      "scientific_name": "Herklotsichthys quadrimaculatus",
+      "biology_status": "zooplankton_larvalfish_profile_candidate",
+      "primary_url": "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=495",
+      "rationale": "PrimaryUSGS indexedmajoritycrustaceanzooplanktonandlarvalfish.3ready/3Hawaiiparty; direct403 recorded no bypass. Dietreviewindexedonly, no downloadedbody."
+    },
+    {
+      "source_code": "noaa_sp_code:8803010201",
+      "source_label": "BALLYHOO",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1,
+      "regions": {
+        "North America": 1
+      },
+      "ready_regions": {
+        "North America": 1
+      },
+      "scientific_name": null,
+      "biology_status": "pending_primary_diet",
+      "primary_url": null,
+      "rationale": "1ready/1party; commonbait use not evidence ofherbivory."
+    },
+    {
+      "source_code": "noaa_sp_code:8835620104",
+      "source_label": "BLACKSPOT SERGEANT",
+      "interviews": 22,
+      "rate_ready_sessions": 6,
+      "ready_zero_sessions": 6,
+      "rate_ready_identified_party_clusters": 6,
+      "regions": {
+        "Oceania": 22
+      },
+      "ready_regions": {
+        "Oceania": 6
+      },
+      "scientific_name": "Abudefduf sordidus",
+      "biology_status": "typical_benthic_algal_herbivore",
+      "primary_url": "https://dar.hawaii.gov/learn-explore/species/fish/marine-fish/",
+      "rationale": "AlreadycachedprimaryDLNR LatinnameexactwithdietAlgae; FAOscientificspeciesaccount primarilybenthicalgae, UH aquarium describes adultalgaeandsmallbottomfauna/juvenilepoolplankton.6ready/6party allzero remainvalidzerosunderexistingmask, not6fish."
+    },
+    {
+      "source_code": "noaa_sp_code:8849010201",
+      "source_label": "BLUE SPINE UNICORNFISH",
+      "interviews": 3,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1,
+      "regions": {
+        "Oceania": 3
+      },
+      "ready_regions": {
+        "Oceania": 1
+      },
+      "scientific_name": "Naso unicornis",
+      "biology_status": "pending_primary_diet",
+      "primary_url": "https://dlnr.hawaii.gov/wp-content/uploads/2023/05/F-3-1.pdf#page=36",
+      "rationale": "PrimaryHawaii listmapsBluespineN.unicornis,1ready/1party; do not borrowN.hexacanthusplanktondiet; dietreview pending."
+    },
+    {
+      "source_code": "noaa_sp_code:8849010203",
+      "source_label": "PALETAIL UNICORNFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 1,
+      "rate_ready_identified_party_clusters": 1,
+      "regions": {
+        "Oceania": 1
+      },
+      "ready_regions": {
+        "Oceania": 1
+      },
+      "scientific_name": null,
+      "biology_status": "pending_exact_taxonomy_and_diet",
+      "primary_url": null,
+      "rationale": "1ready/1party. No inferredspecies/group from genusorcommonnamealone."
+    },
+    {
+      "source_code": "noaa_sp_code:8839030151",
+      "source_label": "REDLIP PARROTFISH",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0,
+      "regions": {
+        "Oceania": 1
+      },
+      "ready_regions": {},
+      "scientific_name": null,
+      "biology_status": "no_ready_units_taxonomy_pending",
+      "primary_url": null,
+      "rationale": "1raw/0ready; not Chlorurus simply because parrotfish. NoexactChlorurustargetlabelpublishedinthiscachedcohort."
+    }
+  ],
+  "absent_exact_labels": [
+    "SLEEK UNICORNFISH",
+    "Naso hexacanthus",
+    "Chlorurus species"
+  ],
+  "absence_scope": "NoexactcorrespondingexplicitPRIM1/PRIM2label; genericNaso or parrotfishfamily is not speciesabsence proof.",
+  "primary_conflicts": [
+    {
+      "taxon": "Naso hexacanthus",
+      "cached_DLNR_html": "Algae",
+      "official_DLNR2016manual": "Plankton including crablarvae/smallworms",
+      "rule": "Reportconflictnotresolvebymajority; nospecies-targetrowsanyway."
+    }
+  ],
+  "new_download_audit": {
+    "requests": 5,
+    "bytes_received": 422248,
+    "limit_bytes": 500000,
+    "assets": [
+      {
+        "url": "https://tpwd.texas.gov/fishing/sea-center-texas/flora-fauna-guide/jetties/jetty-life/pinfish",
+        "path": "pinfish.html",
+        "status": "error",
+        "error_type": "URLError"
+      },
+      {
+        "url": "https://safmc.net/species/spadefish/",
+        "path": "spadefish.html",
+        "bytes_received": 332617,
+        "status": "complete",
+        "sha256": "289008670885a388f7a12d83cf6f3db57965e2ff20266ce7292726f75fcaa92b"
+      },
+      {
+        "url": "https://myfwc.com/wildlifehabitats/profiles/saltwater/jacks/bigeye-scad/",
+        "path": "bigeye-scad.html",
+        "status": "error",
+        "error_type": "HTTPError"
+      },
+      {
+        "url": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/alewife.php",
+        "path": "alewife.html",
+        "bytes_received": 89631,
+        "status": "complete",
+        "sha256": "aa3387d1230f4dd3d455ead8915c8fe03c10683305c48b3458650d5ed52db25c"
+      },
+      {
+        "url": "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=495",
+        "path": "goldspot-herring.html",
+        "status": "error",
+        "error_type": "HTTPError",
+        "http_status": 403
+      }
+    ]
+  },
+  "reused_asset": {
+    "path": "research-data/noaa-herb-target-review-20261130/hawaii-marine.html",
+    "sha256": "93099a437b255939cb5a6160d5552925db5ee7ad3a66410f7b8c88f3a6dd4ff5",
+    "new_download_bytes": 0
+  },
+  "other_primary_urls": [
+    "https://spo.nmfs.noaa.gov/Technical%20Report/tr38opt.pdf#page=104",
+    "https://dlnr.hawaii.gov/dar/files/2016/03/Fishing_in_Hawaii.pdf#page=70",
+    "https://www.waikikiaquarium.org/experience/animal-guide/fishes/damselfishes/blackspot-sergeant/"
+  ],
+  "limitations": [
+    "Complete countcatalogue is exhaustive; scientificdietreview is focused and not a claim allotherhundredsofspecieshavebeenresearched.",
+    "Dietprimarysources reviewedthroughweb/index unlesslocalSHAassetstated; do not claimmissingdownloadedproof.",
+    "Countersareexistinginterviewsnotnewdata, multi-targetoverlapnotadditive.",
+    "NOAAtargetsseparatefromcatch; generafamiliesunspecifiedremainunmapped.",
+    "No100percentplantdiet or individualstomachrequirement, but species/stage/regionconflictsremainexplicit.",
+    "Methodhookline mayincludenonfeedingresponse; retainuncertaintywithoutblanketexclusion.",
+    "No profiles/core/coefficients edited, quota_added0."
+  ],
+  "quota_added": 0
+}

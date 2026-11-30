@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "status": "primary_biology_review_candidates_no_core_or_profile_edits",
+  "archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+  "source_id": "noaa_mrip2024",
+  "cohort": "Existing96220interview cohort, no new trips",
+  "entries": [
+    {
+      "source_code": "noaa_sp_code:8836010101",
+      "source_label": "STRIPED MULLET",
+      "interviews": 56,
+      "rate_ready_sessions": 25,
+      "ready_zero_sessions": 4,
+      "rate_ready_identified_party_clusters": 25,
+      "scientific_name": "Mugil cephalus",
+      "typical_profile": "algal_detritivore_with_incidental_or_variable_animal_food",
+      "recommended_group": "mixed",
+      "verdict": "UF describes detritus, microalgae, epiphytes/epifauna; larval microcrustaceans. Adult algal/detrital feeding is real, but total detritus cannot be labelled plant-origin. Recommend a dedicated algal_detritivore trait; mixed is conservative under existing five groups rather than pure plankton or forced herbivore.",
+      "primary_biology_url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/striped-mullet/",
+      "audit": {
+        "raw": 56,
+        "ready": 25,
+        "ready_party_clusters": 25,
+        "regions": {
+          "North America": 45,
+          "Oceania": 11
+        },
+        "flags": {
+          "intercept_site_is_not_fishing_location": 56,
+          "interview_day_not_verified_fishing_start": 56,
+          "marine_survey": 56,
+          "no_environmental_covariates": 56,
+          "respondent_hours_rounded_to_half_hour": 56,
+          "source_target_taxonomy_unresolved": 56,
+          "survey_design_required": 56,
+          "hook_and_line_not_confirmed": 26,
+          "source_adjusted_catch_differs_from_unadjusted": 6,
+          "group_catch_not_separable": 4,
+          "individual_catch_allocation_unconfirmed": 8,
+          "available_catch_on_another_interview_form": 4,
+          "catch_species_unspecified": 11
+        }
+      }
+    },
+    {
+      "source_code": "noaa_sp_code:8836010102",
+      "source_label": "WHITE MULLET",
+      "interviews": 15,
+      "rate_ready_sessions": 1,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 1,
+      "scientific_name": "Mugil curema",
+      "typical_profile": "algal_detritivore_with_tiny_animal_component",
+      "recommended_group": "mixed",
+      "verdict": "LSU Sea Grant explicitly lists algae, tiny animals and detritus. Do not call all detritus plant matter; preserve predominantly benthic feeding trait.",
+      "primary_biology_url": "https://www.lsu.edu/seagrantfish/biological/misc/whitemullet.htm",
+      "audit": {
+        "raw": 15,
+        "ready": 1,
+        "ready_party_clusters": 1,
+        "regions": {
+          "North America": 15
+        },
+        "flags": {
+          "hook_and_line_not_confirmed": 13,
+          "intercept_site_is_not_fishing_location": 15,
+          "interview_day_not_verified_fishing_start": 15,
+          "marine_survey": 15,
+          "no_environmental_covariates": 15,
+          "respondent_hours_rounded_to_half_hour": 15,
+          "source_target_taxonomy_unresolved": 15,
+          "survey_design_required": 15,
+          "source_adjusted_catch_differs_from_unadjusted": 3,
+          "group_catch_not_separable": 2,
+          "individual_catch_allocation_unconfirmed": 4,
+          "available_catch_on_another_interview_form": 2,
+          "catch_species_unspecified": 2
+        }
+      }
+    },
+    {
+      "source_code": "noaa_sp_code:8835510102",
+      "source_label": "BERMUDA CHUB",
+      "interviews": 1,
+      "rate_ready_sessions": 0,
+      "ready_zero_sessions": 0,
+      "rate_ready_identified_party_clusters": 0,
+      "scientific_name": "Kyphosus sectatrix",
+      "typical_profile": "typical_algal_herbivore",
+      "recommended_group": "herbivores",
+      "verdict": "Smithsonian species report assigns herbivore with benthic algae and mobile crustacea; incidental animal intake does not invalidate typical profile. No rate-ready interview in current cohort.",
+      "primary_biology_url": "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3841",
+      "audit": {
+        "raw": 1,
+        "ready": 0,
+        "ready_party_clusters": 0,
+        "regions": {
+          "North America": 1
+        },
+        "flags": {
+          "group_catch_not_separable": 1,
+          "individual_catch_allocation_unconfirmed": 1,
+          "intercept_site_is_not_fishing_location": 1,
+          "interview_day_not_verified_fishing_start": 1,
+          "marine_survey": 1,
+          "no_environmental_covariates": 1,
+          "respondent_hours_rounded_to_half_hour": 1,
+          "source_adjusted_catch_differs_from_unadjusted": 1,
+          "source_target_taxonomy_unresolved": 1,
+          "survey_design_required": 1
+        }
+      }
+    },
+    {
+      "source_code": "noaa_sp_code:8835510104",
+      "source_label": "GRAY CHUB",
+      "interviews": 13,
+      "rate_ready_sessions": 5,
+      "ready_zero_sessions": 3,
+      "rate_ready_identified_party_clusters": 5,
+      "scientific_name": null,
+      "typical_profile": "taxonomy_pending",
+      "recommended_group": "unresolved",
+      "verdict": "GRAY CHUB TSN169508 source label is exact; no automatic substitution with similarly named cinerascens or bigibbus without verified source taxonomy crosswalk. DLNR Nenue is explicitly multiple species, not a species proof.",
+      "primary_biology_url": "https://dar.hawaii.gov/learn-explore/species/fish/marine-fish/",
+      "audit": {
+        "raw": 13,
+        "ready": 5,
+        "ready_party_clusters": 5,
+        "regions": {
+          "Oceania": 13
+        },
+        "flags": {
+          "catch_species_unspecified": 10,
+          "hook_and_line_not_confirmed": 8,
+          "intercept_site_is_not_fishing_location": 13,
+          "interview_day_not_verified_fishing_start": 13,
+          "marine_survey": 13,
+          "no_environmental_covariates": 13,
+          "respondent_hours_rounded_to_half_hour": 13,
+          "source_target_taxonomy_unresolved": 13,
+          "survey_design_required": 13
+        }
+      }
+    },
+    {
+      "source_code": "noaa_sp_code:8849010108",
+      "source_label": "EYESTRIPED SURGEONFISH",
+      "interviews": 18,
+      "rate_ready_sessions": 15,
+      "ready_zero_sessions": 7,
+      "rate_ready_identified_party_clusters": 15,
+      "scientific_name": "Acanthurus dussumieri",
+      "typical_profile": "typical_algal_herbivore",
+      "recommended_group": "herbivores",
+      "verdict": "DLNR primary Palani entry Latin Acanthurus dussumieri diet algae; official Fishing in Hawaii also calls Eyestripe surgeonfish and diurnal algae/decaying plant material. Typical angling-size profile supported without requiring each stomach or exclusive plants.",
+      "primary_biology_url": "https://dar.hawaii.gov/learn-explore/species/fish/marine-fish/",
+      "audit": {
+        "raw": 18,
+        "ready": 15,
+        "ready_party_clusters": 15,
+        "regions": {
+          "Oceania": 18
+        },
+        "flags": {
+          "catch_species_unspecified": 9,
+          "hook_and_line_not_confirmed": 3,
+          "intercept_site_is_not_fishing_location": 18,
+          "interview_day_not_verified_fishing_start": 18,
+          "marine_survey": 18,
+          "no_environmental_covariates": 18,
+          "respondent_hours_rounded_to_half_hour": 18,
+          "source_target_taxonomy_unresolved": 18,
+          "survey_design_required": 18
+        }
+      }
+    },
+    {
+      "source_code": "noaa_sp_code:8849010118",
+      "source_label": "CONVICT TANG",
+      "interviews": 25,
+      "rate_ready_sessions": 2,
+      "ready_zero_sessions": 2,
+      "rate_ready_identified_party_clusters": 2,
+      "scientific_name": "Acanthurus triostegus",
+      "typical_profile": "typical_algal_herbivore",
+      "recommended_group": "herbivores",
+      "verdict": "Official Fishing in Hawaii Manini/Acanthurus triostegus sandvicensis/Convict tang entry: mostly fine algae; NOAA vulnerability narrative explicitly juvenile and adult benthic algae. No automatic subspecies assignment to source observations.",
+      "primary_biology_url": "https://dlnr.hawaii.gov/dar/files/2016/03/Fishing_in_Hawaii.pdf#page=70",
+      "audit": {
+        "raw": 25,
+        "ready": 2,
+        "ready_party_clusters": 2,
+        "regions": {
+          "Oceania": 25
+        },
+        "flags": {
+          "catch_species_unspecified": 22,
+          "hook_and_line_not_confirmed": 21,
+          "intercept_site_is_not_fishing_location": 25,
+          "interview_day_not_verified_fishing_start": 25,
+          "marine_survey": 25,
+          "no_environmental_covariates": 25,
+          "positive_effort_unavailable": 8,
+          "respondent_hours_rounded_to_half_hour": 25,
+          "source_target_taxonomy_unresolved": 25,
+          "survey_design_required": 25
+        }
+      }
+    }
+  ],
+  "download_evidence": {
+    "requests": 4,
+    "bytes": 500001,
+    "assets": [
+      {
+        "path": "striped-mullet.html",
+        "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/striped-mullet/",
+        "error_type": "URLError"
+      },
+      {
+        "path": "white-mullet.html",
+        "url": "https://www.lsu.edu/seagrantfish/biological/misc/whitemullet.htm",
+        "bytes": 18333,
+        "sha256": "725e7bbec526120410a5f46985c70f0481af2ba0f9cd446537693551649b0a7a"
+      },
+      {
+        "path": "hawaii-marine.html",
+        "url": "https://dar.hawaii.gov/learn-explore/species/fish/marine-fish/",
+        "bytes": 330427,
+        "sha256": "93099a437b255939cb5a6160d5552925db5ee7ad3a66410f7b8c88f3a6dd4ff5"
+      },
+      {
+        "path": "bermuda-chub.html",
+        "url": "https://biogeodb.stri.si.edu/caribbean/en/thefishes/species/3841",
+        "error_type": "ValueError"
+      }
+    ]
+  },
+  "download_budget_note": "Four direct HTML attempts. Two complete files retained (348760 bytes); Smithsonian response discarded at aggregate overflow probe500001 bytes, one byte above500000 cap. No further direct requests; partial response not a usable source asset. UF direct URLError, no retry. Search-index primary evidence is separate from pinned assets.",
+  "additional_primary_references": [
+    "https://repository.library.noaa.gov/view/noaa/39716/noaa_39716_DS1.pdf#page=16",
+    "https://dlnr.hawaii.gov/makaiwatch/files/2015/07/IKE-KAI_GUIDEBOOK_Print.pdf#page=44",
+    "https://files.nc.gov/ncdeq/Marine-Fisheries/fisheries-management/striped-mullet/STM-Amendment1-03012016FINAL.pdf"
+  ],
+  "limits": [
+    "All groups are typical ecological profiles, not exclusive diet or individual-stomach claims.",
+    "Missing weather/depth does not remove otherwise useful facts.",
+    "Larval zooplankton diet is separate from typical larger mullet algal/detrital diet; no larval record used to create herbivore targets.",
+    "GEAR1 is hook and line, not proof of natural feeding bite; mullet snagging is explicitly described by UF. This is retained method uncertainty, not blanket exclusion.",
+    "Targets only PRIM1/PRIM2. NOAA catch species are never used to invent fishing intent.",
+    "Generic MULLET FAMILY/MULLET GENUS/SEA CHUB FAMILY/PARROTFISH FAMILY/UNICORN SURGEONFISH GENUS remain unmapped; CHUB MACKEREL is not a sea chub.",
+    "Hawaii is Oceania; continental states North America. Marine survey is not automatically freshwater evidence.",
+    "Counts per target can overlap; do not sum target counts as independent sessions.",
+    "Ready is existing denominator/allocation/gear mask, not product licence or validated transferability.",
+    "No profile or coefficient changes, no quota activation."
+  ],
+  "quota_added": 0
+}

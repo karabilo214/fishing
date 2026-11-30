@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "reviewed_on": "2026-11-30",
   "source_id": "noaa_mrip2024",
   "source_archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
@@ -67,6 +67,24 @@
       "feeding_source": "https://www.fishbase.org/Ecology/Cyprinus_carpio",
       "review_status": "reviewed_typical_profile",
       "review_evidence_file": "noaa_channel_profile_review_20261130.json"
+    },
+    {
+      "source_code": "8849010108",
+      "expected_source_label": "EYESTRIPED SURGEONFISH",
+      "scientific_name": "Acanthurus dussumieri",
+      "identity_source": "https://dar.hawaii.gov/learn-explore/species/fish/marine-fish/",
+      "feeding_source": "https://dar.hawaii.gov/learn-explore/species/fish/marine-fish/",
+      "review_status": "reviewed_typical_profile",
+      "review_evidence_file": "noaa_mullet_herb_target_review_20261130.json"
+    },
+    {
+      "source_code": "8849010118",
+      "expected_source_label": "CONVICT TANG",
+      "scientific_name": "Acanthurus triostegus",
+      "identity_source": "https://dlnr.hawaii.gov/dar/files/2016/03/Fishing_in_Hawaii.pdf#page=70",
+      "feeding_source": "https://dlnr.hawaii.gov/dar/files/2016/03/Fishing_in_Hawaii.pdf#page=70",
+      "review_status": "reviewed_typical_profile",
+      "review_evidence_file": "noaa_mullet_herb_target_review_20261130.json"
     }
   ],
   "not_force_assigned": [

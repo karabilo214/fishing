@@ -1,0 +1,445 @@
+{
+  "format": "fishtactix.wdfw-other-projects-screen/v1",
+  "reviewed_on": "2026-11-30",
+  "scope": "Other publicWDFWprojects excluding alreadycachedR5InlandFish; literal targetlabel scanKokanee/Carp/Catfish, datedbefore2026-11-30.",
+  "quota_added": 0,
+  "product_export_enabled": false,
+  "rights": "Official published Data.WA views, metadata provenanceofficial/publicread. Explicit datasetlicence absent; private factualresearch quarantine, not productrelease.",
+  "policy": {
+    "robots": "Cachedrobots specifies1second crawl-delay; /resource and/api/views allowed. All requests sequential>=1second. NoOData/login/browsefilters/media.",
+    "pii": "Server-side select excludes residence/postalcode, surveyor, comments, exact fishinglocation and geometry. No personal names or contacts requested/exported.",
+    "bounded": "One schema metadata plus small aggregatequeries and7privacy-limitedpartyinterviews with complete ID-restrictedcatch/gear joins; no bulk."
+  },
+  "bytes_downloaded": 69577,
+  "assets": [
+    {
+      "url": "https://data.wa.gov/robots.txt",
+      "path": "research-data/wdfw-other-projects-20261130/robots.txt",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 1742,
+      "sha256": "b3ab0f6a1ddd90ab316fc28b63ed5eb715c2d765ab9eaaf1d60fa6aa03a8d178"
+    },
+    {
+      "url": "https://data.wa.gov/api/views/rpax-ahqm",
+      "path": "research-data/wdfw-other-projects-20261130/interview-metadata.json",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 61621,
+      "sha256": "604a0973875637698970f2e27564ed90b3f1071b3c19a2f6874220aec6f79406"
+    },
+    {
+      "url": "https://data.wa.gov/resource/rpax-ahqm.json?%24select=project_name%2Ctarget_species%2Ccount%28%2A%29+as+interviews&%24where=upper%28target_species%29+like+%27%25KOKANEE%25%27+AND+project_name+%21%3D+%27R5+Inland+Fish%27+AND+event_date+%3C+%272026-11-30%27&%24group=project_name%2Ctarget_species&%24limit=100",
+      "path": "research-data/wdfw-other-projects-20261130/kokanee-project-counts.json",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 78,
+      "sha256": "a69ed59a094304bd4f395f0071284c2db3594dd48c8e136845cbe7e1c3545c09"
+    },
+    {
+      "url": "https://data.wa.gov/resource/rpax-ahqm.json?%24select=interview_id%2Ccreel_event_id%2Cevent_date%2Cwater_body%2Cproject_name%2Cfishery_name%2Cangler_count%2Cpole_count%2Ctrip_status%2Cfishing_start_time%2Cfishing_end_time%2Cinterview_time%2Ctarget_species%2Cpreviously_interviewed%2Cfish_from_boat%2Cangler_type%2Ctrip_guided%2Cboat_used&%24where=target_species%3D%27Kokanee%27+AND+project_name+%21%3D+%27R5+Inland+Fish%27+AND+event_date+%3C+%272026-11-30%27&%24order=interview_id&%24limit=5",
+      "path": "research-data/wdfw-other-projects-20261130/kokanee-interviews.json",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 389,
+      "sha256": "16e68186b3659438c3ea9329197f9134a56f87cf83f4981aeec5655ea35f8263"
+    },
+    {
+      "url": "https://data.wa.gov/resource/6y4e-8ftk.json?%24select=catch_id%2Cinterview_id%2Cevent_date%2Cwater_body%2Cspecies%2Cfate%2Clife_stage%2Cfish_count%2Cgear_type%2Cfork_length_cm%2Ctotal_length_in&%24where=interview_id+in+%28%274C3221F9-BBD4-469E-9370-E26207A6D29E%27%29&%24limit=100",
+      "path": "research-data/wdfw-other-projects-20261130/kokanee-catches.json",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "url": "https://data.wa.gov/resource/d2ks-afhz.json?%24select=gear_id%2Cinterview_id%2Cevent_date%2Cwater_body%2Cangling_method%2Cangling_gear%2Chook_count%2Cbarbed_hook_status&%24where=interview_id+in+%28%274C3221F9-BBD4-469E-9370-E26207A6D29E%27%29&%24limit=100",
+      "path": "research-data/wdfw-other-projects-20261130/kokanee-gear.json",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 251,
+      "sha256": "4e180a372d6802f6d657ac01b91c0b5fab3d69b22f0d21f9f099c63a044393ae"
+    },
+    {
+      "url": "https://data.wa.gov/resource/rpax-ahqm.json?%24select=project_name%2Ctarget_species%2Ccount%28%2A%29+as+interviews&%24where=%28upper%28target_species%29+like+%27%25CARP%25%27+OR+upper%28target_species%29+like+%27%25CATFISH%25%27%29+AND+project_name+%21%3D+%27R5+Inland+Fish%27+AND+event_date+%3C+%272026-11-30%27&%24group=project_name%2Ctarget_species&%24limit=100",
+      "path": "research-data/wdfw-other-projects-20261130/carp-catfish-project-counts.json",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 148,
+      "sha256": "222967cefb7724af41f2bd58776e14ce2409fc718f08a5836afe21ca31e88d91"
+    },
+    {
+      "url": "https://data.wa.gov/resource/rpax-ahqm.json?%24select=interview_id%2Ccreel_event_id%2Cevent_date%2Cwater_body%2Cproject_name%2Cfishery_name%2Cangler_count%2Cpole_count%2Ctrip_status%2Cfishing_start_time%2Cfishing_end_time%2Cinterview_time%2Ctarget_species%2Cpreviously_interviewed%2Cfish_from_boat%2Cangler_type%2Ctrip_guided%2Cboat_used&%24where=target_species%3D%27Carp%27+AND+project_name+%21%3D+%27R5+Inland+Fish%27+AND+event_date+%3C+%272026-11-30%27&%24order=interview_id&%24limit=10",
+      "path": "research-data/wdfw-other-projects-20261130/carp-interviews.json",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 2456,
+      "sha256": "ad36dd9c4728e545016a63de7a709b7b624a813702fe1bef09201bf33411c1db"
+    },
+    {
+      "url": "https://data.wa.gov/resource/6y4e-8ftk.json?%24select=catch_id%2Cinterview_id%2Cevent_date%2Cwater_body%2Cspecies%2Cfate%2Clife_stage%2Cfish_count%2Cgear_type%2Cfork_length_cm%2Ctotal_length_in&%24where=interview_id+in+%28%270320F384-5D39-4F41-A295-8390D70B24D2%27%2C%2728DA8B17-1BFB-4B14-8094-AE3B17D9549E%27%2C%27746D9EE2-CC8C-4708-B266-6075AD355B4C%27%2C%27A13A8829-1FC2-4DA1-BAC8-8D9AEA89C116%27%2C%27BE4E9861-BC02-4B51-A3F1-C121FB8E78DD%27%2C%27F02FB94A-4704-4B07-B330-641FAB2AFB8E%27%29&%24limit=100",
+      "path": "research-data/wdfw-other-projects-20261130/carp-catches.json",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 1604,
+      "sha256": "23355419f8d44775ac0a70f07ff4a0451c2042bba0437b5700ad06ab63286845"
+    },
+    {
+      "url": "https://data.wa.gov/resource/d2ks-afhz.json?%24select=gear_id%2Cinterview_id%2Cevent_date%2Cwater_body%2Cangling_method%2Cangling_gear%2Chook_count%2Cbarbed_hook_status&%24where=interview_id+in+%28%270320F384-5D39-4F41-A295-8390D70B24D2%27%2C%2728DA8B17-1BFB-4B14-8094-AE3B17D9549E%27%2C%27746D9EE2-CC8C-4708-B266-6075AD355B4C%27%2C%27A13A8829-1FC2-4DA1-BAC8-8D9AEA89C116%27%2C%27BE4E9861-BC02-4B51-A3F1-C121FB8E78DD%27%2C%27F02FB94A-4704-4B07-B330-641FAB2AFB8E%27%29&%24limit=100",
+      "path": "research-data/wdfw-other-projects-20261130/carp-gear.json",
+      "redirect_followed": false,
+      "status": 200,
+      "bytes": 1285,
+      "sha256": "2c421d6ff825226d0b0ee7797dea113fff9eb31bdf9514e527cbbdf01d84f4fb"
+    }
+  ],
+  "schema": {
+    "metadata": "https://data.wa.gov/api/views/rpax-ahqm",
+    "interview_unit": "Source interview row is party, not person; angler_count and source clocks separate.",
+    "join": "interview_id -> catch and gear views; source creel_event_id is survey context, not independentangler identity.",
+    "missing_catch": "No rawcatchrow is not independentlyverifiedzero across newprojects in this pilot; keepunknown until protocolreview.",
+    "sample_limit_check": "Kokanee1row<5limit; Carp6rows<10limit; catch0/6rows andgear1/5rows<100limits; no truncation."
+  },
+  "counts": {
+    "other_projects_explicit_kokanee_target_interviews": 1,
+    "other_projects_generic_carp_target_interviews": 6,
+    "other_projects_catfish_target_interviews": 0,
+    "interviews_obtained": 7,
+    "catch_detail_rows": 6,
+    "gear_detail_rows": 6,
+    "strict_quota_sessions": 0
+  },
+  "facts": [
+    {
+      "source_interview_hash": "27287846cbbdf99252f50b6f90bece193fc690cfb3f6cc16ddfca7e77ceda930",
+      "source_file": "kokanee-interviews.json",
+      "source_ordinal_zero_based": 0,
+      "source_project": "R5 Steelhead",
+      "source_date": "2015-09-19",
+      "source_waterbody": "East Fork Lewis River",
+      "declared_target_label": "Kokanee",
+      "target_taxa": [],
+      "target_status": "Explicit Kokanee declaration but riverSeptember/method spawning-response context unresolved; not proof of feeding-phase plankton response.",
+      "trip_status": "Complete",
+      "party_angler_count": "2",
+      "reported_clock_interval": {
+        "start": "13:15:00",
+        "end": "15:00:00",
+        "elapsed_seconds": 6300,
+        "scope": "wholecompletedpartywindow"
+      },
+      "previously_interviewed": null,
+      "reported_fish_from_boat": null,
+      "reported_angler_type": "Bank",
+      "catch_components": [],
+      "empty_catch_interpretation": "unknown_total_no_forcedzero",
+      "gear_components": [
+        {
+          "angling_method": "Plunking",
+          "angling_gear": "Fly",
+          "hook_count": null,
+          "barbed_hook_status": "Unbarbed"
+        }
+      ],
+      "rate_ready": false,
+      "use_masks": {
+        "target_intent": true,
+        "clock_effort": true,
+        "partial_catch_associations": false,
+        "strict_feeding_quota": false
+      },
+      "context_conflicts": [],
+      "reported_interview_clock": "15:00:00"
+    },
+    {
+      "source_interview_hash": "f932aec6de1e521423bed682ecc1af300cbfaef0050cb067276e79e286c52a20",
+      "source_file": "carp-interviews.json",
+      "source_ordinal_zero_based": 0,
+      "source_project": "R5 Steelhead",
+      "source_date": "2017-11-13",
+      "source_waterbody": "Salmon Creek",
+      "declared_target_label": "Carp",
+      "target_taxa": [],
+      "target_status": "Generic Carp does not establish Cyprinus carpio vs grass/othercarp; no exact species or feedinggroup assignment.",
+      "trip_status": "Complete",
+      "party_angler_count": "1",
+      "reported_clock_interval": {
+        "start": "09:20:00",
+        "end": "09:59:00",
+        "elapsed_seconds": 2340,
+        "scope": "wholecompletedpartywindow"
+      },
+      "previously_interviewed": null,
+      "reported_fish_from_boat": "Boat",
+      "reported_angler_type": "Bank",
+      "catch_components": [],
+      "empty_catch_interpretation": "unknown_total_no_forcedzero",
+      "gear_components": [
+        {
+          "angling_method": "Bobber",
+          "angling_gear": "Jig",
+          "hook_count": "1",
+          "barbed_hook_status": "Unbarbed"
+        }
+      ],
+      "rate_ready": false,
+      "use_masks": {
+        "target_intent": true,
+        "clock_effort": true,
+        "partial_catch_associations": false,
+        "strict_feeding_quota": false
+      },
+      "context_conflicts": [
+        "Source Boat vs Bank labels differ"
+      ],
+      "reported_interview_clock": "09:59:00"
+    },
+    {
+      "source_interview_hash": "1011f6a895fdaf25664b953d3ee022807b66c13587816d563e2429acd88eec6a",
+      "source_file": "carp-interviews.json",
+      "source_ordinal_zero_based": 1,
+      "source_project": "R5 Steelhead",
+      "source_date": "2019-01-28",
+      "source_waterbody": "Salmon Creek",
+      "declared_target_label": "Carp",
+      "target_taxa": [],
+      "target_status": "Generic Carp does not establish Cyprinus carpio vs grass/othercarp; no exact species or feedinggroup assignment.",
+      "trip_status": "Complete",
+      "party_angler_count": "1",
+      "reported_clock_interval": {
+        "start": "09:00:00",
+        "end": "09:41:00",
+        "elapsed_seconds": 2460,
+        "scope": "wholecompletedpartywindow"
+      },
+      "previously_interviewed": null,
+      "reported_fish_from_boat": null,
+      "reported_angler_type": "Bank",
+      "catch_components": [],
+      "empty_catch_interpretation": "unknown_total_no_forcedzero",
+      "gear_components": [
+        {
+          "angling_method": "Plunking",
+          "angling_gear": "Bait",
+          "hook_count": "1",
+          "barbed_hook_status": "Barbed"
+        }
+      ],
+      "rate_ready": false,
+      "use_masks": {
+        "target_intent": true,
+        "clock_effort": true,
+        "partial_catch_associations": false,
+        "strict_feeding_quota": false
+      },
+      "context_conflicts": [],
+      "reported_interview_clock": "09:41:00"
+    },
+    {
+      "source_interview_hash": "38204175b984d16a6ec77a748cde73c4bfd469895e21b91f5cd09bfdd855e44a",
+      "source_file": "carp-interviews.json",
+      "source_ordinal_zero_based": 2,
+      "source_project": "R5 Steelhead",
+      "source_date": "2018-02-24",
+      "source_waterbody": "Salmon Creek",
+      "declared_target_label": "Carp",
+      "target_taxa": [],
+      "target_status": "Generic Carp does not establish Cyprinus carpio vs grass/othercarp; no exact species or feedinggroup assignment.",
+      "trip_status": "Complete",
+      "party_angler_count": "3",
+      "reported_clock_interval": {
+        "start": "07:42:00",
+        "end": "14:35:00",
+        "elapsed_seconds": 24780,
+        "scope": "wholecompletedpartywindow"
+      },
+      "previously_interviewed": null,
+      "reported_fish_from_boat": null,
+      "reported_angler_type": "Bank",
+      "catch_components": [
+        {
+          "species_label": "Sucker",
+          "fate": "Kept",
+          "life_stage": "Adult",
+          "count": "6"
+        }
+      ],
+      "empty_catch_interpretation": "source_species/fate components; caughtspecies doesnot establish target",
+      "gear_components": [
+        {
+          "angling_method": "Plunking",
+          "angling_gear": "Bait",
+          "hook_count": "1",
+          "barbed_hook_status": "Barbed"
+        }
+      ],
+      "rate_ready": false,
+      "use_masks": {
+        "target_intent": true,
+        "clock_effort": true,
+        "partial_catch_associations": true,
+        "strict_feeding_quota": false
+      },
+      "context_conflicts": [],
+      "reported_interview_clock": "14:35:00"
+    },
+    {
+      "source_interview_hash": "7d60dc32a5de276ceb398b59b1b9faaa5645d144010d11e12ef4d9d25bb3095b",
+      "source_file": "carp-interviews.json",
+      "source_ordinal_zero_based": 3,
+      "source_project": "R5 Steelhead",
+      "source_date": "2017-11-13",
+      "source_waterbody": "Salmon Creek",
+      "declared_target_label": "Carp",
+      "target_taxa": [],
+      "target_status": "Generic Carp does not establish Cyprinus carpio vs grass/othercarp; no exact species or feedinggroup assignment.",
+      "trip_status": "Incomplete",
+      "party_angler_count": "2",
+      "reported_clock_interval": {
+        "start": "13:30:00",
+        "end": "14:34:00",
+        "elapsed_seconds": 3840,
+        "scope": "partial/incompletewindow"
+      },
+      "previously_interviewed": null,
+      "reported_fish_from_boat": "Boat",
+      "reported_angler_type": "Bank",
+      "catch_components": [
+        {
+          "species_label": "Other",
+          "fate": "Released",
+          "life_stage": "Adult",
+          "count": "2"
+        }
+      ],
+      "empty_catch_interpretation": "source_species/fate components; caughtspecies doesnot establish target",
+      "gear_components": [
+        {
+          "angling_method": "Bobber",
+          "angling_gear": "Bait",
+          "hook_count": "1",
+          "barbed_hook_status": "Unbarbed"
+        }
+      ],
+      "rate_ready": false,
+      "use_masks": {
+        "target_intent": true,
+        "clock_effort": true,
+        "partial_catch_associations": true,
+        "strict_feeding_quota": false
+      },
+      "context_conflicts": [
+        "Source Boat vs Bank labels differ"
+      ],
+      "reported_interview_clock": "14:34:00"
+    },
+    {
+      "source_interview_hash": "873d35d4022daed4a8ffcd660dd3d93165bdda1d06ad42cfa980012494362b7d",
+      "source_file": "carp-interviews.json",
+      "source_ordinal_zero_based": 4,
+      "source_project": "District 14",
+      "source_date": "2021-10-02",
+      "source_waterbody": "Cascade River",
+      "declared_target_label": "Carp",
+      "target_taxa": [],
+      "target_status": "Generic Carp does not establish Cyprinus carpio vs grass/othercarp; no exact species or feedinggroup assignment.",
+      "trip_status": "Complete",
+      "party_angler_count": "4",
+      "reported_clock_interval": {
+        "start": "09:00:00",
+        "end": "13:13:00",
+        "elapsed_seconds": 15180,
+        "scope": "wholecompletedpartywindow"
+      },
+      "previously_interviewed": null,
+      "reported_fish_from_boat": null,
+      "reported_angler_type": null,
+      "catch_components": [
+        {
+          "species_label": "Coho",
+          "fate": "Kept",
+          "life_stage": "Adult",
+          "count": "1"
+        },
+        {
+          "species_label": "Coho",
+          "fate": "Kept",
+          "life_stage": "Adult",
+          "count": "1"
+        },
+        {
+          "species_label": "Coho",
+          "fate": "Kept",
+          "life_stage": "Adult",
+          "count": "1"
+        },
+        {
+          "species_label": "Coho",
+          "fate": "Kept",
+          "life_stage": "Adult",
+          "count": "1"
+        }
+      ],
+      "empty_catch_interpretation": "source_species/fate components; caughtspecies doesnot establish target",
+      "gear_components": [],
+      "rate_ready": false,
+      "use_masks": {
+        "target_intent": true,
+        "clock_effort": true,
+        "partial_catch_associations": true,
+        "strict_feeding_quota": false
+      },
+      "context_conflicts": [],
+      "reported_interview_clock": "13:13:00"
+    },
+    {
+      "source_interview_hash": "54f5ddec8d388a035fbe1fb44d63a4b363a354487daf2c097a21ad424bd075a7",
+      "source_file": "carp-interviews.json",
+      "source_ordinal_zero_based": 5,
+      "source_project": "R5 Steelhead",
+      "source_date": "2019-03-03",
+      "source_waterbody": "Salmon Creek",
+      "declared_target_label": "Carp",
+      "target_taxa": [],
+      "target_status": "Generic Carp does not establish Cyprinus carpio vs grass/othercarp; no exact species or feedinggroup assignment.",
+      "trip_status": "Incomplete",
+      "party_angler_count": "1",
+      "reported_clock_interval": {
+        "start": "11:30:00",
+        "end": "12:30:00",
+        "elapsed_seconds": 3600,
+        "scope": "partial/incompletewindow"
+      },
+      "previously_interviewed": null,
+      "reported_fish_from_boat": null,
+      "reported_angler_type": "Bank",
+      "catch_components": [],
+      "empty_catch_interpretation": "unknown_total_no_forcedzero",
+      "gear_components": [
+        {
+          "angling_method": "Plunking",
+          "angling_gear": "Bait",
+          "hook_count": "1",
+          "barbed_hook_status": "Barbed"
+        }
+      ],
+      "rate_ready": false,
+      "use_masks": {
+        "target_intent": true,
+        "clock_effort": true,
+        "partial_catch_associations": false,
+        "strict_feeding_quota": false
+      },
+      "context_conflicts": [
+        "Source interviewclock precedes reportedendclock; do not interpret reportedend as completedtime."
+      ],
+      "reported_interview_clock": "11:35:00"
+    }
+  ],
+  "actionable_followup": [
+    "Kokanee riverSeptember plus Plunking/Fly context doesnot establish lakefeedingphase; review method/targetaccuracy before any planktivore quota.",
+    "Six Carp targets need source-specific taxonomic/miscoding explanation; one Cascade salmonfisheryparty caughtCoho and SalmonCreekparties caughtSucker/Other. Do not infer carp catch from declaredtarget or Coho target from catch.",
+    "Publicviews give reusable joins and clockeffort context, but thisother-projecttarget pool cannot supply3000sessions.",
+    "UNL published publiccode search for creelsurvey.unl.edu returned only primarybook qmdexample, no additional endpoint implementation or verifiedsampleparameter. No furtherUNLnetworkrequest."
+  ]
+}

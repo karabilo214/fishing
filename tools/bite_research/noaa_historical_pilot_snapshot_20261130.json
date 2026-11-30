@@ -1,0 +1,338 @@
+{
+  "format": "fishtactix.noaa-historical-pilot/v2",
+  "reviewed_on": "2026-11-30",
+  "status": "Bounded two-year pilot complete; candidates only, no active corpus/profile/target/weights changed.",
+  "rights": "NOAA public-use government survey data; public-use identifiers hashed by existing normalizer; no personal names/contacts/precise fishing coordinates exported.",
+  "source_origin": "https://www.fisheries.noaa.gov/recreational-fishing-data/recreational-fishing-data-downloads",
+  "published_directory": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/",
+  "wire_body_bytes": 16335230,
+  "wire_budget_bytes": 20000000,
+  "archives": [
+    {
+      "path": "ps_2023_csv.zip",
+      "year": 2023,
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2023_csv.zip",
+      "bytes": 8464283,
+      "sha256": "9d57b34b55f96d321b512782b59b4b5e8bb3f3f2373515eb2776545c04b65803",
+      "unpacked_bytes": 102572122,
+      "members": 18
+    },
+    {
+      "path": "ps_2022_csv.zip",
+      "year": 2022,
+      "url": "https://apps-st.fisheries.noaa.gov/st1/recreational/MRIP_Survey_Data/CSV/ps_2022_csv.zip",
+      "bytes": 7866493,
+      "sha256": "21a1551c95bfc47403198c482444a206257e10cdb23766e8b8a164371b6d5583",
+      "unpacked_bytes": 94925697,
+      "members": 18
+    }
+  ],
+  "source_pins": [
+    {
+      "path": "tools/bite_research/noaa_sessions.py",
+      "bytes": 19363,
+      "sha256": "4c44a102cf2c5b94026253c37e593be5908cac279e89c8ef71e5428c0778edff"
+    },
+    {
+      "path": "tools/bite_research/noaa_historical_pilot.py",
+      "bytes": 10692,
+      "sha256": "148c45a9d6d9dcb2ad423b060fb8db87d23bfdfcecb95b09d8d25b104ade85f0"
+    },
+    {
+      "path": "research-data/noaa-20261130/variables.xls",
+      "bytes": 130048,
+      "sha256": "e7798d12a950969faeb17ca297474c6bb3cec7eae0b9ef815c50858d87ce8f99"
+    },
+    {
+      "path": "research-data/noaa-20261130/readme.pdf",
+      "bytes": 151041,
+      "sha256": "1c724309c2cd2e7a49c79dd610f6e1c11bd1ae07ad0ceb79aeddae8ae1971bfb"
+    },
+    {
+      "path": "research-data/noaa-historical-pilot-20261130/manifest.json",
+      "bytes": 1915,
+      "sha256": "f0fccc1e716a47b7053669f099487e27fd9d0e65266dc569182020986fe170cc"
+    },
+    {
+      "path": "research-data/noaa-historical-pilot-20261130/index.html",
+      "bytes": 4454,
+      "sha256": "eb651debd9c7e237f86c9d7bd27e25aa80587f8084181af7cd9f0da0abe3256f"
+    }
+  ],
+  "all_prepared_interview_rows": 193917,
+  "retained_exact_target_candidates": 216,
+  "counts_by_year": {
+    "2022": {
+      "targets": {
+        "noaa_sp_code:8777020105": {
+          "expected_label": "CHANNEL CATFISH",
+          "raw_interviews": 66,
+          "ready_interviews": 61,
+          "ready_party_clusters": 43,
+          "missing_ready_party": 0,
+          "whole_interview_zeros": 21
+        },
+        "noaa_sp_code:8776010101": {
+          "expected_label": "COMMON CARP",
+          "raw_interviews": 6,
+          "ready_interviews": 6,
+          "ready_party_clusters": 6,
+          "missing_ready_party": 0,
+          "whole_interview_zeros": 1
+        },
+        "noaa_sp_code:8747010201": {
+          "expected_label": "ATLANTIC HERRING",
+          "raw_interviews": 19,
+          "ready_interviews": 18,
+          "ready_party_clusters": 18,
+          "missing_ready_party": 0,
+          "whole_interview_zeros": 13
+        },
+        "noaa_sp_code:8849010108": {
+          "expected_label": "EYESTRIPED SURGEONFISH",
+          "raw_interviews": 6,
+          "ready_interviews": 5,
+          "ready_party_clusters": 5,
+          "missing_ready_party": 0,
+          "whole_interview_zeros": 2
+        },
+        "noaa_sp_code:8849010118": {
+          "expected_label": "CONVICT TANG",
+          "raw_interviews": 2,
+          "ready_interviews": 0,
+          "ready_party_clusters": 0,
+          "missing_ready_party": 0,
+          "whole_interview_zeros": 0
+        }
+      },
+      "union_ready_interviews": 89,
+      "union_ready_party_clusters": 71
+    },
+    "2023": {
+      "targets": {
+        "noaa_sp_code:8777020105": {
+          "expected_label": "CHANNEL CATFISH",
+          "raw_interviews": 68,
+          "ready_interviews": 61,
+          "ready_party_clusters": 45,
+          "missing_ready_party": 0,
+          "whole_interview_zeros": 24
+        },
+        "noaa_sp_code:8776010101": {
+          "expected_label": "COMMON CARP",
+          "raw_interviews": 0,
+          "ready_interviews": 0,
+          "ready_party_clusters": 0,
+          "missing_ready_party": 0,
+          "whole_interview_zeros": 0
+        },
+        "noaa_sp_code:8747010201": {
+          "expected_label": "ATLANTIC HERRING",
+          "raw_interviews": 37,
+          "ready_interviews": 36,
+          "ready_party_clusters": 36,
+          "missing_ready_party": 0,
+          "whole_interview_zeros": 31
+        },
+        "noaa_sp_code:8849010108": {
+          "expected_label": "EYESTRIPED SURGEONFISH",
+          "raw_interviews": 9,
+          "ready_interviews": 9,
+          "ready_party_clusters": 9,
+          "missing_ready_party": 0,
+          "whole_interview_zeros": 6
+        },
+        "noaa_sp_code:8849010118": {
+          "expected_label": "CONVICT TANG",
+          "raw_interviews": 4,
+          "ready_interviews": 0,
+          "ready_party_clusters": 0,
+          "missing_ready_party": 0,
+          "whole_interview_zeros": 0
+        }
+      },
+      "union_ready_interviews": 106,
+      "union_ready_party_clusters": 90
+    }
+  },
+  "pooled_exact_target_counts": {
+    "targets": {
+      "noaa_sp_code:8777020105": {
+        "expected_label": "CHANNEL CATFISH",
+        "raw_interviews": 134,
+        "ready_interviews": 122,
+        "ready_party_clusters": 88,
+        "missing_ready_party": 0,
+        "whole_interview_zeros": 45
+      },
+      "noaa_sp_code:8776010101": {
+        "expected_label": "COMMON CARP",
+        "raw_interviews": 6,
+        "ready_interviews": 6,
+        "ready_party_clusters": 6,
+        "missing_ready_party": 0,
+        "whole_interview_zeros": 1
+      },
+      "noaa_sp_code:8747010201": {
+        "expected_label": "ATLANTIC HERRING",
+        "raw_interviews": 56,
+        "ready_interviews": 54,
+        "ready_party_clusters": 54,
+        "missing_ready_party": 0,
+        "whole_interview_zeros": 44
+      },
+      "noaa_sp_code:8849010108": {
+        "expected_label": "EYESTRIPED SURGEONFISH",
+        "raw_interviews": 15,
+        "ready_interviews": 14,
+        "ready_party_clusters": 14,
+        "missing_ready_party": 0,
+        "whole_interview_zeros": 8
+      },
+      "noaa_sp_code:8849010118": {
+        "expected_label": "CONVICT TANG",
+        "raw_interviews": 6,
+        "ready_interviews": 0,
+        "ready_party_clusters": 0,
+        "missing_ready_party": 0,
+        "whole_interview_zeros": 0
+      }
+    },
+    "union_ready_interviews": 195,
+    "union_ready_party_clusters": 161,
+    "all_prepared_interviews_before_target_filter": 193917
+  },
+  "group_candidate_unions": {
+    "mixed_feeders": {
+      "ready_interviews": 127,
+      "distinct_party_clusters": 93,
+      "whole_interview_zeros": 46
+    },
+    "planktivores": {
+      "ready_interviews": 54,
+      "distinct_party_clusters": 54,
+      "whole_interview_zeros": 44
+    },
+    "herbivores": {
+      "ready_interviews": 14,
+      "distinct_party_clusters": 14,
+      "whole_interview_zeros": 8
+    }
+  },
+  "quota_added": 0,
+  "new_network_get_archives": 2,
+  "schema_review": {
+    "source": "Cached NOAA CAL2026 variables.xls/readme.pdf already pinned for2024 and published same directory as2022/2023archives.",
+    "observed": "Both actual years conform to existing prepare required trip/catch columns; existing normalize preserves completion, hook-and-line method, individual allocation, rounded respondent_hours_at_intercept, explicit available counts and imputed/month99 exclusions.",
+    "unit": "One angler-trip interview, clustered by source PRʼT_CODE via year/wave-aware hash. Not one fish or one expanded estimate. Repeat anglers unknown.",
+    "identity": "SourceIDs noaa_mrip2022/noaa_mrip2023 replace legacy2024constant through wrapper; keys/partyhash already include actualyear andwave.",
+    "zeros": "Whole-interview confirmed count zeros only; never target-species zero from absent catch species.",
+    "limitations": [
+      "Interview day differs from fishing-start/catch timestamp.",
+      "Marine/inland source area is not proof of freshwater lake or exact fishing position.",
+      "Only exact reviewed Channel Catfish/Common Carp/Atlantic Herring codes+labels qualify for this pilot audit; generic labels not resolved.",
+      "Typical profiles do not prove individual diet/adultstage. Juvenile Channel overrides remain source-specific.",
+      "Channel Catfish/Common Carp sets overlap by one party and one ready interview; their mixed union is93parties, not94. No crossgroup overlap appears in this pilot; still use distinct set unions."
+    ],
+    "codebook_locator": "MRIP_Survey_Variables_CAL2026.xls, sheet TRIP_CAL2026, rows named PRIM1/PRIM2/HRSF/PRT_CODE/CNTRBTRS/CELLTYPE/ADD_HRS, read offline via xlrd.",
+    "verified_field_meanings": {
+      "PRIM1": "First target species code.",
+      "PRIM2": "Second target species code.",
+      "HRSF": "Reported hours fished rounded to nearest half hour.",
+      "PRT_CODE": "Interview ID of first member of the fishing party, not an angler unique identity across all trips.",
+      "CNTRBTRS": "Contributors to available catch;88sentinel means all respondent catch or no available catch.",
+      "CELLTYPE": "1complete,2mixed,3incomplete,4unknown samplingcell.",
+      "ADD_HRS": "Expected additional half-hour-rounded effort for incomplete shore/beach trips, not observed effort."
+    }
+  },
+  "offline_api": {
+    "load": "load_pilot(root,factory) -> filtered exacttarget rows, audit including allpreparedcount, inventory; sourceIDs actualyear.",
+    "resume": "collect(root) returns existingmanifest without any opener/network, including haltedmanifest (no reset/retry). load_pilot refuses incomplete manifests.",
+    "tests": "16 synthetic tests; unittest, Ruff check and Ruff format check exit0.",
+    "raw_root": "research-data/noaa-historical-pilot-20261130"
+  },
+  "other_leads_screened": [
+    {
+      "url": "https://github.com/poissonconsulting/creelr/blob/master/man/toa_example.Rd",
+      "source_code": "https://github.com/poissonconsulting/creelr/blob/master/data-raw/toa_example.R",
+      "finding": "Example schema Date/Period/RodHours/Catch plusKO/CT/RB/BT/LTcatch speciescomponents; no personal/party ID or declaredtarget; likely shift-level or undocumented example, not proven independenttrips. NoCSVdownload/count."
+    },
+    {
+      "url": "https://zenodo.org/records/14910705",
+      "finding": "Published Alberta/ Ontario discretizedweekly/dailyaggregatedCSV,42.7KB total. Description cites FWMISsharingagreement for sourcecreel; aggregate schema doesnot establish triprows. Nodownload/count."
+    },
+    {
+      "url": "https://seafwa.org/sites/default/files/journal-articles/TERRELL-251.pdf",
+      "finding": "Primary University ofGeorgia study of GrassCarp catchability in vegetation-free3.6hapond, publicfishing8daysJune/July1973. Census partycards collected times but only dailyCPUEaggregate/246fish published; not246sessions. Useful mechanism context (depletion/terrestrialplants/bait) but no rawpartyrows; noquotacount."
+    }
+  ],
+  "model_training": false,
+  "target_mapping_review": {
+    "archive_sha256_by_year": {
+      "2023": "9d57b34b55f96d321b512782b59b4b5e8bb3f3f2373515eb2776545c04b65803",
+      "2022": "21a1551c95bfc47403198c482444a206257e10cdb23766e8b8a164371b6d5583"
+    },
+    "mappings": [
+      {
+        "source_code": "noaa_sp_code:8777020105",
+        "expected_source_label": "CHANNEL CATFISH",
+        "scientific_name": "Ictalurus punctatus"
+      },
+      {
+        "source_code": "noaa_sp_code:8776010101",
+        "expected_source_label": "COMMON CARP",
+        "scientific_name": "Cyprinus carpio"
+      },
+      {
+        "source_code": "noaa_sp_code:8747010201",
+        "expected_source_label": "ATLANTIC HERRING",
+        "scientific_name": "Clupea harengus"
+      },
+      {
+        "source_code": "noaa_sp_code:8849010108",
+        "expected_source_label": "EYESTRIPED SURGEONFISH",
+        "scientific_name": "Acanthurus dussumieri"
+      },
+      {
+        "source_code": "noaa_sp_code:8849010118",
+        "expected_source_label": "CONVICT TANG",
+        "scientific_name": "Acanthurus triostegus"
+      }
+    ],
+    "biology_evidence_unchanged": [
+      {
+        "path": "tools/bite_research/noaa_channel_profile_review_20261130.json",
+        "sha256": "29cb7dbe967cfd3d02c6dfb888381ca47b175a452cc2e2769ec74d7557178713"
+      },
+      {
+        "path": "tools/bite_research/noaa_herring_profile_review_20261130.json",
+        "sha256": "4f4b98dc0dff0797665193433c97a4e46c9731ae39f072b50cbd560cf1317250"
+      },
+      {
+        "path": "tools/bite_research/noaa_mullet_herb_target_review_20261130.json",
+        "sha256": "ccf0cfed1633680f67852d1df8336b483619762f3c9afbdfd7b321617bd34e16",
+        "use": "DLNR species identity and typical algal herbivory only; historical source-code identity verified separately against pinned2022/2023archives. Its2024archiveSHA is not historical proof."
+      }
+    ],
+    "common_carp_profile": "Existing Cyprinus carpio typical mixed profile; no archive2024 identity review is reused as a2022/23archive proof.",
+    "application": "Exact source code+expectedlabel observations independently verified in each newly pinned historicalarchive. Unknown secondtargets and life stage retained; outcomes not recast as intention.",
+    "version": "0.2.0",
+    "dlnr_primary_assets": [
+      {
+        "path": "research-data/noaa-herb-target-review-20261130/hawaii-marine.html",
+        "bytes": 330427,
+        "sha256": "93099a437b255939cb5a6160d5552925db5ee7ad3a66410f7b8c88f3a6dd4ff5",
+        "url": "https://dar.hawaii.gov/learn-explore/species/fish/marine-fish/"
+      }
+    ],
+    "additional_primary_reference": "https://dlnr.hawaii.gov/dar/files/2016/03/Fishing_in_Hawaii.pdf#page=70",
+    "herb_scope": "Typical larger-fish algal feeding only. Unknown life stage remains unknown; no subspecies or freshwater transfer assigned. Catch and effort masks remain unchanged."
+  },
+  "preservation_regression": {
+    "previous_candidates": 195,
+    "previous_keys_preserved": 195,
+    "new_unique_candidates": 21,
+    "permitted_changes": "Only target_taxa and historical_exact_target_review context; every other prior field deep-equal.",
+    "result": "passed"
+  }
+}
