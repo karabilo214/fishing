@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "scope": "Bounded primary-source pilot only; no bulk crawl, new cohorts or quota activation.",
+  "pilot_bytes_downloaded": 648076,
+  "budget_bytes": 10000000,
+  "candidates": [
+    {
+      "source_id": "marukyu_hera_konan_20240706",
+      "status": "complete_two_round_pilot_prepared_rights_and_score_protocol_pending",
+      "source_url": "https://marukyu.blog/result/2024/2233/",
+      "source_operator": "MARUKYU CO., LTD.",
+      "geography": {
+        "continent": "Eurasia",
+        "country": "JP",
+        "region_source_label": "滋賀県",
+        "waterbody_source_label": "甲南へらの池"
+      },
+      "target_source_label": "へら鮒",
+      "scientific_taxon": null,
+      "feeding_group": null,
+      "taxonomy_note": "Competition target is explicit, but no automatic conversion of managed herabuna stock to wild taxon or universal plankton group.",
+      "event_date": "2024-07-06",
+      "participants_announced": 41,
+      "completeness_checks": {
+        "round1_overall_rank_rows": 41,
+        "round2_overall_rank_rows": 41,
+        "same_registration_set": true,
+        "round1_block_rows_repeat_overall": true,
+        "round2_blocks_10_to_15_selected_participants": 18,
+        "round2_block16_repechage_participants": 23,
+        "outcomes": 82,
+        "participant_day_clusters": 41,
+        "event_clusters": 1
+      },
+      "protocol": {
+        "source": "Event narrative, overall and block PDF tables",
+        "round1_local_time": [
+          "07:00",
+          "10:00"
+        ],
+        "round2_local_time": [
+          "11:00",
+          "14:00"
+        ],
+        "round_duration_hours": 3,
+        "reported_outcome": "source_competition_score_mass_kg",
+        "weight_header_evidence": "Block tables explicitly label 釣果（kg）. Overall final total matches the block score; basket columns are not fish counts.",
+        "tare_status": "Unresolved. Several source totals differ from basket sums; preserve published final total, do not infer net/gross or subtract a fixed tare.",
+        "same_person_rounds": "Local registration code links the two rounds only; export hashes, not names/addresses/registration values. Do not claim identity linkage across events.",
+        "selection": "All participants are represented in both rounds including repechage. Field consists of qualifiers; competition pond and skilled-angler selection limit transfer."
+      },
+      "assets": [
+        {
+          "url": "https://marukyu.blog/robots.txt",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "url": "https://marukyu.blog/result/2024/2233/",
+          "path": "marukyu-konan.html",
+          "bytes": 297240,
+          "sha256": "23b5660b342952d821a555d0049335c214959746bb611afd98972b472fe46b7a"
+        },
+        {
+          "url": "https://marukyu.blog/result/wp-content/uploads/2024/07/1%E5%9B%9E%E6%88%A6%E7%B5%90%E6%9E%9C.pdf",
+          "path": "konan-round1.pdf",
+          "bytes": 151263,
+          "sha256": "13f0c01e56b2887ac4219d2783e28c9e9319e69b6c5b0fe06690f45b482acd4d"
+        },
+        {
+          "url": "https://marukyu.blog/result/wp-content/uploads/2024/07/2%E5%9B%9E%E6%88%A6%E7%B5%90%E6%9E%9C.pdf",
+          "path": "konan-round2.pdf",
+          "bytes": 199573,
+          "sha256": "2bb493aded24a55b24c85720206bee709474916522923776cd515a616a9b0a70"
+        }
+      ],
+      "access_review": {
+        "robots_url": "https://marukyu.blog/robots.txt",
+        "robots_status": "HTTP 404; no published robot directives obtained",
+        "terms_url": "https://www.marukyu.com/webuse/",
+        "terms_checked": "2026-11-30",
+        "terms_finding": "Operator claims copyright in site content and requires permission for reproduction, alteration and distribution. No open data license found. This pilot does not establish commercial reuse rights.",
+        "bulk_enabled": false,
+        "public_raw_redistribution_enabled": false,
+        "contact_made": false
+      },
+      "audit": {
+        "participant_day_units": 41,
+        "participant_clusters": 41,
+        "event_clusters": 1,
+        "round_outcomes": 82,
+        "duplicate_block_tables_counted": 0,
+        "quota_added": 0
+      },
+      "next_step": "Clarify permission/reuse basis and exact event weighing rules before public redistribution or larger collection. Existing pilot can be inspected locally; biomass response remains distinct from counts."
+    },
+    {
+      "source_id": "shimano_hera_seiyu_2025",
+      "status": "search_index_has_full_table_but_local_source_timeout",
+      "source_url": "https://fishingeventjp.shimano.com/storage/tournament_result/result/file/1001/2025_jc_hera_seiyu_report.pdf",
+      "access_attempts": [
+        {
+          "url": "https://fishingeventjp.shimano.com/robots.txt",
+          "error": "<urlopen error timed out>"
+        },
+        {
+          "url": "https://fishingeventjp.shimano.com/storage/tournament_result/result/file/1001/2025_jc_hera_seiyu_report.pdf",
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "verified_sessions": 0,
+      "limitations": [
+        "Search index contains round weights but local PDF not obtained; no completeness, count or numerical quota claimed.",
+        "Some search headers indicate grams while values may represent kg; event PDF/unit protocol must be checked.",
+        "No repeated retrieval after timeout; no access bypass."
+      ]
+    },
+    {
+      "source_id": "gamakatsu_ayu_adogawa_2025",
+      "status": "top_finishers_only_not_full_sample",
+      "source_url": "https://www.gamakatsu.co.jp/result/389645/",
+      "participants_announced": 111,
+      "published_finalists": 8,
+      "full_sample_sessions": 0,
+      "limitations": [
+        "Participant headline is not 111 outcome rows.",
+        "Ayu score may include live decoys; no unconditional subtraction or conversion to natural feeding strikes."
+      ]
+    }
+  ],
+  "independence_note": "41 participant-day clusters are not 41 independent events or population conditions. Same event/waterbody/date requires grouped validation.",
+  "quota_added": 0
+}

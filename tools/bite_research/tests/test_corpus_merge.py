@@ -139,6 +139,52 @@ class CorpusMergeTests(unittest.TestCase):
         self.assertEqual(group["North America:quota_session_units"], 1)
         self.assertEqual(group["North America:independence_unresolved_units"], 1)
         self.assertEqual(group["eurasia_remaining"], 3000)
+        self.assertEqual(group["worldwide_quota_session_units"], 1)
+        self.assertEqual(group["worldwide_rate_ready_units"], 3)
+        self.assertEqual(group["worldwide_remaining"], 2999)
+
+    def test_one_ukrainian_post_cannot_be_reimported_under_a_different_review_id(self):
+        rows = [
+            corpus.unit(
+                "fishing_kyiv_archive_pilot",
+                key,
+                "angling_report",
+                "Eurasia",
+                "UA:unknown",
+                context={"source_post_key": "same-original-post"},
+            )
+            for key in ["first-review", "second-review"]
+        ]
+        with self.assertRaises(ValueError):
+            corpus.deduplicate(rows)
+
+    def test_reviewed_shared_outings_keep_reports_and_connect_dependencies(self):
+        rows = [
+            corpus.unit(
+                "casting_staff_reports",
+                key,
+                "angling_report",
+                "Eurasia",
+                "lake",
+                outcomes={"reported": 5},
+            )
+            for key in ["one", "two", "three", "unrelated"]
+        ]
+        scopes = [
+            {"report_id": "one", "probable_shared_outing_with_prior_report_ids": ["two"]},
+            {"report_id": "two", "probable_shared_outing_with_prior_report_ids": ["three"]},
+        ]
+        self.assertEqual(corpus.apply_probable_shared_outing_clusters(rows, scopes), 1)
+        clusters = {r["context"]["probable_shared_outing_cluster_hash"] for r in rows[:3]}
+        self.assertEqual(len(clusters), 1)
+        self.assertNotIn("probable_shared_outing_cluster_hash", rows[-1]["context"])
+        self.assertEqual(len(rows), 4)
+        self.assertTrue(all(r["outcomes"] == {"reported": 5} for r in rows))
+        with self.assertRaises(ValueError):
+            corpus.apply_probable_shared_outing_clusters(
+                rows,
+                [{"report_id": "absent", "probable_shared_outing_with_prior_report_ids": ["one"]}],
+            )
 
     def test_unknown_time_or_coordinate_cannot_supply_hourly_or_point_depth(self):
         row = corpus.unit(

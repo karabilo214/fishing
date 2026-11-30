@@ -1,0 +1,482 @@
+{
+  "format": "fishtactix.noaa-additional-target-candidates/v1",
+  "reviewed_on": "2026-11-30",
+  "source_id": "noaa_mrip2024",
+  "archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
+  "status": "review_candidates_only_not_applied",
+  "count_definitions": {
+    "raw_target_interviews": "Distinct source interviews explicitly listing this exact PRIM1/PRIM2 target code, counted once within the candidate.",
+    "rate_ready_individual_interviews": "Existing loader readiness: individual unadjusted catch, confirmed completion, positive respondent hours and hook-and-line. No environmental imputation or taxonomic promotion.",
+    "unique_rate_ready_party_clusters": "Distinct hashed PRT_CODE among ready interviews; not the sum of individual anglers. Clusters can overlap between candidates.",
+    "ready_whole_interview_zero": "All reported individual catch in the interview was zero; not a species-specific zero inferred from an absent species row.",
+    "ready_reported_same_source_taxon_positive": "Descriptive check of explicitly recorded positive catch with this exact source code; never used to infer intent or exclude unsuccessful trips."
+  },
+  "sources": {
+    "sheepshead_scdnr": {
+      "url": "https://www.dnr.sc.gov/marine/species/sheepshead.html",
+      "type": "government_species_profile",
+      "section": "Species heading; Foraging Habits",
+      "finding": "Archosargus probatocephalus; omnivorous hard-structure grazer. Adult foods emphasize benthic invertebrates, while algae matter more in juveniles and inshore habitats."
+    },
+    "sheepshead_sedberry1987": {
+      "url": "https://aquila.usm.edu/goms/vol9/iss1/3/",
+      "doi": "10.18785/negs.0901.03",
+      "type": "primary_diet_study_publisher_abstract",
+      "finding": "Offshore South Atlantic Bight reefs: sessile invertebrates dominated both size groups; prey composition varied with fish size. This is offshore evidence, not proof of the diet of every inshore target."
+    },
+    "black_drum_scdnr": {
+      "url": "https://www.dnr.sc.gov/marine/species/blackdrum.html",
+      "type": "government_species_profile",
+      "section": "Black Drum species heading; Foraging Habits",
+      "finding": "Pogonias cromis; adults and larger juveniles mainly consume benthic molluscs and crustaceans. Early life stages consume smaller prey including zooplankton.",
+      "metadata_note": "The HTML/browser title incorrectly mentions Atlantic Spadefish; taxonomy was read from the explicit Black Drum body heading."
+    },
+    "spot_scdnr": {
+      "url": "https://www.dnr.sc.gov/marine/species/spot.html",
+      "type": "government_species_profile",
+      "section": "Species heading; Foraging Habits",
+      "finding": "Leiostomus xanthurus; juveniles and adults feed on bottom invertebrates and detritus; larvae use zooplankton."
+    },
+    "spot_oneil1987": {
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1987/854/oneil.pdf",
+      "type": "primary_diet_study",
+      "title": "Feeding Habitats of Spot, Leiostomus xanthurus, in Polyhaline versus Meso-Oligohaline Tidal Creeks and Shoals",
+      "finding": "York River study distinguishes small juveniles under 30 mm SL using more plankton from larger benthic-feeding fish. Prey choice varied with habitat and season."
+    },
+    "menhaden_noaa": {
+      "url": "https://www.fisheries.noaa.gov/species/atlantic-menhaden",
+      "type": "government_species_profile",
+      "section": "Scientific classification; About the Species; Biology",
+      "finding": "Brevoortia tyrannus; filter-feeds on phytoplankton and zooplankton in coastal and estuarine water. This supports a typical plankton-feeding profile, not a claim of strict herbivory."
+    },
+    "mullet_scdnr": {
+      "url": "https://dnr.sc.gov/marine/mrri/acechar/speciesgallery/Fish/StripedMullet/index.html",
+      "type": "government_species_profile",
+      "section": "Species heading; Preferred Habitat and Biology; Species Significance",
+      "finding": "Mugil cephalus; young fish use animal plankton; older fish take sediment-associated plant material, algae and microorganisms, with worms also recorded. Cast nets are a common recreational method."
+    },
+    "mullet_nc2006": {
+      "url": "https://www.deq.nc.gov/marine-fisheries/fisheries-management/striped-mullet/striped-mullet-original-fmp/open",
+      "type": "government_fishery_management_plan",
+      "section": "8.1 Habitat, Soft Bottom, printed page65/PDF page70",
+      "finding": "After roughly 20-30 mm, feeding is described as benthic microphagous omnivory involving detritus, algae, plant tissue and microorganisms; small benthic invertebrates are also food. The classification is not universal plant-only feeding."
+    },
+    "pinfish_vims": {
+      "url": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/pinfish.php",
+      "type": "research_institute_species_profile",
+      "section": "Species heading; Habitat, biology, and fisheries",
+      "finding": "Lagodon rhomboides; grassy-habitat small animals, crustaceans, molluscs and worms, with fish and substantial plant ingestion."
+    },
+    "pinfish_stoner1980": {
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1980/782/stoner.pdf",
+      "type": "primary_diet_study",
+      "title": "Feeding Ecology of Lagodon rhomboides (Pisces: Sparidae): Variation and Functional Responses",
+      "section": "Abstract, printed page337; Discussion, printed pages346-347",
+      "finding": "Planktivory, carnivory, omnivory and herbivory change with size, season and locality. Larger fish in different Florida locations showed contrasting animal- versus plant-dominant diets, so adult size alone does not fix the group."
+    },
+    "snagging_virginia2024": {
+      "url": "https://register.dls.virginia.gov/details.aspx?id=11330",
+      "type": "primary_method_context_regulatory_record",
+      "effective_date": "2024-10-01",
+      "section": "Summary; 4VAC20-740-15 and 4VAC20-740-20",
+      "finding": "Documents snagging as a distinct line-and-hook technique and specifically discusses menhaden and mullets. Used only to establish that hook-and-line does not prove a feeding strike; not legal advice or evidence that the NOAA interviews used this method."
+    }
+  },
+  "candidates": [
+    {
+      "source_code": "noaa_sp_code:8835440801",
+      "source_label": "BLACK DRUM",
+      "scientific_name": "Pogonias cromis",
+      "taxonomy_status": "unambiguous_species_name_in_primary_species_profile",
+      "mapping_basis": "Exact archived target code plus source label matched to the named species in cited primary sources. No caught-species or substring inference.",
+      "candidate_group": "benthic_invertebrate_feeders",
+      "profile_status": "reviewed_typical_profile_candidate",
+      "taxonomy_and_diet_sources": [
+        "black_drum_scdnr"
+      ],
+      "limitations": [
+        "Typical angling-sized, non-larval bottom-invertebrate feeding; diet is not exclusively molluscan and occasional small fish occur.",
+        "Larvae and small juveniles must not inherit an adult diet without stage evidence.",
+        "Agency evidence describes western Atlantic/coastal waters; no global coefficient or waterbody-specific diet is established."
+      ],
+      "capture_method_review_required_for_bite_model": false,
+      "counts": {
+        "raw_target_interviews": 856,
+        "rate_ready_individual_interviews": 721,
+        "unique_rate_ready_party_clusters": 503,
+        "ready_whole_interview_zero": 204,
+        "ready_reported_same_source_taxon_positive": 189
+      },
+      "raw_target_gear_codes": {
+        "1": 856
+      },
+      "ready_regions": {
+        "North America": 721
+      },
+      "ready_state_fips": {
+        "12": 217,
+        "37": 188,
+        "1": 25,
+        "28": 26,
+        "24": 32,
+        "34": 32,
+        "51": 18,
+        "13": 23,
+        "45": 151,
+        "10": 9
+      },
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835440401",
+      "source_label": "SPOT",
+      "scientific_name": "Leiostomus xanthurus",
+      "taxonomy_status": "unambiguous_species_name_in_primary_species_profile",
+      "mapping_basis": "Exact archived target code plus source label matched to the named species in cited primary sources. No caught-species or substring inference.",
+      "candidate_group": "benthic_invertebrate_feeders",
+      "profile_status": "reviewed_typical_profile_candidate",
+      "taxonomy_and_diet_sources": [
+        "spot_scdnr",
+        "spot_oneil1987"
+      ],
+      "limitations": [
+        "Typical non-larval angling-sized fish; small larvae/post-larvae use plankton.",
+        "Bottom diet includes detritus and can change with salinity, local prey and season.",
+        "SPOT is an exact source species label, not a substring match to spotted seatrout, spottail pinfish or other spotted species."
+      ],
+      "capture_method_review_required_for_bite_model": false,
+      "counts": {
+        "raw_target_interviews": 558,
+        "rate_ready_individual_interviews": 485,
+        "unique_rate_ready_party_clusters": 364,
+        "ready_whole_interview_zero": 90,
+        "ready_reported_same_source_taxon_positive": 254
+      },
+      "raw_target_gear_codes": {
+        "1": 557,
+        "4": 1
+      },
+      "ready_regions": {
+        "North America": 485
+      },
+      "ready_state_fips": {
+        "12": 1,
+        "24": 165,
+        "51": 77,
+        "13": 1,
+        "10": 59,
+        "34": 40,
+        "36": 14,
+        "37": 72,
+        "45": 56
+      },
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835430301",
+      "source_label": "SHEEPSHEAD",
+      "scientific_name": "Archosargus probatocephalus",
+      "taxonomy_status": "unambiguous_species_name_in_primary_species_profile",
+      "mapping_basis": "Exact archived target code plus source label matched to the named species in cited primary sources. No caught-species or substring inference.",
+      "candidate_group": "benthic_invertebrate_feeders",
+      "profile_status": "conditional_habitat_and_life_stage",
+      "taxonomy_and_diet_sources": [
+        "sheepshead_scdnr",
+        "sheepshead_sedberry1987"
+      ],
+      "limitations": [
+        "Offshore reef evidence strongly supports sessile-invertebrate feeding.",
+        "Juveniles and inshore fish can consume important algae; SCDNR explicitly calls the species an omnivorous grazer. Do not assign all observations to benthic feeders or herbivores solely from the name.",
+        "The archived target interviews lack fish-stage and fishing-habitat confirmation, particularly for unsuccessful trips.",
+        "Not SHEEPSHEAD MINNOW, which has a different source code and biology."
+      ],
+      "capture_method_review_required_for_bite_model": false,
+      "counts": {
+        "raw_target_interviews": 1941,
+        "rate_ready_individual_interviews": 1484,
+        "unique_rate_ready_party_clusters": 1031,
+        "ready_whole_interview_zero": 371,
+        "ready_reported_same_source_taxon_positive": 496
+      },
+      "raw_target_gear_codes": {
+        "1": 1910,
+        "8": 29,
+        "missing": 1,
+        "10": 1
+      },
+      "ready_regions": {
+        "North America": 1484
+      },
+      "ready_state_fips": {
+        "12": 620,
+        "37": 245,
+        "1": 121,
+        "28": 29,
+        "51": 59,
+        "13": 83,
+        "45": 181,
+        "10": 61,
+        "24": 46,
+        "34": 39
+      },
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8747010401",
+      "source_label": "ATLANTIC MENHADEN",
+      "scientific_name": "Brevoortia tyrannus",
+      "taxonomy_status": "unambiguous_species_name_in_primary_species_profile",
+      "mapping_basis": "Exact archived target code plus source label matched to the named species in cited primary sources. No caught-species or substring inference.",
+      "candidate_group": "planktivores",
+      "profile_status": "reviewed_typical_profile_candidate_method_unresolved",
+      "taxonomy_and_diet_sources": [
+        "menhaden_noaa",
+        "snagging_virginia2024"
+      ],
+      "limitations": [
+        "Phytoplankton and zooplankton both belong to the plankton-feeding interpretation; this is not a universal herbivore assignment.",
+        "Hook-and-line gear code does not distinguish a feeding strike from snagging. Natural biting response is not verified for these interviews.",
+        "The Virginia method example does not establish technique or legality in other states; the actual ready records are mostly northern Atlantic states.",
+        "Menhaden genus records are not promoted to this species."
+      ],
+      "capture_method_review_required_for_bite_model": true,
+      "counts": {
+        "raw_target_interviews": 129,
+        "rate_ready_individual_interviews": 120,
+        "unique_rate_ready_party_clusters": 73,
+        "ready_whole_interview_zero": 22,
+        "ready_reported_same_source_taxon_positive": 81
+      },
+      "raw_target_gear_codes": {
+        "1": 128,
+        "3": 1
+      },
+      "ready_regions": {
+        "North America": 120
+      },
+      "ready_state_fips": {
+        "44": 1,
+        "34": 9,
+        "36": 7,
+        "23": 18,
+        "25": 35,
+        "9": 6,
+        "33": 43,
+        "37": 1
+      },
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8836010101",
+      "source_label": "STRIPED MULLET",
+      "scientific_name": "Mugil cephalus",
+      "taxonomy_status": "unambiguous_species_name_in_primary_species_profile",
+      "mapping_basis": "Exact archived target code plus source label matched to the named species in cited primary sources. No caught-species or substring inference.",
+      "candidate_group": "mixed_feeders",
+      "profile_status": "conditional_life_stage_region_and_capture_method",
+      "taxonomy_and_diet_sources": [
+        "mullet_scdnr",
+        "mullet_nc2006",
+        "snagging_virginia2024"
+      ],
+      "limitations": [
+        "Older-stage benthic microphagous omnivory is the proposed mixed profile; early fish instead use plankton. Plant-dominant adults are not evidence of exclusive herbivory for every stage.",
+        "Source records include 22 ready North America and 3 Oceania interviews; Atlantic/Gulf profiles are not independently validated diet evidence for the Hawaiian subset.",
+        "25 of 56 target interviews used cast nets, 30 hook-and-line, 1 dip net; numeric ready counts are only the existing hook-and-line subset.",
+        "Hook-and-line still does not establish a feeding strike; capture-method review is needed for a biting model.",
+        "Do not replace MULLET GENUS/FAMILY or WHITE MULLET with this scientific species."
+      ],
+      "capture_method_review_required_for_bite_model": true,
+      "counts": {
+        "raw_target_interviews": 56,
+        "rate_ready_individual_interviews": 25,
+        "unique_rate_ready_party_clusters": 25,
+        "ready_whole_interview_zero": 4,
+        "ready_reported_same_source_taxon_positive": 12
+      },
+      "raw_target_gear_codes": {
+        "1": 30,
+        "3": 25,
+        "2": 1
+      },
+      "ready_regions": {
+        "North America": 22,
+        "Oceania": 3
+      },
+      "ready_state_fips": {
+        "12": 19,
+        "13": 1,
+        "15": 3,
+        "28": 1,
+        "37": 1
+      },
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    },
+    {
+      "source_code": "noaa_sp_code:8835430201",
+      "source_label": "PINFISH",
+      "scientific_name": "Lagodon rhomboides",
+      "taxonomy_status": "unambiguous_species_name_in_primary_species_profile",
+      "mapping_basis": "Exact archived target code plus source label matched to the named species in cited primary sources. No caught-species or substring inference.",
+      "candidate_group": "mixed_feeders",
+      "profile_status": "conditional_life_stage_season_and_habitat",
+      "taxonomy_and_diet_sources": [
+        "pinfish_vims",
+        "pinfish_stoner1980"
+      ],
+      "limitations": [
+        "No universal mixed, herbivorous or plankton-only assignment: a primary study demonstrates all these feeding modes plus carnivory under different contexts.",
+        "Species size, season, seagrass/prey context and locality affect functional feeding group. The archived target interview does not establish these conditions.",
+        "Spottail pinfish is a different source code and is excluded from this candidate."
+      ],
+      "capture_method_review_required_for_bite_model": false,
+      "counts": {
+        "raw_target_interviews": 34,
+        "rate_ready_individual_interviews": 30,
+        "unique_rate_ready_party_clusters": 25,
+        "ready_whole_interview_zero": 4,
+        "ready_reported_same_source_taxon_positive": 21
+      },
+      "raw_target_gear_codes": {
+        "1": 30,
+        "3": 4
+      },
+      "ready_regions": {
+        "North America": 30
+      },
+      "ready_state_fips": {
+        "1": 4,
+        "12": 19,
+        "37": 7
+      },
+      "promoted_to_active_profile": false,
+      "quota_added": 0
+    }
+  ],
+  "generic_codes_not_promoted": [
+    {
+      "source_code": "noaa_sp_code:8747010400",
+      "source_label": "MENHADEN GENUS"
+    },
+    {
+      "source_code": "noaa_sp_code:8836010000",
+      "source_label": "MULLET FAMILY"
+    },
+    {
+      "source_code": "noaa_sp_code:8836010100",
+      "source_label": "MULLET GENUS"
+    },
+    {
+      "source_code": "noaa_sp_code:8835440000",
+      "source_label": "DRUM FAMILY"
+    }
+  ],
+  "prospective_bottom_subset": {
+    "status": "planning_only_requires_profile_acceptance_not_active_quota",
+    "source_codes": [
+      "noaa_sp_code:8835430101",
+      "noaa_sp_code:8839010101",
+      "noaa_sp_code:8835440801",
+      "noaa_sp_code:8835440401"
+    ],
+    "meaning": "SCUP and TAUTOG plus candidate BLACK DRUM and SPOT, deduplicated by interview and party respectively.",
+    "ready_interview_union": 5715,
+    "ready_party_cluster_union": 3356,
+    "region": "North America",
+    "eurasia_added": 0
+  },
+  "local_evidence_cache": "research-data/noaa-target-review-20261130",
+  "primary_assets": [
+    {
+      "id": "sheepshead-scdnr",
+      "url": "https://www.dnr.sc.gov/marine/species/sheepshead.html",
+      "path": "sheepshead-scdnr.html",
+      "bytes": 11899,
+      "sha256": "1387ef7131b3e4b9e1a3acdee6b6ddd360269cc5084463e0c941ebb530461aac",
+      "status": "obtained"
+    },
+    {
+      "id": "black-drum-scdnr",
+      "url": "https://www.dnr.sc.gov/marine/species/blackdrum.html",
+      "path": "black-drum-scdnr.html",
+      "bytes": 11802,
+      "sha256": "c66621599d3b969820c7d42a3b246c879e44049b9a0660c993030ec86cc523a1",
+      "status": "obtained"
+    },
+    {
+      "id": "spot-scdnr",
+      "url": "https://www.dnr.sc.gov/marine/species/spot.html",
+      "path": "spot-scdnr.html",
+      "bytes": 11661,
+      "sha256": "48a04cb3efbae274c4d47d908330ae070beb105c9f491fcdb9f64afe8c90acf8",
+      "status": "obtained"
+    },
+    {
+      "id": "striped-mullet-scdnr",
+      "url": "https://dnr.sc.gov/marine/mrri/acechar/speciesgallery/Fish/StripedMullet/index.html",
+      "path": "striped-mullet-scdnr.html",
+      "bytes": 12178,
+      "sha256": "66f9cd108534ad3a8910f3d0b68d47463989c76ac3bd75608342a9f556f1eb88",
+      "status": "obtained"
+    },
+    {
+      "id": "pinfish-vims",
+      "url": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/pinfish.php",
+      "path": "pinfish-vims.html",
+      "bytes": 88601,
+      "sha256": "1cae9af89c69ced25ed1f6f832e0c12d0c68aaad589832d5c12c98babc3ead24",
+      "status": "obtained"
+    },
+    {
+      "id": "pinfish-ifas",
+      "url": "https://ask.ifas.ufl.edu/publication/FA168",
+      "status": "unavailable_URLError"
+    },
+    {
+      "id": "menhaden-noaa",
+      "url": "https://www.fisheries.noaa.gov/species/atlantic-menhaden",
+      "path": "menhaden-noaa.html",
+      "bytes": 172934,
+      "sha256": "fe84af834b161ad99c1671d98ae25c852a027e14860fa4db632daacc225d5586",
+      "status": "obtained"
+    },
+    {
+      "id": "menhaden-mullet-method",
+      "url": "https://register.dls.virginia.gov/details.aspx?id=11330",
+      "path": "menhaden-mullet-method.html",
+      "bytes": 14472,
+      "sha256": "0a4c21be4a0ee5bf104d1c4044a3e8da6cc423ba129afad43e41f6f668ba00b8",
+      "status": "obtained"
+    },
+    {
+      "id": "pinfish-stoner1980",
+      "url": "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1980/782/stoner.pdf",
+      "path": "pinfish-stoner1980.pdf",
+      "bytes": 1167504,
+      "sha256": "743982caa6a34ad2a919e9091bf39439abed2569df30224ba0c2ebdb973580b1",
+      "status": "obtained"
+    },
+    {
+      "id": "mullet-nc2006-fmp",
+      "url": "https://www.deq.nc.gov/marine-fisheries/fisheries-management/striped-mullet/striped-mullet-original-fmp/open",
+      "status": "unavailable_403"
+    },
+    {
+      "id": "sheepshead-sedberry1987",
+      "url": "https://aquila.usm.edu/goms/vol9/iss1/3/",
+      "status": "unavailable_403"
+    }
+  ],
+  "activation": "No existing profiles, target mapper, merged database, coefficients or quotas changed. All profile candidates need parent review.",
+  "additional_limitations": [
+    "Partial records remain in the original prepared corpus; these counts do not discard them from storage.",
+    "No new annual archives were downloaded. This reviews the same 2024 cohort.",
+    "Primary diet studies are evidence about feeding ecology, not new independent angling sessions.",
+    "HTTP 403 and other acquisition failures are recorded in primary_assets; no bypass or author contact was attempted."
+  ]
+}

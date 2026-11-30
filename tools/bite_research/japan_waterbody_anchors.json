@@ -1,0 +1,382 @@
+{
+  "format": "japan-waterbody-anchors-v1",
+  "reviewed_on": "2026-11-30",
+  "scope": "Four named natural lakes explicitly present in scope94; no weather requests.",
+  "anchors": [
+    {
+      "anchor_id": "JP:lake:yamanaka",
+      "name": "山中湖",
+      "english_name": "Yamanaka",
+      "aliases": [
+        "山中湖"
+      ],
+      "country_code": "JP",
+      "prefecture": "Yamanashi",
+      "reference_lon_lat": [
+        138.875573,
+        35.418114
+      ],
+      "reference_kind": "official_map_view_position",
+      "spatial_role": "public_waterbody_reference_not_angler_position",
+      "angler_position_known": false,
+      "within_waterbody_position_uncertainty_radius_m": 3000,
+      "uncertainty_meaning": "Conservative rounded distance from reference to farthest cached shoreline vertex; not positional accuracy, not weather representativeness and not a fishing-position estimate. Geometry errors unquantified.",
+      "source": {
+        "url": "https://web1.gsi.go.jp/kankyochiri/koshouchousa-list.html",
+        "asset_path": "research-data/japan-waterbody-review-20261130/gsi-lake-list.html",
+        "sha256": "894a747660b3e803033549276b232ce7394fd2b7a1c40280502dd68aaf1dabf1",
+        "locator": "Lake-survey table, 山中湖 row: name hyperlink fragment latitude/longitude; prefecture column",
+        "licence": "Public Data Licence 1.0, except separately marked material",
+        "licence_url": "https://web1.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+        "licence_asset_sha256": "5388d2854a05f3e7b41cb980ecfb2de75b315de68e0d9c94b9334c11e580739e",
+        "attribution": "Source: Geospatial Information Authority of Japan, Lake Survey list; coordinates extracted from official map links. Modified/combined with HydroLAKES geometry.",
+        "official_map_url": "https://maps.gsi.go.jp/#15/35.418114/138.875573/&base=std&ls=std%7Clakedata&blend=0&disp=11&vs=c1j0h0k0l0u0t0z0r0s0m0f0&d=m"
+      },
+      "geometry": {
+        "path": "research-data/japan-waterbody-review-20261130/yamanaka.geojson",
+        "sha256": "72690075e100633ea87a95324bca165e657afaedc4bbc997a58d0fde4929d176",
+        "source_id": "174448",
+        "match_basis": "Official GSI named-lake map-reference point inside one Japanese HydroLAKES polygon; HydroLAKES name is null, identity is an explicit spatial crosswalk, not an original HydroLAKES name.",
+        "licence": "CC BY 4.0",
+        "url": "https://www.hydrosheds.org/products/hydrolakes",
+        "attribution": "HydroLAKES v1.0, Messager et al. (2016), doi:10.1038/ncomms13603; extracted shoreline geometry.",
+        "original_ndjson_sha256": "de906584ee004837c396138888451f6392f744c3b7b86bda214670fbc5df10ed"
+      },
+      "depth_context": null,
+      "depth_omission_reason": "GSI table depth header does not establish mean versus maximum in reviewed material; HydroLAKES average-depth values are modelled and omitted. No point depth inferred.",
+      "matched_reports": [
+        {
+          "report_id": "3661285",
+          "source_asset_path": "wakasagi-2020-10/page-0001.html",
+          "source_asset_sha256": "4cf64c2c52c0fc577901977034fe8da9360ceea7968158c428b82a245aeb49b1",
+          "source_name_locator": "山中湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2020-10-18",
+          "catch_scope": "individual",
+          "temporal_scope": "reported_window_only"
+        },
+        {
+          "report_id": "3996653",
+          "source_asset_path": "wakasagi-2021-11/page-0001.html",
+          "source_asset_sha256": "15f9958d3d817678cf0fa3428c36c2312b9b4401bee3768323f8e80b3baa18d4",
+          "source_name_locator": "山中湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2021-11-30",
+          "catch_scope": "individual",
+          "temporal_scope": "reported_window_only"
+        },
+        {
+          "report_id": "4659732",
+          "source_asset_path": "wakasagi-2024-03/page-0003.html",
+          "source_asset_sha256": "eba4813c07d2bce03a25ba241b7e1386b22d4fabc74ec544fa85e5a7258bb4d3",
+          "source_name_locator": "山中湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2024-03-04",
+          "catch_scope": "unresolved",
+          "temporal_scope": "multi_phase_window"
+        },
+        {
+          "report_id": "2837797",
+          "source_asset_path": "wakasagi-2018-03/page-0001.html",
+          "source_asset_sha256": "c135ea9c829eb21e71b3482355ccefde9821f442de3d3978a97d663b53b646b0",
+          "source_name_locator": "山中湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2018-03-13",
+          "catch_scope": "individual",
+          "temporal_scope": "explicit_ending"
+        },
+        {
+          "report_id": "3061928",
+          "source_asset_path": "wakasagi-2018-11/page-0003.html",
+          "source_asset_sha256": "e15c86820a9a29b73696e997c01cf43153f6ace56061a2ab09cd7d546053decc",
+          "source_name_locator": "山中湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2018-11-13",
+          "catch_scope": "unresolved",
+          "temporal_scope": "reported_window_only"
+        },
+        {
+          "report_id": "3062880",
+          "source_asset_path": "wakasagi-2018-11/page-0003.html",
+          "source_asset_sha256": "e15c86820a9a29b73696e997c01cf43153f6ace56061a2ab09cd7d546053decc",
+          "source_name_locator": "山中湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2018-11-13",
+          "catch_scope": "unresolved",
+          "temporal_scope": "explicit_ending"
+        },
+        {
+          "report_id": "3080322",
+          "source_asset_path": "wakasagi-2018-11/page-0001.html",
+          "source_asset_sha256": "b8af759337364c02a8ac60f7a4c6156f82ff10032fbafbba02e5325b0b3643d9",
+          "source_name_locator": "山中湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2018-11-28",
+          "catch_scope": "unresolved",
+          "temporal_scope": "explicit_ending"
+        },
+        {
+          "report_id": "3124670",
+          "source_asset_path": "wakasagi-2019-01/page-0003.html",
+          "source_asset_sha256": "83919eb248b0ca107f73dad47a80e107a8f7f54a229b32417dd07171fd51d885",
+          "source_name_locator": "山中湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2019-01-14",
+          "catch_scope": "individual",
+          "temporal_scope": "explicit_ending"
+        },
+        {
+          "report_id": "3374114",
+          "source_asset_path": "wakasagi-2019-10/page-0001.html",
+          "source_asset_sha256": "c276b7904e098addef7f6efe299b348883c96bff05a026fd63a26843314aca6a",
+          "source_name_locator": "山中湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2019-10-28",
+          "catch_scope": "individual",
+          "temporal_scope": "explicit_ending"
+        }
+      ]
+    },
+    {
+      "anchor_id": "JP:lake:kawaguchi",
+      "name": "河口湖",
+      "english_name": "Kawaguchi",
+      "aliases": [
+        "河口湖"
+      ],
+      "country_code": "JP",
+      "prefecture": "Yamanashi",
+      "reference_lon_lat": [
+        138.746083,
+        35.513567
+      ],
+      "reference_kind": "official_map_view_position",
+      "spatial_role": "public_waterbody_reference_not_angler_position",
+      "angler_position_known": false,
+      "within_waterbody_position_uncertainty_radius_m": 3000,
+      "uncertainty_meaning": "Conservative rounded distance from reference to farthest cached shoreline vertex; not positional accuracy, not weather representativeness and not a fishing-position estimate. Geometry errors unquantified.",
+      "source": {
+        "url": "https://web1.gsi.go.jp/kankyochiri/koshouchousa-list.html",
+        "asset_path": "research-data/japan-waterbody-review-20261130/gsi-lake-list.html",
+        "sha256": "894a747660b3e803033549276b232ce7394fd2b7a1c40280502dd68aaf1dabf1",
+        "locator": "Lake-survey table, 河口湖 row: name hyperlink fragment latitude/longitude; prefecture column",
+        "licence": "Public Data Licence 1.0, except separately marked material",
+        "licence_url": "https://web1.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+        "licence_asset_sha256": "5388d2854a05f3e7b41cb980ecfb2de75b315de68e0d9c94b9334c11e580739e",
+        "attribution": "Source: Geospatial Information Authority of Japan, Lake Survey list; coordinates extracted from official map links. Modified/combined with HydroLAKES geometry.",
+        "official_map_url": "https://maps.gsi.go.jp/#15/35.513567/138.746083/&base=std&ls=std%7Clakedata&blend=0&disp=11&vs=c1j0h0k0l0u0t0z0r0s0m0f0&d=m"
+      },
+      "geometry": {
+        "path": "research-data/japan-waterbody-review-20261130/kawaguchi.geojson",
+        "sha256": "f13b22236fe6da352a0d73bd785caba3e5ca0e7642c759cc25a045e4e7aab5e6",
+        "source_id": "174427",
+        "match_basis": "Official GSI named-lake map-reference point inside one Japanese HydroLAKES polygon; HydroLAKES name is null, identity is an explicit spatial crosswalk, not an original HydroLAKES name.",
+        "licence": "CC BY 4.0",
+        "url": "https://www.hydrosheds.org/products/hydrolakes",
+        "attribution": "HydroLAKES v1.0, Messager et al. (2016), doi:10.1038/ncomms13603; extracted shoreline geometry.",
+        "original_ndjson_sha256": "de906584ee004837c396138888451f6392f744c3b7b86bda214670fbc5df10ed"
+      },
+      "depth_context": null,
+      "depth_omission_reason": "GSI table depth header does not establish mean versus maximum in reviewed material; HydroLAKES average-depth values are modelled and omitted. No point depth inferred.",
+      "matched_reports": [
+        {
+          "report_id": "4050201",
+          "source_asset_path": "wakasagi-2022-02/page-0003.html",
+          "source_asset_sha256": "8742c2272428e042e4fce6bb7ce7c9abc3a0e84c2bd37d2d84914f9d5beb4c47",
+          "source_name_locator": "河口湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2022-02-10",
+          "catch_scope": "individual",
+          "temporal_scope": "reported_window_only"
+        },
+        {
+          "report_id": "4640472",
+          "source_asset_path": "wakasagi-2024-01/page-0001.html",
+          "source_asset_sha256": "6e0c11a3555b664a7f7e06cdc5d6fb13330a78c0860926d4d678c591fc755766",
+          "source_name_locator": "河口湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Explicit Yamanashi prefecture in source location",
+          "source_prefecture_explicit": true,
+          "country_code": "JP",
+          "local_date": "2024-01-29",
+          "catch_scope": "individual_conflict",
+          "temporal_scope": "reported_window_only"
+        },
+        {
+          "report_id": "4053834",
+          "source_asset_path": "wakasagi-2022-02/page-0002.html",
+          "source_asset_sha256": "3db6fb5162b6b63812d0176b185b81374bf5e303c35f838e2e15451bb919af22",
+          "source_name_locator": "河口湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2022-02-15",
+          "catch_scope": "individual",
+          "temporal_scope": "explicit_ending"
+        }
+      ]
+    },
+    {
+      "anchor_id": "JP:lake:hibara",
+      "name": "桧原湖",
+      "english_name": "Hibara",
+      "aliases": [
+        "桧原湖"
+      ],
+      "country_code": "JP",
+      "prefecture": "Fukushima",
+      "reference_lon_lat": [
+        140.056543,
+        37.688032
+      ],
+      "reference_kind": "official_map_view_position",
+      "spatial_role": "public_waterbody_reference_not_angler_position",
+      "angler_position_known": false,
+      "within_waterbody_position_uncertainty_radius_m": 5000,
+      "uncertainty_meaning": "Conservative rounded distance from reference to farthest cached shoreline vertex; not positional accuracy, not weather representativeness and not a fishing-position estimate. Geometry errors unquantified.",
+      "source": {
+        "url": "https://web1.gsi.go.jp/kankyochiri/koshouchousa-list.html",
+        "asset_path": "research-data/japan-waterbody-review-20261130/gsi-lake-list.html",
+        "sha256": "894a747660b3e803033549276b232ce7394fd2b7a1c40280502dd68aaf1dabf1",
+        "locator": "Lake-survey table, 桧原湖 row: name hyperlink fragment latitude/longitude; prefecture column",
+        "licence": "Public Data Licence 1.0, except separately marked material",
+        "licence_url": "https://web1.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+        "licence_asset_sha256": "5388d2854a05f3e7b41cb980ecfb2de75b315de68e0d9c94b9334c11e580739e",
+        "attribution": "Source: Geospatial Information Authority of Japan, Lake Survey list; coordinates extracted from official map links. Modified/combined with HydroLAKES geometry.",
+        "official_map_url": "https://maps.gsi.go.jp/#14/37.688032/140.056543/&base=std&ls=std%7Clake1&blend=1&disp=11&vs=c1j0h0k0l0u0t0z0r0s0m0f0&d=m"
+      },
+      "geometry": {
+        "path": "research-data/japan-waterbody-review-20261130/hibara.geojson",
+        "sha256": "f1d6590dbfea6ae724fe07202d008c4cf70673a1f0bc22cc0177a6e1062d4fa5",
+        "source_id": "14737",
+        "match_basis": "Official GSI named-lake map-reference point inside one Japanese HydroLAKES polygon; HydroLAKES name is null, identity is an explicit spatial crosswalk, not an original HydroLAKES name.",
+        "licence": "CC BY 4.0",
+        "url": "https://www.hydrosheds.org/products/hydrolakes",
+        "attribution": "HydroLAKES v1.0, Messager et al. (2016), doi:10.1038/ncomms13603; extracted shoreline geometry.",
+        "original_ndjson_sha256": "de906584ee004837c396138888451f6392f744c3b7b86bda214670fbc5df10ed"
+      },
+      "depth_context": null,
+      "depth_omission_reason": "GSI table depth header does not establish mean versus maximum in reviewed material; HydroLAKES average-depth values are modelled and omitted. No point depth inferred.",
+      "matched_reports": [
+        {
+          "report_id": "3141716",
+          "source_asset_path": "wakasagi-2019-02/page-0003.html",
+          "source_asset_sha256": "abb9bce888b646a8fa19dcbfa677060df8d79817fbcd51dd460905fc071ae116",
+          "source_name_locator": "桧原湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2019-02-05",
+          "catch_scope": "unresolved",
+          "temporal_scope": "explicit_ending"
+        }
+      ]
+    },
+    {
+      "anchor_id": "JP:lake:suwa",
+      "name": "諏訪湖",
+      "english_name": "Suwa",
+      "aliases": [
+        "諏訪湖"
+      ],
+      "country_code": "JP",
+      "prefecture": "Nagano",
+      "reference_lon_lat": [
+        138.08357,
+        36.048328
+      ],
+      "reference_kind": "official_map_view_position",
+      "spatial_role": "public_waterbody_reference_not_angler_position",
+      "angler_position_known": false,
+      "within_waterbody_position_uncertainty_radius_m": 3000,
+      "uncertainty_meaning": "Conservative rounded distance from reference to farthest cached shoreline vertex; not positional accuracy, not weather representativeness and not a fishing-position estimate. Geometry errors unquantified.",
+      "source": {
+        "url": "https://web1.gsi.go.jp/kankyochiri/koshouchousa-list.html",
+        "asset_path": "research-data/japan-waterbody-review-20261130/gsi-lake-list.html",
+        "sha256": "894a747660b3e803033549276b232ce7394fd2b7a1c40280502dd68aaf1dabf1",
+        "locator": "Lake-survey table, 諏訪湖 row: name hyperlink fragment latitude/longitude; prefecture column",
+        "licence": "Public Data Licence 1.0, except separately marked material",
+        "licence_url": "https://web1.gsi.go.jp/kikakuchousei/kikakuchousei40182.html",
+        "licence_asset_sha256": "5388d2854a05f3e7b41cb980ecfb2de75b315de68e0d9c94b9334c11e580739e",
+        "attribution": "Source: Geospatial Information Authority of Japan, Lake Survey list; coordinates extracted from official map links. Modified/combined with HydroLAKES geometry.",
+        "official_map_url": "https://maps.gsi.go.jp/#15/36.048328/138.083570/&base=std&ls=std%7Clakedata&blend=0&disp=11&lcd=lakedata&vs=c1g1j0h0k0l0u0t0z0r0s0m0f0&d=m"
+      },
+      "geometry": {
+        "path": "research-data/japan-waterbody-review-20261130/suwa.geojson",
+        "sha256": "1a0511a16aff7ee51fa84053ece42d04e3c1a0a266d15d296056f247f08d8279",
+        "source_id": "14842",
+        "match_basis": "Official GSI named-lake map-reference point inside one Japanese HydroLAKES polygon; HydroLAKES name is null, identity is an explicit spatial crosswalk, not an original HydroLAKES name.",
+        "licence": "CC BY 4.0",
+        "url": "https://www.hydrosheds.org/products/hydrolakes",
+        "attribution": "HydroLAKES v1.0, Messager et al. (2016), doi:10.1038/ncomms13603; extracted shoreline geometry.",
+        "original_ndjson_sha256": "de906584ee004837c396138888451f6392f744c3b7b86bda214670fbc5df10ed"
+      },
+      "depth_context": null,
+      "depth_omission_reason": "GSI table depth header does not establish mean versus maximum in reviewed material; HydroLAKES average-depth values are modelled and omitted. No point depth inferred.",
+      "matched_reports": [
+        {
+          "report_id": "3421552",
+          "source_asset_path": "wakasagi-2019-12/page-0002.html",
+          "source_asset_sha256": "91f1f721fb0f74dfceaa57a8e2d5c81a23f067487276d534107c798faa5620f1",
+          "source_name_locator": "諏訪湖",
+          "field_locator": "釣り場など",
+          "geographic_basis": "Unique named Japanese lake in source fishing-location field; prefecture supplied by GSI, not by staff shop",
+          "source_prefecture_explicit": false,
+          "country_code": "JP",
+          "local_date": "2019-12-16",
+          "catch_scope": "unresolved",
+          "temporal_scope": "explicit_ending"
+        }
+      ]
+    }
+  ],
+  "omitted_candidates": [
+    {
+      "name": "岩洞湖",
+      "reason": "Reservoir; four natural lakes already verified. No authoritative reference-coordinate source reviewed in this bounded task."
+    },
+    {
+      "name": "霞ケ浦",
+      "reason": "Broad name may refer to a lake system versus Nishiura polygon; not resolved by this review."
+    }
+  ],
+  "restrictions": [
+    "Public lake-level anchor only; never replace private angler coordinates.",
+    "Weather enrichment needs original local date/time zone handling; clock windows are elapsed, not active effort.",
+    "No oxygen, vegetation, water chemistry, measured bathymetry or fishing depth supplied.",
+    "A matched lake does not repair unresolved personal catch scope, publication selection or source reuse licence.",
+    "No ILEC cached source usable; reused local HydroLAKES, fetched only three small primary metadata HTML assets."
+  ]
+}

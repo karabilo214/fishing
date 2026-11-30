@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-30",
+  "status": "bounded_primary_source_review_no_trip_microdata_obtained",
+  "download_budget_bytes": 10000000,
+  "downloaded_bytes": 734212,
+  "assets": [
+    {
+      "url": "https://edepot.wur.nl/662187",
+      "path": "wur-24-013.pdf",
+      "bytes": 681945,
+      "sha256": "802c70c7fc8245a41c46375ebc5b7248b34f9f05d9b0a625f98e352a9d0e5371"
+    },
+    {
+      "url": "https://data.gov.au/data/api/3/action/package_show?id=f30a6512-f82e-4841-bc41-3e178da3801f",
+      "path": "wa-recfish-catalog.json",
+      "bytes": 4487,
+      "sha256": "b2fc89c2658231ee28ada83611456cf50ed0739d114bfcfb1b1eb2c5edb76f00"
+    },
+    {
+      "url": "https://dataverse.nl/api/search?q=%22recreational%20fishing%22&type=dataset",
+      "path": "dataverse-search.json",
+      "bytes": 141,
+      "sha256": "333243306cfc63139a6eab10455f09b763ac928f41cf0dc405212659759b6f24",
+      "total_count": 0
+    },
+    {
+      "url": "https://ssh.datastations.nl/api/search?q=%22recreational%20fishing%22&type=dataset",
+      "path": "dans-search.json",
+      "bytes": 141,
+      "sha256": "333243306cfc63139a6eab10455f09b763ac928f41cf0dc405212659759b6f24",
+      "total_count": 0
+    },
+    {
+      "url": "https://ssh.datastations.nl/api/search?q=recreatieve&type=dataset",
+      "path": "dans-recreatieve-search.json",
+      "bytes": 15150,
+      "sha256": "d1dd1d81098d6845a28e11ced51f66845ae79d7a44c4d77fc5376bcf92078604",
+      "total_count": 6,
+      "hits": [
+        {
+          "name": "Recreatieve betekenis van het nationale park De Hoge Veluwe 1986",
+          "global_id": "doi:10.17026/DANS-XJM-G48J",
+          "url": "https://doi.org/10.17026/DANS-XJM-G48J"
+        },
+        {
+          "name": "Prevalentie van problematisch speelgedrag onder deelnemers aan online kansspelen",
+          "global_id": "doi:10.17026/DANS-XKA-3RGA",
+          "url": "https://doi.org/10.17026/DANS-XKA-3RGA"
+        },
+        {
+          "name": "Institutions for Collective Action: Kroniek van een Bazenbondje, interview met Jansen en Martens",
+          "global_id": "doi:10.17026/DANS-XNR-D5FX",
+          "url": "https://doi.org/10.17026/DANS-XNR-D5FX"
+        },
+        {
+          "name": "Vakanties en uitgaan, 1975",
+          "global_id": "doi:10.17026/DANS-ZED-SFXC",
+          "url": "https://doi.org/10.17026/DANS-ZED-SFXC"
+        },
+        {
+          "name": "Vakanties en uitgaan, 1979",
+          "global_id": "doi:10.17026/DANS-X8H-X9R7",
+          "url": "https://doi.org/10.17026/DANS-X8H-X9R7"
+        },
+        {
+          "name": "Onderzoek Dagrecreatie 1989-1998, 1990 1995 2002 2006",
+          "global_id": "doi:10.17026/DANS-267-67Q2",
+          "url": "https://doi.org/10.17026/DANS-267-67Q2"
+        }
+      ]
+    },
+    {
+      "url": "https://dataverse.nl/api/search?q=logbook&type=dataset",
+      "path": "dataverse-logbook-search.json",
+      "bytes": 32348,
+      "sha256": "d32b364822b95759c5e4a97f9aed0378712bea1720c7952242d18637400b38b6",
+      "total_count": 8,
+      "hits": [
+        {
+          "name": "Organ-specific learning curves of sonographers performing first-trimester anatomical screening and impact of score-based evaluation on ultrasound image quality",
+          "global_id": "doi:10.34894/EHOUTK",
+          "url": "https://doi.org/10.34894/EHOUTK"
+        },
+        {
+          "name": "Dataset for \"Charting shared intentions: student‑driven applied research into trackpilot‑based traffic information in inland navigation\"",
+          "global_id": "doi:10.34894/R7YLZ0",
+          "url": "https://doi.org/10.34894/R7YLZ0"
+        },
+        {
+          "name": "Re-labeled PTSS dataset",
+          "global_id": "doi:10.34894/YXR1X3",
+          "url": "https://doi.org/10.34894/YXR1X3"
+        },
+        {
+          "name": "Study 4: Co-creation of a fit-for-purpose Feedback Toolkit for clinical clerkships.",
+          "global_id": "doi:10.34894/P0ZHR3",
+          "url": "https://doi.org/10.34894/P0ZHR3"
+        },
+        {
+          "name": "Updated PTSS dataset for the FORAS project",
+          "global_id": "doi:10.34894/CRE6ZC",
+          "url": "https://doi.org/10.34894/CRE6ZC"
+        },
+        {
+          "name": "Data of Systematic Review and Meta-analysis of PTSD Symptom Trajectories Following Traumatic Events for the FORAS Project",
+          "global_id": "doi:10.34894/XVYG52",
+          "url": "https://doi.org/10.34894/XVYG52"
+        },
+        {
+          "name": "Deaths at the Borders Database for the Southern EU External Borders",
+          "global_id": "doi:10.34894/57REIC",
+          "url": "https://doi.org/10.34894/57REIC"
+        },
+        {
+          "name": "Data Package to \"Personality and Stress Regulation\"",
+          "global_id": "doi:10.34894/FEAPHL",
+          "url": "https://doi.org/10.34894/FEAPHL"
+        }
+      ]
+    },
+    {
+      "url": "https://marlin.niwa.co.nz/files/dataHoldings/scientificResearchDbs/rec_data.pdf",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "existing_source_check": {
+    "searched_paths": [
+      "tools/bite_research/",
+      "docs/STATISTICAL_DISCOVERY.md"
+    ],
+    "terms": [
+      "Dutch",
+      "Netherlands",
+      "Wageningen",
+      "DANS",
+      "IMAS",
+      "NIWA",
+      "luderick",
+      "parore",
+      "Tasmania",
+      "New Zealand"
+    ],
+    "result": "No existing adapter or pinned dataset for the reviewed Dutch, WA or NZ diary cohorts found. This review does not count metadata copies or reports as new observations."
+  },
+  "candidates": [
+    {
+      "candidate_id": "wur_recfish_2010_2023",
+      "country": "NL",
+      "continent": "Eurasia",
+      "operator": "Wageningen Marine Research / Centre for Fisheries Research",
+      "source_url": "https://research.wur.nl/en/publications/recreational-fisheries-in-the-netherlands-summary-of-the-reported/",
+      "doi": "10.18174/662187",
+      "original_file": "https://edepot.wur.nl/662187",
+      "local_asset": "wur-24-013.pdf",
+      "status": "original_report_accessible_aggregate_only",
+      "unit_review": {
+        "underlying_collection": "Screening plus monthly logbooks; individual fishing-trip information collected by programme.",
+        "available_public_unit": "Report tables summarise participation, response groups and catch estimates by year/species, including raised population estimates.",
+        "diary_waves": [
+          "2010-11",
+          "2012-13",
+          "2014-15",
+          "2016-17",
+          "2018-19",
+          "2020-21",
+          "2022-23"
+        ],
+        "announced_participants_per_wave": "1500–2500; not downloaded trip outcomes",
+        "raw_trip_rows_obtained": 0,
+        "zero_trip_outcomes_verified": 0
+      },
+      "access_evidence": [
+        "Official publication page lists DOI and Download PDF; no advertised trip-data file.",
+        "Original 36-page CVO24.013 PDF actually downloaded and SHA pinned.",
+        "No evidence that publication accessibility is a public microdata release."
+      ],
+      "feeding_profile": "No automatic assignment; reported regulated-species summaries cannot stand in for freshwater mixed/plank/herb trip outcomes.",
+      "rights": "Publication licence on portal is Publisher, not an identified open microdata licence.",
+      "quota_added": 0
+    },
+    {
+      "candidate_id": "dans_dataverse_dutch_diary_search",
+      "country": "NL",
+      "continent": "Eurasia",
+      "status": "checked_public_search_endpoints_no_matching_diary_release_found",
+      "source_urls": [
+        "https://dataverse.nl/api/search?q=%22recreational%20fishing%22&type=dataset",
+        "https://ssh.datastations.nl/api/search?q=%22recreational%20fishing%22&type=dataset",
+        "https://ssh.datastations.nl/api/search?q=recreatieve&type=dataset",
+        "https://dataverse.nl/api/search?q=logbook&type=dataset"
+      ],
+      "search_review": {
+        "exact_phrase_results_dataverse": 0,
+        "exact_phrase_results_dans_ssh": 0,
+        "dutch_recreatieve_results": 6,
+        "dutch_results_relevant_diary_datasets": 0,
+        "logbook_results": 8,
+        "logbook_results_relevant_fishing_datasets": 0
+      },
+      "limitations": [
+        "Search coverage is limited to these repositories/terms; this does not prove that Dutch raw data do not exist.",
+        "Web tool could not read API URLs, but direct public urllib API requests returned pinned JSON successfully."
+      ],
+      "raw_trip_rows_obtained": 0,
+      "quota_added": 0
+    },
+    {
+      "candidate_id": "wa_recreational_fisheries_databases",
+      "country": "AU",
+      "continent": "Oceania",
+      "operator": "Western Australia fisheries / Australian Ocean Data Network catalogue",
+      "source_url": "https://data.gov.au/data/api/3/action/package_show?id=f30a6512-f82e-4841-bc41-3e178da3801f",
+      "catalogue_identifier": "516811d7-cce1-207a-e0440003ba8c79dd",
+      "local_asset": "wa-recfish-catalog.json",
+      "status": "catalogue_accessible_only_project_and_contact_resources",
+      "unit_review": {
+        "underlying_collection": "Angling club field day records, angler logbooks, officer surveys, charter returns and telephone licence-holder surveys.",
+        "available_public_unit": "Catalogue description, not data rows.",
+        "advertised_resources": 2,
+        "advertised_resources_description": [
+          "Project summary HTML",
+          "Agency contact homepage"
+        ],
+        "raw_trip_rows_obtained": 0
+      },
+      "rights": "Catalogue license_title=notspecified.",
+      "limitations": [
+        "Do not mistake database existence or project summary for a downloadable anonymised diary release.",
+        "No remote access guessing or external request sent."
+      ],
+      "quota_added": 0
+    },
+    {
+      "candidate_id": "qld_statewide_diary_and_charter",
+      "country": "AU",
+      "continent": "Oceania",
+      "operator": "Queensland Department of Primary Industries",
+      "source_urls": [
+        "https://www.data.qld.gov.au/dataset/queensland-fisheries-resource-data-and-information",
+        "https://www.dpi.qld.gov.au/services/fisheries/monitor/data",
+        "https://www.dpi.qld.gov.au/services/fisheries/monitor/rec/statewide-survey"
+      ],
+      "status": "public_aggregate_products_no_trip_microdata_download_verified",
+      "unit_review": {
+        "underlying_collection": "12-month telephone/logbook programme; charter daily logbooks are a separate collection.",
+        "public_product": "Annual fishing/charter summaries; public fisheries resource data explicitly aggregated for confidentiality.",
+        "suppression": "Commercial/charter public releases require at least five vessels in area/category; cannot reverse this into five actual trip records.",
+        "raw_trip_rows_obtained": 0
+      },
+      "access_evidence": [
+        "Official data page distinguishes public data from a separate request process for other data.",
+        "Do not apply CC BY4.0 of aggregate product to unprovided private diary microdata."
+      ],
+      "quota_added": 0
+    },
+    {
+      "candidate_id": "niwa_mpi_rec_data",
+      "country": "NZ",
+      "continent": "Oceania",
+      "operator": "Earth Sciences New Zealand / Ministry for Primary Industries",
+      "source_url": "https://marlin.niwa.co.nz/databases",
+      "protocol_url": "https://marlin.niwa.co.nz/files/dataHoldings/scientificResearchDbs/rec_data.pdf",
+      "protocol_version": "6.3 September2025",
+      "status": "primary_protocol_index_accessible_microdata_on_request",
+      "unit_review": {
+        "evidence_locator": "Protocol printed pages6–7; web-rendered protocol and database index reviewed.",
+        "diary_unit": "Respondent trip, potentially split into multiple database records; raw rows must not automatically become independent trips.",
+        "creel_unit": "Survey session contains intercepted groups/boats and individual fisher effort; survey session is not an angler trip.",
+        "published_download_links_for_rec_data": [
+          "Protocol PDF only; no sample Excel link beside rec_data unlike several other databases."
+        ],
+        "raw_trip_rows_obtained": 0
+      },
+      "access_evidence": [
+        "Primary protocol explicitly directs data requests to MPI; no request made.",
+        "Web search/open read protocol text; attempted direct local PDF retrieval returned403 and was not retried or bypassed.",
+        "MPI national survey page also returned403 in web tool; no bypass."
+      ],
+      "rights": "Protocol reserves copyright; no open licence for private trip microdata established.",
+      "taxonomy_note": "Parore/luderick/Girella targets not confirmed by downloaded observations; no automatic species or feeding-group mapping.",
+      "quota_added": 0
+    },
+    {
+      "candidate_id": "imas_tasmania_recreational_diary",
+      "country": "AU",
+      "continent": "Oceania",
+      "operator": "IMAS / University of Tasmania",
+      "source_urls": [
+        "https://www.utas.edu.au/imas/research/fisheries-and-aquaculture/reports-and-resources",
+        "https://fishing.tas.gov.au/community/research/recreational-fisheries-research"
+      ],
+      "status": "official_reports_and_summary_pages_only_no_raw_trip_file_identified",
+      "unit_review": {
+        "underlying_collection": "Phone-diary recreational surveys; published survey reports and species/effort estimates.",
+        "raw_trip_rows_obtained": 0
+      },
+      "limitations": [
+        "No claim that all IMAS holdings are closed; this bounded review identified no advertised original trip-row file.",
+        "Metadata search URL unavailable via web tool; no repeated broad crawl."
+      ],
+      "quota_added": 0
+    }
+  ],
+  "decision": "No new adapter: there is no obtained trip-row source to parse. Preserve downloaded original report/catalogue/API responses as audit evidence, not training sessions.",
+  "new_independent_trip_units": 0,
+  "quota_added": 0,
+  "external_contacts": false,
+  "access_bypass": false,
+  "next_search_recommendation": "Prioritise repositories with explicit original CSV/XLSX/SAV diary files and a codebook, or documented anonymised releases from a provider. Reports and programme participant counts cannot fill quotas."
+}

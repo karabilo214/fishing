@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "source_id": "cefas_ifca2012",
+  "status": "primary_method_review_partial_no_new_quota",
+  "reviewed_on": "2026-11-30",
+  "dataset_doi": "10.14466/CefasDataHub.27",
+  "scope": "Existing pinned IFCA interview cohort only; no new observations and no downloaded annual archive.",
+  "inventory": {
+    "license": "OGL-UK-3.0",
+    "attribution": "Cefas (2016), Sea Angling 2012 - Shore and private boat survey, holding 574. Contains public sector information licensed under the Open Government Licence v3.0.",
+    "assets": [
+      {
+        "path": "visits.csv",
+        "url": "https://data-api.cefas.co.uk/api/recordsets/3500/data/1",
+        "bytes": 264653,
+        "sha256": "65ed511913d616c65717a83948d15c6fbb3bcbfd6fa56121fe7b9f98818daec6",
+        "source": "cefas_ifca2012"
+      },
+      {
+        "path": "catch.csv",
+        "url": "https://data-api.cefas.co.uk/api/recordsets/3499/data/1",
+        "bytes": 63742,
+        "sha256": "14324a25d3920e518f023d2ff2fb957c2c0da65adc2b2e2013e6dbe2b870fedc",
+        "source": "cefas_ifca2012"
+      },
+      {
+        "path": "interviews.csv",
+        "url": "https://data-api.cefas.co.uk/api/recordsets/3497/data/1",
+        "bytes": 226385,
+        "sha256": "a40233acd03792f95ecf6b80aa04ec47c5a1636e0dd2aa8fca9e93504da2ec47",
+        "source": "cefas_ifca2012"
+      },
+      {
+        "source": "cefas_ifca2012",
+        "path": "table-definitions.txt",
+        "url": "https://data-api.cefas.co.uk/api/recordsets/3494/data/1",
+        "bytes": 4207,
+        "sha256": "4fe4c9ac618b06f4ad322c28e174e70e60daa3da571f9319be62343aa9d78c33"
+      },
+      {
+        "source": "cefas_ifca2012",
+        "path": "report.pdf",
+        "url": "https://data-api.cefas.co.uk/api/recordsets/3494/data/2",
+        "bytes": 1772185,
+        "sha256": "66f2864ec917280ff66d3d483646b7ab7c5106733017cbc43d08bb8916e61e00"
+      }
+    ]
+  },
+  "primary_evidence": [
+    {
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/341484/2012-technical.pdf",
+      "locator": "Printed pages 51–52; PDF pages 51–52 (zero-based 50–51)",
+      "supports": [
+        "Private boats intercepted on landing provide completed trips; shore roving interviews may precede trip end.",
+        "Shore elapsed fishing hours and expected remaining hours are distinct questions.",
+        "Site-day frame, IFCA/quarter/weekpart/activity strata; high-activity sites sampled more intensely."
+      ],
+      "does_not_establish": [
+        "TypeOfFishing integer lookup",
+        "NumberOfAnglers zero/one semantics",
+        "Exact respondent versus party allocation of HoursFished and catches",
+        "Whether unchecked catch flags imply explicit total zero"
+      ],
+      "local_asset": "research-data/cefas-preparation-20261130/uk-2012-technical.pdf",
+      "sha256": "2130a19de37dd2ccd7656199cef9aba0f55c3c074c2503b869923b21cbb95990"
+    },
+    {
+      "url": "https://nw-ifca.gov.uk/app/uploads/NWIFCA_Annual_Report-2012-13-Complete-for-NWIFCA-21-3-14.pdf",
+      "locator": "Printed page 23, paragraphs 100–101",
+      "supports": [
+        "NWIFCA reported 151 interviews covering 221 anglers; interviews cannot all be assumed individual anglers.",
+        "Its 12-month survey ended January 2013; dates outside nominal 2012 need source-specific review rather than deletion."
+      ]
+    },
+    {
+      "url": "https://data-api.cefas.co.uk/api/holdings/574",
+      "locator": "Lineage; field relationship diagram; recordsets 3497,3499,3500",
+      "supports": [
+        "FishingMethod mapping: 1 bait; 2 lure/fly/jig; 3 bait and lure mixture; 4 non-angling; 5 angling and non-angling mixture.",
+        "Interviews can link multiple catch rows; schema supplies no mode/party lookup."
+      ]
+    },
+    {
+      "url": "https://data-api.cefas.co.uk/api/holdings/577",
+      "locator": "Advertised recordset 3494 files",
+      "supports": [
+        "Definitions are SQL types without questionnaire or lookup values.",
+        "Available 16-page synthesis report has annex placeholders; no embedded PDF attachments."
+      ]
+    },
+    {
+      "url": "https://kentandessex-ifca.gov.uk/news/sea-angling-2012",
+      "locator": "Project page dated 26 March 2014",
+      "supports": [
+        "Page describes Cefas-designed land-based questionnaire and promises questionnaire availability."
+      ],
+      "limitations": [
+        "Current HTML has no linked questionnaire file; not evidence for actual field semantics."
+      ]
+    }
+  ],
+  "source_distributions": {
+    "fldInterviewStatus": {
+      "Completed": 1448,
+      "Refused": 113
+    },
+    "fldTypeOfFishing": {
+      "1": 1277,
+      "NULL": 96,
+      "3": 171,
+      "2": 14,
+      "4": 3
+    },
+    "fldNumberOfAnglers": {
+      "0": 896,
+      "1": 417,
+      "2": 171,
+      "3": 45,
+      "4": 19,
+      "5": 7,
+      "6": 4,
+      "10": 1,
+      "8": 1
+    },
+    "fldObservedCatch": {
+      "1": 292,
+      "0": 1269
+    },
+    "fldUnObservedCatch": {
+      "0": 1080,
+      "1": 481
+    }
+  },
+  "audit": {
+    "interviews": 1561,
+    "masks": {
+      "completed_interview": 1448,
+      "rod_angling": 1431,
+      "positive_elapsed_hours_recorded": 1349,
+      "remaining_hours_positive_recorded": 1203,
+      "positive_catch_recorded": 613,
+      "positive_elapsed_catch_candidate": 588,
+      "remaining_hours_zero_recorded": 202,
+      "zero_candidate_unverified": 810,
+      "source_number_of_anglers_equals_one": 417,
+      "explicit_singleton_zero_candidate_unverified": 177,
+      "explicit_singleton_positive_elapsed_catch_candidate": 189,
+      "positive_rows_both_flags_false": 3,
+      "catch_flag_without_rows": 25,
+      "repeated_catch_key": 1
+    },
+    "verified_zero_sessions": 0,
+    "verified_individual_rate_sessions": 0,
+    "quota_added": 0,
+    "meaning": "Candidate masks retain observations; unresolved source units prohibit CPUE qualification."
+  },
+  "additional_audit": {
+    "visits": 1933,
+    "catch_rows": 1380,
+    "catch_rows_reported_fish_sum_uncorrected": 4703,
+    "interviews_with_catch_rows": 613,
+    "interviews_without_catch_rows": 948,
+    "completed_interviews": 1448,
+    "refused_interviews": 113,
+    "positive_remaining_hours": 1203,
+    "missing_remaining_hours": 156,
+    "number_of_anglers_zero": 896,
+    "interviews_in_2013": 46,
+    "sea_state_date_like_strings": 32,
+    "completed_rod_positive_hours_number_one": 372,
+    "same_with_numeric_remaining": 361,
+    "same_with_remaining_zero": 71
+  },
+  "interpretation": {
+    "positive_catch_candidates": "588 completed rod-method interviews have positive elapsed hours and positive catch rows without repeated source catch key. This is a case-only mask, not a calibrated success-rate denominator.",
+    "singleton_candidates": "189 of those have source NumberOfAnglers=1. This literal-value subset is retained, not declared individual, because field may refer to total or companions and source allocation is unresolved.",
+    "zero_candidates": "810 completed interviews have both catch flags false and no catch rows; 177 additionally have positive elapsed hours, rod method and source NumberOfAnglers=1. These are not verified zero outcomes.",
+    "contradictions": "25 completed interviews claim observed or unobserved catch but have no catch rows; 3 have positive rows while both flags are false. Treat flags as evidence needing protocol, not a complete outcome enumeration.",
+    "effort": "Never add expected remaining hours to elapsed hours for realized CPUE. Partial-trip observations can support elapsed catch-rate analysis once numerator scope is verified; missing start/end alone is not exclusion.",
+    "completion": "Completed means completed questionnaire. Explicit recorded remaining=0 is a candidate end-of-fishing indication; unverified TypeOfFishing prevents selecting confirmed private-boat completed-trip subset.",
+    "dependence": "No verified angler identity, party identifier or party allocation rule. Cluster at source site visit as conservative shared survey context for exploratory analysis; it does not establish independent anglers or boats.",
+    "missingness": "Do not reject all records because weather/depth is missing; preserve target labels, visit context and positive catches. Do not infer target species from catch rows.",
+    "selection": "Roving sampling may overrepresent longer trips; positive-only candidate mask excludes failures and cannot validate a success probability alone."
+  },
+  "unresolved_questions": [
+    {
+      "field": "fldTypeOfFishing",
+      "needed": "Original 2012 questionnaire or codebook mapping integers 1–4 and any mode-specific branching.",
+      "impact": "Cannot select private-boat access-point completed-trip subset by numeric codes."
+    },
+    {
+      "field": "fldNumberOfAnglers",
+      "needed": "Question wording: total party size, accompanying anglers, boat-only field, or another count; explicit meaning of 0 and 1.",
+      "impact": "Cannot turn 0 into one respondent or divide catch by party size."
+    },
+    {
+      "field": "fldHoursFished + catch rows",
+      "needed": "Whether hours/catch cover respondent, group, or boat; how catches shared across interviews and repeat interviews were handled.",
+      "impact": "No confirmed individual CPUE denominator or independence quota."
+    },
+    {
+      "field": "fldObservedCatch/fldUnObservedCatch",
+      "needed": "Whether both false in a completed form explicitly means no fish caught or merely no catch details; completeness rules and disposition of missing catch rows.",
+      "impact": "810 potential zeros cannot be synthesized as verified outcomes."
+    }
+  ],
+  "blocked_access": {
+    "url": "https://www.ices.dk/sites/pub/CM%20Doccuments/CM-2013/Theme%20Session%20R%20contributions/R0513.pdf",
+    "status": "403 previously observed by parent; no bypass attempted; not treated as read full text"
+  },
+  "next_action": "Find an openly accessible original IFCA 2012 questionnaire/codebook or the actual technical annex 4 through advertised official links. Do not substitute later survey codebooks or expand this cohort into assumed sessions."
+}

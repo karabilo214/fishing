@@ -1,0 +1,318 @@
+{
+  "version": "0.1.0",
+  "reviewed_on": "2026-11-30",
+  "download_budget_bytes": 5000000,
+  "downloaded_source_bytes": 906350,
+  "assets": [
+    {
+      "path": "nameste-robots.txt",
+      "url": "https://nameste.com.ua/robots.txt",
+      "sha256": "05d033b6a4f588057b9591f4799451a96b9e0e3b003510a6a701e209ed0688ed",
+      "bytes": 319,
+      "role": "robots"
+    },
+    {
+      "path": "gidro-robots.txt",
+      "url": "https://gidroplankton.ru/robots.txt",
+      "sha256": "e5cf54c3a42701e9c3697cf0e63a8e026f9fe091065c63a79a629085c32bd704",
+      "bytes": 796,
+      "role": "robots"
+    },
+    {
+      "path": "rivne-robots.txt",
+      "url": "https://rivnefish.com/robots.txt",
+      "sha256": "3b6127a71be53fea021714ef4775fbd00d2ef1b452608e41dbb6ad316b49aea0",
+      "bytes": 498,
+      "role": "robots"
+    },
+    {
+      "path": "nameste-home.html",
+      "url": "https://nameste.com.ua/uk",
+      "sha256": "174a7030caea3eead2da917842dc99b1fd3662b2685aa0e17a7830ac552f3787",
+      "bytes": 34735,
+      "role": "source_terms_discovery"
+    },
+    {
+      "path": "gidro-home.html",
+      "url": "https://gidroplankton.ru/",
+      "sha256": "b035eddcea5e699debdd0ce233938ab679dd8c21294fda50099ef7c7135d9391",
+      "bytes": 58154,
+      "role": "source_terms_discovery"
+    },
+    {
+      "path": "rivne-home.html",
+      "url": "https://rivnefish.com/",
+      "sha256": "ebebe2a60f9a44ff491dfe92fe6828cfe84ff24d5f547e38cce4ed3faf685830",
+      "bytes": 40497,
+      "role": "source_terms_discovery"
+    },
+    {
+      "path": "nameste-terms.html",
+      "url": "https://nameste.com.ua/uk/info/direction",
+      "sha256": "5fa6f4217330a365f3c07d0bc9119b12375d8c4cd1b8cfb188b07ac642a4ae67",
+      "bytes": 29348,
+      "role": "source_terms"
+    },
+    {
+      "path": "gidro-contest.html",
+      "url": "https://gidroplankton.ru/konkurs",
+      "sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "bytes": 391904,
+      "role": "source_terms"
+    },
+    {
+      "path": "rivne-about.html",
+      "url": "https://rivnefish.com/about",
+      "sha256": "f7e6a9ca78fad0140062c315dace1da3bfcf1a5053e37bd184a9fdddb1dde256",
+      "bytes": 42059,
+      "role": "source_terms"
+    },
+    {
+      "path": "rybalka-robots.html",
+      "url": "https://rybalka.com/robots.txt",
+      "sha256": "2934079a978bc0d7d8b61afc98a6d53163b57ba488a2f34ecb195bc313a38b2f",
+      "bytes": 73,
+      "role": "source_terms"
+    },
+    {
+      "path": "rivne-license.html",
+      "url": "https://rivnefish.com/license",
+      "sha256": "5b2cbbb5f0a0feee04597c1118f134a44a1e386f06915fb14ec1e024b7ea8b1c",
+      "bytes": 39312,
+      "role": "source_terms"
+    },
+    {
+      "path": "gidro-rules.html",
+      "url": "https://gidroplankton.ru/polojenie_fotokonkurs",
+      "sha256": "686891e39444bdbccc1fe70dd282dc6db513931bb7529764e0af7c19bdd5f1a1",
+      "bytes": 48559,
+      "role": "source_terms"
+    },
+    {
+      "path": "rybalka-home.html",
+      "url": "https://rybalka.com/",
+      "sha256": "0c0af5bf08d65a3b4a1d829bf717b99085227b817d616f4732c27813235f80cc",
+      "bytes": 24251,
+      "role": "source_terms"
+    },
+    {
+      "path": "rybalka-amur-july2016.html",
+      "url": "https://rybalka.com/forum/forum304/89158-otchety-o-rybalkakh-za-iyul-2016-g/",
+      "sha256": "80f5389f90fc09a348bfbd561a3b82c3e79db856310ec4d34db212e3f7f0f3d1",
+      "bytes": 132549,
+      "role": "original_report_source"
+    },
+    {
+      "path": "nameste-silver-20200717.html",
+      "url": "https://nameste.com.ua/uk/mesto/ozero-osoevo/otchet-17",
+      "sha256": "be96edb88063f2e4a4a8f7bbb06e34805f07a036b43cda79bd53421b26beb469",
+      "bytes": 31328,
+      "role": "original_report_source"
+    },
+    {
+      "path": "nameste-silver-20210611.html",
+      "url": "https://nameste.com.ua/uk/mesto/ozero-osoevo/otchet-23",
+      "sha256": "2aa48ed370fc69e6e7cd416d0c67cd09b1a9f8d553a2b80c6570cc286095b2d8",
+      "bytes": 31968,
+      "role": "original_report_source"
+    }
+  ],
+  "sources": [
+    {
+      "id": "rybalka_target_pilot",
+      "origin": "https://rybalka.com/",
+      "robots_asset": "rybalka-robots.html",
+      "terms_asset": "rybalka-home.html",
+      "terms_status": "footer_copy_requires_source_link_no_explicit_extraction_ban_found",
+      "reuse_status": "facts_only_research_quarantine",
+      "attribution": "Rybalka.com, original forum reports; per-record source URL and message locator retained"
+    },
+    {
+      "id": "nameste_target_pilot",
+      "origin": "https://nameste.com.ua/",
+      "robots_asset": "nameste-robots.txt",
+      "terms_asset": "nameste-terms.html",
+      "terms_status": "public_copy_and_republication_requires_written_consent_partial_infrequent_quotation_allowed_with_link",
+      "reuse_status": "private_facts_only_quarantine_no_public_derived_data_or_product_export",
+      "attribution": "На місці, original firsthand reports, source links retained",
+      "biases": [
+        "sponsored_bait_testing",
+        "single_author_same_waterbody"
+      ]
+    },
+    {
+      "id": "gidro_target_pilot",
+      "origin": "https://gidroplankton.ru/",
+      "robots_asset": "gidro-robots.txt",
+      "terms_asset": "gidro-rules.html",
+      "terms_status": "contest_requires_original_author_material_grants_organizer_publication_not_third_party_licence",
+      "reuse_status": "facts_only_research_quarantine_no_product_export",
+      "attribution": "Гидропланктон, original customer contest submissions; photo report number retained",
+      "biases": [
+        "brand_selected",
+        "successful_catch_photo_required",
+        "prize_incentive",
+        "recurring_authors_not_independent_random_sample"
+      ]
+    },
+    {
+      "id": "rivnefish_not_collected",
+      "origin": "https://rivnefish.com/",
+      "robots_asset": "rivne-robots.txt",
+      "terms_asset": "rivne-license.html",
+      "terms_status": "text_CC_BY_NC_SA_photos_CC_BY_NC_ND_commercial_use_requires_contact",
+      "reuse_status": "report_acquisition_not_started_after_terms_check",
+      "reason": "Commercial product reuse incompatible without permission; no external contact sent"
+    }
+  ],
+  "feeding_profiles": {
+    "grass_carp": {
+      "candidate_taxa": [
+        "Ctenopharyngodon idella"
+      ],
+      "candidate_set_status": "species_from_explicit_white_amur_label",
+      "feeding_group": "herbivores",
+      "profile_status": "conditional_stage_and_habitat",
+      "sources": [
+        "https://www.fao.org/4/ap938e/ap938e.pdf"
+      ],
+      "caveat": "Larvae initially eat plankton; mature fish can consume animal foods and artificial feed. Bait is not a measured natural diet."
+    },
+    "silver_bighead_complex": {
+      "candidate_taxa": [
+        "Hypophthalmichthys molitrix",
+        "Hypophthalmichthys nobilis",
+        "Hypophthalmichthys molitrix x Hypophthalmichthys nobilis"
+      ],
+      "candidate_set_status": "bounded_contextual_working_set_not_verified_individual_identity",
+      "feeding_group": "planktivores",
+      "profile_status": "conditional_common_profile",
+      "sources": [
+        "https://nas.er.usgs.gov/queries/FactSheet.aspx?speciesID=549",
+        "https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=551",
+        "https://doi.org/10.1007/s10750-017-3137-z"
+      ],
+      "caveat": "Both parental taxa and their hybrids are typically plankton/filter feeders, but detritus and habitat-dependent diets occur. No phytoplankton/zooplankton subtype is assigned. Unknown members outside this contextual set require reopening classification."
+    }
+  },
+  "quota_added": 0,
+  "rights_status": "mixed_source_terms_factual_research_quarantine_no_product_export",
+  "notes": [
+    "No photos/video downloaded. HTML source snapshots remain private ignored raw. Exported registry contains facts only, no people/contacts/prose/private exact positions.",
+    "Contest photo report is not necessarily a distinct person or individual trip. Unknown targets and dates remain unknown.",
+    "Search candidates not acquired: Fion casino; LiveFish/BRIK/HotFishin restrictions respected. Rivnefish NC restriction recorded before report download."
+  ],
+  "reviewed_reports_asset": {
+    "path": "reviewed-reports.json",
+    "bytes": 13819,
+    "sha256": "f5ad8e4ee8b167a9012de0fa614a825072d8fad2798935dfef18f8745597eae5",
+    "role": "manual_facts_only_review_private_quarantine"
+  },
+  "reviewed_report_count": 13,
+  "reviewed_report_provenance": [
+    {
+      "review_id": "ua-white-amur-20160708",
+      "asset_path": "rybalka-amur-july2016.html",
+      "source_url": "https://rybalka.com/forum/forum304/89158-otchety-o-rybalkakh-za-iyul-2016-g/",
+      "source_asset_sha256": "80f5389f90fc09a348bfbd561a3b82c3e79db856310ec4d34db212e3f7f0f3d1",
+      "locator": "message:m985544",
+      "source_reviewed_fragment_sha256": "ff55baeb02d409d1fe180c6af46f3491f344434c8f02b190feec42b91c314281"
+    },
+    {
+      "review_id": "ua-silver-20200717",
+      "asset_path": "nameste-silver-20200717.html",
+      "source_url": "https://nameste.com.ua/uk/mesto/ozero-osoevo/otchet-17",
+      "source_asset_sha256": "be96edb88063f2e4a4a8f7bbb06e34805f07a036b43cda79bd53421b26beb469",
+      "locator": "report:17",
+      "source_reviewed_fragment_sha256": "3f33eb8a8f5ac7f49663ad2157763eca7679693547545b943b938f093b91bb0f"
+    },
+    {
+      "review_id": "ua-silver-20210611",
+      "asset_path": "nameste-silver-20210611.html",
+      "source_url": "https://nameste.com.ua/uk/mesto/ozero-osoevo/otchet-23",
+      "source_asset_sha256": "2aa48ed370fc69e6e7cd416d0c67cd09b1a9f8d553a2b80c6570cc286095b2d8",
+      "locator": "report:23",
+      "source_reviewed_fragment_sha256": "d1e9a566d0a08dafce44cdc804675b462d3bc31302f614e2515e433c983ca4b0"
+    },
+    {
+      "review_id": "ru-photo-2",
+      "asset_path": "gidro-contest.html",
+      "source_url": "https://gidroplankton.ru/konkurs",
+      "source_asset_sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "locator": "photo_report:2",
+      "source_reviewed_fragment_sha256": "f63e0b4f4d35a9f8b3ca152a29ffaf69879eb19fd314868cc45cb3506dc106b3"
+    },
+    {
+      "review_id": "ru-photo-6",
+      "asset_path": "gidro-contest.html",
+      "source_url": "https://gidroplankton.ru/konkurs",
+      "source_asset_sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "locator": "photo_report:6",
+      "source_reviewed_fragment_sha256": "0d5295e3a017155efafdb0def2b5a5154dd5eca463d002b3b32ef58b93f441f7"
+    },
+    {
+      "review_id": "ru-photo-34",
+      "asset_path": "gidro-contest.html",
+      "source_url": "https://gidroplankton.ru/konkurs",
+      "source_asset_sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "locator": "photo_report:34",
+      "source_reviewed_fragment_sha256": "49bd6c301f2d8180127e181fbfbb20fed92f5c82aa7c4a5a8d0e01f72da896d6"
+    },
+    {
+      "review_id": "ru-photo-55",
+      "asset_path": "gidro-contest.html",
+      "source_url": "https://gidroplankton.ru/konkurs",
+      "source_asset_sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "locator": "photo_report:55",
+      "source_reviewed_fragment_sha256": "748ba71db3f3d6ea0d8d2a27c20d78480e8ce6ad3a33be039734cc0ca88f6731"
+    },
+    {
+      "review_id": "ru-photo-146",
+      "asset_path": "gidro-contest.html",
+      "source_url": "https://gidroplankton.ru/konkurs",
+      "source_asset_sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "locator": "photo_report:146",
+      "source_reviewed_fragment_sha256": "cee5e8b406970599fe5726e121df90309070f9ef5dec44c99e42280bd9d5e791"
+    },
+    {
+      "review_id": "ru-photo-185",
+      "asset_path": "gidro-contest.html",
+      "source_url": "https://gidroplankton.ru/konkurs",
+      "source_asset_sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "locator": "photo_report:185",
+      "source_reviewed_fragment_sha256": "314367c92a9781ddd5f5886f9851d749979ce86fde2ecc326b949c477dbc16c9"
+    },
+    {
+      "review_id": "ru-photo-63",
+      "asset_path": "gidro-contest.html",
+      "source_url": "https://gidroplankton.ru/konkurs",
+      "source_asset_sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "locator": "photo_report:63",
+      "source_reviewed_fragment_sha256": "79f3fb6cdeb71f880fe2cce5c1b986cc73ed2d2586be6c190828abb51a3b51d8"
+    },
+    {
+      "review_id": "ru-photo-71",
+      "asset_path": "gidro-contest.html",
+      "source_url": "https://gidroplankton.ru/konkurs",
+      "source_asset_sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "locator": "photo_report:71",
+      "source_reviewed_fragment_sha256": "c03d4cbf0e203343c6eb3fedbf7d0955e04cba35a17ba2751d9a1b75b416094c"
+    },
+    {
+      "review_id": "ru-photo-61",
+      "asset_path": "gidro-contest.html",
+      "source_url": "https://gidroplankton.ru/konkurs",
+      "source_asset_sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "locator": "photo_report:61",
+      "source_reviewed_fragment_sha256": "5b592c4b91ec0ced8184a1b7202485ddacf955c1e676e2424d72359ac48ca16a"
+    },
+    {
+      "review_id": "ru-photo-9",
+      "asset_path": "gidro-contest.html",
+      "source_url": "https://gidroplankton.ru/konkurs",
+      "source_asset_sha256": "ee9f33e90b7f6389aac1b431e72aa4067bf06db0bdfe16c3d6cf868b2e21081b",
+      "locator": "photo_report:9",
+      "source_reviewed_fragment_sha256": "6614b4a13b5247f552b43298391b8f3e0d30e5d0fb561068d219305f23638a15"
+    }
+  ]
+}

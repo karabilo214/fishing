@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reviewed_on": "2026-11-30",
   "source_id": "noaa_mrip2024",
   "source_archive_sha256": "3e6a4e3436b5a102236627c4450a70f07be77f31d9b64e4f6f4962052f2e4e89",
@@ -20,6 +20,26 @@
       "identity_source": "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/tautog.php",
       "feeding_source": "https://asmfc.org/wp-content/uploads/2025/01/TautogAmendment1_Oct2017.pdf",
       "review_status": "reviewed_typical_profile"
+    },
+    {
+      "source_code": "8835440801",
+      "expected_source_label": "BLACK DRUM",
+      "scientific_name": "Pogonias cromis",
+      "identity_source": "https://www.dnr.sc.gov/marine/species/blackdrum.html",
+      "feeding_source": "https://www.dnr.sc.gov/marine/species/blackdrum.html",
+      "additional_sources": [],
+      "review_status": "reviewed_typical_profile"
+    },
+    {
+      "source_code": "8835440401",
+      "expected_source_label": "SPOT",
+      "scientific_name": "Leiostomus xanthurus",
+      "identity_source": "https://www.dnr.sc.gov/marine/species/spot.html",
+      "feeding_source": "https://www.dnr.sc.gov/marine/species/spot.html",
+      "additional_sources": [
+        "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1987/854/oneil.pdf"
+      ],
+      "review_status": "reviewed_typical_profile"
     }
   ],
   "not_force_assigned": [
@@ -28,5 +48,6 @@
       "reason": "Plankton dominates some contexts, but fish, shrimp and squid also occur; investigate seasonal and regional diet instead of assigning universal exclusive plankton feeding.",
       "primary_source": "https://www.fisheries.noaa.gov/species/atlantic-mackerel"
     }
-  ]
+  ],
+  "additional_candidate_review_sha256": "e12b2f0998565a04e4b28affa4b71097ebc1556f45331e1544ed5d6047cde1ea"
 }

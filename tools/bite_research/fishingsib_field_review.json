@@ -1,0 +1,44 @@
+{
+  "version": "0.1.0",
+  "reviewed_on": "2026-11-30",
+  "source_id": "fishingsib2026",
+  "scope": "Structured catch and method fields only; no narrative, photographs, target inference or scientific taxon inference",
+  "zero_labels": ["ноль", "нуль", "0"],
+  "non_numeric_status_labels": ["на фото", "фото прилагаю", "на картинках", "сойдет", "сойдёт", "норм", "нормально", "скромный", "скромен", "ни о чем", "ни о чём", "пусто", "отсутствует"],
+  "method_labels": {
+    "спиннинг": "spinning",
+    "зимняя удочка": "ice_rod",
+    "донная удочка": "bottom_rod",
+    "поплавочная удочка": "float_rod",
+    "жерлицы": "tip_up",
+    "карпфишинг": "carp_angling"
+  },
+  "caught_label_patterns": {
+    "окунь": "(?:нано)?окун(?:ь|я|ей|и|ьков|ька|ьки|ьку)|окуш(?:ок|ка|ки|ков)",
+    "судак": "(?:нано)?судак(?:а|ов|и)?|судач(?:ок|ка|ки|ков|ёк|ек)",
+    "щука": "(?:мелко)?щук(?:а|и|у)?|щуч(?:ка|ки|ек|ку|ат)",
+    "плотва": "плотв(?:а|ы|у|иц|ица|ичка|ички|ичек)|сорог(?:а|и)?|сорож(?:ка|ки|ек)",
+    "уклейка": "укле(?:йка|йки|ек|йку)",
+    "язь": "яз(?:ь|я|ей|и|ьков|ька|ьки)|под[ьъ]яз(?:ок|ка|ков|ки|ь)|язьк(?:а|ов|и)",
+    "лещ": "лещ(?:а|ей|и)?|лещик(?:а|и|ов)?|подлещ(?:ик|ика|иков|ики|а)?|подлец(?:а|ов)",
+    "карась": "карас(?:ь|я|ей|и)|карасик(?:а|и|ов)?",
+    "ёрш": "[её]рш(?:ь|а|ей|и)?|[её]ршик(?:а|и|ов)?",
+    "елец": "елец|ельц(?:а|ов|ы)",
+    "ротан": "ротан(?:а|ов|ы)?",
+    "карп": "карп(?:а|ов|ы)?|карпик(?:а|ов|и)?",
+    "сазан": "сазан(?:а|ов|ы)?",
+    "налим": "налим(?:а|ов|ы)?",
+    "пескарь": "пескар(?:ь|я|ей|и)",
+    "толстолобик": "толстол(?:о)?бик(?:а|ов|и)?",
+    "краснопёрка": "красноп[её]рк(?:а|и|у)",
+    "линь": "лин(?:ь|я|ей|и)"
+  },
+  "policy": [
+    "Common source labels are lexical facts, not verified scientific species or targets.",
+    "Whole field numeric counts and species components are not summed. Unknown leftovers remain unknown.",
+    "Masses, ranges, bounds, approximate values and fates retain scope; no count inferred from mass or species alone.",
+    "Multiple days, methods, people or conflicting source snapshots do not create separate individual sessions.",
+    "No source place/tackle/weather prose, personal names, contacts or coordinates in prepared output. Field digests retain provenance.",
+    "Self-selected source and actual effort remain separate blockers; partial facts remain usable."
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "version": "0.1.0",
+  "reviewed_on": "2026-11-30",
+  "scope": "96 pinned Ukrainian archive reports; explicit goals and observed catches remain separate",
+  "rights_status": "licence_unresolved_factual_research_quarantine_no_product_export",
+  "evidence_policy": "Source-maintained scientific database and government guidance; primary dietary study contrasts are retained. Profiles describe hypotheses, not measured diets or fixed coefficients. No common-profile inference over open candidate sets.",
+  "profiles": {
+    "Esox lucius": {
+      "labels": [
+        "щука"
+      ],
+      "group": "piscivores",
+      "profile_status": "typical",
+      "conditions": "Angling-sized fish; larval diet differs. Not a measured individual diet.",
+      "diet_sources": [
+        "https://www.nj.gov/dep/fgw/pdf/fishfact/pike.pdf"
+      ],
+      "taxonomy_sources": [
+        "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=804&genusname=Esox&speciesname=lucius"
+      ]
+    },
+    "Sander lucioperca": {
+      "labels": [
+        "судак"
+      ],
+      "group": "piscivores",
+      "profile_status": "conditional",
+      "conditions": "Size and prey availability matter; juvenile captures do not establish piscivory.",
+      "diet_sources": [
+        "https://www.fishbase.se/summary/Sander-lucioperca.html"
+      ],
+      "taxonomy_sources": [
+        "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=643&genusname=Sander&speciesname=lucioperca"
+      ]
+    },
+    "Perca fluviatilis": {
+      "labels": [
+        "окунь"
+      ],
+      "group": "piscivores",
+      "profile_status": "conditional",
+      "conditions": "Larvae/small juveniles feed on plankton; larger fish also consume macroinvertebrates. Size not established for most reports.",
+      "diet_sources": [
+        "https://downloads.regulations.gov/FWS-HQ-FAC-2013-0095-0004/attachment_5.pdf"
+      ],
+      "taxonomy_sources": [
+        "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=804&genusname=Perca&speciesname=fluviatilis"
+      ]
+    },
+    "Rutilus rutilus": {
+      "labels": [
+        "плотва"
+      ],
+      "group": "mixed_feeders",
+      "profile_status": "typical",
+      "conditions": "Benthic invertebrates, zooplankton, plants and detritus vary with size and resources.",
+      "diet_sources": [
+        "https://www.fishbase.se/Ecology/Rutilus_rutilus"
+      ],
+      "taxonomy_sources": [
+        "https://www.fishbase.se/summary/Rutilus-rutilus.html"
+      ]
+    },
+    "Cyprinus carpio": {
+      "labels": [
+        "карп"
+      ],
+      "group": "mixed_feeders",
+      "profile_status": "typical",
+      "conditions": "Omnivory is a species-level description; young fish can feed on plankton.",
+      "diet_sources": [
+        "https://www.fao.org/4/ac415e/ac415e00.htm"
+      ],
+      "taxonomy_sources": [
+        "https://www.fishbase.se/summary/Cyprinus-carpio.html"
+      ]
+    },
+    "Abramis brama": {
+      "labels": [
+        "лещ",
+        "крупный лещ",
+        "подлещик"
+      ],
+      "group": "benthic_invertebrate_feeders",
+      "profile_status": "conditional",
+      "conditions": "Adult benthivory typical in official monitoring guidance; juvenile stage and habitat can shift diet. Size preference is not measured size.",
+      "diet_sources": [
+        "https://www.umweltprobenbank.de/upb_static/fck/download/SOP_ESB_Bream_V2.0.4_2018_en.pdf",
+        "https://acta.mendelu.cz/artkey/acu-201206-0045_the-food-of-common-bream-abramis-brama-l-in-a-biomanipulated-water-supply-reservoir.php"
+      ],
+      "taxonomy_sources": [
+        "https://fishbase.se/ComNames/CommonNameSummary.php?autoctr=343547"
+      ]
+    },
+    "Alburnus alburnus": {
+      "labels": [
+        "уклейка"
+      ],
+      "group": "planktivores",
+      "profile_status": "conditional",
+      "conditions": "Habitat and season matter: insects and non-plankton prey can dominate. No universal planktivory assumption.",
+      "diet_sources": [
+        "https://www.fishbase.se/Ecology/Alburnus_alburnus",
+        "https://doi.org/10.1007/s10750-016-3052-8"
+      ],
+      "taxonomy_sources": [
+        "https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=643&genusname=Alburnus&speciesname=alburnus"
+      ]
+    }
+  },
+  "unresolved_targets": {
+    "верховодка": {
+      "candidate_taxa": [
+        "Alburnus alburnus",
+        "Leucaspius delineatus"
+      ],
+      "reason": "Regional label not globally unique; explicit ukleyka co-label can independently resolve a target in the same report."
+    },
+    "сеня": {
+      "candidate_taxa": [
+        "Ballerus ballerus"
+      ],
+      "reason": "Local shorthand is a candidate only; independent authoritative lexical evidence not pinned."
+    },
+    "карась": {
+      "candidate_taxa": [
+        "Carassius carassius",
+        "Carassius gibelio"
+      ],
+      "candidate_set_exhaustive": false,
+      "reason": "Genus-level common name; species and closed candidate set not established."
+    },
+    "белая рыба": {
+      "candidate_taxa": [],
+      "reason": "Broad angler category, not a taxon or a unique feeding guild."
+    },
+    "хищник": {
+      "candidate_taxa": [],
+      "reason": "Broad angler category; carnivory does not prove piscivory."
+    },
+    "трофей": {
+      "candidate_taxa": [],
+      "reason": "Size preference does not identify taxon or diet."
+    }
+  },
+  "conditional_window_review_ids": [
+    "batch2-october-155",
+    "batch2-october-168"
+  ],
+  "window_review_note": "Explicit roach goal and exact roach count during a reported whole outing clock window. Descriptive partial response only: active effort, overnight calendar date and complete bag are not all established.",
+  "unknown_catch_policy": "Preserve every raw fact; do not infer a species from generic labels, prey, bait, lost fish or future plans.",
+  "conditional_window_reviews": {
+    "batch2-october-155": {
+      "source_body_sha256": "8b68a218221aafcb8ff74912141ee2d516e0c85ef6c8f6283afe94dd2e2375a5",
+      "source_post_key": "e6f46b872b019069dc8be80cb751fb817377de084edcb1070a8971128dde38be",
+      "taxon": "Rutilus rutilus",
+      "reported_count": 2,
+      "reported_window_seconds": 19800
+    },
+    "batch2-october-168": {
+      "source_body_sha256": "b1682a2fee35452a9e292f86741fc3cbd0b61bbbe5b3463351484dc746fcf9d3",
+      "source_post_key": "e62775d2c480e15032087101215a4292b198e9a9744360d8618132ac028548e6",
+      "taxon": "Rutilus rutilus",
+      "reported_count": 1,
+      "reported_window_seconds": 25200
+    }
+  }
+}

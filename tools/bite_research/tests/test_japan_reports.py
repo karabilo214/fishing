@@ -188,6 +188,15 @@ class JapanReportsTests(unittest.TestCase):
         self.assertNotIn("target_taxa", record)
         self.assertIn("not_quota_qualified", record["flags"])
 
+    def test_explicit_solo_declaration_is_not_reported_as_a_companion(self):
+        for declaration in ["なし", "ひとり", "単独", "１人"]:
+            document = sample().replace("<td>Other Person</td>", f"<td>{declaration}</td>")
+            record = next(reports(document))
+            self.assertFalse(record["companions_reported"])
+            self.assertEqual(record["companions_status"], "explicit_none")
+        missing = sample().replace("<tr><th>同行者</th><td>Other Person</td></tr>", "")
+        self.assertEqual(next(reports(missing))["companions_status"], "not_reported")
+
     def test_ranges_are_not_synthetic_individuals_or_point_counts(self):
         record = next(reports(sample(count="0 - 5 匹", time="")))
         self.assertIsNone(record["catches"][0]["reported_total"])

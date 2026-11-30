@@ -172,7 +172,16 @@ def reports(document):
         for key_conflict in conflicts:
             fields.pop(key_conflict, None)
         person = fields.pop("釣行者", "")
-        companions = bool(fields.pop("同行者", ""))
+        companion_declaration = unicodedata.normalize("NFKC", fields.pop("同行者", "")).strip()
+        if "同行者" in conflicts:
+            companion_status = "conflicting"
+        elif not companion_declaration:
+            companion_status = "not_reported"
+        elif companion_declaration in {"なし", "ひとり", "単独", "1人"}:
+            companion_status = "explicit_none"
+        else:
+            companion_status = "nonempty_declaration"
+        companions = companion_status == "nonempty_declaration"
         kept = {
             k: v
             for k, v in fields.items()
@@ -197,6 +206,7 @@ def reports(document):
             "author_hash": digest("casting-author:" + person) if person else None,
             "source_shop_id": shop,
             "companions_reported": companions,
+            "companions_status": companion_status,
             "source_fields": kept,
             "source_field_conflicts": {
                 k: sorted(values)
@@ -409,6 +419,7 @@ def load_batch(root, factory, *, fetch=False, catalogue=None):
                     "source_target_label": fields.get("釣種"),
                     "reported_window_seconds": record["reported_window_seconds"],
                     "companions_reported": record["companions_reported"],
+                    "companions_status": record["companions_status"],
                     "source_fields": fields,
                     "source_field_conflicts": record["source_field_conflicts"],
                 },
@@ -433,6 +444,7 @@ def load_batch(root, factory, *, fetch=False, catalogue=None):
         "reports_with_explicit_zero_total": sum(
             any(c["reported_total"] == 0 for c in r["catches"]) for r in records.values()
         ),
+        "companion_declarations": dict(Counter(r["companions_status"] for r in records.values())),
         "reports_with_possible_same_author_site_day_overlap": sum(
             "possible_same_author_site_day_report_overlap" in r["flags"] for r in output
         ),

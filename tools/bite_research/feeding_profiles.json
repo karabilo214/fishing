@@ -103,6 +103,24 @@
         "https://www.vims.edu/research/units/programs/multispecies_fisheries_research/speciesofinterest/tautog.php"
       ],
       "scope": "Typical angling-sized tautog feed chiefly on benthic mollusks and crustaceans; early juveniles also eat pelagic copepods. Prey proportions vary with site and size."
+    },
+    {
+      "scientific_name": "Pogonias cromis",
+      "group": "benthic_invertebrate_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.dnr.sc.gov/marine/species/blackdrum.html",
+      "additional_sources": [],
+      "scope": "Typical non-larval angling-sized bottom-invertebrate feeding in western Atlantic coastal/estuarine waters. Not an observed diet for each catch; detritus, small fish, prey availability and life-stage differences remain relevant."
+    },
+    {
+      "scientific_name": "Leiostomus xanthurus",
+      "group": "benthic_invertebrate_feeders",
+      "status": "reviewed_typical_profile",
+      "source": "https://www.dnr.sc.gov/marine/species/spot.html",
+      "additional_sources": [
+        "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1987/854/oneil.pdf"
+      ],
+      "scope": "Typical non-larval angling-sized bottom-invertebrate feeding in western Atlantic coastal/estuarine waters. Not an observed diet for each catch; detritus, small fish, prey availability and life-stage differences remain relevant."
     }
   ],
   "study_overrides": [

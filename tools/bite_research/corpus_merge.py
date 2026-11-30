@@ -23,6 +23,7 @@ from xml.etree import ElementTree as ET
 from . import group_corpus, session_corpus
 from .belgium import load_batch as load_belgium
 from .cefas_creel import load_batch as load_cefas_creel
+from .cefas_preparation import audit_local as prepare_cefas_creel
 from .discovery import datasets
 from .discovery.environment import OpenMeteoArchive
 from .discovery.schema import FITTING_BLOCKERS, modelling_exposure
@@ -30,15 +31,27 @@ from .eurasia_new_sessions import load_batch as load_eurasia_pilot
 from .everglades import load_batch as load_everglades
 from .expansion_batch import load_batch
 from .field_surveys import load_batch as load_field_surveys
+from .fishingsib_preparation import prepare as prepare_fishingsib
 from .israfish import load_batch as load_israfish
 from .japan_preparation import REVIEW as JAPAN_REVIEW
 from .japan_preparation import prepare as prepare_japan_reports
+from .japan_reports import CATALOGUE as JAPAN_CATALOGUE
 from .japan_reports import load_batch as load_japan_reports
+from .japan_scope import REVIEW as JAPAN_SCOPE_REVIEW
+from .japan_scope import review_sources as review_japan_scope
+from .japan_scope_batch2 import REVIEW as JAPAN_SCOPE_BATCH2_REVIEW
+from .japan_scope_batch2 import review_batch as review_japan_scope_batch2
+from .japan_waterbody_anchors import validate as validate_japan_anchors
 from .lure_trials import load_batch as load_lure_trials
+from .marukyu_competitions import load_batch as load_marukyu_pilot
 from .nies_fish import load_batch as load_nies_fish
 from .noaa_sessions import load_batch as load_noaa_sessions
 from .pole_skill import load_batch as load_pole_skill
+from .ru_ua_target_reports import load_batch as load_ru_ua_targets
 from .source_target_review import NOAA_REVIEW, apply_noaa_target_review
+from .ukraine_facts_batch2 import load_batch as load_ukraine_batch2
+from .ukraine_preparation import REVIEW as UKRAINE_TARGET_REVIEW
+from .ukraine_preparation import prepare as prepare_ukrainian_reports
 from .wdfw_inland import load_batch as load_wdfw_inland
 
 HERE = Path(__file__).resolve().parent
@@ -75,12 +88,54 @@ def unit(source, key, kind, region, waterbody, **values):
 def deduplicate(records):
     """Only established source identities deduplicate; equal-valued fish may be distinct."""
     seen = {}
+    reviewed_posts = {}
     for row in records:
         identity = (row["source_id"], row["unit_key"])
+        if row["source_id"] == "fishing_kyiv_archive_pilot":
+            post = row["context"].get("source_post_key")
+            if post:
+                if post in reviewed_posts and reviewed_posts[post] != row["unit_key"]:
+                    raise ValueError("Ukrainian source post repeated under another review identity")
+                reviewed_posts[post] = row["unit_key"]
         if identity in seen and canonical(seen[identity]) != canonical(row):
             raise ValueError(f"Conflicting source unit: {identity}")
         seen[identity] = row
     return list(seen.values())
+
+
+def apply_probable_shared_outing_clusters(records, scope_rows):
+    """Keep reports distinct while grouping explicitly reviewed probable shared outings."""
+    by_key = {r["unit_key"]: r for r in records}
+    graph = defaultdict(set)
+    for row in scope_rows:
+        for previous in row.get("probable_shared_outing_with_prior_report_ids", []):
+            current = row["report_id"]
+            if current not in by_key or previous not in by_key:
+                raise ValueError("Reviewed shared outing lacks a source report")
+            graph[current].add(previous)
+            graph[previous].add(current)
+    visited, groups = set(), 0
+    for start in sorted(graph):
+        if start in visited:
+            continue
+        pending, members = [start], set()
+        while pending:
+            key = pending.pop()
+            if key in members:
+                continue
+            members.add(key)
+            pending.extend(graph[key] - members)
+        visited.update(members)
+        cluster = hashlib.sha256(
+            ("casting-probable-outing:" + canonical(sorted(members))).encode()
+        ).hexdigest()
+        for key in members:
+            by_key[key]["context"]["probable_shared_outing_cluster_hash"] = cluster
+            by_key[key]["flags"] = sorted(
+                set(by_key[key]["flags"]) | {"probable_shared_party_requires_joint_validation"}
+            )
+        groups += 1
+    return groups
 
 
 def xlsx_table(path, sheet="sheet1"):
@@ -608,6 +663,7 @@ def summarise(records, profiles, groups):
     for group in groups:
         fish, conditional = 0, 0
         directed = defaultdict(set)
+        worldwide_directed, worldwide_ready, worldwide_quota = set(), set(), set()
         for row in records:
             if row["kind"] == "reported_fish":
                 for name in row["outcomes"]:
@@ -632,16 +688,20 @@ def summarise(records, profiles, groups):
                 continue
             key = (row["source_id"], row["unit_key"])
             directed[row["region"] + ":directed_units"].add(key)
+            worldwide_directed.add(key)
             if row["rate_ready"]:
                 directed[row["region"] + ":rate_ready_units"].add(key)
+                worldwide_ready.add(key)
                 if row["kind"] == "angling_session":
-                    cluster = row["context"].get("party_cluster_hash")
+                    cluster = row["context"].get("party_cluster_hash") or row["context"].get(
+                        "probable_shared_outing_cluster_hash"
+                    )
                     if row["source_id"] == "noaa_mrip2024" and not cluster:
                         directed[row["region"] + ":independence_unresolved_units"].add(key)
                     else:
-                        directed[row["region"] + ":quota_session_units"].add(
-                            (row["source_id"], cluster or row["unit_key"])
-                        )
+                        quota_key = (row["source_id"], cluster or row["unit_key"])
+                        directed[row["region"] + ":quota_session_units"].add(quota_key)
+                        worldwide_quota.add(quota_key)
                 else:
                     directed[row["region"] + ":derived_day_units"].add(key)
         counts = {k: len(v) for k, v in sorted(directed.items())}
@@ -651,6 +711,10 @@ def summarise(records, profiles, groups):
             **counts,
             "eurasia_session_target": 3000,
             "eurasia_remaining": max(0, 3000 - counts.get("Eurasia:quota_session_units", 0)),
+            "worldwide_directed_units": len(worldwide_directed),
+            "worldwide_rate_ready_units": len(worldwide_ready),
+            "worldwide_quota_session_units": len(worldwide_quota),
+            "worldwide_remaining": max(0, 3000 - len(worldwide_quota)),
         }
     return result
 
@@ -930,6 +994,54 @@ def main(argv=None):
         if row["unit_key"] != annotation["report_id"]:
             raise ValueError("Japanese preparation identity mismatch")
         row["context"]["target_preparation"] = annotation
+    scope_records, japan_scope_audit = review_japan_scope(
+        japan_root,
+        json.loads(JAPAN_SCOPE_REVIEW.read_text()),
+        json.loads(JAPAN_CATALOGUE.read_text()),
+        json.loads(JAPAN_REVIEW.read_text()),
+    )
+    scope_by_id = {row["report_id"]: row for row in scope_records}
+    scope_batch2_records, japan_scope_batch2_audit = review_japan_scope_batch2(
+        japan_root,
+        json.loads(JAPAN_SCOPE_BATCH2_REVIEW.read_text()),
+        json.loads(JAPAN_SCOPE_REVIEW.read_text()),
+        json.loads(JAPAN_CATALOGUE.read_text()),
+        json.loads(JAPAN_REVIEW.read_text()),
+    )
+    for annotation in scope_batch2_records:
+        if annotation["report_id"] in scope_by_id:
+            raise ValueError("Japanese scope batches overlap")
+        scope_by_id[annotation["report_id"]] = annotation
+    for row in japan_records:
+        if row["unit_key"] in scope_by_id:
+            row["context"]["scope_review"] = scope_by_id[row["unit_key"]]
+    japan_shared_outing_groups = apply_probable_shared_outing_clusters(
+        japan_records, scope_batch2_records
+    )
+    japan_anchor_path = HERE / "japan_waterbody_anchors.json"
+    japan_anchor_payload = json.loads(japan_anchor_path.read_text())
+    japan_anchor_audit = validate_japan_anchors(
+        HERE.parents[1], japan_anchor_payload, data_root=args.data
+    )
+    japan_by_id = {row["unit_key"]: row for row in japan_records}
+    for anchor in japan_anchor_payload["anchors"]:
+        for evidence in anchor["matched_reports"]:
+            row = japan_by_id[evidence["report_id"]]
+            if row["local_date"] != evidence["local_date"]:
+                raise ValueError("Japanese waterbody anchor date mismatch")
+            row["context"]["reviewed_waterbody_reference"] = {
+                "anchor_id": anchor["anchor_id"],
+                "hydrolakes_source_id": anchor["geometry"]["source_id"],
+                "reference_lon_lat": anchor["reference_lon_lat"],
+                "spatial_role": anchor["spatial_role"],
+                "within_waterbody_position_uncertainty_radius_m": anchor[
+                    "within_waterbody_position_uncertainty_radius_m"
+                ],
+                "source": anchor["source"],
+                "geometry": anchor["geometry"],
+                "report_evidence": evidence,
+                "angler_position_known": False,
+            }
     records += japan_records
     inventory += [
         {**asset, "root": str(japan_root.relative_to(args.data))} for asset in japan_assets
@@ -960,6 +1072,12 @@ def main(argv=None):
     cefas_records, cefas_audit, cefas_assets = load_cefas_creel(
         cefas_root, unit, fetch=args.fetch_cefas_creel
     )
+    cefas_masks, cefas_preparation_audit = prepare_cefas_creel(cefas_root)
+    masks_by_key = {row["unit_key"]: row["masks"] for row in cefas_masks}
+    if set(masks_by_key) != {row["unit_key"] for row in cefas_records}:
+        raise ValueError("Cefas preparation identities do not match source interviews")
+    for row in cefas_records:
+        row["context"]["research_masks"] = masks_by_key[row["unit_key"]]
     records += cefas_records
     inventory += [
         {**asset, "root": str(cefas_root.relative_to(args.data))} for asset in cefas_assets
@@ -979,6 +1097,32 @@ def main(argv=None):
     inventory += [
         {**asset, "root": str(eurasia_root.relative_to(args.data))} for asset in eurasia_assets
     ]
+    ukraine_records, ukraine_audit, ukraine_assets = load_ukraine_batch2(eurasia_root, unit)
+    if ukraine_assets:
+        raise ValueError("Additional Ukrainian review must reuse inventoried source assets")
+    ukraine_all = eurasia_records + ukraine_records
+    assets_by_url = {asset["url"]: asset for asset in eurasia_assets}
+    for row in ukraine_all:
+        asset = assets_by_url[row["context"]["source_url"]]
+        row["context"]["source_asset_path"] = asset["path"]
+        row["context"]["source_asset_sha256"] = asset["sha256"]
+    ukraine_prepared, ukraine_preparation_audit = prepare_ukrainian_reports(ukraine_all)
+    ukraine_by_key = {row["unit_key"]: row for row in ukraine_prepared}
+    for row in ukraine_all:
+        row["context"]["target_preparation"] = ukraine_by_key[row["unit_key"]]
+    records += ukraine_records
+    marukyu_root = args.data / "ayu-competition-20261130"
+    marukyu_records, marukyu_audit, marukyu_assets = load_marukyu_pilot(marukyu_root, unit)
+    records += marukyu_records
+    inventory += [
+        {**asset, "root": str(marukyu_root.relative_to(args.data))} for asset in marukyu_assets
+    ]
+    targets_root = args.data / "ru-ua-targets-20261130"
+    targets_records, targets_audit, targets_assets = load_ru_ua_targets(targets_root, unit)
+    records += targets_records
+    inventory += [
+        {**asset, "root": str(targets_root.relative_to(args.data))} for asset in targets_assets
+    ]
     country_by_source = {
         s["id"]: s.get("country")
         for s in first["sources"] + second["sources"] + regional["sources"]
@@ -987,6 +1131,12 @@ def main(argv=None):
         if row["country"] is None:
             row["country"] = country_by_source.get(row["source_id"])
     records = deduplicate(records)
+    fishingsib_rows = [row for row in records if row["source_id"] == "fishingsib2026"]
+    fishingsib_views, fishingsib_audit = prepare_fishingsib(fishingsib_rows)
+    for row, view in zip(fishingsib_rows, fishingsib_views, strict=True):
+        if (row["source_id"], row["unit_key"]) != (view["source_id"], view["unit_key"]):
+            raise ValueError("FishingSib preparation identity mismatch")
+        row["context"]["field_preparation"] = view
     anchors_path = HERE / "enrichment_anchors.json"
     anchor_count = apply_anchors(records, json.loads(anchors_path.read_text())["anchors"])
     weather_rows = (
@@ -1007,12 +1157,40 @@ def main(argv=None):
             "belgium": belgium_audit,
             "israfish": israfish_audit,
             "cefas_creel": cefas_audit,
+            "cefas_preparation": cefas_preparation_audit,
+            "cefas_session_review_sha256": hashlib.sha256(
+                (HERE / "cefas_session_review.json").read_bytes()
+            ).hexdigest(),
             "noaa_sessions": noaa_audit,
             "noaa_target_review": noaa_target_audit,
             "noaa_target_review_sha256": hashlib.sha256(NOAA_REVIEW.read_bytes()).hexdigest(),
             "japan_preparation": japan_preparation_audit,
             "japan_target_review_sha256": hashlib.sha256(JAPAN_REVIEW.read_bytes()).hexdigest(),
+            "fishingsib_preparation": fishingsib_audit,
+            "japan_waterbody_anchors": japan_anchor_audit,
+            "japan_waterbody_anchors_sha256": hashlib.sha256(
+                japan_anchor_path.read_bytes()
+            ).hexdigest(),
+            "japan_scope": japan_scope_audit,
+            "japan_scope_batch2": japan_scope_batch2_audit,
+            "japan_probable_shared_outing_groups": japan_shared_outing_groups,
+            "japan_scope_batch2_review_sha256": hashlib.sha256(
+                JAPAN_SCOPE_BATCH2_REVIEW.read_bytes()
+            ).hexdigest(),
+            "japan_scope_review_sha256": hashlib.sha256(
+                JAPAN_SCOPE_REVIEW.read_bytes()
+            ).hexdigest(),
             "eurasia_pilot": eurasia_audit,
+            "ukraine_additional_review": ukraine_audit,
+            "ukraine_preparation": ukraine_preparation_audit,
+            "ukraine_target_review_sha256": hashlib.sha256(
+                UKRAINE_TARGET_REVIEW.read_bytes()
+            ).hexdigest(),
+            "marukyu_pilot": marukyu_audit,
+            "ru_ua_target_reports": targets_audit,
+            "ukraine_additional_review_sha256": hashlib.sha256(
+                (HERE / "ukraine_facts_batch2.json").read_bytes()
+            ).hexdigest(),
             "missing_existing_datasets": missing,
             "kaunas_status": kaunas_status,
             "source_assets": len(inventory),
@@ -1038,6 +1216,9 @@ def main(argv=None):
                 enrichment_readiness(r)["hourly_weather"] for r in records
             ),
             "quotas_achieved": all(g["eurasia_remaining"] == 0 for g in report["groups"].values()),
+            "worldwide_quotas_achieved": all(
+                g["worldwide_remaining"] == 0 for g in report["groups"].values()
+            ),
             "archived_only": {
                 "covid2023": "Municipality-day aggregates, not individual sessions; rights pending.",
                 "banyuls2020_families": "Overlapping family-level rate view, not added as new trips.",

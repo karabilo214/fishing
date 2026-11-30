@@ -1,0 +1,855 @@
+{
+  "units": 622272,
+  "units_by_kind": {
+    "angling_session": 312418,
+    "population_survey": 196,
+    "angler_site_day": 89,
+    "reported_fish": 62318,
+    "competition": 175,
+    "sampled_fish": 88,
+    "reported_rate": 1487,
+    "experimental_fish": 94,
+    "isotope_sample": 419,
+    "interview": 929,
+    "angling_gear_trial": 1110,
+    "competition_team": 294,
+    "angler_report": 2980,
+    "presence": 22931,
+    "non_fish_presence": 50,
+    "bait_exposure_trial": 348,
+    "population_species_observation": 174897,
+    "creel_interview_row": 1105,
+    "fish_contact": 777,
+    "non_fishing_survey": 6335,
+    "angling_report": 9031,
+    "non_angling_recreational_report": 2148,
+    "competition_participant": 23,
+    "creel_interview": 21876,
+    "survey_nonresponse": 113,
+    "competition_participant_day": 41
+  },
+  "sources": {
+    "alos2015": {
+      "units": 348,
+      "rate_ready": 0
+    },
+    "baltic-pike-osf-cfj7x": {
+      "units": 244,
+      "rate_ready": 0,
+      "explicit_target_assigned": 176,
+      "all_present_numeric_count_fields_zero": 80,
+      "all_present_numeric_count_fields_zero_rate_ready": 0
+    },
+    "banyuls2020": {
+      "units": 1487,
+      "rate_ready": 0
+    },
+    "belgian_recreational_fisheries": {
+      "units": 6143,
+      "rate_ready": 3994,
+      "rate_ready_without_reference_location": 3994,
+      "rate_ready_with_rights_review_flag": 3994,
+      "assemblage_total_and_component_outcomes_coexist": 6143,
+      "assemblage_total_and_component_outcomes_coexist_rate_ready": 3994,
+      "midnight_not_capture_clock": 6143
+    },
+    "britton2022": {
+      "units": 419,
+      "rate_ready": 0
+    },
+    "casting_staff_reports": {
+      "units": 8922,
+      "rate_ready": 0
+    },
+    "cefas_ifca2012": {
+      "units": 1561,
+      "rate_ready": 0,
+      "explicit_date_meaning_context": 1561,
+      "absent_catch_not_zero": 948,
+      "unverified_zero_candidate": 810,
+      "unverified_zero_candidate_rate_ready": 0
+    },
+    "ct_occurrences2021": {
+      "units": 22981,
+      "rate_ready": 0
+    },
+    "escanaba2021": {
+      "units": 8669,
+      "rate_ready": 8669,
+      "explicit_target_assigned": 5578,
+      "rate_ready_without_reference_location": 8669,
+      "rate_ready_with_rights_review_flag": 8669,
+      "all_present_numeric_count_fields_zero": 5882,
+      "all_present_numeric_count_fields_zero_rate_ready": 5882
+    },
+    "everglades2026": {
+      "units": 209585,
+      "rate_ready": 202690,
+      "rate_ready_without_reference_location": 202690,
+      "assemblage_total_and_component_outcomes_coexist": 195711,
+      "assemblage_total_and_component_outcomes_coexist_rate_ready": 195167,
+      "all_present_numeric_count_fields_zero": 13874,
+      "all_present_numeric_count_fields_zero_rate_ready": 7523
+    },
+    "fishing_kyiv_archive_pilot": {
+      "units": 96,
+      "rate_ready": 0
+    },
+    "fishingsib2026": {
+      "units": 2980,
+      "rate_ready": 0
+    },
+    "germany_rlf": {
+      "units": 174897,
+      "rate_ready": 0
+    },
+    "gidroplankton_target_pilot": {
+      "units": 10,
+      "rate_ready": 0
+    },
+    "ifiske2024": {
+      "units": 62002,
+      "rate_ready": 0
+    },
+    "israfish_competitions": {
+      "units": 303,
+      "rate_ready": 0,
+      "all_present_numeric_count_fields_zero": 13,
+      "all_present_numeric_count_fields_zero_rate_ready": 0
+    },
+    "iznajar2026": {
+      "units": 175,
+      "rate_ready": 0
+    },
+    "karlsson2025-byviken": {
+      "units": 23,
+      "rate_ready": 0,
+      "explicit_target_assigned": 23,
+      "all_present_numeric_count_fields_zero": 1,
+      "all_present_numeric_count_fields_zero_rate_ready": 0
+    },
+    "kaunas2022": {
+      "units": 929,
+      "rate_ready": 0
+    },
+    "klefoth2017": {
+      "units": 94,
+      "rate_ready": 0
+    },
+    "lucas2026-pike-learning": {
+      "units": 520,
+      "rate_ready": 0,
+      "explicit_target_assigned": 520,
+      "all_present_numeric_count_fields_zero": 462,
+      "all_present_numeric_count_fields_zero_rate_ready": 0
+    },
+    "marukyu_hera_konan_20240706": {
+      "units": 41,
+      "rate_ready": 0
+    },
+    "monk2017": {
+      "units": 89,
+      "rate_ready": 89,
+      "explicit_target_assigned": 89,
+      "rate_ready_without_reference_location": 89,
+      "all_present_numeric_count_fields_zero": 16,
+      "all_present_numeric_count_fields_zero_rate_ready": 16
+    },
+    "mosley2023": {
+      "units": 120,
+      "rate_ready": 0,
+      "explicit_target_assigned": 86,
+      "all_present_numeric_count_fields_zero": 3,
+      "all_present_numeric_count_fields_zero_rate_ready": 0
+    },
+    "nameste_target_pilot": {
+      "units": 2,
+      "rate_ready": 0
+    },
+    "nies_kasumigaura_fish": {
+      "units": 118,
+      "rate_ready": 0
+    },
+    "noaa_mrip2024": {
+      "units": 96220,
+      "rate_ready": 75736,
+      "rate_ready_without_reference_location": 75736,
+      "rate_ready_with_party_cluster": 75736,
+      "all_present_numeric_count_fields_zero": 24869,
+      "all_present_numeric_count_fields_zero_rate_ready": 23881,
+      "explicit_date_meaning_context": 96220,
+      "explicit_target_assigned": 6678,
+      "assigned_targets_without_source_target_codes": 0
+    },
+    "oldman2018": {
+      "units": 1105,
+      "rate_ready": 0
+    },
+    "perch_fluorescence": {
+      "units": 501,
+      "rate_ready": 498,
+      "explicit_target_assigned": 501,
+      "rate_ready_without_local_date": 498,
+      "rate_ready_without_reference_location": 498,
+      "all_present_numeric_count_fields_zero": 269,
+      "all_present_numeric_count_fields_zero_rate_ready": 269
+    },
+    "pike_rig": {
+      "units": 777,
+      "rate_ready": 0
+    },
+    "pole_skill2025": {
+      "units": 579,
+      "rate_ready": 577,
+      "rate_ready_without_reference_location": 577,
+      "rate_ready_with_rights_review_flag": 577,
+      "assemblage_total_and_component_outcomes_coexist": 436,
+      "assemblage_total_and_component_outcomes_coexist_rate_ready": 434,
+      "all_present_numeric_count_fields_zero": 143,
+      "all_present_numeric_count_fields_zero_rate_ready": 143
+    },
+    "ru_primorye2025": {
+      "units": 40,
+      "rate_ready": 0
+    },
+    "rybalka_target_pilot": {
+      "units": 1,
+      "rate_ready": 0,
+      "explicit_target_assigned": 1
+    },
+    "salmon2015": {
+      "units": 316,
+      "rate_ready": 0
+    },
+    "symons2018": {
+      "units": 88,
+      "rate_ready": 0
+    },
+    "turunen2022-perch-ice": {
+      "units": 49,
+      "rate_ready": 49,
+      "explicit_target_assigned": 49,
+      "rate_ready_without_reference_location": 49,
+      "all_present_numeric_count_fields_zero": 16,
+      "all_present_numeric_count_fields_zero_rate_ready": 16
+    },
+    "turunen2026-pike-cpue": {
+      "units": 50,
+      "rate_ready": 50,
+      "explicit_target_assigned": 50,
+      "rate_ready_without_reference_location": 46,
+      "all_present_numeric_count_fields_zero": 19,
+      "all_present_numeric_count_fields_zero_rate_ready": 19
+    },
+    "ua_livefish_pilot": {
+      "units": 14,
+      "rate_ready": 0
+    },
+    "wdfw_inland": {
+      "units": 19774,
+      "rate_ready": 8955,
+      "rate_ready_without_reference_location": 8955,
+      "rate_ready_with_rights_review_flag": 8955,
+      "rate_ready:repeat_interview_status_unreported": 8681,
+      "assemblage_total_and_component_outcomes_coexist": 13591,
+      "assemblage_total_and_component_outcomes_coexist_rate_ready": 7515,
+      "all_present_numeric_count_fields_zero": 6183,
+      "all_present_numeric_count_fields_zero_rate_ready": 1440
+    }
+  },
+  "source_flags": {
+    "alos2015": {
+      "individual_identity_not_exported": 348,
+      "ordinal_day_not_calendar_date": 348,
+      "bait_latency_not_trip_cpue": 348
+    },
+    "baltic-pike-osf-cfj7x": {
+      "effort_denominator_unresolved": 176,
+      "licence_unresolved": 244
+    },
+    "banyuls2020": {
+      "marine": 1487,
+      "count_and_effort_not_exported": 1487,
+      "no_species_resolution": 1487
+    },
+    "belgian_recreational_fisheries": {
+      "generic_portal_terms_conflict_product_export_requires_review": 6143,
+      "source_midnight_timestamp_not_capture_clock": 6143,
+      "coarse_maritime_zones_not_fishing_points": 6143,
+      "published_occurrences_do_not_establish_zero_trip_frame": 6143,
+      "marine_recreational_diary": 6143,
+      "target_species_not_reported_not_inferred_from_catch": 6143,
+      "reported_trip_time_not_person_time": 6143,
+      "same_report_repeated_across_zones_effort_counted_once": 307
+    },
+    "britton2022": {
+      "diet_context_not_angling_outcome": 419
+    },
+    "casting_staff_reports": {
+      "not_quota_qualified": 8922,
+      "catch_scope_requires_review": 8922,
+      "licence_unresolved": 8922,
+      "unreported_trips_unknown": 8922,
+      "self_selected_staff_publication": 8922,
+      "target_not_inferred_from_catch_or_search": 8922,
+      "possible_same_author_site_day_report_overlap": 37,
+      "probable_shared_party_requires_joint_validation": 2
+    },
+    "cefas_ifca2012": {
+      "marine_intercept_survey": 1561,
+      "not_quota_qualified": 1561,
+      "source_visit_context_not_angler_position": 1561,
+      "zero_angler_field_not_verified_party_size": 896,
+      "fishing_in_progress": 1203,
+      "interview_completed_does_not_mean_fishing_completed": 1561,
+      "reported_hours_scope_requires_protocol_review": 1561,
+      "sampling_design_required": 1561,
+      "source_target_taxonomy_unresolved": 1561,
+      "catch_table_absent_not_verified_zero": 948,
+      "fishing_completion_unknown": 156,
+      "positive_elapsed_effort_unavailable": 212,
+      "survey_nonresponse": 113,
+      "exclusive_rod_angling_unconfirmed": 130,
+      "source_visit_outside_nominal_2012_period": 46,
+      "repeated_source_catch_key_requires_review": 1,
+      "sea_state_source_encoding_unresolved": 32
+    },
+    "ct_occurrences2021": {
+      "sampling_effort_missing": 22981,
+      "newsletter_or_trophy_occurrence_not_session": 22981,
+      "report_date_meaning_unresolved": 22981
+    },
+    "escanaba2021": {
+      "source_view_difference": 8669,
+      "licence_unresolved": 8669,
+      "single_waterbody": 8669
+    },
+    "everglades2026": {
+      "fishing_gear_unreported": 209585,
+      "marine_estuarine_boat_survey": 209585,
+      "no_individual_angler_history": 209585,
+      "area_not_fishing_point": 209585,
+      "rounded_boat_hours_not_person_hours": 209585,
+      "explicit_did_not_fish_not_zero_angling_trip": 6335,
+      "source_fishing_effort_flagged": 529,
+      "source_survey_identity_has_conflicting_trip_fields": 23
+    },
+    "fishing_kyiv_archive_pilot": {
+      "self_selected_forum_report": 96,
+      "catch_quantity_approximate": 1,
+      "source_licence_unresolved_product_export_quarantined": 96,
+      "source_target_slang_unresolved": 2,
+      "partial_review_not_quota_qualified": 96,
+      "source_moderation_may_remove_reports": 96,
+      "multiple_waterbodies_one_outing": 1,
+      "companion_catches_not_assigned_to_author": 2,
+      "target_not_reported": 12,
+      "waterbody_unresolved": 6,
+      "reported_three_realisations_not_total_catch": 1,
+      "taxon_ambiguous_karas": 1,
+      "half_day_not_converted_to_hours": 1,
+      "party_result_not_divided_between_anglers": 9,
+      "catch_description_not_used_as_prior_target": 1,
+      "waterbody_source_nickname_unresolved": 3,
+      "catch_species_unknown": 1,
+      "catch_quantity_unknown": 3,
+      "reported_clock_window_approximate": 1,
+      "source_taxon_needs_confirmation": 1,
+      "three_previous_outings_not_expanded_to_three_sessions": 1,
+      "no_bites_not_substituted_for_explicit_zero_catch": 1,
+      "reported_window_includes_meal_break": 1,
+      "blank_reported_using_slang_not_verified_numeric_zero": 1,
+      "overnight_start_date_unresolved": 1,
+      "juvenile_bream_label": 1,
+      "one_twitch_not_interpreted_as_catch_count": 1,
+      "waterbody_only_in_unfetched_photo": 1,
+      "possible_companion_scope_requires_review": 1,
+      "relative_date_clock_conflict": 1,
+      "size_range_not_total_mass": 1,
+      "fishing_date_not_explicit": 3,
+      "overnight_window_from_first_cast_to_departure": 1,
+      "later_comments_no_bite_not_zero_catch": 1,
+      "fishing_date_precedes_thread_month": 1,
+      "arrival_and_last_bite_not_complete_fishing_window": 1,
+      "retained_and_released_numbers_unknown": 1,
+      "legal_norm_not_converted_to_mass": 2,
+      "calendar_days_not_active_effort": 1,
+      "three_day_report_not_expanded_to_three_sessions": 1,
+      "fish_species_and_quantity_unreported": 1,
+      "end_clock_not_duration": 1,
+      "size_not_total_mass": 1,
+      "arrival_not_first_cast": 1,
+      "target_trial_only_part_of_outing": 1,
+      "stocked_fish_and_other_anglers_catches_not_assigned_to_author": 1,
+      "arrival_not_start_clock": 1,
+      "whole_day_not_converted_to_hours": 1,
+      "activity_taxon_not_assumed_prior_target": 2,
+      "other_anglers_zander_not_assigned": 1,
+      "move_to_other_site_not_new_independent_session": 1,
+      "zero_only_first_waterbody_stage": 1,
+      "non_bleak_released_counts_unknown": 1,
+      "recently_not_calendar_date": 1,
+      "slang_blank_not_zero_with_positive_catch": 1,
+      "explicit_march_date_conflicts_with_april_fools_context_not_corrected": 1,
+      "almost_three_kg_not_exact_three": 1,
+      "midnight_publication_after_fishing_date": 1,
+      "peak_biting_window_not_whole_session_effort": 1,
+      "generic_white_fish_target_not_feeding_group": 1,
+      "departure_clock_not_duration": 2,
+      "two_feeders_not_two_anglers": 1,
+      "groundbait_species_name_not_assumed_target": 1,
+      "start_arrival_and_bite_clocks_not_complete_effort": 1,
+      "companion_other_species_not_assigned": 1,
+      "departure_two_days_ago_not_fishing_start_date": 1,
+      "lost_bream_not_landed_catch": 2,
+      "shared_single_rod_not_individual_catches": 1,
+      "first_cast_clock_without_end_not_duration": 1,
+      "almost_five_kg_not_exact_five": 1,
+      "counts_only_reported_after_11_not_verified_whole_trip": 1,
+      "arrival_not_fishing_start": 1,
+      "weekday_only_not_resolved": 2,
+      "juvenile_zander_releases_count_unknown": 1,
+      "dawn_not_clock_start": 1,
+      "other_anglers_sichel_not_assigned": 1,
+      "later_predator_taxon_unknown": 1,
+      "single_predator_mass_not_total_bag_mass": 1,
+      "fishing_start_clock_not_duration": 1,
+      "new_year_dawn_context_not_explicit_calendar_date": 1,
+      "source_family_level_not_species": 1,
+      "first_landed_taxon_unknown": 1,
+      "single_lost_fish_not_added_to_landed_total": 1,
+      "target_only_late_part_of_session": 1,
+      "companion_pike_not_assigned_to_author": 1,
+      "tipup_zero_not_total_zero": 1,
+      "date_not_explicit": 1,
+      "clock_subperiods_not_complete_session": 1,
+      "five_per_spot_not_total_catch": 1,
+      "first_fourteen_taxon_not_explicit_not_all_seventeen_assigned_perch": 1,
+      "fourteen_early_plus_three_late_not_duplicate_totals": 1,
+      "father_catch_not_assigned_to_author": 2,
+      "couple_hours_not_exact_duration": 2,
+      "source_taxon_slang_resolved_as_pike": 1,
+      "retained_and_released_kept_separate": 1,
+      "more_than_ten_released_not_exact_total": 1,
+      "source_taxon_slang_unresolved": 3,
+      "couple_fish_not_assumed_exact_two": 1,
+      "some_small_releases_unknown_count": 1,
+      "per_hole_counts_not_total": 1,
+      "weekend_date_not_resolved": 1,
+      "balance_trial_without_bites_not_whole_trip_zero": 1,
+      "hour_to_hour_and_half_not_exact_duration": 1,
+      "bag_composition_not_quantified": 1,
+      "catch_taxon_not_assumed_prior_target": 1,
+      "experimental_lure_comparison_not_random_sample": 1,
+      "large_group_result_not_individual_sessions": 1,
+      "retained_mass_not_total_catch_mass": 1,
+      "unknown_landed_species": 1,
+      "water_arrival_not_first_cast": 1,
+      "roach_observation_not_assigned_as_author_catch": 1,
+      "three_from_one_hole_not_whole_trip_total": 1,
+      "companion_catches_not_assigned": 1,
+      "slang_taxon_unresolved": 1,
+      "three_lost_fish_not_added_to_landed_total": 1,
+      "previous_day_reference_not_explicit_own_trip_date": 1,
+      "early_balance_zero_not_whole_session_zero": 1,
+      "initial_two_fish_not_total_catch": 1,
+      "morning_to_noon_not_exact_duration": 1,
+      "almost_two_kg_not_exact_two": 1,
+      "unused_feeder_not_actual_fishing_method": 1,
+      "end_clock_without_start_not_duration": 1,
+      "species_only_in_unfetched_photo": 2,
+      "general_daily_biting_hours_not_session_effort": 1,
+      "friday_night_to_storm_not_calendar_duration": 1,
+      "surface_activity_hours_not_fishing_effort": 1,
+      "other_bank_fish_not_assigned": 1,
+      "friends_catches_only_not_author_catch": 1,
+      "travel_previous_evening_not_fishing_start": 1,
+      "two_feeders_not_verified_party_size": 1,
+      "morning_evening_same_date_remain_separate_segments": 1,
+      "three_explicit_outings_not_collapsed_to_one_complete_trip": 1,
+      "unweighed_bag_mass_range": 1,
+      "retained_four_not_whole_catch": 1,
+      "companion_five_fish_not_assigned": 1,
+      "dusk_not_clock_start": 1,
+      "fish_taxon_karas_ambiguous": 1,
+      "early_no_bites_not_whole_trip_zero": 1,
+      "adult_bream_target_vs_juvenile_bream_catch": 1,
+      "snagged_fish_not_assumed_biting_events": 1,
+      "fish_taxa_unknown": 1,
+      "explicit_two_day_report_not_continuous_48h_effort": 1,
+      "sleep_and_meal_breaks": 1,
+      "water_release_time_not_duration": 1,
+      "source_taxon_karas_ambiguous": 2,
+      "arrival_clock_not_duration": 1,
+      "until_noon_not_clock_duration": 1,
+      "adult_bream_search_vs_juvenile_bream_catch": 1,
+      "release_percentage_not_fish_count": 1,
+      "juvenile_and_larger_zander_not_same_life_stage": 1,
+      "lost_zander_not_landed_catch": 1,
+      "late_afternoon_start_without_end_not_duration": 1,
+      "single_fish_mass_not_total_bag_mass": 1,
+      "target_switched_between_methods": 1,
+      "pike_attack_on_caught_roach_not_landed_pike": 1,
+      "general_one_bream_pattern_not_current_exact_catch": 1,
+      "ambiguous_half_five_not_resolved_to_clock": 1,
+      "last_biting_clock_not_end_clock": 1,
+      "morning_zero_not_full_overnight_zero": 1,
+      "morning_to_noon_not_clock_duration": 1,
+      "reported_2930g_not_imputed_legal_norm": 1,
+      "generic_goby_taxon_unresolved": 1,
+      "perch_refusal_not_verified_zero_perch_count": 1,
+      "fifteen_minute_catch_window_not_whole_session": 1,
+      "planned_three_hours_not_actual_duration": 1,
+      "prior_week_catches_not_added": 1,
+      "juvenile_zander_included": 1,
+      "fish_species_unknown": 1,
+      "on_water_window_not_verified_active_fishing": 1,
+      "source_clock_uses_cyrillic_digit_lookalikes": 1,
+      "mass_components_not_assumed_two_fish_or_added_to_bag_mass": 1,
+      "followed_lure_not_second_landed_fish": 1,
+      "single_fish_mass_not_bag_mass": 1,
+      "trophy_may_be_within_eight_or_additional_not_forced_total": 1,
+      "country_not_inferred_from_ukrainian_forum": 1,
+      "trout_species_unresolved": 1,
+      "chub_and_trout_released_numbers_partly_unknown": 1,
+      "rounded_verbal_counts_not_exact": 1,
+      "fish_on_stringer_not_verified_final_harvest": 1,
+      "other_boat_trophy_not_assigned": 1,
+      "first_hour_not_whole_session": 1,
+      "mass_of_individuals_not_summed_to_precise_bag_mass": 1,
+      "previous_night_not_same_as_publication_day": 1,
+      "past_saturday_single_fish_not_added_to_current_night": 1,
+      "flow_release_window_not_fishing_duration": 1,
+      "party_catch_scope_unresolved": 1,
+      "party_three_not_three_sessions": 1,
+      "night_not_fixed_hour_duration": 1,
+      "fifteen_bream_or_mixed_bag_scope_unresolved": 1,
+      "caught_feeder_70g_not_fish_or_catch_mass": 1,
+      "bait_fish_not_counted_as_landed_species": 1,
+      "generic_predator_target_not_feeding_group": 1,
+      "single_pike_mass_not_bag_mass": 1,
+      "one_hour_spinning_trial_not_whole_trip": 1,
+      "no_bites_at_later_sites_not_whole_report_zero": 1,
+      "two_day_report_not_expanded_to_continuous_effort": 1,
+      "lost_bream_not_landed": 1,
+      "second_site_window_not_total_outing_effort": 1,
+      "first_site_no_bites_not_whole_trip_zero": 1,
+      "party_two_not_two_sessions": 1,
+      "other_anglers_pike_not_assigned": 1,
+      "juvenile_zander_size_range": 1,
+      "tomorrow_roach_goal_not_current_session_target": 1,
+      "individual_rounded_weights_not_summed_to_exact_bag_mass": 1,
+      "stomach_roach_not_landed_catch": 1,
+      "single_pike_mass_not_total_catch_mass": 1,
+      "juvenile_asp_label": 1,
+      "author_unsure_goby_or_gudgeon": 1,
+      "rain_hours_not_fishing_effort": 1,
+      "twilight_not_precise_end_clock": 1,
+      "approximate_depth_not_verified_bathymetry": 1,
+      "target_changed_mid_session": 1,
+      "first_three_not_whole_trip_count": 1,
+      "relative_weekday_range_not_same_as_publication_day": 1,
+      "weighed_bag_ten_vs_all_catch_including_release_unresolved": 1,
+      "planned_midnight_end_not_actual_2am_end": 1,
+      "lost_first_fish_species_unknown": 1,
+      "target_switched_between_days": 1,
+      "rounded_ten_pike_not_exact_count": 1,
+      "two_day_report_not_one_complete_session": 1,
+      "sunday_morning_no_bites_not_whole_report_zero": 1
+    },
+    "fishingsib2026": {
+      "licence_unresolved": 2980,
+      "taxa_and_catch_require_review": 2980,
+      "actual_effort_scope_unresolved": 2980,
+      "self_reported": 2980
+    },
+    "germany_rlf": {
+      "method_specific_population_context": 174897,
+      "monitoring_not_angling_session": 174897,
+      "publisher_completed_zero_not_direct_absence": 357,
+      "source_status_present_with_zero_count": 357
+    },
+    "gidroplankton_target_pilot": {
+      "self_selected_report_sampling_frame_unknown": 10,
+      "no_date_from_contest_year": 1,
+      "two_bait_components_one_report": 1,
+      "individual_active_effort_not_established": 10,
+      "factual_research_quarantine_no_product_export": 10,
+      "yesterday_without_publication_day": 1,
+      "reported_success_no_numeric_count": 1,
+      "party_not_two_individual_sessions": 1,
+      "calendar_year_not_explicit": 1,
+      "passive_plural_not_individual_effort": 1,
+      "second_bite_not_second_landed_fish": 1,
+      "first_bite_delay_not_whole_window": 1,
+      "bait_dissolution_two_hours_not_effort": 1,
+      "previous_outing_twenty_fish_not_added": 1,
+      "three_days_one_report_not_three_sessions": 1,
+      "explicit_goal_not_stated": 4,
+      "last_day_partial_zero_not_whole_report_zero": 1,
+      "year_not_explicit": 1,
+      "party_context_personal_catch_count": 1,
+      "overnight_calendar_range_not_24h": 1,
+      "passive_catch_scope_unknown": 2,
+      "country_not_assigned_from_author_city": 1
+    },
+    "ifiske2024": {
+      "zero_reports_removed": 62002,
+      "trip_identity_unavailable": 62002,
+      "year_only": 62002,
+      "anonymized_waterbody": 62002,
+      "effort_missing": 62002
+    },
+    "israfish_competitions": {
+      "scoring_thresholds_unreviewed": 303,
+      "scored_catch_not_all_bites": 303,
+      "effort_not_reported": 303,
+      "source_licence_unresolved_no_product_export": 303,
+      "competition_selected_participants": 303,
+      "source_species_composition_unresolved": 303,
+      "training_event_not_independent_natural_trip": 4,
+      "source_event_metadata_review_required": 25
+    },
+    "iznajar2026": {
+      "aggregate_not_individual_trips": 175,
+      "protocol_duration_not_measured": 175
+    },
+    "karlsson2025-byviken": {
+      "effort_protocol_not_row_measured": 23,
+      "single_waterbody": 23,
+      "date_unknown": 1
+    },
+    "kaunas2022": {
+      "season_only": 929,
+      "licence_unresolved": 929,
+      "duration_unit_and_trip_completion_review": 929
+    },
+    "klefoth2017": {
+      "juvenile_carp": 94,
+      "individual_fitness_not_trip_cpue": 94
+    },
+    "lucas2026-pike-learning": {
+      "design_discrepancy_unresolved": 520,
+      "single_waterbody": 520
+    },
+    "marukyu_hera_konan_20240706": {
+      "competition_elapsed_time_not_verified_active_effort": 41,
+      "not_quota_qualified": 41,
+      "biomass_not_fish_count": 41,
+      "published_total_retained_no_tare_recalculation": 41,
+      "same_event_shared_conditions": 41,
+      "bulk_and_product_redistribution_permission_unresolved": 41,
+      "managed_competition_pond": 41,
+      "target_taxonomy_and_feeding_profile_review_pending": 41,
+      "public_results_no_open_reuse_license_found": 41,
+      "rounds_not_independent_participants": 41
+    },
+    "monk2017": {
+      "baited_experiment": 89,
+      "derived_daily_unit": 89,
+      "single_waterbody": 89
+    },
+    "mosley2023": {
+      "source_excludes_cpue": 7,
+      "outside_reviewed_experiment": 34,
+      "effort_unit_conflict": 2,
+      "design_discrepancy_unresolved": 86,
+      "source_effort_label_corrected_from_published_method": 85,
+      "effort_clock_discrepancy": 1
+    },
+    "nameste_target_pilot": {
+      "self_selected_report_sampling_frame_unknown": 2,
+      "arrival_is_not_start": 1,
+      "carp_no_bites_not_imputed_zero_catch": 2,
+      "individual_active_effort_not_established": 2,
+      "overnight_end_date_unresolved": 1,
+      "sponsored_bait_report": 2,
+      "factual_research_quarantine_no_product_export": 2,
+      "duration_label_not_verified_active_hours": 1
+    },
+    "nies_kasumigaura_fish": {
+      "monitoring_not_angling_session": 118,
+      "stationary_net_system_not_three_independent_trips": 118,
+      "station_reference_not_angler_position": 118,
+      "net_catch_not_absolute_lake_density": 118,
+      "possible_gbif_mirror_not_independent_source": 118,
+      "modified_gear_exclude_from_unqualified_method_comparison": 1,
+      "all_measurements_missing_not_zero_catch_or_completed_survey": 1
+    },
+    "noaa_mrip2024": {
+      "survey_design_required": 96220,
+      "marine_survey": 96220,
+      "interview_day_not_verified_fishing_start": 96220,
+      "catch_species_unspecified": 27847,
+      "intercept_site_is_not_fishing_location": 96220,
+      "no_environmental_covariates": 96220,
+      "respondent_hours_rounded_to_half_hour": 96220,
+      "source_target_taxonomy_unresolved": 96220,
+      "source_adjusted_catch_differs_from_unadjusted": 9190,
+      "group_catch_not_separable": 6157,
+      "individual_catch_allocation_unconfirmed": 19154,
+      "available_catch_on_another_interview_form": 12997,
+      "hook_and_line_not_confirmed": 601,
+      "positive_effort_unavailable": 73,
+      "trip_completion_unknown": 850
+    },
+    "oldman2018": {
+      "incomplete_trip": 815,
+      "interview_row_not_independent_closed_trip": 1105,
+      "target_species_unreported": 1105,
+      "source_na_not_zero": 1105,
+      "species_continuation_link_unresolved": 151
+    },
+    "perch_fluorescence": {
+      "calendar_year_missing": 501,
+      "anonymous_waterbody": 501,
+      "paired_lures_share_one_angler_effort": 501,
+      "experimental_round_not_full_outing": 501,
+      "capture_round_angler_conflict": 3
+    },
+    "pike_rig": {
+      "date_month_only": 777,
+      "fishing_effort_unreported": 777,
+      "temperature_is_season_code": 777,
+      "contact_conditioned_sample_not_session": 777
+    },
+    "pole_skill2025": {
+      "experimental_interval_not_full_outing": 579,
+      "licence_unresolved": 579,
+      "feeding_group_target_unresolved": 579,
+      "retained_days_excluded_from_published_hook_comparison": 156,
+      "same_interval_split_by_conflicting_hook_category": 2
+    },
+    "ru_primorye2025": {
+      "concurrent_gear_experiment": 40,
+      "licence_unresolved": 40,
+      "taxonomic_composition_unresolved": 40
+    },
+    "rybalka_target_pilot": {
+      "self_selected_report_sampling_frame_unknown": 1,
+      "individual_catcher_not_resolved": 1,
+      "individual_active_effort_not_established": 1,
+      "largest_fish_not_total_bag": 1,
+      "private_waterbody_not_exported": 1,
+      "factual_research_quarantine_no_product_export": 1
+    },
+    "salmon2015": {
+      "effort_missing": 316,
+      "week_only": 316,
+      "trip_frame_missing": 316
+    },
+    "symons2018": {
+      "trip_frame_missing": 88,
+      "lake_cpue_repeated_on_fish_rows": 88
+    },
+    "turunen2022-perch-ice": {},
+    "turunen2026-pike-cpue": {
+      "distance_not_recorded": 50
+    },
+    "ua_livefish_pilot": {
+      "competition_scoring_not_all_catches": 14,
+      "weighing_time_not_capture_time": 14,
+      "actual_effort_missing": 14,
+      "licence_unresolved": 14
+    },
+    "wdfw_inland": {
+      "party_interview_not_individual_angler": 19774,
+      "licence_unresolved": 19774,
+      "repeat_interview_status_unreported": 19212,
+      "no_individual_angler_history": 19774,
+      "zero_from_complete_catch_view_per_provider_workflow": 6183,
+      "incomplete_or_unknown_trip": 10785,
+      "effort_missing_or_nonpositive_clock_window": 655,
+      "catch_interview_date_or_waterbody_conflict": 7,
+      "previously_interviewed_same_day": 1
+    }
+  },
+  "ready_party_clusters": {
+    "noaa_mrip2024": 49485
+  },
+  "reviewed_forum_distinct_post_keys": {
+    "fishing_kyiv_archive_pilot": 96
+  },
+  "inventory_entries": 1626,
+  "unique_inventory_sha256": 1626,
+  "repeated_inventory_sha256": [],
+  "limitations": [
+    "Zero checks inspect present numeric count fields only; they do not prove a complete zero trip.",
+    "Repeated content hashes identify duplicate inventory assets, not duplicate trips by themselves.",
+    "No equal-value or fuzzy catch deduplication is performed.",
+    "Rights flags and rate_ready are separate dimensions; source quota eligibility needs its own policy."
+  ],
+  "snapshot_sha256": {
+    "database": "5400f3536c58a0297c194eec04edadd7bd4a9aa0cc71bf2b5b9aff36b191efba",
+    "audit": "d8ea79b8d59352c0f7295c1461c543076992355403b13ada944aaa339629cd7e"
+  },
+  "existing_audit_agreement": {
+    "units_by_kind": true,
+    "source_units": true,
+    "source_assets": true
+  },
+  "existing_groups": {
+    "benthic_invertebrate_feeders": {
+      "Eurasia:derived_day_units": 89,
+      "Eurasia:directed_units": 89,
+      "Eurasia:rate_ready_units": 89,
+      "North America:directed_units": 5717,
+      "North America:quota_session_units": 3356,
+      "North America:rate_ready_units": 5715,
+      "eurasia_remaining": 3000,
+      "eurasia_session_target": 3000,
+      "reported_fish_conditional_profile": 0,
+      "reported_fish_typical_profile": 19,
+      "worldwide_directed_units": 5806,
+      "worldwide_quota_session_units": 3356,
+      "worldwide_rate_ready_units": 5804,
+      "worldwide_remaining": 0
+    },
+    "herbivores": {
+      "eurasia_remaining": 3000,
+      "eurasia_session_target": 3000,
+      "reported_fish_conditional_profile": 1,
+      "reported_fish_typical_profile": 0,
+      "worldwide_directed_units": 0,
+      "worldwide_quota_session_units": 0,
+      "worldwide_rate_ready_units": 0,
+      "worldwide_remaining": 3000
+    },
+    "mixed_feeders": {
+      "eurasia_remaining": 3000,
+      "eurasia_session_target": 3000,
+      "reported_fish_conditional_profile": 0,
+      "reported_fish_typical_profile": 1788,
+      "worldwide_directed_units": 0,
+      "worldwide_quota_session_units": 0,
+      "worldwide_rate_ready_units": 0,
+      "worldwide_remaining": 3000
+    },
+    "piscivores": {
+      "Eurasia:directed_units": 769,
+      "Eurasia:quota_session_units": 50,
+      "Eurasia:rate_ready_units": 50,
+      "North America:directed_units": 5578,
+      "North America:quota_session_units": 5578,
+      "North America:rate_ready_units": 5578,
+      "eurasia_remaining": 2950,
+      "eurasia_session_target": 3000,
+      "reported_fish_conditional_profile": 27489,
+      "reported_fish_typical_profile": 31620,
+      "worldwide_directed_units": 6347,
+      "worldwide_quota_session_units": 5628,
+      "worldwide_rate_ready_units": 5628,
+      "worldwide_remaining": 0
+    },
+    "planktivores": {
+      "eurasia_remaining": 3000,
+      "eurasia_session_target": 3000,
+      "reported_fish_conditional_profile": 9,
+      "reported_fish_typical_profile": 0,
+      "worldwide_directed_units": 0,
+      "worldwide_quota_session_units": 0,
+      "worldwide_rate_ready_units": 0,
+      "worldwide_remaining": 3000
+    }
+  }
+}
