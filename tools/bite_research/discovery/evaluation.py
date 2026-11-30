@@ -81,6 +81,9 @@ def primary_coefficient(model, factor):
     if not hasattr(model, "coefficients"):
         return None
     coefs = [c for c in model.coefficients() if c["name"] != "intercept"]
+    curvature = [c for c in coefs if c["name"] == f"{factor}~sq"]
+    if curvature:
+        return curvature[0]
     product = [c for c in coefs if "*" in c["name"]]
     if product:
         return product[0] if len(product) == 1 else None
@@ -228,6 +231,11 @@ def gate(result, family, policy):
         checks["sign_stability"] = (
             stability is not None and stability >= policy["min_sign_stability"]
         )
+    gaussian = result["fit"].get("gaussian") if isinstance(result.get("fit"), dict) else None
+    if gaussian is not None:
+        domain = result["fit"]["encoding"][f"gaussian({result['candidate']})"]
+        low, high = gaussian["optimum_ci"]
+        checks["optimum_interval_inside_domain"] = domain["min"] <= low and high <= domain["max"]
     if all(checks.values()):
         return "supported_single_source", checks
     return "experimental", checks
@@ -252,3 +260,120 @@ def confirm(results_by_dataset, study_groups, policy):
             ):
                 r["status"] = "confirmed"
     return confirmed
+
+
+def _scheme_summary(folds, policy, rng, base_key, cand_key):
+    ok = [
+        f
+        for f in folds
+        if f["status"] == "ok" and f.get(base_key) is not None and f.get(cand_key) is not None
+    ]
+    summary = {"status": "evaluated" if len(ok) == len(folds) else "fold_failures"}
+    if ok:
+        base = [f[base_key] for f in ok]
+        cand = [f[cand_key] for f in ok]
+        total_b, total_c = sum(base), sum(cand)
+        summary.update(
+            {
+                "baseline_deviance": total_b,
+                "candidate_deviance": total_c,
+                "relative_improvement": (total_b - total_c) / total_b if total_b > 0 else None,
+                "fold_win_fraction": sum(c < b for b, c in zip(base, cand, strict=True)) / len(ok),
+                "bootstrap_lower_relative_improvement": bootstrap_lower(base, cand, policy, rng)
+                if len(ok) >= 3
+                else None,
+            }
+        )
+    return summary
+
+
+def evaluate_full(frame, components, random_effects, policy, rng):
+    """Full additive model; each component is judged by dropping it from the full model.
+
+    The baseline for a component is the full model without that component (same rows, same
+    random effects), which is the customer's requirement 11 applied to a multi-factor model.
+    """
+    from .additive import AdditiveModel
+
+    def fit_predict(parts, train, test):
+        model = AdditiveModel(parts, random_effects, policy).fit(frame.subset(train))
+        te = frame.subset(test)
+        return poisson_deviance(te.y, model.predict(te)), model.extrapolated_rows(te)
+
+    names = [c.name for c in components]
+    schemes = {}
+    for scheme in SCHEMES:
+        folds, why = folds_for(frame, scheme, policy)
+        if why:
+            schemes[scheme] = {"status": "not_available", "reason": why}
+            continue
+        fold_rows = []
+        for label, train, test in folds:
+            row = {"held_out": label, "test_rows": len(test), "status": "ok"}
+            try:
+                row["full"], row["extrapolated_test_rows"] = fit_predict(components, train, test)
+                row["effort_only"], _ = fit_predict([], train, test)
+            except ModelError as error:
+                fold_rows.append({**row, "status": "failed", "reason": str(error)})
+                continue
+            for name in names:
+                try:
+                    row[f"without:{name}"], _ = fit_predict(
+                        [c for c in components if c.name != name], train, test
+                    )
+                except ModelError:
+                    row[f"without:{name}"] = None
+            fold_rows.append(row)
+        schemes[scheme] = {"folds": fold_rows}
+    n, nonzero = len(frame), int(np.sum(frame.y > 0))
+    common = {
+        "observations": n,
+        "nonzero_observations": nonzero,
+        "waterbodies": len(set(frame.groups["waterbody"].tolist())),
+    }
+    try:
+        full = AdditiveModel(components, random_effects, policy).fit(frame)
+        description = full.describe()
+    except ModelError as error:
+        description = {"status": "failed", "reason": str(error)}
+
+    def validation_for(base_key, cand_key, with_folds=False):
+        out = {}
+        for scheme, data in schemes.items():
+            if data.get("status") == "not_available":
+                out[scheme] = data
+            else:
+                out[scheme] = _scheme_summary(data["folds"], policy, rng, base_key, cand_key)
+                if with_folds:
+                    out[scheme]["folds"] = data["folds"]
+        return out
+
+    model_result = {
+        "candidate": "full_model",
+        "family": "gamm_full",
+        **common,
+        "validation": validation_for("effort_only", "full", with_folds=True),
+        "fit": description,
+        "primary_coefficient": None,
+        "sign_stability": None,
+    }
+    model_result["status"], model_result["gate"] = gate(model_result, "gamm_full", policy)
+    component_results = []
+    for c in components:
+        r = {
+            "candidate": c.name,
+            "family": "gamm_full",
+            "group": c.group,
+            "kind": c.kind,
+            "features": list(c.features),
+            **common,
+            "validation": validation_for(f"without:{c.name}", "full"),
+            "fit": description.get("components", {}).get(c.name, description)
+            if "components" in description
+            else description,
+            "primary_coefficient": None,
+            "sign_stability": None,
+        }
+        r["status"], r["gate"] = gate(r, "gamm_full", policy)
+        component_results.append(r)
+    return {"model": model_result, "components": component_results}

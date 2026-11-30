@@ -21,9 +21,18 @@ def sessions(
     species="Esox lucius",
     base_rate=2e-4,
     lake_sd=0.0,
+    ice_effect=0.0,
+    angler_sd=0.0,
+    anglers=6,
 ):
-    """Angling sessions with ``log rate = log(base) + effect * f(x)`` and random effort."""
+    """Angling sessions with ``log rate = log(base) + effect * f(x)`` and random effort.
+
+    Optional extras use a separate random stream so that the base process is unchanged:
+    an independent ``ice_thickness`` effect and per-angler random effects.
+    """
     rng = np.random.default_rng(seed)
+    extra = np.random.default_rng(seed + 1000)
+    angler_effects = extra.normal(0, angler_sd, anglers) if angler_sd else np.zeros(anglers)
     out = []
     for w in range(waterbodies):
         lake_effect = rng.normal(0, lake_sd) if lake_sd else 0.0
@@ -39,6 +48,9 @@ def sessions(
             else:
                 raise ValueError(shape)
             effort = float(rng.uniform(1800, 7200))
+            ice = float(extra.uniform(0.2, 0.8))
+            angler = int(extra.integers(0, anglers))
+            signal += ice_effect * (ice - 0.5) + angler_effects[angler]
             mu = effort * base_rate * np.exp(signal + lake_effect)
             out.append(
                 Observation(
@@ -54,7 +66,9 @@ def sessions(
                     effort=effort,
                     effort_unit="seconds",
                     effort_basis="row_measured",
+                    clusters={"angler": f"angler-{angler}"},
                     covariates={
+                        "ice_thickness": Covariate(ice, "m", "measured", "synthetic"),
                         "water_temperature": Covariate(x, "K", "measured", "synthetic"),
                         "secchi_depth": Covariate(x - 270, "m", "measured", "synthetic"),
                         "snow_thickness": Covariate(noise, "m", "measured", "synthetic noise"),

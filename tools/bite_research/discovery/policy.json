@@ -1,7 +1,7 @@
 {
   "format": "fishtactix.discovery-policy/v1",
-  "version": "1.0.0",
-  "status_note": "Conservative defaults proposed by the engineering team; thresholds await customer confirmation (roadmap open question).",
+  "version": "1.1.0",
+  "status_note": "Thresholds accepted by the customer on 30.11.2026; 1.1.0 adds the Gaussian optimum shape agreed in ADR-0012.",
   "min_observations": 40,
   "min_nonzero_observations": 15,
   "min_groups_per_scheme": 5,
@@ -15,6 +15,6 @@
   "ci_must_exclude_zero": true,
   "min_independent_study_groups_for_confirmed": 2,
   "exportable_families": ["glm_poisson", "negative_binomial", "symbolic"],
-  "engine_supported_shapes": ["linear", "log"],
+  "engine_supported_shapes": ["linear", "log", "gaussian"],
   "seed": 20261130
 }

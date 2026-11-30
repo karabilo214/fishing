@@ -4,7 +4,7 @@ import io
 import json
 import tempfile
 import unittest
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from tools.bite_research.discovery import environment
@@ -97,16 +97,28 @@ class WeatherTest(unittest.TestCase):
 
         def opener(url, timeout):
             self.calls.append(url)
-            body = {
-                "daily": {
-                    "time": ["2021-04-11", "2021-04-12"],
-                    "temperature_2m_mean": [1.0, 3.0],
-                    "surface_pressure_mean": [1000.0, 1004.5],
-                    "wind_speed_10m_mean": [2.0, None],
-                    "cloud_cover_mean": [50, 100],
-                    "precipitation_sum": [0.0, 2.0],
+            if "hourly=" in url:
+                # 49 hourly values ending at the session hour; pressure rises 10 Pa per hour.
+                start = datetime(2021, 4, 10, 8, tzinfo=UTC)
+                stamps = [start + timedelta(hours=h) for h in range(72)]
+                body = {
+                    "hourly": {
+                        "time": [t.strftime("%Y-%m-%dT%H:%M") for t in stamps],
+                        "surface_pressure": [1000.0 + 0.1 * h for h in range(72)],
+                        "temperature_2m": [float(h % 24) for h in range(72)],
+                    }
                 }
-            }
+            else:
+                body = {
+                    "daily": {
+                        "time": ["2021-04-12"],
+                        "temperature_2m_mean": [3.0],
+                        "surface_pressure_mean": [1004.5],
+                        "wind_speed_10m_mean": [None],
+                        "cloud_cover_mean": [100],
+                        "precipitation_sum": [2.0],
+                    }
+                }
             return FakeResponse(json.dumps(body).encode())
 
         self.provider = environment.OpenMeteoArchive(Path(self.tmp.name), opener=opener)
@@ -117,18 +129,38 @@ class WeatherTest(unittest.TestCase):
     def located(self):
         return obs(latitude=62.6, longitude=29.7, location_status="source_coordinates")
 
-    def test_units_pressure_change_and_cache(self):
+    def test_daily_units_and_cache(self):
         covs, missing = environment.weather_covariates(self.located(), self.provider)
         self.assertEqual(missing, [])
         self.assertAlmostEqual(covs["air_temperature"].value, 276.15)
         self.assertAlmostEqual(covs["surface_pressure"].value, 100450.0)
-        self.assertAlmostEqual(covs["pressure_change_24h"].value, 450.0)
         self.assertAlmostEqual(covs["cloud_cover"].value, 1.0)
         self.assertAlmostEqual(covs["precipitation"].value, 0.002)
         self.assertNotIn("wind_speed", covs)
         self.assertTrue(covs["air_temperature"].provenance.startswith("open-meteo-archive-era5:"))
         environment.weather_covariates(self.located(), self.provider)
         self.assertEqual(len(self.calls), 1)
+
+    def test_pressure_tendencies_at_session_midpoint(self):
+        # 11:00-13:00 Helsinki summer time (UTC+3) -> midpoint 09:00 UTC on 12 April.
+        o = obs(
+            latitude=62.6,
+            longitude=29.7,
+            location_status="source_coordinates",
+            local_start_minute=660,
+            local_end_minute=780,
+            timezone="Europe/Helsinki",
+        )
+        covs, missing = environment.tendency_covariates(o, self.provider)
+        self.assertEqual(missing, [])
+        for hours in (3, 6, 12, 24, 48):
+            self.assertAlmostEqual(covs[f"pressure_change_{hours}h"].value, 10.0 * hours)
+        self.assertAlmostEqual(covs["air_temperature_change_24h"].value, 0.0)
+
+    def test_tendencies_need_clock_time_and_timezone(self):
+        covs, missing = environment.tendency_covariates(self.located(), self.provider)
+        self.assertEqual((covs, missing), ({}, ["session_time_unknown"]))
+        self.assertEqual(self.calls, [])
 
     def test_no_location_means_no_request(self):
         covs, missing = environment.weather_covariates(obs(), self.provider)

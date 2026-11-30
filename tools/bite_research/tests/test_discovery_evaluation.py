@@ -128,6 +128,29 @@ class PackageTest(unittest.TestCase):
         built = package.build(result_with(cat), POLICY, "0.1.0")
         self.assertEqual(built["experimental"][0]["export_blocker"], "family_not_exportable")
 
+    def test_confirmed_gaussian_optimum_is_exported_with_parameters(self):
+        item = evaluate(
+            "water_temperature", family="symbolic", shape="optimum", effect=1.5, per_waterbody=40
+        )
+        self.assertEqual(item["fit"]["selected_shape"], "gaussian")
+        self.assertTrue(item["gate"]["optimum_interval_inside_domain"])
+        item.update(status="confirmed", frame="water_temperature")
+        (fn,) = package.build(result_with(item), POLICY, "0.1.0")["functions"]
+        self.assertEqual(fn["shape"], "gaussian")
+        self.assertEqual(fn["formula"], package.FORMULAS["gaussian"])
+        self.assertAlmostEqual(fn["reference"], fn["parameters"]["optimum"])
+        self.assertAlmostEqual(fn["coefficient"], -1 / (2 * fn["parameters"]["sigma"] ** 2))
+        at_optimum = package.evaluate_function(
+            fn,
+            {
+                "country": "FI",
+                "method": "rod_and_line",
+                "month": 6,
+                "water_temperature": fn["reference"],
+            },
+        )
+        self.assertAlmostEqual(at_optimum["rate_multiplier"], 1.0)
+
     def test_version_must_be_semantic(self):
         with self.assertRaises(ValueError):
             package.build(result_with(self.item), POLICY, "latest")

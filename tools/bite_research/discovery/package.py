@@ -13,6 +13,13 @@ import re
 from .features import FEATURES
 
 PACKAGE_FORMAT = "fishtactix.discovery-package/v1"
+FORMULAS = {
+    "linear": "exp(coefficient * (x - reference))",
+    "log": "exp(coefficient * (ln(x) - reference))",
+    # Gaussian optimum K(x) = exp(-(x - x_opt)^2 / (2 sigma^2)):
+    # coefficient = -1 / (2 sigma^2), reference = x_opt.
+    "gaussian": "exp(coefficient * (x - reference)^2)",
+}
 _SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 
 
@@ -36,7 +43,10 @@ def _function(species, dataset, item, frame_meta, result, policy):
     factor = item["candidate"]
     encoding = fit["encoding"]
     state = next(v for k, v in encoding.items() if k == f"{shape}({factor})")
-    reference = state["log_center"] if shape == "log" else state["center"]
+    gaussian = fit.get("gaussian") if shape == "gaussian" else None
+    reference = {"log": state.get("log_center"), "gaussian": (gaussian or {}).get("optimum")}.get(
+        shape, state["center"]
+    )
     return {
         "id": entry_id(species, item),
         "status": "confirmed",
@@ -44,20 +54,19 @@ def _function(species, dataset, item, frame_meta, result, policy):
         "factor": {
             "name": factor,
             "unit": FEATURES[factor].unit,
-            "family": FEATURES[factor].family,
+            "group": FEATURES[factor].family,
         },
         "model_family": item["family"],
         "shape": shape,
         "link": "log",
         "effect": "rate_multiplier",
-        "formula": "exp(coefficient * (ln(x) - reference))"
-        if shape == "log"
-        else "exp(coefficient * (x - reference))",
+        "formula": FORMULAS[shape],
         "coefficient": coef["estimate"],
         "confidence_interval": [coef["ci_low"], coef["ci_high"]],
         "ci_level": policy["ci_level"],
         "reference": reference,
         "conditional_on": species["adjustments"],
+        "parameters": gaussian,
         "applicability": {
             "factor_range": [state["min"], state["max"]],
             **frame_meta["domain"],
@@ -175,6 +184,8 @@ def evaluate_function(function, facts):
             "out_of_domain_fields": outside,
         }
     z = (math.log(value) if function["shape"] == "log" else value) - function["reference"]
+    if function["shape"] == "gaussian":
+        z = z * z
     lo, hi = function["confidence_interval"]
     bounds = sorted([math.exp(lo * z), math.exp(hi * z)])
     return {

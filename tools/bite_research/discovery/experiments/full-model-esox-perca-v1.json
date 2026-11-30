@@ -1,0 +1,53 @@
+{
+  "format": "fishtactix.discovery-experiment/v1",
+  "id": "full-model-esox-perca-v1",
+  "description": "Full species models in the structure agreed with the customer (ADR-0012): log(mu) = log(E) + alpha_s + sum f_sk(group) + g_s(T, Hydrology) + u_waterbody + u_angler. Components without data in the datasets are reported as not estimable, never filled.",
+  "families": ["symbolic"],
+  "species": [
+    {
+      "scientific_name": "Esox lucius",
+      "datasets": ["turunen2026-pike-cpue"],
+      "adjustments": [],
+      "factors": ["water_temperature"]
+    }
+  ],
+  "full_models": [
+    {
+      "id": "esox-lucius-full",
+      "scientific_name": "Esox lucius",
+      "datasets": ["turunen2026-pike-cpue", "karlsson2025-byviken", "baltic-pike-osf-cfj7x", "lucas2026-pike-learning"],
+      "components": [
+        {"name": "f_temperature", "group": "temperature", "kind": "smooth", "features": ["water_temperature"]},
+        {"name": "f_pressure", "group": "meteorology", "kind": "tensor", "features": ["surface_pressure", "pressure_change_24h"]},
+        {"name": "f_season", "group": "seasonality", "kind": "smooth", "features": ["day_of_year"]},
+        {"name": "f_time", "group": "time", "kind": "categorical", "features": ["daily_period"]},
+        {"name": "f_astronomy", "group": "astronomy", "kind": "smooth", "features": ["moon_illuminated_fraction"]},
+        {"name": "f_hydrology", "group": "hydrology", "kind": "smooth", "features": ["secchi_depth"]},
+        {"name": "f_population", "group": "population", "kind": "smooth", "features": ["pike_density"]},
+        {"name": "f_pressure_anthropogenic", "group": "anthropogenic", "kind": "linear", "features": ["prior_dates_captures"]},
+        {"name": "f_tackle", "group": "method", "kind": "categorical", "features": ["boat"]},
+        {"name": "g_temperature_hydrology", "group": "interaction", "kind": "interaction", "features": ["water_temperature", "secchi_depth"]}
+      ],
+      "random_effects": ["waterbody", "angler"]
+    },
+    {
+      "id": "perca-fluviatilis-full",
+      "scientific_name": "Perca fluviatilis",
+      "datasets": ["turunen2022-perch-ice"],
+      "components": [
+        {"name": "f_temperature", "group": "temperature", "kind": "smooth", "features": ["water_temperature"]},
+        {"name": "f_pressure", "group": "meteorology", "kind": "tensor", "features": ["surface_pressure", "pressure_change_24h"]},
+        {"name": "f_season", "group": "seasonality", "kind": "smooth", "features": ["day_of_year"]},
+        {"name": "f_time", "group": "time", "kind": "smooth", "features": ["session_midpoint"]},
+        {"name": "f_astronomy", "group": "astronomy", "kind": "smooth", "features": ["moon_illuminated_fraction"]},
+        {"name": "f_hydrology_ice", "group": "hydrology", "kind": "smooth", "features": ["ice_thickness"]},
+        {"name": "f_hydrology_snow", "group": "hydrology", "kind": "linear", "features": ["snow_thickness"]},
+        {"name": "f_hydrology_secchi", "group": "hydrology", "kind": "smooth", "features": ["secchi_depth"]},
+        {"name": "f_hydrology_oxygen", "group": "hydrology", "kind": "smooth", "features": ["bottom_oxygen_saturation"]},
+        {"name": "f_population", "group": "population", "kind": "smooth", "features": ["gillnet_reference_npue"]},
+        {"name": "g_temperature_hydrology", "group": "interaction", "kind": "interaction", "features": ["water_temperature", "secchi_depth"]}
+      ],
+      "random_effects": ["waterbody", "angler"]
+    }
+  ]
+}

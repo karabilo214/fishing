@@ -137,12 +137,23 @@ class SymbolicTest(unittest.TestCase):
         self.assertIn(m.shape, ("log", "linear"))
         self.assertIn("log(rate multiplier)", m.expression())
 
-    def test_selects_curvature_for_optimum(self):
+    def test_recovers_gaussian_temperature_optimum(self):
+        # Planted: log K = -1.5 * ((T - 285) / 4)^2  ->  T_opt = 285, sigma = 2.31.
         f = frame(shape="optimum", effect=1.5, per_waterbody=40)
         m = models.make(
             "symbolic", [Term("water_temperature", "linear")], POLICY, factor="water_temperature"
         ).fit(f)
-        self.assertIn(m.shape, ("quadratic", "hinge"))
+        self.assertEqual(m.shape, "gaussian")
+        g = m.describe()["gaussian"]
+        self.assertLess(g["optimum_ci"][0], 285)
+        self.assertGreater(g["optimum_ci"][1], 285)
+        self.assertAlmostEqual(g["sigma"], 2.31, delta=0.4)
+        self.assertIn("x_opt", m.expression())
+
+    def test_gaussian_without_interior_optimum_is_rejected(self):
+        f = frame(effect=0.2, per_waterbody=40)
+        with self.assertRaises(ModelError):
+            models.make("glm_poisson", [Term("water_temperature", "gaussian")], POLICY).fit(f)
 
 
 class SplitTest(unittest.TestCase):

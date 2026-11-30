@@ -25,7 +25,7 @@ import numpy as np
 from .features import FEATURES, cyclic_columns
 
 FAMILIES = ("glm_poisson", "negative_binomial", "gam", "gamm", "catboost", "symbolic")
-SHAPE_COMPLEXITY = ("linear", "log", "cyclic", "hinge", "quadratic")
+SHAPE_COMPLEXITY = ("linear", "log", "cyclic", "gaussian", "hinge", "quadratic")
 
 
 class ModelError(Exception):
@@ -124,6 +124,9 @@ class Design:
                     raise ModelError(f"log_requires_positive:{t.feature}")
                 cols.append(np.log(x) - s["log_center"])
                 names.append(f"log({t.feature})")
+            elif t.shape == "gaussian":
+                cols += [x - s["center"], (x - s["center"]) ** 2]
+                names += [f"{t.feature}~lin", f"{t.feature}~sq"]
             elif t.shape == "quadratic":
                 cols += [z, z**2]
                 names += [f"z({t.feature})", f"z({t.feature})^2"]
@@ -187,13 +190,48 @@ class GlmPoisson:
             raise ModelError("non_finite_estimate")
         self.params = np.asarray(res.params)
         self.se = np.asarray(res.bse)
+        self.cov = np.asarray(res.cov_params())
         self.scale = float(res.scale)
+        for t in self.design.terms:
+            if t.shape == "gaussian":
+                g = self.gaussian(t.feature)
+                lo, hi = self.design.state[t.label]["min"], self.design.state[t.label]["max"]
+                if g is None or not lo < g["optimum"] < hi:
+                    raise ModelError(f"no_interior_optimum:{t.feature}")
         self.n = len(frame)
         return self
 
     def predict(self, frame):
         X, _ = self.design.columns(frame)
         return np.exp(X @ self.params + frame.offset)
+
+    def gaussian(self, feature):
+        """Optimum form K(x) = exp(-(x - x_opt)^2 / (2 sigma^2)) with delta-method intervals.
+
+        Returns None when the curvature is not negative (no optimum)."""
+        from scipy.stats import norm
+
+        i, j = self.names.index(f"{feature}~lin"), self.names.index(f"{feature}~sq")
+        b1, b2 = self.params[i], self.params[j]
+        if not b2 < 0:
+            return None
+        center = self.design.state[Term(feature, "gaussian").label]["center"]
+        V = self.cov[np.ix_([i, j], [i, j])]
+        optimum = center - b1 / (2 * b2)
+        sigma = math.sqrt(-1 / (2 * b2))
+        g_opt = np.array([-1 / (2 * b2), b1 / (2 * b2**2)])
+        g_sig = np.array([0.0, (-2 * b2) ** -1.5])
+        q = float(norm.ppf(0.5 + self.level / 2))
+        se_opt = float(math.sqrt(g_opt @ V @ g_opt))
+        se_sig = float(math.sqrt(g_sig @ V @ g_sig))
+        return {
+            "formula": "exp(-(x - optimum)^2 / (2 * sigma^2))",
+            "optimum": float(optimum),
+            "optimum_ci": [float(optimum - q * se_opt), float(optimum + q * se_opt)],
+            "sigma": sigma,
+            "sigma_ci": [max(0.0, sigma - q * se_sig), sigma + q * se_sig],
+            "curvature": float(b2),
+        }
 
     def coefficients(self):
         low, high = _ci(self.params, self.se, self.level)
@@ -260,6 +298,7 @@ class NegativeBinomial(GlmPoisson):
         if not (np.all(np.isfinite(params)) and np.all(np.isfinite(se))):
             raise ModelError("non_finite_estimate")
         self.params, self.se = params, se
+        self.cov = np.asarray(glm.cov_params())
         self.alpha = alpha
         self.alpha_at_boundary = alpha < 1e-6
         self.scale = 1.0
@@ -286,6 +325,18 @@ def _bspline_basis(x, lo, hi, n_basis):
     )
     x = np.clip(np.asarray(x, dtype=float), core[0], core[-1])
     return BSpline.design_matrix(x, knots, degree).toarray()
+
+
+GCV_GAMMA = 1.4
+
+
+def gcv_score(fit, n, gamma=GCV_GAMMA):
+    """GCV with the usual gamma = 1.4 inflation of effective degrees of freedom, which
+    counteracts GCV's tendency to undersmooth small samples (Kim & Gu 2004; mgcv gamma)."""
+    denominator = n - gamma * fit["edf"]
+    if denominator <= 1:
+        return None
+    return n * fit["deviance"] / denominator**2
 
 
 def pirls(X, y, offset, S, max_iter=200, tol=1e-9):
@@ -403,9 +454,9 @@ class Gam:
                     fit = pirls(X, frame.y, frame.offset, self._penalty(self.sizes, lam_s, lam_r))
                 except ModelError:
                     continue
-                if fit["edf"] >= n - 1:
+                gcv = gcv_score(fit, n)
+                if gcv is None:
                     continue
-                gcv = n * fit["deviance"] / (n - fit["edf"]) ** 2
                 if best is None or gcv < best[0] - 1e-12:
                     best = (gcv, lam_s, lam_r, fit)
         if best is None:
@@ -572,7 +623,7 @@ class SymbolicRegression:
         if f.kind == "cyclic":
             out.append("cyclic")
         if len(np.unique(frame.values[self.factor])) >= 4:
-            out += ["hinge", "quadratic"]
+            out += ["gaussian", "hinge", "quadratic"]
         return out
 
     def _inner_folds(self, frame):
@@ -626,12 +677,15 @@ class SymbolicRegression:
             "quadratic": f"b1*z + b2*z^2, z = ({x} - {s.get('center')})/{s.get('scale')}",
             "hinge": f"b1*({x} - {s.get('center')}) + b2*max(0, {x} - {s.get('knot')})",
             "cyclic": f"b1*sin(2*pi*{x}/P) + b2*cos(2*pi*{x}/P)",
+            "gaussian": f"-({x} - x_opt)^2 / (2*sigma^2)",
             "categorical": f"b[level of {x}] (reference {s.get('reference')})",
         }
         return f"log(rate multiplier) = {forms[self.shape]}"
 
     def describe(self):
         d = self.model.describe()
+        if self.shape == "gaussian":
+            d["gaussian"] = self.model.gaussian(self.factor)
         d.update(
             {
                 "family": self.family,

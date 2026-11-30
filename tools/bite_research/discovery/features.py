@@ -21,7 +21,7 @@ DIRECT = ("measured", "reconstructed", "derived")
 @dataclass(frozen=True)
 class Feature:
     name: str
-    family: str  # weather | seasonal | temporal | biological | spatial | limnology | gear
+    family: str  # one of GROUPS
     kind: str  # numeric | cyclic | categorical
     unit: str | None
     covariate: str | None = None
@@ -66,29 +66,62 @@ DERIVED = {
     "latitude": _latitude,
 }
 
+# Factor groups agreed with the customer (30.11.2026); each model term belongs to one group.
+GROUPS = (
+    "meteorology",
+    "temperature",
+    "seasonality",
+    "time",
+    "astronomy",
+    "hydrology",
+    "habitat",
+    "population",
+    "anthropogenic",
+    "method",
+)
+
+_PRESSURE_WINDOWS = (3, 6, 12, 24, 48)
+
 FEATURES = {
     f.name: f
     for f in (
-        Feature("water_temperature", "weather", "numeric", "K", "water_temperature"),
-        Feature("air_temperature", "weather", "numeric", "K", "air_temperature"),
-        Feature("surface_pressure", "weather", "numeric", "Pa", "surface_pressure"),
-        Feature("pressure_change_24h", "weather", "numeric", "Pa", "pressure_change_24h"),
-        Feature("wind_speed", "weather", "numeric", "m/s", "wind_speed"),
-        Feature("cloud_cover", "weather", "numeric", "1", "cloud_cover"),
-        Feature("precipitation", "weather", "numeric", "m", "precipitation"),
-        Feature(
-            "moon_illuminated_fraction", "weather", "numeric", "1", "moon_illuminated_fraction"
+        Feature("surface_pressure", "meteorology", "numeric", "Pa", "surface_pressure"),
+        *(
+            Feature(
+                f"pressure_change_{h}h", "meteorology", "numeric", "Pa", f"pressure_change_{h}h"
+            )
+            for h in _PRESSURE_WINDOWS
         ),
-        Feature("day_length", "seasonal", "numeric", "s", "day_length", positive=True),
-        Feature("day_of_year", "seasonal", "cyclic", "d", period=365.25),
-        Feature("session_midpoint", "temporal", "cyclic", "min", period=1440.0),
+        Feature("wind_speed", "meteorology", "numeric", "m/s", "wind_speed"),
+        Feature("cloud_cover", "meteorology", "numeric", "1", "cloud_cover"),
+        Feature("precipitation", "meteorology", "numeric", "m", "precipitation"),
+        Feature("water_temperature", "temperature", "numeric", "K", "water_temperature"),
+        Feature("air_temperature", "temperature", "numeric", "K", "air_temperature"),
         Feature(
-            "solar_elevation_midpoint", "temporal", "numeric", "deg", "solar_elevation_midpoint"
+            "air_temperature_change_24h",
+            "temperature",
+            "numeric",
+            "K",
+            "air_temperature_change_24h",
         ),
-        Feature("daily_period", "temporal", "categorical", None, "daily_period"),
+        Feature("day_length", "seasonality", "numeric", "s", "day_length", positive=True),
+        Feature("day_of_year", "seasonality", "cyclic", "d", period=365.25),
+        Feature("session_midpoint", "time", "cyclic", "min", period=1440.0),
+        Feature("solar_elevation_midpoint", "time", "numeric", "deg", "solar_elevation_midpoint"),
+        Feature("daily_period", "time", "categorical", None, "daily_period"),
+        Feature(
+            "moon_illuminated_fraction", "astronomy", "numeric", "1", "moon_illuminated_fraction"
+        ),
+        Feature("snow_thickness", "hydrology", "numeric", "m", "snow_thickness"),
+        Feature("ice_thickness", "hydrology", "numeric", "m", "ice_thickness", positive=True),
+        Feature("secchi_depth", "hydrology", "numeric", "m", "secchi_depth", positive=True),
+        Feature(
+            "bottom_oxygen_saturation", "hydrology", "numeric", "1", "bottom_oxygen_saturation"
+        ),
+        Feature("latitude", "habitat", "numeric", "deg"),
         Feature(
             "pike_density",
-            "biological",
+            "population",
             "numeric",
             "1/m2",
             "pike_density",
@@ -97,23 +130,86 @@ FEATURES = {
         ),
         Feature(
             "gillnet_reference_npue",
-            "biological",
+            "population",
             "numeric",
             "1/net",
             "gillnet_reference_npue",
             positive=True,
         ),
-        Feature("prior_dates_captures", "biological", "numeric", "1", "prior_dates_captures"),
-        Feature("snow_thickness", "limnology", "numeric", "m", "snow_thickness"),
-        Feature("ice_thickness", "limnology", "numeric", "m", "ice_thickness", positive=True),
-        Feature("secchi_depth", "limnology", "numeric", "m", "secchi_depth", positive=True),
-        Feature(
-            "bottom_oxygen_saturation", "limnology", "numeric", "1", "bottom_oxygen_saturation"
-        ),
-        Feature("latitude", "spatial", "numeric", "deg"),
-        Feature("boat", "gear", "categorical", None, "boat"),
-        Feature("bait", "gear", "categorical", None, "bait"),
+        Feature("prior_dates_captures", "anthropogenic", "numeric", "1", "prior_dates_captures"),
+        Feature("boat", "method", "categorical", None, "boat"),
+        Feature("bait", "method", "categorical", None, "bait"),
     )
+}
+
+# Every parameter the customer listed, mapped to an engine feature or to the source it needs.
+# ``None`` means no source is connected yet; nothing is substituted for it.
+FACTOR_CATALOGUE = {
+    "meteorology": {
+        "pressure": "surface_pressure",
+        **{f"pressure_change_{h}h": f"pressure_change_{h}h" for h in _PRESSURE_WINDOWS},
+        "wind": "wind_speed",
+        "precipitation": "precipitation",
+        "cloud_cover": "cloud_cover",
+    },
+    "temperature": {
+        "water_temperature": "water_temperature",
+        "air_temperature": "air_temperature",
+        "temperature_dynamics": "air_temperature_change_24h",
+        "thermal_stratification": None,
+    },
+    "seasonality": {
+        "spawning": None,
+        "post_spawning": None,
+        "overwintering": None,
+        "day_length": "day_length",
+        "day_of_year": "day_of_year",
+    },
+    "time": {
+        "solar_elevation": "solar_elevation_midpoint",
+        "sunrise": None,
+        "sunset": None,
+        "time_of_day": "session_midpoint",
+        "daily_period": "daily_period",
+    },
+    "astronomy": {
+        "moon_phase": "moon_illuminated_fraction",
+        "illumination": None,
+        "moon_position": None,
+    },
+    "hydrology": {
+        "current": None,
+        "water_level": None,
+        "oxygen": "bottom_oxygen_saturation",
+        "transparency": "secchi_depth",
+        "salinity": None,
+        "ice_thickness": "ice_thickness",
+        "snow_on_ice": "snow_thickness",
+    },
+    "habitat": {
+        "depth": None,
+        "bottom_relief": None,
+        "vegetation": None,
+        "waterbody_type": None,
+        "latitude": "latitude",
+    },
+    "population": {
+        "density": "pike_density",
+        "survey_abundance": "gillnet_reference_npue",
+        "age_structure": None,
+        "forage_base": None,
+    },
+    "anthropogenic": {
+        "fishing_pressure": None,
+        "previous_captures": "prior_dates_captures",
+        "pollution": None,
+    },
+    "method": {
+        "tackle": "boat",
+        "bait": "bait",
+        "duration": "effort offset",
+        "angler_experience": "angler random effect",
+    },
 }
 
 
@@ -198,6 +294,7 @@ def build_frame(observations, feature_names, study_groups):
             "region": np.array([o.country for o, _, _ in rows]),
             "source": np.array([study_groups[o.source_id] for o, _, _ in rows]),
             "date": np.array([o.local_date or "" for o, _, _ in rows]),
+            "angler": np.array([o.clusters.get("angler", "") for o, _, _ in rows]),
             "year": np.array([(o.local_date or "")[:4] for o, _, _ in rows]),
         },
         order=np.array([o.local_date or "" for o, _, _ in rows]),
@@ -211,7 +308,7 @@ def describe_feature(name):
     f = FEATURES[name]
     return {
         "name": f.name,
-        "family": f.family,
+        "group": f.family,
         "kind": f.kind,
         "unit": f.unit,
         "period": f.period,

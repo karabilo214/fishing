@@ -14,12 +14,15 @@ from pathlib import Path
 import numpy as np
 
 from . import evaluation
+from .additive import RANDOM_EFFECTS, Component
 from .datasets import canonical, observations_from_dicts, read_store
 from .features import FEATURES, build_frame, describe_feature
 from .models import FAMILIES
 
 EXPERIMENT_FORMAT = "fishtactix.discovery-experiment/v1"
 RESULT_FORMAT = "fishtactix.discovery-result/v1"
+# A smooth needs enough distinct values to keep at least four in every training fold.
+MIN_SMOOTH_VALUES = 5
 LIBRARIES = ("numpy", "scipy", "statsmodels", "catboost", "pandas")
 
 
@@ -33,7 +36,7 @@ def validate_spec(spec):
     for family in spec["families"]:
         if family not in FAMILIES:
             raise ValueError(f"Unknown family: {family}")
-    for block in spec["species"]:
+    for block in spec.get("species", []):
         for name in block.get("factors", []) + block.get("adjustments", []):
             if name not in FEATURES:
                 raise ValueError(f"Unknown feature: {name}")
@@ -44,6 +47,13 @@ def validate_spec(spec):
                 raise ValueError("Interactions are defined for numeric features")
         if set(block.get("factors", [])) & set(block.get("adjustments", [])):
             raise ValueError("A factor cannot also be an adjustment")
+    for block in spec.get("full_models", []):
+        components = [Component.from_dict(c) for c in block["components"]]
+        if len({c.name for c in components}) != len(components):
+            raise ValueError("Component names must be unique")
+        for re in block.get("random_effects", []):
+            if re not in RANDOM_EFFECTS:
+                raise ValueError(f"Unknown random effect: {re}")
 
 
 def source_digest():
@@ -96,7 +106,7 @@ def run(spec, policy, store_path: Path, repo: Path, observations=None, manifest=
     study_groups = {k: v["study_group"] for k, v in manifest["datasets"].items()}
     rng = np.random.Generator(np.random.PCG64(policy["seed"]))
     species_results = []
-    for block in spec["species"]:
+    for block in spec.get("species", []):
         per_dataset = {}
         frames = {}
         for dataset in block["datasets"]:
@@ -161,14 +171,19 @@ def run(spec, policy, store_path: Path, repo: Path, observations=None, manifest=
                 "confirmed_candidates": sorted(f"{c}|{f}" for c, f in confirmed),
             }
         )
+    full_results = [
+        run_full(block, observations, study_groups, policy, rng)
+        for block in spec.get("full_models", [])
+    ]
     features_used = sorted(
         {
             n
-            for b in spec["species"]
+            for b in spec.get("species", [])
             for n in b.get("factors", [])
             + b.get("adjustments", [])
             + [p for pair in b.get("interactions", []) for p in pair]
         }
+        | {f for b in spec.get("full_models", []) for c in b["components"] for f in c["features"]}
     )
     inputs = {
         "experiment_sha256": sha256_text(canonical(spec)),
@@ -186,20 +201,28 @@ def run(spec, policy, store_path: Path, repo: Path, observations=None, manifest=
         "policy_version": policy["version"],
         "datasets": {
             k: manifest["datasets"][k]
-            for k in sorted({d for b in spec["species"] for d in b["datasets"]})
+            for k in sorted({d for b in spec.get("species", []) for d in b["datasets"]})
             if k in manifest["datasets"]
         },
         "features": [describe_feature(n) for n in features_used],
         "species": species_results,
-        "summary": summarize(species_results),
+        "full_models": full_results,
+        "summary": summarize(species_results, full_results),
     }
     body["result_sha256"] = sha256_text(canonical(body))
     body["generated_at"] = datetime.now(UTC).isoformat(timespec="seconds")
     return body
 
 
-def summarize(species_results):
+def summarize(species_results, full_results=()):
     counts = {}
+    for block in full_results:
+        for r in (
+            [block.get("model")] + block.get("components", []) + block.get("not_estimable", [])
+        ):
+            if r:
+                key = f"full_model:{r['status']}"
+                counts[key] = counts.get(key, 0) + 1
     for s in species_results:
         for items in s["datasets"].values():
             for r in items:
@@ -209,6 +232,87 @@ def summarize(species_results):
         "confirmed": sum(len(s["confirmed_candidates"]) for s in species_results),
         "active_rules": 0,
     }
+
+
+def run_full(block, observations, study_groups, policy, rng):
+    """Fit one full additive model; components without usable data are reported, not filled."""
+    components = [Component.from_dict(c) for c in block["components"]]
+    selected = [
+        o
+        for o in observations
+        if o.source_id in block["datasets"] and o.scientific_name == block["scientific_name"]
+    ]
+    usable, not_estimable = [], []
+    for c in components:
+        frame, excluded = build_frame(selected, list(c.features), study_groups)
+        if (
+            frame is not None
+            and len(frame) >= policy["min_observations"]
+            and c.kind in ("smooth", "tensor", "interaction")
+            and min(len(np.unique(frame.values[f])) for f in c.features) < MIN_SMOOTH_VALUES
+        ):
+            not_estimable.append(
+                {
+                    "candidate": c.name,
+                    "group": c.group,
+                    "features": list(c.features),
+                    "status": "insufficient_data",
+                    "reason": "too_few_distinct_values_for_smooth",
+                    "rows": len(frame),
+                    "suggestion": "declare the component as linear",
+                }
+            )
+            continue
+        if frame is None or len(frame) < policy["min_observations"]:
+            not_estimable.append(
+                {
+                    "candidate": c.name,
+                    "group": c.group,
+                    "features": list(c.features),
+                    "status": "insufficient_data",
+                    "reason": "feature_not_available_in_datasets"
+                    if frame is None
+                    else "too_few_rows",
+                    "rows": 0 if frame is None else len(frame),
+                    "excluded_rows": excluded,
+                }
+            )
+        else:
+            usable.append(c)
+    out = {
+        "id": block["id"],
+        "scientific_name": block["scientific_name"],
+        "datasets": block["datasets"],
+        "random_effects": block.get("random_effects", []),
+        "not_estimable": not_estimable,
+    }
+    if not usable:
+        out["model"] = {
+            "candidate": "full_model",
+            "status": "insufficient_data",
+            "reason": "no_estimable_components",
+        }
+        out["components"] = []
+        return out
+    features = sorted({f for c in usable for f in c.features})
+    frame, excluded = build_frame(selected, features, study_groups)
+    out["frame"] = {
+        "rows": 0 if frame is None else len(frame),
+        "excluded_rows": excluded,
+        "features": features,
+    }
+    if frame is None or len(frame) < policy["min_observations"]:
+        out["model"] = {
+            "candidate": "full_model",
+            "status": "insufficient_data",
+            "reason": "too_few_complete_rows",
+        }
+        out["components"] = []
+        return out
+    out.update(
+        evaluation.evaluate_full(frame, usable, block.get("random_effects", []), policy, rng)
+    )
+    return out
 
 
 def write_run(result, runs_dir: Path):

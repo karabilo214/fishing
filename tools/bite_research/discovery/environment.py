@@ -144,6 +144,8 @@ class WeatherProvider(Protocol):
 
     def daily(self, latitude: float, longitude: float, start: date, end: date) -> dict: ...
 
+    def hourly(self, latitude: float, longitude: float, start: date, end: date) -> dict: ...
+
 
 class HydrologyProvider(Protocol):
     provider_id: str
@@ -154,7 +156,8 @@ class HydrologyProvider(Protocol):
 class OpenMeteoArchive:
     """ERA5 reanalysis through the Open-Meteo historical API (CC BY 4.0), cached by request.
 
-    Daily aggregates are requested in UTC days. Values are converted to base units.
+    Daily aggregates are requested in UTC days, hourly values for tendencies at the session
+    midpoint. Values are converted to base units.
     """
 
     provider_id = "open-meteo-archive-era5"
@@ -171,43 +174,43 @@ class OpenMeteoArchive:
         self.cache = cache
         self.opener = opener
 
-    def _request_url(self, latitude, longitude, start, end):
+    HOURLY = ("surface_pressure", "temperature_2m")
+
+    def _request_url(self, latitude, longitude, start, end, resolution="daily"):
         query = urllib.parse.urlencode(
             {
                 "latitude": f"{latitude:.4f}",
                 "longitude": f"{longitude:.4f}",
                 "start_date": start.isoformat(),
                 "end_date": end.isoformat(),
-                "daily": ",".join(self.DAILY),
+                resolution: ",".join(self.DAILY if resolution == "daily" else self.HOURLY),
                 "timezone": "UTC",
                 "wind_speed_unit": "ms",
             }
         )
         return f"{self.URL}?{query}"
 
-    def daily(self, latitude, longitude, start, end):
-        url = self._request_url(latitude, longitude, start, end)
+    def _fetch(self, url):
         key = hashlib.sha256(url.encode()).hexdigest()
         path = self.cache / f"{key}.json"
         if path.exists():
-            envelope = json.loads(path.read_text(encoding="utf-8"))
-        else:
-            with self.opener(url, timeout=60) as response:  # noqa: S310 - fixed https host
-                body = response.read()
-            envelope = {
-                "url": url,
-                "sha256": hashlib.sha256(body).hexdigest(),
-                "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
-                "body": json.loads(body),
-            }
-            self.cache.mkdir(parents=True, exist_ok=True)
-            tmp = path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(envelope, sort_keys=True), encoding="utf-8")
-            tmp.replace(path)
-        return self._normalize(envelope)
+            return json.loads(path.read_text(encoding="utf-8"))
+        with self.opener(url, timeout=60) as response:  # noqa: S310 - fixed https host
+            body = response.read()
+        envelope = {
+            "url": url,
+            "sha256": hashlib.sha256(body).hexdigest(),
+            "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            "body": json.loads(body),
+        }
+        self.cache.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(envelope, sort_keys=True), encoding="utf-8")
+        tmp.replace(path)
+        return envelope
 
-    def _normalize(self, envelope):
-        daily = envelope["body"]["daily"]
+    def daily(self, latitude, longitude, start, end):
+        envelope = self._fetch(self._request_url(latitude, longitude, start, end))
         conversions = {
             "temperature_2m_mean": ("air_temperature", "K", lambda v: v + 273.15),
             "surface_pressure_mean": ("surface_pressure", "Pa", lambda v: v * 100),
@@ -215,40 +218,101 @@ class OpenMeteoArchive:
             "cloud_cover_mean": ("cloud_cover", "1", lambda v: v / 100),
             "precipitation_sum": ("precipitation", "m", lambda v: v / 1000),
         }
-        out = {}
-        for i, day in enumerate(daily["time"]):
-            values = {}
-            for source, (name, unit, convert) in conversions.items():
-                raw = daily.get(source, [None] * len(daily["time"]))[i]
-                if raw is not None:
-                    values[name] = (convert(raw), unit)
-            out[day] = values
-        return {"provenance": f"{self.provider_id}:{envelope['sha256']}", "days": out}
+        return {
+            "provenance": f"{self.provider_id}:{envelope['sha256']}",
+            "days": _series(envelope["body"]["daily"], conversions),
+        }
+
+    def hourly(self, latitude, longitude, start, end):
+        envelope = self._fetch(self._request_url(latitude, longitude, start, end, "hourly"))
+        conversions = {
+            "surface_pressure": ("surface_pressure", "Pa", lambda v: v * 100),
+            "temperature_2m": ("air_temperature", "K", lambda v: v + 273.15),
+        }
+        return {
+            "provenance": f"{self.provider_id}:{envelope['sha256']}",
+            "hours": _series(envelope["body"]["hourly"], conversions),
+        }
+
+
+def _series(block, conversions):
+    out = {}
+    for i, stamp in enumerate(block["time"]):
+        values = {}
+        for source, (name, unit, convert) in conversions.items():
+            raw = block.get(source, [None] * len(block["time"]))[i]
+            if raw is not None:
+                values[name] = (convert(raw), unit)
+        out[stamp] = values
+    return out
 
 
 def weather_covariates(o: Observation, provider: WeatherProvider):
-    """Same-day weather and 24 h pressure change; only with known location and date."""
+    """Same-day (UTC day) weather aggregates; only with known location and date."""
     if o.local_date is None:
         return {}, ["date_unknown"]
     if o.latitude is None:
         return {}, ["location_unknown"]
     day = date.fromisoformat(o.local_date)
-    series = provider.daily(o.latitude, o.longitude, day - timedelta(days=1), day)
+    series = provider.daily(o.latitude, o.longitude, day, day)
     today = series["days"].get(day.isoformat(), {})
-    before = series["days"].get((day - timedelta(days=1)).isoformat(), {})
     out = {
         name: Covariate(value, unit, "reconstructed", series["provenance"])
         for name, (value, unit) in today.items()
     }
-    if "surface_pressure" in today and "surface_pressure" in before:
-        out["pressure_change_24h"] = Covariate(
-            today["surface_pressure"][0] - before["surface_pressure"][0],
-            "Pa",
-            "reconstructed",
-            series["provenance"],
-        )
     missing = [] if out else ["provider_returned_no_values"]
     return out, missing
+
+
+PRESSURE_WINDOWS_H = (3, 6, 12, 24, 48)
+
+
+def session_midpoint_utc(o: Observation) -> datetime | None:
+    if o.local_date is None or o.local_start_minute is None or o.timezone is None:
+        return None
+    from zoneinfo import ZoneInfo
+
+    day = date.fromisoformat(o.local_date)
+    mid = (o.local_start_minute + o.local_end_minute) / 2
+    local = datetime(day.year, day.month, day.day, tzinfo=ZoneInfo(o.timezone)) + timedelta(
+        minutes=mid
+    )
+    return local.astimezone(UTC)
+
+
+def tendency_covariates(o: Observation, provider):
+    """Pressure tendencies over 3/6/12/24/48 h and 24 h air-temperature change at the
+    session midpoint. Requires coordinates, clock time and a time zone."""
+    if o.latitude is None:
+        return {}, ["location_unknown"]
+    moment = session_midpoint_utc(o)
+    if moment is None:
+        return {}, ["session_time_unknown"]
+    hour = (moment + timedelta(minutes=30)).replace(minute=0, second=0, microsecond=0)
+    series = provider.hourly(
+        o.latitude, o.longitude, (hour - timedelta(hours=48)).date(), hour.date()
+    )
+    hours = series["hours"]
+
+    def at(t, name):
+        value = hours.get(t.strftime("%Y-%m-%dT%H:%M"), {}).get(name)
+        return None if value is None else value[0]
+
+    out = {}
+    now_p = at(hour, "surface_pressure")
+    if now_p is not None:
+        for h in PRESSURE_WINDOWS_H:
+            before = at(hour - timedelta(hours=h), "surface_pressure")
+            if before is not None:
+                out[f"pressure_change_{h}h"] = Covariate(
+                    now_p - before, "Pa", "reconstructed", series["provenance"]
+                )
+    now_t, before_t = at(hour, "air_temperature"), at(hour - timedelta(hours=24), "air_temperature")
+    if now_t is not None and before_t is not None:
+        out["air_temperature_change_24h"] = Covariate(
+            now_t - before_t, "K", "reconstructed", series["provenance"]
+        )
+    return out, ([] if out else ["provider_returned_no_values"])
 
 
 def reconstruct(observations, weather: WeatherProvider | None = None, hydrology=None):
@@ -264,6 +328,9 @@ def reconstruct(observations, weather: WeatherProvider | None = None, hydrology=
             w, wm = weather_covariates(o, weather)
             extra.update(w)
             missing += [f"weather_{m}" for m in wm]
+            t, tm = tendency_covariates(o, weather)
+            extra.update(t)
+            missing += [f"tendency_{m}" for m in tm]
         else:
             missing.append("weather_provider_not_configured")
         if hydrology is None:
