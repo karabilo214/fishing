@@ -44,17 +44,25 @@ class WeatherController extends Notifier<WeatherStatus> {
 
   /// Asks for the permission (an explicit tap by the user).
   Future<void> allow() async {
-    var access = state.access;
-    if (access == LocationAccess.deniedForever) {
-      await _location.openSettings();
-      access = await _location.access();
-    } else {
-      access = await _location.request();
-    }
+    final access = switch (state.access) {
+      LocationAccess.deniedForever => await _settings(_location.openSettings),
+      LocationAccess.serviceDisabled => await _settings(
+        _location.openLocationSettings,
+      ),
+      _ => await _location.request(),
+    };
     state = WeatherStatus(access: access);
     if (access == LocationAccess.granted) {
       await refresh();
     }
+  }
+
+  /// On return to the app: the user may have changed the location settings.
+  Future<void> resume() => start();
+
+  Future<LocationAccess> _settings(Future<void> Function() open) async {
+    await open();
+    return await _location.access();
   }
 
   Future<void> refresh({bool force = false}) async {
@@ -64,7 +72,12 @@ class WeatherController extends Notifier<WeatherStatus> {
     state = WeatherStatus(access: state.access, refreshing: true);
     final point = await _location.current();
     if (point == null) {
-      state = WeatherStatus(access: state.access, positionUnavailable: true);
+      // The location switch may have been turned off meanwhile.
+      final access = await _location.access();
+      state = WeatherStatus(
+        access: access,
+        positionUnavailable: access == LocationAccess.granted,
+      );
       return;
     }
     try {

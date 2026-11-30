@@ -34,7 +34,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.initState();
     unawaited(Future.microtask(_controller.start));
     _lifecycle = AppLifecycleListener(
-      onResume: () => unawaited(_controller.refresh()),
+      onResume: () => unawaited(_controller.resume()),
     );
   }
 
@@ -136,7 +136,8 @@ class _LocationCard extends StatelessWidget {
             FilledButton.icon(
               icon: const Icon(Icons.my_location),
               label: Text(
-                access == LocationAccess.deniedForever
+                access == LocationAccess.deniedForever ||
+                        access == LocationAccess.serviceDisabled
                     ? l10n.weatherOpenSettings
                     : l10n.weatherAllowButton,
               ),

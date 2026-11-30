@@ -16,15 +16,26 @@ abstract interface class LocationService {
   /// Null when the position cannot be determined right now.
   Future<GridPoint?> current();
 
+  /// The app's permission settings.
   Future<void> openSettings();
+
+  /// The phone's location switch.
+  Future<void> openLocationSettings();
 }
 
 class GeolocatorLocationService implements LocationService {
   const new();
 
   @override
-  Future<LocationAccess> access() async =>
-      _map(await Geolocator.checkPermission());
+  Future<LocationAccess> access() async {
+    final permission = _map(await Geolocator.checkPermission());
+    // Without the location switch no permission helps; it comes first.
+    if (permission != LocationAccess.deniedForever &&
+        !await Geolocator.isLocationServiceEnabled()) {
+      return LocationAccess.serviceDisabled;
+    }
+    return permission;
+  }
 
   @override
   Future<LocationAccess> request() async {
@@ -59,6 +70,9 @@ class GeolocatorLocationService implements LocationService {
 
   @override
   Future<void> openSettings() => Geolocator.openAppSettings();
+
+  @override
+  Future<void> openLocationSettings() => Geolocator.openLocationSettings();
 
   static LocationAccess _map(LocationPermission permission) =>
       switch (permission) {

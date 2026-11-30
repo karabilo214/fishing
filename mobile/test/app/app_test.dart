@@ -204,6 +204,42 @@ void main() {
     expect(find.text('1.5\u00a0°C'), findsOneWidget);
   });
 
+  appTest('with location off the button opens the location settings', (
+    tester,
+  ) async {
+    // Found on a phone: the button did nothing while location was off.
+    location
+      ..state = LocationAccess.serviceDisabled
+      ..afterLocationSettings = LocationAccess.granted
+      ..point = const GridPoint(61, 24);
+    adapter
+      ..on(
+        'GET',
+        '/weather/forecast',
+        (_) => json(200, {'data': forecastData()}),
+      )
+      ..on(
+        'GET',
+        '/astronomy',
+        (o) => json(200, {
+          'data': astronomyData(o.queryParameters['date']! as String),
+        }),
+      );
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Start without an account'));
+    await tester.tap(find.text('Start without an account'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Turn on location on your phone.'), findsOneWidget);
+    await tester.tap(find.text('Open settings'));
+    await tester.pumpAndSettle();
+
+    expect(location.locationSettingsOpened, 1);
+    expect(location.requests, 0);
+    expect(find.text('Sleet'), findsOneWidget);
+  });
+
   appTest('without a position the user can retry by pulling down', (
     tester,
   ) async {
@@ -238,6 +274,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Sleet'), findsOneWidget);
+
+    // Found on a phone: location turned off later read "try outdoors".
+    location
+      ..point = null
+      ..state = LocationAccess.serviceDisabled;
+    await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+    expect(find.text('Turn on location on your phone.'), findsOneWidget);
+    expect(
+      find.text('Could not determine your location. Try again outdoors.'),
+      findsNothing,
+    );
+    expect(find.text('Sleet'), findsOneWidget, reason: 'saved copy stays');
   });
 
   appTest('signing in with guest data asks whether to move it', (tester) async {

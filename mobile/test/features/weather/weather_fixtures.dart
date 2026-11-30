@@ -54,6 +54,10 @@ class FakeLocation implements LocationService {
   LocationAccess? afterRequest;
   GridPoint? point;
   int requests = 0;
+  int locationSettingsOpened = 0;
+
+  /// What the user does in the system location settings.
+  LocationAccess? afterLocationSettings;
 
   @override
   Future<LocationAccess> access() async => state;
@@ -69,4 +73,10 @@ class FakeLocation implements LocationService {
 
   @override
   Future<void> openSettings() async {}
+
+  @override
+  Future<void> openLocationSettings() async {
+    locationSettingsOpened++;
+    state = afterLocationSettings ?? state;
+  }
 }
