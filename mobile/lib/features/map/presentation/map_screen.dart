@@ -9,6 +9,7 @@ import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/offline_area.dart';
 import 'package:fishtactix/features/map/presentation/offline_areas_sheet.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -120,6 +121,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     }
     await _show(saved == null ? const _Loading() : _Found(saved));
     if (saved != null && !saved.isStale(DateTime.now())) {
+      await _refreshWeather(saved, request);
       return;
     }
     _Selection next;
@@ -133,6 +135,24 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     }
     if (mounted && request == _request) {
       await _show(next);
+      if (next case _Found(:final facts, offline: false)) {
+        await _refreshWeather(facts, request);
+      }
+    }
+  }
+
+  /// Weather is secondary: without it the card still shows the rest.
+  Future<void> _refreshWeather(WaterbodyFacts facts, int request) async {
+    if (!facts.weatherIsStale(DateTime.now())) {
+      return;
+    }
+    try {
+      final updated = await _repo.refreshWeather(facts);
+      if (mounted && request == _request) {
+        setState(() => _selection = _Found(updated));
+      }
+    } on AppFailure {
+      // Keep the saved weather, if any, with its time.
     }
   }
 
@@ -255,14 +275,28 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 ),
                 Align(
                   alignment: Alignment.bottomCenter,
-                  child: SafeArea(child: _panel(context, format)),
+                  child: SafeArea(
+                    // The map stays visible above a long card.
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: MediaQuery.sizeOf(context).height * 0.5,
+                      ),
+                      child: SingleChildScrollView(
+                        child: _panel(context, format, point),
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
     );
   }
 
-  Widget _panel(BuildContext context, MeasurementFormatter format) {
+  Widget _panel(
+    BuildContext context,
+    MeasurementFormatter format,
+    GridPoint? userPoint,
+  ) {
     final l10n = AppLocalizations.of(context);
     return switch (_selection) {
       _Nothing() => _Hint(text: l10n.mapTapHint, icon: Icons.touch_app),
@@ -277,6 +311,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         depths: facts.depths,
         format: format,
         savedAt: offline ? facts.fetchedAt : null,
+        details: facts.details,
+        distanceM: switch ((facts.outline, userPoint)) {
+          (final outline?, final point?) => outline.distanceMeters(
+            point.latitude,
+            point.longitude,
+          ),
+          _ => null,
+        },
+        weather: facts.weather,
         onClose: () => unawaited(_clear()),
       ),
     };

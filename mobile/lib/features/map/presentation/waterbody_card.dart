@@ -1,5 +1,7 @@
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
+import 'package:fishtactix/features/weather/presentation/weather_labels.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +16,9 @@ class WaterbodyCard extends StatelessWidget {
     required this.format,
     required this.onClose,
     this.savedAt,
+    this.details,
+    this.distanceM,
+    this.weather,
     super.key,
   });
 
@@ -22,8 +27,19 @@ class WaterbodyCard extends StatelessWidget {
   final MeasurementFormatter format;
   final VoidCallback onClose;
 
+  /// Closer than the precision of an approximate position.
+  static const nearM = 1000.0;
+
   /// Set when the facts are a saved copy shown without a network.
   final DateTime? savedAt;
+
+  final WaterbodyDetails? details;
+
+  /// From the user's approximate position; null without one.
+  final double? distanceM;
+
+  /// Current weather over the waterbody.
+  final ForecastFacts? weather;
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +93,35 @@ class WaterbodyCard extends StatelessWidget {
                   ],
                 ),
               ),
+            if (details case final WaterbodyDetails d)
+              Text(
+                '${_kindLabel(d.kind, l10n)} · ${format.area(d.areaM2)}',
+                style: theme.textTheme.bodyMedium,
+              ),
+            if (distanceM case final double m)
+              Text(
+                // The position is only approximate (~1 km).
+                m < nearM
+                    ? l10n.waterbodyNearYou
+                    : l10n.waterbodyDistanceFromYou(
+                        format.distance(m, fractionDigits: m >= 10000 ? 0 : 1),
+                      ),
+                style: theme.textTheme.bodyMedium,
+              ),
+            if (weather case ForecastFacts(
+              :final WeatherNow current,
+              :final attribution,
+              :final updatedAt,
+            )) ...[
+              const SizedBox(height: 8),
+              _WeatherLine(
+                now: current,
+                attribution: attribution,
+                updatedAt: updatedAt,
+                format: format,
+              ),
+            ],
+            const SizedBox(height: 4),
             Chip(
               avatar: Icon(_modeIcon(depths.mode), size: 18),
               label: Text(_modeLabel(depths.mode, l10n)),
@@ -137,9 +182,65 @@ class WaterbodyCard extends StatelessWidget {
         DepthMode.none => l10n.depthModeNone,
       };
 
+  static String _kindLabel(WaterbodyKind kind, AppLocalizations l10n) =>
+      switch (kind) {
+        WaterbodyKind.lake => l10n.waterbodyKindLake,
+        WaterbodyKind.reservoir => l10n.waterbodyKindReservoir,
+        WaterbodyKind.regulatedLake => l10n.waterbodyKindRegulatedLake,
+      };
+
   static IconData _modeIcon(DepthMode mode) => switch (mode) {
     DepthMode.measured => Icons.layers,
     DepthMode.general => Icons.straighten,
     DepthMode.none => Icons.layers_clear,
   };
+}
+
+class _WeatherLine extends StatelessWidget {
+  const new({
+    required this.now,
+    required this.attribution,
+    required this.updatedAt,
+    required this.format,
+  });
+
+  final WeatherNow now;
+  final String attribution;
+  final DateTime updatedAt;
+  final MeasurementFormatter format;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final sky = skyOf(now.symbol);
+    final time = DateFormat.Hm(Localizations.localeOf(context).toLanguageTag())
+        .format(updatedAt.toLocal());
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.thermostat, size: 20),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.waterbodyWeatherLine(
+                  format.temperature(now.airTemperatureK),
+                  format.speed(now.windSpeed),
+                ),
+                style: theme.textTheme.bodyLarge,
+              ),
+              if (sky != null) Text(sky.label(l10n)),
+              Text(
+                '$attribution · ${l10n.weatherUpdated(time)}',
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }

@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/network/fake_adapter.dart';
+import '../weather/weather_fixtures.dart';
 
 Map<String, Object?> depthsJson({
   String mode = 'A',
@@ -90,7 +91,14 @@ void main() {
         'GET',
         '/waterbodies/$id',
         (_) => json(200, {
-          'data': {'id': id, 'name': name, 'geometry': outline(27, 62)},
+          'data': {
+            'id': id,
+            'name': name,
+            'kind': 'reservoir',
+            'area_m2': 1234567.0,
+            'centroid': {'latitude': 62.0051, 'longitude': 27.0049},
+            'geometry': outline(27, 62),
+          },
         }),
       )
       ..on(
@@ -182,10 +190,50 @@ void main() {
       expect(saved.depths.deepestMaxM, 40);
       expect(saved.fetchedAt, DateTime.utc(2026, 11, 30, 12));
       expect(saved.isStale(now), isFalse);
+      // A copy without card details (saved by an older version) is stale.
+      expect(
+        WaterbodyFacts(
+          summary: saved.summary,
+          depths: saved.depths,
+          fetchedAt: now,
+        ).isStale(now),
+        isTrue,
+      );
       expect(saved.isStale(now.add(const Duration(days: 4))), isTrue);
 
       // Next to the lake, inside its bounding box corner but not on water.
       expect(await repo.savedAt(62.02, 27.005), isNull);
+    });
+
+    test('keeps the card details and reuses the weather for 30 min', () async {
+      serveLake('w1');
+      adapter.on(
+        'GET',
+        '/weather/forecast',
+        (_) => json(200, {'data': forecastData()}),
+      );
+      var facts = (await repo.fetchAt(62.005, 27.005))!;
+      expect(facts.details!.kind, WaterbodyKind.reservoir);
+      expect(facts.details!.areaM2, 1234567);
+
+      facts = await repo.refreshWeather(facts);
+      final weatherRequest = adapter.requests.last;
+      expect(weatherRequest.path, '/weather/forecast');
+      expect(weatherRequest.queryParameters, {'lat': 62.01, 'lon': 27.0});
+      expect(facts.weather!.current, isNotNull);
+
+      now = now.add(const Duration(minutes: 20));
+      final count = adapter.requests.length;
+      await repo.refreshWeather(facts);
+      expect(adapter.requests.length, count, reason: 'still fresh');
+
+      // Offline later: the saved copy has details and weather.
+      adapter.routes.clear();
+      final saved = (await repo.savedAt(62.005, 27.005))!;
+      expect(saved.details!.kind, WaterbodyKind.reservoir);
+      expect(saved.weather!.current, isNotNull);
+      expect(saved.weatherFetchedAt, DateTime.utc(2026, 11, 30, 12));
+      expect(saved.outline!.distanceMeters(62.03, 27.005), closeTo(2224, 20));
     });
 
     test('keeps only the most recently viewed waterbodies', () async {
@@ -231,6 +279,8 @@ void main() {
       WidgetTester tester,
       WaterbodyDepths depths, {
       DateTime? savedAt,
+      WaterbodyDetails? details,
+      double? distanceM,
     }) async {
       final l10n = await AppLocalizations.delegate.load(const Locale('en'));
       await tester.pumpWidget(
@@ -249,6 +299,8 @@ void main() {
                 l10n: l10n,
               ),
               savedAt: savedAt,
+              details: details,
+              distanceM: distanceM,
               onClose: () {},
             ),
           ),
@@ -280,6 +332,31 @@ void main() {
       );
       expect(find.text('No connection. Saved on Nov 27, 2026'), findsOneWidget);
       expect(find.text('35 m – 40 m'), findsOneWidget);
+    });
+
+    testWidgets('shows the kind, area and distance from the user', (
+      tester,
+    ) async {
+      await show(
+        tester,
+        WaterbodyDepths.fromJson(depthsJson()),
+        details: const WaterbodyDetails(
+          kind: WaterbodyKind.reservoir,
+          areaM2: 12340000,
+          centroidLatitude: 62,
+          centroidLongitude: 27,
+        ),
+        distanceM: 23456,
+      );
+      expect(find.text('Reservoir · 12.3\u00a0km²'), findsOneWidget);
+      expect(find.text('≈ 23\u00a0km from you'), findsOneWidget);
+    });
+
+    testWidgets('within the position precision it says near you', (
+      tester,
+    ) async {
+      await show(tester, WaterbodyDepths.fromJson(depthsJson()), distanceM: 0);
+      expect(find.text('Near you'), findsOneWidget);
     });
 
     testWidgets('modes B and C never show a depth map range', (tester) async {

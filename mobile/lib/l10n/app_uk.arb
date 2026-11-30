@@ -190,5 +190,13 @@
   "offlineSizeMb": "{size} МБ",
   "offlineLimits": "До {tiles} плиток і {size} за одне завантаження (умови постачальника карти)",
   "offlineDelete": "Видалити область",
-  "offlineNoAreas": "Збережених областей поки немає"
+  "offlineNoAreas": "Збережених областей поки немає",
+  "unitKm2": "км²",
+  "unitMi2": "кв. миль",
+  "waterbodyKindLake": "Озеро",
+  "waterbodyKindReservoir": "Водосховище",
+  "waterbodyKindRegulatedLake": "Регульоване озеро",
+  "waterbodyDistanceFromYou": "≈ {distance} від вас",
+  "waterbodyWeatherLine": "{temperature} · вітер {wind}",
+  "waterbodyNearYou": "Поруч з вами"
 }

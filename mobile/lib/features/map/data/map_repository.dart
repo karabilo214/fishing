@@ -5,6 +5,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/outline.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Base map choice and waterbody facts for the map screen.
@@ -119,24 +120,74 @@ class MapRepository {
       _api.get('/waterbodies/${summary.id}'),
       _api.get('/waterbodies/${summary.id}/depths'),
     ).wait;
+    final cardData = Map.of(card['data']! as Map<String, Object?>);
+    final geometry = cardData.remove('geometry');
+    final outline = geometry is Map<String, Object?>
+        ? Outline.fromGeoJson(geometry)
+        : null;
+    final saved = await _row(summary.id);
     final facts = WaterbodyFacts(
       summary: summary,
       depths: WaterbodyDepths.fromJson(
         depthsData['data']! as Map<String, Object?>,
       ),
       fetchedAt: _clock(),
+      details: WaterbodyDetails.fromJson(cardData),
+      outline: outline,
+      // Weather has its own age; a refresh of the rest keeps it.
+      weather: saved == null ? null : _weather(saved),
+      weatherFetchedAt: saved?.weatherFetchedAt,
     );
-    final geometry = (card['data']! as Map<String, Object?>)['geometry'];
     if (geometry is Map<String, Object?>) {
-      await _save(facts, geometry, depthsData['data']);
+      await _save(facts, geometry, depthsData['data'], cardData);
     }
     return facts;
   }
+
+  /// Current weather over the waterbody, reused for
+  /// [WaterbodyFacts.weatherRefreshAfter]. The point inside the waterbody is
+  /// rounded to the same 0.01° grid as the home screen.
+  Future<WaterbodyFacts> refreshWeather(WaterbodyFacts facts) async {
+    final details = facts.details;
+    final now = _clock();
+    if (details == null || !facts.weatherIsStale(now)) {
+      return facts;
+    }
+    final point = GridPoint.rounded(
+      details.centroidLatitude,
+      details.centroidLongitude,
+    );
+    final response = await _api.get(
+      '/weather/forecast',
+      query: {'lat': point.latitude, 'lon': point.longitude},
+    );
+    final data = response['data']! as Map<String, Object?>;
+    await (_db.update(
+      _db.waterbodyCards,
+    )..where((c) => c.id.equals(facts.summary.id))).write(
+      WaterbodyCardsCompanion(
+        weather: Value(jsonEncode(data)),
+        weatherFetchedAt: Value(now),
+      ),
+    );
+    return facts.withWeather(ForecastFacts.fromJson(data), now);
+  }
+
+  Future<WaterbodyCardRow?> _row(String id) => (_db.select(
+    _db.waterbodyCards,
+  )..where((c) => c.id.equals(id))).getSingleOrNull();
+
+  static ForecastFacts? _weather(WaterbodyCardRow row) => row.weather == null
+      ? null
+      : ForecastFacts.fromJson(
+          jsonDecode(row.weather!) as Map<String, Object?>,
+        );
 
   Future<void> _save(
     WaterbodyFacts facts,
     Map<String, Object?> geometry,
     Object? depths,
+    Map<String, Object?> details,
   ) async {
     final bounds = Outline.fromGeoJson(geometry).bounds;
     final t = _db.waterbodyCards;
@@ -153,6 +204,8 @@ class MapRepository {
               maxLatitude: bounds.maxLatitude,
               maxLongitude: bounds.maxLongitude,
               depths: jsonEncode(depths),
+              details: Value(jsonEncode(details)),
+              // Weather columns are left out: an update keeps them.
               fetchedAt: facts.fetchedAt,
               viewedAt: facts.fetchedAt,
             ),
@@ -171,6 +224,16 @@ class MapRepository {
       jsonDecode(row.depths) as Map<String, Object?>,
     ),
     fetchedAt: row.fetchedAt,
+    details: row.details == null
+        ? null
+        : WaterbodyDetails.fromJson(
+            jsonDecode(row.details!) as Map<String, Object?>,
+          ),
+    outline: Outline.fromGeoJson(
+      jsonDecode(row.outline) as Map<String, Object?>,
+    ),
+    weather: _weather(row),
+    weatherFetchedAt: row.weatherFetchedAt,
   );
 
   /// A tap within this distance of the shore still selects the waterbody.

@@ -2495,6 +2495,40 @@ class $WaterbodyCardsTable extends WaterbodyCards
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _detailsMeta = const VerificationMeta(
+    'details',
+  );
+  @override
+  late final GeneratedColumn<String> details = GeneratedColumn<String>(
+    'details',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _weatherMeta = const VerificationMeta(
+    'weather',
+  );
+  @override
+  late final GeneratedColumn<String> weather = GeneratedColumn<String>(
+    'weather',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _weatherFetchedAtMeta = const VerificationMeta(
+    'weatherFetchedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> weatherFetchedAt =
+      GeneratedColumn<DateTime>(
+        'weather_fetched_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
     'fetchedAt',
   );
@@ -2527,6 +2561,9 @@ class $WaterbodyCardsTable extends WaterbodyCards
     maxLatitude,
     maxLongitude,
     depths,
+    details,
+    weather,
+    weatherFetchedAt,
     fetchedAt,
     viewedAt,
   ];
@@ -2613,6 +2650,27 @@ class $WaterbodyCardsTable extends WaterbodyCards
     } else if (isInserting) {
       context.missing(_depthsMeta);
     }
+    if (data.containsKey('details')) {
+      context.handle(
+        _detailsMeta,
+        details.isAcceptableOrUnknown(data['details']!, _detailsMeta),
+      );
+    }
+    if (data.containsKey('weather')) {
+      context.handle(
+        _weatherMeta,
+        weather.isAcceptableOrUnknown(data['weather']!, _weatherMeta),
+      );
+    }
+    if (data.containsKey('weather_fetched_at')) {
+      context.handle(
+        _weatherFetchedAtMeta,
+        weatherFetchedAt.isAcceptableOrUnknown(
+          data['weather_fetched_at']!,
+          _weatherFetchedAtMeta,
+        ),
+      );
+    }
     if (data.containsKey('fetched_at')) {
       context.handle(
         _fetchedAtMeta,
@@ -2670,6 +2728,18 @@ class $WaterbodyCardsTable extends WaterbodyCards
         DriftSqlType.string,
         data['${effectivePrefix}depths'],
       )!,
+      details: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}details'],
+      ),
+      weather: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}weather'],
+      ),
+      weatherFetchedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}weather_fetched_at'],
+      ),
       fetchedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}fetched_at'],
@@ -2703,6 +2773,13 @@ class WaterbodyCardRow extends DataClass
 
   /// `GET /waterbodies/{id}/depths` `data` object as JSON.
   final String depths;
+
+  /// `GET /waterbodies/{id}` `data` object without the outline (v4).
+  final String? details;
+
+  /// `GET /weather/forecast` `data` object for a point inside it (v4).
+  final String? weather;
+  final DateTime? weatherFetchedAt;
   final DateTime fetchedAt;
   final DateTime viewedAt;
   const WaterbodyCardRow({
@@ -2714,6 +2791,9 @@ class WaterbodyCardRow extends DataClass
     required this.maxLatitude,
     required this.maxLongitude,
     required this.depths,
+    this.details,
+    this.weather,
+    this.weatherFetchedAt,
     required this.fetchedAt,
     required this.viewedAt,
   });
@@ -2730,6 +2810,15 @@ class WaterbodyCardRow extends DataClass
     map['max_latitude'] = Variable<double>(maxLatitude);
     map['max_longitude'] = Variable<double>(maxLongitude);
     map['depths'] = Variable<String>(depths);
+    if (!nullToAbsent || details != null) {
+      map['details'] = Variable<String>(details);
+    }
+    if (!nullToAbsent || weather != null) {
+      map['weather'] = Variable<String>(weather);
+    }
+    if (!nullToAbsent || weatherFetchedAt != null) {
+      map['weather_fetched_at'] = Variable<DateTime>(weatherFetchedAt);
+    }
     map['fetched_at'] = Variable<DateTime>(fetchedAt);
     map['viewed_at'] = Variable<DateTime>(viewedAt);
     return map;
@@ -2745,6 +2834,15 @@ class WaterbodyCardRow extends DataClass
       maxLatitude: Value(maxLatitude),
       maxLongitude: Value(maxLongitude),
       depths: Value(depths),
+      details: details == null && nullToAbsent
+          ? const Value.absent()
+          : Value(details),
+      weather: weather == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weather),
+      weatherFetchedAt: weatherFetchedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weatherFetchedAt),
       fetchedAt: Value(fetchedAt),
       viewedAt: Value(viewedAt),
     );
@@ -2764,6 +2862,11 @@ class WaterbodyCardRow extends DataClass
       maxLatitude: serializer.fromJson<double>(json['maxLatitude']),
       maxLongitude: serializer.fromJson<double>(json['maxLongitude']),
       depths: serializer.fromJson<String>(json['depths']),
+      details: serializer.fromJson<String?>(json['details']),
+      weather: serializer.fromJson<String?>(json['weather']),
+      weatherFetchedAt: serializer.fromJson<DateTime?>(
+        json['weatherFetchedAt'],
+      ),
       fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
       viewedAt: serializer.fromJson<DateTime>(json['viewedAt']),
     );
@@ -2780,6 +2883,9 @@ class WaterbodyCardRow extends DataClass
       'maxLatitude': serializer.toJson<double>(maxLatitude),
       'maxLongitude': serializer.toJson<double>(maxLongitude),
       'depths': serializer.toJson<String>(depths),
+      'details': serializer.toJson<String?>(details),
+      'weather': serializer.toJson<String?>(weather),
+      'weatherFetchedAt': serializer.toJson<DateTime?>(weatherFetchedAt),
       'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
       'viewedAt': serializer.toJson<DateTime>(viewedAt),
     };
@@ -2794,6 +2900,9 @@ class WaterbodyCardRow extends DataClass
     double? maxLatitude,
     double? maxLongitude,
     String? depths,
+    Value<String?> details = const Value.absent(),
+    Value<String?> weather = const Value.absent(),
+    Value<DateTime?> weatherFetchedAt = const Value.absent(),
     DateTime? fetchedAt,
     DateTime? viewedAt,
   }) => WaterbodyCardRow(
@@ -2805,6 +2914,11 @@ class WaterbodyCardRow extends DataClass
     maxLatitude: maxLatitude ?? this.maxLatitude,
     maxLongitude: maxLongitude ?? this.maxLongitude,
     depths: depths ?? this.depths,
+    details: details.present ? details.value : this.details,
+    weather: weather.present ? weather.value : this.weather,
+    weatherFetchedAt: weatherFetchedAt.present
+        ? weatherFetchedAt.value
+        : this.weatherFetchedAt,
     fetchedAt: fetchedAt ?? this.fetchedAt,
     viewedAt: viewedAt ?? this.viewedAt,
   );
@@ -2826,6 +2940,11 @@ class WaterbodyCardRow extends DataClass
           ? data.maxLongitude.value
           : this.maxLongitude,
       depths: data.depths.present ? data.depths.value : this.depths,
+      details: data.details.present ? data.details.value : this.details,
+      weather: data.weather.present ? data.weather.value : this.weather,
+      weatherFetchedAt: data.weatherFetchedAt.present
+          ? data.weatherFetchedAt.value
+          : this.weatherFetchedAt,
       fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
       viewedAt: data.viewedAt.present ? data.viewedAt.value : this.viewedAt,
     );
@@ -2842,6 +2961,9 @@ class WaterbodyCardRow extends DataClass
           ..write('maxLatitude: $maxLatitude, ')
           ..write('maxLongitude: $maxLongitude, ')
           ..write('depths: $depths, ')
+          ..write('details: $details, ')
+          ..write('weather: $weather, ')
+          ..write('weatherFetchedAt: $weatherFetchedAt, ')
           ..write('fetchedAt: $fetchedAt, ')
           ..write('viewedAt: $viewedAt')
           ..write(')'))
@@ -2858,6 +2980,9 @@ class WaterbodyCardRow extends DataClass
     maxLatitude,
     maxLongitude,
     depths,
+    details,
+    weather,
+    weatherFetchedAt,
     fetchedAt,
     viewedAt,
   );
@@ -2873,6 +2998,9 @@ class WaterbodyCardRow extends DataClass
           other.maxLatitude == this.maxLatitude &&
           other.maxLongitude == this.maxLongitude &&
           other.depths == this.depths &&
+          other.details == this.details &&
+          other.weather == this.weather &&
+          other.weatherFetchedAt == this.weatherFetchedAt &&
           other.fetchedAt == this.fetchedAt &&
           other.viewedAt == this.viewedAt);
 }
@@ -2886,6 +3014,9 @@ class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
   final Value<double> maxLatitude;
   final Value<double> maxLongitude;
   final Value<String> depths;
+  final Value<String?> details;
+  final Value<String?> weather;
+  final Value<DateTime?> weatherFetchedAt;
   final Value<DateTime> fetchedAt;
   final Value<DateTime> viewedAt;
   final Value<int> rowid;
@@ -2898,6 +3029,9 @@ class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
     this.maxLatitude = const Value.absent(),
     this.maxLongitude = const Value.absent(),
     this.depths = const Value.absent(),
+    this.details = const Value.absent(),
+    this.weather = const Value.absent(),
+    this.weatherFetchedAt = const Value.absent(),
     this.fetchedAt = const Value.absent(),
     this.viewedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -2911,6 +3045,9 @@ class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
     required double maxLatitude,
     required double maxLongitude,
     required String depths,
+    this.details = const Value.absent(),
+    this.weather = const Value.absent(),
+    this.weatherFetchedAt = const Value.absent(),
     required DateTime fetchedAt,
     required DateTime viewedAt,
     this.rowid = const Value.absent(),
@@ -2932,6 +3069,9 @@ class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
     Expression<double>? maxLatitude,
     Expression<double>? maxLongitude,
     Expression<String>? depths,
+    Expression<String>? details,
+    Expression<String>? weather,
+    Expression<DateTime>? weatherFetchedAt,
     Expression<DateTime>? fetchedAt,
     Expression<DateTime>? viewedAt,
     Expression<int>? rowid,
@@ -2945,6 +3085,9 @@ class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
       if (maxLatitude != null) 'max_latitude': maxLatitude,
       if (maxLongitude != null) 'max_longitude': maxLongitude,
       if (depths != null) 'depths': depths,
+      if (details != null) 'details': details,
+      if (weather != null) 'weather': weather,
+      if (weatherFetchedAt != null) 'weather_fetched_at': weatherFetchedAt,
       if (fetchedAt != null) 'fetched_at': fetchedAt,
       if (viewedAt != null) 'viewed_at': viewedAt,
       if (rowid != null) 'rowid': rowid,
@@ -2960,6 +3103,9 @@ class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
     Value<double>? maxLatitude,
     Value<double>? maxLongitude,
     Value<String>? depths,
+    Value<String?>? details,
+    Value<String?>? weather,
+    Value<DateTime?>? weatherFetchedAt,
     Value<DateTime>? fetchedAt,
     Value<DateTime>? viewedAt,
     Value<int>? rowid,
@@ -2973,6 +3119,9 @@ class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
       maxLatitude: maxLatitude ?? this.maxLatitude,
       maxLongitude: maxLongitude ?? this.maxLongitude,
       depths: depths ?? this.depths,
+      details: details ?? this.details,
+      weather: weather ?? this.weather,
+      weatherFetchedAt: weatherFetchedAt ?? this.weatherFetchedAt,
       fetchedAt: fetchedAt ?? this.fetchedAt,
       viewedAt: viewedAt ?? this.viewedAt,
       rowid: rowid ?? this.rowid,
@@ -3006,6 +3155,15 @@ class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
     if (depths.present) {
       map['depths'] = Variable<String>(depths.value);
     }
+    if (details.present) {
+      map['details'] = Variable<String>(details.value);
+    }
+    if (weather.present) {
+      map['weather'] = Variable<String>(weather.value);
+    }
+    if (weatherFetchedAt.present) {
+      map['weather_fetched_at'] = Variable<DateTime>(weatherFetchedAt.value);
+    }
     if (fetchedAt.present) {
       map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
     }
@@ -3029,6 +3187,9 @@ class WaterbodyCardsCompanion extends UpdateCompanion<WaterbodyCardRow> {
           ..write('maxLatitude: $maxLatitude, ')
           ..write('maxLongitude: $maxLongitude, ')
           ..write('depths: $depths, ')
+          ..write('details: $details, ')
+          ..write('weather: $weather, ')
+          ..write('weatherFetchedAt: $weatherFetchedAt, ')
           ..write('fetchedAt: $fetchedAt, ')
           ..write('viewedAt: $viewedAt, ')
           ..write('rowid: $rowid')
@@ -4324,6 +4485,9 @@ typedef $$WaterbodyCardsTableCreateCompanionBuilder =
       required double maxLatitude,
       required double maxLongitude,
       required String depths,
+      Value<String?> details,
+      Value<String?> weather,
+      Value<DateTime?> weatherFetchedAt,
       required DateTime fetchedAt,
       required DateTime viewedAt,
       Value<int> rowid,
@@ -4338,6 +4502,9 @@ typedef $$WaterbodyCardsTableUpdateCompanionBuilder =
       Value<double> maxLatitude,
       Value<double> maxLongitude,
       Value<String> depths,
+      Value<String?> details,
+      Value<String?> weather,
+      Value<DateTime?> weatherFetchedAt,
       Value<DateTime> fetchedAt,
       Value<DateTime> viewedAt,
       Value<int> rowid,
@@ -4389,6 +4556,21 @@ class $$WaterbodyCardsTableFilterComposer
 
   ColumnFilters<String> get depths => $composableBuilder(
     column: $table.depths,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get weather => $composableBuilder(
+    column: $table.weather,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get weatherFetchedAt => $composableBuilder(
+    column: $table.weatherFetchedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4452,6 +4634,21 @@ class $$WaterbodyCardsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get weather => $composableBuilder(
+    column: $table.weather,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get weatherFetchedAt => $composableBuilder(
+    column: $table.weatherFetchedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
     column: $table.fetchedAt,
     builder: (column) => ColumnOrderings(column),
@@ -4503,6 +4700,17 @@ class $$WaterbodyCardsTableAnnotationComposer
 
   GeneratedColumn<String> get depths =>
       $composableBuilder(column: $table.depths, builder: (column) => column);
+
+  GeneratedColumn<String> get details =>
+      $composableBuilder(column: $table.details, builder: (column) => column);
+
+  GeneratedColumn<String> get weather =>
+      $composableBuilder(column: $table.weather, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get weatherFetchedAt => $composableBuilder(
+    column: $table.weatherFetchedAt,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get fetchedAt =>
       $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
@@ -4556,6 +4764,9 @@ class $$WaterbodyCardsTableTableManager
                 Value<double> maxLatitude = const Value.absent(),
                 Value<double> maxLongitude = const Value.absent(),
                 Value<String> depths = const Value.absent(),
+                Value<String?> details = const Value.absent(),
+                Value<String?> weather = const Value.absent(),
+                Value<DateTime?> weatherFetchedAt = const Value.absent(),
                 Value<DateTime> fetchedAt = const Value.absent(),
                 Value<DateTime> viewedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -4568,6 +4779,9 @@ class $$WaterbodyCardsTableTableManager
                 maxLatitude: maxLatitude,
                 maxLongitude: maxLongitude,
                 depths: depths,
+                details: details,
+                weather: weather,
+                weatherFetchedAt: weatherFetchedAt,
                 fetchedAt: fetchedAt,
                 viewedAt: viewedAt,
                 rowid: rowid,
@@ -4582,6 +4796,9 @@ class $$WaterbodyCardsTableTableManager
                 required double maxLatitude,
                 required double maxLongitude,
                 required String depths,
+                Value<String?> details = const Value.absent(),
+                Value<String?> weather = const Value.absent(),
+                Value<DateTime?> weatherFetchedAt = const Value.absent(),
                 required DateTime fetchedAt,
                 required DateTime viewedAt,
                 Value<int> rowid = const Value.absent(),
@@ -4594,6 +4811,9 @@ class $$WaterbodyCardsTableTableManager
                 maxLatitude: maxLatitude,
                 maxLongitude: maxLongitude,
                 depths: depths,
+                details: details,
+                weather: weather,
+                weatherFetchedAt: weatherFetchedAt,
                 fetchedAt: fetchedAt,
                 viewedAt: viewedAt,
                 rowid: rowid,

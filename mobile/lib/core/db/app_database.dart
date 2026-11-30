@@ -33,7 +33,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -41,6 +41,12 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: stepByStep(
       from1To2: (m, schema) => m.createTable(schema.weatherSnapshots),
       from2To3: (m, schema) => m.createTable(schema.waterbodyCards),
+      from3To4: (m, schema) async {
+        final t = schema.waterbodyCards;
+        await m.addColumn(t, t.details);
+        await m.addColumn(t, t.weather);
+        await m.addColumn(t, t.weatherFetchedAt);
+      },
     ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

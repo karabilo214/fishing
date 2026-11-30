@@ -71,6 +71,35 @@ class Outline {
     return false;
   }
 
+  /// Metres from the point to the nearest shore vertex; 0 on the water.
+  /// Vertices of a simplified shore lie within tens of metres of each other,
+  /// far below the ~1 km precision of an approximate position.
+  double distanceMeters(double latitude, double longitude) {
+    if (contains(latitude, longitude)) {
+      return 0;
+    }
+    var best = double.infinity;
+    for (final polygon in _polygons) {
+      for (final (lon, lat) in polygon.first) {
+        best = math.min(best, _haversine(latitude, longitude, lat, lon));
+      }
+    }
+    return best;
+  }
+
+  static double _haversine(double lat1, double lon1, double lat2, double lon2) {
+    const r = 6371008.8;
+    const rad = math.pi / 180;
+    final dLat = (lat2 - lat1) * rad;
+    final dLon = (lon2 - lon1) * rad;
+    final a =
+        math.pow(math.sin(dLat / 2), 2) +
+        math.cos(lat1 * rad) *
+            math.cos(lat2 * rad) *
+            math.pow(math.sin(dLon / 2), 2);
+    return 2 * r * math.asin(math.sqrt(a));
+  }
+
   /// Ray casting; a waterbody is small enough for planar geometry.
   static bool _inRing(List<(double, double)> ring, double lat, double lon) {
     var inside = false;

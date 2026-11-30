@@ -1,5 +1,5 @@
 // dart format width=80
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNull;
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,6 +9,7 @@ import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
+import 'generated/schema_v4.dart' as v4;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -112,6 +113,39 @@ void main() {
         expect(saved.kind, 'forecast');
         expect(saved.latitude, 61.5);
         expect(await newDb.select(newDb.waterbodyCards).get(), isEmpty);
+      },
+    );
+  });
+
+  test('migration from v3 to v4 keeps the saved waterbodies', () async {
+    const cards = [
+      v3.WaterbodyCardsData(
+        id: 'w1',
+        name: 'Kyyvesi',
+        outline: '{}',
+        minLatitude: 61,
+        minLongitude: 27,
+        maxLatitude: 62,
+        maxLongitude: 28,
+        depths: '{}',
+        fetchedAt: '2026-11-30T10:00:00.000Z',
+        viewedAt: '2026-11-30T10:00:00.000Z',
+      ),
+    ];
+
+    await verifier.testWithDataIntegrity(
+      oldVersion: 3,
+      newVersion: 4,
+      createOld: v3.DatabaseAtV3.new,
+      createNew: v4.DatabaseAtV4.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) =>
+          batch.insertAll(oldDb.waterbodyCards, cards),
+      validateItems: (newDb) async {
+        final card = (await newDb.select(newDb.waterbodyCards).get()).single;
+        expect(card.name, 'Kyyvesi');
+        expect(card.details, isNull);
+        expect(card.weather, isNull);
       },
     );
   });

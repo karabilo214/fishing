@@ -38,6 +38,16 @@ void main() {
     expect(lake.bounds.maxLongitude, closeTo(25.01, 1e-9));
   });
 
+  test('distance is zero on the water and to the nearest shore outside', () {
+    final lake = Outline.fromGeoJson({
+      'type': 'Polygon',
+      'coordinates': [square(24, 61, 0.1)],
+    });
+    expect(lake.distanceMeters(61.05, 24.05), 0);
+    // 0.1° of latitude north of the shore is about 11.1 km.
+    expect(lake.distanceMeters(61.2, 24), closeTo(11120, 30));
+  });
+
   test('rejects geometry that is not a polygon', () {
     for (final geometry in <Map<String, Object?>>[
       {

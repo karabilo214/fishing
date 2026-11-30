@@ -18,6 +18,7 @@ void main() {
     final f = formatter();
     expect(f.length(12.34), '12.3\u00a0m');
     expect(f.distance(12340), '12.3\u00a0km');
+    expect(f.area(12340000), '12.3\u00a0km²');
     expect(f.weight(1.25), '1.3\u00a0kg');
     expect(f.weight(0.125), '125\u00a0g');
     expect(f.temperature(273.15), '0\u00a0°C');
@@ -38,6 +39,7 @@ void main() {
     );
     expect(f.length(0.3048), '1\u00a0ft');
     expect(f.distance(1609.344), '1\u00a0mi');
+    expect(f.area(1609.344 * 1609.344), '1\u00a0sq mi');
     expect(f.weight(0.45359237), '1\u00a0lb');
     expect(f.weight(0.028349523125), '1\u00a0oz');
     expect(f.temperature(273.15), '32\u00a0°F');

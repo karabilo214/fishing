@@ -33,6 +33,14 @@ class MeasurementFormatter {
         _ => throw ArgumentError.value(units.distance, 'distance'),
       }, fractionDigits);
 
+  /// Areas follow the distance unit: km² or square miles.
+  String area(double? squareMeters, {int fractionDigits = 1}) =>
+      _format(squareMeters, switch (units.distance) {
+        'km' => (1e-6, l10n.unitKm2),
+        'mi' => (1 / (_metersPerMile * _metersPerMile), l10n.unitMi2),
+        _ => throw ArgumentError.value(units.distance, 'distance'),
+      }, fractionDigits);
+
   String weight(double? kilograms, {int fractionDigits = 1}) {
     final small =
         kilograms != null &&

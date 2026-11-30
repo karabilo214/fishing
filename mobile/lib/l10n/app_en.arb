@@ -290,5 +290,30 @@
     }
   },
   "offlineDelete": "Delete area",
-  "offlineNoAreas": "No saved areas yet"
+  "offlineNoAreas": "No saved areas yet",
+  "unitKm2": "km²",
+  "unitMi2": "sq mi",
+  "waterbodyKindLake": "Lake",
+  "waterbodyKindReservoir": "Reservoir",
+  "waterbodyKindRegulatedLake": "Regulated lake",
+  "waterbodyDistanceFromYou": "≈ {distance} from you",
+  "@waterbodyDistanceFromYou": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "waterbodyWeatherLine": "{temperature} · wind {wind}",
+  "@waterbodyWeatherLine": {
+    "placeholders": {
+      "temperature": {
+        "type": "String"
+      },
+      "wind": {
+        "type": "String"
+      }
+    }
+  },
+  "waterbodyNearYou": "Near you"
 }

@@ -104,6 +104,13 @@ class WaterbodyCards extends Table {
 
   /// `GET /waterbodies/{id}/depths` `data` object as JSON.
   TextColumn get depths => text()();
+
+  /// `GET /waterbodies/{id}` `data` object without the outline (v4).
+  TextColumn get details => text().nullable()();
+
+  /// `GET /weather/forecast` `data` object for a point inside it (v4).
+  TextColumn get weather => text().nullable()();
+  DateTimeColumn get weatherFetchedAt => dateTime().nullable()();
   DateTimeColumn get fetchedAt => dateTime()();
   DateTimeColumn get viewedAt => dateTime()();
 

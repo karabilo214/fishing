@@ -79,7 +79,7 @@ Riverpod 3 отвечает и за состояние, и за внедрени
 
 - `core/db/app_database.dart` — единственный источник данных для интерфейса. Таблицы описаны в `core/db/tables.dart`.
 - После изменения таблиц: `make mobile-gen`, затем увеличить `schemaVersion`, добавить шаг миграции и выполнить `dart run drift_dev make-migrations`. Схема сохранится в `drift_schemas/`, тесты миграций — в `test/drift/` (AC-015).
-- Кеши фактов из API: `weather_snapshots` (погода и астрономия, v2), `waterbody_cards` (открытые водоёмы, v3; `docs/OFFLINE_SYNC.md`).
+- Кеши фактов из API: `weather_snapshots` (погода и астрономия, v2), `waterbody_cards` (открытые водоёмы, v3, карточка и погода — v4; `docs/OFFLINE_SYNC.md`).
 - Синхронизация: `core/sync/` — очередь `SyncQueue`, движок `SyncEngine`. Фичи подключают свои сущности через `SyncEntityHandler`. Правка пишется в локальную БД и сразу ставится в очередь, интерфейс не ждёт сети. Подробности — в `docs/OFFLINE_SYNC.md`.
 
 ## Тема, доступность, локализация

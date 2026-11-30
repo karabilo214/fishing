@@ -190,5 +190,13 @@
   "offlineSizeMb": "{size} MB",
   "offlineLimits": "Bis zu {tiles} Kacheln und {size} pro Download (Bedingungen des Kartenanbieters)",
   "offlineDelete": "Bereich löschen",
-  "offlineNoAreas": "Noch keine gespeicherten Bereiche"
+  "offlineNoAreas": "Noch keine gespeicherten Bereiche",
+  "unitKm2": "km²",
+  "unitMi2": "mi²",
+  "waterbodyKindLake": "See",
+  "waterbodyKindReservoir": "Stausee",
+  "waterbodyKindRegulatedLake": "Regulierter See",
+  "waterbodyDistanceFromYou": "≈ {distance} von Ihnen",
+  "waterbodyWeatherLine": "{temperature} · Wind {wind}",
+  "waterbodyNearYou": "In Ihrer Nähe"
 }

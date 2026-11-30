@@ -1,6 +1,9 @@
 /// Map data from the API: base map styles and a waterbody's depths.
 library;
 
+import 'package:fishtactix/features/map/domain/outline.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
+
 /// A MapLibre style with its required attribution and offline limits.
 class Basemap {
   const new({
@@ -145,21 +148,88 @@ class WaterbodyDepths {
       (zones['features'] as List<Object?>? ?? const []).isNotEmpty;
 }
 
+/// Source categories of HydroLAKES (`kind`).
+enum WaterbodyKind { lake, reservoir, regulatedLake }
+
+/// `GET /waterbodies/{id}` without its outline.
+class WaterbodyDetails {
+  const new({
+    required this.kind,
+    required this.areaM2,
+    required this.centroidLatitude,
+    required this.centroidLongitude,
+  });
+
+  factory fromJson(Map<String, Object?> json) {
+    final centroid = json['centroid']! as Map<String, Object?>;
+    return WaterbodyDetails(
+      kind: switch (json['kind']) {
+        'reservoir' => WaterbodyKind.reservoir,
+        'regulated_lake' => WaterbodyKind.regulatedLake,
+        _ => WaterbodyKind.lake,
+      },
+      areaM2: (json['area_m2']! as num).toDouble(),
+      centroidLatitude: (centroid['latitude']! as num).toDouble(),
+      centroidLongitude: (centroid['longitude']! as num).toDouble(),
+    );
+  }
+
+  final WaterbodyKind kind;
+  final double areaM2;
+
+  /// A point inside the waterbody; the weather is asked for here.
+  final double centroidLatitude;
+  final double centroidLongitude;
+}
+
 /// What the map shows for one waterbody, from the network or saved earlier.
 class WaterbodyFacts {
   const new({
     required this.summary,
     required this.depths,
     required this.fetchedAt,
+    this.details,
+    this.outline,
+    this.weather,
+    this.weatherFetchedAt,
   });
 
   /// Saved facts older than this are shown at once and refreshed when the
   /// network allows; newer ones are not requested again.
   static const refreshAfter = Duration(days: 7);
 
+  /// Weather is reused for this long, like on the home screen (MET terms).
+  static const weatherRefreshAfter = Duration(minutes: 30);
+
   final WaterbodySummary summary;
   final WaterbodyDepths depths;
   final DateTime fetchedAt;
 
-  bool isStale(DateTime now) => now.difference(fetchedAt) >= refreshAfter;
+  /// Missing in copies saved before the card had them.
+  final WaterbodyDetails? details;
+  final Outline? outline;
+
+  /// Current weather over the waterbody and when it was fetched.
+  final ForecastFacts? weather;
+  final DateTime? weatherFetchedAt;
+
+  /// Copies saved before the card had details are refreshed at once.
+  bool isStale(DateTime now) =>
+      details == null || now.difference(fetchedAt) >= refreshAfter;
+
+  bool weatherIsStale(DateTime now) {
+    final at = weatherFetchedAt;
+    return at == null || now.difference(at) >= weatherRefreshAfter;
+  }
+
+  WaterbodyFacts withWeather(ForecastFacts weather, DateTime fetchedAt) =>
+      WaterbodyFacts(
+        summary: summary,
+        depths: depths,
+        fetchedAt: this.fetchedAt,
+        details: details,
+        outline: outline,
+        weather: weather,
+        weatherFetchedAt: fetchedAt,
+      );
 }
