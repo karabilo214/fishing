@@ -1,0 +1,138 @@
+"""Machine-readable packages of confirmed functions for the Laravel prediction engine.
+
+Only ``confirmed`` candidates from exportable families with an engine-supported shape enter
+``functions``. Everything else is listed under ``experimental`` with its status and failed
+checks; the engine never evaluates those entries.
+"""
+
+from __future__ import annotations
+
+import re
+
+from .features import FEATURES
+
+PACKAGE_FORMAT = "fishtactix.discovery-package/v1"
+_SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+
+
+def _slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def entry_id(species, item):
+    adjusted = "+".join(species["adjustments"])
+    condition = f"|{adjusted}" if adjusted else ""
+    return (
+        f"{_slug(species['scientific_name'])}:{item['candidate']}{condition}:"
+        f"{item.get('family', 'all')}"
+    )
+
+
+def _function(species, dataset, item, frame_meta, result, policy):
+    fit = item["fit"]
+    shape = fit.get("selected_shape", "linear")
+    coef = item["primary_coefficient"]
+    factor = item["candidate"]
+    encoding = fit["encoding"]
+    state = next(v for k, v in encoding.items() if k == f"{shape}({factor})")
+    reference = state["log_center"] if shape == "log" else state["center"]
+    return {
+        "id": entry_id(species, item),
+        "status": "confirmed",
+        "scientific_name": species["scientific_name"],
+        "factor": {
+            "name": factor,
+            "unit": FEATURES[factor].unit,
+            "family": FEATURES[factor].family,
+        },
+        "model_family": item["family"],
+        "shape": shape,
+        "link": "log",
+        "effect": "rate_multiplier",
+        "formula": "exp(coefficient * (ln(x) - reference))"
+        if shape == "log"
+        else "exp(coefficient * (x - reference))",
+        "coefficient": coef["estimate"],
+        "confidence_interval": [coef["ci_low"], coef["ci_high"]],
+        "ci_level": policy["ci_level"],
+        "reference": reference,
+        "conditional_on": species["adjustments"],
+        "applicability": {
+            "factor_range": [state["min"], state["max"]],
+            **frame_meta["domain"],
+        },
+        "validation": {
+            k: {
+                m: v.get(m)
+                for m in (
+                    "relative_improvement",
+                    "fold_win_fraction",
+                    "bootstrap_lower_relative_improvement",
+                )
+            }
+            for k, v in item["validation"].items()
+            if v.get("status") == "evaluated"
+        },
+        "evidence": {
+            "datasets": [dataset],
+            "citation": result["datasets"][dataset]["citation"],
+            "licence": result["datasets"][dataset]["licence"],
+        },
+    }
+
+
+def build(result, policy, version):
+    if not _SEMVER.match(version):
+        raise ValueError("Package version must be semantic (MAJOR.MINOR.PATCH)")
+    functions, experimental = [], []
+    for species in result["species"]:
+        for dataset, items in species["datasets"].items():
+            for item in items:
+                if item.get("status") in (None, "not_applicable"):
+                    continue
+                reason = None
+                if item["status"] == "confirmed":
+                    shape = item["fit"].get("selected_shape", "linear")
+                    if item["family"] not in policy["exportable_families"]:
+                        reason = "family_not_exportable"
+                    elif shape not in policy["engine_supported_shapes"]:
+                        reason = "shape_not_supported_by_engine"
+                    elif item["primary_coefficient"] is None:
+                        reason = "no_single_coefficient"
+                    elif result["datasets"][dataset]["licence"] is None:
+                        reason = "licence_unresolved"
+                    else:
+                        frame_meta = species["frames"][item["frame"]]
+                        functions.append(
+                            _function(species, dataset, item, frame_meta, result, policy)
+                        )
+                        continue
+                experimental.append(
+                    {
+                        "id": entry_id(species, item),
+                        "dataset": dataset,
+                        "status": item["status"]
+                        if item["status"] != "confirmed"
+                        else "experimental",
+                        "export_blocker": reason,
+                        "failed_checks": sorted(
+                            k for k, v in item.get("gate", {}).items() if not v
+                        ),
+                    }
+                )
+    return {
+        "format": PACKAGE_FORMAT,
+        "package_version": version,
+        "source_run": {
+            "run_id": result["run_id"],
+            "experiment_id": result["experiment_id"],
+            "result_sha256": result["result_sha256"],
+            "policy_version": result["policy_version"],
+            **result["inputs"],
+        },
+        "index_mapping": None,
+        "note": "Functions are rate multipliers relative to the reference value. Mapping to "
+        "the 0-100 bite index is not defined by this package.",
+        "functions": sorted(functions, key=lambda f: f["id"]),
+        "experimental": sorted(experimental, key=lambda e: (e["id"], e["dataset"])),
+    }

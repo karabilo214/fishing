@@ -1,0 +1,49 @@
+{
+  "format": "fishtactix.discovery-experiment/v1",
+  "id": "pilot-esox-perca-v1",
+  "description": "First pilot of the discovery engine on all catalogued Esox lucius and Perca fluviatilis angling datasets. Blocked or protocol-effort datasets are listed to record their exclusion reasons.",
+  "families": ["glm_poisson", "negative_binomial", "gam", "gamm", "catboost", "symbolic"],
+  "species": [
+    {
+      "scientific_name": "Esox lucius",
+      "datasets": [
+        "turunen2026-pike-cpue",
+        "karlsson2025-byviken",
+        "baltic-pike-osf-cfj7x",
+        "lucas2026-pike-learning"
+      ],
+      "adjustments": [],
+      "factors": [
+        "pike_density",
+        "water_temperature",
+        "day_of_year",
+        "moon_illuminated_fraction",
+        "daily_period",
+        "boat"
+      ],
+      "interactions": [["water_temperature", "pike_density"]]
+    },
+    {
+      "scientific_name": "Esox lucius",
+      "datasets": ["turunen2026-pike-cpue"],
+      "adjustments": ["pike_density"],
+      "factors": ["water_temperature", "day_of_year", "moon_illuminated_fraction"]
+    },
+    {
+      "scientific_name": "Perca fluviatilis",
+      "datasets": ["turunen2022-perch-ice"],
+      "adjustments": [],
+      "factors": [
+        "session_midpoint",
+        "snow_thickness",
+        "ice_thickness",
+        "secchi_depth",
+        "bottom_oxygen_saturation",
+        "gillnet_reference_npue",
+        "day_of_year",
+        "moon_illuminated_fraction"
+      ],
+      "interactions": [["snow_thickness", "ice_thickness"]]
+    }
+  ]
+}
