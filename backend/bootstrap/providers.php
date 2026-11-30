@@ -6,6 +6,7 @@ use App\Modules\Admin\AdminServiceProvider;
 use App\Modules\Auth\AuthServiceProvider;
 use App\Modules\Recommendation\RecommendationServiceProvider;
 use App\Modules\User\UserServiceProvider;
+use App\Modules\Weather\WeatherServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Shared\Infrastructure\SharedServiceProvider;
 
@@ -18,4 +19,5 @@ return [
     UserServiceProvider::class,
     AdminServiceProvider::class,
     RecommendationServiceProvider::class,
+    WeatherServiceProvider::class,
 ];

@@ -1090,6 +1090,233 @@
                     }
                 }
             }
+        },
+        "/weather/forecast": {
+            "get": {
+                "operationId": "weather.forecast",
+                "description": "Coordinates are rounded to 0.01\u00b0; values are in base units (K, Pa, m/s, fractions, m).\nAvailable without an account.",
+                "summary": "Hourly forecast with current conditions and pressure change over 3/6/12/24/48 h",
+                "tags": [
+                    "Weather"
+                ],
+                "parameters": [
+                    {
+                        "name": "lat",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                        }
+                    },
+                    {
+                        "name": "lon",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`ForecastResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ForecastResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/astronomy": {
+            "get": {
+                "operationId": "weather.astronomy",
+                "summary": "Sunrise, sunset, day length and lunar phase computed locally for a UTC date",
+                "tags": [
+                    "Weather"
+                ],
+                "parameters": [
+                    {
+                        "name": "lat",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                        }
+                    },
+                    {
+                        "name": "lon",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "date": {
+                                                    "type": "string"
+                                                },
+                                                "sunrise": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "sunset": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "polar": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ],
+                                                    "enum": [
+                                                        "polar_night",
+                                                        "polar_day",
+                                                        null
+                                                    ]
+                                                },
+                                                "day_length_s": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "moon_illuminated_fraction": {
+                                                    "type": "number"
+                                                },
+                                                "moon_phase": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "new_moon",
+                                                        "full_moon",
+                                                        "waxing_crescent",
+                                                        "waxing_gibbous",
+                                                        "waning_crescent",
+                                                        "waning_gibbous"
+                                                    ]
+                                                },
+                                                "method": {
+                                                    "type": "string",
+                                                    "const": "local NOAA solar / Meeus lunar approximation"
+                                                }
+                                            },
+                                            "required": [
+                                                "date",
+                                                "sunrise",
+                                                "sunset",
+                                                "polar",
+                                                "day_length_s",
+                                                "moon_illuminated_fraction",
+                                                "moon_phase",
+                                                "method"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -1227,6 +1454,122 @@
                     "sea"
                 ],
                 "title": "FishingMethod"
+            },
+            "ForecastResource": {
+                "type": "object",
+                "properties": {
+                    "location": {
+                        "type": "object",
+                        "properties": {
+                            "latitude": {
+                                "type": "number"
+                            },
+                            "longitude": {
+                                "type": "number"
+                            },
+                            "precision_deg": {
+                                "type": "number",
+                                "const": 0.01
+                            }
+                        },
+                        "required": [
+                            "latitude",
+                            "longitude",
+                            "precision_deg"
+                        ]
+                    },
+                    "provider": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "licence": {
+                                "type": "string"
+                            },
+                            "attribution": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "licence",
+                            "attribution"
+                        ]
+                    },
+                    "updated_at": {
+                        "type": "string"
+                    },
+                    "current": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/components/schemas/WeatherHourResource"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
+                    "pressure_change_pa": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Pressure change in Pa over the window; null when either end is unknown.",
+                        "properties": {
+                            "3h": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "6h": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "12h": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "24h": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "48h": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "3h",
+                            "6h",
+                            "12h",
+                            "24h",
+                            "48h"
+                        ]
+                    },
+                    "hours": {
+                        "type": "array",
+                        "items": {}
+                    }
+                },
+                "required": [
+                    "location",
+                    "provider",
+                    "updated_at",
+                    "current",
+                    "pressure_change_pa",
+                    "hours"
+                ],
+                "title": "ForecastResource"
             },
             "ForgotPasswordRequest": {
                 "type": "object",
@@ -1863,6 +2206,97 @@
                     "code"
                 ],
                 "title": "VerifyEmailRequest"
+            },
+            "WeatherHourResource": {
+                "type": "object",
+                "properties": {
+                    "time": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string",
+                        "description": "Earlier forecast for a past hour, not an observation.",
+                        "enum": [
+                            "earlier_forecast",
+                            "forecast"
+                        ]
+                    },
+                    "air_temperature_k": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "sea_level_pressure_pa": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "wind_speed_m_s": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "wind_gust_m_s": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "wind_direction_deg": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "relative_humidity": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "cloud_cover": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "precipitation_next_hour_m": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "thunder_probability": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "symbol": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "time",
+                    "kind",
+                    "air_temperature_k",
+                    "sea_level_pressure_pa",
+                    "wind_speed_m_s",
+                    "wind_gust_m_s",
+                    "wind_direction_deg",
+                    "relative_humidity",
+                    "cloud_cover",
+                    "precipitation_next_hour_m",
+                    "thunder_probability",
+                    "symbol"
+                ],
+                "title": "WeatherHourResource"
             },
             "WeightUnit": {
                 "type": "string",

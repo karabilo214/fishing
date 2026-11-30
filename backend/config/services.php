@@ -16,6 +16,12 @@ return [
     |
     */
 
+    // MET Norway Locationforecast: the terms must be accepted by a person in authority before
+    // the identifying User-Agent (product name and contact) is configured. Empty = disabled.
+    'met_norway' => [
+        'user_agent' => env('MET_NORWAY_USER_AGENT'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
