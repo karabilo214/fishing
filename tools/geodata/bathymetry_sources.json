@@ -70,7 +70,7 @@
       "archive_bytes": 16727583261,
       "archive_md5": "d848696696b5187541a7b572a9871cbe",
       "content": "Modelled maximum-depth bathymetry rasters (30 m) for 1.4 million HydroLAKES lakes",
-      "status": "catalogued_awaiting_storage_decision"
+      "status": "downloaded_licence_unresolved"
     },
     {
       "id": "hydrolakes-depth-avg",
