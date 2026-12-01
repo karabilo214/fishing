@@ -1,0 +1,115 @@
+{
+  "schema": "ukceh-temperature-holdout-protocol/v1",
+  "created_at": "2026-12-01T17:21:54.750216+00:00",
+  "profile_sha256": "af6e2bc2bc80373576f22c6c7dac898166bdf74a835da09d8e0b0bb478c7367c",
+  "profile": {
+    "schema": "surface-temperature-profile/v1",
+    "experimental": true,
+    "parameters": {
+      "mixed_depth_m": 8,
+      "exchange_coefficient": 0.002,
+      "albedo": 0.07,
+      "emissivity": 0.97
+    },
+    "bias_correction_k": -0.7142469996749412,
+    "validation": {
+      "mode": "rolling-30d-cold-start-7d-fao56/v2",
+      "radiation_method": "fao56_from_daily_weather",
+      "training_rows": 520,
+      "calibration_rows": 515,
+      "test_rows": 648,
+      "test_lakes": 6,
+      "failures": {
+        "train": {},
+        "calibration": {},
+        "test": {}
+      },
+      "bias_correction_k": -0.7142469996749412,
+      "energy_branch_weight": 1.0,
+      "air_memory_days": 4,
+      "empirical_radius_k": 2.8649306287275635,
+      "mae_k": 1.940459807417699,
+      "baseline_air_memory_bias_k": 1.8004291632448712,
+      "baseline_air_memory_mae_k": 2.4290991412148872,
+      "rmse_k": 2.5292571851295884,
+      "observed_interval_coverage": 0.7669753086419753,
+      "validation_scope": "Finnish lake surface, June 15 to September 30",
+      "small_pond_accuracy_validated": false,
+      "winter_accuracy_validated": false,
+      "forecast_weather_inputs_are_assumed_persistent": true,
+      "input_sha256": "eb1e35a0c41ca3d440d28db2a49f963b74808cae9472aa1591bd6263af8638ca",
+      "parameters": {
+        "mixed_depth_m": 8,
+        "exchange_coefficient": 0.002,
+        "albedo": 0.07,
+        "emissivity": 0.97
+      }
+    },
+    "sources_sha256": {
+      "pilot": "eb1e35a0c41ca3d440d28db2a49f963b74808cae9472aa1591bd6263af8638ca",
+      "validation": "6eff1c595c5be2d513c40d8ec9cdd90ee89004c18ab6d8b3b75f4635efd85134",
+      "operational": "19d5ecda73c6c3fc0128c329f25ecb7f3a5dee0f69c70f0e5ccfe2ecb54fd36c"
+    }
+  },
+  "years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+  ],
+  "window": [
+    "06-15",
+    "09-30"
+  ],
+  "datasets": [
+    {
+      "name": "Bassenthwaite Lake",
+      "id": "fe579fbf-e371-4320-8875-a8af8736f3e5",
+      "lake_group": "bassenthwaite"
+    },
+    {
+      "name": "Blelham Tarn",
+      "id": "ae8c850d-211e-4560-8b37-437b6e0e2a16",
+      "lake_group": "blelham"
+    },
+    {
+      "name": "Derwent Water",
+      "id": "7e7d722c-bdd7-4900-a443-e26370d72438",
+      "lake_group": "derwent"
+    },
+    {
+      "name": "Esthwaite Water",
+      "id": "89ff964d-4aed-4b66-8669-71d42c5add52",
+      "lake_group": "esthwaite"
+    },
+    {
+      "name": "Grasmere",
+      "id": "86cce079-9410-4948-978a-1c92ff3d604c",
+      "lake_group": "grasmere"
+    },
+    {
+      "name": "Windermere North Basin",
+      "id": "bee7003f-90d8-412b-90b0-0c06dec9c1b6",
+      "lake_group": "windermere",
+      "documented_buoy_only": true
+    },
+    {
+      "name": "Windermere South Basin",
+      "id": "1ccff678-9e27-4290-8f12-a9d0c048d52f",
+      "lake_group": "windermere",
+      "documented_buoy_only": true
+    }
+  ],
+  "selection": "All seven UKCEH manual surface-temperature datasets 2014-2018 in the EIDC Lake District collection; no outcome-based replacement",
+  "primary_flags": [
+    "1"
+  ],
+  "secondary_flags": [
+    "2"
+  ],
+  "weather_location": "Catalogue bounding-box midpoint, approximate lake reference, not exact sensor location",
+  "scope": "Spatial retrospective transfer to six English lakes (seven basins), not ponds or archived forecast validation",
+  "flag_policy_note": "Supporting documentation defines flag 1 as buoy and 2 as shore; unknown flags excluded. Clarified before model evaluation.",
+  "source_schema_clarification": "Before any error evaluation: Windermere CSV files lack a flag column; their supporting documents specify boat/buoy sampling only. Retain this as documented_buoy, never invent an original flag."
+}

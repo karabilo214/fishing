@@ -116,11 +116,18 @@ def evaluate(pilot: dict, plan: dict) -> dict:
     ] != plan["stations"]:
         raise ValueError("Holdout station selection differs from protocol")
     profile = plan["profile"]
+    results, failures = rows(pilot["stations"], plan["year"], Parameters(**profile["parameters"]))
+    return score_frozen_rows(results, failures, plan)
+
+
+def score_frozen_rows(results: list[dict], failures: dict, plan: dict) -> dict:
+    """Score already predicted rows without fitting or assuming an observation source."""
+    profile = plan["profile"]
     validation = profile["validation"]
     alpha = validation["energy_branch_weight"]
     bias = profile["bias_correction_k"]
     radius = validation["empirical_radius_k"]
-    results, failures = rows(pilot["stations"], plan["year"], Parameters(**profile["parameters"]))
+    failures = dict(failures)
     # Match the application's rejection of a corrected value outside open water.
     accepted = []
     for row in results:
@@ -184,7 +191,7 @@ def evaluate(pilot: dict, plan: dict) -> dict:
                     }
                 ]
             )
-            for role in ("training", "test")
+            for role in sorted({station["development_role"] for station in plan["stations"]})
         },
         "failures": failures,
         "lakes": [

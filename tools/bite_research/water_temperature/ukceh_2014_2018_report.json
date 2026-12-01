@@ -1,0 +1,535 @@
+{
+  "schema": "ukceh-temperature-report/v1",
+  "profile_sha256": "af6e2bc2bc80373576f22c6c7dac898166bdf74a835da09d8e0b0bb478c7367c",
+  "parameters_refitted": false,
+  "years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+  ],
+  "window": [
+    "06-15",
+    "09-30"
+  ],
+  "scope": "Spatial retrospective transfer to six English lakes (seven basins), not ponds or archived forecast validation",
+  "limitations": [
+    "Retrospective spatial transfer within one English region, not ponds or global validation",
+    "Windermere basins are connected and not independent lakes",
+    "UKCEH describes raw data as not yet quality controlled and calibrated",
+    "Exact observation time, temperature sensor depth and measurement uncertainty unknown",
+    "Catalogue bounding-box midpoint is an approximate weather reference, not sensor coordinates",
+    "Historical POWER forcing with seven-day persistence is not an archived issued forecast",
+    "Sequential observations and nearby weather cells are dependent"
+  ],
+  "protocols": {
+    "buoy_primary": {
+      "schema": "surface-temperature-spatial-report/v1",
+      "profile_sha256": "af6e2bc2bc80373576f22c6c7dac898166bdf74a835da09d8e0b0bb478c7367c",
+      "parameters_refitted": false,
+      "scope": "Spatial retrospective transfer to six English lakes (seven basins), not ponds or archived forecast validation",
+      "limitations": [
+        "Retrospective spatial transfer within one English region, not ponds or global validation",
+        "Windermere basins are connected and not independent lakes",
+        "UKCEH describes raw data as not yet quality controlled and calibrated",
+        "Exact observation time, temperature sensor depth and measurement uncertainty unknown",
+        "Catalogue bounding-box midpoint is an approximate weather reference, not sensor coordinates",
+        "Historical POWER forcing with seven-day persistence is not an archived issued forecast",
+        "Sequential observations and nearby weather cells are dependent"
+      ],
+      "empirical_radius_k": 2.8649306287275635,
+      "metrics": {
+        "rows": 257,
+        "mae_k": 2.362403116932023,
+        "rmse_k": 2.742426798517167,
+        "observed_interval_coverage": 0.6459143968871596,
+        "baseline_mae_k": 1.980022004320776
+      },
+      "selected_lakes": 7,
+      "evaluated_lakes": 7,
+      "development_groups": {
+        "external": {
+          "rows": 257,
+          "mae_k": 2.362403116932023,
+          "rmse_k": 2.742426798517167,
+          "observed_interval_coverage": 0.6459143968871596,
+          "baseline_mae_k": 1.980022004320776
+        }
+      },
+      "failures": {},
+      "lakes": [
+        {
+          "lake": "fe579fbf-e371-4320-8875-a8af8736f3e5",
+          "name": "Bassenthwaite Lake",
+          "lake_group": "bassenthwaite",
+          "development_role": "external",
+          "rows": 37,
+          "mae_k": 2.1572145805028202,
+          "rmse_k": 2.5248664569001154,
+          "observed_interval_coverage": 0.6756756756756757,
+          "baseline_mae_k": 1.828341882941119
+        },
+        {
+          "lake": "ae8c850d-211e-4560-8b37-437b6e0e2a16",
+          "name": "Blelham Tarn",
+          "lake_group": "blelham",
+          "development_role": "external",
+          "rows": 39,
+          "mae_k": 2.544487279342575,
+          "rmse_k": 2.885388207820455,
+          "observed_interval_coverage": 0.5641025641025641,
+          "baseline_mae_k": 2.1850392668558007
+        },
+        {
+          "lake": "7e7d722c-bdd7-4900-a443-e26370d72438",
+          "name": "Derwent Water",
+          "lake_group": "derwent",
+          "development_role": "external",
+          "rows": 36,
+          "mae_k": 2.0606061777493556,
+          "rmse_k": 2.4422103600233207,
+          "observed_interval_coverage": 0.8055555555555556,
+          "baseline_mae_k": 1.7342548796558834
+        },
+        {
+          "lake": "89ff964d-4aed-4b66-8669-71d42c5add52",
+          "name": "Esthwaite Water",
+          "lake_group": "esthwaite",
+          "development_role": "external",
+          "rows": 39,
+          "mae_k": 2.8912751307014126,
+          "rmse_k": 3.280050907453263,
+          "observed_interval_coverage": 0.48717948717948717,
+          "baseline_mae_k": 2.4484251019594248
+        },
+        {
+          "lake": "86cce079-9410-4948-978a-1c92ff3d604c",
+          "name": "Grasmere",
+          "lake_group": "grasmere",
+          "development_role": "external",
+          "rows": 30,
+          "mae_k": 1.7988383748126466,
+          "rmse_k": 2.0983499958947367,
+          "observed_interval_coverage": 0.8,
+          "baseline_mae_k": 1.4783658404632074
+        },
+        {
+          "lake": "bee7003f-90d8-412b-90b0-0c06dec9c1b6",
+          "name": "Windermere North Basin",
+          "lake_group": "windermere",
+          "development_role": "external",
+          "rows": 38,
+          "mae_k": 2.3591848788363134,
+          "rmse_k": 2.6749911649491676,
+          "observed_interval_coverage": 0.631578947368421,
+          "baseline_mae_k": 1.9225249674899232
+        },
+        {
+          "lake": "1ccff678-9e27-4290-8f12-a9d0c048d52f",
+          "name": "Windermere South Basin",
+          "lake_group": "windermere",
+          "development_role": "external",
+          "rows": 38,
+          "mae_k": 2.5665770668966843,
+          "rmse_k": 2.964675165994705,
+          "observed_interval_coverage": 0.6052631578947368,
+          "baseline_mae_k": 2.122941984518398
+        }
+      ],
+      "years": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "selected_lake_groups": 6
+    },
+    "shore_secondary": {
+      "schema": "surface-temperature-spatial-report/v1",
+      "profile_sha256": "af6e2bc2bc80373576f22c6c7dac898166bdf74a835da09d8e0b0bb478c7367c",
+      "parameters_refitted": false,
+      "scope": "Spatial retrospective transfer to six English lakes (seven basins), not ponds or archived forecast validation",
+      "limitations": [
+        "Retrospective spatial transfer within one English region, not ponds or global validation",
+        "Windermere basins are connected and not independent lakes",
+        "UKCEH describes raw data as not yet quality controlled and calibrated",
+        "Exact observation time, temperature sensor depth and measurement uncertainty unknown",
+        "Catalogue bounding-box midpoint is an approximate weather reference, not sensor coordinates",
+        "Historical POWER forcing with seven-day persistence is not an archived issued forecast",
+        "Sequential observations and nearby weather cells are dependent"
+      ],
+      "empirical_radius_k": 2.8649306287275635,
+      "metrics": {
+        "rows": 4,
+        "mae_k": 3.5384337946618984,
+        "rmse_k": 4.264528092573906,
+        "observed_interval_coverage": 0.5,
+        "baseline_mae_k": 3.9182474011729482
+      },
+      "selected_lakes": 7,
+      "evaluated_lakes": 3,
+      "development_groups": {
+        "external": {
+          "rows": 4,
+          "mae_k": 3.5384337946618984,
+          "rmse_k": 4.264528092573906,
+          "observed_interval_coverage": 0.5,
+          "baseline_mae_k": 3.9182474011729482
+        }
+      },
+      "failures": {},
+      "lakes": [
+        {
+          "lake": "fe579fbf-e371-4320-8875-a8af8736f3e5",
+          "name": "Bassenthwaite Lake",
+          "lake_group": "bassenthwaite",
+          "development_role": "external",
+          "rows": 1,
+          "mae_k": 4.918042933185518,
+          "rmse_k": 4.918042933185518,
+          "observed_interval_coverage": 0,
+          "baseline_mae_k": 4.892669204882509
+        },
+        {
+          "lake": "ae8c850d-211e-4560-8b37-437b6e0e2a16",
+          "name": "Blelham Tarn",
+          "lake_group": "blelham",
+          "development_role": "external",
+          "rows": 0,
+          "mae_k": null,
+          "rmse_k": null,
+          "observed_interval_coverage": null,
+          "baseline_mae_k": null
+        },
+        {
+          "lake": "7e7d722c-bdd7-4900-a443-e26370d72438",
+          "name": "Derwent Water",
+          "lake_group": "derwent",
+          "development_role": "external",
+          "rows": 2,
+          "mae_k": 4.5655059642049025,
+          "rmse_k": 4.926798917551536,
+          "observed_interval_coverage": 0.5,
+          "baseline_mae_k": 5.042350014812257
+        },
+        {
+          "lake": "89ff964d-4aed-4b66-8669-71d42c5add52",
+          "name": "Esthwaite Water",
+          "lake_group": "esthwaite",
+          "development_role": "external",
+          "rows": 0,
+          "mae_k": null,
+          "rmse_k": null,
+          "observed_interval_coverage": null,
+          "baseline_mae_k": null
+        },
+        {
+          "lake": "86cce079-9410-4948-978a-1c92ff3d604c",
+          "name": "Grasmere",
+          "lake_group": "grasmere",
+          "development_role": "external",
+          "rows": 1,
+          "mae_k": 0.10468031705227077,
+          "rmse_k": 0.10468031705227077,
+          "observed_interval_coverage": 1,
+          "baseline_mae_k": 0.6956203701847699
+        },
+        {
+          "lake": "bee7003f-90d8-412b-90b0-0c06dec9c1b6",
+          "name": "Windermere North Basin",
+          "lake_group": "windermere",
+          "development_role": "external",
+          "rows": 0,
+          "mae_k": null,
+          "rmse_k": null,
+          "observed_interval_coverage": null,
+          "baseline_mae_k": null
+        },
+        {
+          "lake": "1ccff678-9e27-4290-8f12-a9d0c048d52f",
+          "name": "Windermere South Basin",
+          "lake_group": "windermere",
+          "development_role": "external",
+          "rows": 0,
+          "mae_k": null,
+          "rmse_k": null,
+          "observed_interval_coverage": null,
+          "baseline_mae_k": null
+        }
+      ],
+      "years": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "selected_lake_groups": 6
+    }
+  },
+  "sources": [
+    {
+      "id": "fe579fbf-e371-4320-8875-a8af8736f3e5",
+      "name": "Bassenthwaite Lake",
+      "lake_group": "bassenthwaite",
+      "lat": 54.652,
+      "lon": -3.2175000000000002,
+      "audit": {
+        "raw_temperature_rows": 122,
+        "outside_fixed_window": 84,
+        "flag_1_conflicting_days": 0,
+        "flag_1_eligible_days": 37,
+        "flag_2_conflicting_days": 0,
+        "flag_2_eligible_days": 1
+      },
+      "archive_sha256": "fdc29a80151a9766f3f912f90879e23bf8111112712894409a795a863b744dbc",
+      "csv_member": "data/BASS_data_2014-2018.csv",
+      "citation": {
+        "authors": [
+          "Feuchtmayr, H.",
+          "Beith, S.",
+          "Carter, H.T.",
+          "Clarke, M.A.",
+          "De Ville, M.M.",
+          "Dodd, B.A.",
+          "Fletcher, J.",
+          "James, J.B.",
+          "Mackay, E.B.",
+          "Thackeray, S.J.",
+          "Maberly, S.C."
+        ],
+        "title": "Surface temperature, surface oxygen, water clarity, water chemistry and phytoplankton chlorophyll a data from Bassenthwaite Lake, 2014 to 2018",
+        "year": 2021,
+        "publisher": "NERC Environmental Information Data Centre",
+        "doi": "10.5285/fe579fbf-e371-4320-8875-a8af8736f3e5"
+      }
+    },
+    {
+      "id": "ae8c850d-211e-4560-8b37-437b6e0e2a16",
+      "name": "Blelham Tarn",
+      "lake_group": "blelham",
+      "lat": 54.396,
+      "lon": -2.979,
+      "audit": {
+        "raw_temperature_rows": 128,
+        "outside_fixed_window": 89,
+        "flag_1_conflicting_days": 0,
+        "flag_1_eligible_days": 39,
+        "flag_2_conflicting_days": 0,
+        "flag_2_eligible_days": 0
+      },
+      "archive_sha256": "0fa5dbc5616afea1d907d48f60830fb1dc7246674dfe4a4da661296c570d100c",
+      "csv_member": "data/BLEL_data_2014-2018.csv",
+      "citation": {
+        "authors": [
+          "Feuchtmayr, H.",
+          "Clarke, M.A.",
+          "De Ville, M.M.",
+          "Dodd, B.A.",
+          "Fletcher, J.",
+          "Guyatt, H.",
+          "Hunt, A.G.",
+          "James, J.B.",
+          "Mackay, E.B.",
+          "Rhodes, G.",
+          "Thackeray, S.J.",
+          "Maberly, S.C."
+        ],
+        "title": "Surface temperature, surface oxygen, water clarity, water chemistry and phytoplankton chlorophyll a data from Blelham Tarn, 2014 to 2018",
+        "year": 2021,
+        "publisher": "NERC Environmental Information Data Centre",
+        "doi": "10.5285/ae8c850d-211e-4560-8b37-437b6e0e2a16"
+      }
+    },
+    {
+      "id": "7e7d722c-bdd7-4900-a443-e26370d72438",
+      "name": "Derwent Water",
+      "lake_group": "derwent",
+      "lat": 54.577,
+      "lon": -3.146,
+      "audit": {
+        "raw_temperature_rows": 122,
+        "outside_fixed_window": 84,
+        "flag_1_conflicting_days": 0,
+        "flag_1_eligible_days": 36,
+        "flag_2_conflicting_days": 0,
+        "flag_2_eligible_days": 2
+      },
+      "archive_sha256": "2e8f1553a0662e3b0cd3eea4591bf9936192bf454f690f5880a68833f8720c33",
+      "csv_member": "data/DERW_data_2014-2018.csv",
+      "citation": {
+        "authors": [
+          "Feuchtmayr, H.",
+          "Clarke, M.A.",
+          "De Ville, M.M.",
+          "Dodd, B.A.",
+          "Fletcher, J.",
+          "James, J.B.",
+          "Keenan, P.O.",
+          "Mackay, E.B.",
+          "Thackeray, S.J.",
+          "Maberly, S.C."
+        ],
+        "title": "Surface temperature, surface oxygen, water clarity, water chemistry and phytoplankton chlorophyll a data from Derwent Water, 2014 to 2018",
+        "year": 2021,
+        "publisher": "NERC Environmental Information Data Centre",
+        "doi": "10.5285/7e7d722c-bdd7-4900-a443-e26370d72438"
+      }
+    },
+    {
+      "id": "89ff964d-4aed-4b66-8669-71d42c5add52",
+      "name": "Esthwaite Water",
+      "lake_group": "esthwaite",
+      "lat": 54.3595,
+      "lon": -2.9835000000000003,
+      "audit": {
+        "raw_temperature_rows": 128,
+        "outside_fixed_window": 89,
+        "flag_1_conflicting_days": 0,
+        "flag_1_eligible_days": 39,
+        "flag_2_conflicting_days": 0,
+        "flag_2_eligible_days": 0
+      },
+      "archive_sha256": "42e9cf1e4170a4659459e86480e5a60ec141b85a6b48170a93e64f2dd3793ec5",
+      "csv_member": "data/ESTH_data_2014-2018.csv",
+      "citation": {
+        "authors": [
+          "Feuchtmayr, H.",
+          "Clarke, M.A.",
+          "De Ville, M.M.",
+          "Dodd, B.A.",
+          "Fletcher, J.",
+          "James, J.B.",
+          "Mackay, E.B.",
+          "Pereira, M.G.",
+          "Rhodes, G.",
+          "Thackeray, S.J.",
+          "Maberly, S.C."
+        ],
+        "title": "Surface temperature, surface oxygen, water clarity, water chemistry and phytoplankton chlorophyll a data from Esthwaite Water, 2014 to 2018",
+        "year": 2021,
+        "publisher": "NERC Environmental Information Data Centre",
+        "doi": "10.5285/89ff964d-4aed-4b66-8669-71d42c5add52"
+      }
+    },
+    {
+      "id": "86cce079-9410-4948-978a-1c92ff3d604c",
+      "name": "Grasmere",
+      "lake_group": "grasmere",
+      "lat": 54.449,
+      "lon": -3.019,
+      "audit": {
+        "raw_temperature_rows": 108,
+        "outside_fixed_window": 77,
+        "flag_1_conflicting_days": 0,
+        "flag_1_eligible_days": 30,
+        "flag_2_conflicting_days": 0,
+        "flag_2_eligible_days": 1
+      },
+      "archive_sha256": "00d64ed5a126200e47c0b91c7eb3a25b7bac200d626e5fc710807a629afd393b",
+      "csv_member": "data/GRAS_data_2014-2018.csv",
+      "citation": {
+        "authors": [
+          "Feuchtmayr, H.",
+          "Clarke, M.A.",
+          "De Ville, M.M.",
+          "Dodd, B.A.",
+          "Fletcher, J.",
+          "Guyatt, H.",
+          "James, J.B.",
+          "Mackay, E.B.",
+          "Pereira, M.G.",
+          "Rhodes, G.",
+          "Thackeray, S.J.",
+          "Maberly, S.C."
+        ],
+        "title": "Surface temperature, surface oxygen, water clarity, water chemistry and phytoplankton chlorophyll a data from Grasmere, 2014 to 2018",
+        "year": 2021,
+        "publisher": "NERC Environmental Information Data Centre",
+        "doi": "10.5285/86cce079-9410-4948-978a-1c92ff3d604c"
+      }
+    },
+    {
+      "id": "bee7003f-90d8-412b-90b0-0c06dec9c1b6",
+      "name": "Windermere North Basin",
+      "lake_group": "windermere",
+      "lat": 54.396,
+      "lon": -2.9415,
+      "audit": {
+        "raw_temperature_rows": 125,
+        "outside_fixed_window": 87,
+        "flag_1_conflicting_days": 0,
+        "flag_1_eligible_days": 0,
+        "flag_2_conflicting_days": 0,
+        "flag_2_eligible_days": 0,
+        "flag_documented_buoy_conflicting_days": 0,
+        "flag_documented_buoy_eligible_days": 38
+      },
+      "archive_sha256": "54910e1665adf11b8a25e0bb2c28d12e914ec6367773c421f0f12ac8a209718b",
+      "csv_member": "data/NBAS_data_2014-2018.csv",
+      "citation": {
+        "authors": [
+          "Feuchtmayr, H.",
+          "Beith, S.",
+          "Clarke, M.A.",
+          "De Ville, M.M.",
+          "Dodd, B.A.",
+          "Fletcher, J.",
+          "Hunt, A.G.",
+          "James, J.B.",
+          "Mackay, E.B.",
+          "Rhodes, G.",
+          "Thackeray, S.J.",
+          "Maberly, S.C."
+        ],
+        "title": "Surface temperature, surface oxygen, water clarity, water chemistry and phytoplankton chlorophyll a data from Windermere North Basin, 2014 to 2018",
+        "year": 2021,
+        "publisher": "NERC Environmental Information Data Centre",
+        "doi": "10.5285/bee7003f-90d8-412b-90b0-0c06dec9c1b6"
+      }
+    },
+    {
+      "id": "1ccff678-9e27-4290-8f12-a9d0c048d52f",
+      "name": "Windermere South Basin",
+      "lake_group": "windermere",
+      "lat": 54.326,
+      "lon": -2.9465,
+      "audit": {
+        "raw_temperature_rows": 125,
+        "outside_fixed_window": 87,
+        "flag_1_conflicting_days": 0,
+        "flag_1_eligible_days": 0,
+        "flag_2_conflicting_days": 0,
+        "flag_2_eligible_days": 0,
+        "flag_documented_buoy_conflicting_days": 0,
+        "flag_documented_buoy_eligible_days": 38
+      },
+      "archive_sha256": "270cf349632c7b5f14b4cd0d8a9cc898b34be51e154f3901022b2bbef6909abb",
+      "csv_member": "data/SBAS_data_2014-2018.csv",
+      "citation": {
+        "authors": [
+          "Feuchtmayr, H.",
+          "Carter, H.T.",
+          "Clarke, M.A.",
+          "De Ville, M.M.",
+          "Dodd, B.A.",
+          "Fletcher, J.",
+          "James, J.B.",
+          "Keenan, P.O.",
+          "Mackay, E.B.",
+          "Rhodes, G.",
+          "Thackeray, S.J.",
+          "Maberly, S.C."
+        ],
+        "title": "Surface temperature, surface oxygen, water clarity, water chemistry and phytoplankton chlorophyll a data from Windermere South Basin, 2014 to 2018",
+        "year": 2021,
+        "publisher": "NERC Environmental Information Data Centre",
+        "doi": "10.5285/1ccff678-9e27-4290-8f12-a9d0c048d52f"
+      }
+    }
+  ],
+  "protocol_sha256": "bfd34b7ed4df8022dcf70a050920258d0d7c3ae1ceb553255fd9cf98d29ec951",
+  "input_sha256": "b21db8fcb800865f2b1a9357e76cb707764ea61e8c8c97aba7d88834bd49220b"
+}
