@@ -189,7 +189,7 @@ final readonly class RasterBathymetryImporter
         // Re-importing a regional file replaces only those lakes, including all older tiles.
         $this->db->delete(<<<'SQL'
             DELETE FROM waterbody_bathymetry_rasters r USING fishtactix_bathymetry_raster_batch b
-            WHERE r.dataset_id = ? AND r.source_id = b.source_id
+            WHERE r.dataset_id = ? AND r.waterbody_id = b.waterbody_id AND r.source_id = b.source_id
                 AND (r.processing->>'import_run_id') IS DISTINCT FROM ?
             SQL, [$dataset, $runId]);
         $this->db->statement(<<<'SQL'
