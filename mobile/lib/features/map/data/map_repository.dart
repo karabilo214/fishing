@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
@@ -86,33 +87,61 @@ class MapRepository {
   /// Reads only the local database.
   Future<WaterbodyFacts?> savedAt(double latitude, double longitude) async {
     final t = _db.waterbodyCards;
+    const latMargin = searchRadiusM / 111320;
+    final lonMargin =
+        latMargin / math.max(math.cos(latitude * math.pi / 180), 0.01);
     final candidates =
         await (_db.select(t)..where(
               (c) =>
-                  c.minLatitude.isSmallerOrEqualValue(latitude) &
-                  c.maxLatitude.isBiggerOrEqualValue(latitude) &
-                  c.minLongitude.isSmallerOrEqualValue(longitude) &
-                  c.maxLongitude.isBiggerOrEqualValue(longitude),
+                  c.minLatitude.isSmallerOrEqualValue(latitude + latMargin) &
+                  c.maxLatitude.isBiggerOrEqualValue(latitude - latMargin) &
+                  c.minLongitude.isSmallerOrEqualValue(longitude + lonMargin) &
+                  c.maxLongitude.isBiggerOrEqualValue(longitude - lonMargin),
             ))
             .get();
+    WaterbodyCardRow? closest;
+    var bestDistance = double.infinity;
+    var bestPriority = 3;
     for (final row in candidates) {
       final outline = Outline.fromGeoJson(
         jsonDecode(row.outline) as Map<String, Object?>,
       );
-      if (outline.contains(latitude, longitude)) {
-        await (_db.update(t)..where((c) => c.id.equals(row.id))).write(
-          WaterbodyCardsCompanion(viewedAt: Value(_clock())),
-        );
-        return _facts(row);
+      final distance = outline.contains(latitude, longitude)
+          ? 0.0
+          : outline.isCenterLine
+          ? outline.distanceMeters(latitude, longitude)
+          : double.infinity;
+      final kind = row.details == null
+          ? null
+          : (jsonDecode(row.details!) as Map<String, Object?>)['kind'];
+      final river = outline.isCenterLine || kind == 'river';
+      final rank = river && distance <= 10 ? 0.0 : distance;
+      final priority = river ? (outline.isCenterLine ? 1 : 0) : 2;
+      if (distance <= searchRadiusM &&
+          (rank < bestDistance ||
+              rank == bestDistance && priority < bestPriority)) {
+        bestDistance = rank;
+        bestPriority = priority;
+        closest = row;
       }
+    }
+    if (closest != null) {
+      await (_db.update(t)..where((c) => c.id.equals(closest!.id))).write(
+        WaterbodyCardsCompanion(viewedAt: Value(_clock())),
+      );
+      return _facts(closest);
     }
     return null;
   }
 
   /// Asks the server for the waterbody at a tapped point and saves what it
   /// returns. Null when there is no known waterbody there.
-  Future<WaterbodyFacts?> fetchAt(double latitude, double longitude) async {
-    final summary = await waterbodyAt(latitude, longitude);
+  Future<WaterbodyFacts?> fetchAt(
+    double latitude,
+    double longitude, {
+    WaterbodySummary? candidate,
+  }) async {
+    final summary = candidate ?? await waterbodyAt(latitude, longitude);
     if (summary == null) {
       return null;
     }
@@ -144,41 +173,97 @@ class MapRepository {
     return facts;
   }
 
+  static String _sectionWeatherKey(GridPoint point) =>
+      'river-weather/${point.latitude}/${point.longitude}';
+
+  /// A river tap uses that location, including its own local weather cache.
+  Future<WaterbodyFacts> atSection(
+    WaterbodyFacts facts,
+    double latitude,
+    double longitude,
+  ) async {
+    if (facts.details?.kind != WaterbodyKind.river) return facts;
+    final point = GridPoint.rounded(latitude, longitude);
+    final saved =
+        await (_db.select(_db.weatherSnapshots)
+              ..where((row) => row.kind.equals(_sectionWeatherKey(point))))
+            .getSingleOrNull();
+    return facts.atSection(
+      (latitude: latitude, longitude: longitude),
+      weather: saved == null
+          ? null
+          : ForecastFacts.fromJson(
+              jsonDecode(saved.payload) as Map<String, Object?>,
+            ),
+      weatherFetchedAt: saved?.fetchedAt,
+    );
+  }
+
   /// Current weather over the waterbody, reused for
   /// [WaterbodyFacts.weatherRefreshAfter]. The point inside the waterbody is
   /// rounded to the same 0.01° grid as the home screen.
   Future<WaterbodyFacts> refreshWeather(WaterbodyFacts facts) async {
-    final details = facts.details;
+    final point = facts.weatherLocation;
     final now = _clock();
-    if (details == null || !facts.weatherIsStale(now)) {
+    if (point == null || !facts.weatherIsStale(now)) {
       return facts;
     }
-    final point = GridPoint.rounded(
-      details.centroidLatitude,
-      details.centroidLongitude,
-    );
     final response = await _api.get(
       '/weather/forecast',
       query: {'lat': point.latitude, 'lon': point.longitude},
     );
     final data = response['data']! as Map<String, Object?>;
-    await (_db.update(
-      _db.waterbodyCards,
-    )..where((c) => c.id.equals(facts.summary.id))).write(
-      WaterbodyCardsCompanion(
-        weather: Value(jsonEncode(data)),
-        weatherFetchedAt: Value(now),
-      ),
-    );
+    if (facts.section != null) {
+      final t = _db.weatherSnapshots;
+      await _db
+          .into(t)
+          .insertOnConflictUpdate(
+            WeatherSnapshotsCompanion.insert(
+              kind: _sectionWeatherKey(point),
+              latitude: point.latitude,
+              longitude: point.longitude,
+              payload: jsonEncode(data),
+              fetchedAt: now,
+            ),
+          );
+      final keep = _db.selectOnly(t)
+        ..addColumns([t.kind])
+        ..where(t.kind.like('river-weather/%'))
+        ..orderBy([OrderingTerm.desc(t.fetchedAt)])
+        ..limit(savedLimit);
+      await (_db.delete(t)..where(
+            (r) => r.kind.like('river-weather/%') & r.kind.isNotInQuery(keep),
+          ))
+          .go();
+    } else {
+      await (_db.update(
+        _db.waterbodyCards,
+      )..where((c) => c.id.equals(facts.summary.id))).write(
+        WaterbodyCardsCompanion(
+          weather: Value(jsonEncode(data)),
+          weatherFetchedAt: Value(now),
+        ),
+      );
+    }
     return facts.withWeather(ForecastFacts.fromJson(data), now);
   }
 
   /// By car from the user's approximate position (already on the 0.01°
   /// grid) to the nearest shore point.
-  Future<TravelEstimate> travel(String waterbodyId, GridPoint from) async {
+  Future<TravelEstimate> travel(
+    String waterbodyId,
+    GridPoint from, {
+    RiverSection? section,
+  }) async {
     final response = await _api.get(
       '/waterbodies/$waterbodyId/route',
-      query: {'lat': from.latitude, 'lon': from.longitude, 'mode': 'driving'},
+      query: {
+        'lat': from.latitude,
+        'lon': from.longitude,
+        'mode': 'driving',
+        if (section != null) 'destination_lat': _round(section.latitude),
+        if (section != null) 'destination_lon': _round(section.longitude),
+      },
     );
     return TravelEstimate.fromJson(response['data']! as Map<String, Object?>);
   }

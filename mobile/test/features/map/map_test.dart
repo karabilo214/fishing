@@ -244,6 +244,73 @@ void main() {
       expect(saved.outline!.distanceMeters(62.03, 27.005), closeTo(2224, 20));
     });
 
+    test(
+      'river clicks keep different locations and weather caches offline',
+      () async {
+        serveLake('river');
+        adapter
+          ..on(
+            'GET',
+            '/waterbodies/river',
+            (_) => json(200, {
+              'data': {
+                'id': 'river',
+                'name': 'Long river',
+                'kind': 'river',
+                'area_m2': null,
+                'centroid': {'latitude': 62.0, 'longitude': 27.5},
+                'geometry': {
+                  'type': 'MultiLineString',
+                  'coordinates': [
+                    [
+                      [27.0, 62.0],
+                      [28.0, 62.0],
+                    ],
+                  ],
+                },
+              },
+            }),
+          )
+          ..on('GET', '/weather/forecast', (request) {
+            final payload = forecastData();
+            payload['current'] = {
+              ...(payload['current']! as Map<String, Object?>),
+              'air_temperature_k': request.queryParameters['lon'] == 27.1
+                  ? 274.65
+                  : 280.65,
+            };
+            return json(200, {'data': payload});
+          });
+        final source = (await repo.fetchAt(62, 27.1))!;
+        var west = await repo.atSection(source, 62, 27.1);
+        west = await repo.refreshWeather(west);
+        expect(adapter.requests.last.queryParameters, {
+          'lat': 62.0,
+          'lon': 27.1,
+        });
+        var east = await repo.atSection(source, 62, 27.8);
+        expect(east.weather, isNull);
+        east = await repo.refreshWeather(east);
+        expect(adapter.requests.last.queryParameters, {
+          'lat': 62.0,
+          'lon': 27.8,
+        });
+        expect(east.travelKey, isNot(west.travelKey));
+
+        adapter.routes.clear();
+        final saved = (await repo.savedAt(62.0005, 27.4))!;
+        expect(saved.details!.kind, WaterbodyKind.river);
+        west = await repo.atSection(saved, 62, 27.1);
+        east = await repo.atSection(saved, 62, 27.8);
+        expect(west.section, (latitude: 62.0, longitude: 27.1));
+        expect(east.section, (latitude: 62.0, longitude: 27.8));
+        expect(west.weather!.current!.airTemperatureK, 274.65);
+        expect(east.weather!.current!.airTemperatureK, 280.65);
+        final another = await repo.atSection(saved, 62, 27.4);
+        expect(another.weather, isNull);
+      },
+    );
+
     test('asks for travel by car from the approximate position', () async {
       adapter.on(
         'GET',
@@ -383,6 +450,7 @@ void main() {
     ) async {
       final details = WaterbodyDetails.fromJson({
         'kind': 'river',
+        'source': {'id': 'osm-rivers'},
         'area_m2': 125000,
         'centroid': {'latitude': 64.22, 'longitude': 27.72},
       });
@@ -399,6 +467,10 @@ void main() {
         details: details,
       );
       expect(find.byTooltip('River'), findsOneWidget);
+      expect(
+        find.text('© OpenStreetMap contributors · ODbL 1.0'),
+        findsOneWidget,
+      );
       expect(
         find.byKey(const ValueKey('missing-measured-depths')),
         findsOneWidget,

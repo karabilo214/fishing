@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/core/units/display_units.dart';
@@ -10,6 +11,7 @@ import 'package:fishtactix/features/favorites/presentation/favorites_sheet.dart'
 import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/offline_area.dart';
+import 'package:fishtactix/features/map/domain/outline.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
 import 'package:fishtactix/features/map/presentation/offline_areas_sheet.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
@@ -84,6 +86,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Basemap? _basemap;
   MapLibreMapController? _controller;
   bool _styleLoaded = false;
+  Circle? _sectionMarker;
+  int _markerGeneration = 0;
   _Selection _selection = const _Nothing();
   int _request = 0;
 
@@ -102,6 +106,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   /// The waterbody the camera was last fitted to; refreshes do not move it.
   String? _framedId;
+  RiverSection? _framedSection;
 
   @override
   void initState() {
@@ -163,20 +168,37 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   /// facts that are missing or older than [WaterbodyFacts.refreshAfter].
   Future<void> _select(LatLng at) async {
     final request = ++_request;
-    final saved = await _repo.savedAt(at.latitude, at.longitude);
+    final cached = await _repo.savedAt(at.latitude, at.longitude);
+    final saved = cached == null
+        ? null
+        : await _repo.atSection(cached, at.latitude, at.longitude);
     if (!mounted || request != _request) {
       return;
     }
-    await _show(saved == null ? const _Loading() : _Found(saved));
-    if (saved != null && !saved.isStale(DateTime.now())) {
-      unawaited(_loadTravel(saved));
-      await _refreshWeather(saved, request);
-      return;
-    }
+    await _show(
+      saved == null ? const _Loading() : _Found(saved),
+      frame: saved?.section != null,
+    );
     _Selection next;
     try {
-      final fresh = await _repo.fetchAt(at.latitude, at.longitude);
-      next = fresh == null ? const _Missing() : _Found(fresh);
+      // A precise river may have been added over an older lake outline.
+      final candidate = await _repo.waterbodyAt(at.latitude, at.longitude);
+      if (saved != null &&
+          candidate?.id == saved.summary.id &&
+          !saved.isStale(DateTime.now())) {
+        next = _Found(saved);
+      } else {
+        final fresh = candidate == null
+            ? null
+            : await _repo.fetchAt(
+                at.latitude,
+                at.longitude,
+                candidate: candidate,
+              );
+        next = fresh == null
+            ? const _Missing()
+            : _Found(await _repo.atSection(fresh, at.latitude, at.longitude));
+      }
     } on NetworkFailure {
       next = saved == null ? const _Offline() : _Found(saved, offline: true);
     } on AppFailure {
@@ -197,17 +219,18 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final point = ref.read(weatherFactsProvider).value?.point;
     final outline = facts.outline;
     final id = facts.summary.id;
+    final key = facts.travelKey;
+    final distance = _distanceToSelection(facts, point);
     if (point == null ||
         outline == null ||
-        _travel.containsKey(id) ||
-        outline.distanceMeters(point.latitude, point.longitude) <
-            WaterbodyCard.nearM) {
+        _travel.containsKey(key) ||
+        (distance != null && distance < WaterbodyCard.nearM)) {
       return;
     }
     try {
-      final travel = await _repo.travel(id, point);
+      final travel = await _repo.travel(id, point, section: facts.section);
       if (mounted) {
-        setState(() => _travel[id] = travel);
+        setState(() => _travel[key] = travel);
       }
     } on AppFailure {
       // Without a network or a provider the card shows the straight distance.
@@ -229,11 +252,14 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     }
   }
 
-  Future<void> _show(_Selection selection) async {
+  Future<void> _show(_Selection selection, {bool frame = true}) async {
     setState(() => _selection = selection);
     await _showZones(selection is _Found ? selection.facts.depths : null);
+    await _markSection(selection is _Found ? selection.facts : null);
     if (selection case _Found(:final facts)
-        when facts.summary.id != _framedId) {
+        when frame &&
+            (facts.section != _framedSection ||
+                facts.summary.id != _framedId)) {
       await _frame(facts);
     }
   }
@@ -247,6 +273,23 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       return;
     }
     _framedId = facts.summary.id;
+    _framedSection = facts.section;
+    final section = facts.section;
+    if (section != null) {
+      final request = _request;
+      final zoom = math.max<double>(controller.cameraPosition?.zoom ?? 13, 13);
+      await controller.animateCamera(
+        CameraUpdate.newLatLngZoom(
+          LatLng(section.latitude, section.longitude),
+          zoom,
+        ),
+      );
+      if (!mounted || request != _request) return;
+      await controller.animateCamera(
+        CameraUpdate.scrollBy(0, MediaQuery.sizeOf(context).height * 0.25),
+      );
+      return;
+    }
     final b = outline.bounds;
     final size = MediaQuery.sizeOf(context);
     // The card takes at most half of the screen (see the panel below).
@@ -264,11 +307,63 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     );
   }
 
+  Future<void> _markSection(WaterbodyFacts? facts) async {
+    final controller = _controller;
+    if (controller == null || !_styleLoaded || !mounted) return;
+    final request = _request;
+    final generation = ++_markerGeneration;
+    final selected = facts?.section;
+    final old = _sectionMarker;
+    _sectionMarker = null;
+    if (old != null) {
+      await controller.removeCircle(old);
+    }
+    if (selected == null ||
+        !mounted ||
+        request != _request ||
+        generation != _markerGeneration) {
+      return;
+    }
+    final scheme = Theme.of(context).colorScheme;
+    String hex(Color color) =>
+        '#${color.toARGB32().toRadixString(16).padLeft(8, '0').substring(2)}';
+    final marker = await controller.addCircle(
+      CircleOptions(
+        geometry: LatLng(selected.latitude, selected.longitude),
+        circleRadius: 6,
+        circleColor: hex(scheme.primary),
+        circleStrokeWidth: 2,
+        circleStrokeColor: hex(scheme.onPrimary),
+      ),
+    );
+    if (!mounted || request != _request || generation != _markerGeneration) {
+      await controller.removeCircle(marker);
+      return;
+    }
+    _sectionMarker = marker;
+  }
+
+  double? _distanceToSelection(WaterbodyFacts facts, GridPoint? user) {
+    if (user == null) return null;
+    final section = facts.section;
+    if (section != null) {
+      return Outline.pointDistanceMeters(
+        user.latitude,
+        user.longitude,
+        section.latitude,
+        section.longitude,
+      );
+    }
+    return facts.outline?.distanceMeters(user.latitude, user.longitude);
+  }
+
   Future<void> _clear() async {
-    _request++;
+    final request = ++_request;
     _framedId = null;
+    _framedSection = null;
     setState(() => _selection = const _Nothing());
     await _showZones(null);
+    if (request == _request) await _markSection(null);
   }
 
   Future<void> _showZones(WaterbodyDepths? depths) async {
@@ -382,11 +477,13 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           favorite: !favorite,
           name: facts.summary.name,
           latitude:
+              facts.section?.latitude ??
               details?.centroidLatitude ??
               (bounds == null
                   ? null
                   : (bounds.minLatitude + bounds.maxLatitude) / 2),
           longitude:
+              facts.section?.longitude ??
               details?.centroidLongitude ??
               (bounds == null
                   ? null
@@ -500,6 +597,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     _styleLoaded = true;
                     final selection = _selection;
                     unawaited(
+                      _markSection(
+                        selection is _Found ? selection.facts : null,
+                      ),
+                    );
+                    unawaited(
                       _showZones(
                         selection is _Found ? selection.facts.depths : null,
                       ),
@@ -587,15 +689,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       format: format,
       savedAt: offline ? facts.fetchedAt : null,
       details: facts.details,
-      distanceM: switch ((facts.outline, userPoint)) {
-        (final outline?, final point?) => outline.distanceMeters(
-          point.latitude,
-          point.longitude,
-        ),
-        _ => null,
-      },
+      distanceM: _distanceToSelection(facts, userPoint),
+      section: facts.section,
       weather: facts.weather,
-      travel: _travel[facts.summary.id],
+      travel: _travel[facts.travelKey],
       favorite: favorite,
       onToggleFavorite: owner == null || favorite == null
           ? null

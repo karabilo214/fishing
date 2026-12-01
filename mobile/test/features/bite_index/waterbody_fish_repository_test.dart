@@ -26,6 +26,7 @@ void main() {
             'data': {
               'waterbody_id': id,
               'basin': {'name': 'Fixture basin'},
+              'basin_policy': basinEligibilityPolicy,
               'basin_species': [
                 if (id == 'unknown')
                   {
@@ -68,6 +69,51 @@ void main() {
       expect(await reopened.watch('unseen').first, isNull);
       await reopened.refresh('one');
       expect(adapter.requests.length, 3);
+    },
+  );
+  test(
+    'unfiltered old basin cache is hidden and refreshed immediately',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final adapter = FakeAdapter();
+      Map<String, Object?> response({bool current = false}) => {
+        'data': {
+          'waterbody_id': 'pond',
+          'status': 'observed',
+          'species': [
+            {'scientific_name': 'Rutilus rutilus', 'evidence': <Object?>[]},
+          ],
+          if (current) 'basin_policy': basinEligibilityPolicy,
+          'basin_species': [
+            {
+              'scientific_name': current ? 'Cyprinus carpio' : 'Mugil cephalus',
+              'evidence': <Object?>[],
+            },
+          ],
+        },
+      };
+      adapter.on('GET', '/waterbodies/pond/fish', (_) => json(200, response()));
+      final api = ApiClient(
+        Dio(BaseOptions(baseUrl: 'http://test/api/v1'))
+          ..httpClientAdapter = adapter,
+      );
+      final repo = WaterbodyFishRepository(db, api);
+      await repo.refresh('pond');
+      var facts = (await repo.watch('pond').first)!;
+      expect(facts.basinSpecies, isEmpty);
+      expect(facts.species.single.scientificName, 'Rutilus rutilus');
+      adapter.on(
+        'GET',
+        '/waterbodies/pond/fish',
+        (_) => json(200, response(current: true)),
+      );
+      await repo.refresh('pond');
+      facts = (await repo.watch('pond').first)!;
+      expect(facts.basinSpecies.single.scientificName, 'Cyprinus carpio');
+      expect(adapter.requests, hasLength(2));
+      adapter.routes.clear();
+      expect((await repo.watch('pond').first)!.basinSpecies, hasLength(1));
     },
   );
 }

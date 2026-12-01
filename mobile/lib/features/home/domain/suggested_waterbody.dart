@@ -31,21 +31,27 @@ class WaterbodyImage {
 
 /// Outer rings of a GeoJSON MultiPolygon as (longitude, latitude) pairs.
 List<List<(double, double)>> outlineRings(Object? geojson) {
-  if (geojson is! Map<String, Object?> || geojson['type'] != 'MultiPolygon') {
-    return const [];
-  }
-  final rings = <List<(double, double)>>[];
-  for (final polygon in geojson['coordinates']! as List<Object?>) {
-    final outer = (polygon! as List<Object?>).first! as List<Object?>;
-    rings.add([
-      for (final point in outer)
-        (
-          ((point! as List<Object?>)[0]! as num).toDouble(),
-          ((point as List<Object?>)[1]! as num).toDouble(),
-        ),
-    ]);
-  }
-  return rings;
+  if (geojson is! Map<String, Object?>) return const [];
+  final coordinates = geojson['coordinates'] as List<Object?>?;
+  if (coordinates == null) return const [];
+  final lines = switch (geojson['type']) {
+    'LineString' => <Object?>[coordinates],
+    'MultiLineString' => coordinates,
+    'MultiPolygon' => [
+      for (final polygon in coordinates) (polygon! as List<Object?>).first,
+    ],
+    _ => <Object?>[],
+  };
+  return [
+    for (final line in lines)
+      [
+        for (final point in line! as List<Object?>)
+          (
+            ((point! as List<Object?>)[0]! as num).toDouble(),
+            ((point as List<Object?>)[1]! as num).toDouble(),
+          ),
+      ],
+  ];
 }
 
 /// A waterbody offered on the home screen: the user's favourites first, then
@@ -63,6 +69,8 @@ class SuggestedWaterbody {
     this.outline = const [],
     this.image,
     this.meanDepthM,
+    this.source,
+    this.axisOnly = false,
   });
 
   /// `GET /waterbodies/nearby` item as stored locally.
@@ -72,6 +80,11 @@ class SuggestedWaterbody {
       id: json['id']! as String,
       name: json['name'] as String?,
       kind: json['kind'] as String?,
+      source: (json['source'] as Map<String, Object?>?)?['id'] as String?,
+      axisOnly: [
+        'LineString',
+        'MultiLineString',
+      ].contains((json['outline_preview'] as Map<String, Object?>?)?['type']),
       areaM2: (json['area_m2'] as num?)?.toDouble(),
       meanDepthM:
           ((json['depth_avg'] as Map<String, Object?>?)?['value_m'] as num?)
@@ -88,8 +101,10 @@ class SuggestedWaterbody {
   final String id;
   final String? name;
 
-  /// lake, reservoir or regulated_lake; null for a favourite not loaded yet.
+  /// Source kind, including river; null for a favourite not loaded yet.
   final String? kind;
+  final String? source;
+  final bool axisOnly;
   final double? areaM2;
   final double? meanDepthM;
 
@@ -124,6 +139,8 @@ List<SuggestedWaterbody> suggest({
         id: f.id,
         name: f.name ?? byId[f.id]?.name,
         kind: byId[f.id]?.kind,
+        source: byId[f.id]?.source ?? f.source,
+        axisOnly: byId[f.id]?.axisOnly ?? f.axisOnly,
         areaM2: byId[f.id]?.areaM2,
         meanDepthM: byId[f.id]?.meanDepthM ?? f.meanDepthM,
         latitude: f.latitude,

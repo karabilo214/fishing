@@ -158,30 +158,35 @@ class WaterbodyDetails {
     required this.areaM2,
     required this.centroidLatitude,
     required this.centroidLongitude,
+    this.source,
   });
 
   factory fromJson(Map<String, Object?> json) {
     final centroid = json['centroid']! as Map<String, Object?>;
     return WaterbodyDetails(
+      source: (json['source'] as Map<String, Object?>?)?['id'] as String?,
       kind: switch (json['kind']) {
         'reservoir' => WaterbodyKind.reservoir,
         'regulated_lake' => WaterbodyKind.regulatedLake,
         'river' => WaterbodyKind.river,
         _ => WaterbodyKind.lake,
       },
-      areaM2: (json['area_m2']! as num).toDouble(),
+      areaM2: (json['area_m2'] as num?)?.toDouble(),
       centroidLatitude: (centroid['latitude']! as num).toDouble(),
       centroidLongitude: (centroid['longitude']! as num).toDouble(),
     );
   }
 
+  final String? source;
   final WaterbodyKind kind;
-  final double areaM2;
+  final double? areaM2;
 
   /// A point inside the waterbody; the weather is asked for here.
   final double centroidLatitude;
   final double centroidLongitude;
 }
+
+typedef RiverSection = ({double latitude, double longitude});
 
 /// What the map shows for one waterbody, from the network or saved earlier.
 class WaterbodyFacts {
@@ -193,6 +198,7 @@ class WaterbodyFacts {
     this.outline,
     this.weather,
     this.weatherFetchedAt,
+    this.section,
   });
 
   /// Saved facts older than this are shown at once and refreshed when the
@@ -214,6 +220,24 @@ class WaterbodyFacts {
   final ForecastFacts? weather;
   final DateTime? weatherFetchedAt;
 
+  /// Private tapped location; independent of the river's overall extent.
+  final RiverSection? section;
+
+  GridPoint? get weatherLocation {
+    final selected = section;
+    final source = details;
+    if (selected != null) {
+      return GridPoint.rounded(selected.latitude, selected.longitude);
+    }
+    return source == null
+        ? null
+        : GridPoint.rounded(source.centroidLatitude, source.centroidLongitude);
+  }
+
+  String get travelKey => section == null
+      ? summary.id
+      : '${summary.id}/${section!.latitude}/${section!.longitude}';
+
   /// Copies saved before the card had details are refreshed at once.
   bool isStale(DateTime now) =>
       details == null || now.difference(fetchedAt) >= refreshAfter;
@@ -232,7 +256,23 @@ class WaterbodyFacts {
         outline: outline,
         weather: weather,
         weatherFetchedAt: fetchedAt,
+        section: section,
       );
+
+  WaterbodyFacts atSection(
+    RiverSection point, {
+    ForecastFacts? weather,
+    DateTime? weatherFetchedAt,
+  }) => WaterbodyFacts(
+    summary: summary,
+    depths: depths,
+    fetchedAt: fetchedAt,
+    details: details,
+    outline: outline,
+    section: point,
+    weather: weather,
+    weatherFetchedAt: weatherFetchedAt,
+  );
 }
 
 /// Travel by car to the nearest shore point (`GET /waterbodies/{id}/route`).

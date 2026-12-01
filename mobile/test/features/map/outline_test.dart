@@ -48,6 +48,25 @@ void main() {
     expect(lake.distanceMeters(61.2, 24), closeTo(11120, 30));
   });
 
+  test(
+    'a long river axis measures distance to segments without a water area',
+    () {
+      final river = Outline.fromGeoJson({
+        'type': 'MultiLineString',
+        'coordinates': [
+          [
+            [27.0, 62.0],
+            [28.0, 62.0],
+          ],
+        ],
+      });
+      expect(river.isCenterLine, isTrue);
+      expect(river.contains(62, 27.5), isFalse);
+      expect(river.distanceMeters(62, 27.5), closeTo(0, 0.01));
+      expect(river.distanceMeters(62.001, 27.5), closeTo(111.2, 1));
+    },
+  );
+
   test('rejects geometry that is not a polygon', () {
     for (final geometry in <Map<String, Object?>>[
       {

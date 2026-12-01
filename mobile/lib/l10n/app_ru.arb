@@ -336,5 +336,6 @@
       }
     }
   },
-  "waterbodyKindRiver": "Река"
+  "waterbodyKindRiver": "Река",
+  "waterbodyRiverSection": "Участок реки"
 }

@@ -102,12 +102,14 @@ class HybridForecastPanel extends ConsumerStatefulWidget {
   const new({
     required this.waterbodyId,
     this.latitude,
+    this.longitude,
     this.meanDepthM,
     this.waterTemperatureK,
     super.key,
   });
   final String waterbodyId;
   final double? latitude;
+  final double? longitude;
   final double? meanDepthM;
   final double? waterTemperatureK;
   @override
@@ -163,8 +165,52 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
         (model, model.assess(now, facts)),
     ]..sort((a, b) => (b.$2.index ?? -1).compareTo(a.$2.index ?? -1));
     final best = featured.firstOrNull;
+    Future<void> saveForecast(
+      HybridActivityModel model,
+      HybridAssessment assessment,
+    ) async {
+      if (owner == null) return;
+      await ref
+          .read(activityChecksRepositoryProvider)
+          .save(
+            owner: owner,
+            waterbody: widget.waterbodyId,
+            species: model.species,
+            version: bundle.version,
+            at: now,
+            inputs: facts,
+            prediction: assessment,
+            presenceContext: {
+              'presence_scope': species.contains(model.species)
+                  ? 'waterbody_or_personal_evidence'
+                  : 'basin_context',
+              'basin_name': local.value?.basinName,
+              'basin_policy': basinEligibilityPolicy,
+              if (widget.latitude != null && widget.longitude != null)
+                'selected_point': {
+                  'latitude': widget.latitude,
+                  'longitude': widget.longitude,
+                },
+            },
+          );
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.activitySaved)));
+      }
+    }
+
+    final nameCounts = <String, int>{};
+    for (final model in [...models, ...basinModels]) {
+      final label = _displaySpecies(l10n, bundle, model.species).toLowerCase();
+      nameCounts.update(label, (count) => count + 1, ifAbsent: () => 1);
+    }
     Widget speciesTile(HybridActivityModel model, {bool regional = false}) {
       final assessment = model.assess(now, facts);
+      final label = _displaySpecies(l10n, bundle, model.species);
+      final subtitle = [
+        if (regional) l10n.activityBasinCandidate,
+        if ((nameCounts[label.toLowerCase()] ?? 0) > 1) model.species,
+      ].join('\n');
       return Padding(
         padding: const EdgeInsets.only(bottom: 6),
         child: Material(
@@ -179,10 +225,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             tilePadding: const EdgeInsets.symmetric(horizontal: 12),
             dense: true,
             leading: const FishIcon(size: 24),
-            title: Text(
-              _displaySpecies(l10n, bundle, model.species),
-              style: theme.textTheme.titleSmall,
-            ),
+            title: Text(label, style: theme.textTheme.titleSmall),
             trailing: Text(
               assessment.index == null
                   ? '—'
@@ -192,35 +235,15 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            subtitle: regional
-                ? Text(
-                    l10n.activityBasinCandidate,
-                    style: theme.textTheme.labelSmall,
-                  )
-                : null,
+            subtitle: subtitle.isEmpty
+                ? null
+                : Text(subtitle, style: theme.textTheme.labelSmall),
             children: [
               if (owner != null && assessment.index != null)
                 TextButton.icon(
                   icon: const Icon(Icons.bookmark_add_outlined),
                   label: Text(l10n.activitySave),
-                  onPressed: () async {
-                    await ref
-                        .read(activityChecksRepositoryProvider)
-                        .save(
-                          owner: owner,
-                          waterbody: widget.waterbodyId,
-                          species: model.species,
-                          version: bundle.version,
-                          at: now,
-                          inputs: facts,
-                          prediction: assessment,
-                        );
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n.activitySaved)),
-                      );
-                    }
-                  },
+                  onPressed: () => saveForecast(model, assessment),
                 ),
             ],
           ),
@@ -289,11 +312,21 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             ],
           ),
           children: [
+            if (owner != null && best != null && best.$2.index != null)
+              FilledButton.icon(
+                key: const ValueKey('save-current-forecast'),
+                icon: const Icon(Icons.bookmark_add_outlined),
+                label: Text(
+                  '${l10n.activitySave}: '
+                  '${_displaySpecies(l10n, bundle, best.$1.species)}',
+                ),
+                onPressed: () => saveForecast(best.$1, best.$2),
+              ),
             if (history.isEmpty) Text(l10n.activityNoChecks),
             for (final check in history)
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(_savedLabel(l10n, check)),
+                title: Text(_savedLabel(l10n, bundle, check)),
                 subtitle: check.observedCount == null
                     ? null
                     : Text(
@@ -387,9 +420,13 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
   }
 }
 
-String _savedLabel(AppLocalizations l10n, ActivityCheck check) {
+String _savedLabel(
+  AppLocalizations l10n,
+  HybridBundle bundle,
+  ActivityCheck check,
+) {
   final prediction = jsonDecode(check.prediction) as Map<String, Object?>;
   final time = DateFormat.Md().add_Hm().format(check.createdAt.toLocal());
-  return '${_species(l10n, check.species)} · $time · '
+  return '${_displaySpecies(l10n, bundle, check.species)} · $time · '
       '${_value((prediction['index'] as num?)?.toDouble())}';
 }

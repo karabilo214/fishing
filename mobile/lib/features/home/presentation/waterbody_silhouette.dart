@@ -5,10 +5,11 @@ import 'package:material_ui/material_ui.dart';
 /// The shape of a waterbody drawn from its light outline: always available,
 /// works offline, shown until a picture exists.
 class WaterbodySilhouette extends StatelessWidget {
-  const new({required this.rings, super.key});
+  const new({required this.rings, this.axisOnly = false, super.key});
 
   /// Outer rings as (longitude, latitude).
   final List<List<(double, double)>> rings;
+  final bool axisOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +19,7 @@ class WaterbodySilhouette extends StatelessWidget {
       child: CustomPaint(
         painter: _SilhouettePainter(
           rings,
+          axisOnly: axisOnly,
           fill: scheme.primary.withValues(alpha: 0.35),
           stroke: scheme.primary,
         ),
@@ -28,9 +30,15 @@ class WaterbodySilhouette extends StatelessWidget {
 }
 
 class _SilhouettePainter extends CustomPainter {
-  new(this.rings, {required this.fill, required this.stroke});
+  new(
+    this.rings, {
+    required this.fill,
+    required this.stroke,
+    required this.axisOnly,
+  });
 
   final List<List<(double, double)>> rings;
+  final bool axisOnly;
   final Color fill;
   final Color stroke;
 
@@ -59,28 +67,43 @@ class _SilhouettePainter extends CustomPainter {
     final scale = math.min(size.width * 0.7 / w, size.height * 0.7 / h);
     final dx = (size.width - w * scale) / 2;
     final dy = (size.height - h * scale) / 2;
-    final path = Path()..fillType = PathFillType.evenOdd;
+    final surface = Path()..fillType = PathFillType.evenOdd;
+    final axis = Path();
     for (final ring in rings) {
+      if (ring.length < 2) continue;
+      final closed = !axisOnly && ring.first == ring.last;
+      final path = closed ? surface : axis;
       for (var i = 0; i < ring.length; i++) {
         final x = dx + (ring[i].$1 * kx - minX) * scale;
         final y = dy + (maxY - ring[i].$2) * scale;
         i == 0 ? path.moveTo(x, y) : path.lineTo(x, y);
       }
-      path.close();
+      if (closed) path.close();
     }
     canvas
-      ..drawPath(path, Paint()..color = fill)
+      ..drawPath(surface, Paint()..color = fill)
       ..drawPath(
-        path,
+        surface,
         Paint()
           ..color = stroke
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2
           ..strokeJoin = StrokeJoin.round,
+      )
+      ..drawPath(
+        axis,
+        Paint()
+          ..color = stroke
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..strokeCap = StrokeCap.round,
       );
   }
 
   @override
   bool shouldRepaint(_SilhouettePainter old) =>
-      old.rings != rings || old.fill != fill || old.stroke != stroke;
+      old.rings != rings ||
+      old.axisOnly != axisOnly ||
+      old.fill != fill ||
+      old.stroke != stroke;
 }

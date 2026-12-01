@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:fishtactix/core/theme/app_colors.dart';
-
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
@@ -26,6 +25,7 @@ class WaterbodyCard extends StatelessWidget {
     this.weather,
     this.travel,
     this.waterTemperatureK,
+    this.section,
     this.favorite,
     this.onToggleFavorite,
     super.key,
@@ -55,6 +55,7 @@ class WaterbodyCard extends StatelessWidget {
 
   /// Source water measurement in kelvins; never the air temperature.
   final double? waterTemperatureK;
+  final RiverSection? section;
 
   /// Null hides the star (no owner yet).
   final bool? favorite;
@@ -145,7 +146,9 @@ class WaterbodyCard extends StatelessWidget {
                     _WaterbodyFact(
                       icon: Icons.water_outlined,
                       label: _kindLabel(d.kind, l10n),
-                      value: format.area(d.areaM2),
+                      value: d.kind == WaterbodyKind.river
+                          ? l10n.waterbodyRiverSection
+                          : format.area(d.areaM2),
                     ),
                   if (distanceM case final double m)
                     _WaterbodyFact(
@@ -226,11 +229,19 @@ class WaterbodyCard extends StatelessWidget {
             const SizedBox(height: 12),
             HybridForecastPanel(
               waterbodyId: summary.id,
-              latitude: details?.centroidLatitude,
+              latitude: section?.latitude ?? details?.centroidLatitude,
+              longitude: section?.longitude,
               meanDepthM: depths.meanDepthM,
               waterTemperatureK: waterTemperatureK,
             ),
             const SizedBox(height: 4),
+            if (details?.source == 'osm-rivers') ...[
+              const SizedBox(height: 8),
+              Text(
+                '© OpenStreetMap contributors · ODbL 1.0',
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
             if (depths.attributions.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(

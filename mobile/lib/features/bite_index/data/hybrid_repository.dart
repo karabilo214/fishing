@@ -10,7 +10,7 @@ import 'package:flutter_riverpod/misc.dart';
 import 'package:uuid/uuid.dart';
 
 class HybridBundle {
-  new(String content)
+  new(String content, {this.localizedNames = const {}})
     : version = sha256.convert(utf8.encode(content)).toString(),
       json = jsonDecode(content) as Map<String, Object?> {
     if (json['format'] != 'experimental-hybrid-mobile/v1' ||
@@ -21,6 +21,7 @@ class HybridBundle {
 
   final String version;
   final Map<String, Object?> json;
+  final Map<String, Object?> localizedNames;
   List<HybridActivityModel> get models => (json['models']! as List<Object?>)
       .map((m) => HybridActivityModel(m! as Map<String, Object?>))
       .toList();
@@ -55,10 +56,22 @@ class HybridBundle {
   }
 
   String displayName(String name, String language) {
+    final locale = language.toLowerCase().split(RegExp('[-_]')).first;
     final taxa = json['taxa'] as Map<String, Object?>?;
     final taxon = taxa?[name] as Map<String, Object?>?;
     final names = taxon?['names'] as Map<String, Object?>?;
-    return names?[language] as String? ?? names?['en'] as String? ?? name;
+    final reviewed = localizedNames[name] as Map<String, Object?>?;
+    for (final value in [reviewed?[locale], names?[locale]]) {
+      if (value is! String || value.trim().isEmpty) continue;
+      final label = value.trim();
+      if ((locale == 'ru' || locale == 'uk') &&
+          (!RegExp('[А-Яа-яЁёІіЇїЄєҐґ]').hasMatch(label) ||
+              RegExp('[A-Za-z]').hasMatch(label))) {
+        continue;
+      }
+      return label[0].toUpperCase() + label.substring(1);
+    }
+    return name;
   }
 
   List<Map<String, Object?>> validation(String cohort) {
@@ -81,11 +94,17 @@ class HybridBundle {
   }
 }
 
-final hybridBundleProvider = FutureProvider<HybridBundle>(
-  (ref) async => HybridBundle(
-    await rootBundle.loadString('assets/models/hybrid_activity.json'),
-  ),
-);
+final hybridBundleProvider = FutureProvider<HybridBundle>((ref) async {
+  final files = await Future.wait([
+    rootBundle.loadString('assets/models/hybrid_activity.json'),
+    rootBundle.loadString('assets/models/fish_names.json'),
+  ]);
+  final labels = jsonDecode(files[1]) as Map<String, Object?>;
+  return HybridBundle(
+    files[0],
+    localizedNames: labels['names']! as Map<String, Object?>,
+  );
+});
 
 final activityClockProvider = StreamProvider<DateTime>((ref) async* {
   yield DateTime.now();

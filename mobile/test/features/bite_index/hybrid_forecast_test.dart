@@ -1,4 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
+
+import 'package:drift/native.dart';
+import 'package:fishtactix/core/db/app_database.dart';
 
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
@@ -11,6 +15,131 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets(
+    'signed-in user saves a basin-only forecast from saved forecasts',
+    (tester) async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await tester.runAsync(() => db.customSelect('SELECT 1').get());
+      final bundle = HybridBundle(
+        File('assets/models/hybrid_activity.json').readAsStringSync(),
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            favoritesOwnerProvider.overrideWithValue('signed-in-account'),
+            hybridBundleProvider.overrideWith((ref) async => bundle),
+            waterbodyFishProvider.overrideWith(
+              (ref, id) => Stream.value(
+                WaterbodyFishFacts(
+                  species: const [],
+                  basinSpecies: const [LocalFish('Esox lucius')],
+                  basinName: 'Oulujoki',
+                  status: 'unknown',
+                  at: DateTime(2026),
+                ),
+              ),
+            ),
+            activityClockProvider.overrideWith(
+              (ref) => Stream.value(DateTime(2026, 6)),
+            ),
+          ],
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: HybridForecastPanel(
+                  waterbodyId: 'river',
+                  latitude: 64.2,
+                  longitude: 27.72,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('My saved forecasts'));
+      await tester.tap(find.text('My saved forecasts'));
+      await tester.pumpAndSettle();
+      final save = find.byKey(const ValueKey('save-current-forecast'));
+      await tester.ensureVisible(save);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      final rows = (await tester.runAsync(
+        () => db.select(db.activityChecks).get(),
+      ))!;
+      expect(rows, hasLength(1));
+      expect(rows.single.ownerId, 'signed-in-account');
+      expect(rows.single.waterbodyId, 'river');
+      expect(rows.single.species, 'Esox lucius');
+      expect(rows.single.observedCount, isNull);
+      final inputs = jsonDecode(rows.single.inputs) as Map<String, Object?>;
+      final presence = inputs['presence_context']! as Map<String, Object?>;
+      expect(presence['selected_point'], {
+        'latitude': 64.2,
+        'longitude': 27.72,
+      });
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(milliseconds: 1));
+    },
+  );
+
+  testWidgets(
+    'different taxa with the same local name remain distinguishable',
+    (tester) async {
+      final bundle = HybridBundle(
+        File('assets/models/hybrid_activity.json').readAsStringSync(),
+        localizedNames: {
+          'Coregonus lavaretus': {'ru': 'Сиг'},
+          'Coregonus maraena': {'ru': 'Сиг'},
+        },
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            favoritesOwnerProvider.overrideWithValue(null),
+            hybridBundleProvider.overrideWith((ref) async => bundle),
+            waterbodyFishProvider.overrideWith(
+              (ref, id) => Stream.value(
+                WaterbodyFishFacts(
+                  species: const [],
+                  basinSpecies: const [
+                    LocalFish('Coregonus lavaretus'),
+                    LocalFish('Coregonus maraena'),
+                  ],
+                  basinName: 'Oulujoki',
+                  status: 'unknown',
+                  at: DateTime(2026),
+                ),
+              ),
+            ),
+          ],
+          child: const MaterialApp(
+            locale: Locale('ru'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: HybridForecastPanel(waterbodyId: 'names'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.textContaining('Oulujoki'));
+      await tester.tap(find.textContaining('Oulujoki'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Coregonus lavaretus'), findsOneWidget);
+      expect(find.textContaining('Coregonus maraena'), findsOneWidget);
+    },
+  );
+
   testWidgets('home forwards known lake depth to the same model as details', (
     tester,
   ) async {

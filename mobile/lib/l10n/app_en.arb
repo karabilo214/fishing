@@ -614,5 +614,6 @@
       }
     }
   },
-  "waterbodyKindRiver": "River"
+  "waterbodyKindRiver": "River",
+  "waterbodyRiverSection": "River section"
 }

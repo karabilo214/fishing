@@ -7,6 +7,8 @@ import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
+const basinEligibilityPolicy = 'inland-habitat/v1';
+
 class LocalFish {
   const new(
     this.scientificName, {
@@ -56,15 +58,16 @@ class WaterbodyFishRepository {
           basinName:
               (json['basin'] as Map<String, Object?>?)?['name'] as String?,
           basinSpecies: [
-            for (final raw in json['basin_species'] as List<Object?>? ?? [])
-              if (raw is Map<String, Object?> &&
-                  raw['scientific_name'] is String)
-                LocalFish(
-                  raw['scientific_name']! as String,
-                  family: raw['family'] as String?,
-                  evidence: (raw['evidence'] as List<Object?>? ?? [])
-                      .cast<Map<String, Object?>>(),
-                ),
+            if (json['basin_policy'] == basinEligibilityPolicy)
+              for (final raw in json['basin_species'] as List<Object?>? ?? [])
+                if (raw is Map<String, Object?> &&
+                    raw['scientific_name'] is String)
+                  LocalFish(
+                    raw['scientific_name']! as String,
+                    family: raw['family'] as String?,
+                    evidence: (raw['evidence'] as List<Object?>? ?? [])
+                        .cast<Map<String, Object?>>(),
+                  ),
           ],
           species: [
             for (final raw in json['species']! as List<Object?>)
@@ -91,12 +94,16 @@ class WaterbodyFishRepository {
           ? <String, Object?>{}
           : jsonDecode(row.payload) as Map<String, Object?>;
       final needsBasin =
-          !cached.containsKey('basin_species') &&
+          (!cached.containsKey('basin_species') ||
+              cached['basin_policy'] != basinEligibilityPolicy) &&
           cached['status'] != 'unavailable';
       final unavailable =
           row != null &&
           (cached['status'] == 'unavailable' ||
-              cached['basin_reason'] == 'not_imported');
+              [
+                'not_imported',
+                'habitat_profiles_disabled',
+              ].contains(cached['basin_reason']));
       if (!force &&
           !needsBasin &&
           row != null &&

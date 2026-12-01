@@ -336,5 +336,6 @@
       }
     }
   },
-  "waterbodyKindRiver": "Fluss"
+  "waterbodyKindRiver": "Fluss",
+  "waterbodyRiverSection": "Flussabschnitt"
 }

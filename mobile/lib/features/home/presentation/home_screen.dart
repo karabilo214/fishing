@@ -332,7 +332,10 @@ class _WaterbodyCard extends ConsumerWidget {
                 excludeFromSemantics: true,
               )
             else
-              WaterbodySilhouette(rings: waterbody.outline),
+              WaterbodySilhouette(
+                rings: waterbody.outline,
+                axisOnly: waterbody.axisOnly,
+              ),
             // Darkens the lower part so the text reads over any picture.
             const DecoratedBox(
               decoration: BoxDecoration(
@@ -420,6 +423,18 @@ class _WaterbodyCard extends ConsumerWidget {
                 ],
               ),
             ),
+            if (waterbody.source == 'osm-rivers' && bytes == null)
+              Positioned(
+                top: offered ? 50 : 40,
+                left: 12,
+                right: 12,
+                child: Text(
+                  '© OpenStreetMap · ODbL 1.0',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: _onPicture,
+                  ),
+                ),
+              ),
             // The credit the picture's licence requires.
             if (image != null && bytes != null)
               Positioned(
