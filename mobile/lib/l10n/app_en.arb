@@ -425,5 +425,22 @@
         "type": "int"
       }
     }
+  },
+  "unitMm": "mm",
+  "unitIn": "in",
+  "weatherHourly": "By the hour",
+  "weatherDaily": "Next days",
+  "weatherDayRange": "{max} / {min}",
+  "weatherToday": "Today",
+  "weatherNoHourly": "No hourly forecast yet",
+  "@weatherDayRange": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
   }
 }

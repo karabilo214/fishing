@@ -76,6 +76,14 @@ class MeasurementFormatter {
         _ => throw ArgumentError.value(units.speed, 'speed'),
       }, fractionDigits);
 
+  /// Precipitation follows the length unit: millimetres or inches.
+  String precipitation(double? meters, {int fractionDigits = 1}) =>
+      _format(meters, switch (units.length) {
+        'm' => (1000, l10n.unitMm),
+        'ft' => (1 / 0.0254, l10n.unitIn),
+        _ => throw ArgumentError.value(units.length, 'length'),
+      }, fractionDigits);
+
   String pressure(double? pascals, {int fractionDigits = 1}) =>
       _format(pascals, switch (units.pressure) {
         'hpa' => (0.01, l10n.unitHpa),

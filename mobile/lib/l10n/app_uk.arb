@@ -243,5 +243,12 @@
   "fishGroupBenthivores": "Донна риба",
   "fishGroupPlanktivores": "Планктоноїдна риба",
   "fishGroupHerbivores": "Рослиноїдна риба",
-  "fishGroupOmnivores": "Всеїдна риба"
+  "fishGroupOmnivores": "Всеїдна риба",
+  "unitMm": "мм",
+  "unitIn": "дюйм",
+  "weatherHourly": "По годинах",
+  "weatherDaily": "На тиждень",
+  "weatherDayRange": "{max} / {min}",
+  "weatherToday": "Сьогодні",
+  "weatherNoHourly": "Погодинного прогнозу поки немає"
 }

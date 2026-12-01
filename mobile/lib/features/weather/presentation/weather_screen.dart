@@ -7,6 +7,7 @@ import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/alerts_section.dart';
+import 'package:fishtactix/features/weather/presentation/forecast_sections.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
 import 'package:fishtactix/features/weather/presentation/weather_labels.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -74,6 +75,20 @@ class _WeatherScreenState extends ConsumerState<WeatherScreen> {
                 const SizedBox(height: 12),
               ],
               _WeatherCard(now: facts.forecast?.current, format: format),
+              if (facts.forecast case final forecast?) ...[
+                const SizedBox(height: 12),
+                HourlyForecast(
+                  forecast: forecast,
+                  format: format,
+                  now: DateTime.now(),
+                ),
+                const SizedBox(height: 12),
+                DailyForecast(
+                  forecast: forecast,
+                  format: format,
+                  now: DateTime.now(),
+                ),
+              ],
               const SizedBox(height: 12),
               _PressureCard(forecast: facts.forecast, format: format),
               const SizedBox(height: 12),

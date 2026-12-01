@@ -44,6 +44,8 @@ class WeatherNow {
     required this.windDirectionDeg,
     required this.relativeHumidity,
     required this.symbol,
+    this.precipitationM,
+    this.earlier = false,
   });
 
   factory fromJson(Map<String, Object?> json) => WeatherNow(
@@ -55,6 +57,8 @@ class WeatherNow {
     windDirectionDeg: _number(json['wind_direction_deg']),
     relativeHumidity: _number(json['relative_humidity']),
     symbol: json['symbol'] as String?,
+    precipitationM: _number(json['precipitation_next_hour_m']),
+    earlier: json['kind'] == 'earlier_forecast',
   );
 
   final DateTime time;
@@ -69,6 +73,38 @@ class WeatherNow {
 
   /// MET Norway symbol code, e.g. `partlycloudy_day`.
   final String? symbol;
+
+  /// Precipitation in the hour starting at [time], metres.
+  final double? precipitationM;
+
+  /// A past hour from an earlier forecast, not an observation.
+  final bool earlier;
+}
+
+/// One local day of the forecast, summarised from its hours.
+class ForecastDay {
+  const new({
+    required this.date,
+    required this.minK,
+    required this.maxK,
+    required this.maxWind,
+    required this.maxGust,
+    required this.symbol,
+    required this.precipitationM,
+  });
+
+  /// Local calendar date (time part zero).
+  final DateTime date;
+  final double? minK;
+  final double? maxK;
+  final double? maxWind;
+  final double? maxGust;
+
+  /// The symbol nearest to midday that has one.
+  final String? symbol;
+
+  /// The day's total, only when every hour of it is known; never a guess.
+  final double? precipitationM;
 }
 
 /// `GET /weather/forecast` as stored locally.
@@ -78,6 +114,7 @@ class ForecastFacts {
     required this.attribution,
     required this.current,
     required this.pressureChange3hPa,
+    this.hours = const [],
   });
 
   factory fromJson(Map<String, Object?> json) {
@@ -89,7 +126,95 @@ class ForecastFacts {
       attribution: provider['attribution']! as String,
       current: current == null ? null : WeatherNow.fromJson(current),
       pressureChange3hPa: change == null ? null : _number(change['3h']),
+      hours: [
+        if (json['hours'] case final List<Object?> hours)
+          for (final hour in hours)
+            if (hour is Map<String, Object?>) WeatherNow.fromJson(hour),
+      ],
     );
+  }
+
+  /// Hourly forecast from the current hour on (hourly steps only).
+  final List<WeatherNow> hours;
+
+  /// The next [span] of hourly steps, starting with the hour containing [now].
+  List<WeatherNow> upcoming(
+    DateTime now, {
+    Duration span = const Duration(hours: 48),
+  }) {
+    final from = now.subtract(const Duration(hours: 1));
+    final until = now.add(span);
+    final future = [
+      for (final h in hours)
+        if (!h.earlier && h.time.isAfter(from) && h.time.isBefore(until)) h,
+    ];
+    // Beyond ~2.5 days the provider gives 6-hour steps: keep the hourly run.
+    final out = <WeatherNow>[];
+    for (final h in future) {
+      if (out.isNotEmpty && h.time.difference(out.last.time).inMinutes > 60) {
+        break;
+      }
+      out.add(h);
+    }
+    return out;
+  }
+
+  /// Local days from today, up to [count], summarised from the known hours.
+  List<ForecastDay> days(DateTime now, {int count = 7}) {
+    final today = DateTime(now.year, now.month, now.day);
+    final byDay = <DateTime, List<WeatherNow>>{};
+    for (final h in hours) {
+      if (h.earlier) {
+        continue;
+      }
+      final local = h.time.toLocal();
+      final day = DateTime(local.year, local.month, local.day);
+      if (!day.isBefore(today)) {
+        (byDay[day] ??= []).add(h);
+      }
+    }
+    final out = <ForecastDay>[];
+    for (final day in byDay.keys.toList()..sort()) {
+      if (out.length == count) {
+        break;
+      }
+      final list = byDay[day]!;
+      double? extreme(double? Function(WeatherNow) of, bool max) {
+        final values = [
+          for (final h in list)
+            if (of(h) case final double v) v,
+        ];
+        if (values.isEmpty) {
+          return null;
+        }
+        return values.reduce((a, b) => max ? (a > b ? a : b) : (a < b ? a : b));
+      }
+
+      String? symbol;
+      var best = 99;
+      for (final h in list) {
+        final distance = (h.time.toLocal().hour - 13).abs();
+        if (h.symbol != null && distance < best) {
+          best = distance;
+          symbol = h.symbol;
+        }
+      }
+      final rain = [for (final h in list) h.precipitationM];
+      out.add(
+        ForecastDay(
+          date: day,
+          minK: extreme((h) => h.airTemperatureK, false),
+          maxK: extreme((h) => h.airTemperatureK, true),
+          maxWind: extreme((h) => h.windSpeed, true),
+          maxGust: extreme((h) => h.windGust, true),
+          symbol: symbol,
+          precipitationM: rain.length == 24 && !rain.contains(null)
+              ? rain.fold<double>(0, (a, b) => a + b!)
+              : null,
+        ),
+      );
+    }
+    return out;
   }
 
   /// When the provider issued the forecast.

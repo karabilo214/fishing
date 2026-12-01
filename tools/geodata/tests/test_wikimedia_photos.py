@@ -28,7 +28,7 @@ class WikimediaPhotosTest(unittest.TestCase):
         line = wp.candidate(
             {
                 "item": {"value": "http://www.wikidata.org/entity/Q18335903"},
-                "itemLabel": {"value": "Pitkämö"},
+                "label": {"value": "Pitkämö", "xml:lang": "fi"},
                 "coord": {"value": "Point(22.403666944 62.575666944)"},
                 "image": {
                     "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Lake%20Pitk%C3%A4m%C3%B6_1.jpg"
@@ -40,6 +40,12 @@ class WikimediaPhotosTest(unittest.TestCase):
         self.assertAlmostEqual(line["longitude"], 22.403666944)
         self.assertEqual(line["file"], "Lake Pitkämö 1.jpg")
         self.assertIsNone(wp.candidate({"item": {"value": "x/Q1"}, "coord": {"value": "nonsense"}}))
+
+    def test_local_labels_win_over_english(self):
+        fi = {"label_lang": "fi"}
+        en = {"label_lang": "en"}
+        self.assertLess(wp.label_rank(fi), wp.label_rank(en))
+        self.assertLess(wp.label_rank(en), wp.label_rank({"label_lang": None}))
 
     def test_captured_on_takes_the_date_only(self):
         self.assertEqual(wp.captured_on({"DateTimeOriginal": "2012-06-24 18:31:02"}), "2012-06-24")

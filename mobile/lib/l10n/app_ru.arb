@@ -243,5 +243,12 @@
   "fishGroupBenthivores": "Донная рыба",
   "fishGroupPlanktivores": "Планктоноядная рыба",
   "fishGroupHerbivores": "Растительноядная рыба",
-  "fishGroupOmnivores": "Всеядная рыба"
+  "fishGroupOmnivores": "Всеядная рыба",
+  "unitMm": "мм",
+  "unitIn": "дюйм",
+  "weatherHourly": "По часам",
+  "weatherDaily": "На неделю",
+  "weatherDayRange": "{max} / {min}",
+  "weatherToday": "Сегодня",
+  "weatherNoHourly": "Почасового прогноза пока нет"
 }

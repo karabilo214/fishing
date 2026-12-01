@@ -34,16 +34,26 @@ COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 WIDTH, HEIGHT = 640, 360
 LAKE = "Q23397"
 RESERVOIR = "Q131681"
+# Direct instance-of classes instead of a subclass walk, which times out for large countries:
+# glacial lake, artificial lake.
+MORE_KINDS = ("Q211302", "Q3253281")
 FILE_PATH = re.compile(r"Special:FilePath/(.+)$")
 TAGS = re.compile(r"<[^>]+>")
 
 
+LANGUAGES = ("fi", "sv", "nb", "no", "et", "lv", "lt", "ru", "be", "uk", "pl", "de", "da", "en")
+
+
 def sparql(country):
+    """Lakes and reservoirs with a point and an image. Labels come straight from rdfs:label
+    (the label service is far slower for whole countries); one row per label language."""
+    kinds = " ".join("wd:" + k for k in (LAKE, RESERVOIR, *MORE_KINDS))
+    langs = ", ".join(f'"{lang}"' for lang in LANGUAGES)
     return f"""
-SELECT ?item ?itemLabel ?coord ?image WHERE {{
-  VALUES ?kind {{ wd:{LAKE} wd:{RESERVOIR} }}
-  ?item wdt:P31/wdt:P279* ?kind; wdt:P17 wd:{country}; wdt:P625 ?coord; wdt:P18 ?image.
-  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "fi,sv,et,lv,lt,ru,be,uk,pl,de,no,nb,en". }}
+SELECT ?item ?label ?coord ?image WHERE {{
+  VALUES ?kind {{ {kinds} }}
+  ?item wdt:P31 ?kind; wdt:P17 wd:{country}; wdt:P625 ?coord; wdt:P18 ?image.
+  OPTIONAL {{ ?item rdfs:label ?label FILTER(LANG(?label) IN ({langs})) }}
 }}"""
 
 
@@ -61,11 +71,18 @@ def candidate(binding):
         return None
     return {
         "wikidata": binding["item"]["value"].rsplit("/", 1)[-1],
-        "label": binding.get("itemLabel", {}).get("value"),
+        "label": binding.get("label", {}).get("value"),
+        "label_lang": binding.get("label", {}).get("xml:lang"),
         "latitude": point[0],
         "longitude": point[1],
         "file": urllib.parse.unquote(image.group(1)).replace("_", " "),
     }
+
+
+def label_rank(line):
+    """Local languages first, English last, no label after all."""
+    lang = line.get("label_lang")
+    return LANGUAGES.index(lang) if lang in LANGUAGES else len(LANGUAGES)
 
 
 def free_licence(meta):
@@ -113,28 +130,42 @@ def crop_16_9(image):
     return image.crop(box).resize((WIDTH, HEIGHT))
 
 
-def _get(url, params=None, accept="application/json"):
+def _get(url, params=None, accept="application/json", timeout=60):
     if urllib.parse.urlparse(url).scheme != "https":
         raise ValueError(f"Only https URLs are fetched: {url}")
     if params:
         url += "?" + urllib.parse.urlencode(params)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})  # noqa: S310 (https checked)
-    with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310 (https checked)
+    with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 (https checked)
         return response.read()
 
 
 def candidates(country, output):
-    data = json.loads(
-        _get(SPARQL_URL, {"query": sparql(country)}, "application/sparql-results+json")
-    )
-    seen = set()
+    data = None
+    for attempt in range(3):
+        try:
+            raw = _get(
+                SPARQL_URL, {"query": sparql(country)}, "application/sparql-results+json", 180
+            )
+            data = json.loads(raw)
+            break
+        except (TimeoutError, json.JSONDecodeError, OSError) as error:
+            print(f"query attempt {attempt + 1} failed: {error}", file=sys.stderr)
+            time.sleep(30)
+    if data is None:
+        raise SystemExit("Wikidata query failed")
+    best = {}
+    for binding in data["results"]["bindings"]:
+        line = candidate(binding)
+        if line is None:
+            continue
+        current = best.get(line["wikidata"])
+        if current is None or label_rank(line) < label_rank(current):
+            best[line["wikidata"]] = line
     written = 0
     with output.open("w") as out:
-        for binding in data["results"]["bindings"]:
-            line = candidate(binding)
-            if line is None or line["wikidata"] in seen:
-                continue
-            seen.add(line["wikidata"])
+        for line in best.values():
+            line.pop("label_lang", None)
             out.write(json.dumps(line, ensure_ascii=False) + "\n")
             written += 1
     print(json.dumps({"candidates": written}))

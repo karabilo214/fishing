@@ -24,6 +24,7 @@ void main() {
     expect(f.temperature(273.15), '0\u00a0°C');
     expect(f.speed(3.25), '3.3\u00a0m/s');
     expect(f.pressure(101325), '1,013.3\u00a0hPa');
+    expect(f.precipitation(0.0004), '0.4\u00a0mm');
   });
 
   test('converts all SI dimensions to imperial display units', () {
@@ -46,6 +47,7 @@ void main() {
     expect(f.temperature(233.15), '-40\u00a0°F');
     expect(f.speed(0.44704), '1\u00a0mph');
     expect(f.pressure(101325, fractionDigits: 2), '29.92\u00a0inHg');
+    expect(f.precipitation(0.0254), '1\u00a0in');
   });
 
   test('supports kilometres per hour, knots and millimetres of mercury', () {

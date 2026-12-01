@@ -243,5 +243,12 @@
   "fishGroupBenthivores": "Bodenfressende Fische",
   "fishGroupPlanktivores": "Planktonfressende Fische",
   "fishGroupHerbivores": "Pflanzenfressende Fische",
-  "fishGroupOmnivores": "Allesfresser"
+  "fishGroupOmnivores": "Allesfresser",
+  "unitMm": "mm",
+  "unitIn": "in",
+  "weatherHourly": "Stündlich",
+  "weatherDaily": "Nächste Tage",
+  "weatherDayRange": "{max} / {min}",
+  "weatherToday": "Heute",
+  "weatherNoHourly": "Noch keine stündliche Vorhersage"
 }
