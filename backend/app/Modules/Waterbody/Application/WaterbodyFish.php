@@ -31,8 +31,8 @@ final readonly class WaterbodyFish
     /** @return array<string, mixed>|null */
     public function forWaterbody(string $id): ?array
     {
-        $lake = $this->db->selectOne('SELECT source, source_id, country_code, ST_AsText(ST_Envelope(geom)) AS bbox,
-            ST_Y(ST_PointOnSurface(geom)) AS lat, ST_X(ST_PointOnSurface(geom)) AS lon
+        $lake = $this->db->selectOne('SELECT source, source_id, country_code, ST_AsText(ST_Envelope(COALESCE(geom,river_centerline))) AS bbox, geom IS NOT NULL AS has_surface,
+            ST_Y(centroid) AS lat, ST_X(centroid) AS lon
             FROM waterbodies WHERE id = ?', [$id]);
         if (! $lake instanceof stdClass || ! is_string($lake->bbox) || ! is_numeric($lake->lat) || ! is_numeric($lake->lon)) {
             return null;
@@ -40,6 +40,9 @@ final readonly class WaterbodyFish
         $curated = $this->reports->find(is_string($lake->source) ? $lake->source : '', is_string($lake->source_id) ? $lake->source_id : '', is_string($lake->country_code) ? $lake->country_code : '');
         $context = $this->basins->forWaterbody($id);
         $unknown = [...$context, 'waterbody_id' => $id, 'status' => $curated === [] ? 'unknown' : 'observed', 'species' => $curated, 'checked_at' => now()->toIso8601String(), 'truncated' => false];
+        if (! $lake->has_surface) {
+            return [...$unknown, 'reason' => 'river_surface_unknown'];
+        }
         if (! $this->access->allows(GbifFish::ID)) {
             return [...$unknown, 'reason' => 'provider_disabled'];
         }

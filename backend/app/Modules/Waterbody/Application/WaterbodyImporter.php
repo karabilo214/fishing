@@ -13,7 +13,8 @@ use JsonException;
  * Imports newline-delimited GeoJSON features prepared by `tools/geodata` (e.g. HydroLAKES).
  *
  * Idempotent: rows are upserted by (source, source_id) with a deterministic UUID. Geometries
- * are made valid and stored as MultiPolygon; values keep their source status (reported or
+ * are stored as mapped MultiPolygon surfaces or explicit river MultiLineString axes;
+ * values keep their source status (reported or
  * modelled). Nothing missing is filled in.
  */
 final readonly class WaterbodyImporter
@@ -60,17 +61,18 @@ final readonly class WaterbodyImporter
         if (! is_array($feature) || ! is_array($feature['properties'] ?? null) || ! is_array($feature['geometry'] ?? null)) {
             throw new InvalidArgumentException("Line {$number}: GeoJSON feature required.");
         }
-        if (! in_array($feature['geometry']['type'] ?? null, ['Polygon', 'MultiPolygon'], true)) {
-            throw new InvalidArgumentException("Line {$number}: mapped water polygon required.");
-        }
         /** @var array<string, mixed> $p */
         $p = $feature['properties'];
         $source = $p['source'] ?? null;
         $sourceId = $p['source_id'] ?? null;
         $kind = $p['kind'] ?? null;
         $area = $p['area_m2'] ?? null;
-        if (! is_string($source) || $source === '' || ! is_string($sourceId) || $sourceId === '' || ! in_array($kind, self::KINDS, true) || ! is_numeric($area) || (float) $area <= 0) {
-            throw new InvalidArgumentException("Line {$number}: source, kind and positive area required.");
+        $line = in_array($feature['geometry']['type'] ?? null, ['LineString', 'MultiLineString'], true);
+        $polygon = in_array($feature['geometry']['type'] ?? null, ['Polygon', 'MultiPolygon'], true);
+        if (! is_string($source) || $source === '' || ! is_string($sourceId) || $sourceId === '' || ! in_array($kind, self::KINDS, true)
+            || (! $line && ! $polygon) || ($line && ($kind !== 'river' || $area !== null))
+            || ($polygon && (! is_numeric($area) || ! is_finite((float) $area) || (float) $area <= 0))) {
+            throw new InvalidArgumentException("Line {$number}: mapped surface or river centre line required; line area must be unknown.");
         }
         foreach (['depth_avg' => 'depth_avg_m', 'volume' => 'volume_m3'] as $prefix => $field) {
             $status = $p[$prefix . '_status'] ?? null;
@@ -86,30 +88,35 @@ final readonly class WaterbodyImporter
         return [
             WaterbodyId::for($source, $sourceId), $source, $sourceId,
             self::text($p['name'] ?? null, 255), $country, self::text($p['country_name'] ?? null, 64), $kind,
-            (float) $area, self::number($p['shore_length_m'] ?? null), self::number($p['volume_m3'] ?? null),
+            $area === null ? null : (float) $area, self::number($p['shore_length_m'] ?? null), self::number($p['volume_m3'] ?? null),
             self::text($p['volume_status'] ?? null, 16), self::number($p['depth_avg_m'] ?? null), self::text($p['depth_avg_status'] ?? null, 16),
-            self::number($p['elevation_m'] ?? null), json_encode($feature['geometry'], JSON_THROW_ON_ERROR),
+            self::number($p['elevation_m'] ?? null), json_encode($feature['geometry'], JSON_THROW_ON_ERROR), self::text($p['river_group'] ?? null, 64),
         ];
     }
 
     /** @param list<list<string|float|null>> $rows */
     private function flush(array $rows): int
     {
-        $values = implode(',', array_fill(0, count($rows), '(?,?,?,?,?,?,?,?,?,?,?,?,?,?, ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(?), 4326)), 3)))'));
+        $values = implode(',', array_fill(0, count($rows), '(?,?,?,?,?,?,?,?,?,?,?,?,?,?, ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(?),4326)),?)'));
         $this->db->statement(<<<SQL
             INSERT INTO waterbodies (id, source, source_id, name, country_code, country_name, kind, area_m2,
-                shore_length_m, volume_m3, volume_status, depth_avg_m, depth_avg_status, elevation_m, geom, centroid,
-                created_at, updated_at)
+                shore_length_m, volume_m3, volume_status, depth_avg_m, depth_avg_status, elevation_m,
+                geom, river_centerline, river_group, centroid, created_at, updated_at)
             SELECT v.id::uuid, v.source, v.source_id, v.name, v.country_code, v.country_name, v.kind, v.area_m2::double precision,
                 v.shore_length_m::double precision, v.volume_m3::double precision, v.volume_status, v.depth_avg_m::double precision,
-                v.depth_avg_status, v.elevation_m::double precision, v.geom, ST_PointOnSurface(v.geom), now(), now()
+                v.depth_avg_status, v.elevation_m::double precision,
+                CASE WHEN ST_Dimension(v.geom) = 2 THEN ST_Multi(ST_CollectionExtract(v.geom,3)) END,
+                CASE WHEN ST_Dimension(v.geom) = 1 THEN ST_Multi(v.geom) END, v.river_group,
+                CASE WHEN GeometryType(v.geom) = 'LINESTRING' THEN ST_LineInterpolatePoint(v.geom,0.5)
+                    ELSE ST_PointOnSurface(v.geom) END, now(), now()
             FROM (VALUES {$values}) AS v(id, source, source_id, name, country_code, country_name, kind, area_m2,
-                shore_length_m, volume_m3, volume_status, depth_avg_m, depth_avg_status, elevation_m, geom)
+                shore_length_m, volume_m3, volume_status, depth_avg_m, depth_avg_status, elevation_m, geom, river_group)
             ON CONFLICT (source, source_id) DO UPDATE SET name = EXCLUDED.name, country_code = EXCLUDED.country_code,
                 country_name = EXCLUDED.country_name, kind = EXCLUDED.kind, area_m2 = EXCLUDED.area_m2,
                 shore_length_m = EXCLUDED.shore_length_m, volume_m3 = EXCLUDED.volume_m3, volume_status = EXCLUDED.volume_status,
                 depth_avg_m = EXCLUDED.depth_avg_m, depth_avg_status = EXCLUDED.depth_avg_status, elevation_m = EXCLUDED.elevation_m,
-                geom = EXCLUDED.geom, centroid = EXCLUDED.centroid, updated_at = now()
+                geom = EXCLUDED.geom, river_centerline = EXCLUDED.river_centerline, river_group = EXCLUDED.river_group,
+                centroid = EXCLUDED.centroid, updated_at = now()
             SQL, array_merge(...$rows));
 
         return count($rows);

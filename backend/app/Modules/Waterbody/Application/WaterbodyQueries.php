@@ -29,8 +29,8 @@ final readonly class WaterbodyQueries
      * A light outline for drawing a silhouette (about a hundred vertices; small islands may vanish).
      * Coordinates in degrees, 5 decimals.
      */
-    private const string OUTLINE_PREVIEW = 'ST_AsGeoJSON(ST_Multi(ST_Simplify(w.geom,
-        GREATEST(ST_XMax(w.geom) - ST_XMin(w.geom), ST_YMax(w.geom) - ST_YMin(w.geom)) / 80)), 5) AS outline_preview';
+    private const string OUTLINE_PREVIEW = 'ST_AsGeoJSON(ST_Multi(ST_Simplify(shape.geom,
+        GREATEST(ST_XMax(shape.geom) - ST_XMin(shape.geom), ST_YMax(shape.geom) - ST_YMin(shape.geom)) / 80)), 5) AS outline_preview';
 
     /** The best name of other sources: SYKE before OSM (priority), then a stable order. */
     public const string NAMES = 'LEFT JOIN LATERAL (SELECT wn.name, wn.dataset_id FROM waterbody_names wn
@@ -46,10 +46,19 @@ final readonly class WaterbodyQueries
         $lonDelta = $radiusM / (111_320.0 * max(cos(deg2rad($latitude)), 0.01));
 
         $rows = $this->db->select(
-            'SELECT ' . self::COLUMNS . ', d.distance_m, ' . self::OUTLINE_PREVIEW . ' FROM waterbodies w ' . self::NAMES . ' ' . self::IMAGES . '
-             CROSS JOIN LATERAL (SELECT ST_Distance(w.geom::geography, ST_SetSRID(ST_MakePoint(?, ?), 4326)::geography) AS distance_m) d
-             WHERE w.geom && ST_MakeEnvelope(?, ?, ?, ?, 4326) AND d.distance_m <= ?
-             ORDER BY d.distance_m, w.area_m2 DESC, w.id LIMIT ?',
+            'SELECT * FROM (SELECT ' . self::COLUMNS . ', d.distance_m, ' . self::OUTLINE_PREVIEW . ',
+                CASE WHEN w.kind = \'river\' AND d.distance_m <= 10 THEN 0 ELSE d.distance_m END AS selection_distance_m,
+                CASE WHEN w.kind != \'river\' THEN 2 WHEN w.geom IS NULL THEN 1 ELSE 0 END AS selection_priority,
+                row_number() OVER (PARTITION BY COALESCE(w.source || chr(47) || w.river_group, w.id::text)
+                    ORDER BY CASE WHEN w.kind = \'river\' AND d.distance_m <= 10 THEN 0 ELSE d.distance_m END,
+                        CASE WHEN w.kind != \'river\' THEN 2 WHEN w.geom IS NULL THEN 1 ELSE 0 END,
+                        w.area_m2 DESC NULLS LAST, w.id) AS section_rank
+             FROM waterbodies w
+             CROSS JOIN LATERAL (SELECT COALESCE(w.geom,w.river_centerline) AS geom) shape ' . self::NAMES . ' ' . self::IMAGES . '
+             CROSS JOIN LATERAL (SELECT ST_Distance(shape.geom::geography, ST_SetSRID(ST_MakePoint(?, ?), 4326)::geography) AS distance_m) d
+             CROSS JOIN (SELECT ST_MakeEnvelope(?, ?, ?, ?, 4326) AS geom) box
+             WHERE (w.geom && box.geom OR w.river_centerline && box.geom) AND d.distance_m <= ?) candidates
+             WHERE section_rank = 1 ORDER BY selection_distance_m, selection_priority, area_m2 DESC NULLS LAST, id LIMIT ?',
             [$longitude, $latitude, $longitude - $lonDelta, $latitude - $latDelta, $longitude + $lonDelta, $latitude + $latDelta, $radiusM, $limit],
         );
 
@@ -66,8 +75,8 @@ final readonly class WaterbodyQueries
     public function find(string $id, float $simplifyTolerance = 0.0001): ?WaterbodyView
     {
         $row = $this->db->selectOne(
-            'SELECT ' . self::COLUMNS . ', ST_AsGeoJSON(ST_Multi(ST_SimplifyPreserveTopology(w.geom, ?)), 6) AS geometry, ' . self::OUTLINE_PREVIEW . '
-             FROM waterbodies w ' . self::NAMES . ' ' . self::IMAGES . ' WHERE w.id = ?',
+            'SELECT ' . self::COLUMNS . ', ST_AsGeoJSON(ST_Multi(ST_SimplifyPreserveTopology(shape.geom, ?)), 6) AS geometry, ' . self::OUTLINE_PREVIEW . '
+             FROM waterbodies w CROSS JOIN LATERAL (SELECT COALESCE(w.geom,w.river_centerline) AS geom) shape ' . self::NAMES . ' ' . self::IMAGES . ' WHERE w.id = ?',
             [$simplifyTolerance, $id],
         );
 

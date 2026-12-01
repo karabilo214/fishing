@@ -1,4 +1,4 @@
-"""Mapped OSM river surfaces -> pinned waterbody GeoJSON lines (ODbL 1.0).
+"""Mapped OSM river surfaces and axes -> pinned GeoJSON lines (ODbL 1.0).
 
 River centre lines are deliberately not buffered into invented banks. Each OSM area
 keeps its own identity: a mapped river section is not presented as the entire river.
@@ -55,6 +55,43 @@ def record(osm_id, tags, polygon, country_code):
     }
 
 
+def centre_line_record(identifier, name, line, country, group=None):
+    """Retain an original river axis without manufacturing a bank or width."""
+    from shapely.geometry import mapping
+
+    return {
+        "type": "Feature",
+        "geometry": mapping(line),
+        "properties": {
+            "source": SOURCE,
+            "source_id": identifier,
+            "kind": "river",
+            "name": name,
+            "country_code": country,
+            "area_m2": None,
+            "depth_avg_m": None,
+            "depth_avg_status": None,
+            "volume_m3": None,
+            "volume_status": None,
+            "river_group": group,
+            "geometry_scope": "source_river_centre_line_not_water_surface",
+        },
+    }
+
+
+def surface_name(polygon, centre_lines, tree):
+    """Use a centre-line name only when all intersecting river names agree."""
+    matches = {}
+    for position in tree.query(polygon):
+        line, identifier, name = centre_lines[int(position)]
+        if name and polygon.intersection(line).length > 0:
+            matches.setdefault(name.strip().casefold(), []).append((identifier, name.strip()))
+    if len(matches) != 1:
+        return None
+    evidence = next(iter(matches.values()))
+    return evidence[0][1], sorted(identifier for identifier, _ in evidence)
+
+
 def export(pbf: Path, output: Path, country_code: str, expected_sha256: str):
     import osmium
     import shapely
@@ -73,31 +110,109 @@ def export(pbf: Path, output: Path, country_code: str, expected_sha256: str):
     processor = (
         osmium.FileProcessor(str(pbf))
         .with_areas(water)
-        .with_filter(osmium.filter.EntityFilter(osmium.osm.AREA))
-        .with_filter(water)
+        .with_filter(
+            osmium.filter.EntityFilter(osmium.osm.WAY | osmium.osm.AREA | osmium.osm.RELATION)
+        )
+        .with_filter(
+            osmium.filter.TagFilter(
+                ("water", "river"), ("waterway", "riverbank"), ("waterway", "river")
+            )
+        )
     )
     factory = osmium.geom.WKBFactory()
+    centre_lines = []
+    relations = {}
+    features = []
+    counts = {
+        "imported": 0,
+        "named": 0,
+        "invalid": 0,
+        "surface_sections": 0,
+        "centre_line_sections": 0,
+        "names_from_centre_lines": 0,
+    }
+    for obj in processor:
+        tags = dict(obj.tags)
+        if obj.is_relation():
+            if tags.get("type") == "waterway" and tags.get("waterway") == "river":
+                for member in obj.members:
+                    if member.type == "w":
+                        relations.setdefault("w" + str(member.ref), []).append(
+                            ("r" + str(obj.id), tags.get("name"))
+                        )
+            continue
+        if obj.is_way():
+            if tags.get("waterway") == "river":
+                try:
+                    line = shapely.from_wkb(factory.create_linestring(obj))
+                    if line.is_valid and line.length > 0:
+                        centre_lines.append((line, "w" + str(obj.id), tags.get("name")))
+                    else:
+                        counts["invalid"] += 1
+                except RuntimeError:
+                    counts["invalid"] += 1
+            continue
+        if not is_river_surface(tags):
+            continue
+        try:
+            polygon = shapely.from_wkb(factory.create_multipolygon(obj))
+        except RuntimeError:
+            counts["invalid"] += 1
+            continue
+        identifier = ("w" if obj.from_way() else "r") + str(obj.orig_id())
+        item = record(identifier, tags, polygon, country_code)
+        if item is None:
+            counts["invalid"] += 1
+            continue
+        features.append((item, polygon))
+    groups = {}
+    resolved = []
+    for line, identifier, name in centre_lines:
+        parents = relations.get(identifier, [])
+        if len(parents) == 1:
+            groups[identifier] = parents[0][0]
+            name = name or parents[0][1]
+        resolved.append((line, identifier, name))
+    centre_lines = resolved
+    line_tree = shapely.STRtree([line for line, _, _ in centre_lines])
+    surface_tree = shapely.STRtree([polygon for _, polygon in features])
+    surface_ids = {item["properties"]["source_id"] for item, _ in features}
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(output.suffix + ".tmp")
-    counts = {"imported": 0, "named": 0, "invalid": 0}
     with gzip.open(temporary, "wt", encoding="utf-8") as stream:
-        for obj in processor:
-            tags = dict(obj.tags)
-            if not is_river_surface(tags):
-                continue
-            try:
-                polygon = shapely.from_wkb(factory.create_multipolygon(obj))
-            except RuntimeError:
-                counts["invalid"] += 1
-                continue
-            identifier = ("w" if obj.from_way() else "r") + str(obj.orig_id())
-            item = record(identifier, tags, polygon, country_code)
-            if item is None:
-                counts["invalid"] += 1
-                continue
+        for item, polygon in features:
+            if item["properties"]["name"] is None:
+                match = surface_name(polygon, centre_lines, line_tree)
+                if match is not None:
+                    item["properties"]["name"], evidence = match
+                    item["properties"]["name_source_osm_ids"] = evidence
+                    counts["names_from_centre_lines"] += 1
+            matching_groups = {
+                groups[centre_lines[int(i)][1]]
+                for i in line_tree.query(polygon)
+                if centre_lines[int(i)][1] in groups
+                and item["properties"]["name"]
+                and (centre_lines[int(i)][2] or "").strip().casefold()
+                == item["properties"]["name"].strip().casefold()
+                and polygon.intersection(centre_lines[int(i)][0]).length > 0
+            }
+            if len(matching_groups) == 1:
+                item["properties"]["river_group"] = next(iter(matching_groups))
             stream.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")
+            counts["surface_sections"] += 1
             counts["imported"] += 1
             counts["named"] += item["properties"]["name"] is not None
+        for line, identifier, name in centre_lines:
+            if identifier in surface_ids:
+                continue
+            covered = [features[int(i)][1] for i in surface_tree.query(line)]
+            if covered and shapely.union_all(covered).covers(line):
+                continue
+            item = centre_line_record(identifier, name, line, country_code, groups.get(identifier))
+            stream.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")
+            counts["centre_line_sections"] += 1
+            counts["imported"] += 1
+            counts["named"] += name is not None
     temporary.replace(output)
     manifest = {
         "source": SOURCE,
@@ -109,7 +224,7 @@ def export(pbf: Path, output: Path, country_code: str, expected_sha256: str):
         "input": pbf.name,
         "input_sha256": checksum,
         "output_sha256": sha256_file(output),
-        "scope": "mapped_river_surface_sections_not_complete_river_network",
+        "scope": "mapped_river_surfaces_and_centre_line_sections_not_complete_network",
         **counts,
     }
     output.with_suffix(".manifest.json").write_text(

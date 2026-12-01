@@ -18,6 +18,8 @@ final class RouteRequest extends FormRequest
             'lat' => ['required', 'numeric', 'between:-90,90'],
             'lon' => ['required', 'numeric', 'between:-180,180'],
             'mode' => ['sometimes', Rule::enum(TravelMode::class)],
+            'destination_lat' => ['required_with:destination_lon', 'numeric', 'between:-90,90'],
+            'destination_lon' => ['required_with:destination_lat', 'numeric', 'between:-180,180'],
         ];
     }
 
@@ -26,6 +28,13 @@ final class RouteRequest extends FormRequest
         $value = $this->validated($key);
 
         return is_numeric($value) ? (float) $value : 0.0;
+    }
+
+    public function optionalNumber(string $key): ?float
+    {
+        $value = $this->validated($key);
+
+        return is_numeric($value) ? (float) $value : null;
     }
 
     public function mode(): TravelMode

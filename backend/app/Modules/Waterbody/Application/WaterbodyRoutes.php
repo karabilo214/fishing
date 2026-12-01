@@ -38,17 +38,21 @@ final readonly class WaterbodyRoutes
      *
      * @return array{route: array{distance_m: float, duration_s: float}|null, provider: string|null, attribution: string|null}|null
      */
-    public function route(string $waterbodyId, float $latitude, float $longitude, TravelMode $mode): ?array
+    public function route(string $waterbodyId, float $latitude, float $longitude, TravelMode $mode, ?float $targetLatitude = null, ?float $targetLongitude = null): ?array
     {
         $lat = round($latitude, 2);
         $lon = round($longitude, 2);
+        $selected = $targetLatitude !== null && $targetLongitude !== null;
         $shore = $this->db->selectOne(
-            'SELECT ST_Y(p) AS lat, ST_X(p) AS lon, ST_Intersects(w.geom, s.point) AS inside
+            'SELECT ST_Y(p) AS lat, ST_X(p) AS lon,
+                CASE WHEN ? = 1 THEN false ELSE ST_Intersects(COALESCE(w.geom,w.river_centerline), s.point) END AS inside
              FROM waterbodies w
              CROSS JOIN LATERAL (SELECT ST_SetSRID(ST_MakePoint(?, ?), 4326) AS point) s
-             CROSS JOIN LATERAL (SELECT ST_ClosestPoint(ST_Boundary(w.geom), s.point) AS p) c
-             WHERE w.id = ?',
-            [$lon, $lat, $waterbodyId],
+             CROSS JOIN LATERAL (SELECT ST_SetSRID(ST_MakePoint(?, ?), 4326) AS point) q
+             CROSS JOIN LATERAL (SELECT ST_ClosestPoint(CASE WHEN w.geom IS NULL THEN w.river_centerline ELSE ST_Boundary(w.geom) END, q.point) AS p) c
+             WHERE w.id = ? AND (? = 0 OR (w.kind = \'river\' AND ST_DWithin(
+                COALESCE(w.geom,w.river_centerline)::geography,q.point::geography,300)))',
+            [$selected ? 1 : 0, $lon, $lat, $targetLongitude ?? $lon, $targetLatitude ?? $lat, $waterbodyId, $selected ? 1 : 0],
         );
         if (! $shore instanceof stdClass || ! is_numeric($shore->lat) || ! is_numeric($shore->lon)) {
             return null;
@@ -68,7 +72,7 @@ final readonly class WaterbodyRoutes
         }
         $from = new GeoPoint($lat, $lon);
         $to = new GeoPoint(round((float) $shore->lat, 5), round((float) $shore->lon, 5));
-        $key = implode(':', [$waterbodyId, $lat, $lon, $mode->value]);
+        $key = implode(':', [$waterbodyId, $lat, $lon, $mode->value, $to->latitude, $to->longitude]);
         try {
             /** @var array{route: array{distance_m: float, duration_s: float}|null, provider: string|null, attribution: string|null} */
             return $this->cache->remember('routing', $key, function () use ($adapters, $from, $to, $mode): array {

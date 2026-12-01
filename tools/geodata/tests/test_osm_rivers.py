@@ -43,6 +43,33 @@ class RiverSurfaceTests(unittest.TestCase):
         polygon = Polygon([(27, 64), (27.01, 64), (27.01, 64.01), (27, 64)])
         self.assertIsNone(record("w2", tags, polygon, "FI")["properties"]["name"])
 
+    def test_original_axes_keep_relation_identity_without_invented_area(self):
+        xml = """<osm version="0.6">
+        <node id="1" lat="64" lon="27"/>
+        <node id="2" lat="64" lon="27.01"/>
+        <node id="3" lat="64" lon="27.02"/>
+        <way id="11"><nd ref="1"/><nd ref="2"/><tag k="waterway" v="river"/></way>
+        <way id="12"><nd ref="2"/><nd ref="3"/><tag k="waterway" v="river"/></way>
+        <relation id="10"><member type="way" ref="11" role="main_stream"/>
+        <member type="way" ref="12" role="main_stream"/>
+        <tag k="type" v="waterway"/><tag k="waterway" v="river"/>
+        <tag k="name" v="Test river"/></relation></osm>"""
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "source.osm"
+            source.write_text(xml)
+            output = Path(directory) / "river.ndjson.gz"
+            manifest = export(source, output, "FI", sha256_file(source))
+            self.assertEqual(manifest["centre_line_sections"], 2)
+            self.assertEqual(manifest["surface_sections"], 0)
+            with gzip.open(output, "rt") as stream:
+                features = [json.loads(line) for line in stream]
+            for feature in features:
+                self.assertEqual(feature["geometry"]["type"], "LineString")
+                self.assertEqual(feature["properties"]["river_group"], "r10")
+                self.assertEqual(feature["properties"]["name"], "Test river")
+                self.assertIsNone(feature["properties"]["area_m2"])
+            self.assertEqual(features[0]["geometry"]["coordinates"], [[27.0, 64.0], [27.01, 64.0]])
+
     def test_pinned_extract_exports_real_areas_and_manifest(self):
         xml = """<osm version="0.6">
         <node id="1" lat="64" lon="27"/>

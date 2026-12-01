@@ -101,3 +101,22 @@ it('validates the start and mode and knows only existing waterbodies', function 
     $this->getJson("/api/v1/waterbodies/{$this->lake}/route?lat=61.3&lon=24&mode=flying")->assertStatus(422);
     $this->getJson('/api/v1/waterbodies/' . WaterbodyId::for('hydrolakes-v10', 'missing') . '/route?lat=61.3&lon=24')->assertNotFound();
 });
+
+it('routes to the selected river section and caches different sections separately', function (): void {
+    $feature = json_decode(routeLake(), true, flags: JSON_THROW_ON_ERROR);
+    $feature['properties'] = [
+        ...$feature['properties'], 'source_id' => 'long-river', 'kind' => 'river', 'area_m2' => null,
+    ];
+    $feature['geometry'] = ['type' => 'LineString', 'coordinates' => [[24,61],[25,61]]];
+    app(WaterbodyImporter::class)->import([json_encode($feature, JSON_THROW_ON_ERROR)]);
+    $river = WaterbodyId::for('hydrolakes-v10', 'long-river');
+    Http::fake(['routes.googleapis.com/*' => Http::response(['routes' => [['distanceMeters' => 15000, 'duration' => '900s']]])]);
+    $this->getJson("/api/v1/waterbodies/{$river}/route?lat=61.3&lon=24.05&destination_lat=61&destination_lon=24.2")->assertOk();
+    $this->getJson("/api/v1/waterbodies/{$river}/route?lat=61.3&lon=24.05&destination_lat=61&destination_lon=24.8")->assertOk();
+    Http::assertSentCount(2);
+    Http::assertSent(fn(Request $request): bool => $request['destination']['location']['latLng']['longitude'] === 24.2);
+    Http::assertSent(fn(Request $request): bool => $request['destination']['location']['latLng']['longitude'] === 24.8);
+    $this->getJson("/api/v1/waterbodies/{$river}/route?lat=61.3&lon=24.05&destination_lat=50&destination_lon=30")->assertNotFound();
+    $this->getJson("/api/v1/waterbodies/{$river}/route?lat=61.3&lon=24.05&destination_lat=61")->assertStatus(422);
+    Http::assertSentCount(2);
+});

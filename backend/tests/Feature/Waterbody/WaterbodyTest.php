@@ -112,8 +112,46 @@ it('finds river polygons without inventing lake depth or volume', function (): v
         ->assertJsonPath('data.mode', 'C');
 });
 
-it('refuses river centre lines instead of manufacturing a water polygon', function (): void {
-    $feature = json_decode(waterbodyLine('line', 24, 61, ['kind' => 'river']), true, flags: JSON_THROW_ON_ERROR);
+it('refuses centre lines for lake geometries', function (): void {
+    $feature = json_decode(waterbodyLine('line', 24, 61, ['kind' => 'lake']), true, flags: JSON_THROW_ON_ERROR);
     $feature['geometry'] = ['type' => 'LineString', 'coordinates' => [[24, 61], [24.1, 61.1]]];
     app(WaterbodyImporter::class)->import([json_encode($feature, JSON_THROW_ON_ERROR)]);
 })->throws(InvalidArgumentException::class);
+
+
+it('selects the closest river section without inventing surface area', function (): void {
+    $lines = [];
+    foreach (['west' => 27.7, 'east' => 27.8] as $id => $longitude) {
+        $feature = json_decode(waterbodyLine($id, $longitude, 64.2, [
+            'source' => 'osm-rivers', 'kind' => 'river', 'name' => 'Kajaaninjoki', 'area_m2' => null,
+            'volume_m3' => null, 'volume_status' => null, 'depth_avg_m' => null, 'depth_avg_status' => null,
+            'river_group' => 'r11001159',
+        ]), true, flags: JSON_THROW_ON_ERROR);
+        $feature['geometry'] = ['type' => 'LineString', 'coordinates' => [[$longitude,64.2],[$longitude + 0.1,64.2]]];
+        $lines[] = json_encode($feature, JSON_THROW_ON_ERROR);
+    }
+    app(WaterbodyImporter::class)->import($lines);
+    $west = WaterbodyId::for('osm-rivers', 'west');
+    $east = WaterbodyId::for('osm-rivers', 'east');
+    $this->getJson('/api/v1/waterbodies/nearby?lat=64.2&lon=27.75&radius_m=10000')->assertOk()
+        ->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $west)
+        ->assertJsonPath('data.0.area_m2', null);
+    $this->getJson('/api/v1/waterbodies/nearby?lat=64.2&lon=27.85&radius_m=10000')->assertOk()
+        ->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $east);
+    $this->getJson('/api/v1/waterbodies/' . $west)->assertOk()
+        ->assertJsonPath('data.geometry.type', 'MultiLineString')
+        ->assertJsonPath('data.depth_avg', null);
+});
+
+it('keeps a precise river hit selectable over a coarse overlapping lake outline', function (): void {
+    $river = json_decode(waterbodyLine('river-hit', 27.7, 64.2, [
+        'source' => 'osm-rivers','kind' => 'river','area_m2' => null,
+        'depth_avg_m' => null,'depth_avg_status' => null,'volume_m3' => null,'volume_status' => null,
+    ]), true, flags: JSON_THROW_ON_ERROR);
+    $river['geometry'] = ['type' => 'LineString','coordinates' => [[27.7,64.2],[27.9,64.2]]];
+    $lake = json_decode(waterbodyLine('coarse-lake', 27.7, 64.19), true, flags: JSON_THROW_ON_ERROR);
+    $lake['geometry'] = ['type' => 'Polygon','coordinates' => [[[27.7,64.19],[27.9,64.19],[27.9,64.21],[27.7,64.21],[27.7,64.19]]]];
+    app(WaterbodyImporter::class)->import([json_encode($lake, JSON_THROW_ON_ERROR),json_encode($river, JSON_THROW_ON_ERROR)]);
+    $this->getJson('/api/v1/waterbodies/nearby?lat=64.20005&lon=27.75&radius_m=300&limit=1')
+        ->assertOk()->assertJsonPath('data.0.kind', 'river');
+});

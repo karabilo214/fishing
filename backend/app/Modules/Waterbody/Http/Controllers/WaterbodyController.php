@@ -136,7 +136,7 @@ final readonly class WaterbodyController
     {
         $mode = $request->mode();
         $route = Str::isUuid($waterbody)
-            ? $this->routes->route($waterbody, $request->number('lat'), $request->number('lon'), $mode)
+            ? $this->routes->route($waterbody, $request->number('lat'), $request->number('lon'), $mode, $request->optionalNumber('destination_lat'), $request->optionalNumber('destination_lon'))
             : null;
         if ($route === null) {
             throw ApiException::of(ErrorCode::NotFound);

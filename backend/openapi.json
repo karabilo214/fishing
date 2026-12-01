@@ -1630,6 +1630,24 @@
                         "schema": {
                             "$ref": "#/components/schemas/TravelMode"
                         }
+                    },
+                    {
+                        "name": "destination_lat",
+                        "in": "query",
+                        "schema": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                        }
+                    },
+                    {
+                        "name": "destination_lon",
+                        "in": "query",
+                        "schema": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                        }
                     }
                 ],
                 "responses": {
@@ -3476,6 +3494,12 @@
                             "string",
                             "null"
                         ]
+                    },
+                    "basin_policy": {
+                        "type": "string"
+                    },
+                    "basin_excluded_count": {
+                        "type": "integer"
                     }
                 },
                 "required": [
@@ -3487,7 +3511,9 @@
                     "reason",
                     "basin",
                     "basin_species",
-                    "basin_reason"
+                    "basin_reason",
+                    "basin_policy",
+                    "basin_excluded_count"
                 ],
                 "title": "WaterbodyFishResource"
             },
@@ -3521,7 +3547,10 @@
                         ]
                     },
                     "area_m2": {
-                        "type": "number"
+                        "type": [
+                            "number",
+                            "null"
+                        ]
                     },
                     "shore_length_m": {
                         "type": [
