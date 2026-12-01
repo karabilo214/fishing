@@ -292,16 +292,21 @@ class _WaterbodyCard extends ConsumerWidget {
     final facts = [
       ?kind,
       if (area != null) format.area(area),
-      if (distance != null && distance < 1000) l10n.waterbodyNearYou,
-      if (distance != null && distance >= 1000)
+      if (offered && distance != null && distance < 1000) l10n.waterbodyNearYou,
+      if (offered && distance != null && distance >= 1000)
         l10n.waterbodyDistanceFromYou(
           format.distance(distance, fractionDigits: distance >= 10000 ? 0 : 1),
         ),
     ].join(' · ');
     final label = offered
         ? l10n.homeOffered
-        : waterbody.favorite
-        ? l10n.homeFavorite
+        : distance != null
+        ? l10n.homeNearbyDistance(
+            format.distance(
+              distance,
+              fractionDigits: distance >= 10000 ? 0 : 1,
+            ),
+          )
         : l10n.homeNearby;
 
     return Card(

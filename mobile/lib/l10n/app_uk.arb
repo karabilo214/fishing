@@ -327,5 +327,13 @@
   "windSouth": "Пд",
   "windSouthWest": "ПдЗх",
   "windWest": "Зх",
-  "windNorthWest": "ПнЗх"
+  "windNorthWest": "ПнЗх",
+  "homeNearbyDistance": "Поруч: {distance}",
+  "@homeNearbyDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -332,47 +332,93 @@ class _WeatherCard extends StatelessWidget {
               ],
             ),
             const Divider(height: 32),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: _Fact(
-                    icon: Icons.air,
-                    label: l10n.weatherWind,
-                    value: format.speed(now?.windSpeed),
-                    detail: gust == null
-                        ? null
-                        : l10n.weatherGust(format.speed(gust)),
-                    trailing: direction == null
-                        ? null
-                        // The arrow shows where the wind blows to.
-                        : Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Transform.rotate(
-                                angle: (direction + 180) * math.pi / 180,
-                                child: const Icon(Icons.arrow_upward),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(Icons.air, size: 20),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                l10n.weatherWind,
+                                style: theme.textTheme.bodyMedium,
                               ),
-                              const SizedBox(height: 4),
-                              Text(
-                                windDirectionLabel(direction, l10n),
-                                style: theme.textTheme.labelMedium,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  format.speed(now?.windSpeed),
+                                  style: theme.textTheme.titleLarge,
+                                ),
                               ),
-                            ],
+                            ),
+                            if (direction != null)
+                              Container(
+                                constraints: const BoxConstraints(
+                                  minWidth: 52,
+                                  minHeight: 52,
+                                ),
+                                padding: const EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                ),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Transform.rotate(
+                                      angle: (direction + 180) * math.pi / 180,
+                                      child: const Icon(
+                                        Icons.arrow_upward,
+                                        size: 20,
+                                      ),
+                                    ),
+                                    Text(
+                                      windDirectionLabel(direction, l10n),
+                                      style: theme.textTheme.labelMedium,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        ),
+                        if (gust != null)
+                          Text(
+                            l10n.weatherGust(format.speed(gust)),
+                            style: theme.textTheme.bodySmall,
                           ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: _Fact(
-                    icon: Icons.water_drop_outlined,
-                    label: l10n.weatherHumidity,
-                    value: humidity == null
-                        ? l10n.noData
-                        : NumberFormat.percentPattern(locale).format(humidity),
+                  const VerticalDivider(width: 24, indent: 4, endIndent: 4),
+                  Expanded(
+                    child: _Fact(
+                      icon: Icons.water_drop_outlined,
+                      label: l10n.weatherHumidity,
+                      value: humidity == null
+                          ? l10n.noData
+                          : NumberFormat.percentPattern(locale)
+                                .format(humidity),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
@@ -443,25 +489,27 @@ class _MoonSunCard extends StatelessWidget {
                     ),
             ),
             const SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: _Fact(
-                    icon: Icons.wb_twilight,
-                    label: l10n.sunrise,
-                    value: time(astronomy?.sunrise),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: _Fact(
+                      icon: Icons.wb_twilight,
+                      label: l10n.sunrise,
+                      value: time(astronomy?.sunrise),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: _Fact(
-                    icon: Icons.nights_stay_outlined,
-                    label: l10n.sunset,
-                    value: time(astronomy?.sunset),
+                  const VerticalDivider(width: 24, indent: 4, endIndent: 4),
+                  Expanded(
+                    child: _Fact(
+                      icon: Icons.nights_stay_outlined,
+                      label: l10n.sunset,
+                      value: time(astronomy?.sunset),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),

@@ -327,5 +327,13 @@
   "windSouth": "Ю",
   "windSouthWest": "ЮЗ",
   "windWest": "З",
-  "windNorthWest": "СЗ"
+  "windNorthWest": "СЗ",
+  "homeNearbyDistance": "Рядом: {distance}",
+  "@homeNearbyDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -327,5 +327,13 @@
   "windSouth": "S",
   "windSouthWest": "SW",
   "windWest": "W",
-  "windNorthWest": "NW"
+  "windNorthWest": "NW",
+  "homeNearbyDistance": "In der Nähe: {distance}",
+  "@homeNearbyDistance": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  }
 }
