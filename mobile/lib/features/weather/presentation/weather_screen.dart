@@ -68,8 +68,6 @@ class _WeatherScreenState extends ConsumerState<WeatherScreen> {
             if (facts == null && status.refreshing)
               _Loading(text: l10n.weatherLoading),
             if (facts != null) ...[
-              _Freshness(facts: facts),
-              const SizedBox(height: 12),
               if (facts.alerts case final alerts?) ...[
                 AlertsSection(alerts: alerts, now: DateTime.now()),
                 const SizedBox(height: 12),
@@ -93,6 +91,8 @@ class _WeatherScreenState extends ConsumerState<WeatherScreen> {
               _PressureCard(forecast: facts.forecast, format: format),
               const SizedBox(height: 12),
               _MoonSunCard(astronomy: facts.astronomy),
+              const SizedBox(height: 12),
+              _Freshness(facts: facts),
             ],
           ],
         ),
@@ -332,28 +332,37 @@ class _WeatherCard extends StatelessWidget {
               ],
             ),
             const Divider(height: 32),
-            _Fact(
-              icon: Icons.air,
-              label: l10n.weatherWind,
-              value: format.speed(now?.windSpeed),
-              detail: gust == null
-                  ? null
-                  : l10n.weatherGust(format.speed(gust)),
-              trailing: direction == null
-                  ? null
-                  // The arrow shows where the wind blows to.
-                  : Transform.rotate(
-                      angle: (direction + 180) * math.pi / 180,
-                      child: const Icon(Icons.arrow_upward),
-                    ),
-            ),
-            const SizedBox(height: 12),
-            _Fact(
-              icon: Icons.water_drop_outlined,
-              label: l10n.weatherHumidity,
-              value: humidity == null
-                  ? l10n.noData
-                  : NumberFormat.percentPattern(locale).format(humidity),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: _Fact(
+                    icon: Icons.air,
+                    label: l10n.weatherWind,
+                    value: format.speed(now?.windSpeed),
+                    detail: gust == null
+                        ? null
+                        : l10n.weatherGust(format.speed(gust)),
+                    trailing: direction == null
+                        ? null
+                        // The arrow shows where the wind blows to.
+                        : Transform.rotate(
+                            angle: (direction + 180) * math.pi / 180,
+                            child: const Icon(Icons.arrow_upward),
+                          ),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: _Fact(
+                    icon: Icons.water_drop_outlined,
+                    label: l10n.weatherHumidity,
+                    value: humidity == null
+                        ? l10n.noData
+                        : NumberFormat.percentPattern(locale).format(humidity),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -424,16 +433,25 @@ class _MoonSunCard extends StatelessWidget {
                     ),
             ),
             const SizedBox(height: 12),
-            _Fact(
-              icon: Icons.wb_twilight,
-              label: l10n.sunrise,
-              value: time(astronomy?.sunrise),
-            ),
-            const SizedBox(height: 12),
-            _Fact(
-              icon: Icons.nights_stay_outlined,
-              label: l10n.sunset,
-              value: time(astronomy?.sunset),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: _Fact(
+                    icon: Icons.wb_twilight,
+                    label: l10n.sunrise,
+                    value: time(astronomy?.sunrise),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: _Fact(
+                    icon: Icons.nights_stay_outlined,
+                    label: l10n.sunset,
+                    value: time(astronomy?.sunset),
+                  ),
+                ),
+              ],
             ),
           ],
         ),

@@ -238,8 +238,6 @@ void main() {
     await tester.tap(strip);
     await tester.pumpAndSettle();
     expect(find.text('Weather'), findsOneWidget);
-    expect(find.text('Weather data from MET Norway'), findsOneWidget);
-    expect(find.textContaining('Updated'), findsOneWidget);
     // The official warning, as issued, with its level in words.
     expect(find.text('Orange wind warning'), findsOneWidget);
     expect(find.textContaining('Orange level'), findsOneWidget);
@@ -248,10 +246,35 @@ void main() {
     expect(find.text('Stay off the lakes.'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Sleet'), 200);
     expect(find.text('1.5\u00a0°C'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Wind')).dy,
+      tester.getTopLeft(find.text('Humidity')).dy,
+    );
+    expect(
+      tester.getTopLeft(find.text('Humidity')).dx,
+      greaterThan(tester.getTopLeft(find.text('Wind')).dx),
+    );
     await tester.scrollUntilVisible(find.text('1,023.1\u00a0hPa'), 200);
     expect(find.textContaining('Falling over 3 h'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Waning gibbous'), 200);
     expect(find.text('Waning gibbous'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Sunrise')).dy,
+      tester.getTopLeft(find.text('Sunset')).dy,
+    );
+    expect(
+      tester.getTopLeft(find.text('Sunset')).dx,
+      greaterThan(tester.getTopLeft(find.text('Sunrise')).dx),
+    );
+    await tester.scrollUntilVisible(
+      find.text('Weather data from MET Norway'),
+      200,
+    );
+    expect(find.textContaining('Updated'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Weather data from MET Norway')).dy,
+      greaterThan(tester.getTopLeft(find.text('Sunset')).dy),
+    );
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tester.fling(find.byType(ListView).first, const Offset(0, 900), 2000);
