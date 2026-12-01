@@ -337,5 +337,7 @@
     }
   },
   "waterbodyKindRiver": "Река",
-  "waterbodyRiverSection": "Участок реки"
+  "waterbodyRiverSection": "Участок реки",
+  "surfaceWaterTemperature": "Температура воды у поверхности",
+  "surfaceTemperatureEstimateNote": "Расчётная температура поверхности; точность для этого водоёма не проверена."
 }

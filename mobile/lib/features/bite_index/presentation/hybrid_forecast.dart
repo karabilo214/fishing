@@ -9,6 +9,7 @@ import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/bite_index/presentation/activity_gauge.dart';
 import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
+import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -131,10 +132,16 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
     }
     final owner = ref.watch(favoritesOwnerProvider);
     final now = ref.watch(activityClockProvider).value ?? DateTime.now();
+    final temperature = ref
+        .watch(surfaceTemperatureProvider(widget.waterbodyId))
+        .value;
+    final estimatedWaterTemperature = widget.waterTemperatureK == null
+        ? temperature?.valueAt(now)
+        : null;
     final facts = currentActivityFacts(
       now,
       latitude: widget.latitude,
-      waterTemperatureK: widget.waterTemperatureK,
+      waterTemperatureK: widget.waterTemperatureK ?? estimatedWaterTemperature,
       meanDepthM: widget.meanDepthM,
     );
     final history = owner == null
@@ -179,6 +186,9 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             version: bundle.version,
             at: now,
             inputs: facts,
+            waterTemperatureProvenance: estimatedWaterTemperature == null
+                ? null
+                : temperature?.provenance,
             prediction: assessment,
             presenceContext: {
               'presence_scope': species.contains(model.species)

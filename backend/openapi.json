@@ -926,6 +926,96 @@
                 "security": []
             }
         },
+        "/hydrology/water-temperature": {
+            "get": {
+                "operationId": "hydrology.surfaceTemperature",
+                "summary": "Experimental daily surface water estimate, available to guests. Null means unavailable",
+                "tags": [
+                    "SurfaceTemperature"
+                ],
+                "parameters": [
+                    {
+                        "name": "lat",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                        }
+                    },
+                    {
+                        "name": "lon",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "lake",
+                                "reservoir",
+                                "regulated_lake",
+                                "pond",
+                                "river",
+                                "sea"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`SurfaceTemperatureResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/SurfaceTemperatureResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/sync/push": {
             "post": {
                 "operationId": "sync.push",
@@ -3065,6 +3155,178 @@
                     "kn"
                 ],
                 "title": "SpeedUnit"
+            },
+            "SurfaceTemperatureResource": {
+                "type": "object",
+                "properties": {
+                    "schema": {
+                        "type": "string",
+                        "const": "surface-temperature/v1"
+                    },
+                    "date": {
+                        "type": "string"
+                    },
+                    "layer": {
+                        "type": "string",
+                        "const": "surface_mixed"
+                    },
+                    "method": {
+                        "type": "string",
+                        "const": "modelled"
+                    },
+                    "experimental": {
+                        "type": "boolean"
+                    },
+                    "model_version": {
+                        "type": "string"
+                    },
+                    "temperature_k": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "reason": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "weather_last_date": {
+                        "type": "string"
+                    },
+                    "recent_forcing_method": {
+                        "type": "string",
+                        "const": "persistence_7_days"
+                    },
+                    "radiation_method": {
+                        "type": "string",
+                        "const": "fao56_from_daily_weather"
+                    },
+                    "range_k": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Empirical regional residual range; not a guaranteed confidence interval.",
+                        "properties": {
+                            "lower": {},
+                            "upper": {}
+                        },
+                        "required": [
+                            "lower",
+                            "upper"
+                        ]
+                    },
+                    "validation": {
+                        "type": "object",
+                        "properties": {
+                            "scope": {
+                                "type": "string",
+                                "const": "Finnish lake surface, June 15 to September 30"
+                            },
+                            "heldout_lakes": {
+                                "type": "integer"
+                            },
+                            "heldout_days": {
+                                "type": "integer"
+                            },
+                            "mae_k": {
+                                "type": "number"
+                            },
+                            "empirical_range_test_coverage": {
+                                "type": "number"
+                            },
+                            "validated_for_this_waterbody": {
+                                "type": "boolean"
+                            },
+                            "small_pond_accuracy_validated": {
+                                "type": "boolean"
+                            },
+                            "winter_accuracy_validated": {
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "scope",
+                            "heldout_lakes",
+                            "heldout_days",
+                            "mae_k",
+                            "empirical_range_test_coverage",
+                            "validated_for_this_waterbody",
+                            "small_pond_accuracy_validated",
+                            "winter_accuracy_validated"
+                        ]
+                    },
+                    "sources": {
+                        "type": "array",
+                        "prefixItems": [
+                            {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "const": "nasa-power-thermal-forcing"
+                                    },
+                                    "role": {
+                                        "type": "string",
+                                        "const": "atmospheric_forcing"
+                                    },
+                                    "attribution": {
+                                        "type": "string",
+                                        "const": "NASA Langley Research Center POWER Project"
+                                    }
+                                },
+                                "required": [
+                                    "id",
+                                    "role",
+                                    "attribution"
+                                ]
+                            },
+                            {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "const": "syke-surface-water-temperature"
+                                    },
+                                    "role": {
+                                        "type": "string",
+                                        "const": "historical_calibration"
+                                    },
+                                    "attribution": {
+                                        "type": "string",
+                                        "const": "SYKE, CC BY 4.0"
+                                    }
+                                },
+                                "required": [
+                                    "id",
+                                    "role",
+                                    "attribution"
+                                ]
+                            }
+                        ],
+                        "minItems": 2,
+                        "maxItems": 2
+                    }
+                },
+                "required": [
+                    "schema",
+                    "date",
+                    "layer",
+                    "method",
+                    "experimental",
+                    "model_version",
+                    "temperature_k",
+                    "reason",
+                    "weather_last_date",
+                    "recent_forcing_method",
+                    "radiation_method",
+                    "range_k",
+                    "validation",
+                    "sources"
+                ],
+                "title": "SurfaceTemperatureResource"
             },
             "SyncAction": {
                 "type": "string",

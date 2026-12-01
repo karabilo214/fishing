@@ -1,0 +1,257 @@
+{
+  "profile_sha256": "af6e2bc2bc80373576f22c6c7dac898166bdf74a835da09d8e0b0bb478c7367c",
+  "step_cases": [
+    {
+      "initial_k": 288.15,
+      "forcing": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 200,
+        "longwave_down_w_m2": 330,
+        "duration_s": 86400.0
+      },
+      "expected_k": 288.5392483797433
+    },
+    {
+      "initial_k": 298.15,
+      "forcing": {
+        "air_temperature_k": 288.15,
+        "relative_humidity": 0.4,
+        "wind_10m_m_s": 7,
+        "surface_pressure_pa": 95000,
+        "shortwave_down_w_m2": 100,
+        "longwave_down_w_m2": 280,
+        "duration_s": 86400.0
+      },
+      "expected_k": 296.06591908226176
+    },
+    {
+      "initial_k": 273.15,
+      "forcing": {
+        "air_temperature_k": 260,
+        "relative_humidity": 0.8,
+        "wind_10m_m_s": 4,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 0,
+        "longwave_down_w_m2": 200,
+        "duration_s": 86400.0
+      },
+      "expected_k": null
+    }
+  ],
+  "rolling": {
+    "target": "2025-07-01",
+    "weather": {
+      "2025-06-01": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 208.81440219013024,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-02": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 209.55912202485854,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-03": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 210.26714753745998,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-04": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 210.93807631536188,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-05": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 211.5715216841107,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-06": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 212.16711362095467,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-07": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 212.72449968224169,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-08": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 213.2433459377153,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-09": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 213.72333790408933,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-10": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 214.16418146963684,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-11": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 214.56560380098793,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-12": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 214.9273542228959,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-13": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 215.24920506143943,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-14": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 215.53095244100476,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-15": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 215.7724170254446,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-16": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 215.97344469406548,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-17": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 216.1339071435593,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-18": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 216.25370240765852,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-19": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 216.3327552871788,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-20": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 216.3710176841686,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-21": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 216.3684688351259,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-22": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 216.3251154396108,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      },
+      "2025-06-23": {
+        "air_temperature_k": 293.15,
+        "relative_humidity": 0.7,
+        "wind_10m_m_s": 3,
+        "surface_pressure_pa": 101325,
+        "shortwave_down_w_m2": 216.24099168206513,
+        "longwave_down_w_m2": 387.87133265975467,
+        "duration_s": 86400.0
+      }
+    },
+    "expected_k": 294.1568556369849
+  }
+}

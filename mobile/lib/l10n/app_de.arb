@@ -337,5 +337,7 @@
     }
   },
   "waterbodyKindRiver": "Fluss",
-  "waterbodyRiverSection": "Flussabschnitt"
+  "waterbodyRiverSection": "Flussabschnitt",
+  "surfaceWaterTemperature": "Wassertemperatur an der Oberfläche",
+  "surfaceTemperatureEstimateNote": "Geschätzte Oberflächentemperatur; die Genauigkeit für dieses Gewässer ist ungeprüft."
 }

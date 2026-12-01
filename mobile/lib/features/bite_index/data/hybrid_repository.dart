@@ -125,6 +125,7 @@ class ActivityChecksRepository {
     required Map<String, Object?> inputs,
     required HybridAssessment prediction,
     Map<String, Object?>? presenceContext,
+    Map<String, Object?>? waterTemperatureProvenance,
   }) async {
     await db
         .into(db.activityChecks)
@@ -143,20 +144,24 @@ class ActivityChecksRepository {
               'presence_context': ?presenceContext,
               'provenance': {
                 for (final field in inputs.keys)
-                  field: {
-                    'unit': field == 'water_temperature'
-                        ? 'K'
-                        : field == 'day_length'
-                        ? 's'
-                        : field == 'waterbody_mean_depth_m'
-                        ? 'm'
-                        : '1',
-                    'source': field == 'water_temperature'
-                        ? 'user_reported_measurement'
-                        : field == 'waterbody_mean_depth_m'
-                        ? 'waterbody_card_mean_depth'
-                        : 'calendar_noaa_solar_meeus_lunar_approximation',
-                  },
+                  field:
+                      field == 'water_temperature' &&
+                          waterTemperatureProvenance != null
+                      ? waterTemperatureProvenance
+                      : {
+                          'unit': field == 'water_temperature'
+                              ? 'K'
+                              : field == 'day_length'
+                              ? 's'
+                              : field == 'waterbody_mean_depth_m'
+                              ? 'm'
+                              : '1',
+                          'source': field == 'water_temperature'
+                              ? 'user_reported_measurement'
+                              : field == 'waterbody_mean_depth_m'
+                              ? 'waterbody_card_mean_depth'
+                              : 'calendar_noaa_solar_meeus_lunar_approximation',
+                        },
               },
             }),
             prediction: jsonEncode({

@@ -6,6 +6,8 @@ on:
     paths:
       - 'tools/bite_research/**'
       - 'tools/geodata/**'
+      - 'backend/resources/data/water_temperature.json'
+      - 'backend/tests/Fixtures/water-temperature-model.json'
       - 'backend/tests/Fixtures/bite-conditions.json'
       - 'backend/tests/Fixtures/bite-research-signals.json'
       - 'backend/tests/Fixtures/discovery-functions.json'
@@ -16,6 +18,8 @@ on:
     paths:
       - 'tools/bite_research/**'
       - 'tools/geodata/**'
+      - 'backend/resources/data/water_temperature.json'
+      - 'backend/tests/Fixtures/water-temperature-model.json'
       - 'backend/tests/Fixtures/bite-conditions.json'
       - 'backend/tests/Fixtures/bite-research-signals.json'
       - 'backend/tests/Fixtures/discovery-functions.json'

@@ -615,5 +615,7 @@
     }
   },
   "waterbodyKindRiver": "River",
-  "waterbodyRiverSection": "River section"
+  "waterbodyRiverSection": "River section",
+  "surfaceWaterTemperature": "Surface water temperature",
+  "surfaceTemperatureEstimateNote": "Estimated surface temperature; accuracy for this waterbody is unverified."
 }

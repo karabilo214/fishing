@@ -337,5 +337,7 @@
     }
   },
   "waterbodyKindRiver": "Річка",
-  "waterbodyRiverSection": "Ділянка річки"
+  "waterbodyRiverSection": "Ділянка річки",
+  "surfaceWaterTemperature": "Температура води біля поверхні",
+  "surfaceTemperatureEstimateNote": "Розрахункова температура поверхні; точність для цієї водойми не перевірена."
 }

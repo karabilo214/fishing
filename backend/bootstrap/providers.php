@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Modules\Admin\AdminServiceProvider;
 use App\Modules\Auth\AuthServiceProvider;
+use App\Modules\Hydrology\HydrologyServiceProvider;
 use App\Modules\Provider\ProviderServiceProvider;
 use App\Modules\Recommendation\RecommendationServiceProvider;
 use App\Modules\User\UserServiceProvider;
@@ -23,5 +24,6 @@ return [
     ProviderServiceProvider::class,
     RecommendationServiceProvider::class,
     WeatherServiceProvider::class,
+    HydrologyServiceProvider::class,
     WaterbodyServiceProvider::class,
 ];

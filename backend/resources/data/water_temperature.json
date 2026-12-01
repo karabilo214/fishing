@@ -1,0 +1,49 @@
+{
+  "schema": "surface-temperature-profile/v1",
+  "experimental": true,
+  "parameters": {
+    "mixed_depth_m": 8,
+    "exchange_coefficient": 0.002,
+    "albedo": 0.07,
+    "emissivity": 0.97
+  },
+  "bias_correction_k": -0.7142469996749412,
+  "validation": {
+    "mode": "rolling-30d-cold-start-7d-fao56/v2",
+    "radiation_method": "fao56_from_daily_weather",
+    "training_rows": 520,
+    "calibration_rows": 515,
+    "test_rows": 648,
+    "test_lakes": 6,
+    "failures": {
+      "train": {},
+      "calibration": {},
+      "test": {}
+    },
+    "bias_correction_k": -0.7142469996749412,
+    "energy_branch_weight": 1.0,
+    "air_memory_days": 4,
+    "empirical_radius_k": 2.8649306287275635,
+    "mae_k": 1.940459807417699,
+    "baseline_air_memory_bias_k": 1.8004291632448712,
+    "baseline_air_memory_mae_k": 2.4290991412148872,
+    "rmse_k": 2.5292571851295884,
+    "observed_interval_coverage": 0.7669753086419753,
+    "validation_scope": "Finnish lake surface, June 15 to September 30",
+    "small_pond_accuracy_validated": false,
+    "winter_accuracy_validated": false,
+    "forecast_weather_inputs_are_assumed_persistent": true,
+    "input_sha256": "eb1e35a0c41ca3d440d28db2a49f963b74808cae9472aa1591bd6263af8638ca",
+    "parameters": {
+      "mixed_depth_m": 8,
+      "exchange_coefficient": 0.002,
+      "albedo": 0.07,
+      "emissivity": 0.97
+    }
+  },
+  "sources_sha256": {
+    "pilot": "eb1e35a0c41ca3d440d28db2a49f963b74808cae9472aa1591bd6263af8638ca",
+    "validation": "6eff1c595c5be2d513c40d8ec9cdd90ee89004c18ab6d8b3b75f4635efd85134",
+    "operational": "19d5ecda73c6c3fc0128c329f25ecb7f3a5dee0f69c70f0e5ccfe2ecb54fd36c"
+  }
+}

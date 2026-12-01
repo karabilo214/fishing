@@ -1,6 +1,7 @@
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
+import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
@@ -25,10 +26,14 @@ waterbodyActivityProvider = Provider.autoDispose
       final fish = ref.watch(waterbodyFishProvider(location.id)).value;
       if (bundle == null || fish == null) return null;
       final now = ref.watch(activityClockProvider).value ?? DateTime.now();
+      final temperature = ref
+          .watch(surfaceTemperatureProvider(location.id))
+          .value;
       final facts = currentActivityFacts(
         now,
         latitude: location.latitude,
         meanDepthM: location.meanDepthM,
+        waterTemperatureK: temperature?.valueAt(now),
       );
       final regional = fish.species.isEmpty;
       WaterbodyActivity? best;

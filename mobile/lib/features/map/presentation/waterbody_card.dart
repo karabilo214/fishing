@@ -2,18 +2,21 @@ import 'dart:math' as math;
 
 import 'package:fishtactix/core/theme/app_colors.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
+import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_labels.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the map knows about the tapped waterbody. Depths come only from
 /// sources: the mode says what kind they are, estimates are labelled, and
 /// the card always warns that it is not for navigation (AC-003).
-class WaterbodyCard extends StatelessWidget {
+class WaterbodyCard extends ConsumerWidget {
   const new({
     required this.summary,
     required this.depths,
@@ -62,16 +65,23 @@ class WaterbodyCard extends StatelessWidget {
   final VoidCallback? onToggleFavorite;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final min = depths.deepestMinM;
     final max = depths.deepestMaxM;
     final mean = depths.meanDepthM;
     final saved = savedAt;
-    final waterTemperature = waterTemperatureK == null
+    final now = ref.watch(activityClockProvider).value ?? DateTime.now();
+    final estimate = ref.watch(surfaceTemperatureProvider(summary.id)).value;
+    final estimatedTemperatureK = estimate?.valueAt(now);
+    final displayedTemperatureK = waterTemperatureK ?? estimatedTemperatureK;
+    final waterTemperature = displayedTemperatureK == null
         ? '—'
-        : format.temperature(waterTemperatureK);
+        : waterTemperatureK != null
+        ? format.temperature(waterTemperatureK)
+        : '≈ ${format.temperature(estimatedTemperatureK)} '
+              '(${l10n.depthEstimate})';
 
     return Card(
       margin: const EdgeInsets.all(12),
@@ -169,7 +179,7 @@ class WaterbodyCard extends StatelessWidget {
                     ),
                   _WaterbodyFact(
                     icon: Icons.water_drop_outlined,
-                    label: l10n.waterbodyWaterTemperature,
+                    label: l10n.surfaceWaterTemperature,
                     value: 't = $waterTemperature',
                   ),
                   if (mean != null)
@@ -234,6 +244,14 @@ class WaterbodyCard extends StatelessWidget {
               meanDepthM: depths.meanDepthM,
               waterTemperatureK: waterTemperatureK,
             ),
+            if (waterTemperatureK == null && estimatedTemperatureK != null)
+              Text(
+                '${l10n.surfaceTemperatureEstimateNote}\n'
+                '${format.temperature(estimate!.lowerK)} – '
+                '${format.temperature(estimate.upperK)}\n'
+                '${estimate.date} · NASA POWER · SYKE',
+                style: theme.textTheme.bodySmall,
+              ),
             const SizedBox(height: 4),
             if (details?.source == 'osm-rivers') ...[
               const SizedBox(height: 8),
