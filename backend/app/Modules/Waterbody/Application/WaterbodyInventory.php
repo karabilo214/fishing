@@ -21,7 +21,9 @@ final readonly class WaterbodyInventory implements DataInventory
                     count(*) FILTER (WHERE w.name IS NULL AND EXISTS (SELECT 1 FROM waterbody_names n WHERE n.waterbody_id = w.id)) AS named_by_datasets,
                     count(*) FILTER (WHERE EXISTS (SELECT 1 FROM waterbody_images i WHERE i.waterbody_id = w.id AND i.kind = 'photo')) AS with_photo,
                     count(*) FILTER (WHERE EXISTS (SELECT 1 FROM waterbody_images i WHERE i.waterbody_id = w.id)) AS with_picture,
-                    count(*) FILTER (WHERE EXISTS (SELECT 1 FROM waterbody_depth_zones z WHERE z.waterbody_id = w.id)) AS with_measured_depths
+                    count(*) FILTER (WHERE EXISTS (SELECT 1 FROM waterbody_depth_zones z WHERE z.waterbody_id = w.id)) AS with_measured_depths,
+                    count(*) FILTER (WHERE EXISTS (SELECT 1 FROM bathymetry_observations o WHERE o.waterbody_id = w.id AND o.depth_m IS NOT NULL)) AS with_depth_observations,
+                    count(*) FILTER (WHERE EXISTS (SELECT 1 FROM waterbody_bathymetry_rasters r WHERE r.waterbody_id = w.id)) AS with_modelled_depths
              FROM waterbodies w",
         );
 
@@ -44,11 +46,31 @@ final readonly class WaterbodyInventory implements DataInventory
             ],
             [
                 'section' => 'bathymetry',
-                'figures' => $this->one('SELECT count(*) AS datasets, (SELECT count(*) FROM waterbody_depth_zones) AS zones FROM bathymetry_datasets'),
+                'figures' => $this->one('SELECT count(*) AS datasets, (SELECT count(*) FROM waterbody_depth_zones) AS zones,
+                    (SELECT count(*) FROM bathymetry_observations) AS observations,
+                    (SELECT count(*) FROM waterbody_bathymetry_rasters) AS raster_tiles FROM bathymetry_datasets'),
                 'datasets' => $this->all(
-                    'SELECT d.id, d.provider, d.licence, d.mode, d.data_date, d.imported_at, count(z.*) AS zones, count(DISTINCT z.waterbody_id) AS waterbodies
-                     FROM bathymetry_datasets d LEFT JOIN waterbody_depth_zones z ON z.dataset_id = d.id
-                     GROUP BY d.id ORDER BY d.id',
+                    "WITH zones AS (
+                        SELECT dataset_id, count(*) AS n FROM waterbody_depth_zones GROUP BY dataset_id
+                     ), observations AS (
+                        SELECT dataset_id, count(*) AS n, count(*) FILTER (WHERE review_status = 'quarantined') AS quarantined
+                        FROM bathymetry_observations GROUP BY dataset_id
+                     ), rasters AS (
+                        SELECT dataset_id, count(*) AS n FROM waterbody_bathymetry_rasters GROUP BY dataset_id
+                     ), coverage AS (
+                        SELECT dataset_id, waterbody_id FROM waterbody_depth_zones WHERE waterbody_id IS NOT NULL
+                        UNION SELECT dataset_id, waterbody_id FROM bathymetry_observations WHERE waterbody_id IS NOT NULL AND depth_m IS NOT NULL
+                        UNION SELECT dataset_id, waterbody_id FROM waterbody_bathymetry_rasters
+                     ), totals AS (
+                        SELECT dataset_id, count(*) AS waterbodies FROM coverage GROUP BY dataset_id
+                     )
+                     SELECT d.id, d.provider, d.licence, d.mode, d.kind, d.data_date, d.imported_at,
+                        coalesce(z.n, 0) AS zones, coalesce(o.n, 0) AS observations,
+                        coalesce(o.quarantined, 0) AS quarantined, coalesce(r.n, 0) AS raster_tiles,
+                        coalesce(t.waterbodies, 0) AS waterbodies
+                     FROM bathymetry_datasets d LEFT JOIN zones z ON z.dataset_id = d.id
+                        LEFT JOIN observations o ON o.dataset_id = d.id LEFT JOIN rasters r ON r.dataset_id = d.id
+                        LEFT JOIN totals t ON t.dataset_id = d.id ORDER BY d.id",
                 ),
             ],
             [

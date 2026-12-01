@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 namespace App\Modules\Waterbody\Http\Controllers;
 
+use App\Modules\Waterbody\Application\BathymetryObservationQueries;
+use App\Modules\Waterbody\Application\ModelDepthQueries;
 use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
 use App\Modules\Waterbody\Application\WaterbodyQueries;
 use App\Modules\Waterbody\Application\WaterbodyRoutes;
+use App\Modules\Waterbody\Http\Requests\BathymetryObservationsRequest;
+use App\Modules\Waterbody\Http\Requests\ModelDepthRequest;
 use App\Modules\Waterbody\Http\Requests\NearbyRequest;
 use App\Modules\Waterbody\Http\Requests\RouteRequest;
+use App\Modules\Waterbody\Http\Resources\BathymetryObservationsResource;
+use App\Modules\Waterbody\Http\Resources\ModelDepthResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyDepthsResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyRouteResource;
@@ -91,6 +97,33 @@ final readonly class WaterbodyController
         }
 
         return new WaterbodyDepthsResource($depths);
+    }
+
+    /** Published NVE points/contours with cursor pagination; quarantined surveys are withheld. */
+    public function depthObservations(BathymetryObservationsRequest $request, string $waterbody, BathymetryObservationQueries $observations): BathymetryObservationsResource
+    {
+        $after = $request->validated('after', '');
+        $page = Str::isUuid($waterbody)
+            ? $observations->page($waterbody, $request->integer('limit', 200), is_string($after) ? $after : '')
+            : null;
+        if ($page === null) {
+            throw ApiException::of(ErrorCode::NotFound);
+        }
+
+        return new BathymetryObservationsResource($page);
+    }
+
+    /** A published model cell for broad-area analysis; never a precise casting depth. */
+    public function modelDepth(ModelDepthRequest $request, string $waterbody, ModelDepthQueries $models): ModelDepthResource
+    {
+        $sample = Str::isUuid($waterbody)
+            ? $models->sample($waterbody, $request->float('lat'), $request->float('lon'))
+            : null;
+        if ($sample === null) {
+            throw ApiException::of(ErrorCode::NotFound);
+        }
+
+        return new ModelDepthResource($sample);
     }
 
     /**

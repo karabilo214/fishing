@@ -1298,6 +1298,167 @@
                 }
             }
         },
+        "/waterbodies/{waterbody}/depth-observations": {
+            "get": {
+                "operationId": "waterbody.depthObservations",
+                "summary": "Published NVE points/contours with cursor pagination; quarantined surveys are withheld",
+                "tags": [
+                    "Waterbody"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 500
+                        }
+                    },
+                    {
+                        "name": "after",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^depth_(points|contours):[0-9]+$"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`BathymetryObservationsResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/BathymetryObservationsResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/waterbodies/{waterbody}/model-depth": {
+            "get": {
+                "operationId": "waterbody.modelDepth",
+                "summary": "A published model cell for broad-area analysis; never a precise casting depth",
+                "tags": [
+                    "Waterbody"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "lat",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                        }
+                    },
+                    {
+                        "name": "lon",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`ModelDepthResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ModelDepthResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/waterbodies/{waterbody}/depths": {
             "get": {
                 "operationId": "waterbody.depths",
@@ -1946,6 +2107,64 @@
                 ],
                 "title": "BasemapResource"
             },
+            "BathymetryObservationsResource": {
+                "type": "object",
+                "properties": {
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "observations": {
+                        "type": "object",
+                        "description": "Published measured points and contours, not interpolated areas.",
+                        "properties": {
+                            "type": {
+                                "type": "string",
+                                "const": "FeatureCollection"
+                            },
+                            "features": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "required": [
+                            "type",
+                            "features"
+                        ]
+                    },
+                    "next_cursor": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "withheld_observations": {
+                        "type": "integer"
+                    },
+                    "source_enabled": {
+                        "type": "boolean"
+                    },
+                    "suitable_for_precise_cast": {
+                        "type": "boolean",
+                        "description": "A sounding or contour alone does not establish precise casting coverage."
+                    },
+                    "not_for_navigation": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "waterbody_id",
+                    "observations",
+                    "next_cursor",
+                    "withheld_observations",
+                    "source_enabled",
+                    "suitable_for_precise_cast",
+                    "not_for_navigation"
+                ],
+                "title": "BathymetryObservationsResource"
+            },
             "ConfirmDeletionRequest": {
                 "type": "object",
                 "properties": {
@@ -2288,6 +2507,88 @@
                     "device"
                 ],
                 "title": "LoginRequest"
+            },
+            "ModelDepthResource": {
+                "type": "object",
+                "properties": {
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "modelled, no_data, outside_waterbody or provider_disabled; never measured."
+                    },
+                    "depth_m": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "cell_width_m": {
+                        "type": [
+                            "number",
+                            "null"
+                        ],
+                        "description": "Spatial cell size is not an estimate of the model's accuracy."
+                    },
+                    "cell_height_m": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "dataset": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "resampling": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "attribution": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "licence": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "vertical_reference": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "suitable_for_precise_cast": {
+                        "type": "boolean"
+                    },
+                    "not_for_navigation": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "waterbody_id",
+                    "status",
+                    "depth_m",
+                    "cell_width_m",
+                    "cell_height_m",
+                    "dataset",
+                    "resampling",
+                    "attribution",
+                    "licence",
+                    "vertical_reference",
+                    "suitable_for_precise_cast",
+                    "not_for_navigation"
+                ],
+                "title": "ModelDepthResource"
             },
             "OperationResource": {
                 "type": "object",

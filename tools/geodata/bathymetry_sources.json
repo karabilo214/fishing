@@ -44,14 +44,14 @@
       "licence": "NLOD 1.0",
       "url": "https://kart.nve.no/enterprise/rest/services/Innsjodatabase2/MapServer",
       "content": "REST inventory checked: 28 512 depth points, 27 886 contours, 530 survey polygons, 686 map catalogue records; these are not additive unique-lake counts",
-      "status": "downloaded_numeric_snapshot_audited_not_product_imported",
+      "status": "imported_locally_as_observations",
       "layers": {
         "depth_points": 1,
         "depth_contours": 2,
         "survey_boundaries": 3,
         "survey_catalogue": 4
       },
-      "product_imported": false,
+      "product_imported": true,
       "licence_source": "https://kartkatalog.geonorge.no/api/getdata/823b8639-9a49-41bf-8571-3608435eb149",
       "snapshot": "research-data/geodata/nve-20261201/manifest.json",
       "snapshot_layers": [
@@ -103,7 +103,14 @@
           "crs": "EPSG:4326",
           "vertical_reference": "unconfirmed; preserve published dybde_m"
         }
-      ]
+      ],
+      "local_import": {
+        "observations": 56398,
+        "linked_observations": 49090,
+        "linked_waterbodies": 381,
+        "quarantined_observations": 6829,
+        "quarantined_lake_refs": 29
+      }
     },
     {
       "id": "smhi-svar-sjodjup",
@@ -124,12 +131,38 @@
       "dataset": "GLOBathy Bathymetry Rasters v1",
       "kind": "modelled_bathymetry_raster",
       "mode": "C",
-      "licence": "CC0 1.0 on the primary figshare record; UCAR lists CC BY-NC 4.0 (conflict to resolve)",
+      "licence": "CC0 1.0 (original figshare v1 file 28919850)",
       "url": "https://ndownloader.figshare.com/files/28919850",
       "archive_bytes": 16727583261,
       "archive_md5": "d848696696b5187541a7b572a9871cbe",
       "content": "Modelled maximum-depth bathymetry rasters (30 m) for 1.4 million HydroLAKES lakes",
-      "status": "downloaded_licence_unresolved"
+      "status": "prepared_eurasia_import_running",
+      "licence_source": "https://api.figshare.com/v2/articles/13404635",
+      "prepared_snapshot": {
+        "dataset": {
+          "id": "globathy-v1",
+          "provider": "Khazaei et al. (2022)",
+          "title": "GLOBathy Bathymetry Rasters v1",
+          "kind": "modelled_bathymetry_raster",
+          "mode": "C",
+          "licence": "CC0 1.0",
+          "attribution": "GLOBathy, Khazaei et al. (2022), doi:10.1038/s41597-022-01132-9",
+          "source_url": "https://doi.org/10.6084/m9.figshare.13404635.v1",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "srid": 4326,
+          "quality": "modelled_not_surveyed",
+          "vertical_reference": "modelled depth below the HydroLAKES water surface; not a measured datum",
+          "resolution_arc_seconds": 1,
+          "input_sha256": "225744d6da28ae7fcd4dbcd4f7b4c4f7c98b916e8863b030baf69d59d2805691",
+          "outlines_sha256": "de906584ee004837c396138888451f6392f744c3b7b86bda214670fbc5df10ed"
+        },
+        "selected_waterbodies": 350125,
+        "rasters": 350125,
+        "missing_source_ids": [],
+        "bytes": 3018663454,
+        "sha256": "5c8c12fe51654e5533cde27eabf9d9f4483af98d4a7fe6547c45784215e7ce09"
+      },
+      "product_imported": false
     },
     {
       "id": "hydrolakes-depth-avg",
