@@ -217,43 +217,7 @@ class WaterbodyCard extends StatelessWidget {
                 );
               },
             ),
-            if (depths.mode == DepthMode.none)
-              Container(
-                key: const ValueKey('missing-measured-depths'),
-                width: double.infinity,
-                margin: const EdgeInsets.only(top: 8),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color:
-                      theme.extension<AppColors>()?.warning ??
-                      theme.colorScheme.tertiary,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.warning_amber_rounded,
-                      size: 20,
-                      color:
-                          theme.extension<AppColors>()?.onStatus ??
-                          theme.colorScheme.onTertiary,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l10n.depthModeNone,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color:
-                              theme.extension<AppColors>()?.onStatus ??
-                              theme.colorScheme.onTertiary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              )
-            else
+            if (depths.mode != DepthMode.none)
               Chip(
                 avatar: Icon(_modeIcon(depths.mode), size: 18),
                 label: Text(_modeLabel(depths.mode, l10n)),
@@ -291,6 +255,42 @@ class WaterbodyCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (depths.mode == DepthMode.none)
+              Container(
+                key: const ValueKey('missing-measured-depths'),
+                width: double.infinity,
+                margin: const EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color:
+                      theme.extension<AppColors>()?.warning ??
+                      theme.colorScheme.tertiary,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.warning_amber_rounded,
+                      size: 20,
+                      color:
+                          theme.extension<AppColors>()?.onStatus ??
+                          theme.colorScheme.onTertiary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.depthModeNone,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color:
+                              theme.extension<AppColors>()?.onStatus ??
+                              theme.colorScheme.onTertiary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
       ),

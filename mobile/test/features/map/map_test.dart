@@ -379,7 +379,7 @@ void main() {
       },
     );
     testWidgets(
-      'missing measured depths is a full-width warning above the forecast',
+      'missing measured depths is a full-width warning at the bottom',
       (tester) async {
         await show(tester, WaterbodyDepths.fromJson(depthsJson(mode: 'C')));
         final warning = find.byKey(const ValueKey('missing-measured-depths'));
@@ -389,6 +389,10 @@ void main() {
           AppPalette.warning,
         );
         expect(tester.getSize(warning).width, greaterThan(700));
+        expect(
+          tester.getTopLeft(warning).dy,
+          greaterThan(tester.getTopLeft(find.text('Not for navigation')).dy),
+        );
         expect(
           tester.getTopLeft(find.byTooltip('Average depth')).dy,
           lessThan(tester.getTopLeft(find.byType(HybridForecastPanel)).dy),
