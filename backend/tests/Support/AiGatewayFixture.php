@@ -30,7 +30,18 @@ final class AiGatewayFixture
     /** @param array<string, mixed> $manifest */
     public static function register(array $manifest): void
     {
+        config(['ai.budget' => self::budget()]);
+        foreach (($manifest['models'] ?? []) as $model) {
+            config(['ai.budget.estimates.' . $model['key'] => ['version' => 'fixture/v1', 'ceiling' => '1000']]);
+        }
         app(TaskRegistry::class)->import(RegistryManifest::fromJson(json_encode($manifest, JSON_THROW_ON_ERROR)));
+    }
+
+    /** Synthetic test amounts, never an active provider price. @return array<string, mixed> */
+    public static function budget(): array
+    {
+        return ['enabled' => true, 'currency' => 'USD', 'daily' => '999999999999999999999999', 'monthly' => '999999999999999999999999', 'disabled_tasks' => [],
+            'estimates' => ['gateway-primary' => ['version' => 'fixture/v1', 'ceiling' => '1000'], 'gateway-fallback' => ['version' => 'fixture/v1', 'ceiling' => '1000']]];
     }
 
     public static function output(AiTaskType $task = AiTaskType::SessionSummary): string

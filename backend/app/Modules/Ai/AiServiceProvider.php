@@ -11,6 +11,7 @@ use App\Modules\Ai\Application\TaskRegistry;
 use App\Modules\Ai\Application\Validation\AnswerValidator;
 use App\Modules\Ai\Application\Validation\ObjectAccess;
 use App\Modules\Ai\Application\Validation\UnknownRegulations;
+use App\Modules\Ai\Infrastructure\Console\BudgetCommand;
 use App\Modules\Ai\Infrastructure\Console\ExportContractCommand;
 use App\Modules\Ai\Infrastructure\Console\ImportRegistryCommand;
 use App\Modules\Ai\Infrastructure\Console\ListRegistryCommand;
@@ -63,7 +64,7 @@ final class AiServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
         if ($this->app->runningInConsole()) {
-            $this->commands([ImportRegistryCommand::class, ListRegistryCommand::class, ExportContractCommand::class, UsageCommand::class]);
+            $this->commands([BudgetCommand::class, ImportRegistryCommand::class, ListRegistryCommand::class, ExportContractCommand::class, UsageCommand::class]);
         }
     }
 }

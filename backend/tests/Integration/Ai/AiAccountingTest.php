@@ -61,6 +61,7 @@ beforeEach(function (): void {
         app(AiAnswerValidation::class),
         app(ReferenceChecks::class),
         app(RequestJournal::class),
+        app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
     );
     $this->generate = fn() => ($this->gateway)()->generate(AiTaskType::SessionSummary, $this->context, $this->input);
 });
@@ -264,6 +265,7 @@ it('keeps provider usage for a reply arriving after the shared deadline', functi
         app(AiAnswerValidation::class),
         app(ReferenceChecks::class),
         app(RequestJournal::class),
+        app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
         static fn(): float => $clock->seconds,
     );
     expect(fn() => $gateway->generate(AiTaskType::SessionSummary, $this->context, $this->input))->toThrow(AiUnavailable::class);

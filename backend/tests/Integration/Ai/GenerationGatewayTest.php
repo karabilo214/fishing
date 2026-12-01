@@ -47,6 +47,7 @@ beforeEach(function (): void {
             $validation ?? app(AiAnswerValidation::class),
             app(ReferenceChecks::class),
             app(RequestJournal::class),
+            app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
             fn(): float => $this->clock->seconds,
         );
     };
@@ -214,6 +215,7 @@ it('handles absent adapters and an explicitly absent reserve without hidden retr
         app(AiAnswerValidation::class),
         app(ReferenceChecks::class),
         app(RequestJournal::class),
+        app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
     );
     expect(fn() => $gateway->generate($this->task, $this->context, $this->input))->toThrow(AiUnavailable::class);
     $operation = App\Shared\Infrastructure\Operations\Operation::query()->create(['user_id' => $this->user->id, 'type' => 'test.gateway-second', 'status' => App\Shared\Contracts\Operations\OperationStatus::Running, 'payload' => []]);

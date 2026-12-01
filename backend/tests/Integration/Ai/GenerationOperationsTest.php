@@ -61,12 +61,15 @@ final class GatewayOperationFixture implements QuotaOperationHandler
     }
 }
 
-it('keeps primary and fallback inside one operation and one quota lifecycle', function (bool $succeeds): void {
+it('keeps primary and fallback inside one operation and one quota lifecycle', function (bool $succeeds, bool $budgetBlocked): void {
     CarbonImmutable::setTestNow('2026-12-01T12:00:00Z');
     try {
         Queue::fake();
         GatewayFixture::register(GatewayFixture::manifest());
         config(['ai.routes.SESSION_SUMMARY' => GatewayFixture::policy()]);
+        if ($budgetBlocked) {
+            config(['ai.budget.daily' => '0']);
+        }
         $primary = new AiGatewayAdapter('fixture-primary', static fn() => throw new AiCallFailure());
         $fallback = new AiGatewayAdapter('fixture-fallback', static function () use ($succeeds): AiModelReply {
             if (! $succeeds) {
@@ -82,6 +85,7 @@ it('keeps primary and fallback inside one operation and one quota lifecycle', fu
             app(AiAnswerValidation::class),
             app(ReferenceChecks::class),
             app(RequestJournal::class),
+            app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
         ));
         app()->tag([GatewayOperationFixture::class], OperationHandler::TAG);
         $user = User::factory()->create();
@@ -101,19 +105,19 @@ it('keeps primary and fallback inside one operation and one quota lifecycle', fu
         $job->handle(app(OperationService::class));
         $replay = app(Operations::class)->start($user->id, 'test.gateway-operation', [], $requestKey);
         $stored = Operation::query()->findOrFail($operation->id);
-        expect($replay->id)->toBe($operation->id)->and($primary->calls)->toHaveCount(1)->and($fallback->calls)->toHaveCount(1)
+        expect($replay->id)->toBe($operation->id)->and($primary->calls)->toHaveCount($budgetBlocked ? 0 : 1)->and($fallback->calls)->toHaveCount($budgetBlocked ? 0 : 1)
             ->and($stored->attempts)->toBe(1)->and($stored->status)->toBe($succeeds ? OperationStatus::Succeeded : OperationStatus::Failed)
             ->and($quotas->reservation($user->id, $operation->id)->state)->toBe($succeeds ? QuotaState::Committed : QuotaState::Released)
             ->and($quotas->balancesFor($user->id)[0]->consumedUnits)->toBe($succeeds ? 1 : 0)
             ->and(DB::table('quota_reservations')->where('operation_id', $operation->id)->count())->toBe(1)
             ->and(DB::table('quota_ledger')->where('event', 'QUOTA_RESERVED')->count())->toBe(1);
         if (! $succeeds) {
-            expect($stored->result)->toBeNull()->and($stored->error['code'])->toBe('ai_provider_unavailable');
+            expect($stored->result)->toBeNull()->and($stored->error['code'])->toBe($budgetBlocked ? 'ai_budget_unavailable' : 'ai_provider_unavailable');
         }
     } finally {
         CarbonImmutable::setTestNow();
     }
-})->with([true, false]);
+})->with([[true, false], [false, false], [false, true]]);
 
 it('reuses the checked result after a worker retry caused by operation storage failure', function (): void {
     CarbonImmutable::setTestNow('2026-12-01T12:00:00Z');
@@ -132,6 +136,7 @@ it('reuses the checked result after a worker retry caused by operation storage f
             app(AiAnswerValidation::class),
             app(ReferenceChecks::class),
             app(RequestJournal::class),
+            app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
         ));
         app()->tag([GatewayOperationFixture::class], OperationHandler::TAG);
         $user = User::factory()->create();

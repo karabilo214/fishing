@@ -6,6 +6,7 @@ namespace App\Modules\Ai\Application\Generation;
 
 use App\Modules\Ai\Application\Accounting\RequestJournal;
 use App\Modules\Ai\Application\Accounting\RequestSession;
+use App\Modules\Ai\Application\Budgets\SpendingBudget;
 use App\Modules\Ai\Application\Validation\FactSnapshot;
 use App\Modules\Ai\Application\Validation\ReferenceChecks;
 use App\Modules\Ai\Application\Validation\ValidationValues;
@@ -46,6 +47,7 @@ final readonly class GenerationGateway implements AiGeneration
         private AiAnswerValidation $validation,
         private ReferenceChecks $references,
         private RequestJournal $journal,
+        private SpendingBudget $budget,
         ?Closure $clock = null,
     ) {
         $this->clock = $clock ?? static fn(): float => (float) hrtime(true) / 1e9;
@@ -119,6 +121,7 @@ final readonly class GenerationGateway implements AiGeneration
                 min((float) $policy->attemptTimeoutSeconds, $remaining),
                 hash('sha256', $context->operationId . ':' . $configuration->version . ':' . $configuration->modelKey . ':' . hash('sha256', $inputJson)),
             );
+            $reservation = $this->budget->reserve($configuration);
             $callId = $this->journal->startCall($request, $index + 1, $call);
             $calls++;
             $callStarted = ($this->clock)();
@@ -126,9 +129,11 @@ final readonly class GenerationGateway implements AiGeneration
                 $reply = $adapter->generate($call);
             } catch (AiCallFailure $failure) {
                 $this->journal->receipt($callId, $failure->usage, $failure->providerRequestId, $this->duration($callStarted), true);
+                $this->budget->settle($reservation, $failure->usage?->cost);
                 continue;
             }
             $this->journal->receipt($callId, $reply->usage, $reply->providerRequestId, $this->duration($callStarted));
+            $this->budget->settle($reservation, $reply->usage?->cost);
             if (($this->clock)() >= $deadline) {
                 $this->journal->outcome($callId, 'late', 'late_response');
                 throw new AiUnavailable();
