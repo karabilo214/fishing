@@ -1,0 +1,96 @@
+{
+  "schema": "surface-temperature-forcing-sensitivity-protocol/v1",
+  "profile_sha256": "af6e2bc2bc80373576f22c6c7dac898166bdf74a835da09d8e0b0bb478c7367c",
+  "profile": {
+    "schema": "surface-temperature-profile/v1",
+    "experimental": true,
+    "parameters": {
+      "mixed_depth_m": 8,
+      "exchange_coefficient": 0.002,
+      "albedo": 0.07,
+      "emissivity": 0.97
+    },
+    "bias_correction_k": -0.7142469996749412,
+    "validation": {
+      "mode": "rolling-30d-cold-start-7d-fao56/v2",
+      "radiation_method": "fao56_from_daily_weather",
+      "training_rows": 520,
+      "calibration_rows": 515,
+      "test_rows": 648,
+      "test_lakes": 6,
+      "failures": {
+        "train": {},
+        "calibration": {},
+        "test": {}
+      },
+      "bias_correction_k": -0.7142469996749412,
+      "energy_branch_weight": 1.0,
+      "air_memory_days": 4,
+      "empirical_radius_k": 2.8649306287275635,
+      "mae_k": 1.940459807417699,
+      "baseline_air_memory_bias_k": 1.8004291632448712,
+      "baseline_air_memory_mae_k": 2.4290991412148872,
+      "rmse_k": 2.5292571851295884,
+      "observed_interval_coverage": 0.7669753086419753,
+      "validation_scope": "Finnish lake surface, June 15 to September 30",
+      "small_pond_accuracy_validated": false,
+      "winter_accuracy_validated": false,
+      "forecast_weather_inputs_are_assumed_persistent": true,
+      "input_sha256": "eb1e35a0c41ca3d440d28db2a49f963b74808cae9472aa1591bd6263af8638ca",
+      "parameters": {
+        "mixed_depth_m": 8,
+        "exchange_coefficient": 0.002,
+        "albedo": 0.07,
+        "emissivity": 0.97
+      }
+    },
+    "sources_sha256": {
+      "pilot": "eb1e35a0c41ca3d440d28db2a49f963b74808cae9472aa1591bd6263af8638ca",
+      "validation": "6eff1c595c5be2d513c40d8ec9cdd90ee89004c18ab6d8b3b75f4635efd85134",
+      "operational": "19d5ecda73c6c3fc0128c329f25ecb7f3a5dee0f69c70f0e5ccfe2ecb54fd36c"
+    }
+  },
+  "delays_days": [
+    7,
+    0
+  ],
+  "window": [
+    "06-15",
+    "09-30"
+  ],
+  "cohorts": [
+    {
+      "id": "finland_2025",
+      "path": "research-data/water-temperature-active-20261201/pilot.json",
+      "sha256": "eb1e35a0c41ca3d440d28db2a49f963b74808cae9472aa1591bd6263af8638ca",
+      "source": "syke",
+      "year": 2025,
+      "selection": "original_test_lakes"
+    },
+    {
+      "id": "finland_2026",
+      "path": "research-data/water-temperature-season-2026/pilot.json",
+      "sha256": "b58a50129bd2c4a06660ad5045c74f825e61ab6cc1397bf26a597f0eb988ec86",
+      "source": "syke",
+      "year": 2026,
+      "selection": "all"
+    },
+    {
+      "id": "england_2014_2018",
+      "path": "research-data/water-temperature-ukceh/pilot.json",
+      "sha256": "b21db8fcb800865f2b1a9357e76cb707764ea61e8c8c97aba7d88834bd49220b",
+      "source": "ukceh",
+      "year": null,
+      "selection": "all"
+    }
+  ],
+  "scope": "Diagnostic on already inspected datasets; fixed parameters; no new validation claim",
+  "comparison": "Paired valid days, same downloaded historical weather and frozen corrections for both delays; retain all eligible counts and failure reasons",
+  "limitations": [
+    "Recent historical weather was not necessarily published before target time; zero delay is a counterfactual diagnostic, not an operational forecast",
+    "No archived issued forecast was used; model accuracy with MET Norway is not measured",
+    "Existing cold start, FAO-56 assumptions and fixed Finnish calibration remain unchanged",
+    "No tuning or candidate selection on these already inspected water-temperature series",
+    "Sequential days and neighbouring lakes are dependent; no statistical confidence claim"
+  ]
+}

@@ -1,0 +1,776 @@
+{
+  "schema": "surface-temperature-forcing-sensitivity-report/v1",
+  "profile_sha256": "af6e2bc2bc80373576f22c6c7dac898166bdf74a835da09d8e0b0bb478c7367c",
+  "parameters_refitted": false,
+  "operational_accuracy_validated": false,
+  "scope": "Diagnostic on already inspected datasets; fixed parameters; no new validation claim",
+  "limitations": [
+    "Recent historical weather was not necessarily published before target time; zero delay is a counterfactual diagnostic, not an operational forecast",
+    "No archived issued forecast was used; model accuracy with MET Norway is not measured",
+    "Existing cold start, FAO-56 assumptions and fixed Finnish calibration remain unchanged",
+    "No tuning or candidate selection on these already inspected water-temperature series",
+    "Sequential days and neighbouring lakes are dependent; no statistical confidence claim"
+  ],
+  "empirical_radius_k": 2.8649306287275635,
+  "cohorts": [
+    {
+      "id": "finland_2025",
+      "sites": [
+        {
+          "id": "1069",
+          "name": "Saimaa",
+          "lake_group": "1069",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 1.6246819154424168,
+            "0": 1.2702878646884177
+          },
+          "air_memory_mae_k": {
+            "7": 2.1122504152309225,
+            "0": 1.193663785513147
+          },
+          "model_mae_change_k": -0.35439405075399893,
+          "interval_coverage": {
+            "7": 0.8518518518518519,
+            "0": 0.8796296296296297
+          }
+        },
+        {
+          "id": "13356",
+          "name": "Päijänne (kesk. N60+78.10)",
+          "lake_group": "13356",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 2.0261098275017133,
+            "0": 1.4330214982519838
+          },
+          "air_memory_mae_k": {
+            "7": 2.5147217674241222,
+            "0": 1.2179721344947292
+          },
+          "model_mae_change_k": -0.5930883292497294,
+          "interval_coverage": {
+            "7": 0.7592592592592593,
+            "0": 0.7962962962962963
+          }
+        },
+        {
+          "id": "16518",
+          "name": "Konnevesi",
+          "lake_group": "16518",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 1.7306415227359961,
+            "0": 1.2939053863818888
+          },
+          "air_memory_mae_k": {
+            "7": 1.9508717649075622,
+            "0": 0.8227302740709196
+          },
+          "model_mae_change_k": -0.43673613635410724,
+          "interval_coverage": {
+            "7": 0.8055555555555556,
+            "0": 0.8703703703703703
+          }
+        },
+        {
+          "id": "16960",
+          "name": "Nilakka",
+          "lake_group": "16960",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 1.8790300611858346,
+            "0": 1.341081806246359
+          },
+          "air_memory_mae_k": {
+            "7": 2.5675858062250856,
+            "0": 1.2289852318140808
+          },
+          "model_mae_change_k": -0.5379482549394757,
+          "interval_coverage": {
+            "7": 0.7777777777777778,
+            "0": 0.8703703703703703
+          }
+        },
+        {
+          "id": "33733",
+          "name": "Oijärvi",
+          "lake_group": "33733",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 2.872524152801306,
+            "0": 2.3378013712974837
+          },
+          "air_memory_mae_k": {
+            "7": 3.0831325191514365,
+            "0": 1.5827222678153456
+          },
+          "model_mae_change_k": -0.5347227815038225,
+          "interval_coverage": {
+            "7": 0.5555555555555556,
+            "0": 0.6574074074074074
+          }
+        },
+        {
+          "id": "43623",
+          "name": "Kevojärvi",
+          "lake_group": "43623",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 1.509771364838928,
+            "0": 0.9428365422247043
+          },
+          "air_memory_mae_k": {
+            "7": 2.3460325743501933,
+            "0": 1.1873540492391985
+          },
+          "model_mae_change_k": -0.5669348226142238,
+          "interval_coverage": {
+            "7": 0.8518518518518519,
+            "0": 1
+          }
+        }
+      ],
+      "eligible_days": 648,
+      "selected_sites": 6,
+      "selected_lake_groups": 6,
+      "paired_days": 648,
+      "model_mae_k": {
+        "7": 1.940459807417699,
+        "0": 1.4364890781818063
+      },
+      "air_memory_mae_k": {
+        "7": 2.4290991412148872,
+        "0": 1.2055712904912368
+      },
+      "model_mae_change_k": -0.5039707292358929,
+      "interval_coverage": {
+        "7": 0.7669753086419753,
+        "0": 0.845679012345679
+      }
+    },
+    {
+      "id": "finland_2026",
+      "sites": [
+        {
+          "id": "19482",
+          "name": "Tuusulanjärvi",
+          "lake_group": "19482",
+          "eligible_days": 76,
+          "valid_days": {
+            "7": 76,
+            "0": 76
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 76,
+          "model_mae_k": {
+            "7": 1.2865831454074428,
+            "0": 0.8190912973961327
+          },
+          "air_memory_mae_k": {
+            "7": 1.987602102253989,
+            "0": 1.0226941088986283
+          },
+          "model_mae_change_k": -0.4674918480113101,
+          "interval_coverage": {
+            "7": 0.9078947368421053,
+            "0": 0.9868421052631579
+          }
+        },
+        {
+          "id": "1069",
+          "name": "Saimaa",
+          "lake_group": "1069",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 1.3301058080430264,
+            "0": 1.195318926560787
+          },
+          "air_memory_mae_k": {
+            "7": 1.82374600770615,
+            "0": 0.9650571312198735
+          },
+          "model_mae_change_k": -0.1347868814822393,
+          "interval_coverage": {
+            "7": 0.8425925925925926,
+            "0": 0.9537037037037037
+          }
+        },
+        {
+          "id": "20393",
+          "name": "Rautavesi",
+          "lake_group": "20393",
+          "eligible_days": 0,
+          "valid_days": {
+            "7": 0,
+            "0": 0
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 0,
+          "model_mae_k": null,
+          "air_memory_mae_k": null,
+          "model_mae_change_k": null,
+          "interval_coverage": null
+        },
+        {
+          "id": "13356",
+          "name": "Päijänne (kesk. N60+78.10)",
+          "lake_group": "13356",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 1.3717050383588458,
+            "0": 1.0237051734178464
+          },
+          "air_memory_mae_k": {
+            "7": 1.8918392824165597,
+            "0": 1.1595176455850338
+          },
+          "model_mae_change_k": -0.3479998649409995,
+          "interval_coverage": {
+            "7": 0.8981481481481481,
+            "0": 0.9722222222222222
+          }
+        },
+        {
+          "id": "18359",
+          "name": "Kyyvesi",
+          "lake_group": "18359",
+          "eligible_days": 91,
+          "valid_days": {
+            "7": 91,
+            "0": 91
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 91,
+          "model_mae_k": {
+            "7": 1.2533265352819385,
+            "0": 0.7270954904412461
+          },
+          "air_memory_mae_k": {
+            "7": 1.8621025604290584,
+            "0": 0.7421445399626598
+          },
+          "model_mae_change_k": -0.5262310448406924,
+          "interval_coverage": {
+            "7": 0.967032967032967,
+            "0": 1
+          }
+        },
+        {
+          "id": "16518",
+          "name": "Konnevesi",
+          "lake_group": "16518",
+          "eligible_days": 87,
+          "valid_days": {
+            "7": 87,
+            "0": 87
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 87,
+          "model_mae_k": {
+            "7": 1.1652971960972678,
+            "0": 0.6993740755400717
+          },
+          "air_memory_mae_k": {
+            "7": 1.6243246151983814,
+            "0": 0.5269717553894308
+          },
+          "model_mae_change_k": -0.46592312055719604,
+          "interval_coverage": {
+            "7": 0.9655172413793104,
+            "0": 1
+          }
+        },
+        {
+          "id": "55588",
+          "name": "Hinjärv",
+          "lake_group": "55588",
+          "eligible_days": 92,
+          "valid_days": {
+            "7": 92,
+            "0": 92
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 92,
+          "model_mae_k": {
+            "7": 1.6970028068646321,
+            "0": 1.3785361054119318
+          },
+          "air_memory_mae_k": {
+            "7": 1.924302754510887,
+            "0": 1.3517421819929307
+          },
+          "model_mae_change_k": -0.31846670145270034,
+          "interval_coverage": {
+            "7": 0.8369565217391305,
+            "0": 0.9021739130434783
+          }
+        },
+        {
+          "id": "16960",
+          "name": "Nilakka",
+          "lake_group": "16960",
+          "eligible_days": 107,
+          "valid_days": {
+            "7": 107,
+            "0": 107
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 107,
+          "model_mae_k": {
+            "7": 1.124469485375892,
+            "0": 0.6166846127318362
+          },
+          "air_memory_mae_k": {
+            "7": 1.7274223886229239,
+            "0": 0.7059116617762761
+          },
+          "model_mae_change_k": -0.507784872644056,
+          "interval_coverage": {
+            "7": 0.9626168224299065,
+            "0": 0.9906542056074766
+          }
+        },
+        {
+          "id": "29015",
+          "name": "Rehja-Nuasjärvi",
+          "lake_group": "29015",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 0.9597802692954734,
+            "0": 0.5490727588897257
+          },
+          "air_memory_mae_k": {
+            "7": 1.706245262545327,
+            "0": 0.9930699174903358
+          },
+          "model_mae_change_k": -0.41070751040574766,
+          "interval_coverage": {
+            "7": 0.9907407407407407,
+            "0": 1
+          }
+        },
+        {
+          "id": "33733",
+          "name": "Oijärvi",
+          "lake_group": "33733",
+          "eligible_days": 106,
+          "valid_days": {
+            "7": 106,
+            "0": 106
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 106,
+          "model_mae_k": {
+            "7": 1.9723735871488732,
+            "0": 1.638305070162137
+          },
+          "air_memory_mae_k": {
+            "7": 2.0805037358944096,
+            "0": 1.234781485335595
+          },
+          "model_mae_change_k": -0.3340685169867363,
+          "interval_coverage": {
+            "7": 0.7924528301886793,
+            "0": 0.8490566037735849
+          }
+        },
+        {
+          "id": "37465",
+          "name": "Ounasjärvi",
+          "lake_group": "37465",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 1.0172580083753897,
+            "0": 0.5312927899746874
+          },
+          "air_memory_mae_k": {
+            "7": 1.7416906656193651,
+            "0": 1.0111644370372828
+          },
+          "model_mae_change_k": -0.4859652184007022,
+          "interval_coverage": {
+            "7": 0.9537037037037037,
+            "0": 1
+          }
+        },
+        {
+          "id": "43623",
+          "name": "Kevojärvi",
+          "lake_group": "43623",
+          "eligible_days": 108,
+          "valid_days": {
+            "7": 108,
+            "0": 108
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 108,
+          "model_mae_k": {
+            "7": 1.0673429296375911,
+            "0": 0.43347218480064426
+          },
+          "air_memory_mae_k": {
+            "7": 1.9958549789142108,
+            "0": 1.2648576023748093
+          },
+          "model_mae_change_k": -0.6338707448369468,
+          "interval_coverage": {
+            "7": 0.9537037037037037,
+            "0": 1
+          }
+        }
+      ],
+      "eligible_days": 1099,
+      "selected_sites": 12,
+      "selected_lake_groups": 12,
+      "paired_days": 1099,
+      "model_mae_k": {
+        "7": 1.291461988195948,
+        "0": 0.8725042434350819
+      },
+      "air_memory_mae_k": {
+        "7": 1.850265157955271,
+        "0": 1.004915488053826
+      },
+      "model_mae_change_k": -0.418957744760866,
+      "interval_coverage": {
+        "7": 0.9153776160145587,
+        "0": 0.9681528662420382
+      }
+    },
+    {
+      "id": "england_2014_2018",
+      "sites": [
+        {
+          "id": "fe579fbf-e371-4320-8875-a8af8736f3e5",
+          "name": "Bassenthwaite Lake",
+          "lake_group": "bassenthwaite",
+          "eligible_days": 37,
+          "valid_days": {
+            "7": 37,
+            "0": 37
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 37,
+          "model_mae_k": {
+            "7": 2.1572145805028202,
+            "0": 2.4480336808863874
+          },
+          "air_memory_mae_k": {
+            "7": 1.828341882941119,
+            "0": 1.7716433433697834
+          },
+          "model_mae_change_k": 0.2908191003835671,
+          "interval_coverage": {
+            "7": 0.6756756756756757,
+            "0": 0.7837837837837838
+          }
+        },
+        {
+          "id": "ae8c850d-211e-4560-8b37-437b6e0e2a16",
+          "name": "Blelham Tarn",
+          "lake_group": "blelham",
+          "eligible_days": 39,
+          "valid_days": {
+            "7": 39,
+            "0": 39
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 39,
+          "model_mae_k": {
+            "7": 2.544487279342575,
+            "0": 2.83068235754425
+          },
+          "air_memory_mae_k": {
+            "7": 2.1850392668558007,
+            "0": 2.1279625399415214
+          },
+          "model_mae_change_k": 0.28619507820167495,
+          "interval_coverage": {
+            "7": 0.5641025641025641,
+            "0": 0.5641025641025641
+          }
+        },
+        {
+          "id": "7e7d722c-bdd7-4900-a443-e26370d72438",
+          "name": "Derwent Water",
+          "lake_group": "derwent",
+          "eligible_days": 36,
+          "valid_days": {
+            "7": 36,
+            "0": 36
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 36,
+          "model_mae_k": {
+            "7": 2.0606061777493556,
+            "0": 2.2726197703844915
+          },
+          "air_memory_mae_k": {
+            "7": 1.7342548796558834,
+            "0": 1.6034878258218836
+          },
+          "model_mae_change_k": 0.21201359263513572,
+          "interval_coverage": {
+            "7": 0.8055555555555556,
+            "0": 0.8055555555555556
+          }
+        },
+        {
+          "id": "89ff964d-4aed-4b66-8669-71d42c5add52",
+          "name": "Esthwaite Water",
+          "lake_group": "esthwaite",
+          "eligible_days": 39,
+          "valid_days": {
+            "7": 39,
+            "0": 39
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 39,
+          "model_mae_k": {
+            "7": 2.8912751307014126,
+            "0": 3.258880157376472
+          },
+          "air_memory_mae_k": {
+            "7": 2.4484251019594248,
+            "0": 2.5395356777593414
+          },
+          "model_mae_change_k": 0.36760502667505957,
+          "interval_coverage": {
+            "7": 0.48717948717948717,
+            "0": 0.38461538461538464
+          }
+        },
+        {
+          "id": "86cce079-9410-4948-978a-1c92ff3d604c",
+          "name": "Grasmere",
+          "lake_group": "grasmere",
+          "eligible_days": 30,
+          "valid_days": {
+            "7": 30,
+            "0": 30
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 30,
+          "model_mae_k": {
+            "7": 1.7988383748126466,
+            "0": 1.940486033700078
+          },
+          "air_memory_mae_k": {
+            "7": 1.4783658404632074,
+            "0": 1.4154028642552439
+          },
+          "model_mae_change_k": 0.14164765888743128,
+          "interval_coverage": {
+            "7": 0.8,
+            "0": 0.9
+          }
+        },
+        {
+          "id": "bee7003f-90d8-412b-90b0-0c06dec9c1b6",
+          "name": "Windermere North Basin",
+          "lake_group": "windermere",
+          "eligible_days": 38,
+          "valid_days": {
+            "7": 38,
+            "0": 38
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 38,
+          "model_mae_k": {
+            "7": 2.3591848788363134,
+            "0": 2.741383296560303
+          },
+          "air_memory_mae_k": {
+            "7": 1.9225249674899232,
+            "0": 2.0193514933677497
+          },
+          "model_mae_change_k": 0.3821984177239893,
+          "interval_coverage": {
+            "7": 0.631578947368421,
+            "0": 0.6842105263157895
+          }
+        },
+        {
+          "id": "1ccff678-9e27-4290-8f12-a9d0c048d52f",
+          "name": "Windermere South Basin",
+          "lake_group": "windermere",
+          "eligible_days": 38,
+          "valid_days": {
+            "7": 38,
+            "0": 38
+          },
+          "failures": {
+            "7": {},
+            "0": {}
+          },
+          "paired_days": 38,
+          "model_mae_k": {
+            "7": 2.5665770668966843,
+            "0": 2.971306058396118
+          },
+          "air_memory_mae_k": {
+            "7": 2.122941984518398,
+            "0": 2.250930440736174
+          },
+          "model_mae_change_k": 0.4047289914994334,
+          "interval_coverage": {
+            "7": 0.6052631578947368,
+            "0": 0.39473684210526316
+          }
+        }
+      ],
+      "eligible_days": 257,
+      "selected_sites": 7,
+      "selected_lake_groups": 6,
+      "paired_days": 257,
+      "model_mae_k": {
+        "7": 2.362403116932023,
+        "0": 2.6660749903030836
+      },
+      "air_memory_mae_k": {
+        "7": 1.980022004320776,
+        "0": 1.984597647269299
+      },
+      "model_mae_change_k": 0.3036718733710604,
+      "interval_coverage": {
+        "7": 0.6459143968871596,
+        "0": 0.6342412451361867
+      }
+    }
+  ],
+  "protocol_sha256": "cef62ac1abd2cc98cf6337c5b0067cdc8ae25113cb42b603651eeb966c6bbd25",
+  "input_sha256": "d08ded86708c0d41e6ed113dcab0c6085321e921e9435e90f7880fad774358dd"
+}

@@ -3,6 +3,10 @@
 Only weather available before the target day is used. Missing recent weather is
 an explicitly named persistence forecast of the heat flux inputs, not data from
 the future. Validation must use exactly this mode before exporting its errors.
+
+The default seven-day delay preserves the application contract. A zero-day
+delay is a research counterfactual using retrospective history; it does not
+assert that those values had been published before the target date.
 """
 
 import argparse
@@ -20,9 +24,17 @@ HISTORY_DAYS = 30
 DELAY_DAYS = 7
 
 
-def predict(weather: dict, target: date, parameters: Parameters) -> dict:
+def predict(
+    weather: dict, target: date, parameters: Parameters, *, delay_days: int = DELAY_DAYS
+) -> dict:
+    if (
+        isinstance(delay_days, bool)
+        or not isinstance(delay_days, int)
+        or not 0 <= delay_days < HISTORY_DAYS
+    ):
+        raise ValueError("Invalid historical forcing delay")
     start = target - timedelta(days=HISTORY_DAYS)
-    last_available = target - timedelta(days=DELAY_DAYS + 1)
+    last_available = target - timedelta(days=delay_days + 1)
     state = 283.15
     air_state = 283.15
     for delta in range(HISTORY_DAYS):
@@ -41,7 +53,9 @@ def predict(weather: dict, target: date, parameters: Parameters) -> dict:
         "air_state_k": air_state,
         "reason": None,
         "weather_last_date": last_available.isoformat(),
-        "forcing_forecast": "persistence_7_days",
+        "forcing_forecast": f"persistence_{delay_days}_days"
+        if delay_days
+        else "historical_forcing_only",
         "initial_temperature_k": 283.15,
         "initial_date": start.isoformat(),
     }
