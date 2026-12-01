@@ -90,3 +90,40 @@ it('honours the provider switch for locally imported model data', function (): v
         ->assertOk()->assertJsonPath('data.status', 'provider_disabled')->assertJsonPath('data.depth_m', null);
     expect(DB::table('waterbody_bathymetry_rasters')->count())->toBe(1);
 });
+
+it('imports many model grids with a bounded number of database round trips', function (): void {
+    $lakes = [];
+    $rasters = [rasterHeader()];
+    for ($id = 2000; $id < 2050; $id++) {
+        $lakes[] = depthLake((string) $id, 24, 61);
+        $rasters[] = modelRaster((string) $id);
+    }
+    app(WaterbodyImporter::class)->import($lakes);
+    DB::enableQueryLog();
+    try {
+        $result = app(RasterBathymetryImporter::class)->import($rasters, str_repeat('b', 64));
+        $queries = count(DB::getQueryLog());
+    } finally {
+        DB::disableQueryLog();
+        DB::flushQueryLog();
+    }
+    expect($result['waterbodies'])->toBe(50)->and($result['tiles'])->toBe(50)
+        ->and($queries)->toBeLessThanOrEqual(15);
+});
+
+it('rolls back earlier raster batches when a later batch is invalid', function (): void {
+    $importer = app(RasterBathymetryImporter::class);
+    $importer->import([rasterHeader(), modelRaster()], str_repeat('b', 64));
+    $lakes = [];
+    $rasters = [rasterHeader()];
+    for ($id = 4000; $id < 4100; $id++) {
+        $lakes[] = depthLake((string) $id, 24, 61);
+        $rasters[] = modelRaster((string) $id);
+    }
+    app(WaterbodyImporter::class)->import($lakes);
+    $rasters[] = modelRaster('99999999');
+    expect(fn() => $importer->import($rasters, str_repeat('c', 64)))->toThrow(InvalidArgumentException::class);
+    expect(DB::table('waterbody_bathymetry_rasters')->count())->toBe(1)
+        ->and(DB::table('waterbody_bathymetry_rasters')->value('source_id'))->toBe('123')
+        ->and(DB::table('bathymetry_datasets')->value('file_sha256'))->toBe(str_repeat('b', 64));
+});

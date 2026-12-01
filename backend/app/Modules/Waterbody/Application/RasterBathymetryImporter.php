@@ -22,11 +22,19 @@ final readonly class RasterBathymetryImporter
     public function import(iterable $lines, string $fileSha256, ?Closure $progress = null): array
     {
         return $this->db->transaction(function () use ($lines, $fileSha256, $progress): array {
-            // Enable only the driver required for this import, only within the transaction.
             $this->db->statement("SET LOCAL postgis.gdal_enabled_drivers = 'GTiff'");
+            $this->db->statement(<<<'SQL'
+                CREATE TEMPORARY TABLE IF NOT EXISTS fishtactix_bathymetry_raster_batch (
+                    source_id varchar(64), part bigint, source_sha256 char(64), processing jsonb,
+                    rast raster NOT NULL, waterbody_id uuid NOT NULL
+                ) ON COMMIT DROP
+                SQL);
             $dataset = null;
             $count = 0;
+            $reported = 0;
             $seen = [];
+            $batch = [];
+            $batchBytes = 0;
             foreach ($lines as $number => $line) {
                 if (trim($line) === '') {
                     continue;
@@ -52,15 +60,31 @@ final readonly class RasterBathymetryImporter
                 if ($bytes === false || ! hash_equals($pin, hash('sha256', $bytes))) {
                     throw new InvalidArgumentException("Line {$number}: raster checksum mismatch.");
                 }
+                unset($bytes);
                 $seen[$key] = true;
-                $this->store($dataset, $id, $encoded, $pin, $part, json_encode($row['processing'] ?? ['resampling' => 'none'], JSON_THROW_ON_ERROR));
+                if ($batch !== [] && $batchBytes + strlen($encoded) > 4 * 1024 * 1024) {
+                    $this->flush($dataset, $batch);
+                    $batch = [];
+                    $batchBytes = 0;
+                }
+                $batch[] = [$id, $part, $encoded, $pin, json_encode($row['processing'] ?? ['resampling' => 'none'], JSON_THROW_ON_ERROR)];
+                $batchBytes += strlen($encoded);
                 $count++;
-                if ($count % 10000 === 0 && $progress !== null) {
-                    $progress($count);
+                if (count($batch) >= 100 || $batchBytes >= 4 * 1024 * 1024) {
+                    $this->flush($dataset, $batch);
+                    $batch = [];
+                    $batchBytes = 0;
+                    if ($count - $reported >= 10000 && $progress !== null) {
+                        $progress($count);
+                        $reported = $count;
+                    }
                 }
             }
             if ($dataset === null || $count === 0) {
                 throw new InvalidArgumentException('Dataset header and rasters required.');
+            }
+            if ($batch !== []) {
+                $this->flush($dataset, $batch);
             }
             $summary = $this->db->selectOne('SELECT count(*) AS tiles, count(DISTINCT waterbody_id) AS waterbodies FROM waterbody_bathymetry_rasters WHERE dataset_id = ?', [$dataset]);
 
@@ -106,43 +130,49 @@ final readonly class RasterBathymetryImporter
         return 'globathy-v1';
     }
 
-    private static function number(mixed $value): float
+    /** @param list<array{string, int, string, string, string}> $rows */
+    private function flush(string $dataset, array $rows): void
     {
-        if (! is_numeric($value) || ! is_finite((float) $value)) {
-            throw new InvalidArgumentException('Finite raster metadata required.');
+        $this->db->statement('TRUNCATE fishtactix_bathymetry_raster_batch');
+        $values = implode(',', array_fill(0, count($rows), '(?,?,?,?,?)'));
+        $bindings = [];
+        foreach ($rows as $row) {
+            array_push($bindings, ...$row);
         }
-
-        return (float) $value;
-    }
-
-    private function store(string $dataset, string $sourceId, string $encoded, string $pin, int $part, string $processing): void
-    {
-        $lake = $this->db->selectOne("SELECT id FROM waterbodies WHERE source = 'hydrolakes-v10' AND source_id = ?", [$sourceId]);
-        if (! $lake instanceof stdClass || ! is_string($lake->id)) {
-            throw new InvalidArgumentException("Unknown HydroLAKES lake {$sourceId}.");
-        }
-        $metadata = $this->db->selectOne(<<<'SQL'
-            WITH r AS MATERIALIZED (SELECT ST_FromGDALRaster(decode(?, 'base64')) AS rast),
-                stats AS MATERIALIZED (SELECT rast, ST_SummaryStats(rast, 1, true) AS summary FROM r)
-            SELECT ST_SRID(rast) AS srid, ST_NumBands(rast) AS bands, ST_ScaleX(rast) AS dx, ST_ScaleY(rast) AS dy,
-                ST_SkewX(rast) AS skew_x, ST_SkewY(rast) AS skew_y,
-                (summary).min AS minimum,
-                (summary).max AS maximum,
-                ST_Intersects(ST_ConvexHull(rast), w.geom) AS overlaps
-            FROM stats CROSS JOIN waterbodies w WHERE w.id = ?
-            SQL, [$encoded, $lake->id]);
-        if (! $metadata instanceof stdClass || self::number($metadata->srid) !== 4326.0 || self::number($metadata->bands) !== 1.0
-            || self::number($metadata->dx) < 1 / 3600 - 1e-12 || self::number($metadata->dy) > -1 / 3600 + 1e-12
-            || self::number($metadata->skew_x) !== 0.0 || self::number($metadata->skew_y) !== 0.0
-            || $metadata->minimum === null || ! is_numeric($metadata->minimum) || (float) $metadata->minimum < 0
-            || ! is_finite(self::number($metadata->maximum)) || ! $metadata->overlaps) {
-            throw new InvalidArgumentException("Invalid or misplaced GLOBathy raster {$sourceId}.");
+        // Decode each GeoTIFF once. Keep the batch in a private temporary table, not in
+        // PHP or repeated SQL expressions; large batches can use PostgreSQL's temp storage.
+        $this->db->statement(<<<SQL
+            WITH input(source_id, part, encoded, sha256, processing) AS (VALUES {$values})
+            INSERT INTO fishtactix_bathymetry_raster_batch (source_id, part, source_sha256, processing, rast, waterbody_id)
+            SELECT i.source_id, i.part::bigint, i.sha256, i.processing::jsonb,
+                ST_FromGDALRaster(decode(i.encoded, 'base64')), w.id
+            FROM input i JOIN waterbodies w ON w.source = 'hydrolakes-v10' AND w.source_id = i.source_id
+            SQL, $bindings);
+        $validation = $this->db->selectOne(<<<'SQL'
+            WITH checked AS MATERIALIZED (
+                SELECT b.*, CASE WHEN ST_NumBands(rast) = 1 THEN ST_SummaryStats(rast, 1, true) ELSE NULL END AS summary
+                FROM fishtactix_bathymetry_raster_batch b
+            )
+            SELECT count(*) AS records, bool_and(CASE
+                WHEN ST_SRID(rast) <> 4326 OR ST_NumBands(rast) <> 1 THEN false
+                ELSE ST_ScaleX(rast) >= 1.0 / 3600 - 1e-12 AND ST_ScaleX(rast) < 'Infinity'::float8
+                    AND ST_ScaleY(rast) <= -1.0 / 3600 + 1e-12 AND ST_ScaleY(rast) > '-Infinity'::float8
+                    AND ST_SkewX(rast) = 0 AND ST_SkewY(rast) = 0
+                    AND (summary).min IS NOT NULL AND (summary).min >= 0 AND (summary).max < 'Infinity'::float8
+                    AND ST_Intersects(ST_ConvexHull(rast), w.geom) END) AS valid
+            FROM checked b JOIN waterbodies w ON w.id = b.waterbody_id
+            SQL);
+        if (! $validation instanceof stdClass || ! is_numeric($validation->records)
+            || (int) $validation->records !== count($rows) || $validation->valid !== true) {
+            throw new InvalidArgumentException('Unknown, invalid or misplaced GLOBathy raster in batch.');
         }
         $this->db->statement(<<<'SQL'
             INSERT INTO waterbody_bathymetry_rasters (dataset_id, waterbody_id, source_id, tile_number, source_sha256, processing, rast)
-            SELECT ?, ?::uuid, ?, (?::bigint * 1000000 + t.ordinality), ?, ?::jsonb, t.rast
-            FROM ST_Tile(ST_FromGDALRaster(decode(?, 'base64')), 256, 256, false) WITH ORDINALITY AS t(rast, ordinality)
+            SELECT ?, b.waterbody_id, b.source_id, b.part * 1000000 + t.ordinality,
+                b.source_sha256, b.processing, t.rast
+            FROM fishtactix_bathymetry_raster_batch b
+                CROSS JOIN LATERAL ST_Tile(b.rast, 256, 256, false) WITH ORDINALITY AS t(rast, ordinality)
             WHERE ST_Count(t.rast, 1, true) > 0
-            SQL, [$dataset, $lake->id, $sourceId, $part, $pin, $processing, $encoded]);
+            SQL, [$dataset]);
     }
 }
