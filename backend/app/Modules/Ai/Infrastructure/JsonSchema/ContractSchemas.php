@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Ai\Infrastructure\JsonSchema;
+
+use App\Shared\Contracts\Ai\AiConfigurationUnavailable;
+use App\Shared\Contracts\Ai\AiContractDirection;
+use App\Shared\Contracts\Ai\AiTaskType;
+use stdClass;
+
+/** Published schemas are local immutable artifacts; each new contract gets a new version. */
+final readonly class ContractSchemas
+{
+    private const array SCHEMAS = [
+        'ai-input/v1' => ['input', 'ai-input.v1.json', 'f22d2079bedc228b2e931fe073c2b4b2513804a2839e4ff9dab952e56b371b62'],
+        'ai-output/v1' => ['output', 'ai-output.v1.json', 'b4d666c304b8ce07862453447d1f2310f095cf58e5ca1a46d4091b7b1c573cce'],
+    ];
+
+    public function __construct(private string $directory) {}
+
+    public function read(AiTaskType $task, AiContractDirection $direction, string $version): string
+    {
+        $entry = self::SCHEMAS[$version] ?? null;
+        if ($entry === null || $entry[0] !== $direction->value) {
+            throw new AiConfigurationUnavailable();
+        }
+        $file = $this->directory . '/' . $entry[1];
+        if (! is_file($file) || ! is_readable($file)) {
+            throw new AiConfigurationUnavailable();
+        }
+        $json = file_get_contents($file);
+        if ($json === false || ! hash_equals($entry[2], hash('sha256', $json))) {
+            throw new AiConfigurationUnavailable();
+        }
+        // Only a pinned, known JSON artifact reaches this decoder.
+        $schema = json_decode($json, flags: JSON_THROW_ON_ERROR);
+        if (! $schema instanceof stdClass || ! ($schema->properties ?? null) instanceof stdClass || ! is_string($schema->{'$id'} ?? null)) {
+            throw new AiConfigurationUnavailable();
+        }
+        $schema->properties->task_type = (object) ['const' => $task->value];
+        $schema->{'$id'} .= ':' . $task->value;
+        return json_encode($schema, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+    }
+}

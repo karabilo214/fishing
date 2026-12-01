@@ -14,12 +14,14 @@ use App\Modules\Weather\Domain\Coordinates;
 use App\Modules\Weather\Domain\ProviderForecast;
 use App\Modules\Weather\Domain\WeatherHour;
 use App\Modules\Weather\Domain\WeatherProvider;
+use App\Shared\Contracts\Ai\AiJsonContracts;
 use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Contracts\Recommendation\DailyFactsRequest;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Tests\Support\AiContractFixture;
 
 beforeEach(function (): void {
     $line = json_encode(['type' => 'Feature', 'geometry' => ['type' => 'Polygon', 'coordinates' => [[[24, 61], [24.01, 61], [24.01, 61.01], [24, 61.01], [24, 61]]]],
@@ -128,4 +130,16 @@ it('keeps local and profile facts when the configured weather provider fails', f
         ->and($facts['sections']['weather']['reason'])->toBe('weather_provider_unavailable')
         ->and($facts['sections']['waterbody']['data']['name'])->toBe('Facts Lake')
         ->and($facts['sections']['astronomy']['data']['moon_illuminated_fraction'])->toBeFloat();
+});
+
+it('fits collected database facts into the versioned AI input without replacing missing data', function (): void {
+    $facts = app(DailyFactCollector::class)->collect($this->request);
+    $input = AiContractFixture::input();
+    $input['facts'] = $facts;
+    $parsed = app(AiJsonContracts::class)->input(AiContractFixture::configuration(), AiContractFixture::json($input));
+    expect($parsed->facts->waterbody_id)->toBe($this->waterbodyId)
+        ->and($parsed->facts->sections->regulations->data)->toBeNull()
+        ->and($parsed->facts->sections->depths->status)->toBe('partial')
+        ->and($parsed->facts->sections->astronomy->sources[0]->id)->toBe('noaa-meeus-local-approximation');
+    Http::assertNothingSent();
 });

@@ -6,6 +6,8 @@ namespace App\Modules\Ai\Application;
 
 use App\Modules\Ai\Domain\RegistryManifest;
 use App\Shared\Contracts\Ai\AiConfigurationUnavailable;
+use App\Shared\Contracts\Ai\AiContractDirection;
+use App\Shared\Contracts\Ai\AiJsonContracts;
 use App\Shared\Contracts\Ai\AiTaskConfiguration;
 use App\Shared\Contracts\Ai\AiTaskRegistry;
 use App\Shared\Contracts\Ai\AiTaskType;
@@ -17,7 +19,7 @@ use stdClass;
 
 final readonly class TaskRegistry implements AiTaskRegistry
 {
-    public function __construct(private ConnectionInterface $db, private AuditTrail $audit) {}
+    public function __construct(private ConnectionInterface $db, private AuditTrail $audit, private AiJsonContracts $contracts) {}
 
     /** Atomic append-only import. Identical replay is allowed; a changed identity is rejected. */
     public function import(RegistryManifest $manifest): void
@@ -36,6 +38,9 @@ final readonly class TaskRegistry implements AiTaskRegistry
                 if (! $model instanceof stdClass || ! is_int($model->max_output_tokens) || $task['max_output_tokens'] > $model->max_output_tokens) {
                     throw new InvalidArgumentException('Task output limit exceeds the registered model capability.');
                 }
+                $type = AiTaskType::from($task['task_type']);
+                $this->contracts->schema($type, AiContractDirection::Input, $task['input_contract_version']);
+                $this->contracts->schema($type, AiContractDirection::Output, $task['output_contract_version']);
                 $this->append('ai_task_versions', ['task_type' => $task['task_type'], 'version' => $task['version']], [...$task, 'model_max_output_tokens' => $model->max_output_tokens]);
             }
         });
@@ -55,7 +60,7 @@ final readonly class TaskRegistry implements AiTaskRegistry
             throw new AiConfigurationUnavailable();
         }
         // The schema and importer enforce types; decode once into the public immutable value.
-        return new AiTaskConfiguration(
+        $configuration = new AiTaskConfiguration(
             $task,
             self::string($row->version),
             self::string($row->model_key),
@@ -70,6 +75,9 @@ final readonly class TaskRegistry implements AiTaskRegistry
             self::string($row->output_contract_version),
             (int) self::string($row->max_output_tokens),
         );
+        $this->contracts->schema($task, AiContractDirection::Input, $configuration->inputContractVersion);
+        $this->contracts->schema($task, AiContractDirection::Output, $configuration->outputContractVersion);
+        return $configuration;
     }
 
     /** @return list<array{task_type: string, version: string, model_key: string, instruction_version: string}> */

@@ -27,8 +27,8 @@ function aiRegistryFixture(): array
         ]],
         'tasks' => [[
             'task_type' => 'DAILY_RECOMMENDATION', 'version' => 'daily/v1', 'model_key' => 'test-model-v1',
-            'instruction_version' => 'instructions/v1', 'input_contract_version' => 'input/v1',
-            'output_contract_version' => 'output/v1', 'max_output_tokens' => 1024,
+            'instruction_version' => 'instructions/v1', 'input_contract_version' => 'ai-input/v1',
+            'output_contract_version' => 'ai-output/v1', 'max_output_tokens' => 1024,
         ]],
     ];
 }
@@ -74,8 +74,8 @@ it('resolves an exact immutable snapshot and permits identical repeated imports'
         ->and($configuration->instructionVersion)->toBe('instructions/v1')
         ->and($configuration->instruction)->toBe($manifest['instructions'][0]['body'])
         ->and($configuration->instructionSha256)->toBe(hash('sha256', $configuration->instruction))
-        ->and($configuration->inputContractVersion)->toBe('input/v1')
-        ->and($configuration->outputContractVersion)->toBe('output/v1')
+        ->and($configuration->inputContractVersion)->toBe('ai-input/v1')
+        ->and($configuration->outputContractVersion)->toBe('ai-output/v1')
         ->and($configuration->maxOutputTokens)->toBe(1024);
     $this->assertDatabaseCount('ai_models', 1);
     $this->assertDatabaseCount('ai_instruction_versions', 1);
@@ -128,8 +128,7 @@ it('rejects attempts to redefine an existing identity and rolls back the entire 
 })->with([
     ['models', 'remote_model', 'changed'], ['models', 'accepts_images', false],
     ['models', 'max_output_tokens', 2048], ['instructions', 'body', 'Changed instructions.'],
-    ['tasks', 'max_output_tokens', 512], ['tasks', 'input_contract_version', 'input/v2'],
-    ['tasks', 'output_contract_version', 'output/v2'],
+    ['tasks', 'max_output_tokens', 512],
 ]);
 
 it('rejects invalid references and excess output limits atomically', function (string $field, mixed $value): void {
@@ -297,7 +296,7 @@ it('audits newly registered identities once without prompt bodies and rolls back
     $manifest['tasks'] = [];
     $logger = Mockery::mock(App\Shared\Contracts\Audit\AuditTrail::class);
     $logger->shouldReceive('record')->once()->andThrow(new RuntimeException('Test audit failure.'));
-    $registry = new TaskRegistry(DB::connection(), $logger);
+    $registry = new TaskRegistry(DB::connection(), $logger, app(App\Shared\Contracts\Ai\AiJsonContracts::class));
     expect(fn() => $registry->import(RegistryManifest::fromJson(json_encode($manifest, JSON_THROW_ON_ERROR))))->toThrow(RuntimeException::class);
     $this->assertDatabaseCount('ai_models', 1);
 });
