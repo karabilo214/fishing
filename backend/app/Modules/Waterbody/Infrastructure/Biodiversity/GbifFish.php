@@ -12,6 +12,9 @@ final readonly class GbifFish
 {
     public const string ID = 'gbif-occurrences';
 
+    // Public Catalogue of Life dataset identifier, not an authentication credential.
+    private const string COL_XR = '7ddf754f-d193-4cc9-b351-99906754a03b';
+
     public function __construct(private Factory $http) {}
 
     /** @return array{records: list<array<string, mixed>>, truncated: bool} */
@@ -22,7 +25,7 @@ final readonly class GbifFish
         for ($offset = 0; $offset < 1500; $offset += 300) {
             $response = $this->http->timeout($timeout)->acceptJson()->get('https://api.gbif.org/v1/occurrence/search', [
                 // Pin COL XR: legacy numeric class keys no longer identify this group reliably.
-                'checklistKey' => '7ddf754f-d193-4cc9-b351-99906754a03b', 'taxonKey' => '8VR36',
+                'checklistKey' => self::COL_XR, 'taxonKey' => '8VR36',
                 'geometry' => $geometry, 'hasCoordinate' => 'true', 'hasGeospatialIssue' => 'false',
                 'occurrenceStatus' => 'PRESENT', 'limit' => 300, 'offset' => $offset,
             ])->throw()->json();
