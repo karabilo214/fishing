@@ -309,5 +309,8 @@
   "activityTrout": "Кумжа",
   "activityRudd": "Краснопёрка",
   "activityCarp": "Карп",
-  "activityTench": "Линь"
+  "activityTench": "Линь",
+  "activityBasinSpecies": "Виды речного бассейна",
+  "activityBasinCandidate": "Известен в бассейне",
+  "activityBasinExplanation": "Вид указан для речного бассейна. Присутствие именно в этом водоёме не подтверждено."
 }

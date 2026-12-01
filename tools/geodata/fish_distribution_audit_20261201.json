@@ -1,0 +1,58 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.19511163",
+  "licence": "CC BY 4.0",
+  "data_date": "2024-12-31",
+  "verified_on": "2026-12-01",
+  "files": [
+    {
+      "name": "Basin_202412_3364.prj",
+      "bytes": 145,
+      "upstream_checksum": "md5:c742bee3d4edfc2948a2ad08de1790a5",
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+    },
+    {
+      "name": "Basin_202412_3364.shp",
+      "bytes": 49309312,
+      "upstream_checksum": "md5:524bcf9cdbbba4c886931612a7430313",
+      "sha256": "799169b9fab9574beee97a2802ebf3d8a184ca0c54be1e0aab25ef3e8a5ece89"
+    },
+    {
+      "name": "cas_freshwater_202412.xlsx",
+      "bytes": 7304707,
+      "upstream_checksum": "md5:06528f16898494608690c84630b0d579",
+      "sha256": "ded2a75b558005df11a5548f8cc17db1dedb72265a8f68c240f61ee67b18832d"
+    },
+    {
+      "name": "Basin_202412_3364.dbf",
+      "bytes": 1631798,
+      "upstream_checksum": "md5:802aecd5af4b7d7e0f908990bc414ab4",
+      "sha256": "6ee8c1ace22fb96d33137c5a9d9031e68596f993260af073a8931288ceb4887a"
+    },
+    {
+      "name": "Basin_202412_3364.shx",
+      "bytes": 27012,
+      "upstream_checksum": "md5:03b74759c28322fd716b7f2e4d9e23a2",
+      "sha256": "0679794aca6aab9d8831353c9e1e8ed8c261523d921539678449ec989c47f620"
+    }
+  ],
+  "prepared_sha256": "855067851dbc845676c0947d5352e38a32f81a4f6cb4d235e6444eb257c7ac08",
+  "prepared_bytes": 41595564,
+  "catalog_sha256": "ea43d6d438a4618b91178dab93be63850b032123f6daf6dddaab3314a9818852",
+  "extinction_source_sha256": "40fd19cbfcc1f96bafcbd4eeac6543c0c56735e616ff6c6825161663e22ca8b7",
+  "counts": {
+    "basins": 3364,
+    "source_species": 18821,
+    "catalog_matched": 16887,
+    "basin_species_links": 99431,
+    "catalog_unresolved": 1933,
+    "excluded_extinct": 1
+  },
+  "waterbody_coverage": {
+    "total": 350125,
+    "unambiguous": 221239,
+    "ambiguous": 152,
+    "uncovered": 128734,
+    "method": "unique source basin covering stored waterbody inside point"
+  },
+  "full_reimport_peak_memory_bytes": 65536000
+}

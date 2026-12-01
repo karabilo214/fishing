@@ -309,5 +309,8 @@
   "activityTrout": "Кумжа",
   "activityRudd": "Краснопірка",
   "activityCarp": "Короп",
-  "activityTench": "Лин"
+  "activityTench": "Лин",
+  "activityBasinSpecies": "Види річкового басейну",
+  "activityBasinCandidate": "Відомий у басейні",
+  "activityBasinExplanation": "Вид зазначений для річкового басейну. Наявність саме в цій водоймі не підтверджена."
 }

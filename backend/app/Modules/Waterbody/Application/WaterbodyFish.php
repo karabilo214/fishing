@@ -25,6 +25,7 @@ final readonly class WaterbodyFish
         private ProviderCache $cache,
         private ImportedDatasetAccess $access,
         private LakeFishReports $reports,
+        private BasinFish $basins,
     ) {}
 
     /** @return array<string, mixed>|null */
@@ -37,7 +38,8 @@ final readonly class WaterbodyFish
             return null;
         }
         $curated = $this->reports->find(is_string($lake->source) ? $lake->source : '', is_string($lake->source_id) ? $lake->source_id : '', is_string($lake->country_code) ? $lake->country_code : '');
-        $unknown = ['waterbody_id' => $id, 'status' => $curated === [] ? 'unknown' : 'observed', 'species' => $curated, 'checked_at' => now()->toIso8601String(), 'truncated' => false];
+        $context = $this->basins->forWaterbody($id);
+        $unknown = [...$context, 'waterbody_id' => $id, 'status' => $curated === [] ? 'unknown' : 'observed', 'species' => $curated, 'checked_at' => now()->toIso8601String(), 'truncated' => false];
         if (! $this->access->allows(GbifFish::ID)) {
             return [...$unknown, 'reason' => 'provider_disabled'];
         }
@@ -96,7 +98,7 @@ final readonly class WaterbodyFish
             }
             ksort($merged);
 
-            return [...$live, 'status' => $merged === [] ? 'unknown' : 'observed', 'species' => array_values($merged)];
+            return [...$live, ...$context, 'status' => $merged === [] ? 'unknown' : 'observed', 'species' => array_values($merged)];
         } catch (ProviderUnavailable) {
             return [...$unknown, 'reason' => 'provider_unavailable'];
         }

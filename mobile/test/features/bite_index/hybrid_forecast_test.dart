@@ -10,6 +10,61 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('basin species are labelled separately from local evidence', (
+    tester,
+  ) async {
+    final bundle = HybridBundle(
+      File('assets/models/hybrid_activity.json').readAsStringSync(),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          favoritesOwnerProvider.overrideWithValue(null),
+          hybridBundleProvider.overrideWith((ref) async => bundle),
+          waterbodyFishProvider.overrideWith(
+            (ref, id) => Stream.value(
+              WaterbodyFishFacts(
+                species: const [LocalFish('Esox lucius')],
+                basinSpecies: const [
+                  LocalFish('Esox lucius'),
+                  LocalFish('Rutilus rutilus'),
+                ],
+                basinName: 'Oulujoki',
+                status: 'observed',
+                at: DateTime(2026),
+              ),
+            ),
+          ),
+          activityClockProvider.overrideWith(
+            (ref) => Stream.value(DateTime(2026, 6)),
+          ),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: HybridForecastPanel(waterbodyId: 'basin', latitude: 61),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Esox lucius'), findsOneWidget);
+    expect(find.textContaining('Rutilus rutilus'), findsNothing);
+    await tester.ensureVisible(find.text('River basin species · Oulujoki (1)'));
+    await tester.tap(find.text('River basin species · Oulujoki (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Roach · Rutilus rutilus'), findsOneWidget);
+    expect(find.text('Known in the basin'), findsOneWidget);
+    expect(find.textContaining('Esox lucius'), findsOneWidget);
+    expect(
+      find.textContaining(
+        'Presence in this particular waterbody is unconfirmed.',
+      ),
+      findsOneWidget,
+    );
+  });
   testWidgets(
     'unknown lake has no global fish and selected target is labelled',
     (tester) async {

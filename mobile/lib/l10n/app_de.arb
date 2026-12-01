@@ -309,5 +309,8 @@
   "activityTrout": "Bachforelle",
   "activityRudd": "Rotfeder",
   "activityCarp": "Karpfen",
-  "activityTench": "Schleie"
+  "activityTench": "Schleie",
+  "activityBasinSpecies": "Arten im Flusseinzugsgebiet",
+  "activityBasinCandidate": "Im Einzugsgebiet bekannt",
+  "activityBasinExplanation": "Für das Einzugsgebiet verzeichnet. Vorkommen in diesem Gewässer ist unbestätigt."
 }

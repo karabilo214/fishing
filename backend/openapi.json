@@ -1695,155 +1695,14 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "",
+                        "description": "`WaterbodyFishResource`",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "waterbody_id": {
-                                                            "type": "string"
-                                                        },
-                                                        "status": {
-                                                            "type": "string",
-                                                            "enum": [
-                                                                "unknown",
-                                                                "observed"
-                                                            ]
-                                                        },
-                                                        "species": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "object",
-                                                                "properties": {
-                                                                    "scientific_name": {
-                                                                        "type": "string"
-                                                                    },
-                                                                    "evidence": {
-                                                                        "type": "array",
-                                                                        "prefixItems": [
-                                                                            {
-                                                                                "type": "string"
-                                                                            }
-                                                                        ],
-                                                                        "minItems": 1,
-                                                                        "maxItems": 1
-                                                                    }
-                                                                },
-                                                                "required": [
-                                                                    "scientific_name",
-                                                                    "evidence"
-                                                                ]
-                                                            }
-                                                        },
-                                                        "checked_at": {
-                                                            "type": "string"
-                                                        },
-                                                        "truncated": {
-                                                            "type": "boolean"
-                                                        },
-                                                        "reason": {
-                                                            "type": "string",
-                                                            "const": "provider_unavailable"
-                                                        }
-                                                    },
-                                                    "required": [
-                                                        "waterbody_id",
-                                                        "status",
-                                                        "species",
-                                                        "checked_at",
-                                                        "truncated",
-                                                        "reason"
-                                                    ]
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "status": {
-                                                            "type": "string",
-                                                            "enum": [
-                                                                "unknown",
-                                                                "observed"
-                                                            ]
-                                                        },
-                                                        "species": {
-                                                            "type": "array",
-                                                            "items": {}
-                                                        }
-                                                    },
-                                                    "required": [
-                                                        "status",
-                                                        "species"
-                                                    ],
-                                                    "additionalProperties": {}
-                                                },
-                                                {
-                                                    "type": "object",
-                                                    "properties": {
-                                                        "waterbody_id": {
-                                                            "type": "string"
-                                                        },
-                                                        "status": {
-                                                            "type": "string",
-                                                            "enum": [
-                                                                "unknown",
-                                                                "observed"
-                                                            ]
-                                                        },
-                                                        "species": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "object",
-                                                                "properties": {
-                                                                    "scientific_name": {
-                                                                        "type": "string"
-                                                                    },
-                                                                    "evidence": {
-                                                                        "type": "array",
-                                                                        "prefixItems": [
-                                                                            {
-                                                                                "type": "string"
-                                                                            }
-                                                                        ],
-                                                                        "minItems": 1,
-                                                                        "maxItems": 1
-                                                                    }
-                                                                },
-                                                                "required": [
-                                                                    "scientific_name",
-                                                                    "evidence"
-                                                                ]
-                                                            }
-                                                        },
-                                                        "checked_at": {
-                                                            "type": "string"
-                                                        },
-                                                        "truncated": {
-                                                            "type": "boolean"
-                                                        },
-                                                        "reason": {
-                                                            "type": "string",
-                                                            "const": "provider_disabled"
-                                                        }
-                                                    },
-                                                    "required": [
-                                                        "waterbody_id",
-                                                        "status",
-                                                        "species",
-                                                        "checked_at",
-                                                        "truncated",
-                                                        "reason"
-                                                    ]
-                                                },
-                                                {
-                                                    "type": "null"
-                                                }
-                                            ]
+                                            "$ref": "#/components/schemas/WaterbodyFishResource"
                                         }
                                     },
                                     "required": [
@@ -3495,6 +3354,142 @@
                     "zones"
                 ],
                 "title": "WaterbodyDepthsResource"
+            },
+            "WaterbodyFishResource": {
+                "type": "object",
+                "properties": {
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "species": {
+                        "type": "array",
+                        "description": "Direct waterbody evidence, separate from basin context.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "scientific_name": {
+                                    "type": "string"
+                                },
+                                "evidence": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": {}
+                                    }
+                                }
+                            },
+                            "required": [
+                                "scientific_name",
+                                "evidence"
+                            ]
+                        }
+                    },
+                    "checked_at": {
+                        "type": "string"
+                    },
+                    "truncated": {
+                        "type": "boolean"
+                    },
+                    "reason": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "basin": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "realm": {
+                                "type": "string"
+                            },
+                            "dataset_id": {
+                                "type": "string"
+                            },
+                            "matching": {
+                                "type": "string"
+                            },
+                            "data_date": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "realm",
+                            "dataset_id",
+                            "matching",
+                            "data_date"
+                        ]
+                    },
+                    "basin_species": {
+                        "type": "array",
+                        "description": "Does not assert presence in the selected waterbody.",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "scientific_name": {
+                                    "type": "string"
+                                },
+                                "biological_species_id": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "family": {
+                                    "type": "string"
+                                },
+                                "presence_scope": {
+                                    "type": "string"
+                                },
+                                "evidence": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": {}
+                                    }
+                                }
+                            },
+                            "required": [
+                                "scientific_name",
+                                "biological_species_id",
+                                "family",
+                                "presence_scope",
+                                "evidence"
+                            ]
+                        }
+                    },
+                    "basin_reason": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "waterbody_id",
+                    "status",
+                    "species",
+                    "checked_at",
+                    "truncated",
+                    "reason",
+                    "basin",
+                    "basin_species",
+                    "basin_reason"
+                ],
+                "title": "WaterbodyFishResource"
             },
             "WaterbodyResource": {
                 "type": "object",

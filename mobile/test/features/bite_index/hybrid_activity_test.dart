@@ -63,6 +63,11 @@ void main() {
         inInclusiveRange(10, 85),
       );
     }
+    final unknown = bundle.modelFor('Unknownus unknown', family: 'Cyprinidae')!;
+    expect(
+      (unknown.json['fixed_features']! as Map<String, Object?>)['taxon_family'],
+      'Cyprinidae',
+    );
     final transferred = bundle.modelFor('Scardinius erythrophthalmus')!;
     expect(transferred.json['direct_species_support'], 0);
     expect(

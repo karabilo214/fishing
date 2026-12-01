@@ -12,10 +12,12 @@ class LocalFish {
     this.scientificName, {
     this.evidence = const [],
     this.personal = false,
+    this.family,
   });
   final String scientificName;
   final List<Map<String, Object?>> evidence;
   final bool personal;
+  final String? family;
 }
 
 class WaterbodyFishFacts {
@@ -24,11 +26,15 @@ class WaterbodyFishFacts {
     required this.status,
     required this.at,
     this.truncated = false,
+    this.basinSpecies = const [],
+    this.basinName,
   });
   final List<LocalFish> species;
   final String status;
   final DateTime at;
   final bool truncated;
+  final List<LocalFish> basinSpecies;
+  final String? basinName;
 }
 
 class WaterbodyFishRepository {
@@ -47,12 +53,26 @@ class WaterbodyFishRepository {
           status: json['status']! as String,
           at: row.fetchedAt,
           truncated: json['truncated'] as bool? ?? false,
+          basinName:
+              (json['basin'] as Map<String, Object?>?)?['name'] as String?,
+          basinSpecies: [
+            for (final raw in json['basin_species'] as List<Object?>? ?? [])
+              if (raw is Map<String, Object?> &&
+                  raw['scientific_name'] is String)
+                LocalFish(
+                  raw['scientific_name']! as String,
+                  family: raw['family'] as String?,
+                  evidence: (raw['evidence'] as List<Object?>? ?? [])
+                      .cast<Map<String, Object?>>(),
+                ),
+          ],
           species: [
             for (final raw in json['species']! as List<Object?>)
               if (raw is Map<String, Object?> &&
                   raw['scientific_name'] is String)
                 LocalFish(
                   raw['scientific_name']! as String,
+                  family: raw['family'] as String?,
                   evidence: (raw['evidence'] as List<Object?>? ?? [])
                       .cast<Map<String, Object?>>(),
                 ),
@@ -67,11 +87,18 @@ class WaterbodyFishRepository {
         db.waterbodyFishSnapshots,
       )..where((r) => r.waterbodyId.equals(id))).getSingleOrNull();
       final now = DateTime.now().toUtc();
+      final cached = row == null
+          ? <String, Object?>{}
+          : jsonDecode(row.payload) as Map<String, Object?>;
+      final needsBasin =
+          !cached.containsKey('basin_species') &&
+          cached['status'] != 'unavailable';
       final unavailable =
           row != null &&
-          (jsonDecode(row.payload) as Map<String, Object?>)['status'] ==
-              'unavailable';
+          (cached['status'] == 'unavailable' ||
+              cached['basin_reason'] == 'not_imported');
       if (!force &&
+          !needsBasin &&
           row != null &&
           now.difference(row.fetchedAt) <
               (unavailable

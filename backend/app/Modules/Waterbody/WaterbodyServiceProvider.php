@@ -10,6 +10,7 @@ use App\Modules\Waterbody\Application\WaterbodyInventory;
 use App\Modules\Waterbody\Application\WaterbodyRoutes;
 use App\Modules\Waterbody\Infrastructure\Console\ExportWaterbodyFramesCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportBathymetryCommand;
+use App\Modules\Waterbody\Infrastructure\Console\ImportFishDistributionCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportNveBathymetryCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportRasterBathymetryCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodiesCommand;
@@ -60,7 +61,7 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
         RateLimiter::for('routes', static fn(Request $request): Limit => Limit::perMinute(10)->by('routes:' . $request->ip()));
         if ($this->app->runningInConsole()) {
             $this->commands([
-                ImportWaterbodiesCommand::class, ImportBathymetryCommand::class, ImportRasterBathymetryCommand::class, ImportNveBathymetryCommand::class, ImportWaterbodyNamesCommand::class,
+                ImportFishDistributionCommand::class, ImportWaterbodiesCommand::class, ImportBathymetryCommand::class, ImportRasterBathymetryCommand::class, ImportNveBathymetryCommand::class, ImportWaterbodyNamesCommand::class,
                 ImportWaterbodyImagesCommand::class, ExportWaterbodyFramesCommand::class, MatchWaterbodyPointsCommand::class,
             ]);
         }

@@ -51,15 +51,22 @@ class HomeActivityIndex extends ConsumerWidget {
     final now = ref.watch(activityClockProvider).value ?? DateTime.now();
     final fish = ref.watch(waterbodyFishProvider(waterbodyId)).value;
     final nowFacts = currentActivityFacts(now, latitude: latitude);
+    final confirmed = fish?.species ?? <LocalFish>[];
+    final regional =
+        confirmed.isEmpty && (fish?.basinSpecies.isNotEmpty ?? false);
     final candidates = [
-      for (final fish in fish?.species ?? <LocalFish>[])
-        if (bundle?.modelFor(fish.scientificName) case final model?)
+      for (final fish
+          in regional ? fish?.basinSpecies ?? <LocalFish>[] : confirmed)
+        if (bundle?.modelFor(fish.scientificName, family: fish.family)
+            case final model?)
           (model, model.assess(now, nowFacts)),
     ]..sort((a, b) => (b.$2.index ?? -1).compareTo(a.$2.index ?? -1));
     final best = candidates.firstOrNull;
     final assessment = best?.$2;
     final l10n = AppLocalizations.of(context);
-    final label = l10n.activityExperimental;
+    final label = regional
+        ? l10n.activityBasinCandidate
+        : l10n.activityExperimental;
     final speciesLabel = best == null
         ? l10n.activityNoData
         : _displaySpecies(l10n, bundle!, best.$1.species);
@@ -143,6 +150,114 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
         if ((check.observedCount ?? 0) > 0) check.species,
     };
     final models = [for (final name in species) ?bundle.modelFor(name)];
+    final basinModels = [
+      for (final fish in local.value?.basinSpecies ?? <LocalFish>[])
+        if (!species.contains(fish.scientificName))
+          ?bundle.modelFor(fish.scientificName, family: fish.family),
+    ];
+    Widget speciesTile(HybridActivityModel model, {bool regional = false}) {
+      return Builder(
+        builder: (context) {
+          final assessment = model.assess(now, facts);
+          return ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(
+              '${_displaySpecies(l10n, bundle, model.species)} · '
+              '${model.species}',
+            ),
+            trailing: BiteIndexLabel(index: assessment.index, compact: true),
+            subtitle: Text(
+              regional
+                  ? l10n.activityBasinCandidate
+                  : _selected.contains(model.species)
+                  ? l10n.activitySelectedTarget
+                  : assessment.outside.isNotEmpty
+                  ? l10n.activityOutside
+                  : l10n.activityCoverage(
+                      '${_knownCount(l10n, assessment)}',
+                      '${_inputCount(l10n, assessment)}',
+                    ),
+            ),
+            children: [
+              Text(
+                l10n.activityCoverage(
+                  '${_knownCount(l10n, assessment)}',
+                  '${_inputCount(l10n, assessment)}',
+                ),
+              ),
+              Text(
+                l10n.activityBranches(
+                  _value(assessment.branchIndices['biology']),
+                  _value(assessment.branchIndices['neural']),
+                  _value(assessment.branchIndices['fusion']),
+                ),
+              ),
+              Text(
+                l10n.activityKnown(
+                  assessment.known
+                      .map((f) => _factor(l10n, f))
+                      .toSet()
+                      .join(', '),
+                ),
+              ),
+              Text(
+                l10n.activityMissing(
+                  assessment.missing.map((f) => _factor(l10n, f)).join(', '),
+                ),
+              ),
+              Text(
+                l10n.activityTraining(
+                  '${model.trainingRows}',
+                  bundle.version.substring(0, 8),
+                ),
+              ),
+              if (regional) Text(l10n.activityBasinExplanation),
+              if (_selected.contains(model.species))
+                Text(l10n.activitySelectedTarget),
+              if (model.json['direct_species_support'] == 0)
+                Text(l10n.activityTransferred),
+              for (final fish in [
+                ...?local.value?.species,
+                ...?local.value?.basinSpecies,
+              ])
+                if (fish.scientificName == model.species)
+                  for (final evidence in fish.evidence)
+                    SelectableText(
+                      '${evidence['attribution'] ?? 'GBIF'} · '
+                      '${evidence['date'] ?? ''}\n'
+                      '${evidence['source_url'] ?? evidence['url'] ?? ''}',
+                    ),
+              const SizedBox(height: 8),
+              _Validation(bundle: bundle, model: model),
+              if (owner != null && assessment.index != null)
+                TextButton.icon(
+                  icon: const Icon(Icons.bookmark_add_outlined),
+                  label: Text(l10n.activitySave),
+                  onPressed: () async {
+                    await ref
+                        .read(activityChecksRepositoryProvider)
+                        .save(
+                          owner: owner,
+                          waterbody: widget.waterbodyId,
+                          species: model.species,
+                          version: bundle.version,
+                          at: now,
+                          inputs: facts,
+                          prediction: assessment,
+                        );
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(l10n.activitySaved)),
+                      );
+                    }
+                  },
+                ),
+            ],
+          );
+        },
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -184,105 +299,19 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             }
           },
         ),
-        for (final model in models)
-          Builder(
-            builder: (context) {
-              final assessment = model.assess(now, facts);
-              return ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                title: Text(
-                  '${_displaySpecies(l10n, bundle, model.species)} · '
-                  '${model.species}',
-                ),
-                trailing: BiteIndexLabel(
-                  index: assessment.index,
-                  compact: true,
-                ),
-                subtitle: Text(
-                  _selected.contains(model.species)
-                      ? l10n.activitySelectedTarget
-                      : assessment.outside.isNotEmpty
-                      ? l10n.activityOutside
-                      : l10n.activityCoverage(
-                          '${_knownCount(l10n, assessment)}',
-                          '${_inputCount(l10n, assessment)}',
-                        ),
-                ),
-                children: [
-                  Text(
-                    l10n.activityCoverage(
-                      '${_knownCount(l10n, assessment)}',
-                      '${_inputCount(l10n, assessment)}',
-                    ),
-                  ),
-                  Text(
-                    l10n.activityBranches(
-                      _value(assessment.branchIndices['biology']),
-                      _value(assessment.branchIndices['neural']),
-                      _value(assessment.branchIndices['fusion']),
-                    ),
-                  ),
-                  Text(
-                    l10n.activityKnown(
-                      assessment.known
-                          .map((f) => _factor(l10n, f))
-                          .toSet()
-                          .join(', '),
-                    ),
-                  ),
-                  Text(
-                    l10n.activityMissing(
-                      assessment.missing
-                          .map((f) => _factor(l10n, f))
-                          .join(', '),
-                    ),
-                  ),
-                  Text(
-                    l10n.activityTraining(
-                      '${model.trainingRows}',
-                      bundle.version.substring(0, 8),
-                    ),
-                  ),
-                  if (_selected.contains(model.species))
-                    Text(l10n.activitySelectedTarget),
-                  if (model.json['direct_species_support'] == 0)
-                    Text(l10n.activityTransferred),
-                  for (final fish in local.value?.species ?? <LocalFish>[])
-                    if (fish.scientificName == model.species)
-                      for (final evidence in fish.evidence)
-                        SelectableText(
-                          '${evidence['attribution'] ?? 'GBIF'} · '
-                          '${evidence['date'] ?? ''}\n'
-                          '${evidence['source_url'] ?? evidence['url'] ?? ''}',
-                        ),
-                  const SizedBox(height: 8),
-                  _Validation(bundle: bundle, model: model),
-                  if (owner != null && assessment.index != null)
-                    TextButton.icon(
-                      icon: const Icon(Icons.bookmark_add_outlined),
-                      label: Text(l10n.activitySave),
-                      onPressed: () async {
-                        await ref
-                            .read(activityChecksRepositoryProvider)
-                            .save(
-                              owner: owner,
-                              waterbody: widget.waterbodyId,
-                              species: model.species,
-                              version: bundle.version,
-                              at: now,
-                              inputs: facts,
-                              prediction: assessment,
-                            );
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(l10n.activitySaved)),
-                          );
-                        }
-                      },
-                    ),
-                ],
-              );
-            },
+        for (final model in models) speciesTile(model),
+        if (basinModels.isNotEmpty)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(
+              '${l10n.activityBasinSpecies} · '
+              '${local.value?.basinName ?? ''} (${basinModels.length})',
+            ),
+            subtitle: Text(l10n.activityBasinExplanation),
+            children: [
+              for (final model in basinModels)
+                speciesTile(model, regional: true),
+            ],
           ),
         Text(l10n.activityUnused, style: theme.textTheme.bodySmall),
         ExpansionTile(

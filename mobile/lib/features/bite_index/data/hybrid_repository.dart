@@ -24,7 +24,7 @@ class HybridBundle {
   List<HybridActivityModel> get models => (json['models']! as List<Object?>)
       .map((m) => HybridActivityModel(m! as Map<String, Object?>))
       .toList();
-  HybridActivityModel? modelFor(String name) {
+  HybridActivityModel? modelFor(String name, {String? family}) {
     final raw = json['shared_model'];
     if (raw is! Map<String, Object?>) {
       return models.where((m) => m.species == name).firstOrNull;
@@ -32,7 +32,8 @@ class HybridBundle {
     final taxa = json['taxa']! as Map<String, Object?>;
     final taxon = taxa[name] as Map<String, Object?>?;
     final context =
-        taxon?['context'] as Map<String, Object?>? ?? {'taxon_name': name};
+        taxon?['context'] as Map<String, Object?>? ??
+        {'taxon_name': name, 'taxon_family': ?family};
     final groups = raw['reference_groups']! as Map<String, Object?>;
     final key = [
       'species/$name',
@@ -104,6 +105,7 @@ class ActivityChecksRepository {
     required DateTime at,
     required Map<String, Object?> inputs,
     required HybridAssessment prediction,
+    Map<String, Object?>? presenceContext,
   }) async {
     await db
         .into(db.activityChecks)
@@ -119,6 +121,7 @@ class ActivityChecksRepository {
               'local_date': at.toIso8601String().split('T').first,
               'recorded_at': at.toUtc().toIso8601String(),
               'facts': inputs,
+              'presence_context': ?presenceContext,
               'provenance': {
                 for (final field in inputs.keys)
                   field: {

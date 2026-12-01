@@ -587,5 +587,8 @@
   "activityTrout": "Brown trout",
   "activityRudd": "Rudd",
   "activityCarp": "Carp",
-  "activityTench": "Tench"
+  "activityTench": "Tench",
+  "activityBasinSpecies": "River basin species",
+  "activityBasinCandidate": "Known in the basin",
+  "activityBasinExplanation": "Recorded for the drainage basin. Presence in this particular waterbody is unconfirmed."
 }

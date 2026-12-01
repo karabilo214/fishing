@@ -25,6 +25,15 @@ void main() {
           (_) => json(200, {
             'data': {
               'waterbody_id': id,
+              'basin': {'name': 'Fixture basin'},
+              'basin_species': [
+                if (id == 'unknown')
+                  {
+                    'scientific_name': 'Rutilus rutilus',
+                    'family': 'Leuciscidae',
+                    'evidence': <Object?>[],
+                  },
+              ],
               'status': species == null ? 'unknown' : 'observed',
               'species': [
                 if (species != null)
@@ -52,6 +61,10 @@ void main() {
         'Lota lota',
       );
       expect((await reopened.watch('unknown').first)!.species, isEmpty);
+      final basinFish =
+          (await reopened.watch('unknown').first)!.basinSpecies.single;
+      expect(basinFish.scientificName, 'Rutilus rutilus');
+      expect(basinFish.family, 'Leuciscidae');
       expect(await reopened.watch('unseen').first, isNull);
       await reopened.refresh('one');
       expect(adapter.requests.length, 3);
