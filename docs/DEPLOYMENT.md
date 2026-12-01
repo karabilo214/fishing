@@ -127,6 +127,8 @@ nice -n 10 ionice -c3 docker compose --env-file /opt/fishtactix/staging/.env -f 
 
 **Ключ Google Maps Platform** (`GOOGLE_MAPS_SERVER_KEY`, Routes API) добавлен в `.env` staging 30.11.2026 с разрешения заказчика. Ключ ограничен IP сервера. После правки `.env` контейнеры пересоздаются штатным `deploy.sh` для развёрнутого коммита.
 
+Реки (ADR-0027), 01.12.2026, с отдельного разрешения заказчика: два файла и манифесты в каталоге `import`, около 40 МБ. После проверки SHA-256 импортированы 22 312 участков Финляндии и 25 735 Украины; успешные ответы API проверены на Kajaaninjoki и Ингульце. Контрольные суммы — `docs/GEO_DATA.md`. Геометрия оси не выдаётся за измеренную ширину или глубину.
+
 **Деплой:** `/opt/fishtactix/staging/repo/infrastructure/staging/deploy.sh [git-ref]`. Скрипт забирает коммит, собирает образы, применяет миграции и перезапускает сервисы с ожиданием health-check.
 
 ## Сервер Business Watchdog
