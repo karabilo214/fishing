@@ -13,5 +13,6 @@ final readonly class AiGenerationResult
         public string $modelKey,
         public bool $usedFallback,
         public int $calls,
+        public bool $replayed = false,
     ) {}
 }

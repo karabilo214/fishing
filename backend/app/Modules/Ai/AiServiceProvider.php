@@ -14,6 +14,7 @@ use App\Modules\Ai\Application\Validation\UnknownRegulations;
 use App\Modules\Ai\Infrastructure\Console\ExportContractCommand;
 use App\Modules\Ai\Infrastructure\Console\ImportRegistryCommand;
 use App\Modules\Ai\Infrastructure\Console\ListRegistryCommand;
+use App\Modules\Ai\Infrastructure\Console\UsageCommand;
 use App\Modules\Ai\Infrastructure\JsonSchema\ContractSchemas;
 use App\Shared\Contracts\Ai\AiAnswerValidation;
 use App\Shared\Contracts\Ai\AiGeneration;
@@ -62,7 +63,7 @@ final class AiServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
         if ($this->app->runningInConsole()) {
-            $this->commands([ImportRegistryCommand::class, ListRegistryCommand::class, ExportContractCommand::class]);
+            $this->commands([ImportRegistryCommand::class, ListRegistryCommand::class, ExportContractCommand::class, UsageCommand::class]);
         }
     }
 }

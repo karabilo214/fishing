@@ -9,6 +9,7 @@ use App\Shared\Contracts\Billing\SubscriptionHistory;
 use App\Shared\Contracts\Bootstrap\BootstrapSection;
 use App\Shared\Contracts\Health\HealthCheck;
 use App\Shared\Contracts\Operations\Operations;
+use App\Shared\Contracts\Operations\OperationState;
 use App\Shared\Infrastructure\Audit\DatabaseAuditTrail;
 use App\Shared\Infrastructure\Billing\NoSubscriptionHistory;
 use App\Shared\Infrastructure\Bootstrap\BootstrapController;
@@ -20,6 +21,7 @@ use App\Shared\Infrastructure\Health\RunHealthChecks;
 use App\Shared\Infrastructure\Http\ProblemDetailsDocumentation;
 use App\Shared\Infrastructure\Http\ProblemDetailsRenderer;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
+use App\Shared\Infrastructure\Operations\DatabaseOperationState;
 use App\Shared\Infrastructure\Operations\OperationController;
 use App\Shared\Infrastructure\Operations\OperationService;
 use App\Shared\Infrastructure\Sync\SyncController;
@@ -44,6 +46,7 @@ final class SharedServiceProvider extends ServiceProvider
     {
         $this->app->scoped(AuditTrail::class, DatabaseAuditTrail::class);
         $this->app->singleton(OperationService::class);
+        $this->app->singleton(OperationState::class, DatabaseOperationState::class);
         $this->app->alias(OperationService::class, Operations::class);
         $this->app->singleton(SyncService::class);
         // Replaced by the Billing module (phase 9).

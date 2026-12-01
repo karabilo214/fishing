@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Ai\Application\Accounting\RequestJournal;
 use App\Modules\Ai\Application\Generation\FallbackPolicies;
 use App\Modules\Ai\Application\Generation\GenerationGateway;
 use App\Modules\Ai\Application\Generation\ModelAdapters;
@@ -80,6 +81,7 @@ it('keeps primary and fallback inside one operation and one quota lifecycle', fu
             app(AiJsonContracts::class),
             app(AiAnswerValidation::class),
             app(ReferenceChecks::class),
+            app(RequestJournal::class),
         ));
         app()->tag([GatewayOperationFixture::class], OperationHandler::TAG);
         $user = User::factory()->create();
@@ -112,3 +114,47 @@ it('keeps primary and fallback inside one operation and one quota lifecycle', fu
         CarbonImmutable::setTestNow();
     }
 })->with([true, false]);
+
+it('reuses the checked result after a worker retry caused by operation storage failure', function (): void {
+    CarbonImmutable::setTestNow('2026-12-01T12:00:00Z');
+    try {
+        Queue::fake();
+        GatewayFixture::register(GatewayFixture::manifest());
+        config(['ai.routes.SESSION_SUMMARY' => GatewayFixture::policy()]);
+        $primary = new AiGatewayAdapter('fixture-primary', static fn() => throw new AiCallFailure());
+        $usage = new App\Shared\Contracts\Ai\AiUsageReport([new App\Shared\Contracts\Ai\AiUsageUnit('output_tokens', 5, 'token')]);
+        $fallback = new AiGatewayAdapter('fixture-fallback', static fn() => new AiModelReply(GatewayFixture::output(), usage: $usage));
+        app()->instance(AiGeneration::class, new GenerationGateway(
+            app(FallbackPolicies::class),
+            app(AiTaskRegistry::class),
+            new ModelAdapters([$primary, $fallback]),
+            app(AiJsonContracts::class),
+            app(AiAnswerValidation::class),
+            app(ReferenceChecks::class),
+            app(RequestJournal::class),
+        ));
+        app()->tag([GatewayOperationFixture::class], OperationHandler::TAG);
+        $user = User::factory()->create();
+        $quotas = app(QuotaService::class);
+        $quotas->allocate((string) Str::uuid(), $user->id, 'test.gateway-operation', 1, new DateTimeImmutable('2026-12-01Z'), new DateTimeImmutable('2026-12-02Z'));
+        $operation = app(Operations::class)->start($user->id, 'test.gateway-operation', [], (string) Str::uuid());
+        $failOnce = true;
+        Operation::saving(function (Operation $row) use ($operation, &$failOnce): void {
+            if ($row->id === $operation->id && $row->status === OperationStatus::Succeeded && $failOnce) {
+                $failOnce = false;
+                throw new RuntimeException('Fixture operation storage failure.');
+            }
+        });
+        $job = new RunOperation($operation->id);
+        expect(fn() => $job->handle(app(OperationService::class)))->toThrow(RuntimeException::class);
+        expect($quotas->reservation($user->id, $operation->id)->state)->toBe(QuotaState::Processing);
+        $job->handle(app(OperationService::class));
+        expect(Operation::query()->findOrFail($operation->id)->status)->toBe(OperationStatus::Succeeded)
+            ->and($primary->calls)->toHaveCount(1)->and($fallback->calls)->toHaveCount(1)
+            ->and(DB::table('ai_provider_calls')->count())->toBe(2)->and(DB::table('ai_usage')->count())->toBe(1)
+            ->and($quotas->balancesFor($user->id)[0]->consumedUnits)->toBe(1);
+    } finally {
+        Operation::flushEventListeners();
+        CarbonImmutable::setTestNow();
+    }
+});

@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Modules\Ai\Application\Generation;
 
+use App\Modules\Ai\Application\Accounting\RequestJournal;
+use App\Modules\Ai\Application\Accounting\RequestSession;
 use App\Modules\Ai\Application\Validation\FactSnapshot;
 use App\Modules\Ai\Application\Validation\ReferenceChecks;
+use App\Modules\Ai\Application\Validation\ValidationValues;
 use App\Shared\Contracts\Ai\AiAnswerValidation;
 use App\Shared\Contracts\Ai\AiCallFailure;
 use App\Shared\Contracts\Ai\AiConfigurationUnavailable;
@@ -42,12 +45,32 @@ final readonly class GenerationGateway implements AiGeneration
         private AiJsonContracts $contracts,
         private AiAnswerValidation $validation,
         private ReferenceChecks $references,
+        private RequestJournal $journal,
         ?Closure $clock = null,
     ) {
         $this->clock = $clock ?? static fn(): float => (float) hrtime(true) / 1e9;
     }
 
     public function generate(AiTaskType $task, OperationContext $context, string $inputJson, array $zoneIds = []): AiGenerationResult
+    {
+        return $this->journal->run(
+            $context,
+            $task,
+            hash('sha256', $inputJson),
+            fn(RequestSession $request): AiGenerationResult => $this->perform($task, $context, $inputJson, $zoneIds, $request),
+            function (stdClass $cached) use ($task, $context, $inputJson, $zoneIds): AiGenerationResult {
+                $configuration = $this->registry->resolve($task, ValidationValues::text($cached->task_version));
+                $checked = $this->validation->validate($configuration, $context, $inputJson, ValidationValues::text($cached->answer), $zoneIds);
+                if (! is_bool($cached->used_fallback) || ! is_int($cached->calls)) {
+                    throw new \App\Shared\Contracts\Ai\AiRequestIndeterminate();
+                }
+                return new AiGenerationResult($checked, $configuration->version, $configuration->modelKey, $cached->used_fallback, $cached->calls, true);
+            },
+        );
+    }
+
+    /** @param list<string> $zoneIds */
+    private function perform(AiTaskType $task, OperationContext $context, string $inputJson, array $zoneIds, RequestSession $request): AiGenerationResult
     {
         $started = ($this->clock)();
         $policy = $this->policies->for($task);
@@ -68,6 +91,15 @@ final readonly class GenerationGateway implements AiGeneration
         if ($primary->outputContractVersion !== 'ai-output/v2') {
             throw new AiUnavailable();
         }
+        $this->journal->plan($request, [
+            'attempt_timeout_seconds' => $policy->attemptTimeoutSeconds, 'total_timeout_seconds' => $policy->totalTimeoutSeconds,
+            'candidates' => array_map(static fn(AiTaskConfiguration $c): array => [
+                'task_version' => $c->version, 'model_key' => $c->modelKey, 'provider' => $c->provider, 'remote_model' => $c->remoteModel,
+                'instruction_version' => $c->instructionVersion, 'instruction_sha256' => $c->instructionSha256,
+                'input_contract_version' => $c->inputContractVersion, 'output_contract_version' => $c->outputContractVersion,
+                'max_output_tokens' => $c->maxOutputTokens,
+            ], $candidates),
+        ]);
         $deadline = $started + $policy->totalTimeoutSeconds;
         $calls = 0;
         foreach ($candidates as $index => $configuration) {
@@ -87,36 +119,51 @@ final readonly class GenerationGateway implements AiGeneration
                 min((float) $policy->attemptTimeoutSeconds, $remaining),
                 hash('sha256', $context->operationId . ':' . $configuration->version . ':' . $configuration->modelKey . ':' . hash('sha256', $inputJson)),
             );
+            $callId = $this->journal->startCall($request, $index + 1, $call);
             $calls++;
             $callStarted = ($this->clock)();
             try {
                 $reply = $adapter->generate($call);
-            } catch (AiCallFailure) {
+            } catch (AiCallFailure $failure) {
+                $this->journal->receipt($callId, $failure->usage, $failure->providerRequestId, $this->duration($callStarted), true);
                 continue;
             }
+            $this->journal->receipt($callId, $reply->usage, $reply->providerRequestId, $this->duration($callStarted));
             if (($this->clock)() >= $deadline) {
+                $this->journal->outcome($callId, 'late', 'late_response');
                 throw new AiUnavailable();
             }
             if ($reply->status === AiModelReplyStatus::Refused) {
+                $this->journal->outcome($callId, 'refused', 'provider_refused');
                 throw new AiModelRefused();
             }
             if (($this->clock)() - $callStarted >= $call->timeoutSeconds || $reply->status === AiModelReplyStatus::Truncated) {
+                $truncated = $reply->status === AiModelReplyStatus::Truncated;
+                $this->journal->outcome($callId, $truncated ? 'truncated' : 'late', $truncated ? 'truncated' : 'late_response');
                 continue;
             }
             try {
                 $checked = $this->validation->validate($configuration, $context, $inputJson, $reply->json, $zoneIds);
             } catch (AiResponseRejected $error) {
+                $this->journal->outcome($callId, 'rejected', 'validation_error');
                 if (! in_array($error->reason, [AiRejectionReason::Structure, AiRejectionReason::Facts, AiRejectionReason::Source], true)) {
                     throw $error;
                 }
                 continue;
             }
             if (($this->clock)() >= $deadline) {
+                $this->journal->outcome($callId, 'late', 'late_response');
                 throw new AiUnavailable();
             }
+            $this->journal->outcome($callId, 'accepted');
             return new AiGenerationResult($checked, $configuration->version, $configuration->modelKey, $index > 0, $calls);
         }
         throw new AiUnavailable();
+    }
+
+    private function duration(float $started): int
+    {
+        return max(0, (int) round((($this->clock)() - $started) * 1000));
     }
 
     /** @param list<string> $zoneIds */

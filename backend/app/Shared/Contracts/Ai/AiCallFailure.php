@@ -9,7 +9,7 @@ use RuntimeException;
 /** Expected transport/configuration failure. Never wrap SDK messages or raw response bodies. */
 final class AiCallFailure extends RuntimeException
 {
-    public function __construct()
+    public function __construct(public readonly ?AiUsageReport $usage = null, public readonly ?string $providerRequestId = null)
     {
         parent::__construct('AI model call failed.');
     }

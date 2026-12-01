@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Ai\Application\Accounting\RequestJournal;
 use App\Modules\Ai\Application\Generation\FallbackPolicies;
 use App\Modules\Ai\Application\Generation\GenerationGateway;
 use App\Modules\Ai\Application\Generation\ModelAdapters;
@@ -21,7 +22,6 @@ use App\Shared\Contracts\Ai\AiUnavailable;
 use App\Shared\Contracts\Operations\OperationContext;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Str;
 use Tests\Support\AiContractFixture as Fixture;
 use Tests\Support\AiGatewayAdapter;
 use Tests\Support\AiGatewayFixture as GatewayFixture;
@@ -29,7 +29,8 @@ use Tests\Support\AiGatewayFixture as GatewayFixture;
 beforeEach(function (): void {
     CarbonImmutable::setTestNow('2026-12-01T12:00:00Z');
     $this->user = User::factory()->create();
-    $this->context = new OperationContext((string) Str::uuid(), $this->user->id, []);
+    $operation = App\Shared\Infrastructure\Operations\Operation::query()->create(['user_id' => $this->user->id, 'type' => 'test.gateway-accounted', 'status' => App\Shared\Contracts\Operations\OperationStatus::Running, 'payload' => []]);
+    $this->context = new OperationContext($operation->id, $this->user->id, []);
     $this->task = AiTaskType::SessionSummary;
     $this->input = Fixture::json(Fixture::input($this->task));
     GatewayFixture::register(GatewayFixture::manifest());
@@ -45,6 +46,7 @@ beforeEach(function (): void {
             app(AiJsonContracts::class),
             $validation ?? app(AiAnswerValidation::class),
             app(ReferenceChecks::class),
+            app(RequestJournal::class),
             fn(): float => $this->clock->seconds,
         );
     };
@@ -194,12 +196,13 @@ it('discards an overlong primary attempt and tries fallback while total time rem
 it('provides stable opaque per-model keys without reusing the primary key for fallback', function (): void {
     $this->primary = new AiGatewayAdapter('fixture-primary', static fn() => throw new AiCallFailure());
     ($this->generate)();
-    ($this->generate)();
+    $replay = ($this->generate)();
     $primary = $this->primary->calls[0]->idempotencyKey;
     $fallback = $this->fallback->calls[0]->idempotencyKey;
     expect($primary)->toMatch('/^[a-f0-9]{64}$/')->not->toBe($fallback)
-        ->and($this->primary->calls[1]->idempotencyKey)->toBe($primary)
-        ->and($this->fallback->calls[1]->idempotencyKey)->toBe($fallback);
+        ->and($replay->replayed)->toBeTrue()
+        ->and($this->primary->calls)->toHaveCount(1)
+        ->and($this->fallback->calls)->toHaveCount(1);
 });
 
 it('handles absent adapters and an explicitly absent reserve without hidden retries', function (): void {
@@ -210,8 +213,11 @@ it('handles absent adapters and an explicitly absent reserve without hidden retr
         app(AiJsonContracts::class),
         app(AiAnswerValidation::class),
         app(ReferenceChecks::class),
+        app(RequestJournal::class),
     );
     expect(fn() => $gateway->generate($this->task, $this->context, $this->input))->toThrow(AiUnavailable::class);
+    $operation = App\Shared\Infrastructure\Operations\Operation::query()->create(['user_id' => $this->user->id, 'type' => 'test.gateway-second', 'status' => App\Shared\Contracts\Operations\OperationStatus::Running, 'payload' => []]);
+    $this->context = new OperationContext($operation->id, $this->user->id, []);
     config(['ai.routes.SESSION_SUMMARY.fallback_version' => null]);
     $this->primary = new AiGatewayAdapter('fixture-primary', static fn() => throw new AiCallFailure());
     expect(fn() => ($this->generate)())->toThrow(AiUnavailable::class);
