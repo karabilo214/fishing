@@ -3111,7 +3111,7 @@
                             "object",
                             "null"
                         ],
-                        "description": "Picture from an open source: a photo before a satellite view; null when none yet.\nThe credit line must be shown with it.",
+                        "description": "Picture from an open source: a photo before a satellite view; null when none yet.\n`url` is relative to the API root (/api/v1).\nThe credit line must be shown with it.",
                         "properties": {
                             "url": {
                                 "type": "string"
