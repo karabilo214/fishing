@@ -1,14 +1,18 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -313,27 +317,34 @@ void main() {
     }) async {
       final l10n = await AppLocalizations.delegate.load(const Locale('en'));
       await tester.pumpWidget(
-        MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          home: Scaffold(
-            body: WaterbodyCard(
-              summary: const WaterbodySummary(
-                id: 'w1',
-                name: null,
-                distanceM: 0,
+        ProviderScope(
+          overrides: [
+            hybridBundleProvider.overrideWith(
+              (ref) => Completer<HybridBundle>().future,
+            ),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: Scaffold(
+              body: WaterbodyCard(
+                summary: const WaterbodySummary(
+                  id: 'w1',
+                  name: null,
+                  distanceM: 0,
+                ),
+                depths: depths,
+                format: MeasurementFormatter(
+                  units: const DisplayUnits(),
+                  l10n: l10n,
+                ),
+                savedAt: savedAt,
+                details: details,
+                distanceM: distanceM,
+                travel: travel,
+                favorite: favorite,
+                onToggleFavorite: onToggleFavorite,
+                onClose: () {},
               ),
-              depths: depths,
-              format: MeasurementFormatter(
-                units: const DisplayUnits(),
-                l10n: l10n,
-              ),
-              savedAt: savedAt,
-              details: details,
-              distanceM: distanceM,
-              travel: travel,
-              favorite: favorite,
-              onToggleFavorite: onToggleFavorite,
-              onClose: () {},
             ),
           ),
         ),

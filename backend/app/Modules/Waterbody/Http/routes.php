@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 // Waterbody search is available to guests (roadmap 1.6.11); coordinates are not logged.
 Route::middleware('throttle:waterbodies')->group(function (): void {
     Route::get('waterbodies/nearby', [WaterbodyController::class, 'nearby']);
+    Route::get('waterbodies/{waterbody}/fish', App\Modules\Waterbody\Http\Controllers\WaterbodyFishController::class);
     Route::get('waterbodies/{waterbody}', [WaterbodyController::class, 'show']);
     Route::get('waterbodies/{waterbody}/depth-observations', [WaterbodyController::class, 'depthObservations']);
     Route::get('waterbodies/{waterbody}/model-depth', [WaterbodyController::class, 'modelDepth']);

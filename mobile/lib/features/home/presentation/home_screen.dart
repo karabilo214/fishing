@@ -355,6 +355,7 @@ class _WaterbodyCard extends ConsumerWidget {
                     ),
                   const SizedBox(height: 6),
                   HomeActivityIndex(
+                    waterbodyId: waterbody.id,
                     latitude: waterbody.latitude,
                     color: _onPicture,
                   ),

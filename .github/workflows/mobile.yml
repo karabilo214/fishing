@@ -8,6 +8,7 @@ on:
       - 'backend/tests/Fixtures/activity-index-scale.json'
       - 'backend/tests/Fixtures/bite-index-assessments.json'
       - 'tools/bite_research/fixtures/hybrid_mobile_parity.json'
+      - 'tools/bite_research/fixtures/shared_mobile_parity.json'
       - '.github/workflows/mobile.yml'
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - 'backend/tests/Fixtures/activity-index-scale.json'
       - 'backend/tests/Fixtures/bite-index-assessments.json'
       - 'tools/bite_research/fixtures/hybrid_mobile_parity.json'
+      - 'tools/bite_research/fixtures/shared_mobile_parity.json'
       - '.github/workflows/mobile.yml'
 
 permissions:

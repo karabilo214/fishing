@@ -4620,6 +4620,284 @@ class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
   }
 }
 
+class $WaterbodyFishSnapshotsTable extends WaterbodyFishSnapshots
+    with TableInfo<$WaterbodyFishSnapshotsTable, WaterbodyFishSnapshot> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WaterbodyFishSnapshotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _waterbodyIdMeta = const VerificationMeta(
+    'waterbodyId',
+  );
+  @override
+  late final GeneratedColumn<String> waterbodyId = GeneratedColumn<String>(
+    'waterbody_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
+    'fetchedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fetchedAt = GeneratedColumn<DateTime>(
+    'fetched_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [waterbodyId, payload, fetchedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'waterbody_fish_snapshots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WaterbodyFishSnapshot> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('waterbody_id')) {
+      context.handle(
+        _waterbodyIdMeta,
+        waterbodyId.isAcceptableOrUnknown(
+          data['waterbody_id']!,
+          _waterbodyIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_waterbodyIdMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('fetched_at')) {
+      context.handle(
+        _fetchedAtMeta,
+        fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fetchedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {waterbodyId};
+  @override
+  WaterbodyFishSnapshot map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WaterbodyFishSnapshot(
+      waterbodyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}waterbody_id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      fetchedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fetched_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WaterbodyFishSnapshotsTable createAlias(String alias) {
+    return $WaterbodyFishSnapshotsTable(attachedDatabase, alias);
+  }
+}
+
+class WaterbodyFishSnapshot extends DataClass
+    implements Insertable<WaterbodyFishSnapshot> {
+  final String waterbodyId;
+  final String payload;
+  final DateTime fetchedAt;
+  const WaterbodyFishSnapshot({
+    required this.waterbodyId,
+    required this.payload,
+    required this.fetchedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['waterbody_id'] = Variable<String>(waterbodyId);
+    map['payload'] = Variable<String>(payload);
+    map['fetched_at'] = Variable<DateTime>(fetchedAt);
+    return map;
+  }
+
+  WaterbodyFishSnapshotsCompanion toCompanion(bool nullToAbsent) {
+    return WaterbodyFishSnapshotsCompanion(
+      waterbodyId: Value(waterbodyId),
+      payload: Value(payload),
+      fetchedAt: Value(fetchedAt),
+    );
+  }
+
+  factory WaterbodyFishSnapshot.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WaterbodyFishSnapshot(
+      waterbodyId: serializer.fromJson<String>(json['waterbodyId']),
+      payload: serializer.fromJson<String>(json['payload']),
+      fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'waterbodyId': serializer.toJson<String>(waterbodyId),
+      'payload': serializer.toJson<String>(payload),
+      'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
+    };
+  }
+
+  WaterbodyFishSnapshot copyWith({
+    String? waterbodyId,
+    String? payload,
+    DateTime? fetchedAt,
+  }) => WaterbodyFishSnapshot(
+    waterbodyId: waterbodyId ?? this.waterbodyId,
+    payload: payload ?? this.payload,
+    fetchedAt: fetchedAt ?? this.fetchedAt,
+  );
+  WaterbodyFishSnapshot copyWithCompanion(
+    WaterbodyFishSnapshotsCompanion data,
+  ) {
+    return WaterbodyFishSnapshot(
+      waterbodyId: data.waterbodyId.present
+          ? data.waterbodyId.value
+          : this.waterbodyId,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WaterbodyFishSnapshot(')
+          ..write('waterbodyId: $waterbodyId, ')
+          ..write('payload: $payload, ')
+          ..write('fetchedAt: $fetchedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(waterbodyId, payload, fetchedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WaterbodyFishSnapshot &&
+          other.waterbodyId == this.waterbodyId &&
+          other.payload == this.payload &&
+          other.fetchedAt == this.fetchedAt);
+}
+
+class WaterbodyFishSnapshotsCompanion
+    extends UpdateCompanion<WaterbodyFishSnapshot> {
+  final Value<String> waterbodyId;
+  final Value<String> payload;
+  final Value<DateTime> fetchedAt;
+  final Value<int> rowid;
+  const WaterbodyFishSnapshotsCompanion({
+    this.waterbodyId = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.fetchedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WaterbodyFishSnapshotsCompanion.insert({
+    required String waterbodyId,
+    required String payload,
+    required DateTime fetchedAt,
+    this.rowid = const Value.absent(),
+  }) : waterbodyId = Value(waterbodyId),
+       payload = Value(payload),
+       fetchedAt = Value(fetchedAt);
+  static Insertable<WaterbodyFishSnapshot> custom({
+    Expression<String>? waterbodyId,
+    Expression<String>? payload,
+    Expression<DateTime>? fetchedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (waterbodyId != null) 'waterbody_id': waterbodyId,
+      if (payload != null) 'payload': payload,
+      if (fetchedAt != null) 'fetched_at': fetchedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WaterbodyFishSnapshotsCompanion copyWith({
+    Value<String>? waterbodyId,
+    Value<String>? payload,
+    Value<DateTime>? fetchedAt,
+    Value<int>? rowid,
+  }) {
+    return WaterbodyFishSnapshotsCompanion(
+      waterbodyId: waterbodyId ?? this.waterbodyId,
+      payload: payload ?? this.payload,
+      fetchedAt: fetchedAt ?? this.fetchedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (waterbodyId.present) {
+      map['waterbody_id'] = Variable<String>(waterbodyId.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (fetchedAt.present) {
+      map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WaterbodyFishSnapshotsCompanion(')
+          ..write('waterbodyId: $waterbodyId, ')
+          ..write('payload: $payload, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4635,6 +4913,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $FavoriteWaterbodiesTable(this);
   late final $CachedImagesTable cachedImages = $CachedImagesTable(this);
   late final $ActivityChecksTable activityChecks = $ActivityChecksTable(this);
+  late final $WaterbodyFishSnapshotsTable waterbodyFishSnapshots =
+      $WaterbodyFishSnapshotsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4649,6 +4929,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     favoriteWaterbodies,
     cachedImages,
     activityChecks,
+    waterbodyFishSnapshots,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -7056,6 +7337,201 @@ typedef $$ActivityChecksTableProcessedTableManager =
       ActivityCheck,
       PrefetchHooks Function()
     >;
+typedef $$WaterbodyFishSnapshotsTableCreateCompanionBuilder =
+    WaterbodyFishSnapshotsCompanion Function({
+      required String waterbodyId,
+      required String payload,
+      required DateTime fetchedAt,
+      Value<int> rowid,
+    });
+typedef $$WaterbodyFishSnapshotsTableUpdateCompanionBuilder =
+    WaterbodyFishSnapshotsCompanion Function({
+      Value<String> waterbodyId,
+      Value<String> payload,
+      Value<DateTime> fetchedAt,
+      Value<int> rowid,
+    });
+
+class $$WaterbodyFishSnapshotsTableFilterComposer
+    extends Composer<_$AppDatabase, $WaterbodyFishSnapshotsTable> {
+  $$WaterbodyFishSnapshotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WaterbodyFishSnapshotsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WaterbodyFishSnapshotsTable> {
+  $$WaterbodyFishSnapshotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WaterbodyFishSnapshotsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WaterbodyFishSnapshotsTable> {
+  $$WaterbodyFishSnapshotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
+}
+
+class $$WaterbodyFishSnapshotsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WaterbodyFishSnapshotsTable,
+          WaterbodyFishSnapshot,
+          $$WaterbodyFishSnapshotsTableFilterComposer,
+          $$WaterbodyFishSnapshotsTableOrderingComposer,
+          $$WaterbodyFishSnapshotsTableAnnotationComposer,
+          $$WaterbodyFishSnapshotsTableCreateCompanionBuilder,
+          $$WaterbodyFishSnapshotsTableUpdateCompanionBuilder,
+          (
+            WaterbodyFishSnapshot,
+            BaseReferences<
+              _$AppDatabase,
+              $WaterbodyFishSnapshotsTable,
+              WaterbodyFishSnapshot
+            >,
+          ),
+          WaterbodyFishSnapshot,
+          PrefetchHooks Function()
+        > {
+  $$WaterbodyFishSnapshotsTableTableManager(
+    _$AppDatabase db,
+    $WaterbodyFishSnapshotsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WaterbodyFishSnapshotsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$WaterbodyFishSnapshotsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$WaterbodyFishSnapshotsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> waterbodyId = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<DateTime> fetchedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WaterbodyFishSnapshotsCompanion(
+                waterbodyId: waterbodyId,
+                payload: payload,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String waterbodyId,
+                required String payload,
+                required DateTime fetchedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WaterbodyFishSnapshotsCompanion.insert(
+                waterbodyId: waterbodyId,
+                payload: payload,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $WaterbodyFishSnapshotsTable,
+                    WaterbodyFishSnapshot
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WaterbodyFishSnapshotsTable,
+                    WaterbodyFishSnapshot
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WaterbodyFishSnapshotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WaterbodyFishSnapshotsTable,
+      WaterbodyFishSnapshot,
+      $$WaterbodyFishSnapshotsTableFilterComposer,
+      $$WaterbodyFishSnapshotsTableOrderingComposer,
+      $$WaterbodyFishSnapshotsTableAnnotationComposer,
+      $$WaterbodyFishSnapshotsTableCreateCompanionBuilder,
+      $$WaterbodyFishSnapshotsTableUpdateCompanionBuilder,
+      (
+        WaterbodyFishSnapshot,
+        BaseReferences<
+          _$AppDatabase,
+          $WaterbodyFishSnapshotsTable,
+          WaterbodyFishSnapshot
+        >,
+      ),
+      WaterbodyFishSnapshot,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7078,4 +7554,9 @@ class $AppDatabaseManager {
       $$CachedImagesTableTableManager(_db, _db.cachedImages);
   $$ActivityChecksTableTableManager get activityChecks =>
       $$ActivityChecksTableTableManager(_db, _db.activityChecks);
+  $$WaterbodyFishSnapshotsTableTableManager get waterbodyFishSnapshots =>
+      $$WaterbodyFishSnapshotsTableTableManager(
+        _db,
+        _db.waterbodyFishSnapshots,
+      );
 }

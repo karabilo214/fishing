@@ -147,15 +147,10 @@ class WaterbodyCard extends StatelessWidget {
               ),
             // Bite forecast tab: each fish with its own index (ADR-0013).
             const SizedBox(height: 12),
-            ExpansionTile(
-              tilePadding: EdgeInsets.zero,
-              title: Text(l10n.activityExperimental),
-              children: [
-                HybridForecastPanel(
-                  waterbodyId: summary.id,
-                  latitude: details?.centroidLatitude,
-                ),
-              ],
+            HybridForecastPanel(
+              waterbodyId: summary.id,
+              latitude: details?.centroidLatitude,
+              meanDepthM: depths.meanDepthM,
             ),
             const SizedBox(height: 4),
             if (weather case ForecastFacts(

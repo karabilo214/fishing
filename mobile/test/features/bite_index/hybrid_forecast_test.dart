@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
+import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -9,6 +10,61 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets(
+    'unknown lake has no global fish and selected target is labelled',
+    (tester) async {
+      final bundle = HybridBundle(
+        File('assets/models/hybrid_activity.json').readAsStringSync(),
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            favoritesOwnerProvider.overrideWithValue(null),
+            hybridBundleProvider.overrideWith((ref) async => bundle),
+            waterbodyFishProvider.overrideWith(
+              (ref, id) => Stream.value(
+                WaterbodyFishFacts(
+                  species: const [],
+                  status: 'unknown',
+                  at: DateTime(2026),
+                ),
+              ),
+            ),
+            activityClockProvider.overrideWith(
+              (ref) => Stream.value(DateTime(2026, 6)),
+            ),
+          ],
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: HybridForecastPanel(
+                  waterbodyId: 'unknown',
+                  latitude: 61,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Esox lucius'), findsNothing);
+      expect(find.textContaining('Perca fluviatilis'), findsNothing);
+      expect(find.textContaining('No confirmed species data'), findsOneWidget);
+      await tester.tap(find.text('Choose species to calculate'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byType(TextField).last,
+        'Scardinius erythrophthalmus',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Rudd'));
+      await tester.pumpAndSettle();
+      expect(find.text('Rudd · Scardinius erythrophthalmus'), findsOneWidget);
+      expect(find.textContaining('Selected by you;'), findsOneWidget);
+      expect(find.textContaining('Esox lucius'), findsNothing);
+    },
+  );
   testWidgets('real weights show index and real held-out errors', (
     tester,
   ) async {
@@ -19,6 +75,17 @@ void main() {
       ProviderScope(
         overrides: [
           favoritesOwnerProvider.overrideWithValue(null),
+          waterbodyFishProvider.overrideWith(
+            (ref, id) => Stream.value(
+              WaterbodyFishFacts(
+                species: id == 'two'
+                    ? const [LocalFish('Rutilus rutilus')]
+                    : const [LocalFish('Esox lucius')],
+                status: 'observed',
+                at: DateTime(2026),
+              ),
+            ),
+          ),
           hybridBundleProvider.overrideWith((ref) async => bundle),
           activityClockProvider.overrideWith(
             (ref) => Stream.value(DateTime(2026, 12)),
@@ -38,13 +105,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Pike'), findsOneWidget);
-    expect(find.text('Perch'), findsOneWidget);
-    expect(find.text('Outside training conditions'), findsNWidgets(2));
-    await tester.tap(find.text('Pike'));
+    expect(find.textContaining('Esox lucius'), findsOneWidget);
+    expect(find.textContaining('Perca fluviatilis'), findsNothing);
+    await tester.tap(find.textContaining('Esox lucius'));
     await tester.pumpAndSettle();
     expect(find.text('Checks on real fishing observations'), findsOneWidget);
-    expect(find.textContaining('Other lakes: 50 observations'), findsOneWidget);
+    expect(find.textContaining('Future dates:'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
   testWidgets('a measured temperature does not follow a different lake', (
@@ -59,6 +125,17 @@ void main() {
       ProviderScope(
         overrides: [
           favoritesOwnerProvider.overrideWithValue(null),
+          waterbodyFishProvider.overrideWith(
+            (ref, id) => Stream.value(
+              WaterbodyFishFacts(
+                species: id == 'two'
+                    ? const [LocalFish('Rutilus rutilus')]
+                    : const [LocalFish('Esox lucius')],
+                status: 'observed',
+                at: DateTime(2026),
+              ),
+            ),
+          ),
           hybridBundleProvider.overrideWith((ref) async => bundle),
           activityClockProvider.overrideWith(
             (ref) => Stream.value(DateTime(2026, 12)),
@@ -95,6 +172,8 @@ void main() {
       find.byKey(const ValueKey('activity-water-temperature-one')),
       findsNothing,
     );
+    expect(find.textContaining('Esox lucius'), findsNothing);
+    expect(find.textContaining('Rutilus rutilus'), findsOneWidget);
     final input = tester.widget<EditableText>(find.byType(EditableText));
     expect(input.controller.text, isEmpty);
   });

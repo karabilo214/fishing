@@ -1677,6 +1677,205 @@
                 }
             }
         },
+        "/waterbodies/{waterbody}/fish": {
+            "get": {
+                "operationId": "waterbody.waterbodyFish",
+                "tags": [
+                    "WaterbodyFish"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "waterbody_id": {
+                                                            "type": "string"
+                                                        },
+                                                        "status": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "unknown",
+                                                                "observed"
+                                                            ]
+                                                        },
+                                                        "species": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "scientific_name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "evidence": {
+                                                                        "type": "array",
+                                                                        "prefixItems": [
+                                                                            {
+                                                                                "type": "string"
+                                                                            }
+                                                                        ],
+                                                                        "minItems": 1,
+                                                                        "maxItems": 1
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "scientific_name",
+                                                                    "evidence"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "checked_at": {
+                                                            "type": "string"
+                                                        },
+                                                        "truncated": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "reason": {
+                                                            "type": "string",
+                                                            "const": "provider_unavailable"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "waterbody_id",
+                                                        "status",
+                                                        "species",
+                                                        "checked_at",
+                                                        "truncated",
+                                                        "reason"
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "status": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "unknown",
+                                                                "observed"
+                                                            ]
+                                                        },
+                                                        "species": {
+                                                            "type": "array",
+                                                            "items": {}
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "status",
+                                                        "species"
+                                                    ],
+                                                    "additionalProperties": {}
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "waterbody_id": {
+                                                            "type": "string"
+                                                        },
+                                                        "status": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                                "unknown",
+                                                                "observed"
+                                                            ]
+                                                        },
+                                                        "species": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "scientific_name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "evidence": {
+                                                                        "type": "array",
+                                                                        "prefixItems": [
+                                                                            {
+                                                                                "type": "string"
+                                                                            }
+                                                                        ],
+                                                                        "minItems": 1,
+                                                                        "maxItems": 1
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "scientific_name",
+                                                                    "evidence"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "checked_at": {
+                                                            "type": "string"
+                                                        },
+                                                        "truncated": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "reason": {
+                                                            "type": "string",
+                                                            "const": "provider_disabled"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "waterbody_id",
+                                                        "status",
+                                                        "species",
+                                                        "checked_at",
+                                                        "truncated",
+                                                        "reason"
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/weather/forecast": {
             "get": {
                 "operationId": "weather.forecast",

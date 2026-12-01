@@ -16,11 +16,14 @@ class HybridActivityModel {
     final scores = predict(facts);
     final typical = predict(neutral);
     final encoder = _map(json['encoder']);
-    final names = <String>{
-      ..._strings(encoder['numeric']),
-      ..._map(encoder['categories']).keys,
-      ..._map(encoder['collections']).keys,
-    };
+    final names =
+        <String>{
+          ..._strings(encoder['numeric']),
+          ..._map(encoder['categories']).keys,
+          ..._map(encoder['collections']).keys,
+        }..removeWhere(
+          (key) => ['taxon_', 'trait_', 'habitat_', 'bio_'].any(key.startsWith),
+        );
     final known = names.where((key) => facts[key] != null).toList();
     final outside = <String>[];
     for (final entry in _map(json['numeric_ranges']).entries) {
@@ -47,10 +50,13 @@ class HybridActivityModel {
     );
   }
 
-  Map<String, double?> predict(Map<String, Object?> facts) {
+  Map<String, double?> predict(Map<String, Object?> raw) {
+    final bioFeatures = _biology(raw);
+    final facts = _effective(raw);
     final encoder = _map(json['encoder']);
     final x = <double>[];
     var known = 0;
+    var dynamicKnown = 0;
     for (final key in _strings(encoder['numeric'])) {
       final value = facts[key];
       final number = value is bool
@@ -63,7 +69,10 @@ class HybridActivityModel {
         if (number == null) 0 else (number - stats[0]) / stats[1],
         if (number == null) 0 else 1,
       ]);
-      if (number != null) known++;
+      if (number != null) {
+        known++;
+        if (raw.containsKey(key)) dynamicKnown++;
+      }
     }
     for (final entry in _map(encoder['categories']).entries) {
       final vocabulary = _strings(entry.value);
@@ -71,7 +80,10 @@ class HybridActivityModel {
       x.addAll(vocabulary.map((item) => item == value ? 1.0 : 0.0));
       final observed = vocabulary.contains(value);
       x.add(observed ? 1 : 0);
-      if (observed) known++;
+      if (observed) {
+        known++;
+        if (raw.containsKey(entry.key)) dynamicKnown++;
+      }
     }
     for (final entry in _map(encoder['collections']).entries) {
       final value = facts[entry.key];
@@ -83,7 +95,10 @@ class HybridActivityModel {
           ),
         )
         ..add(value is List<Object?> ? 1 : 0);
-      if (value is List<Object?>) known++;
+      if (value is List<Object?>) {
+        known++;
+        if (raw.containsKey(entry.key)) dynamicKnown++;
+      }
     }
     x.addAll(
       _strings(encoder['species'])
@@ -94,23 +109,12 @@ class HybridActivityModel {
     final b = _layer(a, weights['w2'], weights['b2']);
     final eta =
         _dot(b, _numbers(weights['w3'])) + _numbers(weights['b3']).first;
-    final neural = known == 0 ? null : 4 / (1 + math.exp(-eta.clamp(-30, 30)));
-    final bioFeatures = <String, double>{};
-    for (final entry in _map(json['biology_definitions']).entries) {
-      final definition = _map(entry.value);
-      final value = facts[definition['field']];
-      if (value == null) continue;
-      final kind = definition['kind'];
-      if (kind == 'range' && value is num && value.isFinite) {
-        final range = _numbers(definition['preferred_range']);
-        bioFeatures[entry.key] = value >= range[0] && value <= range[1] ? 1 : 0;
-      } else if (kind == 'category') {
-        bioFeatures[entry.key] =
-            (definition['preferred']! as List<Object?>).contains(value) ? 1 : 0;
-      }
-    }
+    final neural = known == 0 || dynamicKnown == 0
+        ? null
+        : 4 / (1 + math.exp(-eta.clamp(-30, 30)));
     double? biology;
-    if (json['biology_coefficients'] != null && bioFeatures.isNotEmpty) {
+    if (json['biology_coefficients'] != null &&
+        _strings(json['biology_names']).any(bioFeatures.containsKey)) {
       final names = _strings(json['biology_names']);
       biology = _dot([
         1,
@@ -135,11 +139,37 @@ class HybridActivityModel {
         1,
         1,
         bioFeatures.length / 10,
-        math.log(1 + trainingRows),
+        math.log(1 + (json['fusion_support'] as int? ?? trainingRows)),
       ], _numbers(json['fusion_coefficients'])).clamp(0, 4);
     }
     return {'biology': biology, 'neural': neural, 'fusion': fusion};
   }
+
+  Map<String, double> _biology(Map<String, Object?> facts) {
+    final bioFeatures = <String, double>{};
+    for (final entry in _map(json['biology_definitions']).entries) {
+      final definition = _map(entry.value);
+      final value = facts[definition['field']];
+      if (value == null) continue;
+      final kind = definition['kind'];
+      if (kind == 'range' && value is num && value.isFinite) {
+        final range = _numbers(definition['preferred_range']);
+        bioFeatures[entry.key] = value >= range[0] && value <= range[1] ? 1 : 0;
+      } else if (kind == 'category') {
+        bioFeatures[entry.key] =
+            (definition['preferred']! as List<Object?>).contains(value) ? 1 : 0;
+      }
+    }
+    return bioFeatures;
+  }
+
+  Map<String, Object?> _effective(Map<String, Object?> facts) => {
+    ...facts,
+    ...?json['fixed_features'] as Map<String, Object?>?,
+    if (json['use_biological_features'] == true)
+      for (final entry in _biology(facts).entries)
+        'bio_${entry.key}': entry.value,
+  };
 }
 
 class HybridAssessment {
@@ -209,6 +239,7 @@ Map<String, Object?> currentActivityFacts(
   DateTime day, {
   double? latitude,
   double? waterTemperatureK,
+  double? meanDepthM,
 }) {
   final calendar = DateTime.utc(day.year, day.month, day.day);
   final n = calendar.difference(DateTime.utc(day.year)).inDays + 1;
@@ -245,6 +276,10 @@ Map<String, Object?> currentActivityFacts(
         : 2 * math.acos(cosH) * 180 / math.pi / 15 * 3600;
   }
   return {
+    'time_sin': math.sin(2 * math.pi * (day.hour * 60 + day.minute) / 1440),
+    'time_cos': math.cos(2 * math.pi * (day.hour * 60 + day.minute) / 1440),
+    if (meanDepthM != null && meanDepthM.isFinite && meanDepthM >= 0)
+      'waterbody_mean_depth_m': meanDepthM,
     'season_sin': math.sin(phase),
     'season_cos': math.cos(phase),
     'moon_illuminated_fraction': (1 + math.cos(angle * math.pi / 180)) / 2,

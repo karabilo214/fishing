@@ -7,6 +7,7 @@ namespace App\Shared\Contracts\Providers;
 /** Kinds of external data providers in the registry (spec §3, §4). */
 enum ProviderKind: string
 {
+    case Biodiversity = 'biodiversity';
     case Weather = 'weather';
     case WeatherAlerts = 'weather_alerts';
     case Hydrology = 'hydrology';

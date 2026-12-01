@@ -9,6 +9,73 @@ import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('shared species model matches Python on real source conditions', () {
+    final bundle = HybridBundle(
+      File('assets/models/hybrid_activity.json').readAsStringSync(),
+    );
+    final fixture = jsonDecode(
+      File('../tools/bite_research/fixtures/shared_mobile_parity.json')
+          .readAsStringSync(),
+    ) as Map<String, Object?>;
+    for (final raw in fixture['cases']! as List<Object?>) {
+      final row = raw! as Map<String, Object?>;
+      final model = bundle.modelFor(row['scientific_name']! as String)!;
+      final actual = model.assess(
+        DateTime.parse(row['date']! as String),
+        row['features']! as Map<String, Object?>,
+      );
+      for (final key in ['biology', 'neural', 'fusion']) {
+        final expected = (row['scores']! as Map<String, Object?>)[key];
+        expect(
+          actual.scores[key],
+          expected == null
+              ? isNull
+              : closeTo((expected as num).toDouble(), 1e-10),
+          reason: '${row['scientific_name']} $key',
+        );
+      }
+      expect(actual.index, closeTo((row['index']! as num).toDouble(), 1e-8));
+      expect(model.assess(DateTime(2026, 6), {}).index, isNull);
+    }
+    for (final name in [
+      'Abramis brama',
+      'Coregonus albula',
+      'Esox lucius',
+      'Gymnocephalus cernua',
+      'Lota lota',
+      'Perca fluviatilis',
+      'Rutilus rutilus',
+      'Sander lucioperca',
+      'Salmo trutta',
+    ]) {
+      expect(
+        bundle
+            .modelFor(name)!
+            .assess(
+              DateTime(2026, 6),
+              currentActivityFacts(
+                DateTime(2026, 6),
+                latitude: 64.2,
+                meanDepthM: 8,
+              ),
+            )
+            .index,
+        inInclusiveRange(10, 85),
+      );
+    }
+    final transferred = bundle.modelFor('Scardinius erythrophthalmus')!;
+    expect(transferred.json['direct_species_support'], 0);
+    expect(
+      transferred
+          .assess(
+            DateTime(2026, 6),
+            currentActivityFacts(DateTime(2026, 6), latitude: 61),
+          )
+          .index,
+      isNotNull,
+    );
+  });
+
   final fixture = jsonDecode(
     File('../tools/bite_research/fixtures/hybrid_mobile_parity.json')
         .readAsStringSync(),

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
+import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
@@ -10,50 +11,84 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-String _species(AppLocalizations l10n, String name) => name == 'Esox lucius'
-    ? l10n.activityPike
-    : name == 'Perca fluviatilis'
-    ? l10n.activityPerch
-    : name;
+String _species(AppLocalizations l10n, String name) => switch (name) {
+  'Esox lucius' => l10n.activityPike,
+  'Perca fluviatilis' => l10n.activityPerch,
+  'Rutilus rutilus' => l10n.activityRoach,
+  'Abramis brama' => l10n.activityBream,
+  'Lota lota' => l10n.activityBurbot,
+  'Sander lucioperca' => l10n.activityZander,
+  'Gymnocephalus cernua' => l10n.activityRuffe,
+  'Coregonus albula' => l10n.activityVendace,
+  'Salmo trutta' => l10n.activityTrout,
+  'Scardinius erythrophthalmus' => l10n.activityRudd,
+  'Cyprinus carpio' => l10n.activityCarp,
+  'Tinca tinca' => l10n.activityTench,
+  _ => name,
+};
+String _displaySpecies(
+  AppLocalizations l10n,
+  HybridBundle bundle,
+  String name,
+) {
+  final translated = _species(l10n, name);
+  return translated == name
+      ? bundle.displayName(name, l10n.localeName)
+      : translated;
+}
+
 String _value(double? value) => value == null ? '—' : value.toStringAsFixed(1);
 
 /// A species-specific preview on home; no undocumented aggregate over species.
 class HomeActivityIndex extends ConsumerWidget {
-  const new({this.latitude, this.color, super.key});
+  const new({required this.waterbodyId, this.latitude, this.color, super.key});
+  final String waterbodyId;
   final double? latitude;
   final Color? color;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bundle = ref.watch(hybridBundleProvider).value;
     final now = ref.watch(activityClockProvider).value ?? DateTime.now();
-    final model = bundle?.models
-        .where((m) => m.species == 'Esox lucius')
-        .firstOrNull;
-    final assessment = model?.assess(
-      now,
-      currentActivityFacts(now, latitude: latitude),
-    );
+    final fish = ref.watch(waterbodyFishProvider(waterbodyId)).value;
+    final nowFacts = currentActivityFacts(now, latitude: latitude);
+    final candidates = [
+      for (final fish in fish?.species ?? <LocalFish>[])
+        if (bundle?.modelFor(fish.scientificName) case final model?)
+          (model, model.assess(now, nowFacts)),
+    ]..sort((a, b) => (b.$2.index ?? -1).compareTo(a.$2.index ?? -1));
+    final best = candidates.firstOrNull;
+    final assessment = best?.$2;
     final l10n = AppLocalizations.of(context);
-    final label = assessment != null && assessment.outside.isNotEmpty
-        ? l10n.activityOutside
-        : l10n.activityExperimental;
+    final label = l10n.activityExperimental;
+    final speciesLabel = best == null
+        ? l10n.activityNoData
+        : _displaySpecies(l10n, bundle!, best.$1.species);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '${l10n.activityPike} · $label',
+          '$speciesLabel · $label',
           style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color),
         ),
-        BiteIndexLabel(index: assessment?.index, color: color),
+        if (assessment?.index == null)
+          Text('—', style: TextStyle(color: color))
+        else
+          BiteIndexLabel(index: assessment!.index, color: color),
       ],
     );
   }
 }
 
 class HybridForecastPanel extends ConsumerStatefulWidget {
-  const new({required this.waterbodyId, this.latitude, super.key});
+  const new({
+    required this.waterbodyId,
+    this.latitude,
+    this.meanDepthM,
+    super.key,
+  });
   final String waterbodyId;
   final double? latitude;
+  final double? meanDepthM;
   @override
   ConsumerState<HybridForecastPanel> createState() =>
       _HybridForecastPanelState();
@@ -62,11 +97,13 @@ class HybridForecastPanel extends ConsumerStatefulWidget {
 class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
   double? _waterK;
   bool _invalidTemperature = false;
+  final _selected = <String>{};
 
   @override
   void didUpdateWidget(covariant HybridForecastPanel oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.waterbodyId != widget.waterbodyId) {
+      _selected.clear();
       _waterK = null;
       _invalidTemperature = false;
     }
@@ -89,6 +126,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
       now,
       latitude: widget.latitude,
       waterTemperatureK: _waterK,
+      meanDepthM: widget.meanDepthM,
     );
     final history = owner == null
         ? const <ActivityCheck>[]
@@ -96,6 +134,15 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                   .watch(activityChecksProvider((owner, widget.waterbodyId)))
                   .value ??
               const <ActivityCheck>[];
+    final local = ref.watch(waterbodyFishProvider(widget.waterbodyId));
+    final species = <String>{
+      ..._selected,
+      for (final fish in local.value?.species ?? <LocalFish>[])
+        fish.scientificName,
+      for (final check in history)
+        if ((check.observedCount ?? 0) > 0) check.species,
+    };
+    final models = [for (final name in species) ?bundle.modelFor(name)];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -122,19 +169,39 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             });
           },
         ),
-        for (final model in bundle.models)
+        if (local.isLoading) const LinearProgressIndicator(),
+        if (species.isEmpty) Text(l10n.activityLocalUnknown),
+        TextButton.icon(
+          icon: const Icon(Icons.search),
+          label: Text(l10n.activitySelectSpecies),
+          onPressed: () async {
+            final selected = await showDialog<String>(
+              context: context,
+              builder: (context) => _SpeciesPicker(bundle: bundle),
+            );
+            if (mounted && selected != null) {
+              setState(() => _selected.add(selected));
+            }
+          },
+        ),
+        for (final model in models)
           Builder(
             builder: (context) {
               final assessment = model.assess(now, facts);
               return ExpansionTile(
                 tilePadding: EdgeInsets.zero,
-                title: Text(_species(l10n, model.species)),
+                title: Text(
+                  '${_displaySpecies(l10n, bundle, model.species)} · '
+                  '${model.species}',
+                ),
                 trailing: BiteIndexLabel(
                   index: assessment.index,
                   compact: true,
                 ),
                 subtitle: Text(
-                  assessment.outside.isNotEmpty
+                  _selected.contains(model.species)
+                      ? l10n.activitySelectedTarget
+                      : assessment.outside.isNotEmpty
                       ? l10n.activityOutside
                       : l10n.activityCoverage(
                           '${_knownCount(l10n, assessment)}',
@@ -176,6 +243,18 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                       bundle.version.substring(0, 8),
                     ),
                   ),
+                  if (_selected.contains(model.species))
+                    Text(l10n.activitySelectedTarget),
+                  if (model.json['direct_species_support'] == 0)
+                    Text(l10n.activityTransferred),
+                  for (final fish in local.value?.species ?? <LocalFish>[])
+                    if (fish.scientificName == model.species)
+                      for (final evidence in fish.evidence)
+                        SelectableText(
+                          '${evidence['attribution'] ?? 'GBIF'} · '
+                          '${evidence['date'] ?? ''}\n'
+                          '${evidence['source_url'] ?? evidence['url'] ?? ''}',
+                        ),
                   const SizedBox(height: 8),
                   _Validation(bundle: bundle, model: model),
                   if (owner != null && assessment.index != null)
@@ -356,7 +435,9 @@ class _Validation extends StatelessWidget {
                     return ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      title: Text(_waterbodyName(r['waterbody'])),
+                      title: Text(
+                        _waterbodyName(r['waterbody'] ?? r['scientific_name']),
+                      ),
                       subtitle: Text(
                         l10n.activityObserved(
                           '${(r['observed_level']! as int) + 1}/5',
@@ -384,8 +465,9 @@ String _factor(AppLocalizations l10n, String key) => switch (key) {
   'secchi_depth' => l10n.activityFactorClarity,
   'bottom_oxygen_saturation' => l10n.activityFactorOxygen,
   'pike_density' || 'gillnet_reference_npue' => l10n.activityFactorStock,
-  'session_midpoint' => l10n.activityFactorTime,
+  'time_sin' || 'time_cos' || 'session_midpoint' => l10n.activityFactorTime,
   'boat' => l10n.activityFactorBoat,
+  'waterbody_mean_depth_m' ||
   'historical_waterbody_mean_depth' => l10n.activityFactorDepth,
   _ => l10n.activityNoData,
 };
@@ -410,4 +492,57 @@ String _waterbodyName(Object? value) {
   }
   final parts = value.split(':');
   return parts.length > 1 ? parts.skip(1).join(' · ') : value;
+}
+
+class _SpeciesPicker extends StatefulWidget {
+  const new({required this.bundle});
+  final HybridBundle bundle;
+  @override
+  State<_SpeciesPicker> createState() => _SpeciesPickerState();
+}
+
+class _SpeciesPickerState extends State<_SpeciesPicker> {
+  String query = '';
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final taxa = widget.bundle.json['taxa']! as Map<String, Object?>;
+    final found = query.trim().length < 2
+        ? <String>[]
+        : taxa.keys
+              .where(
+                (name) => '$name ${_displaySpecies(l10n, widget.bundle, name)}'
+                    .toLowerCase()
+                    .contains(query.toLowerCase().trim()),
+              )
+              .take(40)
+              .toList();
+    return AlertDialog(
+      title: Text(l10n.activitySelectSpecies),
+      content: SizedBox(
+        width: 400,
+        height: 400,
+        child: Column(
+          children: [
+            TextField(
+              autofocus: true,
+              onChanged: (v) => setState(() => query = v),
+            ),
+            Expanded(
+              child: ListView(
+                children: [
+                  for (final name in found)
+                    ListTile(
+                      title: Text(_displaySpecies(l10n, widget.bundle, name)),
+                      subtitle: Text(name),
+                      onTap: () => Navigator.pop(context, name),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

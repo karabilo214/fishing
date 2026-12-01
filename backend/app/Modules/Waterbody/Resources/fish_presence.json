@@ -1,0 +1,132 @@
+{
+  "format": "lake-fish-evidence/v1",
+  "licence": "CC BY 4.0 for FishTactix factual annotations; source documents retain their own rights",
+  "records": [
+    {
+      "waterbody_source": "hydrolakes-v10",
+      "waterbody_record": "12019",
+      "country_code": "FI",
+      "scientific_name": "Perca fluviatilis",
+      "evidence": {
+        "url": "https://www.terrafame.fi/media/naapureille/ymparistotarkkailuraportit/2025/07-terrafame-nuasjarvi-rehja-kalataloudellinen-yhteistarkkailu-2025_liitteineen.pdf",
+        "date": "2025",
+        "scope": "named_waterbody_reported_catch",
+        "reference": "Eurofins Ahma: Nuasjarvi-Rehja monitoring 2025, Table 14; positive total for this reported taxon",
+        "attribution": "Eurofins Ahma Oy / Terrafame, 2025",
+        "licence": "Source-attributed species-presence facts; no report text or images redistributed"
+      }
+    },
+    {
+      "waterbody_source": "hydrolakes-v10",
+      "waterbody_record": "12019",
+      "country_code": "FI",
+      "scientific_name": "Esox lucius",
+      "evidence": {
+        "url": "https://www.terrafame.fi/media/naapureille/ymparistotarkkailuraportit/2025/07-terrafame-nuasjarvi-rehja-kalataloudellinen-yhteistarkkailu-2025_liitteineen.pdf",
+        "date": "2025",
+        "scope": "named_waterbody_reported_catch",
+        "reference": "Eurofins Ahma: Nuasjarvi-Rehja monitoring 2025, Table 14; positive total for this reported taxon",
+        "attribution": "Eurofins Ahma Oy / Terrafame, 2025",
+        "licence": "Source-attributed species-presence facts; no report text or images redistributed"
+      }
+    },
+    {
+      "waterbody_source": "hydrolakes-v10",
+      "waterbody_record": "12019",
+      "country_code": "FI",
+      "scientific_name": "Sander lucioperca",
+      "evidence": {
+        "url": "https://www.terrafame.fi/media/naapureille/ymparistotarkkailuraportit/2025/07-terrafame-nuasjarvi-rehja-kalataloudellinen-yhteistarkkailu-2025_liitteineen.pdf",
+        "date": "2025",
+        "scope": "named_waterbody_reported_catch",
+        "reference": "Eurofins Ahma: Nuasjarvi-Rehja monitoring 2025, Table 14; positive total for this reported taxon",
+        "attribution": "Eurofins Ahma Oy / Terrafame, 2025",
+        "licence": "Source-attributed species-presence facts; no report text or images redistributed"
+      }
+    },
+    {
+      "waterbody_source": "hydrolakes-v10",
+      "waterbody_record": "12019",
+      "country_code": "FI",
+      "scientific_name": "Lota lota",
+      "evidence": {
+        "url": "https://www.terrafame.fi/media/naapureille/ymparistotarkkailuraportit/2025/07-terrafame-nuasjarvi-rehja-kalataloudellinen-yhteistarkkailu-2025_liitteineen.pdf",
+        "date": "2025",
+        "scope": "named_waterbody_reported_catch",
+        "reference": "Eurofins Ahma: Nuasjarvi-Rehja monitoring 2025, Table 14; positive total for this reported taxon",
+        "attribution": "Eurofins Ahma Oy / Terrafame, 2025",
+        "licence": "Source-attributed species-presence facts; no report text or images redistributed"
+      }
+    },
+    {
+      "waterbody_source": "hydrolakes-v10",
+      "waterbody_record": "12019",
+      "country_code": "FI",
+      "scientific_name": "Rutilus rutilus",
+      "evidence": {
+        "url": "https://www.terrafame.fi/media/naapureille/ymparistotarkkailuraportit/2025/07-terrafame-nuasjarvi-rehja-kalataloudellinen-yhteistarkkailu-2025_liitteineen.pdf",
+        "date": "2025",
+        "scope": "named_waterbody_reported_catch",
+        "reference": "Eurofins Ahma: Nuasjarvi-Rehja monitoring 2025, Table 14; positive total for this reported taxon",
+        "attribution": "Eurofins Ahma Oy / Terrafame, 2025",
+        "licence": "Source-attributed species-presence facts; no report text or images redistributed"
+      }
+    },
+    {
+      "waterbody_source": "hydrolakes-v10",
+      "waterbody_record": "12019",
+      "country_code": "FI",
+      "scientific_name": "Abramis brama",
+      "evidence": {
+        "url": "https://www.terrafame.fi/media/naapureille/ymparistotarkkailuraportit/2025/07-terrafame-nuasjarvi-rehja-kalataloudellinen-yhteistarkkailu-2025_liitteineen.pdf",
+        "date": "2025",
+        "scope": "named_waterbody_reported_catch",
+        "reference": "Eurofins Ahma: Nuasjarvi-Rehja monitoring 2025, Table 14; positive total for this reported taxon",
+        "attribution": "Eurofins Ahma Oy / Terrafame, 2025",
+        "licence": "Source-attributed species-presence facts; no report text or images redistributed"
+      }
+    },
+    {
+      "waterbody_source": "hydrolakes-v10",
+      "waterbody_record": "12019",
+      "country_code": "FI",
+      "scientific_name": "Gymnocephalus cernua",
+      "evidence": {
+        "url": "https://www.terrafame.fi/media/naapureille/ymparistotarkkailuraportit/2025/07-terrafame-nuasjarvi-rehja-kalataloudellinen-yhteistarkkailu-2025_liitteineen.pdf",
+        "date": "2025",
+        "scope": "named_waterbody_reported_catch",
+        "reference": "Eurofins Ahma: Nuasjarvi-Rehja monitoring 2025, Table 14; positive total for this reported taxon",
+        "attribution": "Eurofins Ahma Oy / Terrafame, 2025",
+        "licence": "Source-attributed species-presence facts; no report text or images redistributed"
+      }
+    },
+    {
+      "waterbody_source": "hydrolakes-v10",
+      "waterbody_record": "12019",
+      "country_code": "FI",
+      "scientific_name": "Coregonus albula",
+      "evidence": {
+        "url": "https://www.terrafame.fi/media/naapureille/ymparistotarkkailuraportit/2025/07-terrafame-nuasjarvi-rehja-kalataloudellinen-yhteistarkkailu-2025_liitteineen.pdf",
+        "date": "2025",
+        "scope": "named_waterbody_reported_catch",
+        "reference": "Eurofins Ahma: Nuasjarvi-Rehja monitoring 2025, Table 14; positive total for this reported taxon",
+        "attribution": "Eurofins Ahma Oy / Terrafame, 2025",
+        "licence": "Source-attributed species-presence facts; no report text or images redistributed"
+      }
+    },
+    {
+      "waterbody_source": "hydrolakes-v10",
+      "waterbody_record": "12019",
+      "country_code": "FI",
+      "scientific_name": "Salmo trutta",
+      "evidence": {
+        "url": "https://www.terrafame.fi/media/naapureille/ymparistotarkkailuraportit/2025/07-terrafame-nuasjarvi-rehja-kalataloudellinen-yhteistarkkailu-2025_liitteineen.pdf",
+        "date": "2025",
+        "scope": "named_waterbody_reported_catch",
+        "reference": "Eurofins Ahma: Nuasjarvi-Rehja monitoring 2025, Table 14; positive total for this reported taxon",
+        "attribution": "Eurofins Ahma Oy / Terrafame, 2025",
+        "licence": "Source-attributed species-presence facts; no report text or images redistributed"
+      }
+    }
+  ]
+}

@@ -25,6 +25,7 @@ return [
 
     // TTL per data type in seconds (§31). A provider's licence limit, when set, wins.
     'cache_ttl' => [
+        'biodiversity' => 604800,
         'weather' => 1800,
         'forecast' => 7200,
         'astronomy' => 86400,

@@ -24,11 +24,60 @@ class HybridBundle {
   List<HybridActivityModel> get models => (json['models']! as List<Object?>)
       .map((m) => HybridActivityModel(m! as Map<String, Object?>))
       .toList();
-  List<Map<String, Object?>> validation(String cohort) =>
-      (json['validation']! as List<Object?>)
-          .cast<Map<String, Object?>>()
-          .where((v) => v['cohort'] == cohort)
-          .toList();
+  HybridActivityModel? modelFor(String name) {
+    final raw = json['shared_model'];
+    if (raw is! Map<String, Object?>) {
+      return models.where((m) => m.species == name).firstOrNull;
+    }
+    final taxa = json['taxa']! as Map<String, Object?>;
+    final taxon = taxa[name] as Map<String, Object?>?;
+    final context =
+        taxon?['context'] as Map<String, Object?>? ?? {'taxon_name': name};
+    final groups = raw['reference_groups']! as Map<String, Object?>;
+    final key = [
+      'species/$name',
+      'family/${context['taxon_family']}',
+      'order/${context['taxon_order']}',
+      'all',
+    ].firstWhere(groups.containsKey);
+    final profiles = raw['biology_profiles']! as Map<String, Object?>;
+    final support = raw['species_support']! as Map<String, Object?>;
+    return HybridActivityModel({
+      ...raw,
+      'scientific_name': name,
+      'fixed_features': context,
+      'references': groups[key],
+      'biology_definitions': profiles[name] ?? <String, Object?>{},
+      'cohort': 'shared/$name',
+      'direct_species_support': support[name] ?? 0,
+    });
+  }
+
+  String displayName(String name, String language) {
+    final taxa = json['taxa'] as Map<String, Object?>?;
+    final taxon = taxa?[name] as Map<String, Object?>?;
+    final names = taxon?['names'] as Map<String, Object?>?;
+    return names?[language] as String? ?? names?['en'] as String? ?? name;
+  }
+
+  List<Map<String, Object?>> validation(String cohort) {
+    if (cohort.startsWith('shared/')) {
+      final all = json['shared_validation']! as Map<String, Object?>;
+      final bySpecies = all['by_species']! as Map<String, Object?>;
+      final specific = bySpecies[cohort.substring(7)] as Map<String, Object?>?;
+      return [
+        {
+          ...specific ?? all,
+          'scheme': 'future_time',
+          'transferred': specific == null,
+        },
+      ];
+    }
+    return (json['validation']! as List<Object?>)
+        .cast<Map<String, Object?>>()
+        .where((v) => v['cohort'] == cohort)
+        .toList();
+  }
 }
 
 final hybridBundleProvider = FutureProvider<HybridBundle>(
@@ -77,9 +126,13 @@ class ActivityChecksRepository {
                         ? 'K'
                         : field == 'day_length'
                         ? 's'
+                        : field == 'waterbody_mean_depth_m'
+                        ? 'm'
                         : '1',
                     'source': field == 'water_temperature'
                         ? 'user_reported_measurement'
+                        : field == 'waterbody_mean_depth_m'
+                        ? 'waterbody_card_mean_depth'
                         : 'calendar_noaa_solar_meeus_lunar_approximation',
                   },
               },

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
+import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -22,11 +23,26 @@ void main() {
     final db = AppDatabase();
     final waterbody = 'integration-${const Uuid().v4()}';
     final now = DateTime.now();
+    final bundle = await tester.runAsync(
+      () async => HybridBundle(
+        await rootBundle.loadString('assets/models/hybrid_activity.json'),
+      ),
+    );
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
+          hybridBundleProvider.overrideWith((ref) async => bundle!),
           favoritesOwnerProvider.overrideWithValue('guest'),
+          waterbodyFishProvider.overrideWith(
+            (ref, id) => Stream.value(
+              WaterbodyFishFacts(
+                species: const [LocalFish('Esox lucius')],
+                status: 'observed',
+                at: now,
+              ),
+            ),
+          ),
           activityClockProvider.overrideWith((ref) => Stream.value(now)),
         ],
         child: const MaterialApp(
@@ -41,7 +57,17 @@ void main() {
       ProviderScope(
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
+          hybridBundleProvider.overrideWith((ref) async => bundle!),
           favoritesOwnerProvider.overrideWithValue('guest'),
+          waterbodyFishProvider.overrideWith(
+            (ref, id) => Stream.value(
+              WaterbodyFishFacts(
+                species: const [LocalFish('Esox lucius')],
+                status: 'observed',
+                at: now,
+              ),
+            ),
+          ),
           activityClockProvider.overrideWith((ref) => Stream.value(now)),
         ],
         child: MaterialApp(
@@ -58,10 +84,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Pike'));
+    await tester.tap(find.textContaining('Esox lucius'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Other lakes: 50 observations'), findsOneWidget);
-    expect(find.textContaining('1.98'), findsOneWidget);
+    expect(find.textContaining('Future dates:'), findsOneWidget);
     await tester.ensureVisible(find.text('Save forecast before fishing'));
     await tester.tap(find.text('Save forecast before fishing'));
     await tester.pumpAndSettle();

@@ -1,0 +1,60 @@
+import 'package:dio/dio.dart';
+import 'package:drift/native.dart';
+import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../core/network/fake_adapter.dart';
+
+void main() {
+  test(
+    'lake-specific evidence survives offline access without default fish',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final adapter = FakeAdapter();
+      for (final (id, species) in [
+        ('one', 'Rutilus rutilus'),
+        ('two', 'Lota lota'),
+        ('unknown', null),
+      ]) {
+        adapter.on(
+          'GET',
+          '/waterbodies/$id/fish',
+          (_) => json(200, {
+            'data': {
+              'waterbody_id': id,
+              'status': species == null ? 'unknown' : 'observed',
+              'species': [
+                if (species != null)
+                  {'scientific_name': species, 'evidence': <Object?>[]},
+              ],
+            },
+          }),
+        );
+      }
+      final api = ApiClient(
+        Dio(BaseOptions(baseUrl: 'http://test/api/v1'))
+          ..httpClientAdapter = adapter,
+      );
+      final repo = WaterbodyFishRepository(db, api);
+      for (final id in ['one', 'two', 'unknown']) {
+        await repo.refresh(id);
+      }
+      final reopened = WaterbodyFishRepository(db, api);
+      expect(
+        (await reopened.watch('one').first)!.species.single.scientificName,
+        'Rutilus rutilus',
+      );
+      expect(
+        (await reopened.watch('two').first)!.species.single.scientificName,
+        'Lota lota',
+      );
+      expect((await reopened.watch('unknown').first)!.species, isEmpty);
+      expect(await reopened.watch('unseen').first, isNull);
+      await reopened.refresh('one');
+      expect(adapter.requests.length, 3);
+    },
+  );
+}

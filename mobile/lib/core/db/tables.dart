@@ -167,3 +167,12 @@ class ActivityChecks extends Table {
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
+
+/// Public species evidence cached separately for each actual waterbody.
+class WaterbodyFishSnapshots extends Table {
+  TextColumn get waterbodyId => text()();
+  TextColumn get payload => text()();
+  DateTimeColumn get fetchedAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {waterbodyId};
+}
