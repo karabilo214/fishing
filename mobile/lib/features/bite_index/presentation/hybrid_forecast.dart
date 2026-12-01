@@ -13,6 +13,8 @@ import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/bite_index/presentation/activity_gauge.dart';
 import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
+import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
+import 'package:fishtactix/features/fishing_experience/domain/experience_context.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -165,18 +167,40 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
         (widget.longitude == null
             ? ref.watch(activityWeatherProvider(widget.waterbodyId)).value
             : null);
-    final facts = currentActivityFacts(
-      now,
-      latitude: widget.latitude,
-      longitude: widget.longitude ?? widget.astronomyLongitude,
-      waterTemperatureK: widget.waterTemperatureK ?? estimatedWaterTemperature,
-      meanDepthM: widget.meanDepthM,
-      environment: {
-        ...activityWeatherFacts(weather, now),
-        if (widget.waterTemperatureK == null)
-          'water_temperature_layer': temperature?.json['layer'],
-      },
-    );
+    final engine = bundle.experience;
+    final historyFacts = owner == null || engine == null || weather == null
+        ? const <String, Object?>{}
+        : ref
+                  .watch(
+                    experienceHistoryProvider((
+                      id: widget.waterbodyId,
+                      latitude: widget.latitude,
+                      longitude: widget.longitude ?? widget.astronomyLongitude,
+                      forecast: weather,
+                      now: now,
+                      policy:
+                          engine.json['engineering_thresholds']!
+                              as Map<String, Object?>,
+                    )),
+                  )
+                  .value ??
+              const <String, Object?>{};
+    final facts =
+        currentActivityFacts(
+            now,
+            latitude: widget.latitude,
+            longitude: widget.longitude ?? widget.astronomyLongitude,
+            waterTemperatureK:
+                widget.waterTemperatureK ?? estimatedWaterTemperature,
+            meanDepthM: widget.meanDepthM,
+            environment: {
+              ...activityWeatherFacts(weather, now),
+              if (widget.waterTemperatureK == null)
+                'water_temperature_layer': temperature?.json['layer'],
+            },
+          )
+          ..addAll(experienceContext(now, widget.latitude))
+          ..addAll(historyFacts);
     final history = owner == null
         ? const <ActivityCheck>[]
         : ref
@@ -306,6 +330,11 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             child: Column(
               children: [
                 ActivityGauge(index: best?.$2.index),
+                if (bundle.experience != null)
+                  Text(
+                    l10n.experienceExperimental,
+                    style: theme.textTheme.labelSmall,
+                  ),
                 if (best != null &&
                     best.$2.extrapolationFactor < 1 &&
                     best.$2.thermalScope == 'surface_only')

@@ -1,0 +1,4338 @@
+{
+  "now": "2026-07-10T12:00:00+00:00",
+  "policy": {
+    "schema": "experience-engineering-policy/v1",
+    "expert_confidence": 0.5,
+    "reference_interpretation_confidence": 0.5,
+    "family_transfer_membership": 0.5,
+    "maximum_absolute_adjustment": 30,
+    "hot_air_k": 303.15,
+    "preceding_hot_days": 3,
+    "warm_water_min_k": 291.15,
+    "prolonged_rain_hours": 24,
+    "warming_duration_days": 3,
+    "light_rain_upper_m_per_hour": 0.0005,
+    "moderate_rain_upper_m_per_hour": 0.004,
+    "stable_water_change_k_per_day": 1,
+    "rapid_cooling_k_per_day": 3,
+    "scientifically_calibrated": false
+  },
+  "cases": [
+    {
+      "name": "complete",
+      "rows": [
+        {
+          "end": "2026-07-10T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        }
+      ],
+      "expected": {
+        "facts": {
+          "rain_intensity": "moderate",
+          "rain_duration_hours": 24,
+          "preceding_hot_days": 3,
+          "water_temperature_trend": "stable"
+        },
+        "history_target": "2026-07-10T12:00:00+00:00",
+        "conflicting_hours": 0,
+        "rain_duration_is_lower_bound": false,
+        "missing": [],
+        "threshold_policy": "experience-event-engineering/v1",
+        "thresholds_scientifically_established": false
+      }
+    },
+    {
+      "name": "missing_history",
+      "rows": [
+        {
+          "end": "2026-07-10T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        }
+      ],
+      "expected": {
+        "facts": {
+          "rain_intensity": "moderate",
+          "rain_duration_hours": 20
+        },
+        "history_target": "2026-07-10T12:00:00+00:00",
+        "conflicting_hours": 0,
+        "rain_duration_is_lower_bound": true,
+        "missing": [
+          "preceding_hot_days",
+          "water_temperature_trend"
+        ],
+        "threshold_policy": "experience-event-engineering/v1",
+        "thresholds_scientifically_established": false
+      }
+    },
+    {
+      "name": "conflicting",
+      "rows": [
+        {
+          "end": "2026-07-10T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        }
+      ],
+      "expected": {
+        "facts": {
+          "rain_intensity": "moderate",
+          "rain_duration_hours": 1
+        },
+        "history_target": "2026-07-10T12:00:00+00:00",
+        "conflicting_hours": 1,
+        "rain_duration_is_lower_bound": true,
+        "missing": [
+          "preceding_hot_days",
+          "water_temperature_trend"
+        ],
+        "threshold_policy": "experience-event-engineering/v1",
+        "thresholds_scientifically_established": false
+      }
+    },
+    {
+      "name": "future",
+      "rows": [
+        {
+          "end": "2026-07-10T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.1
+        }
+      ],
+      "expected": {
+        "facts": {
+          "rain_intensity": "moderate",
+          "rain_duration_hours": 24,
+          "preceding_hot_days": 3,
+          "water_temperature_trend": "stable"
+        },
+        "history_target": "2026-07-10T12:00:00+00:00",
+        "conflicting_hours": 0,
+        "rain_duration_is_lower_bound": false,
+        "missing": [],
+        "threshold_policy": "experience-event-engineering/v1",
+        "thresholds_scientifically_established": false
+      }
+    },
+    {
+      "name": "unknown_rain_start",
+      "rows": [
+        {
+          "end": "2026-07-10T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-10T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0.001,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": null,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-09T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-08T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T08:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T07:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T06:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T05:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T04:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T03:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T02:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T01:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-07T00:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T23:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T22:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T21:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T20:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T19:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T18:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T17:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T16:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T15:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T14:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T13:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T12:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T11:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T10:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        },
+        {
+          "end": "2026-07-06T09:00:00+00:00",
+          "duration_seconds": 3600,
+          "source_ids": [
+            "weather-model"
+          ],
+          "precipitation_m": 0,
+          "air_temperature_k": 304.15,
+          "water_temperature_k": 295.15
+        }
+      ],
+      "expected": {
+        "facts": {
+          "rain_intensity": "moderate",
+          "rain_duration_hours": 24,
+          "water_temperature_trend": "stable"
+        },
+        "history_target": "2026-07-10T12:00:00+00:00",
+        "conflicting_hours": 0,
+        "rain_duration_is_lower_bound": true,
+        "missing": [
+          "preceding_hot_days"
+        ],
+        "threshold_policy": "experience-event-engineering/v1",
+        "thresholds_scientifically_established": false
+      }
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import 'package:fishtactix/core/theme/app_colors.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/home/data/suggestions_repository.dart';
@@ -123,6 +124,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
+              if (ref.watch(hybridBundleProvider).value?.experience != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    l10n.experienceExperimental,
+                    style: Theme.of(context).textTheme.labelSmall,
+                  ),
+                ),
               const SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

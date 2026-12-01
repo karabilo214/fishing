@@ -1,0 +1,18 @@
+{
+  "schema": "experience-engineering-policy/v1",
+  "expert_confidence": 0.5,
+  "reference_interpretation_confidence": 0.5,
+  "family_transfer_membership": 0.5,
+  "maximum_absolute_adjustment": 30,
+  "hot_air_k": 303.15,
+  "preceding_hot_days": 3,
+  "warm_water_min_k": 291.15,
+  "prolonged_rain_hours": 24,
+  "warming_duration_days": 3,
+  "light_rain_upper_m_per_hour": 0.0005,
+  "moderate_rain_upper_m_per_hour": 0.004,
+  "stable_water_change_k_per_day": 1,
+  "rapid_cooling_k_per_day": 3,
+  "scientifically_calibrated": false,
+  "modelled_history_membership": 0.5
+}

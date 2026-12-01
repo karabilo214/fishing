@@ -4,14 +4,23 @@ import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
+import 'package:fishtactix/features/fishing_experience/domain/fishing_experience_engine.dart';
+import 'package:fishtactix/features/fishing_experience/domain/fishing_experience_model.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:uuid/uuid.dart';
 
 class HybridBundle {
-  new(String content, {this.localizedNames = const {}})
-    : version = sha256.convert(utf8.encode(content)).toString(),
+  new(String content, {this.localizedNames = const {}, this.experience})
+    : version = sha256
+          .convert(
+            utf8.encode(
+              experience == null ? content : '$content\n${experience.version}',
+            ),
+          )
+          .toString(),
+      baseVersion = sha256.convert(utf8.encode(content)).toString(),
       json = jsonDecode(content) as Map<String, Object?> {
     if (json['format'] != 'experimental-hybrid-mobile/v1' ||
         json['experimental'] != true) {
@@ -20,11 +29,24 @@ class HybridBundle {
   }
 
   final String version;
+  final String baseVersion;
   final Map<String, Object?> json;
+  final FishingExperienceEngine? experience;
   final Map<String, Object?> localizedNames;
   List<HybridActivityModel> get models => (json['models']! as List<Object?>)
-      .map((m) => HybridActivityModel(m! as Map<String, Object?>))
+      .map((m) => _model(m! as Map<String, Object?>))
       .toList();
+  HybridActivityModel _model(Map<String, Object?> data, {String? family}) {
+    final engine = experience;
+    return engine == null
+        ? HybridActivityModel(data)
+        : FishingExperienceModel(
+            {...data, '_base_model_version': baseVersion},
+            engine,
+            family,
+          );
+  }
+
   HybridActivityModel? modelFor(String name, {String? family}) {
     final raw = json['shared_model'];
     if (raw is! Map<String, Object?>) {
@@ -44,7 +66,7 @@ class HybridBundle {
     ].firstWhere(groups.containsKey);
     final profiles = raw['biology_profiles']! as Map<String, Object?>;
     final support = raw['species_support']! as Map<String, Object?>;
-    return HybridActivityModel({
+    return _model({
       ...raw,
       'scientific_name': name,
       'fixed_features': context,
@@ -52,7 +74,7 @@ class HybridBundle {
       'biology_definitions': profiles[name] ?? <String, Object?>{},
       'cohort': 'shared/$name',
       'direct_species_support': support[name] ?? 0,
-    });
+    }, family: context['taxon_family'] as String?);
   }
 
   String displayName(String name, String language) {
@@ -98,11 +120,13 @@ final hybridBundleProvider = FutureProvider<HybridBundle>((ref) async {
   final files = await Future.wait([
     rootBundle.loadString('assets/models/hybrid_activity.json'),
     rootBundle.loadString('assets/models/fish_names.json'),
+    rootBundle.loadString('assets/models/fishing_experience.json'),
   ]);
   final labels = jsonDecode(files[1]) as Map<String, Object?>;
   return HybridBundle(
     files[0],
     localizedNames: labels['names']! as Map<String, Object?>,
+    experience: FishingExperienceEngine(files[2]),
   );
 });
 
@@ -155,6 +179,8 @@ class ActivityChecksRepository {
             }),
             prediction: jsonEncode({
               'index': prediction.index,
+              if (prediction is ExperienceAssessment)
+                'fishing_experience': prediction.experience,
               'scores': prediction.scores,
               'branches': prediction.branchIndices,
               'known': prediction.known,
@@ -240,6 +266,8 @@ activityChecksProvider = StreamProvider.autoDispose
 Map<String, Object?> _conditionProvenance(String field) => {
   'unit': switch (field) {
     'water_temperature' => 'K',
+    'rain_duration_hours' => 'h',
+    'preceding_hot_days' || 'warming_duration_days' => 'day',
     'day_length' => 's',
     'waterbody_mean_depth_m' ||
     'fishing_depth_m' ||
@@ -254,6 +282,14 @@ Map<String, Object?> _conditionProvenance(String field) => {
   },
   'source': switch (field) {
     'water_temperature' => 'user_reported_measurement',
+    'rain_duration_hours' ||
+    'preceding_hot_days' ||
+    'water_temperature_trend' ||
+    'water_temperature_change_24h' ||
+    'rain_intensity' ||
+    '_experience_history_kind' ||
+    '_experience_history_audit' => 'fishing_experience_saved_forecast_history',
+    'local_season' => 'extratropical_calendar_season',
     'waterbody_mean_depth_m' => 'waterbody_card_mean_depth',
     'time_sin' ||
     'time_cos' ||

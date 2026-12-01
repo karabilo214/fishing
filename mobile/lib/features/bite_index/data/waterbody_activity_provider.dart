@@ -2,6 +2,8 @@ import 'package:fishtactix/features/bite_index/data/activity_weather_repository.
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
+import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
+import 'package:fishtactix/features/fishing_experience/domain/experience_context.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -35,20 +37,39 @@ waterbodyActivityProvider = Provider.autoDispose
       final temperature = ref
           .watch(surfaceTemperatureProvider(location.id))
           .value;
-      final facts = currentActivityFacts(
-        now,
-        latitude: location.latitude,
-        longitude: location.longitude,
-        meanDepthM: location.meanDepthM,
-        waterTemperatureK: temperature?.valueAt(now),
-        environment: {
-          ...activityWeatherFacts(
-            ref.watch(activityWeatherProvider(location.id)).value,
-            now,
-          ),
-          'water_temperature_layer': temperature?.json['layer'],
-        },
-      );
+      final weather = ref.watch(activityWeatherProvider(location.id)).value;
+      final engine = bundle.experience;
+      final historyFacts = engine == null || weather == null
+          ? const <String, Object?>{}
+          : ref
+                    .watch(
+                      experienceHistoryProvider((
+                        id: location.id,
+                        latitude: location.latitude,
+                        longitude: location.longitude,
+                        forecast: weather,
+                        now: now,
+                        policy:
+                            engine.json['engineering_thresholds']!
+                                as Map<String, Object?>,
+                      )),
+                    )
+                    .value ??
+                const <String, Object?>{};
+      final facts =
+          currentActivityFacts(
+              now,
+              latitude: location.latitude,
+              longitude: location.longitude,
+              meanDepthM: location.meanDepthM,
+              waterTemperatureK: temperature?.valueAt(now),
+              environment: {
+                ...activityWeatherFacts(weather, now),
+                'water_temperature_layer': temperature?.json['layer'],
+              },
+            )
+            ..addAll(experienceContext(now, location.latitude))
+            ..addAll(historyFacts);
       final regional = fish.species.isEmpty;
       WaterbodyActivity? best;
       for (final species in regional ? fish.basinSpecies : fish.species) {

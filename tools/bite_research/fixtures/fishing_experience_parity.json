@@ -1,0 +1,422 @@
+{
+  "schema": "fishing-experience-parity/v1",
+  "cases": [
+    {
+      "name": "rain_match",
+      "package": {
+        "schema": "fishing-experience-rules/v1",
+        "experimental": true,
+        "version": "test",
+        "policy": {
+          "maximum_absolute_adjustment": 30,
+          "family_transfer_membership": 0.5
+        },
+        "taxonomy": {},
+        "rules": [
+          {
+            "id": "rule",
+            "families": [
+              "Tincidae"
+            ],
+            "species": [],
+            "mechanism_group": "rain_recovery",
+            "initial_weight": 10,
+            "confidence": 0.5,
+            "conditions": [
+              {
+                "field": "rain_duration_hours",
+                "op": "gte",
+                "value": 24
+              }
+            ],
+            "source_ids": [
+              "owner"
+            ],
+            "status": "experimental_expert_rule"
+          }
+        ]
+      },
+      "facts": {
+        "rain_duration_hours": 24
+      },
+      "family": "Tincidae",
+      "species": "Tinca tinca",
+      "occupied_groups": [],
+      "expected": {
+        "schema": "fishing-experience-assessment/v1",
+        "version": "test",
+        "experimental": true,
+        "delta": 5.0,
+        "applied": [
+          {
+            "id": "rule",
+            "mechanism_group": "rain_recovery",
+            "weight": 10,
+            "confidence": 0.5,
+            "membership": 1.0,
+            "delta": 5.0,
+            "source_ids": [
+              "owner"
+            ],
+            "family_transferred": false,
+            "modelled_history": false
+          }
+        ],
+        "skipped": [],
+        "missing": []
+      },
+      "base_index": 50,
+      "expected_index": 55.0
+    },
+    {
+      "name": "unknown",
+      "package": {
+        "schema": "fishing-experience-rules/v1",
+        "experimental": true,
+        "version": "test",
+        "policy": {
+          "maximum_absolute_adjustment": 30,
+          "family_transfer_membership": 0.5
+        },
+        "taxonomy": {},
+        "rules": [
+          {
+            "id": "rule",
+            "families": [
+              "Tincidae"
+            ],
+            "species": [],
+            "mechanism_group": "rain_recovery",
+            "initial_weight": 10,
+            "confidence": 0.5,
+            "conditions": [
+              {
+                "field": "rain_duration_hours",
+                "op": "gte",
+                "value": 24
+              }
+            ],
+            "source_ids": [
+              "owner"
+            ],
+            "status": "experimental_expert_rule"
+          }
+        ]
+      },
+      "facts": {},
+      "family": "Tincidae",
+      "species": "Tinca tinca",
+      "occupied_groups": [],
+      "expected": {
+        "schema": "fishing-experience-assessment/v1",
+        "version": "test",
+        "experimental": true,
+        "delta": 0,
+        "applied": [],
+        "skipped": [
+          {
+            "id": "rule",
+            "reason": "missing_conditions",
+            "fields": [
+              "rain_duration_hours"
+            ]
+          }
+        ],
+        "missing": [
+          "rain_duration_hours"
+        ]
+      },
+      "base_index": 50,
+      "expected_index": 50
+    },
+    {
+      "name": "correlated",
+      "package": {
+        "schema": "fishing-experience-rules/v1",
+        "experimental": true,
+        "version": "test",
+        "policy": {
+          "maximum_absolute_adjustment": 30,
+          "family_transfer_membership": 0.5
+        },
+        "taxonomy": {},
+        "rules": [
+          {
+            "id": "a",
+            "families": [
+              "Tincidae"
+            ],
+            "species": [],
+            "mechanism_group": "rain_recovery",
+            "initial_weight": 10,
+            "confidence": 0.5,
+            "conditions": [
+              {
+                "field": "rain_duration_hours",
+                "op": "gte",
+                "value": 24
+              }
+            ],
+            "source_ids": [
+              "owner"
+            ],
+            "status": "experimental_expert_rule"
+          },
+          {
+            "id": "b",
+            "families": [
+              "Tincidae"
+            ],
+            "species": [],
+            "mechanism_group": "rain_recovery",
+            "initial_weight": 5,
+            "confidence": 0.5,
+            "conditions": [
+              {
+                "field": "rain_duration_hours",
+                "op": "gte",
+                "value": 24
+              }
+            ],
+            "source_ids": [
+              "owner"
+            ],
+            "status": "experimental_expert_rule"
+          }
+        ]
+      },
+      "facts": {
+        "rain_duration_hours": 25
+      },
+      "family": "Tincidae",
+      "species": "Tinca tinca",
+      "occupied_groups": [],
+      "expected": {
+        "schema": "fishing-experience-assessment/v1",
+        "version": "test",
+        "experimental": true,
+        "delta": 5.0,
+        "applied": [
+          {
+            "id": "a",
+            "mechanism_group": "rain_recovery",
+            "weight": 10,
+            "confidence": 0.5,
+            "membership": 1.0,
+            "delta": 5.0,
+            "source_ids": [
+              "owner"
+            ],
+            "family_transferred": false,
+            "modelled_history": false
+          }
+        ],
+        "skipped": [
+          {
+            "id": "b",
+            "reason": "correlated_rule"
+          }
+        ],
+        "missing": []
+      },
+      "base_index": 50,
+      "expected_index": 55.0
+    },
+    {
+      "name": "conflicting",
+      "package": {
+        "schema": "fishing-experience-rules/v1",
+        "experimental": true,
+        "version": "test",
+        "policy": {
+          "maximum_absolute_adjustment": 30,
+          "family_transfer_membership": 0.5
+        },
+        "taxonomy": {},
+        "rules": [
+          {
+            "id": "a",
+            "families": [
+              "Tincidae"
+            ],
+            "species": [],
+            "mechanism_group": "rain_recovery",
+            "initial_weight": 10,
+            "confidence": 0.5,
+            "conditions": [
+              {
+                "field": "rain_duration_hours",
+                "op": "gte",
+                "value": 24
+              }
+            ],
+            "source_ids": [
+              "owner"
+            ],
+            "status": "experimental_expert_rule"
+          },
+          {
+            "id": "b",
+            "families": [
+              "Tincidae"
+            ],
+            "species": [],
+            "mechanism_group": "rain_recovery",
+            "initial_weight": -5,
+            "confidence": 0.5,
+            "conditions": [
+              {
+                "field": "rain_duration_hours",
+                "op": "gte",
+                "value": 24
+              }
+            ],
+            "source_ids": [
+              "owner"
+            ],
+            "status": "experimental_expert_rule"
+          }
+        ]
+      },
+      "facts": {
+        "rain_duration_hours": 25
+      },
+      "family": "Tincidae",
+      "species": "Tinca tinca",
+      "occupied_groups": [],
+      "expected": {
+        "schema": "fishing-experience-assessment/v1",
+        "version": "test",
+        "experimental": true,
+        "delta": 0,
+        "applied": [],
+        "skipped": [
+          {
+            "id": "a",
+            "reason": "conflicting_directions"
+          },
+          {
+            "id": "b",
+            "reason": "conflicting_directions"
+          }
+        ],
+        "missing": []
+      },
+      "base_index": 50,
+      "expected_index": 50
+    },
+    {
+      "name": "occupied",
+      "package": {
+        "schema": "fishing-experience-rules/v1",
+        "experimental": true,
+        "version": "test",
+        "policy": {
+          "maximum_absolute_adjustment": 30,
+          "family_transfer_membership": 0.5
+        },
+        "taxonomy": {},
+        "rules": [
+          {
+            "id": "rule",
+            "families": [
+              "Tincidae"
+            ],
+            "species": [],
+            "mechanism_group": "rain_recovery",
+            "initial_weight": 10,
+            "confidence": 0.5,
+            "conditions": [
+              {
+                "field": "rain_duration_hours",
+                "op": "gte",
+                "value": 24
+              }
+            ],
+            "source_ids": [
+              "owner"
+            ],
+            "status": "experimental_expert_rule"
+          }
+        ]
+      },
+      "facts": {
+        "rain_duration_hours": 25
+      },
+      "family": "Tincidae",
+      "species": "Tinca tinca",
+      "occupied_groups": [
+        "rain_recovery"
+      ],
+      "expected": {
+        "schema": "fishing-experience-assessment/v1",
+        "version": "test",
+        "experimental": true,
+        "delta": 0,
+        "applied": [],
+        "skipped": [
+          {
+            "id": "rule",
+            "reason": "factor_already_used"
+          }
+        ],
+        "missing": []
+      },
+      "base_index": 50,
+      "expected_index": 50
+    },
+    {
+      "name": "wrong_family",
+      "package": {
+        "schema": "fishing-experience-rules/v1",
+        "experimental": true,
+        "version": "test",
+        "policy": {
+          "maximum_absolute_adjustment": 30,
+          "family_transfer_membership": 0.5
+        },
+        "taxonomy": {},
+        "rules": [
+          {
+            "id": "rule",
+            "families": [
+              "Tincidae"
+            ],
+            "species": [],
+            "mechanism_group": "rain_recovery",
+            "initial_weight": 10,
+            "confidence": 0.5,
+            "conditions": [
+              {
+                "field": "rain_duration_hours",
+                "op": "gte",
+                "value": 24
+              }
+            ],
+            "source_ids": [
+              "owner"
+            ],
+            "status": "experimental_expert_rule"
+          }
+        ]
+      },
+      "facts": {
+        "rain_duration_hours": 25
+      },
+      "family": "Esocidae",
+      "species": "Esox lucius",
+      "occupied_groups": [],
+      "expected": {
+        "schema": "fishing-experience-assessment/v1",
+        "version": "test",
+        "experimental": true,
+        "delta": 0,
+        "applied": [],
+        "skipped": [],
+        "missing": []
+      },
+      "base_index": 50,
+      "expected_index": 50
+    }
+  ]
+}
