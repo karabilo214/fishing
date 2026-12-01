@@ -254,7 +254,7 @@ it('rejects unavailable schema versions, reversed directions and URI-like versio
     }
     Http::assertNothingSent();
 })->with([
-    ['ai-input/v2', 'ai-output/v2'], ['ai-output/v1', 'ai-input/v1'],
+    ['ai-input/v2', 'ai-output/v3'], ['ai-output/v1', 'ai-input/v1'],
     ['https://example.test/schema', 'file:///etc/passwd'], ['../ai-input/v1', 'ai-output/v1'],
 ]);
 

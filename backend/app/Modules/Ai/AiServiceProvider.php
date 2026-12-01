@@ -6,19 +6,39 @@ namespace App\Modules\Ai;
 
 use App\Modules\Ai\Application\JsonContracts;
 use App\Modules\Ai\Application\TaskRegistry;
+use App\Modules\Ai\Application\Validation\AnswerValidator;
+use App\Modules\Ai\Application\Validation\ObjectAccess;
+use App\Modules\Ai\Application\Validation\UnknownRegulations;
 use App\Modules\Ai\Infrastructure\Console\ExportContractCommand;
 use App\Modules\Ai\Infrastructure\Console\ImportRegistryCommand;
 use App\Modules\Ai\Infrastructure\Console\ListRegistryCommand;
 use App\Modules\Ai\Infrastructure\JsonSchema\ContractSchemas;
+use App\Shared\Contracts\Ai\AiAnswerValidation;
 use App\Shared\Contracts\Ai\AiJsonContracts;
+use App\Shared\Contracts\Ai\AiObjectVerifier;
+use App\Shared\Contracts\Ai\AiRegulationVerifier;
 use App\Shared\Contracts\Ai\AiTaskRegistry;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
+use Illuminate\Contracts\Foundation\Application;
+use LogicException;
 
 final class AiServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(ObjectAccess::class, static function (Application $app): ObjectAccess {
+            $verifiers = [];
+            foreach ($app->tagged(AiObjectVerifier::TAG) as $verifier) {
+                if (! $verifier instanceof AiObjectVerifier) {
+                    throw new LogicException('Invalid AI object verifier.');
+                }
+                $verifiers[] = $verifier;
+            }
+            return new ObjectAccess($verifiers);
+        });
         $this->app->singleton(AiTaskRegistry::class, TaskRegistry::class);
+        $this->app->singleton(AiRegulationVerifier::class, UnknownRegulations::class);
+        $this->app->singleton(AiAnswerValidation::class, AnswerValidator::class);
         $this->app->singleton(ContractSchemas::class, fn(): ContractSchemas => new ContractSchemas($this->modulePath('Resources/schemas')));
         $this->app->singleton(AiJsonContracts::class, JsonContracts::class);
     }

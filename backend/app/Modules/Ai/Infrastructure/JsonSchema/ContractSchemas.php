@@ -15,6 +15,7 @@ final readonly class ContractSchemas
     private const array SCHEMAS = [
         'ai-input/v1' => ['input', 'ai-input.v1.json', 'f22d2079bedc228b2e931fe073c2b4b2513804a2839e4ff9dab952e56b371b62'],
         'ai-output/v1' => ['output', 'ai-output.v1.json', 'b4d666c304b8ce07862453447d1f2310f095cf58e5ca1a46d4091b7b1c573cce'],
+        'ai-output/v2' => ['output', 'ai-output.v2.json', '5b4a6f60762f8df6bb3dad484d479210764db4b5d5f0097bc0f52074f8ff2316'],
     ];
 
     public function __construct(private string $directory) {}

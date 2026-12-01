@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Waterbody;
 
+use App\Modules\Waterbody\Application\Ai\WaterbodyObjectVerifier;
 use App\Modules\Waterbody\Application\Facts\WaterbodyRecommendationFacts;
 use App\Modules\Waterbody\Application\Sync\FavoriteWaterbodySyncEntity;
 use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
@@ -19,6 +20,7 @@ use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodyImagesCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodyNamesCommand;
 use App\Modules\Waterbody\Infrastructure\Console\MatchWaterbodyPointsCommand;
 use App\Modules\Waterbody\Infrastructure\Google\GoogleRoutes;
+use App\Shared\Contracts\Ai\AiObjectVerifier;
 use App\Shared\Contracts\DataAdmin\DataInventory;
 use App\Shared\Contracts\Providers\ProviderCache;
 use App\Shared\Contracts\Providers\ProviderCalls;
@@ -36,6 +38,7 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([WaterbodyObjectVerifier::class], AiObjectVerifier::TAG);
         $this->app->singleton(RecommendationWaterbodies::class, WaterbodyRecommendationFacts::class);
         $this->app->tag([WaterbodyInventory::class], DataInventory::TAG);
         $this->app->singleton(WaterbodyImagesImporter::class, static fn(Application $app): WaterbodyImagesImporter => new WaterbodyImagesImporter(
