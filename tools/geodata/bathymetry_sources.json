@@ -136,7 +136,7 @@
       "archive_bytes": 16727583261,
       "archive_md5": "d848696696b5187541a7b572a9871cbe",
       "content": "Modelled maximum-depth bathymetry rasters (30 m) for 1.4 million HydroLAKES lakes",
-      "status": "prepared_eurasia_import_running",
+      "status": "imported_locally_model_only",
       "licence_source": "https://api.figshare.com/v2/articles/13404635",
       "prepared_snapshot": {
         "dataset": {
@@ -162,7 +162,21 @@
         "bytes": 3018663454,
         "sha256": "5c8c12fe51654e5533cde27eabf9d9f4483af98d4a7fe6547c45784215e7ce09"
       },
-      "product_imported": false
+      "product_imported": true,
+      "local_import": {
+        "waterbodies": 350125,
+        "raster_tiles": 383330,
+        "storage_bytes": 2016575488,
+        "missing_waterbodies": 0
+      },
+      "world_expansion": {
+        "status": "prepared_local_append_and_staging_transfer_running",
+        "world_waterbodies": 1427688,
+        "additional_rasters": 1077563,
+        "missing_source_ids": [],
+        "sha256": "27edd371acedde8320ebfc3224cfdff859ed978029c10033a75c2e688de34de7",
+        "bytes": 5719392275
+      }
     },
     {
       "id": "hydrolakes-depth-avg",

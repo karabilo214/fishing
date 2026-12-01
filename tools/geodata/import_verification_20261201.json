@@ -1,0 +1,70 @@
+{
+  "format": "fishtactix.bathymetry-import-verification/v1",
+  "checked_at": "2026-12-01",
+  "code_commit": "63ce8f92a765d7d4255fe61d5488714cbfab8ac6",
+  "local": {
+    "waterbodies": 350125,
+    "model_waterbodies": 350125,
+    "model_tiles": 383330,
+    "model_storage_bytes": 2016575488,
+    "waterbodies_missing_model": 0,
+    "model_tiles_in_measured_mode": 0,
+    "measured_zone_waterbodies": 1110,
+    "nve_surveys": 686,
+    "nve_observations": 56398,
+    "nve_linked_observations": 49090,
+    "nve_linked_waterbodies": 381,
+    "nve_published_observations": 49569,
+    "nve_published_linked_observations": 42408,
+    "nve_published_waterbodies": 355,
+    "nve_quarantined_observations": 6829,
+    "nve_unlinked_observations": 7308
+  },
+  "staging": null,
+  "smoke_checks": {
+    "local_model_api_matches_stored_cell": true,
+    "local_observations_api_serves_real_contour": true,
+    "model_api_denies_precise_cast": true
+  },
+  "checks": {
+    "backend_tests": 476,
+    "geodata_tests": 44,
+    "backend_ci": "https://github.com/karabilo214/fishing/actions/runs/46617084805",
+    "research_ci": "https://github.com/karabilo214/fishing/actions/runs/46617084790",
+    "backend_local_tests": 481,
+    "batched_backend_ci": "https://github.com/karabilo214/fishing/actions/runs/46624930990",
+    "world_backend_tests": 486,
+    "world_geodata_tests": 50
+  },
+  "limitations": [
+    "Model coverage is not measured bathymetric coverage.",
+    "NVE published observations do not certify complete surveyed area or vertical datum.",
+    "Mobile rendering and casting recommendations are not implemented by these imports."
+  ],
+  "importer_code_commit": "f2346cbca51e6285b34b793f67d323f44e421638",
+  "staging_import": {
+    "approved": true,
+    "status": "eurasia_completed",
+    "job_name": "fishtactix-staging-model-bathymetry-batched-20261201",
+    "exit_file": "/opt/fishtactix/staging/import/bathymetry-20261201/globathy-import.exit",
+    "prior_model_attempt_exit": 137,
+    "prior_model_attempt_cancelled_for_batching": true,
+    "exit_code": 0
+  },
+  "staging_nve_verification": {
+    "exit_code": 0,
+    "observations": 56398,
+    "linked_observations": 49090,
+    "published_waterbodies": 355,
+    "quarantined_observations": 6829,
+    "api_ok": true
+  },
+  "world_expansion": {
+    "status": "local_append_and_staging_transfer_running",
+    "outlines": 1427688,
+    "additional_models": 1077563,
+    "missing_source_ids": 0,
+    "outlines_sha256": "945cd223c38c622af0f56068c723bb5073ba83865a04ddcbd237bab01a8b139c",
+    "rasters_sha256": "27edd371acedde8320ebfc3224cfdff859ed978029c10033a75c2e688de34de7"
+  }
+}

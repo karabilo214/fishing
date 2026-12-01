@@ -10,7 +10,7 @@ use InvalidArgumentException;
 
 final class ImportRasterBathymetryCommand extends Command
 {
-    protected $signature = 'bathymetry:import-rasters {path : Original model rasters NDJSON(.gz) prepared by tools/geodata} {--sha256= : Expected SHA-256 of the file}';
+    protected $signature = 'bathymetry:import-rasters {path : Original model rasters NDJSON(.gz) prepared by tools/geodata} {--sha256= : Expected SHA-256 of the file} {--append : Add only incoming lakes from the same source archive}';
 
     protected $description = 'Import original GLOBathy model rasters without creating measured depth zones';
 
@@ -29,7 +29,7 @@ final class ImportRasterBathymetryCommand extends Command
             return self::FAILURE;
         }
         try {
-            $result = $importer->import(NdjsonLines::read($path), $pin, fn(int $count) => $this->line("Imported {$count} model rasters..."));
+            $result = $importer->import(NdjsonLines::read($path), $pin, fn(int $count) => $this->line("Imported {$count} model rasters..."), $this->option('append') === true);
         } catch (InvalidArgumentException $error) {
             $this->components->error($error->getMessage());
 

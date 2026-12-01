@@ -98,7 +98,7 @@ def bounded_model(raster):
         }
 
 
-def prepare(archive, outlines, output):
+def prepare(archive, outlines, output, exclude_outlines=None):
     if archive.stat().st_size != ARCHIVE_BYTES:
         raise ValueError("GLOBathy archive size mismatch")
     digest = hashlib.md5(usedforsecurity=False)
@@ -108,6 +108,8 @@ def prepare(archive, outlines, output):
     if digest.hexdigest() != ARCHIVE_MD5:
         raise ValueError("GLOBathy archive checksum mismatch")
     selected = lake_ids(outlines)
+    if exclude_outlines is not None:
+        selected -= lake_ids(exclude_outlines)
     found = set()
     temporary = output.with_suffix(".partial")
     header = {
@@ -115,6 +117,8 @@ def prepare(archive, outlines, output):
         "input_sha256": sha256_file(archive),
         "outlines_sha256": sha256_file(outlines),
     }
+    if exclude_outlines is not None:
+        header["excluded_outlines_sha256"] = sha256_file(exclude_outlines)
     temporary = output.with_suffix(".partial")
     mode = "wt"
     with zipfile.ZipFile(archive) as source, gzip.open(temporary, mode, compresslevel=1) as target:
@@ -162,8 +166,9 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("outlines", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--exclude-outlines", type=Path)
     args = parser.parse_args()
-    prepare(args.archive, args.outlines, args.output)
+    prepare(args.archive, args.outlines, args.output, args.exclude_outlines)
 
 
 if __name__ == "__main__":

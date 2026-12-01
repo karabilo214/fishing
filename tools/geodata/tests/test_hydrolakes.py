@@ -56,6 +56,56 @@ class HydroLakesTest(unittest.TestCase):
         self.assertIsNone(p["country_code"])
         self.assertEqual(p["country_name"], "Northern Cyprus")
 
+    def test_world_countries_keep_iso_codes_and_original_source_names(self):
+        for country, code in {
+            "Canada": "CA",
+            "United States of America": "US",
+            "Brazil": "BR",
+            "New Zealand": "NZ",
+            "United Republic of Tanzania": "TZ",
+        }.items():
+            with self.subTest(country=country):
+                p = feature(record(Country=country), SQUARE)["properties"]
+                self.assertEqual(p["country_code"], code)
+                self.assertEqual(p["country_name"], country)
+
+    def test_global_export_includes_all_source_continents(self):
+        import gzip
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from tools.geodata.hydrolakes import export, sha256_file
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "lakes.geojson"
+            rows = [
+                record(Hylak_id=1, Country="Finland", Continent="Europe"),
+                record(Hylak_id=2, Country="Canada", Continent="North America"),
+                record(Hylak_id=3, Country="Brazil", Continent="South America"),
+            ]
+            source.write_text(
+                json.dumps(
+                    {
+                        "type": "FeatureCollection",
+                        "features": [
+                            {"type": "Feature", "geometry": SQUARE, "properties": row}
+                            for row in rows
+                        ],
+                    }
+                )
+            )
+            output = root / "world.ndjson.gz"
+            manifest = export(source, output, None, sha256_file(source))
+            self.assertEqual(manifest["features"], 3)
+            self.assertEqual(manifest["scope"], "world")
+            self.assertEqual(manifest["by_country"], {"BR": 1, "CA": 1, "FI": 1})
+            with gzip.open(output, "rt") as stream:
+                self.assertEqual(len(list(stream)), 3)
+            regional = export(source, root / "eurasia.ndjson.gz", ["Europe", "Asia"])
+            self.assertEqual(regional["features"], 1)
+
     def test_unknown_codes_are_rejected(self):
         for bad in ({"Country": "Atlantis"}, {"Lake_type": 9}, {"Vol_src": 7}, {"Lake_area": 0}):
             with self.assertRaises(ValueError):

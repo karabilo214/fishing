@@ -127,3 +127,43 @@ it('rolls back earlier raster batches when a later batch is invalid', function (
         ->and(DB::table('waterbody_bathymetry_rasters')->value('source_id'))->toBe('123')
         ->and(DB::table('bathymetry_datasets')->value('file_sha256'))->toBe(str_repeat('b', 64));
 });
+
+it('appends a region without losing earlier model coverage and keeps both file pins', function (): void {
+    app(WaterbodyImporter::class)->import([depthLake('456', 24, 61)]);
+    $importer = app(RasterBathymetryImporter::class);
+    $importer->import([rasterHeader(), modelRaster()], str_repeat('b', 64));
+    $result = $importer->import([rasterHeader(), modelRaster('456')], str_repeat('c', 64), null, true);
+    expect($result['waterbodies'])->toBe(2)->and($result['tiles'])->toBe(2)
+        ->and(DB::table('bathymetry_raster_imports')->pluck('file_sha256')->sort()->values()->all())
+        ->toBe([str_repeat('b', 64), str_repeat('c', 64)]);
+    $importer->import([rasterHeader(), modelRaster('456')], str_repeat('c', 64), null, true);
+    expect(DB::table('waterbody_bathymetry_rasters')->count())->toBe(2)
+        ->and(DB::table('bathymetry_raster_imports')->count())->toBe(2);
+});
+
+it('refuses to append an incompatible source archive or to create an incomplete base implicitly', function (): void {
+    $importer = app(RasterBathymetryImporter::class);
+    expect(fn() => $importer->import([rasterHeader(), modelRaster()], str_repeat('b', 64), null, true))
+        ->toThrow(InvalidArgumentException::class);
+    $importer->import([rasterHeader(), modelRaster()], str_repeat('b', 64));
+    expect(fn() => $importer->import([rasterHeader(['input_sha256' => str_repeat('d', 64)]), modelRaster()], str_repeat('c', 64), null, true))
+        ->toThrow(InvalidArgumentException::class);
+    expect(DB::table('waterbody_bathymetry_rasters')->count())->toBe(1)
+        ->and(DB::table('bathymetry_datasets')->value('file_sha256'))->toBe(str_repeat('b', 64));
+});
+
+it('keeps earlier parts of a lake when its later raster part crosses a batch boundary', function (): void {
+    $lakes = [];
+    $rasters = [rasterHeader(), modelRaster()];
+    for ($id = 5000; $id < 5099; $id++) {
+        $lakes[] = depthLake((string) $id, 24, 61);
+        $rasters[] = modelRaster((string) $id);
+    }
+    app(WaterbodyImporter::class)->import($lakes);
+    $last = json_decode(modelRaster(), true, 512, JSON_THROW_ON_ERROR);
+    $last['part'] = 1;
+    $rasters[] = json_encode($last, JSON_THROW_ON_ERROR);
+    $result = app(RasterBathymetryImporter::class)->import($rasters, str_repeat('b', 64));
+    expect($result['tiles'])->toBe(101)
+        ->and(DB::table('waterbody_bathymetry_rasters')->where('source_id', '123')->count())->toBe(2);
+});

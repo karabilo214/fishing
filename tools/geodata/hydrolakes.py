@@ -136,6 +136,107 @@ COUNTRIES = {
 }
 
 
+# Source names outside Eurasia, retaining historical spellings from HydroLAKES v1.0.
+COUNTRIES.update(
+    {
+        "Algeria": "DZ",
+        "Angola": "AO",
+        "Antigua and Barbuda": "AG",
+        "Argentina": "AR",
+        "Belize": "BZ",
+        "Benin": "BJ",
+        "Bolivia": "BO",
+        "Botswana": "BW",
+        "Brazil": "BR",
+        "Burkina Faso": "BF",
+        "Burundi": "BI",
+        "Cameroon": "CM",
+        "Canada": "CA",
+        "Cape Verde": "CV",
+        "Central African Republic": "CF",
+        "Chad": "TD",
+        "Chile": "CL",
+        "Colombia": "CO",
+        "Comoros": "KM",
+        "Costa Rica": "CR",
+        "Cuba": "CU",
+        "Democratic Republic of the Congo": "CD",
+        "Djibouti": "DJ",
+        "Dominican Republic": "DO",
+        "Ecuador": "EC",
+        "Egypt": "EG",
+        "El Salvador": "SV",
+        "Equatorial Guinea": "GQ",
+        "Eritrea": "ER",
+        "Ethiopia": "ET",
+        "Federated States of Micronesia": "FM",
+        "Fiji": "FJ",
+        "Gabon": "GA",
+        "Gambia": "GM",
+        "Ghana": "GH",
+        "Guatemala": "GT",
+        "Guinea": "GN",
+        "Guinea Bissau": "GW",
+        "Guyana": "GY",
+        "Haiti": "HT",
+        "Honduras": "HN",
+        "Ivory Coast": "CI",
+        "Jamaica": "JM",
+        "Kenya": "KE",
+        "Kiribati": "KI",
+        "Lesotho": "LS",
+        "Liberia": "LR",
+        "Libya": "LY",
+        "Madagascar": "MG",
+        "Malawi": "MW",
+        "Mali": "ML",
+        "Mauritania": "MR",
+        "Mauritius": "MU",
+        "Mexico": "MX",
+        "Morocco": "MA",
+        "Mozambique": "MZ",
+        "Namibia": "NA",
+        "New Zealand": "NZ",
+        "Nicaragua": "NI",
+        "Niger": "NE",
+        "Nigeria": "NG",
+        "Palau": "PW",
+        "Panama": "PA",
+        "Papua New Guinea": "PG",
+        "Paraguay": "PY",
+        "Peru": "PE",
+        "Republic of Congo": "CG",
+        "Rwanda": "RW",
+        "Saint Kitts and Nevis": "KN",
+        "Samoa": "WS",
+        "Senegal": "SN",
+        "Seychelles": "SC",
+        "Sierra Leone": "SL",
+        "Solomon Islands": "SB",
+        "Somalia": "SO",
+        "South Africa": "ZA",
+        "South Sudan": "SS",
+        "Sudan": "SD",
+        "Suriname": "SR",
+        "Swaziland": "SZ",
+        "The Bahamas": "BS",
+        "Togo": "TG",
+        "Tonga": "TO",
+        "Trinidad and Tobago": "TT",
+        "Tunisia": "TN",
+        "Tuvalu": "TV",
+        "Uganda": "UG",
+        "United Republic of Tanzania": "TZ",
+        "United States of America": "US",
+        "Uruguay": "UY",
+        "Vanuatu": "VU",
+        "Venezuela": "VE",
+        "Zambia": "ZM",
+        "Zimbabwe": "ZW",
+    }
+)
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as f:
@@ -207,7 +308,13 @@ def export(shapefile: Path, output: Path, continents, expected_sha256=None):
 
     if expected_sha256 is not None and sha256_file(shapefile) != expected_sha256:
         raise ValueError("HydroLAKES shapefile checksum mismatch")
-    where = "Continent IN ({})".format(", ".join(f"'{c}'" for c in continents))
+    where = (
+        None
+        if continents is None
+        else "Continent IN ({})".format(
+            ", ".join("'" + c.replace("'", "''") + "'" for c in continents)
+        )
+    )
     meta, _, geometries, fields = read(shapefile, columns=FIELDS, where=where)
     # pyogrio returns fields in file order; map them by the names it reports.
     columns = dict(zip(meta["fields"], fields, strict=True))
@@ -234,7 +341,8 @@ def export(shapefile: Path, output: Path, continents, expected_sha256=None):
         "licence": "CC BY 4.0",
         "input": shapefile.name,
         "input_sha256": sha256_file(shapefile),
-        "continents": list(continents),
+        "continents": sorted(set(columns["Continent"])) if continents is None else list(continents),
+        "scope": "world" if continents is None else "selected_continents",
         "features": count,
         "by_country": dict(sorted(countries.items())),
         "output_sha256": sha256_file(output),
@@ -245,11 +353,16 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("shapefile", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--continent", action="append", default=None)
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--continent", action="append", default=None)
+    scope.add_argument("--all-continents", action="store_true")
     parser.add_argument("--sha256", default=None, help="expected SHA-256 of the .shp file")
     args = parser.parse_args(argv)
     manifest = export(
-        args.shapefile, args.output, args.continent or ["Europe", "Asia"], args.sha256
+        args.shapefile,
+        args.output,
+        None if args.all_continents else args.continent or ["Europe", "Asia"],
+        args.sha256,
     )
     manifest_path = args.output.with_name(args.output.name.split(".")[0] + ".manifest.json")
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")

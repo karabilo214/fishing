@@ -185,3 +185,72 @@ _Не заполнено._
 ## Выпуск в Google Play
 
 _Не заполнено._
+
+## Батиметрия: подготовленный перенос NVE и GLOBathy (01.12.2026)
+
+Код импорта — ADR-0022. Миграции добавляют `postgis_raster`, таблицы моделей,
+съёмок и наблюдений; штатный CI-деплой применяет их, но геоданные не переносит.
+Для ручной загрузки на общий сервер требуется отдельное разрешение заказчика.
+Подготовлены два файла, суммарно 3 174 452 832 байта:
+
+| Файл | SHA-256 |
+| --- | --- |
+| `globathy-eurasia.ndjson.gz` | `5c8c12fe51654e5533cde27eabf9d9f4483af98d4a7fe6547c45784215e7ce09` |
+| `nve-observations.ndjson.gz` | `a2ad42a757d482c5363057fbc424029c71babc1c0a476808cb03c244b8e5bcf8` |
+
+Разрешение заказчика получено 01.12.2026; перенос выполняется. План: загрузить только эти файлы в
+`/opt/fishtactix/staging/import/bathymetry-20261201`, проверить SHA-256,
+выполнить два импорта в одноразовых контейнерах FishTactix. Исходники и сервисы
+BW не изменяются. Импорт растров атомарный и может занять десятки минут;
+у моделей есть техническая агрегация крупнейших сеток, описанная в ADR-0022.
+
+```bash
+set -eu
+cd /opt/fishtactix/staging/repo
+run_bathymetry_import() {
+  import_job="$1"
+  import_command="$2"
+  import_file="$3"
+  import_pin="$4"
+  import_container_id=$(nice -n 10 ionice -c3 docker compose \
+    --env-file /opt/fishtactix/staging/.env -f infrastructure/staging/compose.yaml \
+    run --detach --rm --no-deps --interactive=false -T --name "$import_job" \
+    -v /opt/fishtactix/staging/import/bathymetry-20261201:/import:ro app \
+    php artisan "$import_command" "/import/$import_file" "--sha256=$import_pin")
+  import_exit=$(docker wait "$import_container_id")
+  printf '%s\n' "$import_exit" > "/opt/fishtactix/staging/import/bathymetry-20261201/$import_job.exit"
+  return "$import_exit"
+}
+run_bathymetry_import fishtactix-staging-nve-bathymetry-20261201 \
+  bathymetry:import-nve nve-observations.ndjson.gz \
+  a2ad42a757d482c5363057fbc424029c71babc1c0a476808cb03c244b8e5bcf8
+run_bathymetry_import fishtactix-staging-model-bathymetry-batched-20261201 \
+  bathymetry:import-rasters globathy-eurasia.ndjson.gz \
+  5c8c12fe51654e5533cde27eabf9d9f4483af98d4a7fe6547c45784215e7ce09
+```
+
+Проверка: число водоёмов/тайлов в `waterbody_bathymetry_rasters`, отдельные
+счётчики NVE и карантина, реальные запросы новых API. Наличие модели не
+увеличивает измеренное покрытие режима A; новые мобильные слои ещё не подключены.
+
+Для запуска через SSH использовать `ssh -n`. Контейнер запускается с
+`--detach --interactive=false`, его реальный код выхода берётся через
+`docker wait` и сохраняется в файле. Логи до завершения доступны через
+`docker logs --tail 20 <имя задания>`; после `--rm` контейнер удаляется.
+Закрытие SSH само по себе не считается подтверждением импорта.
+
+### Расширение до всего мира (ADR-0025)
+
+Заказчик расширил тот же импорт на полный GLOBathy. Дополнительные файлы:
+
+| Файл | SHA-256 |
+| --- | --- |
+| `hydrolakes-world.ndjson.gz` | `945cd223c38c622af0f56068c723bb5073ba83865a04ddcbd237bab01a8b139c` |
+| `globathy-rest-of-world.ndjson.gz` | `27edd371acedde8320ebfc3224cfdff859ed978029c10033a75c2e688de34de7` |
+
+Сначала `waterbodies:import` мировых контуров (1 427 688). После штатного
+CI-деплоя миграции журнала — `bathymetry:import-rasters` оставшегося файла
+**с `--append`**, иначе обычный режим заменит Евразию. Перед каждым запуском
+проверить SHA-256; использовать те же одноразовые контейнеры и запись кода
+`docker wait`. Дозагрузка требует той же контрольной суммы исходного архива.
+Проверить общий итог и обе записи журнала, затем API модели вне Евразии.
