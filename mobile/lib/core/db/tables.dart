@@ -136,3 +136,16 @@ class FavoriteWaterbodies extends Table {
   @override
   Set<Column<Object>> get primaryKey => {userId, waterbodyId};
 }
+
+/// Pictures shown on the home screen's waterbody cards (photo or satellite
+/// view from open sources), kept so the cards look the same without a
+/// network. Only pictures of the current suggestions stay.
+class CachedImages extends Table {
+  /// The path the API gave, relative to its root (includes a version).
+  TextColumn get url => text()();
+  BlobColumn get bytes => blob()();
+  DateTimeColumn get fetchedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {url};
+}

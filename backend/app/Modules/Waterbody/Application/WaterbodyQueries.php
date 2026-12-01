@@ -16,7 +16,21 @@ final readonly class WaterbodyQueries
     private const string COLUMNS = 'w.id, w.source, w.source_id, COALESCE(w.name, n.name) AS name,
         CASE WHEN w.name IS NOT NULL THEN w.source ELSE n.dataset_id END AS name_source, w.country_code, w.kind, w.area_m2,
         w.shore_length_m, w.volume_m3, w.volume_status, w.depth_avg_m, w.depth_avg_status, w.elevation_m,
-        ST_Y(w.centroid) AS centroid_lat, ST_X(w.centroid) AS centroid_lon';
+        ST_Y(w.centroid) AS centroid_lat, ST_X(w.centroid) AS centroid_lon,
+        img.kind AS image_kind, img.sha256 AS image_sha256, img.width AS image_width, img.height AS image_height,
+        img.source AS image_source, img.author AS image_author, img.licence AS image_licence,
+        img.licence_url AS image_licence_url, img.attribution AS image_attribution, img.captured_on AS image_captured_on';
+
+    /** The picture shown for a waterbody: a real photo before a satellite view. */
+    public const string IMAGES = "LEFT JOIN LATERAL (SELECT i.* FROM waterbody_images i WHERE i.waterbody_id = w.id
+        ORDER BY CASE i.kind WHEN 'photo' THEN 0 ELSE 1 END LIMIT 1) img ON true";
+
+    /**
+     * A light outline for drawing a silhouette (about a hundred vertices; small islands may vanish).
+     * Coordinates in degrees, 5 decimals.
+     */
+    private const string OUTLINE_PREVIEW = 'ST_AsGeoJSON(ST_Multi(ST_Simplify(w.geom,
+        GREATEST(ST_XMax(w.geom) - ST_XMin(w.geom), ST_YMax(w.geom) - ST_YMin(w.geom)) / 80)), 5) AS outline_preview';
 
     /** The best name of other sources: SYKE before OSM (priority), then a stable order. */
     public const string NAMES = 'LEFT JOIN LATERAL (SELECT wn.name, wn.dataset_id FROM waterbody_names wn
@@ -32,7 +46,7 @@ final readonly class WaterbodyQueries
         $lonDelta = $radiusM / (111_320.0 * max(cos(deg2rad($latitude)), 0.01));
 
         $rows = $this->db->select(
-            'SELECT ' . self::COLUMNS . ', d.distance_m FROM waterbodies w ' . self::NAMES . '
+            'SELECT ' . self::COLUMNS . ', d.distance_m, ' . self::OUTLINE_PREVIEW . ' FROM waterbodies w ' . self::NAMES . ' ' . self::IMAGES . '
              CROSS JOIN LATERAL (SELECT ST_Distance(w.geom::geography, ST_SetSRID(ST_MakePoint(?, ?), 4326)::geography) AS distance_m) d
              WHERE w.geom && ST_MakeEnvelope(?, ?, ?, ?, 4326) AND d.distance_m <= ?
              ORDER BY d.distance_m, w.area_m2 DESC, w.id LIMIT ?',
@@ -52,12 +66,20 @@ final readonly class WaterbodyQueries
     public function find(string $id, float $simplifyTolerance = 0.0001): ?WaterbodyView
     {
         $row = $this->db->selectOne(
-            'SELECT ' . self::COLUMNS . ', ST_AsGeoJSON(ST_Multi(ST_SimplifyPreserveTopology(w.geom, ?)), 6) AS geometry
-             FROM waterbodies w ' . self::NAMES . ' WHERE w.id = ?',
+            'SELECT ' . self::COLUMNS . ', ST_AsGeoJSON(ST_Multi(ST_SimplifyPreserveTopology(w.geom, ?)), 6) AS geometry, ' . self::OUTLINE_PREVIEW . '
+             FROM waterbodies w ' . self::NAMES . ' ' . self::IMAGES . ' WHERE w.id = ?',
             [$simplifyTolerance, $id],
         );
 
         return $row instanceof stdClass ? WaterbodyView::fromRow($row) : null;
+    }
+
+    /** Where the stored picture of a kind is, or null. */
+    public function imagePath(string $id, string $kind): ?string
+    {
+        $path = $this->db->table('waterbody_images')->where('waterbody_id', $id)->where('kind', $kind)->value('path');
+
+        return is_string($path) ? $path : null;
     }
 
     /** Measured depth layers (mode A) or the overall depth with its status; null if unknown id. */

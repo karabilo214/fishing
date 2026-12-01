@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Waterbody\Http\Controllers;
 
+use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
 use App\Modules\Waterbody\Application\WaterbodyQueries;
 use App\Modules\Waterbody\Application\WaterbodyRoutes;
 use App\Modules\Waterbody\Http\Requests\NearbyRequest;
@@ -13,12 +14,20 @@ use App\Modules\Waterbody\Http\Resources\WaterbodyResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyRouteResource;
 use App\Shared\Exceptions\ApiException;
 use App\Shared\Exceptions\ErrorCode;
+use Illuminate\Container\Attributes\Storage;
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 
 final readonly class WaterbodyController
 {
-    public function __construct(private WaterbodyQueries $queries, private WaterbodyRoutes $routes) {}
+    public function __construct(
+        private WaterbodyQueries $queries,
+        private WaterbodyRoutes $routes,
+        #[Storage('media-public')]
+        private Filesystem $media,
+    ) {}
 
     /**
      * Waterbodies within a radius (default 10 km, at most 50 km), nearest shoreline first.
@@ -47,6 +56,25 @@ final readonly class WaterbodyController
         }
 
         return new WaterbodyResource($row);
+    }
+
+    /**
+     * The picture of a waterbody (WebP). The URL in the waterbody's `image` carries a version,
+     * so the file may be cached for a year. Its licence and author come with `image`.
+     */
+    public function image(string $waterbody, string $kind): Response
+    {
+        $path = Str::isUuid($waterbody) && in_array($kind, WaterbodyImagesImporter::KINDS, true)
+            ? $this->queries->imagePath($waterbody, $kind)
+            : null;
+        if ($path === null || ! $this->media->exists($path)) {
+            throw ApiException::of(ErrorCode::NotFound);
+        }
+
+        return new Response((string) $this->media->get($path), 200, [
+            'Content-Type' => 'image/webp',
+            'Cache-Control' => 'public, max-age=31536000, immutable',
+        ]);
     }
 
     /**

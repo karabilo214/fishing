@@ -5,10 +5,14 @@ declare(strict_types=1);
 namespace App\Modules\Waterbody;
 
 use App\Modules\Waterbody\Application\Sync\FavoriteWaterbodySyncEntity;
+use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
 use App\Modules\Waterbody\Application\WaterbodyRoutes;
+use App\Modules\Waterbody\Infrastructure\Console\ExportWaterbodyFramesCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportBathymetryCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodiesCommand;
+use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodyImagesCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodyNamesCommand;
+use App\Modules\Waterbody\Infrastructure\Console\MatchWaterbodyPointsCommand;
 use App\Modules\Waterbody\Infrastructure\Google\GoogleRoutes;
 use App\Shared\Contracts\Providers\ProviderCache;
 use App\Shared\Contracts\Providers\ProviderCalls;
@@ -25,6 +29,10 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(WaterbodyImagesImporter::class, static fn(Application $app): WaterbodyImagesImporter => new WaterbodyImagesImporter(
+            $app->make('db')->connection(),
+            $app->make('filesystem')->disk('media-public'),
+        ));
         $this->app->singleton(GoogleRoutes::class, static function (Application $app): GoogleRoutes {
             $key = $app->make('config')->get('services.google_maps.server_key');
 
@@ -46,7 +54,10 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
         RateLimiter::for('waterbodies', static fn(Request $request): Limit => Limit::perMinute(60)->by('waterbodies:' . $request->ip()));
         RateLimiter::for('routes', static fn(Request $request): Limit => Limit::perMinute(10)->by('routes:' . $request->ip()));
         if ($this->app->runningInConsole()) {
-            $this->commands([ImportWaterbodiesCommand::class, ImportBathymetryCommand::class, ImportWaterbodyNamesCommand::class]);
+            $this->commands([
+                ImportWaterbodiesCommand::class, ImportBathymetryCommand::class, ImportWaterbodyNamesCommand::class,
+                ImportWaterbodyImagesCommand::class, ExportWaterbodyFramesCommand::class, MatchWaterbodyPointsCommand::class,
+            ]);
         }
     }
 }

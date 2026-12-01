@@ -11,6 +11,7 @@ import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
+import 'generated/schema_v6.dart' as v6;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -181,6 +182,35 @@ void main() {
           'Kyyvesi',
         );
         expect(await newDb.select(newDb.favoriteWaterbodies).get(), isEmpty);
+      },
+    );
+  });
+
+  test('migration from v5 to v6 keeps the saved nearby waterbodies', () async {
+    const snapshots = [
+      v5.WeatherSnapshotsData(
+        kind: 'nearby_waterbodies',
+        latitude: 61,
+        longitude: 24,
+        payload: '{"items":[]}',
+        fetchedAt: '2026-12-01T09:00:00.000Z',
+      ),
+    ];
+
+    await verifier.testWithDataIntegrity(
+      oldVersion: 5,
+      newVersion: 6,
+      createOld: v5.DatabaseAtV5.new,
+      createNew: v6.DatabaseAtV6.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) =>
+          batch.insertAll(oldDb.weatherSnapshots, snapshots),
+      validateItems: (newDb) async {
+        expect(
+          (await newDb.select(newDb.weatherSnapshots).get()).single.kind,
+          'nearby_waterbodies',
+        );
+        expect(await newDb.select(newDb.cachedImages).get(), isEmpty);
       },
     );
   });

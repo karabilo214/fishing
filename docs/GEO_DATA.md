@@ -59,6 +59,36 @@ make artisan c="waterbody-names:import storage/app/private/geodata/osm-europe-es
 
 Вся Европа и Россия, 01.12.2026: 48 наборов (по стране, Россия целиком), 8,2 МБ файлов. Имя из OSM получили 78 526 водоёмов. Вместе с HydroLAKES и SYKE имя есть у 79 727 из 350 125 водоёмов Евразии, раньше было у 2 260. Больше всего имён в России (23 173 водоёма), Швеции (17 301), Норвегии (15 929) и Финляндии (6 207). Доля названных водоёмов страны: Чехия 86 %, Эстония 81 %, Австрия 80 %, Финляндия и Литва 77 %, Латвия 72 %, Беларусь 66 %, Румыния и Венгрия 34 %. Выборочная проверка крупнейших озёр России (Байкал, Ладожское, Онежское, водохранилища Волги и Ангары) ошибок не нашла. Азия вне России пока не обработана.
 
+## Картинки водоёмов
+
+Решение и проверка источников — ADR-0018. Порядок: фото из Wikimedia Commons, затем спутниковый снимок Sentinel-2, затем силуэт по контуру (рисует приложение).
+
+**Спутник** — `tools/geodata/sentinel_previews.py`. На входе рамки из `waterbodies:export-frames` (id, лучшее имя, bbox, лёгкий контур).
+- Снимки Sentinel-2 L2A берутся из каталога Earth Search (открытые данные AWS, без ключа): лето 2025, 2024, 2023, облачность сцены до 40 %.
+- В кадр Web Mercator 640×360 вокруг озера сначала кладутся чистые пиксели (по классификации сцены SCL), потом остальные. Минимальный кадр — 1,5 км на местности, кадры шире 80 км пропускаются.
+- Озеро обводится фирменным цветом. Подпись — «Contains modified Copernicus Sentinel data <год>».
+- Прерванный запуск продолжается с места остановки.
+
+**Фото** — `tools/geodata/wikimedia_photos.py`:
+1. `candidates --country Q33` — озёра страны с координатой и фото в Викиданных.
+2. `waterbodies:match-points` — сопоставление с нашими водоёмами: точка внутри контура, либо до 300 м при совпадении названия.
+3. `download` — проверка лицензии по метаданным Commons, обрезка до 16:9.
+
+```bash
+make artisan c="waterbodies:export-frames storage/app/private/geodata/frames-fi.ndjson --country=FI"
+python3 -m tools.geodata.sentinel_previews frames-fi.ndjson previews/fi --workers 10
+python3 -m tools.geodata.wikimedia_photos candidates --country Q33 candidates-fi.ndjson
+make artisan c="waterbodies:match-points candidates-fi.ndjson matched-fi.ndjson"
+python3 -m tools.geodata.wikimedia_photos download matched-fi.ndjson photos/fi
+make artisan c="waterbody-images:import previews/fi/manifest.ndjson"   # и photos/fi/manifest.ndjson
+```
+
+API: у водоёма в `nearby` и `{id}` есть `image` (относительный `url` с версией, вид, подпись, автор, лицензия) и `outline_preview` (около сотни вершин для силуэта). Файл отдаёт `GET /waterbodies/{id}/images/{photo|satellite}` с кешем на год.
+
+Финляндия, 01.12.2026:
+- фото — у 917 озёр в Викиданных; с нашими водоёмами сопоставились 498, свободная лицензия у 482: CC BY-SA 279, общественное достояние 83, CC0 44, CC BY 65, по 5–20 файлов каждой версии;
+- спутник — генерация 7 916 водоёмов идёт, у около 1 % чистого кадра не нашлось.
+
 ## Поиск водоёмов
 
 - `GET /api/v1/waterbodies/nearby?lat=&lon=&radius_m=&limit=` — водоёмы в радиусе (по умолчанию 10 км, до 50 км), сортировка по геодезическому расстоянию до берега; доступен гостю, 60 запросов в минуту на IP. На реальных данных ответ занимает 80–120 мс при радиусе 50 км.

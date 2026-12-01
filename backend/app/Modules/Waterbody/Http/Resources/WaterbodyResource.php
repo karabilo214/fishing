@@ -38,6 +38,28 @@ final class WaterbodyResource extends JsonResource
             'volume' => $w->volumeM3 === null ? null : ['value_m3' => $w->volumeM3, 'status' => (string) $w->volumeStatus],
             'elevation_m' => $w->elevationM,
             'centroid' => ['latitude' => $w->centroidLatitude, 'longitude' => $w->centroidLongitude],
+            /** Light outline for a silhouette (GeoJSON MultiPolygon, ~100 vertices); small islands may be missing. */
+            'outline_preview' => $w->outlinePreview,
+            /**
+             * Picture from an open source: a photo before a satellite view; null when none yet.
+             * `url` is relative to the API root (/api/v1).
+             * The credit line must be shown with it.
+             *
+             * @var array{url: string, kind: 'photo'|'satellite', width: int, height: int, source: string, author: string|null, licence: string, licence_url: string|null, attribution: string, captured_on: string|null}|null
+             */
+            'image' => $w->image === null ? null : [
+                // Relative to the API root, so every client resolves it against the base URL it uses.
+                'url' => '/waterbodies/' . $w->id . '/images/' . $w->image->kind . '?v=' . substr($w->image->sha256, 0, 12),
+                'kind' => $w->image->kind,
+                'width' => $w->image->width,
+                'height' => $w->image->height,
+                'source' => $w->image->source,
+                'author' => $w->image->author,
+                'licence' => $w->image->licence,
+                'licence_url' => $w->image->licenceUrl,
+                'attribution' => $w->image->attribution,
+                'captured_on' => $w->image->capturedOn,
+            ],
             'distance_m' => $w->distanceM,
             'geometry' => $w->geometry,
             'source' => ['id' => $w->source, 'record' => $w->sourceId],

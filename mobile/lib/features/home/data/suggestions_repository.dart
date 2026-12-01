@@ -1,11 +1,14 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 
 /// Waterbodies for the home screen (Offline First: the screen reads only
 /// the local copy). The nearest ones are kept with the weather snapshot of
@@ -64,7 +67,52 @@ class SuggestionsRepository {
             fetchedAt: now,
           ),
         );
+    await _cacheImages(items, now);
   }
+
+  /// Keeps the pictures of the current list on the phone (best effort: a
+  /// picture that fails now is fetched on the next refresh) and drops the
+  /// others.
+  Future<void> _cacheImages(
+    List<Map<String, Object?>> items,
+    DateTime now,
+  ) async {
+    final urls = {
+      for (final item in items)
+        if (WaterbodyImage.fromJson(item['image']) case final image?) image.url,
+    };
+    await (_db.delete(
+      _db.cachedImages,
+    )..where((c) => c.url.isNotIn(urls))).go();
+    final cached = {
+      for (final row in await _db.select(_db.cachedImages).get()) row.url,
+    };
+    for (final url in urls.difference(cached)) {
+      try {
+        final bytes = await _api.getBytes(url);
+        if (bytes.isEmpty) {
+          continue;
+        }
+        await _db
+            .into(_db.cachedImages)
+            .insertOnConflictUpdate(
+              CachedImagesCompanion.insert(
+                url: url,
+                bytes: Uint8List.fromList(bytes),
+                fetchedAt: now,
+              ),
+            );
+      } on AppFailure {
+        // Offline or not found: the card shows the silhouette meanwhile.
+      }
+    }
+  }
+
+  /// The cached picture for [url], updated when it arrives.
+  Stream<Uint8List?> watchImage(String url) =>
+      (_db.select(_db.cachedImages)..where((c) => c.url.equals(url)))
+          .watchSingleOrNull()
+          .map((row) => row?.bytes);
 
   /// Favourites of [ownerId] first, then the nearest waterbodies.
   Stream<List<SuggestedWaterbody>> watch(String? ownerId) => _db
@@ -127,3 +175,9 @@ final suggestionsProvider = StreamProvider<List<SuggestedWaterbody>>(
       .watch(suggestionsRepositoryProvider)
       .watch(ref.watch(favoritesOwnerProvider)),
 );
+
+// Null while the picture is not cached yet.
+final StreamProviderFamily<Uint8List?, String> cachedImageProvider =
+    StreamProvider.family<Uint8List?, String>(
+      (ref, url) => ref.watch(suggestionsRepositoryProvider).watchImage(url),
+    );

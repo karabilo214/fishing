@@ -10,7 +10,10 @@ use UnexpectedValueException;
 /** Typed read model of one waterbody row. */
 final readonly class WaterbodyView
 {
-    /** @param array<string, mixed>|null $geometry */
+    /**
+     * @param array<string, mixed>|null $geometry
+     * @param array<string, mixed>|null $outlinePreview
+     */
     public function __construct(
         public string $id,
         public string $source,
@@ -30,6 +33,8 @@ final readonly class WaterbodyView
         public float $centroidLongitude,
         public ?float $distanceM,
         public ?array $geometry,
+        public ?array $outlinePreview = null,
+        public ?WaterbodyImage $image = null,
     ) {}
 
     public static function fromRow(stdClass $row): self
@@ -60,7 +65,20 @@ final readonly class WaterbodyView
             self::float($row->centroid_lon),
             self::optionalFloat($row->distance_m ?? null),
             $geometry,
+            self::json($row->outline_preview ?? null),
+            WaterbodyImage::fromRow($row),
         );
+    }
+
+    /** @return array<string, mixed>|null */
+    private static function json(mixed $value): ?array
+    {
+        if (! is_string($value)) {
+            return null;
+        }
+        $decoded = json_decode($value, true, 512, JSON_THROW_ON_ERROR);
+        /** @var array<string, mixed>|null */
+        return is_array($decoded) ? $decoded : null;
     }
 
     private static function string(mixed $value): string

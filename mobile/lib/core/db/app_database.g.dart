@@ -3671,6 +3671,270 @@ class FavoriteWaterbodiesCompanion
   }
 }
 
+class $CachedImagesTable extends CachedImages
+    with TableInfo<$CachedImagesTable, CachedImage> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CachedImagesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _urlMeta = const VerificationMeta('url');
+  @override
+  late final GeneratedColumn<String> url = GeneratedColumn<String>(
+    'url',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bytesMeta = const VerificationMeta('bytes');
+  @override
+  late final GeneratedColumn<Uint8List> bytes = GeneratedColumn<Uint8List>(
+    'bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
+    'fetchedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fetchedAt = GeneratedColumn<DateTime>(
+    'fetched_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [url, bytes, fetchedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cached_images';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CachedImage> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('url')) {
+      context.handle(
+        _urlMeta,
+        url.isAcceptableOrUnknown(data['url']!, _urlMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_urlMeta);
+    }
+    if (data.containsKey('bytes')) {
+      context.handle(
+        _bytesMeta,
+        bytes.isAcceptableOrUnknown(data['bytes']!, _bytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bytesMeta);
+    }
+    if (data.containsKey('fetched_at')) {
+      context.handle(
+        _fetchedAtMeta,
+        fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fetchedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {url};
+  @override
+  CachedImage map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CachedImage(
+      url: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}url'],
+      )!,
+      bytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}bytes'],
+      )!,
+      fetchedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fetched_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CachedImagesTable createAlias(String alias) {
+    return $CachedImagesTable(attachedDatabase, alias);
+  }
+}
+
+class CachedImage extends DataClass implements Insertable<CachedImage> {
+  /// The path the API gave, relative to its root (includes a version).
+  final String url;
+  final Uint8List bytes;
+  final DateTime fetchedAt;
+  const CachedImage({
+    required this.url,
+    required this.bytes,
+    required this.fetchedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['url'] = Variable<String>(url);
+    map['bytes'] = Variable<Uint8List>(bytes);
+    map['fetched_at'] = Variable<DateTime>(fetchedAt);
+    return map;
+  }
+
+  CachedImagesCompanion toCompanion(bool nullToAbsent) {
+    return CachedImagesCompanion(
+      url: Value(url),
+      bytes: Value(bytes),
+      fetchedAt: Value(fetchedAt),
+    );
+  }
+
+  factory CachedImage.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CachedImage(
+      url: serializer.fromJson<String>(json['url']),
+      bytes: serializer.fromJson<Uint8List>(json['bytes']),
+      fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'url': serializer.toJson<String>(url),
+      'bytes': serializer.toJson<Uint8List>(bytes),
+      'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
+    };
+  }
+
+  CachedImage copyWith({String? url, Uint8List? bytes, DateTime? fetchedAt}) =>
+      CachedImage(
+        url: url ?? this.url,
+        bytes: bytes ?? this.bytes,
+        fetchedAt: fetchedAt ?? this.fetchedAt,
+      );
+  CachedImage copyWithCompanion(CachedImagesCompanion data) {
+    return CachedImage(
+      url: data.url.present ? data.url.value : this.url,
+      bytes: data.bytes.present ? data.bytes.value : this.bytes,
+      fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedImage(')
+          ..write('url: $url, ')
+          ..write('bytes: $bytes, ')
+          ..write('fetchedAt: $fetchedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(url, $driftBlobEquality.hash(bytes), fetchedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CachedImage &&
+          other.url == this.url &&
+          $driftBlobEquality.equals(other.bytes, this.bytes) &&
+          other.fetchedAt == this.fetchedAt);
+}
+
+class CachedImagesCompanion extends UpdateCompanion<CachedImage> {
+  final Value<String> url;
+  final Value<Uint8List> bytes;
+  final Value<DateTime> fetchedAt;
+  final Value<int> rowid;
+  const CachedImagesCompanion({
+    this.url = const Value.absent(),
+    this.bytes = const Value.absent(),
+    this.fetchedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CachedImagesCompanion.insert({
+    required String url,
+    required Uint8List bytes,
+    required DateTime fetchedAt,
+    this.rowid = const Value.absent(),
+  }) : url = Value(url),
+       bytes = Value(bytes),
+       fetchedAt = Value(fetchedAt);
+  static Insertable<CachedImage> custom({
+    Expression<String>? url,
+    Expression<Uint8List>? bytes,
+    Expression<DateTime>? fetchedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (url != null) 'url': url,
+      if (bytes != null) 'bytes': bytes,
+      if (fetchedAt != null) 'fetched_at': fetchedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CachedImagesCompanion copyWith({
+    Value<String>? url,
+    Value<Uint8List>? bytes,
+    Value<DateTime>? fetchedAt,
+    Value<int>? rowid,
+  }) {
+    return CachedImagesCompanion(
+      url: url ?? this.url,
+      bytes: bytes ?? this.bytes,
+      fetchedAt: fetchedAt ?? this.fetchedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (url.present) {
+      map['url'] = Variable<String>(url.value);
+    }
+    if (bytes.present) {
+      map['bytes'] = Variable<Uint8List>(bytes.value);
+    }
+    if (fetchedAt.present) {
+      map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CachedImagesCompanion(')
+          ..write('url: $url, ')
+          ..write('bytes: $bytes, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3684,6 +3948,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $WaterbodyCardsTable waterbodyCards = $WaterbodyCardsTable(this);
   late final $FavoriteWaterbodiesTable favoriteWaterbodies =
       $FavoriteWaterbodiesTable(this);
+  late final $CachedImagesTable cachedImages = $CachedImagesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3696,6 +3961,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     weatherSnapshots,
     waterbodyCards,
     favoriteWaterbodies,
+    cachedImages,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -5595,6 +5861,177 @@ typedef $$FavoriteWaterbodiesTableProcessedTableManager =
       FavoriteWaterbodyRow,
       PrefetchHooks Function()
     >;
+typedef $$CachedImagesTableCreateCompanionBuilder =
+    CachedImagesCompanion Function({
+      required String url,
+      required Uint8List bytes,
+      required DateTime fetchedAt,
+      Value<int> rowid,
+    });
+typedef $$CachedImagesTableUpdateCompanionBuilder =
+    CachedImagesCompanion Function({
+      Value<String> url,
+      Value<Uint8List> bytes,
+      Value<DateTime> fetchedAt,
+      Value<int> rowid,
+    });
+
+class $$CachedImagesTableFilterComposer
+    extends Composer<_$AppDatabase, $CachedImagesTable> {
+  $$CachedImagesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get url => $composableBuilder(
+    column: $table.url,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CachedImagesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CachedImagesTable> {
+  $$CachedImagesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get url => $composableBuilder(
+    column: $table.url,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CachedImagesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CachedImagesTable> {
+  $$CachedImagesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get url =>
+      $composableBuilder(column: $table.url, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get bytes =>
+      $composableBuilder(column: $table.bytes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
+}
+
+class $$CachedImagesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CachedImagesTable,
+          CachedImage,
+          $$CachedImagesTableFilterComposer,
+          $$CachedImagesTableOrderingComposer,
+          $$CachedImagesTableAnnotationComposer,
+          $$CachedImagesTableCreateCompanionBuilder,
+          $$CachedImagesTableUpdateCompanionBuilder,
+          (
+            CachedImage,
+            BaseReferences<_$AppDatabase, $CachedImagesTable, CachedImage>,
+          ),
+          CachedImage,
+          PrefetchHooks Function()
+        > {
+  $$CachedImagesTableTableManager(_$AppDatabase db, $CachedImagesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CachedImagesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CachedImagesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CachedImagesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> url = const Value.absent(),
+                Value<Uint8List> bytes = const Value.absent(),
+                Value<DateTime> fetchedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CachedImagesCompanion(
+                url: url,
+                bytes: bytes,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String url,
+                required Uint8List bytes,
+                required DateTime fetchedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CachedImagesCompanion.insert(
+                url: url,
+                bytes: bytes,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CachedImagesTable, CachedImage>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CachedImagesTable,
+                    CachedImage
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CachedImagesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CachedImagesTable,
+      CachedImage,
+      $$CachedImagesTableFilterComposer,
+      $$CachedImagesTableOrderingComposer,
+      $$CachedImagesTableAnnotationComposer,
+      $$CachedImagesTableCreateCompanionBuilder,
+      $$CachedImagesTableUpdateCompanionBuilder,
+      (
+        CachedImage,
+        BaseReferences<_$AppDatabase, $CachedImagesTable, CachedImage>,
+      ),
+      CachedImage,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5613,4 +6050,6 @@ class $AppDatabaseManager {
       $$WaterbodyCardsTableTableManager(_db, _db.waterbodyCards);
   $$FavoriteWaterbodiesTableTableManager get favoriteWaterbodies =>
       $$FavoriteWaterbodiesTableTableManager(_db, _db.favoriteWaterbodies);
+  $$CachedImagesTableTableManager get cachedImages =>
+      $$CachedImagesTableTableManager(_db, _db.cachedImages);
 }

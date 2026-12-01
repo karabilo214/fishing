@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 
@@ -87,6 +91,23 @@ Map<String, Object?> alertData({
   'licence': 'CC BY 4.0',
 };
 
+const nearImageUrl = '/waterbodies/w-near/images/photo?v=3063f546cad5';
+
+/// A valid 1×1 PNG, served as the waterbody picture in tests.
+final Uint8List pictureBytes = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhg'
+  'GAWjR9awAAAABJRU5ErkJggg==',
+);
+
+/// The picture as the API serves it.
+ResponseBody pictureResponse(RequestOptions _) => ResponseBody.fromBytes(
+  pictureBytes,
+  200,
+  headers: {
+    Headers.contentTypeHeader: ['image/webp'],
+  },
+);
+
 /// `GET /waterbodies/nearby` response: a lake next to the point and one
 /// further away.
 Map<String, Object?> nearbyData() => {
@@ -102,6 +123,21 @@ Map<String, Object?> nearbyData() => {
         'type': 'Point',
         'coordinates': [27.1, 61.9],
       },
+      'outline_preview': {
+        'type': 'MultiPolygon',
+        'coordinates': [
+          [
+            [
+              [27.0, 61.8],
+              [27.2, 61.8],
+              [27.2, 62.0],
+              [27.0, 62.0],
+              [27.0, 61.8],
+            ],
+          ],
+        ],
+      },
+      'image': null,
     },
     {
       'id': 'w-near',
@@ -111,6 +147,19 @@ Map<String, Object?> nearbyData() => {
       'centroid': {'latitude': 61.01, 'longitude': 24.02},
       'distance_m': 600.0,
       'geometry': null,
+      'outline_preview': null,
+      'image': {
+        'url': nearImageUrl,
+        'kind': 'photo',
+        'width': 640,
+        'height': 360,
+        'source': 'wikimedia-commons',
+        'author': 'A. Kuvaaja',
+        'licence': 'CC BY-SA 3.0',
+        'licence_url': null,
+        'attribution': 'Photo: A. Kuvaaja, CC BY-SA 3.0, via Wikimedia Commons',
+        'captured_on': '2025-07-17',
+      },
     },
   ],
 };

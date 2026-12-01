@@ -2,3 +2,8 @@
 pyogrio==0.11.1
 shapely==2.1.1
 osmium==4.3.2
+# Satellite views (sentinel_previews.py).
+numpy==2.3.5
+rasterio==1.4.3
+pystac-client==0.8.6
+pillow==11.3.0

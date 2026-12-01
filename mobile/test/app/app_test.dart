@@ -168,6 +168,7 @@ void main() {
         (_) => json(200, {'data': forecastData()}),
       )
       ..on('GET', '/waterbodies/nearby', (_) => json(200, nearbyData()))
+      ..on('GET', nearImageUrl, pictureResponse)
       ..on(
         'GET',
         '/weather/alerts',
@@ -207,6 +208,12 @@ void main() {
     expect(find.text('We suggest'), findsOneWidget);
     expect(find.text('Pyhäjärvi'), findsOneWidget);
     expect(find.text('Bite index coming soon'), findsWidgets);
+    // The picture from an open source carries its credit.
+    expect(
+      find.text('Photo: A. Kuvaaja, CC BY-SA 3.0, via Wikimedia Commons'),
+      findsOneWidget,
+    );
+    expect(find.byType(Image), findsWidgets);
     expect(find.text('Sleet'), findsNothing);
     final strip = find.textContaining('1.5\u00a0°C');
     expect(strip, findsOneWidget);

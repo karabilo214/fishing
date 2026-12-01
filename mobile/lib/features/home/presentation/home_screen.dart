@@ -8,6 +8,7 @@ import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
 import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
+import 'package:fishtactix/features/home/presentation/waterbody_silhouette.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
@@ -164,7 +165,7 @@ class _CarouselState extends State<_Carousel> {
         const SizedBox(height: 8),
         SizedBox(
           // Large text must not be cut off.
-          height: 196 * scale.clamp(1, 1.6),
+          height: 230 * scale.clamp(1, 1.6),
           child: PageView.builder(
             controller: _pages,
             itemCount: items.length,
@@ -206,7 +207,7 @@ class _CarouselState extends State<_Carousel> {
   }
 }
 
-class _WaterbodyCard extends StatelessWidget {
+class _WaterbodyCard extends ConsumerWidget {
   const new({
     required this.waterbody,
     required this.offered,
@@ -221,10 +222,17 @@ class _WaterbodyCard extends StatelessWidget {
   final MeasurementFormatter format;
   final VoidCallback onTap;
 
+  /// Text on the picture stays readable over any photo.
+  static const _onPicture = Color(0xFFFFFFFF);
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final image = waterbody.image;
+    final bytes = image == null
+        ? null
+        : ref.watch(cachedImageProvider(image.url)).value;
     final distance = waterbody.distanceM;
     final kind = switch (waterbody.kind) {
       'lake' => l10n.waterbodyKindLake,
@@ -233,9 +241,6 @@ class _WaterbodyCard extends StatelessWidget {
       _ => null,
     };
     final area = waterbody.areaM2;
-    // The offered card is filled with the accent: its content uses the
-    // matching foreground so icons stay visible.
-    final foreground = offered ? theme.colorScheme.onPrimaryContainer : null;
     final facts = [
       ?kind,
       if (area != null) format.area(area),
@@ -245,63 +250,134 @@ class _WaterbodyCard extends StatelessWidget {
           format.distance(distance, fractionDigits: distance >= 10000 ? 0 : 1),
         ),
     ].join(' · ');
+    final label = offered
+        ? l10n.homeOffered
+        : waterbody.favorite
+        ? l10n.homeFavorite
+        : l10n.homeNearby;
 
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
-      color: offered ? theme.colorScheme.primaryContainer : null,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: offered
+            ? BorderSide(color: theme.colorScheme.primary, width: 2)
+            : BorderSide.none,
+      ),
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    waterbody.favorite ? Icons.star : Icons.place_outlined,
-                    size: 18,
-                    color: foreground ?? theme.colorScheme.primary,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (bytes != null)
+              Image.memory(
+                bytes,
+                fit: BoxFit.cover,
+                gaplessPlayback: true,
+                excludeFromSemantics: true,
+              )
+            else
+              WaterbodySilhouette(rings: waterbody.outline),
+            // Darkens the lower part so the text reads over any picture.
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.35, 1],
+                  colors: [Color(0x00000000), Color(0xCC000000)],
+                ),
+              ),
+            ),
+            Positioned(
+              top: 12,
+              left: 12,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: offered
+                      ? theme.colorScheme.primary
+                      : const Color(0x99000000),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
                   ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      offered
-                          ? l10n.homeOffered
-                          : waterbody.favorite
-                          ? l10n.homeFavorite
-                          : l10n.homeNearby,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: foreground,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        waterbody.favorite ? Icons.star : Icons.place_outlined,
+                        size: 16,
+                        color: offered
+                            ? theme.colorScheme.onPrimary
+                            : _onPicture,
                       ),
-                    ),
+                      const SizedBox(width: 4),
+                      Text(
+                        label,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: offered
+                              ? theme.colorScheme.onPrimary
+                              : _onPicture,
+                        ),
+                      ),
+                    ],
                   ),
-                  Icon(Icons.chevron_right, color: foreground),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 16,
+              right: 16,
+              bottom: 12,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    waterbody.name ?? l10n.mapUnnamedWaterbody,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: _onPicture,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (facts.isNotEmpty)
+                    Text(
+                      facts,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: _onPicture,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  const SizedBox(height: 6),
+                  const BiteIndexLabel(color: _onPicture),
                 ],
               ),
-              const SizedBox(height: 8),
-              Text(
-                waterbody.name ?? l10n.mapUnnamedWaterbody,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  color: foreground,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              if (facts.isNotEmpty)
-                Text(
-                  facts,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: foreground,
-                  ),
-                  maxLines: 1,
+            ),
+            // The credit the picture's licence requires.
+            if (image != null && bytes != null)
+              Positioned(
+                top: 14,
+                right: 12,
+                left: 140,
+                child: Text(
+                  image.attribution,
+                  textAlign: TextAlign.end,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: _onPicture,
+                    shadows: const [
+                      Shadow(color: Color(0xCC000000), blurRadius: 3),
+                    ],
+                  ),
                 ),
-              const Spacer(),
-              BiteIndexLabel(color: foreground),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );

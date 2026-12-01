@@ -18,6 +18,8 @@ _Не заполнено._
 
 Глубины (модуль `Waterbody`, 2.3.4): `bathymetry_datasets`, `waterbody_depth_zones`, `waterbody_depth_layers`, `waterbody_names`, `name_datasets` (имена OSM, ADR-0017); избранное — `favorite_waterbodies` (синхронизируемая, tombstone, 2.3.6) — `docs/BATHYMETRY.md`.
 
+Картинки водоёмов (модуль `Waterbody`, ADR-0018): `waterbody_images` — по одной картинке каждого вида (`photo`, `satellite`) на водоём. В записи путь на медиадиске, SHA-256, размер, источник, автор, лицензия, ссылка на неё, подпись и дата съёмки.
+
 ## Индексы и PostGIS
 
 _Не заполнено._

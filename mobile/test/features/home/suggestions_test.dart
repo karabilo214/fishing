@@ -71,7 +71,8 @@ void main() {
     setUp(() {
       db = AppDatabase(NativeDatabase.memory());
       adapter = FakeAdapter()
-        ..on('GET', '/waterbodies/nearby', (_) => json(200, nearbyData()));
+        ..on('GET', '/waterbodies/nearby', (_) => json(200, nearbyData()))
+        ..on('GET', nearImageUrl, pictureResponse);
       final dio = Dio(BaseOptions(baseUrl: 'http://test/api/v1'))
         ..httpClientAdapter = adapter;
       now = DateTime(2026, 12, 1, 9);
@@ -82,7 +83,7 @@ void main() {
 
     test('keeps the nearest without outlines and refreshes daily', () async {
       await repo.refresh(point);
-      expect(adapter.requests.single.queryParameters, {
+      expect(adapter.requests.first.queryParameters, {
         'lat': 61.0,
         'lon': 24.0,
         'radius_m': 25000,
@@ -97,13 +98,50 @@ void main() {
 
       now = now.add(const Duration(hours: 5));
       await repo.refresh(point);
-      expect(adapter.requests, hasLength(1));
+      // The list and its one picture; nothing again within a day.
+      expect(adapter.requests.map((r) => r.path), [
+        '/waterbodies/nearby',
+        nearImageUrl,
+      ]);
       await repo.refresh(const GridPoint(61.5, 24));
-      expect(adapter.requests, hasLength(2));
+      // A new place: a new list, but the cached picture is not fetched again.
+      expect(adapter.requests, hasLength(3));
 
       final list = await repo.watch(null).first;
       expect(list.map((w) => w.id), ['w-near', 'w-far']);
+      expect(list.first.image!.attribution, contains('CC BY-SA 3.0'));
+      expect(list.last.image, isNull);
+      expect(list.last.outline.single, hasLength(5));
     });
+
+    test(
+      'keeps pictures of the current list only, works without them',
+      () async {
+        await repo.refresh(point);
+        expect(await repo.watchImage(nearImageUrl).first, pictureBytes);
+
+        adapter.on(
+          'GET',
+          '/waterbodies/nearby',
+          (_) => json(200, {
+            'data': [(nearbyData()['data']! as List<Object?>).first],
+          }),
+        );
+        await repo.refresh(point, force: true);
+        expect(await db.select(db.cachedImages).get(), isEmpty);
+
+        // A picture that cannot be fetched leaves the card with its silhouette.
+        adapter.routes.remove('GET $nearImageUrl');
+        adapter.on(
+          'GET',
+          '/waterbodies/nearby',
+          (_) => json(200, nearbyData()),
+        );
+        await repo.refresh(point, force: true);
+        expect(await repo.watchImage(nearImageUrl).first, isNull);
+        expect(await repo.watch(null).first, hasLength(2));
+      },
+    );
 
     test("lists the owner's favourites with the nearby", () async {
       await repo.refresh(point);

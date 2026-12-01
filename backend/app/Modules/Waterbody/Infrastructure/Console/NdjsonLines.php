@@ -27,4 +27,24 @@ final class NdjsonLines
             $gzip ? gzclose($handle) : fclose($handle);
         }
     }
+
+    /**
+     * Decoded JSON objects of the non-empty lines.
+     *
+     * @return Generator<int, array<string, mixed>>
+     */
+    public static function objects(string $path): Generator
+    {
+        foreach (self::read($path) as $number => $line) {
+            if (trim($line) === '') {
+                continue;
+            }
+            $decoded = json_decode($line, true, 64, JSON_THROW_ON_ERROR);
+            if (! is_array($decoded)) {
+                throw new InvalidArgumentException('Line ' . ($number + 1) . ' is not a JSON object.');
+            }
+            /** @var array<string, mixed> $decoded */
+            yield $number => $decoded;
+        }
+    }
 }

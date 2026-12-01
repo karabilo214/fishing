@@ -46,6 +46,19 @@ class ApiClient {
   Future<Map<String, dynamic>> delete(String path) =>
       _send(() => dio.delete<Map<String, dynamic>>(path));
 
+  /// A file such as a picture, as bytes.
+  Future<List<int>> getBytes(String path) async {
+    try {
+      final response = await dio.get<List<int>>(
+        path,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      return response.data ?? const [];
+    } on Object catch (e) {
+      throw toAppFailure(e);
+    }
+  }
+
   Options? _idempotency(String? key) =>
       key == null ? null : Options(headers: {'Idempotency-Key': key});
 

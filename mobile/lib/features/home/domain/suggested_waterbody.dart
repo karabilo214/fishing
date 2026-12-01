@@ -1,5 +1,53 @@
 import 'dart:math' as math;
 
+/// A picture of a waterbody from an open source, with the credit its
+/// licence requires (shown on the picture).
+class WaterbodyImage {
+  const new({required this.url, required this.kind, required this.attribution});
+
+  static WaterbodyImage? fromJson(Object? json) {
+    if (json is! Map<String, Object?>) {
+      return null;
+    }
+    final url = json['url'];
+    final attribution = json['attribution'];
+    if (url is! String || attribution is! String) {
+      return null;
+    }
+    return WaterbodyImage(
+      url: url,
+      kind: json['kind'] as String? ?? 'photo',
+      attribution: attribution,
+    );
+  }
+
+  /// Relative to the API root; carries a version, so it is a cache key.
+  final String url;
+
+  /// photo or satellite.
+  final String kind;
+  final String attribution;
+}
+
+/// Outer rings of a GeoJSON MultiPolygon as (longitude, latitude) pairs.
+List<List<(double, double)>> outlineRings(Object? geojson) {
+  if (geojson is! Map<String, Object?> || geojson['type'] != 'MultiPolygon') {
+    return const [];
+  }
+  final rings = <List<(double, double)>>[];
+  for (final polygon in geojson['coordinates']! as List<Object?>) {
+    final outer = (polygon! as List<Object?>).first! as List<Object?>;
+    rings.add([
+      for (final point in outer)
+        (
+          ((point! as List<Object?>)[0]! as num).toDouble(),
+          ((point as List<Object?>)[1]! as num).toDouble(),
+        ),
+    ]);
+  }
+  return rings;
+}
+
 /// A waterbody offered on the home screen: the user's favourites first, then
 /// the nearest ones. Ranked by bite forecast once the model is on the device.
 class SuggestedWaterbody {
@@ -12,6 +60,8 @@ class SuggestedWaterbody {
     required this.longitude,
     required this.distanceM,
     required this.favorite,
+    this.outline = const [],
+    this.image,
   });
 
   /// `GET /waterbodies/nearby` item as stored locally.
@@ -26,6 +76,8 @@ class SuggestedWaterbody {
       longitude: (centroid?['longitude'] as num?)?.toDouble(),
       distanceM: (json['distance_m'] as num?)?.toDouble(),
       favorite: false,
+      outline: outlineRings(json['outline_preview']),
+      image: WaterbodyImage.fromJson(json['image']),
     );
   }
 
@@ -43,6 +95,10 @@ class SuggestedWaterbody {
   /// From the approximate position the list was made for.
   final double? distanceM;
   final bool favorite;
+
+  /// Light outline for a silhouette when there is no picture.
+  final List<List<(double, double)>> outline;
+  final WaterbodyImage? image;
 }
 
 /// Favourites within [favoriteRadiusM] first, then the nearest others, then
@@ -74,6 +130,8 @@ List<SuggestedWaterbody> suggest({
               _ => null,
             },
         favorite: true,
+        outline: byId[f.id]?.outline ?? const [],
+        image: byId[f.id]?.image,
       ),
   ]..sort(_byDistance);
   final ids = {for (final f in favs) f.id};

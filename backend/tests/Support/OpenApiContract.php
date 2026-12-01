@@ -34,6 +34,12 @@ final class OpenApiContract
         $mediaType = trim(explode(';', $response->headers->get('Content-Type', ''))[0]);
         $schema = $definition->content->{$mediaType}->schema ?? null;
         Assert::assertInstanceOf(stdClass::class, $schema, "Undocumented media type: {$mediaType}");
+        if (! str_contains($mediaType, 'json')) {
+            // A file (e.g. image/webp): documented media type and a non-empty body suffice.
+            Assert::assertNotSame('', $response->getContent(), "Empty {$mediaType} body.");
+
+            return;
+        }
         $root = (object) [
             '$schema' => 'https://json-schema.org/draft/2020-12/schema',
             'components' => $document->components,

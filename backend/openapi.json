@@ -1358,6 +1358,73 @@
                 }
             }
         },
+        "/waterbodies/{waterbody}/images/{kind}": {
+            "get": {
+                "operationId": "waterbody.image",
+                "summary": "The picture of a waterbody (WebP). The URL in the waterbody's `image` carries a version,\nso the file may be cached for a year. Its licence and author come with `image`",
+                "tags": [
+                    "Waterbody"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "kind",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "image/webp": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Cache-Control": {
+                                "schema": {
+                                    "type": "string",
+                                    "const": "public, max-age=31536000, immutable"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/waterbodies/{waterbody}/route": {
             "get": {
                 "operationId": "waterbody.route",
@@ -3031,6 +3098,78 @@
                             "longitude"
                         ]
                     },
+                    "outline_preview": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Light outline for a silhouette (GeoJSON MultiPolygon, ~100 vertices); small islands may be missing.",
+                        "additionalProperties": {}
+                    },
+                    "image": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Picture from an open source: a photo before a satellite view; null when none yet.\nThe credit line must be shown with it.",
+                        "properties": {
+                            "url": {
+                                "type": "string"
+                            },
+                            "kind": {
+                                "type": "string",
+                                "enum": [
+                                    "photo",
+                                    "satellite"
+                                ]
+                            },
+                            "width": {
+                                "type": "integer"
+                            },
+                            "height": {
+                                "type": "integer"
+                            },
+                            "source": {
+                                "type": "string"
+                            },
+                            "author": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "licence": {
+                                "type": "string"
+                            },
+                            "licence_url": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "attribution": {
+                                "type": "string"
+                            },
+                            "captured_on": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "url",
+                            "kind",
+                            "width",
+                            "height",
+                            "source",
+                            "author",
+                            "licence",
+                            "licence_url",
+                            "attribution",
+                            "captured_on"
+                        ]
+                    },
                     "distance_m": {
                         "type": [
                             "number",
@@ -3072,6 +3211,8 @@
                     "volume",
                     "elevation_m",
                     "centroid",
+                    "outline_preview",
+                    "image",
                     "distance_m",
                     "geometry",
                     "source"
