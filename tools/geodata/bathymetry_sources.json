@@ -164,13 +164,12 @@
       },
       "product_imported": true,
       "local_import": {
-        "waterbodies": 350125,
-        "raster_tiles": 383330,
-        "storage_bytes": 2016575488,
+        "waterbodies": 1427688,
+        "raster_tiles": 1536286,
         "missing_waterbodies": 0
       },
       "world_expansion": {
-        "status": "prepared_local_append_and_staging_transfer_running",
+        "status": "local_verified_staging_models_running",
         "world_waterbodies": 1427688,
         "additional_rasters": 1077563,
         "missing_source_ids": [],
