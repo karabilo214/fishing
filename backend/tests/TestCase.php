@@ -16,6 +16,11 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
         Http::preventStrayRequests();
+        // Like Redis in production: cached values are serialized, and objects are not
+        // allowed back (cache.serializable_classes = false).
+        config(['cache.stores.array.serialize' => true]);
+        app('cache')->forgetDriver('array');
+        app()->forgetInstance('cache.store');
     }
 
     /**

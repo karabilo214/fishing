@@ -117,16 +117,24 @@ final readonly class WeatherService
     /** @return list<WeatherHour> */
     private function withHistory(Coordinates $at, ProviderForecast $forecast, DateTimeImmutable $now): array
     {
-        $key = 'weather:history:' . $forecast->provider . ':' . $at->key();
-        /** @var array<int, WeatherHour> $series */
-        $series = $this->cache->get($key, []);
+        // v2: plain arrays; v1 held objects, which a serializing cache cannot return.
+        $key = 'weather:history:v2:' . $forecast->provider . ':' . $at->key();
         $cutoff = $now->getTimestamp() - self::HISTORY_SECONDS;
+        /** @var array<int, WeatherHour> $series */
+        $series = [];
+        $cached = $this->cache->get($key, []);
+        foreach (is_array($cached) ? $cached : [] as $item) {
+            if (is_array($item) && is_int($item['t'] ?? null) && is_array($item['v'] ?? null)) {
+                /** @var array{t: int, v: list<float|null>, s: string|null} $item */
+                $series[$item['t']] = WeatherHour::fromArray($item);
+            }
+        }
         foreach ($forecast->hours as $hour) {
             $series[$hour->time->getTimestamp()] = $hour;
         }
         $series = array_filter($series, static fn(WeatherHour $h): bool => $h->time->getTimestamp() >= $cutoff);
         ksort($series);
-        $this->cache->put($key, $series, self::HISTORY_SECONDS + 3600);
+        $this->cache->put($key, array_values(array_map(static fn(WeatherHour $h): array => $h->toArray(), $series)), self::HISTORY_SECONDS + 3600);
 
         return array_values($series);
     }

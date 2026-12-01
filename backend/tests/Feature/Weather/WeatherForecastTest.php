@@ -82,6 +82,25 @@ it('reports pressure change only where both ends of the window exist', function 
         ->and($change['48h'])->toBeNull();
 });
 
+it('keeps past hours from an earlier forecast in a serializing cache', function (): void {
+    // Found on the emulator: cached hours came back as __PHP_Incomplete_Class once the
+    // fresh forecast no longer contained them, and the forecast failed.
+    configureMet();
+    Http::fakeSequence('api.met.no/*')
+        ->push(metResponse('2026-11-30T10:00:00Z', 6, 1000.0), 200, ['Expires' => now()->addMinutes(10)->toRfc7231String()])
+        ->push(metResponse('2026-11-30T14:00:00Z', 6, 1010.0), 200, ['Expires' => now()->addHours(3)->toRfc7231String()]);
+
+    $this->getJson('/api/v1/weather/forecast?lat=61&lon=25')->assertOk();
+    Carbon::setTestNow('2026-11-30T14:20:00Z');
+    $data = $this->getJson('/api/v1/weather/forecast?lat=61&lon=25')->assertOk()->json('data');
+
+    expect($data['hours'][0]['time'])->toBe('2026-11-30T10:00:00Z')
+        ->and($data['hours'][0]['kind'])->toBe('earlier_forecast')
+        ->and($data['hours'][0]['air_temperature_k'])->toEqualWithDelta(275.65, 1e-9)
+        // 14:00 now (1010 hPa) against 11:00 from the earlier forecast (1001 hPa).
+        ->and($data['pressure_change_pa']['3h'])->toEqualWithDelta(900.0, 1e-9);
+});
+
 it('serves from cache until Expires and revalidates with If-Modified-Since', function (): void {
     configureMet();
     Http::fakeSequence('api.met.no/*')
