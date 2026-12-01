@@ -121,6 +121,10 @@ nice -n 10 ionice -c3 docker compose --env-file /opt/fishtactix/staging/.env -f 
 
 Загружено 30.11.2026 с разрешения заказчика: HydroLAKES Евразия (350 125 водоёмов, ~2 мин) и SYKE (42 062 зоны у 1 110 водоёмов, 1 059 имён). База staging выросла примерно на 1,6 ГБ. 01.12.2026, тоже с разрешения заказчика: названия OSM по Европе и России (48 файлов, 8,2 МБ, контрольные суммы в `osm.sha256` рядом с файлами).
 
+Картинки водоёмов (ADR-0018), 01.12.2026, с разрешения заказчика: Финляндия — 7 890 спутниковых снимков и 482 фото, архив 223 МБ с проверкой SHA-256. Файлы лежат в `/opt/fishtactix/staging/import/images/{previews-fi,photos-fi}`, импорт — `waterbody-images:import /import/<каталог>/manifest.ndjson` с подключённым `/opt/fishtactix/staging/import/images:/import:ro`. Файлы копируются на медиатом `media`.
+
+Медиатом был создан пустым с владельцем root, и приложение не могло писать в него. Владелец исправлен один раз (`chown` в одноразовом контейнере от root). Образ теперь сам создаёт `storage/app/media/{public,private}` с владельцем `www-data`, поэтому новый том получает правильные права.
+
 **Ключ Google Maps Platform** (`GOOGLE_MAPS_SERVER_KEY`, Routes API) добавлен в `.env` staging 30.11.2026 с разрешения заказчика. Ключ ограничен IP сервера. После правки `.env` контейнеры пересоздаются штатным `deploy.sh` для развёрнутого коммита.
 
 **Деплой:** `/opt/fishtactix/staging/repo/infrastructure/staging/deploy.sh [git-ref]`. Скрипт забирает коммит, собирает образы, применяет миграции и перезапускает сервисы с ожиданием health-check.

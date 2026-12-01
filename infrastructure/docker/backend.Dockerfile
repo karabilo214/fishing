@@ -26,8 +26,12 @@ COPY infrastructure/docker/php/php.prod.ini /usr/local/etc/php/conf.d/zz-app.ini
 COPY infrastructure/docker/php/entrypoint.sh /usr/local/bin/app-entrypoint
 COPY --from=vendor --chown=www-data:www-data /var/www/html /var/www/html
 
+# The media volume is created from this directory: it must belong to the app user,
+# or a fresh volume is root-owned and pictures cannot be written.
 RUN chmod +x /usr/local/bin/app-entrypoint \
     && rm -rf tests .env .env.* phpunit.xml \
+    && mkdir -p storage/app/media/public storage/app/media/private \
+    && chown -R www-data:www-data storage/app/media \
     && php artisan package:discover --ansi
 
 USER www-data

@@ -100,6 +100,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   /// A waterbody opened from the home screen before the map was created.
   LatLng? _pendingFocus;
 
+  /// The waterbody the camera was last fitted to; refreshes do not move it.
+  String? _framedId;
+
   @override
   void initState() {
     super.initState();
@@ -229,10 +232,41 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Future<void> _show(_Selection selection) async {
     setState(() => _selection = selection);
     await _showZones(selection is _Found ? selection.facts.depths : null);
+    if (selection case _Found(:final facts)
+        when facts.summary.id != _framedId) {
+      await _frame(facts);
+    }
+  }
+
+  /// Fits the waterbody into the part of the map above the card, so its
+  /// depth zones are seen (found on the emulator: the card hid the lake).
+  Future<void> _frame(WaterbodyFacts facts) async {
+    final controller = _controller;
+    final outline = facts.outline;
+    if (controller == null || outline == null || !mounted) {
+      return;
+    }
+    _framedId = facts.summary.id;
+    final b = outline.bounds;
+    final size = MediaQuery.sizeOf(context);
+    // The card takes at most half of the screen (see the panel below).
+    await controller.animateCamera(
+      CameraUpdate.newLatLngBounds(
+        LatLngBounds(
+          southwest: LatLng(b.minLatitude, b.minLongitude),
+          northeast: LatLng(b.maxLatitude, b.maxLongitude),
+        ),
+        left: 32,
+        top: 96,
+        right: 32,
+        bottom: size.height * 0.5 + 24,
+      ),
+    );
   }
 
   Future<void> _clear() async {
     _request++;
+    _framedId = null;
     setState(() => _selection = const _Nothing());
     await _showZones(null);
   }
@@ -439,7 +473,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     _controller = controller;
                     final focus = _pendingFocus;
                     _pendingFocus = null;
-                    if (focus != null) {
+                    // A waterbody found before the map existed is fitted now.
+                    if (_selection case _Found(:final facts)) {
+                      unawaited(_frame(facts));
+                    } else if (focus != null) {
                       unawaited(
                         controller.animateCamera(
                           CameraUpdate.newLatLngZoom(focus, 11),
