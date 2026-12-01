@@ -1,0 +1,1109 @@
+{
+  "format": "hybrid-activity-pilot/v1",
+  "architecture": [
+    "source_biological_correspondence_0_1",
+    "joint_nonlinear_empirical_model",
+    "learned_out_of_fold_fusion"
+  ],
+  "audit_snapshot_sha256": {
+    "corpus": "953cfe3ba8177bcf5702af15d180757614ba7521d65f9b6c89845bd3afad14cd",
+    "audit": "a653fb22b0cac9c338e98635404adfbe5f83877d850150ec726b74495a2eba9b"
+  },
+  "biological_profile_sha256": "e59bb5bfa9e668e2bf50ea198b2e4cc73dc1da1a2068132c7e9c43982ea55816",
+  "code_sha256": {
+    "run.py": "757818ae5807f33c51878289993a7ef0f2035d6137397d537c19feb3833ff966",
+    "models.py": "f7328fa77dc4c88563b7665197110473170afd3349a91fbaee639037d008b88a",
+    "__init__.py": "0c71981e8a6cd5938825d20cb247f870e6df5dbf9fac177951022987271bbdef",
+    "conditions.py": "9858d3fad48df93daa375ad010a90e2d92a081938a8a27a7a5c448dc852dd33b",
+    "pipeline.py": "ca1041a65518af54c42c0dfccd3406cad8a8294fd161a5a6375b387f25b71919",
+    "biology.py": "480b76346671953dc66d5c9b1e515ab67ad18d5df1d718993f6a9a7433251819",
+    "evidence.py": "4685ba844a8d7d39451fdf11570e912e911b059169e760bad9645b952ad49bbe"
+  },
+  "epochs": 160,
+  "individual_coefficient_confirmation_required": false,
+  "publication_unit": "validated_complete_model",
+  "deployed_to_product": false,
+  "limitations": [
+    "Biological profiles currently cover three sourced species; not all ten biological functions have source parameters/current observations.",
+    "Environment temperature ranges are not silently treated as feeding optima or lethal boundaries.",
+    "Pilot scores are experimental activity indices, not event chances, expected catches or a forecast for the user's current location.",
+    "No fixed bonus for agreement; learned fusion can amplify, damp or reverse a branch contribution."
+  ],
+  "local_report": "research-data/discovery/hybrid-activity-20261201-final/report.json",
+  "local_report_sha256": "f2055c03c0f9150d93bd1aff1b46233724b391d02bf09316f71135ab94fa7087",
+  "runs": [
+    {
+      "cohort": "turunen2022-perch-ice/seconds",
+      "scheme": "unseen_waterbody",
+      "unusable_reason": null,
+      "summary": {
+        "typical": {
+          "observations": 49,
+          "exact_level_fraction": 0.20408163265306123,
+          "within_one_level_fraction": 0.4489795918367347,
+          "mean_absolute_level_error": 1.346938775510204,
+          "large_error_two_or_more_levels_fraction": 0.5510204081632653,
+          "balanced_recall_present_levels": 0.2,
+          "macro_f1_present_or_predicted_levels": 0.06779661016949153,
+          "actual_level_counts": [
+            16,
+            4,
+            10,
+            8,
+            11
+          ],
+          "predicted_level_counts": [
+            0,
+            0,
+            49,
+            0,
+            0
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              0,
+              0,
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              11,
+              0,
+              0
+            ]
+          ]
+        },
+        "biology": {
+          "test_rows": 0,
+          "status": "no_applicable_branch"
+        },
+        "neural": {
+          "observations": 49,
+          "exact_level_fraction": 0.16326530612244897,
+          "within_one_level_fraction": 0.3877551020408163,
+          "mean_absolute_level_error": 1.7959183673469388,
+          "large_error_two_or_more_levels_fraction": 0.6122448979591837,
+          "balanced_recall_present_levels": 0.19,
+          "macro_f1_present_or_predicted_levels": 0.16731468531468532,
+          "actual_level_counts": [
+            16,
+            4,
+            10,
+            8,
+            11
+          ],
+          "predicted_level_counts": [
+            9,
+            4,
+            16,
+            14,
+            6
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              2,
+              0,
+              6,
+              4,
+              4
+            ],
+            [
+              0,
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              5,
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              3,
+              3,
+              1
+            ],
+            [
+              2,
+              1,
+              4,
+              4,
+              0
+            ]
+          ]
+        },
+        "fusion": {
+          "observations": 49,
+          "exact_level_fraction": 0.16326530612244897,
+          "within_one_level_fraction": 0.3877551020408163,
+          "mean_absolute_level_error": 1.7959183673469388,
+          "large_error_two_or_more_levels_fraction": 0.6122448979591837,
+          "balanced_recall_present_levels": 0.19,
+          "macro_f1_present_or_predicted_levels": 0.16731468531468532,
+          "actual_level_counts": [
+            16,
+            4,
+            10,
+            8,
+            11
+          ],
+          "predicted_level_counts": [
+            9,
+            4,
+            16,
+            14,
+            6
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              2,
+              0,
+              6,
+              4,
+              4
+            ],
+            [
+              0,
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              5,
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              3,
+              3,
+              1
+            ],
+            [
+              2,
+              1,
+              4,
+              4,
+              0
+            ]
+          ]
+        }
+      },
+      "folds": [
+        {
+          "held_out": "turunen2022-perch-ice:Aitalampi",
+          "training_rows": 42,
+          "test_rows": 7,
+          "fold_id": "c67815b47cfce1fc5838",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "ce5ae3440e1e9af9857671dd05601182498a9c31ba47d7214a40b51143aff475",
+          "prediction_sha256": "6f817fc10fd2c826f392d12c41a6de95b2da6c41767af38aeefb53fc190aab9a"
+        },
+        {
+          "held_out": "turunen2022-perch-ice:Hirsikankaan rasku",
+          "training_rows": 43,
+          "test_rows": 6,
+          "fold_id": "43edd9785ca616b78f31",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "1b7b621bbedf212f895d5176cd77b7e202636f72734388799f85e64283e46cef",
+          "prediction_sha256": "90a50396e826dd6eb65e9e2d0551d0416a9cb671ac7bb130415d38078fc68e21"
+        },
+        {
+          "held_out": "turunen2022-perch-ice:Hukkalampi",
+          "training_rows": 43,
+          "test_rows": 6,
+          "fold_id": "d44142c8855cdb63aa83",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "9384e18ee23f2788efebbb35192a01beb820cf70396f618134750eb7852c0e78",
+          "prediction_sha256": "4e9d16f7c033297fc1154effb7f3bf960587e3aeadd22969b292a6b19d6d8328"
+        },
+        {
+          "held_out": "turunen2022-perch-ice:Iso Saunaj\u00e4rvi",
+          "training_rows": 47,
+          "test_rows": 2,
+          "fold_id": "df29783ad122cd2a25ae",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "32cece1aa64d1e2b562df218170b3bdcbebd1531abd31a28a430092b50e2365b",
+          "prediction_sha256": "36fbfdca08681b4ad3ed1c458282198b5cb5f35143aceab7a7376802a7014dfe"
+        },
+        {
+          "held_out": "turunen2022-perch-ice:Kaivoslampi",
+          "training_rows": 45,
+          "test_rows": 4,
+          "fold_id": "988b2963380bf4440b9b",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "4c8d92939fadbe2b48bbd964a6c40e892fe736d465d5045564b1c5a5a8ff6efe",
+          "prediction_sha256": "821b4784b5f385a5391e5b11bd17ce4c00570939d39878e0f0773a72a2983e98"
+        },
+        {
+          "held_out": "turunen2022-perch-ice:Kangas-Piilo",
+          "training_rows": 44,
+          "test_rows": 5,
+          "fold_id": "0641ceeec6e88d9d0257",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "cf91fd48ebf28f42b028a37a131a10e4c37251ec72037c1e43206913fdb3b0ea",
+          "prediction_sha256": "30653e63c970d2741d1e4f4272936728931df64b1ffb4fef39955945b3fc035d"
+        },
+        {
+          "held_out": "turunen2022-perch-ice:Litmonlampi",
+          "training_rows": 45,
+          "test_rows": 4,
+          "fold_id": "de399d62abb8063a55f6",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "de46e4582b1e515e88ea596c133bc0a4aab56cd3326ebb3c369344e012853bc9",
+          "prediction_sha256": "b9e9ed7ffc3db253cb685e8e8a9bc4bf19b21cb797455b506903b184b7397b0c"
+        },
+        {
+          "held_out": "turunen2022-perch-ice:Pieni Saunaj\u00e4rvi",
+          "training_rows": 47,
+          "test_rows": 2,
+          "fold_id": "112676462debd70fb4d9",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "4f51bc82dc56e28099e28db02f7c00428c28d43fda5f8dfa8a07436fe22003bd",
+          "prediction_sha256": "84523317469375d0225cecf6115b7c982724de2d83bca96011c9e465ab83f088"
+        },
+        {
+          "held_out": "turunen2022-perch-ice:Pieni-Piilo",
+          "training_rows": 47,
+          "test_rows": 2,
+          "fold_id": "9117917ade546ba8db8d",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "ff3b64d6b13a0cf54bd47300190682aa3bc865ab3249a903b030da3d7fa7b0e8",
+          "prediction_sha256": "147bd8ef19e5b384d3e327c16bf3560abbc3950f00ec678a71902bb9061e751e"
+        },
+        {
+          "held_out": "turunen2022-perch-ice:Valkea M\u00e4ntyj\u00e4rvi",
+          "training_rows": 42,
+          "test_rows": 7,
+          "fold_id": "ae2438cb98448a7eb2a3",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "f3a9813f5b8d2f3726fc50408f048f55f029ce72ca6d7fd49b0ff17334f2ad25",
+          "prediction_sha256": "b40f5c09e0cc9433db7fa25396c6d6ac3c2ea11b90e12e569f49c5eebac4482e"
+        },
+        {
+          "held_out": "turunen2022-perch-ice:Valkealampi",
+          "training_rows": 45,
+          "test_rows": 4,
+          "fold_id": "ccd532e41cfa4e03c9b4",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "463ba95e200e12a3dde36bdc7f631d10678586ad75db3a258af47a87166d3d84",
+          "prediction_sha256": "257873039778b1a290e1d7e1865eacd0b7e8c36a2a36334d03d6710410e53eaa"
+        }
+      ]
+    },
+    {
+      "cohort": "turunen2022-perch-ice/seconds",
+      "scheme": "future_time",
+      "unusable_reason": null,
+      "summary": {
+        "typical": {
+          "observations": 5,
+          "exact_level_fraction": 0.4,
+          "within_one_level_fraction": 0.8,
+          "mean_absolute_level_error": 0.8,
+          "large_error_two_or_more_levels_fraction": 0.2,
+          "balanced_recall_present_levels": 0.3333333333333333,
+          "macro_f1_present_or_predicted_levels": 0.19047619047619047,
+          "actual_level_counts": [
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          "predicted_level_counts": [
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "biology": {
+          "test_rows": 0,
+          "status": "no_applicable_branch"
+        },
+        "neural": {
+          "observations": 5,
+          "exact_level_fraction": 0.4,
+          "within_one_level_fraction": 0.6,
+          "mean_absolute_level_error": 1.0,
+          "large_error_two_or_more_levels_fraction": 0.4,
+          "balanced_recall_present_levels": 0.5,
+          "macro_f1_present_or_predicted_levels": 0.3333333333333333,
+          "actual_level_counts": [
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          "predicted_level_counts": [
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "fusion": {
+          "observations": 5,
+          "exact_level_fraction": 0.4,
+          "within_one_level_fraction": 0.6,
+          "mean_absolute_level_error": 1.0,
+          "large_error_two_or_more_levels_fraction": 0.4,
+          "balanced_recall_present_levels": 0.5,
+          "macro_f1_present_or_predicted_levels": 0.3333333333333333,
+          "actual_level_counts": [
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          "predicted_level_counts": [
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "folds": [
+        {
+          "held_out": "2021-04-16",
+          "training_rows": 44,
+          "test_rows": 5,
+          "fold_id": "e020b9194014b09c04a2",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "6aea7c3b31c24384d19d39b870b26f5c243d187f6da2efaed4b5ca4896fd292b",
+          "prediction_sha256": "230dc93392fb7b756f5f2b6d30b39ef7edb703bc12283949336c5d552cd082d1"
+        }
+      ]
+    },
+    {
+      "cohort": "turunen2026-pike-cpue/seconds",
+      "scheme": "unseen_waterbody",
+      "unusable_reason": null,
+      "summary": {
+        "typical": {
+          "observations": 50,
+          "exact_level_fraction": 0.22,
+          "within_one_level_fraction": 0.42,
+          "mean_absolute_level_error": 1.36,
+          "large_error_two_or_more_levels_fraction": 0.58,
+          "balanced_recall_present_levels": 0.2,
+          "macro_f1_present_or_predicted_levels": 0.07213114754098361,
+          "actual_level_counts": [
+            19,
+            2,
+            11,
+            8,
+            10
+          ],
+          "predicted_level_counts": [
+            0,
+            0,
+            50,
+            0,
+            0
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              0,
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              11,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0
+            ]
+          ]
+        },
+        "biology": {
+          "observations": 50,
+          "exact_level_fraction": 0.2,
+          "within_one_level_fraction": 0.42,
+          "mean_absolute_level_error": 1.38,
+          "large_error_two_or_more_levels_fraction": 0.58,
+          "balanced_recall_present_levels": 0.18181818181818182,
+          "macro_f1_present_or_predicted_levels": 0.06896551724137931,
+          "actual_level_counts": [
+            19,
+            2,
+            11,
+            8,
+            10
+          ],
+          "predicted_level_counts": [
+            0,
+            3,
+            47,
+            0,
+            0
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              0,
+              1,
+              18,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0,
+              0
+            ]
+          ]
+        },
+        "neural": {
+          "observations": 50,
+          "exact_level_fraction": 0.26,
+          "within_one_level_fraction": 0.54,
+          "mean_absolute_level_error": 1.48,
+          "large_error_two_or_more_levels_fraction": 0.46,
+          "balanced_recall_present_levels": 0.21004784688995218,
+          "macro_f1_present_or_predicted_levels": 0.2216176470588235,
+          "actual_level_counts": [
+            19,
+            2,
+            11,
+            8,
+            10
+          ],
+          "predicted_level_counts": [
+            13,
+            13,
+            9,
+            9,
+            6
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              7,
+              5,
+              3,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              5,
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              3,
+              3,
+              4,
+              0
+            ]
+          ]
+        },
+        "fusion": {
+          "observations": 50,
+          "exact_level_fraction": 0.1,
+          "within_one_level_fraction": 0.4,
+          "mean_absolute_level_error": 1.62,
+          "large_error_two_or_more_levels_fraction": 0.6,
+          "balanced_recall_present_levels": 0.09090909090909091,
+          "macro_f1_present_or_predicted_levels": 0.04878048780487805,
+          "actual_level_counts": [
+            19,
+            2,
+            11,
+            8,
+            10
+          ],
+          "predicted_level_counts": [
+            0,
+            14,
+            30,
+            3,
+            3
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              0,
+              4,
+              12,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              5,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              3,
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              8,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "folds": [
+        {
+          "held_out": "turunen2026-pike-cpue:H\u00e4meenlinna:Majaj\u00e4rvi",
+          "training_rows": 47,
+          "test_rows": 3,
+          "fold_id": "580c38844fd05a28879a",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "0e454af28add6f73c4642ebe082690e914b01fed73302d20389a6742b770f011",
+          "prediction_sha256": "9f791714cc92440fe7244c00d243ff77d88f1ff203fb7ac9a1ae1ca679aee16f"
+        },
+        {
+          "held_out": "turunen2026-pike-cpue:H\u00e4meenlinna:Valkea-Kotinen",
+          "training_rows": 46,
+          "test_rows": 4,
+          "fold_id": "aaed1edb126316f23bac",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "63322dbaf14e829d70f77c82b4022fe0532b3e7cb8d06b83ffcb2cc88ed70eb6",
+          "prediction_sha256": "ed0a9b7b86427ecd470ca8937e59c666bd137eb4bd6ecf55d06306af39f405db"
+        },
+        {
+          "held_out": "turunen2026-pike-cpue:Lieksa:Aitalampi",
+          "training_rows": 41,
+          "test_rows": 9,
+          "fold_id": "fc93b0bb1db89f18a7dc",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "2cd7311b39c57d1bfabc5ea79c63b58aa0d89bb4841f4df25116fd064b3eea56",
+          "prediction_sha256": "60e95bfb725262acb3c50e0e57129c553c9762b79690a88f9598394e829a8254"
+        },
+        {
+          "held_out": "turunen2026-pike-cpue:Lieksa:Hirskikaanrasku",
+          "training_rows": 47,
+          "test_rows": 3,
+          "fold_id": "c1268fbcaf8c2df0549f",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "9c7e6de08cf3ebfb5273716e8eb9537ec32b0266dd02aaac5dbf519f69caf984",
+          "prediction_sha256": "6188dddeafd59c795497775e8ecaa9eca2c7c1e3556729d36c939ab9919a61c9"
+        },
+        {
+          "held_out": "turunen2026-pike-cpue:Lieksa:Kaivoslampi",
+          "training_rows": 47,
+          "test_rows": 3,
+          "fold_id": "6daaf121bf4978cc9eb7",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "5c49f07812cf604ec8458e775630a5ffc25e5826dfebbc6153c7d98eaa121527",
+          "prediction_sha256": "3339e345f4e5498f307f8bcb3218d096a2f4148f5071eb60c78b9c1b6c25ccd0"
+        },
+        {
+          "held_out": "turunen2026-pike-cpue:Lieksa:Synkk\u00e4-Rasky",
+          "training_rows": 47,
+          "test_rows": 3,
+          "fold_id": "edae34d44042a0aa9f0b",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "b0f898f6ca4be910ce036967e27063e97879ceddeced18e1fe9f35f19633bb83",
+          "prediction_sha256": "c35a7edad81f8dd2ef7201e7b79149c31c3af46ebce8e13970aab4bb1a4ab4cb"
+        },
+        {
+          "held_out": "turunen2026-pike-cpue:Lieksa:Valkealampi",
+          "training_rows": 45,
+          "test_rows": 5,
+          "fold_id": "ebb722fb3cef52665348",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "25a4777d391b73daffee1683c422c9b2be70dc301ad680b7d44bf4cb93d50514",
+          "prediction_sha256": "ec65737902d7b72f5ebfea1745cdf340e7ee87ecdaa79dec722d07f332649825"
+        },
+        {
+          "held_out": "turunen2026-pike-cpue:Rovaniemi:Per\u00e4lampi",
+          "training_rows": 30,
+          "test_rows": 20,
+          "fold_id": "bffe140c741389971c55",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "83034571848923a1b980b3393a0aaa7269bd8d3d8fe305e72a783dadcc2494db",
+          "prediction_sha256": "17e54418c9c8320cbbb324ff13229d089c5aedc8e16dd79c651c817a1910a031"
+        }
+      ]
+    },
+    {
+      "cohort": "turunen2026-pike-cpue/seconds",
+      "scheme": "future_time",
+      "unusable_reason": null,
+      "summary": {
+        "typical": {
+          "observations": 6,
+          "exact_level_fraction": 0.3333333333333333,
+          "within_one_level_fraction": 0.5,
+          "mean_absolute_level_error": 1.1666666666666667,
+          "large_error_two_or_more_levels_fraction": 0.5,
+          "balanced_recall_present_levels": 0.25,
+          "macro_f1_present_or_predicted_levels": 0.125,
+          "actual_level_counts": [
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "predicted_level_counts": [
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        "biology": {
+          "observations": 6,
+          "exact_level_fraction": 0.3333333333333333,
+          "within_one_level_fraction": 0.5,
+          "mean_absolute_level_error": 1.1666666666666667,
+          "large_error_two_or_more_levels_fraction": 0.5,
+          "balanced_recall_present_levels": 0.25,
+          "macro_f1_present_or_predicted_levels": 0.125,
+          "actual_level_counts": [
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "predicted_level_counts": [
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        "neural": {
+          "observations": 6,
+          "exact_level_fraction": 0.6666666666666666,
+          "within_one_level_fraction": 0.6666666666666666,
+          "mean_absolute_level_error": 0.6666666666666666,
+          "large_error_two_or_more_levels_fraction": 0.3333333333333333,
+          "balanced_recall_present_levels": 0.625,
+          "macro_f1_present_or_predicted_levels": 0.575,
+          "actual_level_counts": [
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "predicted_level_counts": [
+            0,
+            0,
+            2,
+            1,
+            3
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        },
+        "fusion": {
+          "observations": 6,
+          "exact_level_fraction": 0.0,
+          "within_one_level_fraction": 0.3333333333333333,
+          "mean_absolute_level_error": 2.5,
+          "large_error_two_or_more_levels_fraction": 0.6666666666666666,
+          "balanced_recall_present_levels": 0.0,
+          "macro_f1_present_or_predicted_levels": 0.0,
+          "actual_level_counts": [
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "predicted_level_counts": [
+            4,
+            2,
+            0,
+            0,
+            0
+          ],
+          "confusion_actual_rows_predicted_columns": [
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "folds": [
+        {
+          "held_out": "2024-08-05",
+          "training_rows": 44,
+          "test_rows": 6,
+          "fold_id": "1b9988db94d6c8ea239e",
+          "saved_neural_replay_exact": true,
+          "weights_sha256": "a6ba663ff1d1121bbc332b8107b567e10c845c5b653897871450d532c0bcb2a7",
+          "prediction_sha256": "3654b529b2afb31764dffc518b93572155a2a6db71505b6bd039750f56327702"
+        }
+      ]
+    }
+  ]
+}

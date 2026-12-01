@@ -1,0 +1,39 @@
+{
+  "format": "source-biological-profiles/v1",
+  "reviewed_on": "2026-12-01",
+  "meaning": "Source descriptors become mathematical features, not unvalidated fixed activity bonuses or lethal limits.",
+  "profiles": [
+    {
+      "species": "Esox lucius",
+      "temperature_environment_range_k": [283.15, 301.15],
+      "vegetated_habitat": true,
+      "quiet_water_habitat": true,
+      "source": "https://www.fishbase.se/summary/258",
+      "source_sections": ["Environment", "Biology"],
+      "source_references": [12741, 5723, 86798],
+      "source_excerpt": "10°C - 28°C",
+      "range_role": "reported_environment_range_not_feeding_optimum_or_hard_tolerance"
+    },
+    {
+      "species": "Perca fluviatilis",
+      "temperature_environment_range_k": [283.15, 295.15],
+      "feeding_phase": "diurnal_with_sunrise_sunset",
+      "source": "https://www.fishbase.se/summary/Perca-fluviatilis.html",
+      "source_sections": ["Environment", "Biology"],
+      "source_references": [1672],
+      "source_excerpt": "10°C - 22°C",
+      "range_role": "reported_environment_range_not_feeding_optimum_or_hard_tolerance"
+    },
+    {
+      "species": "Scardinius erythrophthalmus",
+      "temperature_environment_range_k": [275.15, 295.15],
+      "vegetated_habitat": true,
+      "quiet_water_habitat": true,
+      "source": "https://www.fishbase.se/summary/2951",
+      "source_sections": ["Environment", "Biology"],
+      "source_references": [27368, 59043],
+      "source_excerpt": "2°C - 22°C",
+      "range_role": "reported_environment_range_not_feeding_optimum_or_hard_tolerance"
+    }
+  ]
+}
