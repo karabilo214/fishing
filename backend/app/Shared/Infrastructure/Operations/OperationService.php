@@ -14,9 +14,10 @@ use App\Shared\Exceptions\ApiException;
 use App\Shared\Exceptions\ErrorCode;
 use Illuminate\Contracts\Bus\Dispatcher;
 use Illuminate\Contracts\Container\Container;
-use Illuminate\Database\ConnectionInterface;
+use Illuminate\Database\Connection;
 use InvalidArgumentException;
 use LogicException;
+use Throwable;
 
 final class OperationService implements Operations
 {
@@ -26,7 +27,7 @@ final class OperationService implements Operations
     public function __construct(
         private readonly Container $container,
         private readonly Dispatcher $bus,
-        private readonly ConnectionInterface $db,
+        private readonly Connection $db,
         private readonly Quotas $quotas,
     ) {}
 
@@ -53,7 +54,7 @@ final class OperationService implements Operations
                     }
                     if (! $existing->status->isFinished()) {
                         // Repair a lost enqueue/ack with the same operation, never a second reservation.
-                        $this->bus->dispatch((new RunOperation($existing->id))->onQueue($handler->queue())->afterCommit());
+                        $this->enqueue($existing, $handler);
                     }
                     return $existing;
                 }
@@ -67,9 +68,23 @@ final class OperationService implements Operations
             if ($handler instanceof QuotaOperationHandler) {
                 $this->quotas->reserve($userId, $operation->id, $handler->quotaCharge(new OperationContext($operation->id, $userId, $payload)));
             }
-            $this->bus->dispatch((new RunOperation($operation->id))->onQueue($handler->queue())->afterCommit());
+            $this->enqueue($operation, $handler);
             return $operation;
         }, 3);
+    }
+
+    private function enqueue(Operation $operation, OperationHandler $handler): void
+    {
+        $this->db->afterCommit(function () use ($operation, $handler): void {
+            $job = (new RunOperation($operation->id))->onQueue($handler->queue())->beforeCommit();
+            try {
+                $this->bus->dispatch($job);
+            } catch (Throwable $error) {
+                // Compensate a known delivery failure; a live worker's session lock protects its result.
+                $job->failed($error);
+                throw $error;
+            }
+        });
     }
 
     private static function canonical(mixed $value): mixed

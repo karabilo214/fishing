@@ -219,3 +219,21 @@ it('requires a stable request key for a billable operation', function (): void {
     expect(Operation::query()->count())->toBe(0);
     Queue::assertNothingPushed();
 });
+
+it('releases a committed reservation when sending the queue job fails after commit', function (): void {
+    $dispatcher = Mockery::mock(Illuminate\Contracts\Bus\Dispatcher::class);
+    $dispatcher->shouldReceive('dispatch')->once()->andReturnUsing(function (): void {
+        DB::afterCommit(static function (): void {
+            throw new RuntimeException('Queue delivery failed');
+        });
+    });
+    app()->instance(Illuminate\Contracts\Bus\Dispatcher::class, $dispatcher);
+    $key = (string) Str::uuid();
+    expect(fn() => app(Operations::class)->start($this->user->id, 'test.paid-quota', [], $key))->toThrow(RuntimeException::class);
+    $stored = Operation::query()->firstOrFail();
+    expect($stored->status)->toBe(OperationStatus::Failed)
+        ->and($this->quotas->balancesFor($this->user->id)[0]->availableUnits())->toBe(2)
+        ->and($this->quotas->balancesFor($this->user->id)[0]->reservedUnits)->toBe(0)
+        ->and($this->quotas->reservation($this->user->id, $stored->id)->state)->toBe(QuotaState::Released);
+    expect(app(Operations::class)->start($this->user->id, 'test.paid-quota', [], $key)->id)->toBe($stored->id);
+});
