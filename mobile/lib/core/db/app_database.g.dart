@@ -3935,6 +3935,691 @@ class CachedImagesCompanion extends UpdateCompanion<CachedImage> {
   }
 }
 
+class $ActivityChecksTable extends ActivityChecks
+    with TableInfo<$ActivityChecksTable, ActivityCheck> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ActivityChecksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _waterbodyIdMeta = const VerificationMeta(
+    'waterbodyId',
+  );
+  @override
+  late final GeneratedColumn<String> waterbodyId = GeneratedColumn<String>(
+    'waterbody_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _speciesMeta = const VerificationMeta(
+    'species',
+  );
+  @override
+  late final GeneratedColumn<String> species = GeneratedColumn<String>(
+    'species',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _modelVersionMeta = const VerificationMeta(
+    'modelVersion',
+  );
+  @override
+  late final GeneratedColumn<String> modelVersion = GeneratedColumn<String>(
+    'model_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _inputsMeta = const VerificationMeta('inputs');
+  @override
+  late final GeneratedColumn<String> inputs = GeneratedColumn<String>(
+    'inputs',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _predictionMeta = const VerificationMeta(
+    'prediction',
+  );
+  @override
+  late final GeneratedColumn<String> prediction = GeneratedColumn<String>(
+    'prediction',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _observedCountMeta = const VerificationMeta(
+    'observedCount',
+  );
+  @override
+  late final GeneratedColumn<int> observedCount = GeneratedColumn<int>(
+    'observed_count',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _durationMinutesMeta = const VerificationMeta(
+    'durationMinutes',
+  );
+  @override
+  late final GeneratedColumn<double> durationMinutes = GeneratedColumn<double>(
+    'duration_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reportedAtMeta = const VerificationMeta(
+    'reportedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> reportedAt = GeneratedColumn<DateTime>(
+    'reported_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    ownerId,
+    waterbodyId,
+    species,
+    modelVersion,
+    inputs,
+    prediction,
+    createdAt,
+    observedCount,
+    durationMinutes,
+    reportedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'activity_checks';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ActivityCheck> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('waterbody_id')) {
+      context.handle(
+        _waterbodyIdMeta,
+        waterbodyId.isAcceptableOrUnknown(
+          data['waterbody_id']!,
+          _waterbodyIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_waterbodyIdMeta);
+    }
+    if (data.containsKey('species')) {
+      context.handle(
+        _speciesMeta,
+        species.isAcceptableOrUnknown(data['species']!, _speciesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_speciesMeta);
+    }
+    if (data.containsKey('model_version')) {
+      context.handle(
+        _modelVersionMeta,
+        modelVersion.isAcceptableOrUnknown(
+          data['model_version']!,
+          _modelVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_modelVersionMeta);
+    }
+    if (data.containsKey('inputs')) {
+      context.handle(
+        _inputsMeta,
+        inputs.isAcceptableOrUnknown(data['inputs']!, _inputsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_inputsMeta);
+    }
+    if (data.containsKey('prediction')) {
+      context.handle(
+        _predictionMeta,
+        prediction.isAcceptableOrUnknown(data['prediction']!, _predictionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_predictionMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('observed_count')) {
+      context.handle(
+        _observedCountMeta,
+        observedCount.isAcceptableOrUnknown(
+          data['observed_count']!,
+          _observedCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('duration_minutes')) {
+      context.handle(
+        _durationMinutesMeta,
+        durationMinutes.isAcceptableOrUnknown(
+          data['duration_minutes']!,
+          _durationMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reported_at')) {
+      context.handle(
+        _reportedAtMeta,
+        reportedAt.isAcceptableOrUnknown(data['reported_at']!, _reportedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ActivityCheck map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ActivityCheck(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      waterbodyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}waterbody_id'],
+      )!,
+      species: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}species'],
+      )!,
+      modelVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}model_version'],
+      )!,
+      inputs: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}inputs'],
+      )!,
+      prediction: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}prediction'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      observedCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}observed_count'],
+      ),
+      durationMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}duration_minutes'],
+      ),
+      reportedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}reported_at'],
+      ),
+    );
+  }
+
+  @override
+  $ActivityChecksTable createAlias(String alias) {
+    return $ActivityChecksTable(attachedDatabase, alias);
+  }
+}
+
+class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
+  final String id;
+  final String ownerId;
+  final String waterbodyId;
+  final String species;
+  final String modelVersion;
+  final String inputs;
+  final String prediction;
+  final DateTime createdAt;
+  final int? observedCount;
+  final double? durationMinutes;
+  final DateTime? reportedAt;
+  const ActivityCheck({
+    required this.id,
+    required this.ownerId,
+    required this.waterbodyId,
+    required this.species,
+    required this.modelVersion,
+    required this.inputs,
+    required this.prediction,
+    required this.createdAt,
+    this.observedCount,
+    this.durationMinutes,
+    this.reportedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['waterbody_id'] = Variable<String>(waterbodyId);
+    map['species'] = Variable<String>(species);
+    map['model_version'] = Variable<String>(modelVersion);
+    map['inputs'] = Variable<String>(inputs);
+    map['prediction'] = Variable<String>(prediction);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || observedCount != null) {
+      map['observed_count'] = Variable<int>(observedCount);
+    }
+    if (!nullToAbsent || durationMinutes != null) {
+      map['duration_minutes'] = Variable<double>(durationMinutes);
+    }
+    if (!nullToAbsent || reportedAt != null) {
+      map['reported_at'] = Variable<DateTime>(reportedAt);
+    }
+    return map;
+  }
+
+  ActivityChecksCompanion toCompanion(bool nullToAbsent) {
+    return ActivityChecksCompanion(
+      id: Value(id),
+      ownerId: Value(ownerId),
+      waterbodyId: Value(waterbodyId),
+      species: Value(species),
+      modelVersion: Value(modelVersion),
+      inputs: Value(inputs),
+      prediction: Value(prediction),
+      createdAt: Value(createdAt),
+      observedCount: observedCount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(observedCount),
+      durationMinutes: durationMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationMinutes),
+      reportedAt: reportedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reportedAt),
+    );
+  }
+
+  factory ActivityCheck.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ActivityCheck(
+      id: serializer.fromJson<String>(json['id']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      waterbodyId: serializer.fromJson<String>(json['waterbodyId']),
+      species: serializer.fromJson<String>(json['species']),
+      modelVersion: serializer.fromJson<String>(json['modelVersion']),
+      inputs: serializer.fromJson<String>(json['inputs']),
+      prediction: serializer.fromJson<String>(json['prediction']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      observedCount: serializer.fromJson<int?>(json['observedCount']),
+      durationMinutes: serializer.fromJson<double?>(json['durationMinutes']),
+      reportedAt: serializer.fromJson<DateTime?>(json['reportedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'waterbodyId': serializer.toJson<String>(waterbodyId),
+      'species': serializer.toJson<String>(species),
+      'modelVersion': serializer.toJson<String>(modelVersion),
+      'inputs': serializer.toJson<String>(inputs),
+      'prediction': serializer.toJson<String>(prediction),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'observedCount': serializer.toJson<int?>(observedCount),
+      'durationMinutes': serializer.toJson<double?>(durationMinutes),
+      'reportedAt': serializer.toJson<DateTime?>(reportedAt),
+    };
+  }
+
+  ActivityCheck copyWith({
+    String? id,
+    String? ownerId,
+    String? waterbodyId,
+    String? species,
+    String? modelVersion,
+    String? inputs,
+    String? prediction,
+    DateTime? createdAt,
+    Value<int?> observedCount = const Value.absent(),
+    Value<double?> durationMinutes = const Value.absent(),
+    Value<DateTime?> reportedAt = const Value.absent(),
+  }) => ActivityCheck(
+    id: id ?? this.id,
+    ownerId: ownerId ?? this.ownerId,
+    waterbodyId: waterbodyId ?? this.waterbodyId,
+    species: species ?? this.species,
+    modelVersion: modelVersion ?? this.modelVersion,
+    inputs: inputs ?? this.inputs,
+    prediction: prediction ?? this.prediction,
+    createdAt: createdAt ?? this.createdAt,
+    observedCount: observedCount.present
+        ? observedCount.value
+        : this.observedCount,
+    durationMinutes: durationMinutes.present
+        ? durationMinutes.value
+        : this.durationMinutes,
+    reportedAt: reportedAt.present ? reportedAt.value : this.reportedAt,
+  );
+  ActivityCheck copyWithCompanion(ActivityChecksCompanion data) {
+    return ActivityCheck(
+      id: data.id.present ? data.id.value : this.id,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      waterbodyId: data.waterbodyId.present
+          ? data.waterbodyId.value
+          : this.waterbodyId,
+      species: data.species.present ? data.species.value : this.species,
+      modelVersion: data.modelVersion.present
+          ? data.modelVersion.value
+          : this.modelVersion,
+      inputs: data.inputs.present ? data.inputs.value : this.inputs,
+      prediction: data.prediction.present
+          ? data.prediction.value
+          : this.prediction,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      observedCount: data.observedCount.present
+          ? data.observedCount.value
+          : this.observedCount,
+      durationMinutes: data.durationMinutes.present
+          ? data.durationMinutes.value
+          : this.durationMinutes,
+      reportedAt: data.reportedAt.present
+          ? data.reportedAt.value
+          : this.reportedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ActivityCheck(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('waterbodyId: $waterbodyId, ')
+          ..write('species: $species, ')
+          ..write('modelVersion: $modelVersion, ')
+          ..write('inputs: $inputs, ')
+          ..write('prediction: $prediction, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('observedCount: $observedCount, ')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('reportedAt: $reportedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    ownerId,
+    waterbodyId,
+    species,
+    modelVersion,
+    inputs,
+    prediction,
+    createdAt,
+    observedCount,
+    durationMinutes,
+    reportedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ActivityCheck &&
+          other.id == this.id &&
+          other.ownerId == this.ownerId &&
+          other.waterbodyId == this.waterbodyId &&
+          other.species == this.species &&
+          other.modelVersion == this.modelVersion &&
+          other.inputs == this.inputs &&
+          other.prediction == this.prediction &&
+          other.createdAt == this.createdAt &&
+          other.observedCount == this.observedCount &&
+          other.durationMinutes == this.durationMinutes &&
+          other.reportedAt == this.reportedAt);
+}
+
+class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
+  final Value<String> id;
+  final Value<String> ownerId;
+  final Value<String> waterbodyId;
+  final Value<String> species;
+  final Value<String> modelVersion;
+  final Value<String> inputs;
+  final Value<String> prediction;
+  final Value<DateTime> createdAt;
+  final Value<int?> observedCount;
+  final Value<double?> durationMinutes;
+  final Value<DateTime?> reportedAt;
+  final Value<int> rowid;
+  const ActivityChecksCompanion({
+    this.id = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.waterbodyId = const Value.absent(),
+    this.species = const Value.absent(),
+    this.modelVersion = const Value.absent(),
+    this.inputs = const Value.absent(),
+    this.prediction = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.observedCount = const Value.absent(),
+    this.durationMinutes = const Value.absent(),
+    this.reportedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ActivityChecksCompanion.insert({
+    required String id,
+    required String ownerId,
+    required String waterbodyId,
+    required String species,
+    required String modelVersion,
+    required String inputs,
+    required String prediction,
+    required DateTime createdAt,
+    this.observedCount = const Value.absent(),
+    this.durationMinutes = const Value.absent(),
+    this.reportedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       ownerId = Value(ownerId),
+       waterbodyId = Value(waterbodyId),
+       species = Value(species),
+       modelVersion = Value(modelVersion),
+       inputs = Value(inputs),
+       prediction = Value(prediction),
+       createdAt = Value(createdAt);
+  static Insertable<ActivityCheck> custom({
+    Expression<String>? id,
+    Expression<String>? ownerId,
+    Expression<String>? waterbodyId,
+    Expression<String>? species,
+    Expression<String>? modelVersion,
+    Expression<String>? inputs,
+    Expression<String>? prediction,
+    Expression<DateTime>? createdAt,
+    Expression<int>? observedCount,
+    Expression<double>? durationMinutes,
+    Expression<DateTime>? reportedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (waterbodyId != null) 'waterbody_id': waterbodyId,
+      if (species != null) 'species': species,
+      if (modelVersion != null) 'model_version': modelVersion,
+      if (inputs != null) 'inputs': inputs,
+      if (prediction != null) 'prediction': prediction,
+      if (createdAt != null) 'created_at': createdAt,
+      if (observedCount != null) 'observed_count': observedCount,
+      if (durationMinutes != null) 'duration_minutes': durationMinutes,
+      if (reportedAt != null) 'reported_at': reportedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ActivityChecksCompanion copyWith({
+    Value<String>? id,
+    Value<String>? ownerId,
+    Value<String>? waterbodyId,
+    Value<String>? species,
+    Value<String>? modelVersion,
+    Value<String>? inputs,
+    Value<String>? prediction,
+    Value<DateTime>? createdAt,
+    Value<int?>? observedCount,
+    Value<double?>? durationMinutes,
+    Value<DateTime?>? reportedAt,
+    Value<int>? rowid,
+  }) {
+    return ActivityChecksCompanion(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      waterbodyId: waterbodyId ?? this.waterbodyId,
+      species: species ?? this.species,
+      modelVersion: modelVersion ?? this.modelVersion,
+      inputs: inputs ?? this.inputs,
+      prediction: prediction ?? this.prediction,
+      createdAt: createdAt ?? this.createdAt,
+      observedCount: observedCount ?? this.observedCount,
+      durationMinutes: durationMinutes ?? this.durationMinutes,
+      reportedAt: reportedAt ?? this.reportedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (waterbodyId.present) {
+      map['waterbody_id'] = Variable<String>(waterbodyId.value);
+    }
+    if (species.present) {
+      map['species'] = Variable<String>(species.value);
+    }
+    if (modelVersion.present) {
+      map['model_version'] = Variable<String>(modelVersion.value);
+    }
+    if (inputs.present) {
+      map['inputs'] = Variable<String>(inputs.value);
+    }
+    if (prediction.present) {
+      map['prediction'] = Variable<String>(prediction.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (observedCount.present) {
+      map['observed_count'] = Variable<int>(observedCount.value);
+    }
+    if (durationMinutes.present) {
+      map['duration_minutes'] = Variable<double>(durationMinutes.value);
+    }
+    if (reportedAt.present) {
+      map['reported_at'] = Variable<DateTime>(reportedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ActivityChecksCompanion(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('waterbodyId: $waterbodyId, ')
+          ..write('species: $species, ')
+          ..write('modelVersion: $modelVersion, ')
+          ..write('inputs: $inputs, ')
+          ..write('prediction: $prediction, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('observedCount: $observedCount, ')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('reportedAt: $reportedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3949,6 +4634,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $FavoriteWaterbodiesTable favoriteWaterbodies =
       $FavoriteWaterbodiesTable(this);
   late final $CachedImagesTable cachedImages = $CachedImagesTable(this);
+  late final $ActivityChecksTable activityChecks = $ActivityChecksTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3962,6 +4648,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     waterbodyCards,
     favoriteWaterbodies,
     cachedImages,
+    activityChecks,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -6032,6 +6719,343 @@ typedef $$CachedImagesTableProcessedTableManager =
       CachedImage,
       PrefetchHooks Function()
     >;
+typedef $$ActivityChecksTableCreateCompanionBuilder =
+    ActivityChecksCompanion Function({
+      required String id,
+      required String ownerId,
+      required String waterbodyId,
+      required String species,
+      required String modelVersion,
+      required String inputs,
+      required String prediction,
+      required DateTime createdAt,
+      Value<int?> observedCount,
+      Value<double?> durationMinutes,
+      Value<DateTime?> reportedAt,
+      Value<int> rowid,
+    });
+typedef $$ActivityChecksTableUpdateCompanionBuilder =
+    ActivityChecksCompanion Function({
+      Value<String> id,
+      Value<String> ownerId,
+      Value<String> waterbodyId,
+      Value<String> species,
+      Value<String> modelVersion,
+      Value<String> inputs,
+      Value<String> prediction,
+      Value<DateTime> createdAt,
+      Value<int?> observedCount,
+      Value<double?> durationMinutes,
+      Value<DateTime?> reportedAt,
+      Value<int> rowid,
+    });
+
+class $$ActivityChecksTableFilterComposer
+    extends Composer<_$AppDatabase, $ActivityChecksTable> {
+  $$ActivityChecksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get species => $composableBuilder(
+    column: $table.species,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get modelVersion => $composableBuilder(
+    column: $table.modelVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get inputs => $composableBuilder(
+    column: $table.inputs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get prediction => $composableBuilder(
+    column: $table.prediction,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get observedCount => $composableBuilder(
+    column: $table.observedCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get reportedAt => $composableBuilder(
+    column: $table.reportedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ActivityChecksTableOrderingComposer
+    extends Composer<_$AppDatabase, $ActivityChecksTable> {
+  $$ActivityChecksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get species => $composableBuilder(
+    column: $table.species,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get modelVersion => $composableBuilder(
+    column: $table.modelVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get inputs => $composableBuilder(
+    column: $table.inputs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get prediction => $composableBuilder(
+    column: $table.prediction,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get observedCount => $composableBuilder(
+    column: $table.observedCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get reportedAt => $composableBuilder(
+    column: $table.reportedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ActivityChecksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ActivityChecksTable> {
+  $$ActivityChecksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get species =>
+      $composableBuilder(column: $table.species, builder: (column) => column);
+
+  GeneratedColumn<String> get modelVersion => $composableBuilder(
+    column: $table.modelVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get inputs =>
+      $composableBuilder(column: $table.inputs, builder: (column) => column);
+
+  GeneratedColumn<String> get prediction => $composableBuilder(
+    column: $table.prediction,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get observedCount => $composableBuilder(
+    column: $table.observedCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get reportedAt => $composableBuilder(
+    column: $table.reportedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$ActivityChecksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ActivityChecksTable,
+          ActivityCheck,
+          $$ActivityChecksTableFilterComposer,
+          $$ActivityChecksTableOrderingComposer,
+          $$ActivityChecksTableAnnotationComposer,
+          $$ActivityChecksTableCreateCompanionBuilder,
+          $$ActivityChecksTableUpdateCompanionBuilder,
+          (
+            ActivityCheck,
+            BaseReferences<_$AppDatabase, $ActivityChecksTable, ActivityCheck>,
+          ),
+          ActivityCheck,
+          PrefetchHooks Function()
+        > {
+  $$ActivityChecksTableTableManager(
+    _$AppDatabase db,
+    $ActivityChecksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ActivityChecksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ActivityChecksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ActivityChecksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<String> waterbodyId = const Value.absent(),
+                Value<String> species = const Value.absent(),
+                Value<String> modelVersion = const Value.absent(),
+                Value<String> inputs = const Value.absent(),
+                Value<String> prediction = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int?> observedCount = const Value.absent(),
+                Value<double?> durationMinutes = const Value.absent(),
+                Value<DateTime?> reportedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ActivityChecksCompanion(
+                id: id,
+                ownerId: ownerId,
+                waterbodyId: waterbodyId,
+                species: species,
+                modelVersion: modelVersion,
+                inputs: inputs,
+                prediction: prediction,
+                createdAt: createdAt,
+                observedCount: observedCount,
+                durationMinutes: durationMinutes,
+                reportedAt: reportedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String ownerId,
+                required String waterbodyId,
+                required String species,
+                required String modelVersion,
+                required String inputs,
+                required String prediction,
+                required DateTime createdAt,
+                Value<int?> observedCount = const Value.absent(),
+                Value<double?> durationMinutes = const Value.absent(),
+                Value<DateTime?> reportedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ActivityChecksCompanion.insert(
+                id: id,
+                ownerId: ownerId,
+                waterbodyId: waterbodyId,
+                species: species,
+                modelVersion: modelVersion,
+                inputs: inputs,
+                prediction: prediction,
+                createdAt: createdAt,
+                observedCount: observedCount,
+                durationMinutes: durationMinutes,
+                reportedAt: reportedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ActivityChecksTable, ActivityCheck>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ActivityChecksTable,
+                    ActivityCheck
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ActivityChecksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ActivityChecksTable,
+      ActivityCheck,
+      $$ActivityChecksTableFilterComposer,
+      $$ActivityChecksTableOrderingComposer,
+      $$ActivityChecksTableAnnotationComposer,
+      $$ActivityChecksTableCreateCompanionBuilder,
+      $$ActivityChecksTableUpdateCompanionBuilder,
+      (
+        ActivityCheck,
+        BaseReferences<_$AppDatabase, $ActivityChecksTable, ActivityCheck>,
+      ),
+      ActivityCheck,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6052,4 +7076,6 @@ class $AppDatabaseManager {
       $$FavoriteWaterbodiesTableTableManager(_db, _db.favoriteWaterbodies);
   $$CachedImagesTableTableManager get cachedImages =>
       $$CachedImagesTableTableManager(_db, _db.cachedImages);
+  $$ActivityChecksTableTableManager get activityChecks =>
+      $$ActivityChecksTableTableManager(_db, _db.activityChecks);
 }

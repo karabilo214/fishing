@@ -202,12 +202,12 @@ void main() {
     );
     expect(nearby.queryParameters['lat'], 61.0);
 
-    // The nearest lake is offered first, with the bite index honestly
-    // pending; the weather is one strip.
+    // The nearest lake is offered first, with the computed activity index;
+    // the weather is one strip.
     expect(find.text('Where to fish'), findsOneWidget);
     expect(find.text('We suggest'), findsOneWidget);
     expect(find.text('Pyhäjärvi'), findsOneWidget);
-    expect(find.text('Bite index coming soon'), findsWidgets);
+    expect(find.textContaining('Activity '), findsWidgets);
     // The picture from an open source carries its credit.
     expect(
       find.text('Photo: A. Kuvaaja, CC BY-SA 3.0, via Wikimedia Commons'),

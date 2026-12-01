@@ -61,7 +61,12 @@ class GeolocatorLocationService implements LocationService {
         ),
       );
     } on Exception {
-      position = await Geolocator.getLastKnownPosition();
+      try {
+        position = await Geolocator.getLastKnownPosition();
+      } on Exception {
+        // A fresh device can have neither a fix nor a working cached provider.
+        return null;
+      }
     }
     return position == null
         ? null

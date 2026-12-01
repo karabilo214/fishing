@@ -412,7 +412,7 @@
   "biteForecastTitle": "Fish and bite index",
   "biteIndexSoon": "Bite index coming soon",
   "biteIndexSoonShort": "soon",
-  "biteIndexValue": "Bite index {value}",
+  "biteIndexValue": "Activity {value}",
   "biteIndexSoonNote": "The index will appear when the model has been checked on enough fishing data. We do not show made-up numbers.",
   "fishGroupPiscivores": "Predatory fish",
   "fishGroupBenthivores": "Bottom-feeding fish",
@@ -442,5 +442,136 @@
         "type": "String"
       }
     }
-  }
+  },
+  "activityExperimental": "Experimental activity",
+  "activityPike": "Pike",
+  "activityPerch": "Perch",
+  "activityNoData": "No applicable data",
+  "activityOutside": "Outside training conditions",
+  "activityCoverage": "Known factors: {known}/{total}",
+  "activityTemperature": "Measured water temperature, °C (optional)",
+  "activityTemperatureInvalid": "Enter a valid measured temperature",
+  "activityDetails": "Calculation and real-data errors",
+  "activityBranches": "Biology {biology} · Model {neural} · Combined {fusion}",
+  "activityKnown": "Used: {fields}",
+  "activityMissing": "Missing: {fields}",
+  "activityUnused": "Weather and mapped depths are not yet learned inputs of these pilot models. Air temperature is not water temperature.",
+  "activityValidation": "Checks on real fishing observations",
+  "activityValidationLine": "{scheme}: {n} observations · model error {mae} levels · training median error {baseline}",
+  "activityNewLakes": "Other lakes",
+  "activityFuture": "Future dates",
+  "activityLevels": "Five activity levels; error 1 means one level. Checks below use calendar, moon and day length, without measured water temperature.",
+  "activitySave": "Save forecast before fishing",
+  "activitySaved": "Forecast saved on this phone",
+  "activityHistory": "My saved forecasts",
+  "activityAddResult": "Add fishing result",
+  "activityCount": "Fish caught of this species (zero is valid)",
+  "activityMinutes": "Fishing duration, minutes",
+  "activityResult": "{count} fish in {minutes} min",
+  "activityFeedbackNote": "Results stay private on this phone. They are paired with the saved forecast; historical research thresholds are not used to grade your fishing.",
+  "activitySaveResult": "Save result",
+  "activityInvalidResult": "Enter a nonnegative whole count and positive duration",
+  "activityModelLoading": "Loading activity model…",
+  "activityModelFailed": "Activity model could not be loaded",
+  "activityTraining": "Training: {n} observations · version {version}",
+  "activityObserved": "Observed {actual} · forecast {predicted} · index {index}",
+  "activityNoChecks": "Save a forecast before fishing, then add the result here.",
+  "@activityCoverage": {
+    "placeholders": {
+      "known": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityBranches": {
+    "placeholders": {
+      "biology": {
+        "type": "String"
+      },
+      "neural": {
+        "type": "String"
+      },
+      "fusion": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityKnown": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityMissing": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityValidationLine": {
+    "placeholders": {
+      "scheme": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      },
+      "mae": {
+        "type": "String"
+      },
+      "baseline": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityResult": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityTraining": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@activityObserved": {
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "predicted": {
+        "type": "String"
+      },
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "activityFactorSeason": "Season",
+  "activityFactorMoon": "Moon illumination",
+  "activityFactorDaylight": "Day length",
+  "activityFactorWater": "Water temperature",
+  "activityFactorIce": "Ice thickness",
+  "activityFactorSnow": "Snow thickness",
+  "activityFactorClarity": "Water clarity",
+  "activityFactorOxygen": "Oxygen saturation",
+  "activityFactorStock": "Fish stock reference",
+  "activityFactorTime": "Time of day",
+  "activityFactorBoat": "Boat",
+  "activityFactorDepth": "Historical lake depth"
 }

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fishtactix/core/units/measurement_formatter.dart';
-import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
+import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_labels.dart';
@@ -147,7 +147,16 @@ class WaterbodyCard extends StatelessWidget {
               ),
             // Bite forecast tab: each fish with its own index (ADR-0013).
             const SizedBox(height: 12),
-            const BiteForecastList(),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(l10n.activityExperimental),
+              children: [
+                HybridForecastPanel(
+                  waterbodyId: summary.id,
+                  latitude: details?.centroidLatitude,
+                ),
+              ],
+            ),
             const SizedBox(height: 4),
             if (weather case ForecastFacts(
               :final WeatherNow current,

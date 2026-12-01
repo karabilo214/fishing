@@ -78,7 +78,7 @@ mobile-gen: ## Mobile: regenerate code (Drift) after changing tables
 	cd mobile && $(DART) run build_runner build --delete-conflicting-outputs
 
 mobile-check: ## Mobile: everything CI runs (format, analysis, tests)
-	cd mobile && $(DART) format --output=none --set-exit-if-changed lib test
+	cd mobile && $(DART) format --output=none --set-exit-if-changed lib test integration_test
 	cd mobile && $(FLUTTER) analyze
 	cd mobile && $(FLUTTER) test
 

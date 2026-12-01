@@ -21,6 +21,7 @@ part 'app_database.g.dart';
     WaterbodyCards,
     FavoriteWaterbodies,
     CachedImages,
+    ActivityChecks,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -35,7 +36,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -51,6 +52,7 @@ class AppDatabase extends _$AppDatabase {
       },
       from4To5: (m, schema) => m.createTable(schema.favoriteWaterbodies),
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
+      from6To7: (m, schema) => m.createTable(schema.activityChecks),
     ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

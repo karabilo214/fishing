@@ -5,7 +5,7 @@ import 'package:fishtactix/core/theme/app_colors.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
-import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
+import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/home/presentation/waterbody_silhouette.dart';
@@ -354,7 +354,10 @@ class _WaterbodyCard extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   const SizedBox(height: 6),
-                  const BiteIndexLabel(color: _onPicture),
+                  HomeActivityIndex(
+                    latitude: waterbody.latitude,
+                    color: _onPicture,
+                  ),
                 ],
               ),
             ),

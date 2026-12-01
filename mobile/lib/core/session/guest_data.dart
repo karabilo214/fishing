@@ -1,4 +1,5 @@
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/features/bite_index/data/activity_guest_data.dart';
 import 'package:fishtactix/features/favorites/data/favorites_guest_data.dart';
 import 'package:fishtactix/features/profile/data/preferences_guest_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,5 +30,9 @@ abstract interface class GuestDataHandler {
 /// The single place listing guest data; new features add their handler here.
 final guestDataHandlersProvider = Provider<List<GuestDataHandler>>((ref) {
   final db = ref.watch(appDatabaseProvider);
-  return [PreferencesGuestData(db), FavoritesGuestData(db)];
+  return [
+    PreferencesGuestData(db),
+    FavoritesGuestData(db),
+    ActivityGuestData(db),
+  ];
 });

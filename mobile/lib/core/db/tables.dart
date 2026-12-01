@@ -149,3 +149,21 @@ class CachedImages extends Table {
   @override
   Set<Column<Object>> get primaryKey => {url};
 }
+
+/// Private prospective forecast and a later reported result; local only.
+class ActivityChecks extends Table {
+  TextColumn get id => text()();
+  TextColumn get ownerId => text()();
+  TextColumn get waterbodyId => text()();
+  TextColumn get species => text()();
+  TextColumn get modelVersion => text()();
+  TextColumn get inputs => text()();
+  TextColumn get prediction => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  IntColumn get observedCount => integer().nullable()();
+  RealColumn get durationMinutes => real().nullable()();
+  DateTimeColumn get reportedAt => dateTime().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}

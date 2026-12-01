@@ -7,12 +7,14 @@ on:
       - 'mobile/**'
       - 'backend/tests/Fixtures/activity-index-scale.json'
       - 'backend/tests/Fixtures/bite-index-assessments.json'
+      - 'tools/bite_research/fixtures/hybrid_mobile_parity.json'
       - '.github/workflows/mobile.yml'
   pull_request:
     paths:
       - 'mobile/**'
       - 'backend/tests/Fixtures/activity-index-scale.json'
       - 'backend/tests/Fixtures/bite-index-assessments.json'
+      - 'tools/bite_research/fixtures/hybrid_mobile_parity.json'
       - '.github/workflows/mobile.yml'
 
 permissions:
@@ -56,7 +58,7 @@ jobs:
           git diff --exit-code -- lib || (echo "::error::Generated code is outdated, run 'make mobile-gen' and commit it" && exit 1)
 
       - name: Format
-        run: dart format --output=none --set-exit-if-changed lib test
+        run: dart format --output=none --set-exit-if-changed lib test integration_test
 
       - name: Static analysis
         run: flutter analyze
