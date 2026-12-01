@@ -55,6 +55,8 @@ Git-хук `pre-commit` (ставится `make hooks`) проверяет фо�
 
 Без `mobile/android/key.properties` bundle **не подписан**: он проверяет сборку release, но не готов к загрузке в Google Play. Debug-ключ для release не используется.
 
+01.12.2026 по поручению заказчика создан новый upload-key вне репозитория и локальный gitignored `mobile/android/key.properties`. Подписан `FishTactix-1.0.0-1-staging-play.aab` (versionCode 1, staging API), проверены bundletool, строгая JAR-подпись и 16-КиБ выравнивание 14 библиотек ARM64/x86_64. APK из этого же AAB установлен и запущен на отдельном эмуляторе. CI продолжает собирать unsigned AAB без приватного ключа. Загрузка в Play Console не выполнялась; Google-вход требует регистрации сертификата Play App Signing в OAuth. Ключ, пароль и готовые артефакты не коммитятся.
+
 Для подписания скопировать `mobile/android/key.properties.example` в `mobile/android/key.properties` и заполнить четыре поля. `storeFile` — абсолютный путь к upload keystore либо путь относительно `mobile/android/`. Файл настроек и keystore исключены из Git; пустые обязательные поля останавливают сборку. Сам ключ создаётся и сохраняется отдельно при подготовке Google Play (10.8), в CI пока не передаётся.
 
 Для production после настройки адреса API:
