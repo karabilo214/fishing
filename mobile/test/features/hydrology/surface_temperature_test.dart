@@ -38,6 +38,69 @@ Map<String, Object?> temperatureJson({double? value = 290.15}) => {
 };
 
 void main() {
+  test('river section cache and provenance stay separate', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final now = DateTime.utc(2025, 7, 1, 12);
+    await db
+        .into(db.weatherSnapshots)
+        .insert(
+          WeatherSnapshotsCompanion.insert(
+            kind: 'nearby_waterbodies',
+            latitude: 61,
+            longitude: 25,
+            payload: jsonEncode({
+              'items': [
+                {
+                  'id': 'river',
+                  'kind': 'river',
+                  'centroid': {'latitude': 61, 'longitude': 25},
+                },
+              ],
+            }),
+            fetchedAt: now,
+          ),
+        );
+    final adapter = FakeAdapter()
+      ..on(
+        'GET',
+        '/hydrology/water-temperature',
+        (request) => json(200, {
+          'data': {
+            ...temperatureJson(
+              value: (request.queryParameters['lat'] as num).toDouble() + 230,
+            ),
+            'model_kind': 'river_weather_response',
+          },
+        }),
+      );
+    final api = ApiClient(
+      Dio(BaseOptions(baseUrl: 'http://test/api/v1'))
+        ..httpClientAdapter = adapter,
+    );
+    final repository = SurfaceTemperatureRepository(db, api, clock: () => now);
+    const a = (id: 'river', latitude: 61.0, longitude: 25.0);
+    const b = (id: 'river', latitude: 62.0, longitude: 26.0);
+    await Future.wait([
+      repository.refresh('river', point: a),
+      repository.refresh('river', point: b),
+    ]);
+    expect(adapter.requests, hasLength(2));
+    final reopened = SurfaceTemperatureRepository(db, api, clock: () => now);
+    final first = (await reopened.watch('river', point: a).first)!;
+    final second = (await reopened.watch('river', point: b).first)!;
+    expect(first.valueAt(now), 291);
+    expect(second.valueAt(now), 292);
+    expect(first.provenance['selected_point'], {
+      'latitude': 61.0,
+      'longitude': 25.0,
+    });
+    expect(first.sourceCredits, contains('USGS'));
+    expect(first.valueAt(now.add(const Duration(days: 1))), isNull);
+    await reopened.refresh('river', point: a);
+    expect(adapter.requests, hasLength(2));
+  });
+
   test('a temporary provider failure keeps a current saved estimate', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -146,75 +209,99 @@ void main() {
     },
   );
 
-  testWidgets('card explicitly labels the estimated surface and range', (
-    tester,
-  ) async {
-    final now = DateTime.utc(2025, 7, 1, 12);
-    final bundle = HybridBundle(
-      File('assets/models/hybrid_activity.json').readAsStringSync(),
-    );
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          favoritesOwnerProvider.overrideWithValue(null),
-          activityClockProvider.overrideWith((ref) => Stream.value(now)),
-          hybridBundleProvider.overrideWith((ref) async => bundle),
-          surfaceTemperatureProvider.overrideWith(
-            (ref, id) => Stream.value(
-              SurfaceTemperature.fromJson(temperatureJson(), now),
+  for (final river in [false, true]) {
+    testWidgets('card labels the surface and range, river=$river', (
+      tester,
+    ) async {
+      final now = DateTime.utc(2025, 7, 1, 12);
+      final bundle = HybridBundle(
+        File('assets/models/hybrid_activity.json').readAsStringSync(),
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            favoritesOwnerProvider.overrideWithValue(null),
+            activityClockProvider.overrideWith((ref) => Stream.value(now)),
+            hybridBundleProvider.overrideWith((ref) async => bundle),
+            surfaceTemperatureProvider.overrideWith((ref, id) {
+              if (river) {
+                throw StateError('River section must not use centroid');
+              }
+              return Stream.value(
+                SurfaceTemperature.fromJson(temperatureJson(), now),
+              );
+            }),
+            sectionSurfaceTemperatureProvider.overrideWith((ref, point) {
+              expect(point, (id: 'pond', latitude: 61.0, longitude: 25.0));
+              return Stream.value(
+                SurfaceTemperature.fromJson({
+                  ...temperatureJson(),
+                  'model_kind': 'river_weather_response',
+                }, now),
+              );
+            }),
+            waterbodyFishProvider.overrideWith(
+              (ref, id) => Stream.value(
+                WaterbodyFishFacts(
+                  species: const [],
+                  status: 'unknown',
+                  at: now,
+                ),
+              ),
             ),
-          ),
-          waterbodyFishProvider.overrideWith(
-            (ref, id) => Stream.value(
-              WaterbodyFishFacts(species: const [], status: 'unknown', at: now),
-            ),
-          ),
-        ],
-        child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          home: Builder(
-            builder: (context) => Scaffold(
-              body: SingleChildScrollView(
-                child: WaterbodyCard(
-                  summary: const WaterbodySummary(
-                    id: 'pond',
-                    name: 'Pond',
-                    distanceM: 0,
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: SingleChildScrollView(
+                  child: WaterbodyCard(
+                    summary: const WaterbodySummary(
+                      id: 'pond',
+                      name: 'Pond',
+                      distanceM: 0,
+                    ),
+                    depths: const WaterbodyDepths(
+                      mode: DepthMode.none,
+                      meanDepthM: null,
+                      meanDepthModelled: false,
+                      deepestMinM: null,
+                      deepestMaxM: null,
+                      attributions: [],
+                      zones: {
+                        'type': 'FeatureCollection',
+                        'features': <Object?>[],
+                      },
+                    ),
+                    format: MeasurementFormatter(
+                      units: const DisplayUnits(),
+                      l10n: AppLocalizations.of(context),
+                    ),
+                    section: river ? (latitude: 61.0, longitude: 25.0) : null,
+                    onClose: () {},
                   ),
-                  depths: const WaterbodyDepths(
-                    mode: DepthMode.none,
-                    meanDepthM: null,
-                    meanDepthModelled: false,
-                    deepestMinM: null,
-                    deepestMaxM: null,
-                    attributions: [],
-                    zones: {
-                      'type': 'FeatureCollection',
-                      'features': <Object?>[],
-                    },
-                  ),
-                  format: MeasurementFormatter(
-                    units: const DisplayUnits(),
-                    l10n: AppLocalizations.of(context),
-                  ),
-                  onClose: () {},
                 ),
               ),
             ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byTooltip('Surface water temperature'), findsOneWidget);
-    expect(find.textContaining('(estimate)'), findsOneWidget);
-    expect(
-      find.textContaining('accuracy for this waterbody is unverified'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('NASA POWER · SYKE'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+      );
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Surface water temperature'), findsOneWidget);
+      expect(find.textContaining('(estimate)'), findsOneWidget);
+      expect(
+        find.textContaining('accuracy for this waterbody is unverified'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(
+          river ? 'NASA POWER · USGS · SYKE' : 'NASA POWER · SYKE',
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   test(
     'home activity uses the saved model temperature in the actual model',
@@ -337,8 +424,8 @@ void main() {
                   'centroid': {'latitude': 61, 'longitude': 25},
                 },
                 {
-                  'id': 'river',
-                  'kind': 'river',
+                  'id': 'sea',
+                  'kind': 'sea',
                   'centroid': {'latitude': 61, 'longitude': 25},
                 },
               ],
@@ -358,11 +445,11 @@ void main() {
     );
     final repository = SurfaceTemperatureRepository(db, api, clock: () => now);
     await Future.wait([repository.refresh('lake'), repository.refresh('lake')]);
-    await repository.refresh('river');
+    await repository.refresh('sea');
     expect(adapter.requests, hasLength(1));
     final reopened = SurfaceTemperatureRepository(db, api, clock: () => now);
     expect((await reopened.watch('lake').first)!.valueAt(now), 290.15);
-    expect(await reopened.watch('river').first, isNull);
+    expect(await reopened.watch('sea').first, isNull);
     await reopened.refresh('lake');
     expect(adapter.requests, hasLength(1));
     now = now.add(const Duration(days: 1));

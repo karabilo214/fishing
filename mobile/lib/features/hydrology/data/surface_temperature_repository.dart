@@ -10,6 +10,17 @@ import 'package:fishtactix/features/hydrology/domain/surface_temperature.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
+typedef SurfaceTemperaturePoint = ({
+  String id,
+  double latitude,
+  double longitude,
+});
+
+String _cacheKey(String id, SurfaceTemperaturePoint? point) => point == null
+    ? '${SurfaceTemperatureRepository.prefix}$id'
+    : '${SurfaceTemperatureRepository.prefix}river/v1/$id/'
+          '${point.latitude.toStringAsFixed(2)}/${point.longitude.toStringAsFixed(2)}';
+
 /// Public environmental cache. The UI and index read only the local database.
 class SurfaceTemperatureRepository {
   new(this.db, this.api, {DateTime Function()? clock})
@@ -23,22 +34,25 @@ class SurfaceTemperatureRepository {
   final _lastAttempts = <String, DateTime>{};
   static const prefix = 'surface-temperature/';
 
-  Stream<SurfaceTemperature?> watch(String id) => db
+  Stream<SurfaceTemperature?> watch(
+    String id, {
+    SurfaceTemperaturePoint? point,
+  }) => db
       .customSelect(
         'SELECT value FROM sync_state WHERE "key" = ?',
-        variables: [Variable<String>('$prefix$id')],
+        variables: [Variable<String>(_cacheKey(id, point))],
         // A favourite may resolve after the first subscription.
         readsFrom: {db.syncState, db.waterbodyCards, db.weatherSnapshots},
       )
       .watch()
       .map((rows) {
-        _requestRefresh(id);
+        _requestRefresh(id, point);
         return rows.isEmpty ? null : _decode(rows.single.read<String>('value'));
       });
 
-  void _requestRefresh(String id) {
+  void _requestRefresh(String id, SurfaceTemperaturePoint? point) {
     unawaited(
-      refresh(id).onError<Object>((_, _) {
+      refresh(id, point: point).onError<Object>((_, _) {
         // Keep the local copy; expiry is checked before using it in an index.
       }),
     );
@@ -71,17 +85,18 @@ class SurfaceTemperatureRepository {
     return null;
   }
 
-  Future<void> refresh(String id) async {
-    if (!_inFlight.add(id)) {
-      _pending.add(id);
+  Future<void> refresh(String id, {SurfaceTemperaturePoint? point}) async {
+    final key = _cacheKey(id, point);
+    if (!_inFlight.add(key)) {
+      _pending.add(key);
       return;
     }
     try {
       final row = await (db.select(
         db.syncState,
-      )..where((r) => r.key.equals('$prefix$id'))).getSingleOrNull();
+      )..where((r) => r.key.equals(key))).getSingleOrNull();
       final now = _clock();
-      final attempted = _lastAttempts[id];
+      final attempted = _lastAttempts[key];
       if (attempted != null &&
           attempted.toUtc().toIso8601String().substring(0, 10) ==
               now.toUtc().toIso8601String().substring(0, 10) &&
@@ -100,20 +115,40 @@ class SurfaceTemperatureRepository {
       final centroid = location?['centroid'];
       final kind = location?['kind'];
       if (centroid is! Map<String, Object?> || kind is! String) return;
-      // This first model is for still freshwater. Rivers need heat advection.
-      if (!{'lake', 'reservoir', 'regulated_lake', 'pond'}.contains(kind)) {
+      if (!{
+        'lake',
+        'reservoir',
+        'regulated_lake',
+        'pond',
+        'river',
+      }.contains(kind)) {
         return;
       }
-      _lastAttempts[id] = now;
+      if (point != null && kind != 'river') return;
+      final selectedLatitude = point == null
+          ? null
+          : double.parse(point.latitude.toStringAsFixed(2));
+      final selectedLongitude = point == null
+          ? null
+          : double.parse(point.longitude.toStringAsFixed(2));
+      _lastAttempts[key] = now;
       final response = await api.get(
         '/hydrology/water-temperature',
         query: {
-          'lat': centroid['latitude'],
-          'lon': centroid['longitude'],
+          'lat': selectedLatitude ?? centroid['latitude'],
+          'lon': selectedLongitude ?? centroid['longitude'],
           'kind': kind,
         },
       );
-      final json = response['data']! as Map<String, Object?>;
+      final json = Map<String, Object?>.of(
+        response['data']! as Map<String, Object?>,
+      );
+      if (point != null) {
+        json['selected_point'] = {
+          'latitude': selectedLatitude,
+          'longitude': selectedLongitude,
+        };
+      }
       SurfaceTemperature.fromJson(json, now); // validate before persisting
       if (saved?.valueAt(now) != null &&
           {
@@ -126,7 +161,7 @@ class SurfaceTemperatureRepository {
           .into(db.syncState)
           .insertOnConflictUpdate(
             SyncStateCompanion.insert(
-              key: '$prefix$id',
+              key: key,
               value: jsonEncode({
                 'data': json,
                 'fetched_at': now.toUtc().toIso8601String(),
@@ -134,8 +169,8 @@ class SurfaceTemperatureRepository {
             ),
           );
     } finally {
-      _inFlight.remove(id);
-      if (_pending.remove(id)) _requestRefresh(id);
+      _inFlight.remove(key);
+      if (_pending.remove(key)) _requestRefresh(id, point);
     }
   }
 }
@@ -159,4 +194,24 @@ surfaceTemperatureProvider = StreamProvider.autoDispose
       );
       final repository = ref.watch(surfaceTemperatureRepositoryProvider);
       return repository.watch(id);
+    });
+
+final StreamProviderFamily<SurfaceTemperature?, SurfaceTemperaturePoint>
+sectionSurfaceTemperatureProvider = StreamProvider.autoDispose
+    .family<SurfaceTemperature?, SurfaceTemperaturePoint>((ref, point) {
+      if (ref.watch(favoritesOwnerProvider) == null) return Stream.value(null);
+      ref.watch(
+        activityClockProvider.select(
+          (clock) => clock.value?.toUtc().toIso8601String().substring(0, 13),
+        ),
+      );
+      // The cache and request use the same public map point precision.
+      final normalized = (
+        id: point.id,
+        latitude: double.parse(point.latitude.toStringAsFixed(2)),
+        longitude: double.parse(point.longitude.toStringAsFixed(2)),
+      );
+      return ref
+          .watch(surfaceTemperatureRepositoryProvider)
+          .watch(point.id, point: normalized);
     });

@@ -1,0 +1,307 @@
+{
+  "schema": "river-temperature-profile/v1",
+  "experimental": true,
+  "model_kind": "river_weather_response",
+  "delay_days": 3,
+  "parameters": {
+    "features": [
+      "air_ema_1d_c",
+      "air_ema_3d_c",
+      "air_ema_7d_c",
+      "air_ema_14d_c",
+      "air_ema_30d_c",
+      "minimum_ema_7d_c",
+      "maximum_ema_7d_c",
+      "humidity_mean_7d",
+      "wind_mean_7d_m_s",
+      "pressure_mean_7d_100kpa",
+      "season_sin_latitude",
+      "season_cos_latitude"
+    ],
+    "center": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "coefficients": [
+      2.355177125413496,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ridge_penalty": -1
+  },
+  "training_only_cv": [
+    {
+      "macro_mae_k": 3.160163003665671,
+      "penalty": -1
+    },
+    {
+      "macro_mae_k": 4.691465806241267,
+      "penalty": 0.1
+    },
+    {
+      "macro_mae_k": 4.572283193754007,
+      "penalty": 1
+    },
+    {
+      "macro_mae_k": 4.277751532591816,
+      "penalty": 10
+    },
+    {
+      "macro_mae_k": 3.8467126444398003,
+      "penalty": 100
+    },
+    {
+      "macro_mae_k": 3.9145076256465687,
+      "penalty": 1000
+    }
+  ],
+  "input_sha256": "17349f77fe231105aecd9ac7db68199d40098b10d7efef646a0641129c011845",
+  "selection_audit": {
+    "test_seen_before_candidate_pool_finalized": true,
+    "note": "The baseline candidate was added after inspecting the failed ridge test; final CV uses 2023 only. A fresh blind validation is required."
+  },
+  "training_groups": [
+    "colorado",
+    "connecticut",
+    "mississippi-system",
+    "potomac",
+    "rogue",
+    "savannah",
+    "susquehanna"
+  ],
+  "test_groups": [
+    "columbia-system",
+    "delaware",
+    "neuse",
+    "rio-grande",
+    "sacramento",
+    "st-johns"
+  ],
+  "validation": {
+    "scope": "USGS stream daily means; held catchments, 2025",
+    "training_rows": 1407,
+    "calibration_rows": 1230,
+    "target_test_days": 1399,
+    "test_days": 1363,
+    "test_river_groups": 3,
+    "test_sites": 4,
+    "mae_k": 2.794878660064531,
+    "macro_river_mae_k": 2.4430262478425946,
+    "baseline_air_memory_mae_k": 2.794878660064531,
+    "baseline_air_memory_macro_mae_k": 2.4430262478425946,
+    "rmse_k": 4.198663658346379,
+    "empirical_radius_k": 10.1838085342389,
+    "empirical_range_test_coverage": 0.9457079970652972,
+    "by_country": {
+      "US": {
+        "days": 1363,
+        "mae_k": 2.794878660064531
+      }
+    },
+    "by_river_group": {
+      "columbia-system": {
+        "days": 653,
+        "mae_k": 4.081464061106481
+      },
+      "delaware": {
+        "days": 346,
+        "mae_k": 2.1060090353294796
+      },
+      "st-johns": {
+        "days": 364,
+        "mae_k": 1.1416056470918228
+      }
+    },
+    "rejected_test_days": {
+      "outside_open_water_domain": 36
+    },
+    "flow_conditioned": false,
+    "upstream_conditioned": false,
+    "winter_accuracy_validated": false
+  },
+  "external_syke_spot_validation": {
+    "target_days": 466,
+    "test_days": 466,
+    "mae_k": 1.654582433092375,
+    "empirical_range_test_coverage": 1,
+    "protocol": "Finnish river spot measurements; separate from USGS daily means"
+  },
+  "audit": {
+    "USGS-01646500": {
+      "observed_days": 1088,
+      "missing_weather_days": 0,
+      "rejected": {
+        "outside_freshwater_domain": 1,
+        "conflicting_days": 0
+      }
+    },
+    "USGS-01463500": {
+      "observed_days": 1093,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "USGS-01576000": {
+      "observed_days": 0,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "USGS-01184000": {
+      "observed_days": 0,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "USGS-02089500": {
+      "observed_days": 0,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "USGS-02198500": {
+      "observed_days": 0,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "USGS-02236000": {
+      "observed_days": 820,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "USGS-08330000": {
+      "observed_days": 0,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "USGS-09380000": {
+      "observed_days": 1071,
+      "missing_weather_days": 0,
+      "rejected": {
+        "unapproved_or_qualified": 1,
+        "conflicting_days": 0
+      }
+    },
+    "USGS-11447650": {
+      "observed_days": 81,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "USGS-14372300": {
+      "observed_days": 862,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "USGS-13342500": {
+      "observed_days": 1080,
+      "missing_weather_days": 0,
+      "rejected": {
+        "unapproved_or_qualified": 16,
+        "conflicting_days": 0
+      }
+    },
+    "USGS-12304500": {
+      "observed_days": 0,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "USGS-14103000": {
+      "observed_days": 1054,
+      "missing_weather_days": 0,
+      "rejected": {
+        "unapproved_or_qualified": 42,
+        "conflicting_days": 0
+      }
+    },
+    "USGS-05420500": {
+      "observed_days": 1013,
+      "missing_weather_days": 0,
+      "rejected": {
+        "unapproved_or_qualified": 1,
+        "conflicting_days": 0
+      }
+    },
+    "USGS-05331000": {
+      "observed_days": 0,
+      "missing_weather_days": 0,
+      "rejected": {
+        "conflicting_days": 0
+      }
+    },
+    "1660": {
+      "observed_days": 541,
+      "missing_weather_days": 0,
+      "rejected": {}
+    },
+    "1709": {
+      "observed_days": 456,
+      "missing_weather_days": 0,
+      "rejected": {}
+    },
+    "1717": {
+      "observed_days": 435,
+      "missing_weather_days": 0,
+      "rejected": {}
+    }
+  },
+  "limitations": [
+    "Daily reporting labels are not exact sensor timestamps",
+    "No discharge, upstream temperature, groundwater fraction or shade is imputed",
+    "Connected gauges share a catchment group",
+    "No marine validation or marine model",
+    "Daily regression of measured river temperature, not a resolved channel heat-transport model",
+    "No instantaneous, depth-profile, ice-cover or marine forecast",
+    "Unmeasured dams, tributaries, groundwater and shade can dominate local errors",
+    "Weather has a three-day persistence forecast, not future observed weather"
+  ]
+}

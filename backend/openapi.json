@@ -3157,174 +3157,429 @@
                 "title": "SpeedUnit"
             },
             "SurfaceTemperatureResource": {
-                "type": "object",
-                "properties": {
-                    "schema": {
-                        "type": "string",
-                        "const": "surface-temperature/v1"
-                    },
-                    "date": {
-                        "type": "string"
-                    },
-                    "layer": {
-                        "type": "string",
-                        "const": "surface_mixed"
-                    },
-                    "method": {
-                        "type": "string",
-                        "const": "modelled"
-                    },
-                    "experimental": {
-                        "type": "boolean"
-                    },
-                    "model_version": {
-                        "type": "string"
-                    },
-                    "temperature_k": {
-                        "type": [
-                            "number",
-                            "null"
-                        ]
-                    },
-                    "reason": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "weather_last_date": {
-                        "type": "string"
-                    },
-                    "recent_forcing_method": {
-                        "type": "string",
-                        "const": "persistence_7_days"
-                    },
-                    "radiation_method": {
-                        "type": "string",
-                        "const": "fao56_from_daily_weather"
-                    },
-                    "range_k": {
-                        "type": [
-                            "object",
-                            "null"
-                        ],
-                        "description": "Empirical regional residual range; not a guaranteed confidence interval.",
-                        "properties": {
-                            "lower": {},
-                            "upper": {}
-                        },
-                        "required": [
-                            "lower",
-                            "upper"
-                        ]
-                    },
-                    "validation": {
+                "anyOf": [
+                    {
                         "type": "object",
                         "properties": {
-                            "scope": {
+                            "schema": {
                                 "type": "string",
-                                "const": "Finnish lake surface, June 15 to September 30"
+                                "const": "surface-temperature/v1"
                             },
-                            "heldout_lakes": {
-                                "type": "integer"
+                            "date": {
+                                "type": "string"
                             },
-                            "heldout_days": {
-                                "type": "integer"
+                            "layer": {
+                                "type": "string",
+                                "const": "surface_mixed"
                             },
-                            "mae_k": {
-                                "type": "number"
+                            "method": {
+                                "type": "string",
+                                "const": "modelled"
                             },
-                            "empirical_range_test_coverage": {
-                                "type": "number"
-                            },
-                            "validated_for_this_waterbody": {
+                            "experimental": {
                                 "type": "boolean"
                             },
-                            "small_pond_accuracy_validated": {
-                                "type": "boolean"
+                            "model_version": {
+                                "type": "string"
                             },
-                            "winter_accuracy_validated": {
-                                "type": "boolean"
+                            "temperature_k": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "reason": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "weather_last_date": {
+                                "type": "string"
+                            },
+                            "recent_forcing_method": {
+                                "type": "string",
+                                "const": "persistence_7_days"
+                            },
+                            "radiation_method": {
+                                "type": "string",
+                                "const": "fao56_from_daily_weather"
+                            },
+                            "range_k": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "description": "Empirical regional residual range; not a guaranteed confidence interval.",
+                                "properties": {
+                                    "lower": {},
+                                    "upper": {}
+                                },
+                                "required": [
+                                    "lower",
+                                    "upper"
+                                ]
+                            },
+                            "validation": {
+                                "type": "object",
+                                "properties": {
+                                    "scope": {
+                                        "type": "string",
+                                        "const": "Finnish lake surface, June 15 to September 30"
+                                    },
+                                    "heldout_lakes": {
+                                        "type": [
+                                            "integer",
+                                            "string"
+                                        ]
+                                    },
+                                    "heldout_days": {
+                                        "type": [
+                                            "integer",
+                                            "string"
+                                        ]
+                                    },
+                                    "mae_k": {
+                                        "type": [
+                                            "number",
+                                            "string"
+                                        ]
+                                    },
+                                    "empirical_range_test_coverage": {
+                                        "type": [
+                                            "number",
+                                            "string"
+                                        ]
+                                    },
+                                    "validated_for_this_waterbody": {
+                                        "type": "boolean"
+                                    },
+                                    "small_pond_accuracy_validated": {
+                                        "type": "boolean"
+                                    },
+                                    "winter_accuracy_validated": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "scope",
+                                    "heldout_lakes",
+                                    "heldout_days",
+                                    "mae_k",
+                                    "empirical_range_test_coverage",
+                                    "validated_for_this_waterbody",
+                                    "small_pond_accuracy_validated",
+                                    "winter_accuracy_validated"
+                                ]
+                            },
+                            "sources": {
+                                "type": "array",
+                                "prefixItems": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "type": "string",
+                                                "const": "nasa-power-thermal-forcing"
+                                            },
+                                            "role": {
+                                                "type": "string",
+                                                "const": "atmospheric_forcing"
+                                            },
+                                            "attribution": {
+                                                "type": "string",
+                                                "const": "NASA Langley Research Center POWER Project"
+                                            }
+                                        },
+                                        "required": [
+                                            "id",
+                                            "role",
+                                            "attribution"
+                                        ]
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "type": "string",
+                                                "const": "syke-surface-water-temperature"
+                                            },
+                                            "role": {
+                                                "type": "string",
+                                                "const": "historical_calibration"
+                                            },
+                                            "attribution": {
+                                                "type": "string",
+                                                "const": "SYKE, CC BY 4.0"
+                                            }
+                                        },
+                                        "required": [
+                                            "id",
+                                            "role",
+                                            "attribution"
+                                        ]
+                                    }
+                                ],
+                                "minItems": 2,
+                                "maxItems": 2
                             }
                         },
                         "required": [
-                            "scope",
-                            "heldout_lakes",
-                            "heldout_days",
-                            "mae_k",
-                            "empirical_range_test_coverage",
-                            "validated_for_this_waterbody",
-                            "small_pond_accuracy_validated",
-                            "winter_accuracy_validated"
+                            "schema",
+                            "date",
+                            "layer",
+                            "method",
+                            "experimental",
+                            "model_version",
+                            "temperature_k",
+                            "reason",
+                            "weather_last_date",
+                            "recent_forcing_method",
+                            "radiation_method",
+                            "range_k",
+                            "validation",
+                            "sources"
                         ]
                     },
-                    "sources": {
-                        "type": "array",
-                        "prefixItems": [
-                            {
-                                "type": "object",
-                                "properties": {
-                                    "id": {
-                                        "type": "string",
-                                        "const": "nasa-power-thermal-forcing"
-                                    },
-                                    "role": {
-                                        "type": "string",
-                                        "const": "atmospheric_forcing"
-                                    },
-                                    "attribution": {
-                                        "type": "string",
-                                        "const": "NASA Langley Research Center POWER Project"
-                                    }
-                                },
-                                "required": [
-                                    "id",
-                                    "role",
-                                    "attribution"
+                    {
+                        "type": "object",
+                        "properties": {
+                            "schema": {
+                                "type": "string",
+                                "const": "surface-temperature/v1"
+                            },
+                            "date": {
+                                "type": "string"
+                            },
+                            "layer": {
+                                "type": "string",
+                                "const": "surface_mixed"
+                            },
+                            "method": {
+                                "type": "string",
+                                "const": "modelled"
+                            },
+                            "experimental": {
+                                "type": "boolean"
+                            },
+                            "model_kind": {
+                                "type": "string",
+                                "const": "river_weather_response"
+                            },
+                            "model_version": {
+                                "type": "string"
+                            },
+                            "temperature_k": {
+                                "type": [
+                                    "number",
+                                    "null"
                                 ]
                             },
-                            {
-                                "type": "object",
+                            "reason": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "weather_last_date": {
+                                "type": "string"
+                            },
+                            "recent_forcing_method": {
+                                "type": "string",
+                                "const": "persistence_3_days"
+                            },
+                            "radiation_method": {
+                                "type": "string",
+                                "const": "not_used"
+                            },
+                            "range_k": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
                                 "properties": {
-                                    "id": {
-                                        "type": "string",
-                                        "const": "syke-surface-water-temperature"
-                                    },
-                                    "role": {
-                                        "type": "string",
-                                        "const": "historical_calibration"
-                                    },
-                                    "attribution": {
-                                        "type": "string",
-                                        "const": "SYKE, CC BY 4.0"
-                                    }
+                                    "lower": {},
+                                    "upper": {}
                                 },
                                 "required": [
-                                    "id",
-                                    "role",
-                                    "attribution"
+                                    "lower",
+                                    "upper"
                                 ]
+                            },
+                            "validation": {
+                                "type": "object",
+                                "properties": {
+                                    "scope": {
+                                        "type": "string"
+                                    },
+                                    "heldout_river_groups": {
+                                        "type": [
+                                            "string",
+                                            "number"
+                                        ]
+                                    },
+                                    "heldout_sites": {
+                                        "type": [
+                                            "string",
+                                            "number"
+                                        ]
+                                    },
+                                    "heldout_days": {
+                                        "type": [
+                                            "string",
+                                            "number"
+                                        ]
+                                    },
+                                    "target_test_days": {
+                                        "type": [
+                                            "string",
+                                            "number"
+                                        ]
+                                    },
+                                    "mae_k": {
+                                        "type": [
+                                            "string",
+                                            "number"
+                                        ]
+                                    },
+                                    "empirical_range_test_coverage": {
+                                        "type": [
+                                            "string",
+                                            "number"
+                                        ]
+                                    },
+                                    "validated_for_this_waterbody": {
+                                        "type": "boolean"
+                                    },
+                                    "winter_accuracy_validated": {
+                                        "type": "boolean"
+                                    },
+                                    "flow_conditioned": {
+                                        "type": "boolean"
+                                    },
+                                    "upstream_conditioned": {
+                                        "type": "boolean"
+                                    },
+                                    "sensor_depth_known": {
+                                        "type": "boolean"
+                                    },
+                                    "surface_layer_assumption": {
+                                        "type": "string",
+                                        "const": "mixed_stream"
+                                    },
+                                    "external_syke_spot_validation": {},
+                                    "selection_audit": {}
+                                },
+                                "required": [
+                                    "scope",
+                                    "heldout_river_groups",
+                                    "heldout_sites",
+                                    "heldout_days",
+                                    "target_test_days",
+                                    "mae_k",
+                                    "empirical_range_test_coverage",
+                                    "validated_for_this_waterbody",
+                                    "winter_accuracy_validated",
+                                    "flow_conditioned",
+                                    "upstream_conditioned",
+                                    "sensor_depth_known",
+                                    "surface_layer_assumption",
+                                    "external_syke_spot_validation",
+                                    "selection_audit"
+                                ]
+                            },
+                            "sources": {
+                                "type": "array",
+                                "prefixItems": [
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "type": "string",
+                                                "const": "nasa-power-thermal-forcing"
+                                            },
+                                            "role": {
+                                                "type": "string",
+                                                "const": "atmospheric_forcing"
+                                            },
+                                            "attribution": {
+                                                "type": "string",
+                                                "const": "NASA Langley Research Center POWER Project"
+                                            }
+                                        },
+                                        "required": [
+                                            "id",
+                                            "role",
+                                            "attribution"
+                                        ]
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "type": "string",
+                                                "const": "usgs-river-temperature"
+                                            },
+                                            "role": {
+                                                "type": "string",
+                                                "const": "historical_calibration"
+                                            },
+                                            "attribution": {
+                                                "type": "string",
+                                                "const": "USGS Water Data"
+                                            }
+                                        },
+                                        "required": [
+                                            "id",
+                                            "role",
+                                            "attribution"
+                                        ]
+                                    },
+                                    {
+                                        "type": "object",
+                                        "properties": {
+                                            "id": {
+                                                "type": "string",
+                                                "const": "syke-river-temperature"
+                                            },
+                                            "role": {
+                                                "type": "string",
+                                                "const": "external_validation"
+                                            },
+                                            "attribution": {
+                                                "type": "string",
+                                                "const": "SYKE, CC BY 4.0"
+                                            }
+                                        },
+                                        "required": [
+                                            "id",
+                                            "role",
+                                            "attribution"
+                                        ]
+                                    }
+                                ],
+                                "minItems": 3,
+                                "maxItems": 3
                             }
-                        ],
-                        "minItems": 2,
-                        "maxItems": 2
+                        },
+                        "required": [
+                            "schema",
+                            "date",
+                            "layer",
+                            "method",
+                            "experimental",
+                            "model_kind",
+                            "model_version",
+                            "temperature_k",
+                            "reason",
+                            "weather_last_date",
+                            "recent_forcing_method",
+                            "radiation_method",
+                            "range_k",
+                            "validation",
+                            "sources"
+                        ]
                     }
-                },
-                "required": [
-                    "schema",
-                    "date",
-                    "layer",
-                    "method",
-                    "experimental",
-                    "model_version",
-                    "temperature_k",
-                    "reason",
-                    "weather_last_date",
-                    "recent_forcing_method",
-                    "radiation_method",
-                    "range_k",
-                    "validation",
-                    "sources"
                 ],
                 "title": "SurfaceTemperatureResource"
             },

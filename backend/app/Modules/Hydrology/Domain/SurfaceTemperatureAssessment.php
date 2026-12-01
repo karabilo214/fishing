@@ -10,6 +10,6 @@ final readonly class SurfaceTemperatureAssessment
         public SurfaceTemperaturePrediction $prediction,
         public string $date,
         public string $weatherLastDate,
-        public SurfaceTemperatureProfile $profile,
+        public SurfaceTemperatureProfile|RiverTemperatureProfile $profile,
     ) {}
 }

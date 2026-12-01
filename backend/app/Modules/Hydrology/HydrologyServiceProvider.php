@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Hydrology;
 
+use App\Modules\Hydrology\Domain\RiverTemperatureProfile;
 use App\Modules\Hydrology\Domain\SurfaceHeatBudget;
 use App\Modules\Hydrology\Domain\SurfaceTemperatureModel;
 use App\Modules\Hydrology\Domain\SurfaceTemperatureProfile;
@@ -18,6 +19,10 @@ final class HydrologyServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(RiverTemperatureProfile::class, static function (): RiverTemperatureProfile {
+            $raw = file_get_contents(resource_path('data/river_water_temperature.json'));
+            return RiverTemperatureProfile::fromJson(is_string($raw) ? $raw : throw new LogicException('River temperature profile missing.'));
+        });
         // Learned on SYKE 2023, interval calibrated on 2024; independent lakes in 2025.
         // Full provenance and reproducible export: docs/WATER_TEMPERATURE.md.
         $this->app->singleton(SurfaceTemperatureProfile::class, static function (): SurfaceTemperatureProfile {

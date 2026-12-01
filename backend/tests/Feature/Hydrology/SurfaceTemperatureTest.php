@@ -50,9 +50,9 @@ it('returns a cached experimental surface estimate to a guest with honest valida
         ->and($journal->operation)->toBe('thermal_forcing');
 });
 
-it('does not apply the lake model to a river or a sea', function (): void {
+it('keeps the marine branch unsupported', function (): void {
     Http::fake();
-    foreach (['river', 'sea'] as $kind) {
+    foreach (['sea'] as $kind) {
         $this->getJson('/api/v1/hydrology/water-temperature?lat=61&lon=25&kind=' . $kind)->assertOk()
             ->assertJsonPath('data.temperature_k', null)->assertJsonPath('data.reason', 'waterbody_type_unsupported');
     }
@@ -82,4 +82,24 @@ it('rejects unexpected source units instead of treating air as water', function 
 it('validates public thermal requests', function (): void {
     $this->getJson('/api/v1/hydrology/water-temperature?lat=91&lon=25&kind=lake')->assertUnprocessable();
     $this->getJson('/api/v1/hydrology/water-temperature?lat=61&lon=25&kind=unknown')->assertUnprocessable();
+});
+
+it('uses a separate river profile and three day persistence without lake radiation', function (): void {
+    $payload = thermalPowerResponse();
+    foreach ($payload['properties']['parameter'] as &$series) {
+        for ($day = 24; $day <= 27; $day++) {
+            $series[sprintf('202506%02d', $day)] = reset($series);
+        }
+    }
+    unset($series);
+    Http::fake(['power.larc.nasa.gov/*' => Http::response($payload)]);
+    $this->getJson('/api/v1/hydrology/water-temperature?lat=61&lon=25&kind=river')->assertOk()
+        ->assertJsonPath('data.model_kind', 'river_weather_response')
+        ->assertJsonPath('data.radiation_method', 'not_used')
+        ->assertJsonPath('data.recent_forcing_method', 'persistence_3_days')
+        ->assertJsonPath('data.weather_last_date', '2025-06-27')
+        ->assertJsonPath('data.validation.flow_conditioned', false)
+        ->assertJsonPath('data.sources.1.id', 'usgs-river-temperature')
+        ->assertJsonPath('data.temperature_k', 295.50517712541347);
+    Http::assertSent(fn(HttpRequest $r): bool => (string) $r['end'] === '20250627');
 });

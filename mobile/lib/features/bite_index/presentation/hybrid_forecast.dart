@@ -132,9 +132,19 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
     }
     final owner = ref.watch(favoritesOwnerProvider);
     final now = ref.watch(activityClockProvider).value ?? DateTime.now();
-    final temperature = ref
-        .watch(surfaceTemperatureProvider(widget.waterbodyId))
-        .value;
+    final longitude = widget.longitude;
+    final latitude = widget.latitude;
+    final temperature = longitude == null || latitude == null
+        ? ref.watch(surfaceTemperatureProvider(widget.waterbodyId)).value
+        : ref
+              .watch(
+                sectionSurfaceTemperatureProvider((
+                  id: widget.waterbodyId,
+                  latitude: latitude,
+                  longitude: longitude,
+                )),
+              )
+              .value;
     final estimatedWaterTemperature = widget.waterTemperatureK == null
         ? temperature?.valueAt(now)
         : null;

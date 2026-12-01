@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Hydrology\Application;
 
+use App\Modules\Hydrology\Domain\RiverTemperatureModel;
+use App\Modules\Hydrology\Domain\RiverTemperatureProfile;
 use App\Modules\Hydrology\Domain\SurfaceTemperatureAssessment;
 use App\Modules\Hydrology\Domain\SurfaceTemperatureModel;
 use App\Modules\Hydrology\Domain\SurfaceTemperaturePrediction;
@@ -28,12 +30,17 @@ final readonly class SurfaceTemperatures
         private ProviderCache $cache,
         private SurfaceTemperatureModel $model,
         private SurfaceTemperatureProfile $profile,
+        private RiverTemperatureModel $riverModel,
+        private RiverTemperatureProfile $riverProfile,
     ) {}
 
     public function at(GeoPoint $location, string $kind, DateTimeImmutable $now): SurfaceTemperatureAssessment
     {
         $target = $now->setTimezone(new DateTimeZone('UTC'))->setTime(0, 0);
         $date = $target->format('Y-m-d');
+        if ($kind === 'river') {
+            return $this->river($location, $target);
+        }
         $weatherLastDate = $target->modify('-8 days')->format('Y-m-d');
         if (! in_array($kind, ['lake', 'reservoir', 'regulated_lake', 'pond'], true)) {
             return new SurfaceTemperatureAssessment(new SurfaceTemperaturePrediction(null, 'waterbody_type_unsupported'), $date, $weatherLastDate, $this->profile);
@@ -63,5 +70,27 @@ final readonly class SurfaceTemperatures
         $weather = array_map(static fn(array $values): ThermalForcing => new ThermalForcing(...$values), $plain);
 
         return new SurfaceTemperatureAssessment($this->model->predict($weather, $target), $date, $weatherLastDate, $this->profile);
+    }
+
+    private function river(GeoPoint $location, DateTimeImmutable $target): SurfaceTemperatureAssessment
+    {
+        $date = $target->format('Y-m-d');
+        $weatherLastDate = $target->modify('-4 days')->format('Y-m-d');
+        $at = new GeoPoint(round($location->latitude, 1), round($location->longitude, 1));
+        $key = sprintf('thermal:river:v1:%.1f:%.1f:%s', $at->latitude, $at->longitude, $date);
+        try {
+            /** @var array<string, list<float>> $weather */
+            $weather = $this->cache->remember('hydrology', $key, fn(): array => $this->calls->call(
+                ProviderKind::Weather,
+                $at,
+                'river_thermal_forcing',
+                fn(ProviderDefinition $p): array => $this->forcing->meteorology($at, $target, $p->timeoutSeconds, 3),
+                [NasaPower::ID],
+            )->value);
+            $prediction = $this->riverModel->predict($weather, $target, $at->latitude, $this->riverProfile);
+        } catch (ProviderUnavailable) {
+            $prediction = new SurfaceTemperaturePrediction(null, 'provider_unavailable');
+        }
+        return new SurfaceTemperatureAssessment($prediction, $date, $weatherLastDate, $this->riverProfile);
     }
 }

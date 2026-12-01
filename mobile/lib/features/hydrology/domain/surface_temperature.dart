@@ -49,6 +49,10 @@ class SurfaceTemperature {
   final Map<String, Object?> json;
   final DateTime fetchedAt;
 
+  String get sourceCredits => json['model_kind'] == 'river_weather_response'
+      ? 'NASA POWER · USGS · SYKE'
+      : 'NASA POWER · SYKE';
+
   double? get temperatureK => (json['temperature_k'] as num?)?.toDouble();
   String get date => json['date']! as String;
   String get modelVersion => json['model_version']! as String;

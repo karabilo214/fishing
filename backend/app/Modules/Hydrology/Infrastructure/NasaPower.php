@@ -29,6 +29,22 @@ final readonly class NasaPower implements DataProvider
     /** @return array<string, ThermalForcing> */
     public function history(GeoPoint $at, DateTimeImmutable $target, float $timeout): array
     {
+        $out = [];
+        foreach ($this->meteorology($at, $target, $timeout) as $day => $values) {
+            try {
+                [$mean, $minimum, $maximum, $humidity, $wind, $pressure] = $values;
+                [$sw, $lw] = DailyRadiation::estimate(new DateTimeImmutable($day), $at->latitude, $mean - 273.15, $minimum - 273.15, $maximum - 273.15, $humidity);
+                $out[$day] = new ThermalForcing($mean, $humidity, $wind, $pressure, $sw, $lw);
+            } catch (InvalidArgumentException) {
+                continue;
+            }
+        }
+        return $out;
+    }
+
+    /** @return array<string, list<float>> Mean/min/max K, humidity fraction, wind m/s, pressure Pa. */
+    public function meteorology(GeoPoint $at, DateTimeImmutable $target, float $timeout, int $delayDays = 7): array
+    {
         try {
             $response = $this->http->acceptJson()->withUserAgent('FishTactix/1 water-temperature')
                 ->timeout($timeout)->connectTimeout(min(5, $timeout))
@@ -36,7 +52,7 @@ final readonly class NasaPower implements DataProvider
                     'parameters' => 'T2M,T2M_MIN,T2M_MAX,RH2M,WS10M,PS',
                     'community' => 'RE', 'latitude' => $at->latitude, 'longitude' => $at->longitude,
                     'start' => $target->modify('-30 days')->format('Ymd'),
-                    'end' => $target->modify('-8 days')->format('Ymd'),
+                    'end' => $target->modify('-' . ($delayDays + 1) . ' days')->format('Ymd'),
                     'format' => 'JSON', 'time-standard' => 'UTC',
                 ]);
         } catch (ConnectionException $e) {
@@ -75,20 +91,14 @@ final readonly class NasaPower implements DataProvider
                 }
                 $values[$field] = (float) $raw;
             }
-            try {
-                $day = substr($date, 0, 4) . '-' . substr($date, 4, 2) . '-' . substr($date, 6, 2);
-                [$sw, $lw] = DailyRadiation::estimate(new DateTimeImmutable($day), $at->latitude, $values['T2M'], $values['T2M_MIN'], $values['T2M_MAX'], $values['RH2M'] / 100);
-                $out[$day] = new ThermalForcing(
-                    $values['T2M'] + 273.15,
-                    $values['RH2M'] / 100,
-                    $values['WS10M'],
-                    $values['PS'] * 1000,
-                    $sw,
-                    $lw,
-                );
-            } catch (InvalidArgumentException) {
+            [$mean, $minimum, $maximum, $humidity, $wind, $pressure] = array_values($values);
+            if (! (-80 <= $minimum && $minimum <= $mean && $mean <= $maximum && $maximum <= 60
+                && 0 <= $humidity && $humidity <= 100 && 0 <= $wind && $wind <= 75
+                && 30 <= $pressure && $pressure <= 110)) {
                 continue;
             }
+            $day = substr($date, 0, 4) . '-' . substr($date, 4, 2) . '-' . substr($date, 6, 2);
+            $out[$day] = [$mean + 273.15, $minimum + 273.15, $maximum + 273.15, $humidity / 100, $wind, $pressure * 1000];
         }
 
         return $out;

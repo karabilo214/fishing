@@ -73,7 +73,18 @@ class WaterbodyCard extends ConsumerWidget {
     final mean = depths.meanDepthM;
     final saved = savedAt;
     final now = ref.watch(activityClockProvider).value ?? DateTime.now();
-    final estimate = ref.watch(surfaceTemperatureProvider(summary.id)).value;
+    final selected = section;
+    final estimate = selected == null
+        ? ref.watch(surfaceTemperatureProvider(summary.id)).value
+        : ref
+              .watch(
+                sectionSurfaceTemperatureProvider((
+                  id: summary.id,
+                  latitude: selected.latitude,
+                  longitude: selected.longitude,
+                )),
+              )
+              .value;
     final estimatedTemperatureK = estimate?.valueAt(now);
     final displayedTemperatureK = waterTemperatureK ?? estimatedTemperatureK;
     final waterTemperature = displayedTemperatureK == null
@@ -249,7 +260,7 @@ class WaterbodyCard extends ConsumerWidget {
                 '${l10n.surfaceTemperatureEstimateNote}\n'
                 '${format.temperature(estimate!.lowerK)} – '
                 '${format.temperature(estimate.upperK)}\n'
-                '${estimate.date} · NASA POWER · SYKE',
+                '${estimate.date} · ${estimate.sourceCredits}',
                 style: theme.textTheme.bodySmall,
               ),
             const SizedBox(height: 4),
