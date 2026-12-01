@@ -114,6 +114,11 @@ final readonly class GenerationGateway implements AiGeneration
             if ($adapter === null || ($input->photos !== [] && ! $configuration->acceptsImages)) {
                 continue;
             }
+            $reservation = $this->budget->reserve($configuration);
+            $remaining = $deadline - ($this->clock)();
+            if ($remaining <= 0) {
+                throw new AiUnavailable();
+            }
             $call = new AiModelCall(
                 $configuration,
                 $inputJson,
@@ -121,7 +126,6 @@ final readonly class GenerationGateway implements AiGeneration
                 min((float) $policy->attemptTimeoutSeconds, $remaining),
                 hash('sha256', $context->operationId . ':' . $configuration->version . ':' . $configuration->modelKey . ':' . hash('sha256', $inputJson)),
             );
-            $reservation = $this->budget->reserve($configuration);
             $callId = $this->journal->startCall($request, $index + 1, $call);
             $calls++;
             $callStarted = ($this->clock)();

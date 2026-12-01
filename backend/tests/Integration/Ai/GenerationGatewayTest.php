@@ -337,3 +337,36 @@ it('does not publish a checked answer when validation consumed the remaining dea
     expect(fn() => $gateway->generate($this->task, $this->context, $this->input))->toThrow(AiUnavailable::class);
     expect($this->fallback->calls)->toBe([]);
 });
+
+it('does not send a paid call if reserving money exhausts the shared deadline', function (): void {
+    $gateway = new GenerationGateway(
+        app(FallbackPolicies::class),
+        app(AiTaskRegistry::class),
+        new ModelAdapters([$this->primary, $this->fallback]),
+        app(AiJsonContracts::class),
+        app(AiAnswerValidation::class),
+        app(ReferenceChecks::class),
+        app(RequestJournal::class),
+        app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
+        static fn(): float => Illuminate\Support\Facades\DB::table('ai_budget_reservations')->exists() ? 40.0 : 0.0,
+    );
+    expect(fn() => $gateway->generate($this->task, $this->context, $this->input))->toThrow(AiUnavailable::class);
+    expect($this->primary->calls)->toBe([])->and($this->fallback->calls)->toBe([])
+        ->and(Illuminate\Support\Facades\DB::table('ai_provider_calls')->count())->toBe(0);
+});
+
+it('reduces transport timeout by time already spent reserving money', function (): void {
+    $gateway = new GenerationGateway(
+        app(FallbackPolicies::class),
+        app(AiTaskRegistry::class),
+        new ModelAdapters([$this->primary, $this->fallback]),
+        app(AiJsonContracts::class),
+        app(AiAnswerValidation::class),
+        app(ReferenceChecks::class),
+        app(RequestJournal::class),
+        app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
+        static fn(): float => Illuminate\Support\Facades\DB::table('ai_budget_reservations')->exists() ? 30.0 : 0.0,
+    );
+    $gateway->generate($this->task, $this->context, $this->input);
+    expect($this->primary->calls[0]->timeoutSeconds)->toBe(10.0)->and($this->fallback->calls)->toBe([]);
+});
