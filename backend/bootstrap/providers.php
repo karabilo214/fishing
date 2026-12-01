@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Admin\AdminServiceProvider;
+use App\Modules\Ai\AiServiceProvider;
 use App\Modules\Auth\AuthServiceProvider;
 use App\Modules\Hydrology\HydrologyServiceProvider;
 use App\Modules\Provider\ProviderServiceProvider;
@@ -24,6 +25,7 @@ return [
     AdminServiceProvider::class,
     ProviderServiceProvider::class,
     QuotaServiceProvider::class,
+    AiServiceProvider::class,
     RecommendationServiceProvider::class,
     WeatherServiceProvider::class,
     HydrologyServiceProvider::class,
