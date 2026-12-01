@@ -25,3 +25,6 @@ Schedule::call(static function (): void {
 Schedule::call(static function (): void {
     app(WeatherSamples::class)->prune(now('UTC')->toDateTimeImmutable());
 })->name('prune-weather-samples')->daily()->onOneServer();
+
+// Official weather warnings: each feed is re-read (If-Modified-Since) every 10 minutes.
+Schedule::command('weather-alerts:refresh')->name('refresh-weather-alerts')->everyTenMinutes()->withoutOverlapping()->onOneServer();

@@ -1532,6 +1532,119 @@
                 }
             }
         },
+        "/weather/alerts": {
+            "get": {
+                "operationId": "weather.alerts",
+                "description": "`covered_by` lists the warning services responsible for the point: an empty `data` with\nan empty `covered_by` means no service warns here, not that the weather is calm.\nAvailable without an account.",
+                "summary": "Official weather warnings in effect at a point, most severe first, exactly as issued",
+                "tags": [
+                    "Weather"
+                ],
+                "parameters": [
+                    {
+                        "name": "lat",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                        }
+                    },
+                    {
+                        "name": "lon",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/WeatherAlertResource"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "covered_by": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "attribution": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "attribution"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "covered_by"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/astronomy": {
             "get": {
                 "operationId": "weather.astronomy",
@@ -3016,6 +3129,152 @@
                     "attribution"
                 ],
                 "title": "WaterbodyRouteResource"
+            },
+            "WeatherAlertResource": {
+                "type": "object",
+                "properties": {
+                    "provider": {
+                        "type": "string"
+                    },
+                    "source_id": {
+                        "type": "string",
+                        "description": "Identifier given by the issuing service."
+                    },
+                    "event": {
+                        "type": "string",
+                        "description": "Event code of the service, e.g. \"wind\", \"gale\", \"trafficWeather\"."
+                    },
+                    "event_name": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "severity": {
+                        "type": "string",
+                        "description": "CAP severity as issued.",
+                        "enum": [
+                            "minor",
+                            "moderate",
+                            "severe",
+                            "extreme",
+                            "unknown"
+                        ]
+                    },
+                    "certainty": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "urgency": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "level": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Colour level as issued.",
+                        "enum": [
+                            "green",
+                            "yellow",
+                            "orange",
+                            "red",
+                            null
+                        ]
+                    },
+                    "onset": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "expires": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "area_description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "texts": {
+                        "type": "object",
+                        "description": "Official texts per language (ISO 639-1), unchanged.",
+                        "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                                "headline": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "description": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "consequences": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "instruction": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "headline",
+                                "description",
+                                "consequences",
+                                "instruction"
+                            ]
+                        }
+                    },
+                    "web": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "attribution": {
+                        "type": "string"
+                    },
+                    "licence": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "provider",
+                    "source_id",
+                    "event",
+                    "event_name",
+                    "severity",
+                    "certainty",
+                    "urgency",
+                    "level",
+                    "onset",
+                    "expires",
+                    "area_description",
+                    "texts",
+                    "web",
+                    "attribution",
+                    "licence"
+                ],
+                "title": "WeatherAlertResource"
             },
             "WeatherHourResource": {
                 "type": "object",

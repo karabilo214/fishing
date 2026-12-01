@@ -4,9 +4,14 @@ declare(strict_types=1);
 
 namespace App\Modules\Weather;
 
+use App\Modules\Weather\Application\WeatherAlerts;
 use App\Modules\Weather\Application\WeatherSamples;
 use App\Modules\Weather\Application\WeatherService;
+use App\Modules\Weather\Infrastructure\ConditionalFeed;
+use App\Modules\Weather\Infrastructure\Console\RefreshWeatherAlertsCommand;
+use App\Modules\Weather\Infrastructure\Fmi\FmiCapWarnings;
 use App\Modules\Weather\Infrastructure\Fmi\FmiOpenDataForecast;
+use App\Modules\Weather\Infrastructure\MetNorway\MetNorwayAlerts;
 use App\Modules\Weather\Infrastructure\MetNorway\MetNorwayLocationforecast;
 use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
@@ -31,6 +36,20 @@ final class WeatherServiceProvider extends ModuleServiceProvider
             $app->make(Cache::class),
             (bool) $app->make('config')->get('services.fmi_open_data.enabled', true),
         ));
+        $this->app->singleton(WeatherAlerts::class, static function (Application $app): WeatherAlerts {
+            $feed = new ConditionalFeed($app->make(Http::class), $app->make(Cache::class));
+            $config = $app->make('config');
+            $agent = $config->get('services.met_norway.user_agent');
+
+            return new WeatherAlerts(
+                [
+                    new FmiCapWarnings($feed, (bool) $config->get('services.fmi_open_data.enabled', true)),
+                    new MetNorwayAlerts($feed, is_string($agent) ? $agent : null),
+                ],
+                $app->make(ProviderCalls::class),
+                $app->make('db')->connection(),
+            );
+        });
         $this->app->singleton(WeatherService::class, static fn(Application $app): WeatherService => new WeatherService(
             [$app->make(MetNorwayLocationforecast::class), $app->make(FmiOpenDataForecast::class)],
             $app->make(ProviderCalls::class),
@@ -42,6 +61,10 @@ final class WeatherServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([RefreshWeatherAlertsCommand::class]);
+        }
 
         RateLimiter::for('weather', static fn(Request $request): Limit => Limit::perMinute(60)->by('weather:' . $request->ip()));
     }

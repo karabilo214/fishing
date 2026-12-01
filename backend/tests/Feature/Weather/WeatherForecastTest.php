@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Weather\Application\WeatherAlerts;
 use App\Modules\Weather\Application\WeatherService;
 use App\Modules\Weather\Infrastructure\Fmi\FmiOpenDataForecast;
 use App\Modules\Weather\Infrastructure\MetNorway\MetNorwayLocationforecast;
@@ -38,6 +39,7 @@ function configureMet(?string $agent = 'FishTactix/1.0 (+https://fishtactix.com)
     app()->forgetInstance(MetNorwayLocationforecast::class);
     app()->forgetInstance(FmiOpenDataForecast::class);
     app()->forgetInstance(WeatherService::class);
+    app()->forgetInstance(WeatherAlerts::class);
 }
 
 beforeEach(function (): void {

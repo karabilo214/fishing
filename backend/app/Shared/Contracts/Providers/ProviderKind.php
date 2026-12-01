@@ -8,6 +8,7 @@ namespace App\Shared\Contracts\Providers;
 enum ProviderKind: string
 {
     case Weather = 'weather';
+    case WeatherAlerts = 'weather_alerts';
     case Hydrology = 'hydrology';
     case Map = 'map';
     case Satellite = 'satellite';
