@@ -357,6 +357,7 @@ class _WaterbodyCard extends ConsumerWidget {
                   HomeActivityIndex(
                     waterbodyId: waterbody.id,
                     latitude: waterbody.latitude,
+                    meanDepthM: waterbody.meanDepthM,
                     color: _onPicture,
                   ),
                 ],

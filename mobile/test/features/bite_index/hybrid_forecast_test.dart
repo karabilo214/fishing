@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
+import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -10,6 +11,53 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('home forwards known lake depth to the same model as details', (
+    tester,
+  ) async {
+    final bundle = HybridBundle(
+      File('assets/models/hybrid_activity.json').readAsStringSync(),
+    );
+    final now = DateTime(2026, 12, 1, 14);
+    final model = bundle.modelFor('Esox lucius')!;
+    final expected = model
+        .assess(now, currentActivityFacts(now, latitude: 64.2, meanDepthM: 9.5))
+        .index!
+        .round();
+    final missingDepth = model
+        .assess(now, currentActivityFacts(now, latitude: 64.2))
+        .index!
+        .round();
+    expect(expected, isNot(missingDepth));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          hybridBundleProvider.overrideWith((ref) async => bundle),
+          waterbodyFishProvider.overrideWith(
+            (ref, id) => Stream.value(
+              WaterbodyFishFacts(
+                species: const [LocalFish('Esox lucius')],
+                status: 'observed',
+                at: now,
+              ),
+            ),
+          ),
+          activityClockProvider.overrideWith((ref) => Stream.value(now)),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Scaffold(
+            body: HomeActivityIndex(
+              waterbodyId: 'depth',
+              latitude: 64.2,
+              meanDepthM: 9.5,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Activity $expected'), findsOneWidget);
+  });
   testWidgets('basin species are labelled separately from local evidence', (
     tester,
   ) async {

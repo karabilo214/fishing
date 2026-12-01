@@ -41,16 +41,27 @@ String _value(double? value) => value == null ? '—' : value.toStringAsFixed(1)
 
 /// A species-specific preview on home; no undocumented aggregate over species.
 class HomeActivityIndex extends ConsumerWidget {
-  const new({required this.waterbodyId, this.latitude, this.color, super.key});
+  const new({
+    required this.waterbodyId,
+    this.latitude,
+    this.meanDepthM,
+    this.color,
+    super.key,
+  });
   final String waterbodyId;
   final double? latitude;
+  final double? meanDepthM;
   final Color? color;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bundle = ref.watch(hybridBundleProvider).value;
     final now = ref.watch(activityClockProvider).value ?? DateTime.now();
     final fish = ref.watch(waterbodyFishProvider(waterbodyId)).value;
-    final nowFacts = currentActivityFacts(now, latitude: latitude);
+    final nowFacts = currentActivityFacts(
+      now,
+      latitude: latitude,
+      meanDepthM: meanDepthM,
+    );
     final confirmed = fish?.species ?? <LocalFish>[];
     final regional =
         confirmed.isEmpty && (fish?.basinSpecies.isNotEmpty ?? false);

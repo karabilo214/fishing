@@ -52,7 +52,76 @@
     "unambiguous": 221239,
     "ambiguous": 152,
     "uncovered": 128734,
-    "method": "unique source basin covering stored waterbody inside point"
+    "method": "unique source basin covering stored waterbody inside point",
+    "environment": "local_eurasia_snapshot"
   },
-  "full_reimport_peak_memory_bytes": 65536000
+  "full_reimport_peak_memory_bytes": 65536000,
+  "staging_import": {
+    "verified_on": "2026-12-01",
+    "counts": {
+      "basins": 3364,
+      "species": 18820,
+      "links": 99431
+    },
+    "api_cases": [
+      {
+        "area": "Nuas area",
+        "waterbody": "Vimpelinlampi",
+        "id": "9280e682-765f-50cf-b15c-4b59beea2557",
+        "basin": {
+          "id": "B2061",
+          "name": "Oulujoki",
+          "realm": "Palearctic",
+          "dataset_id": "freshwater-basins-202412",
+          "matching": "waterbody_inside_point_in_source_basin",
+          "data_date": "2024-12-31"
+        },
+        "confirmed_species": 0,
+        "basin_species": 29,
+        "reason": null
+      },
+      {
+        "area": "Inhulets area",
+        "waterbody": "Карачунівське водосховище",
+        "id": "74a9ff64-22aa-59e2-ada9-04c5658ddaec",
+        "basin": {
+          "id": "B0685",
+          "name": "Dnepr",
+          "realm": "Palearctic",
+          "dataset_id": "freshwater-basins-202412",
+          "matching": "waterbody_inside_point_in_source_basin",
+          "data_date": "2024-12-31"
+        },
+        "confirmed_species": 0,
+        "basin_species": 76,
+        "reason": null
+      },
+      {
+        "area": "Lake Constance area",
+        "waterbody": "Constance",
+        "id": "f419d390-c1c8-573e-b027-f02f6da3243f",
+        "basin": {
+          "id": "B2349",
+          "name": "Rhine",
+          "realm": "Palearctic",
+          "dataset_id": "freshwater-basins-202412",
+          "matching": "waterbody_inside_point_in_source_basin",
+          "data_date": "2024-12-31"
+        },
+        "confirmed_species": 0,
+        "basin_species": 83,
+        "reason": null
+      },
+      {
+        "waterbody": "Nuasjärvi",
+        "id": "7f225393-443b-5c30-ad96-ad0c53e9c41e",
+        "basin": {
+          "id": "B2061",
+          "name": "Oulujoki"
+        },
+        "confirmed_species": 9,
+        "basin_species": 29
+      }
+    ]
+  }
 }

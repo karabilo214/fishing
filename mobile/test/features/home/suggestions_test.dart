@@ -33,6 +33,21 @@ SuggestedWaterbody lake(
 );
 
 void main() {
+  test('home retains source mean depth when a nearby lake is a favourite', () {
+    final source = SuggestedWaterbody.fromJson({
+      'id': 'depth-lake',
+      'name': 'Lake',
+      'depth_avg': {'value_m': 9.5, 'status': 'modelled'},
+    });
+    expect(source.meanDepthM, 9.5);
+    final chosen = suggest(
+      nearby: [source],
+      favorites: [lake('depth-lake', favorite: true, lat: 64.2, lon: 27.8)],
+      from: (64.2, 27.8),
+    );
+    expect(chosen.single.meanDepthM, 9.5);
+  });
+
   group('suggest', () {
     test('offers a near favourite first and a far one after the nearby', () {
       final list = suggest(

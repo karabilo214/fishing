@@ -62,6 +62,7 @@ class SuggestedWaterbody {
     required this.favorite,
     this.outline = const [],
     this.image,
+    this.meanDepthM,
   });
 
   /// `GET /waterbodies/nearby` item as stored locally.
@@ -72,6 +73,9 @@ class SuggestedWaterbody {
       name: json['name'] as String?,
       kind: json['kind'] as String?,
       areaM2: (json['area_m2'] as num?)?.toDouble(),
+      meanDepthM:
+          ((json['depth_avg'] as Map<String, Object?>?)?['value_m'] as num?)
+              ?.toDouble(),
       latitude: (centroid?['latitude'] as num?)?.toDouble(),
       longitude: (centroid?['longitude'] as num?)?.toDouble(),
       distanceM: (json['distance_m'] as num?)?.toDouble(),
@@ -87,6 +91,7 @@ class SuggestedWaterbody {
   /// lake, reservoir or regulated_lake; null for a favourite not loaded yet.
   final String? kind;
   final double? areaM2;
+  final double? meanDepthM;
 
   /// A point inside the waterbody (opens it on the map).
   final double? latitude;
@@ -120,6 +125,7 @@ List<SuggestedWaterbody> suggest({
         name: f.name ?? byId[f.id]?.name,
         kind: byId[f.id]?.kind,
         areaM2: byId[f.id]?.areaM2,
+        meanDepthM: byId[f.id]?.meanDepthM ?? f.meanDepthM,
         latitude: f.latitude,
         longitude: f.longitude,
         distanceM:
