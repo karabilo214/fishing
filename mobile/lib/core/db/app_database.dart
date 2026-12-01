@@ -36,7 +36,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -53,6 +53,15 @@ class AppDatabase extends _$AppDatabase {
       from4To5: (m, schema) => m.createTable(schema.favoriteWaterbodies),
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
+      from7To8: (m, schema) => m.alterTable(
+        TableMigration(
+          schema.activityChecks,
+          columnTransformer: {
+            schema.activityChecks.durationSeconds:
+                const CustomExpression<double>('duration_minutes * 60.0'),
+          },
+        ),
+      ),
     ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

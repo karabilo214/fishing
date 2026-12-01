@@ -94,7 +94,7 @@ void main() {
       )..where((r) => r.id.equals(before.id))).getSingle(),
     );
     expect(after!.observedCount, 0);
-    expect(after.durationMinutes, 60);
+    expect(after.durationSeconds, 3600);
     expect(after.prediction, before.prediction);
     expect(after.inputs, before.inputs);
     expect(after.modelVersion, before.modelVersion);

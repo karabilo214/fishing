@@ -161,7 +161,7 @@ class ActivityChecks extends Table {
   TextColumn get prediction => text()();
   DateTimeColumn get createdAt => dateTime()();
   IntColumn get observedCount => integer().nullable()();
-  RealColumn get durationMinutes => real().nullable()();
+  RealColumn get durationSeconds => real().nullable()();
   DateTimeColumn get reportedAt => dateTime().nullable()();
 
   @override

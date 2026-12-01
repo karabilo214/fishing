@@ -112,7 +112,10 @@ class ActivityChecksRepository {
     required double minutes,
     required DateTime at,
   }) async {
-    if (count < 0 || !minutes.isFinite || minutes <= 0) {
+    if (count < 0 ||
+        !minutes.isFinite ||
+        minutes <= 0 ||
+        !(minutes * 60).isFinite) {
       throw ArgumentError('Nonnegative count and positive duration required');
     }
     final row =
@@ -133,7 +136,7 @@ class ActivityChecksRepository {
             .write(
               ActivityChecksCompanion(
                 observedCount: Value(count),
-                durationMinutes: Value(minutes),
+                durationSeconds: Value(minutes * 60),
                 reportedAt: Value(at.toUtc()),
               ),
             );

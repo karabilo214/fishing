@@ -116,7 +116,7 @@ void main() {
         expect(after.inputs, before.inputs);
         expect(after.modelVersion, 'test-version');
         expect(after.observedCount, 0);
-        expect(after.durationMinutes, 60);
+        expect(after.durationSeconds, 3600);
         expect(await repo.watch('other', 'lake').first, isEmpty);
         await expectLater(
           repo.result(
@@ -140,6 +140,21 @@ void main() {
         );
       },
     );
+    test('feedback stores duration in base seconds', () async {
+      await save();
+      final saved = (await repo.watch('guest', 'lake').first).single;
+      await repo.result(
+        owner: 'guest',
+        id: saved.id,
+        count: 0,
+        minutes: 60,
+        at: at.add(const Duration(hours: 1)),
+      );
+      final stored = await db
+          .customSelect('SELECT duration_seconds FROM activity_checks')
+          .getSingle();
+      expect(stored.read<double>('duration_seconds'), 3600);
+    });
     test(
       'rejects invalid outcomes and retrospective result timestamps',
       () async {

@@ -221,7 +221,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                     : Text(
                         l10n.activityResult(
                           '${check.observedCount}',
-                          '${check.durationMinutes}',
+                          '${check.durationSeconds! / 60}',
                         ),
                       ),
                 trailing: check.observedCount != null || owner == null

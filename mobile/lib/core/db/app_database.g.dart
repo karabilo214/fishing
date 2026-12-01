@@ -4036,12 +4036,12 @@ class $ActivityChecksTable extends ActivityChecks
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _durationMinutesMeta = const VerificationMeta(
-    'durationMinutes',
+  static const VerificationMeta _durationSecondsMeta = const VerificationMeta(
+    'durationSeconds',
   );
   @override
-  late final GeneratedColumn<double> durationMinutes = GeneratedColumn<double>(
-    'duration_minutes',
+  late final GeneratedColumn<double> durationSeconds = GeneratedColumn<double>(
+    'duration_seconds',
     aliasedName,
     true,
     type: DriftSqlType.double,
@@ -4069,7 +4069,7 @@ class $ActivityChecksTable extends ActivityChecks
     prediction,
     createdAt,
     observedCount,
-    durationMinutes,
+    durationSeconds,
     reportedAt,
   ];
   @override
@@ -4160,12 +4160,12 @@ class $ActivityChecksTable extends ActivityChecks
         ),
       );
     }
-    if (data.containsKey('duration_minutes')) {
+    if (data.containsKey('duration_seconds')) {
       context.handle(
-        _durationMinutesMeta,
-        durationMinutes.isAcceptableOrUnknown(
-          data['duration_minutes']!,
-          _durationMinutesMeta,
+        _durationSecondsMeta,
+        durationSeconds.isAcceptableOrUnknown(
+          data['duration_seconds']!,
+          _durationSecondsMeta,
         ),
       );
     }
@@ -4220,9 +4220,9 @@ class $ActivityChecksTable extends ActivityChecks
         DriftSqlType.int,
         data['${effectivePrefix}observed_count'],
       ),
-      durationMinutes: attachedDatabase.typeMapping.read(
+      durationSeconds: attachedDatabase.typeMapping.read(
         DriftSqlType.double,
-        data['${effectivePrefix}duration_minutes'],
+        data['${effectivePrefix}duration_seconds'],
       ),
       reportedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
@@ -4247,7 +4247,7 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
   final String prediction;
   final DateTime createdAt;
   final int? observedCount;
-  final double? durationMinutes;
+  final double? durationSeconds;
   final DateTime? reportedAt;
   const ActivityCheck({
     required this.id,
@@ -4259,7 +4259,7 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
     required this.prediction,
     required this.createdAt,
     this.observedCount,
-    this.durationMinutes,
+    this.durationSeconds,
     this.reportedAt,
   });
   @override
@@ -4276,8 +4276,8 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
     if (!nullToAbsent || observedCount != null) {
       map['observed_count'] = Variable<int>(observedCount);
     }
-    if (!nullToAbsent || durationMinutes != null) {
-      map['duration_minutes'] = Variable<double>(durationMinutes);
+    if (!nullToAbsent || durationSeconds != null) {
+      map['duration_seconds'] = Variable<double>(durationSeconds);
     }
     if (!nullToAbsent || reportedAt != null) {
       map['reported_at'] = Variable<DateTime>(reportedAt);
@@ -4298,9 +4298,9 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
       observedCount: observedCount == null && nullToAbsent
           ? const Value.absent()
           : Value(observedCount),
-      durationMinutes: durationMinutes == null && nullToAbsent
+      durationSeconds: durationSeconds == null && nullToAbsent
           ? const Value.absent()
-          : Value(durationMinutes),
+          : Value(durationSeconds),
       reportedAt: reportedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(reportedAt),
@@ -4322,7 +4322,7 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
       prediction: serializer.fromJson<String>(json['prediction']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       observedCount: serializer.fromJson<int?>(json['observedCount']),
-      durationMinutes: serializer.fromJson<double?>(json['durationMinutes']),
+      durationSeconds: serializer.fromJson<double?>(json['durationSeconds']),
       reportedAt: serializer.fromJson<DateTime?>(json['reportedAt']),
     );
   }
@@ -4339,7 +4339,7 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
       'prediction': serializer.toJson<String>(prediction),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'observedCount': serializer.toJson<int?>(observedCount),
-      'durationMinutes': serializer.toJson<double?>(durationMinutes),
+      'durationSeconds': serializer.toJson<double?>(durationSeconds),
       'reportedAt': serializer.toJson<DateTime?>(reportedAt),
     };
   }
@@ -4354,7 +4354,7 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
     String? prediction,
     DateTime? createdAt,
     Value<int?> observedCount = const Value.absent(),
-    Value<double?> durationMinutes = const Value.absent(),
+    Value<double?> durationSeconds = const Value.absent(),
     Value<DateTime?> reportedAt = const Value.absent(),
   }) => ActivityCheck(
     id: id ?? this.id,
@@ -4368,9 +4368,9 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
     observedCount: observedCount.present
         ? observedCount.value
         : this.observedCount,
-    durationMinutes: durationMinutes.present
-        ? durationMinutes.value
-        : this.durationMinutes,
+    durationSeconds: durationSeconds.present
+        ? durationSeconds.value
+        : this.durationSeconds,
     reportedAt: reportedAt.present ? reportedAt.value : this.reportedAt,
   );
   ActivityCheck copyWithCompanion(ActivityChecksCompanion data) {
@@ -4392,9 +4392,9 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
       observedCount: data.observedCount.present
           ? data.observedCount.value
           : this.observedCount,
-      durationMinutes: data.durationMinutes.present
-          ? data.durationMinutes.value
-          : this.durationMinutes,
+      durationSeconds: data.durationSeconds.present
+          ? data.durationSeconds.value
+          : this.durationSeconds,
       reportedAt: data.reportedAt.present
           ? data.reportedAt.value
           : this.reportedAt,
@@ -4413,7 +4413,7 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
           ..write('prediction: $prediction, ')
           ..write('createdAt: $createdAt, ')
           ..write('observedCount: $observedCount, ')
-          ..write('durationMinutes: $durationMinutes, ')
+          ..write('durationSeconds: $durationSeconds, ')
           ..write('reportedAt: $reportedAt')
           ..write(')'))
         .toString();
@@ -4430,7 +4430,7 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
     prediction,
     createdAt,
     observedCount,
-    durationMinutes,
+    durationSeconds,
     reportedAt,
   );
   @override
@@ -4446,7 +4446,7 @@ class ActivityCheck extends DataClass implements Insertable<ActivityCheck> {
           other.prediction == this.prediction &&
           other.createdAt == this.createdAt &&
           other.observedCount == this.observedCount &&
-          other.durationMinutes == this.durationMinutes &&
+          other.durationSeconds == this.durationSeconds &&
           other.reportedAt == this.reportedAt);
 }
 
@@ -4460,7 +4460,7 @@ class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
   final Value<String> prediction;
   final Value<DateTime> createdAt;
   final Value<int?> observedCount;
-  final Value<double?> durationMinutes;
+  final Value<double?> durationSeconds;
   final Value<DateTime?> reportedAt;
   final Value<int> rowid;
   const ActivityChecksCompanion({
@@ -4473,7 +4473,7 @@ class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
     this.prediction = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.observedCount = const Value.absent(),
-    this.durationMinutes = const Value.absent(),
+    this.durationSeconds = const Value.absent(),
     this.reportedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -4487,7 +4487,7 @@ class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
     required String prediction,
     required DateTime createdAt,
     this.observedCount = const Value.absent(),
-    this.durationMinutes = const Value.absent(),
+    this.durationSeconds = const Value.absent(),
     this.reportedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -4508,7 +4508,7 @@ class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
     Expression<String>? prediction,
     Expression<DateTime>? createdAt,
     Expression<int>? observedCount,
-    Expression<double>? durationMinutes,
+    Expression<double>? durationSeconds,
     Expression<DateTime>? reportedAt,
     Expression<int>? rowid,
   }) {
@@ -4522,7 +4522,7 @@ class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
       if (prediction != null) 'prediction': prediction,
       if (createdAt != null) 'created_at': createdAt,
       if (observedCount != null) 'observed_count': observedCount,
-      if (durationMinutes != null) 'duration_minutes': durationMinutes,
+      if (durationSeconds != null) 'duration_seconds': durationSeconds,
       if (reportedAt != null) 'reported_at': reportedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -4538,7 +4538,7 @@ class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
     Value<String>? prediction,
     Value<DateTime>? createdAt,
     Value<int?>? observedCount,
-    Value<double?>? durationMinutes,
+    Value<double?>? durationSeconds,
     Value<DateTime?>? reportedAt,
     Value<int>? rowid,
   }) {
@@ -4552,7 +4552,7 @@ class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
       prediction: prediction ?? this.prediction,
       createdAt: createdAt ?? this.createdAt,
       observedCount: observedCount ?? this.observedCount,
-      durationMinutes: durationMinutes ?? this.durationMinutes,
+      durationSeconds: durationSeconds ?? this.durationSeconds,
       reportedAt: reportedAt ?? this.reportedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -4588,8 +4588,8 @@ class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
     if (observedCount.present) {
       map['observed_count'] = Variable<int>(observedCount.value);
     }
-    if (durationMinutes.present) {
-      map['duration_minutes'] = Variable<double>(durationMinutes.value);
+    if (durationSeconds.present) {
+      map['duration_seconds'] = Variable<double>(durationSeconds.value);
     }
     if (reportedAt.present) {
       map['reported_at'] = Variable<DateTime>(reportedAt.value);
@@ -4612,7 +4612,7 @@ class ActivityChecksCompanion extends UpdateCompanion<ActivityCheck> {
           ..write('prediction: $prediction, ')
           ..write('createdAt: $createdAt, ')
           ..write('observedCount: $observedCount, ')
-          ..write('durationMinutes: $durationMinutes, ')
+          ..write('durationSeconds: $durationSeconds, ')
           ..write('reportedAt: $reportedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -6730,7 +6730,7 @@ typedef $$ActivityChecksTableCreateCompanionBuilder =
       required String prediction,
       required DateTime createdAt,
       Value<int?> observedCount,
-      Value<double?> durationMinutes,
+      Value<double?> durationSeconds,
       Value<DateTime?> reportedAt,
       Value<int> rowid,
     });
@@ -6745,7 +6745,7 @@ typedef $$ActivityChecksTableUpdateCompanionBuilder =
       Value<String> prediction,
       Value<DateTime> createdAt,
       Value<int?> observedCount,
-      Value<double?> durationMinutes,
+      Value<double?> durationSeconds,
       Value<DateTime?> reportedAt,
       Value<int> rowid,
     });
@@ -6804,8 +6804,8 @@ class $$ActivityChecksTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<double> get durationMinutes => $composableBuilder(
-    column: $table.durationMinutes,
+  ColumnFilters<double> get durationSeconds => $composableBuilder(
+    column: $table.durationSeconds,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6869,8 +6869,8 @@ class $$ActivityChecksTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<double> get durationMinutes => $composableBuilder(
-    column: $table.durationMinutes,
+  ColumnOrderings<double> get durationSeconds => $composableBuilder(
+    column: $table.durationSeconds,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -6924,8 +6924,8 @@ class $$ActivityChecksTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<double> get durationMinutes => $composableBuilder(
-    column: $table.durationMinutes,
+  GeneratedColumn<double> get durationSeconds => $composableBuilder(
+    column: $table.durationSeconds,
     builder: (column) => column,
   );
 
@@ -6977,7 +6977,7 @@ class $$ActivityChecksTableTableManager
                 Value<String> prediction = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<int?> observedCount = const Value.absent(),
-                Value<double?> durationMinutes = const Value.absent(),
+                Value<double?> durationSeconds = const Value.absent(),
                 Value<DateTime?> reportedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ActivityChecksCompanion(
@@ -6990,7 +6990,7 @@ class $$ActivityChecksTableTableManager
                 prediction: prediction,
                 createdAt: createdAt,
                 observedCount: observedCount,
-                durationMinutes: durationMinutes,
+                durationSeconds: durationSeconds,
                 reportedAt: reportedAt,
                 rowid: rowid,
               ),
@@ -7005,7 +7005,7 @@ class $$ActivityChecksTableTableManager
                 required String prediction,
                 required DateTime createdAt,
                 Value<int?> observedCount = const Value.absent(),
-                Value<double?> durationMinutes = const Value.absent(),
+                Value<double?> durationSeconds = const Value.absent(),
                 Value<DateTime?> reportedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ActivityChecksCompanion.insert(
@@ -7018,7 +7018,7 @@ class $$ActivityChecksTableTableManager
                 prediction: prediction,
                 createdAt: createdAt,
                 observedCount: observedCount,
-                durationMinutes: durationMinutes,
+                durationSeconds: durationSeconds,
                 reportedAt: reportedAt,
                 rowid: rowid,
               ),
