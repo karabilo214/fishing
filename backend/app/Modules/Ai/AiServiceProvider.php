@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Modules\Ai;
 
+use App\Modules\Ai\Application\Generation\GenerationGateway;
+use App\Modules\Ai\Application\Generation\ModelAdapters;
 use App\Modules\Ai\Application\JsonContracts;
 use App\Modules\Ai\Application\TaskRegistry;
 use App\Modules\Ai\Application\Validation\AnswerValidator;
@@ -14,7 +16,9 @@ use App\Modules\Ai\Infrastructure\Console\ImportRegistryCommand;
 use App\Modules\Ai\Infrastructure\Console\ListRegistryCommand;
 use App\Modules\Ai\Infrastructure\JsonSchema\ContractSchemas;
 use App\Shared\Contracts\Ai\AiAnswerValidation;
+use App\Shared\Contracts\Ai\AiGeneration;
 use App\Shared\Contracts\Ai\AiJsonContracts;
+use App\Shared\Contracts\Ai\AiModelAdapter;
 use App\Shared\Contracts\Ai\AiObjectVerifier;
 use App\Shared\Contracts\Ai\AiRegulationVerifier;
 use App\Shared\Contracts\Ai\AiTaskRegistry;
@@ -36,6 +40,17 @@ final class AiServiceProvider extends ModuleServiceProvider
             }
             return new ObjectAccess($verifiers);
         });
+        $this->app->singleton(ModelAdapters::class, static function (Application $app): ModelAdapters {
+            $adapters = [];
+            foreach ($app->tagged(AiModelAdapter::TAG) as $adapter) {
+                if (! $adapter instanceof AiModelAdapter) {
+                    throw new LogicException('Invalid AI model adapter.');
+                }
+                $adapters[] = $adapter;
+            }
+            return new ModelAdapters($adapters);
+        });
+        $this->app->singleton(AiGeneration::class, GenerationGateway::class);
         $this->app->singleton(AiTaskRegistry::class, TaskRegistry::class);
         $this->app->singleton(AiRegulationVerifier::class, UnknownRegulations::class);
         $this->app->singleton(AiAnswerValidation::class, AnswerValidator::class);

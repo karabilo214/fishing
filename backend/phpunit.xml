@@ -5,6 +5,8 @@
          colors="true"
          failOnRisky="true"
          failOnWarning="true"
+         controlGarbageCollector="true"
+         numberOfTestsBeforeGarbageCollection="25"
 >
     <testsuites>
         <testsuite name="Architecture">

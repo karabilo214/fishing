@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Ai\Application\Generation;
+
+use App\Shared\Contracts\Ai\AiModelAdapter;
+use LogicException;
+
+final readonly class ModelAdapters
+{
+    /** @var array<string, AiModelAdapter> */
+    private array $adapters;
+
+    /** @param iterable<AiModelAdapter> $adapters */
+    public function __construct(iterable $adapters)
+    {
+        $registered = [];
+        foreach ($adapters as $adapter) {
+            $provider = $adapter->provider();
+            if ($provider === '' || isset($registered[$provider])) {
+                throw new LogicException('Duplicate or invalid AI provider adapter.');
+            }
+            $registered[$provider] = $adapter;
+        }
+        $this->adapters = $registered;
+    }
+
+    public function for(string $provider): ?AiModelAdapter
+    {
+        return $this->adapters[$provider] ?? null;
+    }
+}

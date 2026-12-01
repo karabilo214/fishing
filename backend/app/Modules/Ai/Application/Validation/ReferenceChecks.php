@@ -22,22 +22,9 @@ final readonly class ReferenceChecks
      */
     public function check(OperationContext $context, stdClass $input, stdClass $output, FactSnapshot $facts, DateTimeImmutable $now, array $zoneIds = []): void
     {
-        $owner = $context->userId;
-        $waterbody = $facts->waterbodyId;
-        $this->access->check($owner, AiObjectKind::Account, $owner);
-        if ($waterbody !== null) {
-            $this->access->check($owner, AiObjectKind::Waterbody, $waterbody, $waterbody);
-        }
-        $tackle = $this->contextRecords($owner, AiObjectKind::Tackle, ValidationValues::objects($input->tackle), $waterbody, $facts);
-        $this->contextRecords($owner, AiObjectKind::Session, ValidationValues::objects($input->relevant_history), $waterbody, $facts);
-        $this->contextSources(ValidationValues::objects($input->constraints), $facts);
-        foreach (ValidationValues::objects($input->photos) as $photo) {
-            $this->access->check($owner, AiObjectKind::Photo, ValidationValues::text($photo->id), $waterbody, ValidationValues::text($photo->sha256));
-        }
-        $zones = array_map(strtolower(...), $zoneIds);
-        foreach ($zones as $id) {
-            $this->access->check($owner, AiObjectKind::Zone, $id, $waterbody);
-        }
+        $scope = $this->input($context, $input, $facts, $zoneIds);
+        $tackle = $scope['tackle'];
+        $zones = $scope['zones'];
         if (array_diff($facts->missingAt($now), ValidationValues::strings($output->missing_data)) !== []) {
             throw new AiResponseRejected(AiRejectionReason::Facts);
         }
@@ -69,6 +56,31 @@ final readonly class ReferenceChecks
                 }
             }
         }
+    }
+
+    /**
+     * @param list<string> $zoneIds
+     * @return array{tackle: list<string>, zones: list<string>}
+     */
+    public function input(OperationContext $context, stdClass $input, FactSnapshot $facts, array $zoneIds = []): array
+    {
+        $owner = $context->userId;
+        $waterbody = $facts->waterbodyId;
+        $this->access->check($owner, AiObjectKind::Account, $owner);
+        if ($waterbody !== null) {
+            $this->access->check($owner, AiObjectKind::Waterbody, $waterbody, $waterbody);
+        }
+        $tackle = $this->contextRecords($owner, AiObjectKind::Tackle, ValidationValues::objects($input->tackle), $waterbody, $facts);
+        $this->contextRecords($owner, AiObjectKind::Session, ValidationValues::objects($input->relevant_history), $waterbody, $facts);
+        $this->contextSources(ValidationValues::objects($input->constraints), $facts);
+        foreach (ValidationValues::objects($input->photos) as $photo) {
+            $this->access->check($owner, AiObjectKind::Photo, ValidationValues::text($photo->id), $waterbody, ValidationValues::text($photo->sha256));
+        }
+        $zones = array_map(strtolower(...), $zoneIds);
+        foreach ($zones as $id) {
+            $this->access->check($owner, AiObjectKind::Zone, $id, $waterbody);
+        }
+        return ['tackle' => $tackle, 'zones' => $zones];
     }
 
     /**
