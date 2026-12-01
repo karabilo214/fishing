@@ -74,3 +74,18 @@ extension PressureTrendLabels on PressureTrend {
     PressureTrend.falling => Icons.trending_down,
   };
 }
+
+/// Meteorological bearing: the direction the wind comes from, in degrees.
+String windDirectionLabel(double degrees, AppLocalizations l10n) {
+  final labels = [
+    l10n.windNorth,
+    l10n.windNorthEast,
+    l10n.windEast,
+    l10n.windSouthEast,
+    l10n.windSouth,
+    l10n.windSouthWest,
+    l10n.windWest,
+    l10n.windNorthWest,
+  ];
+  return labels[((degrees % 360) / 45).round() % 8];
+}

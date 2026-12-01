@@ -346,9 +346,19 @@ class _WeatherCard extends StatelessWidget {
                     trailing: direction == null
                         ? null
                         // The arrow shows where the wind blows to.
-                        : Transform.rotate(
-                            angle: (direction + 180) * math.pi / 180,
-                            child: const Icon(Icons.arrow_upward),
+                        : Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Transform.rotate(
+                                angle: (direction + 180) * math.pi / 180,
+                                child: const Icon(Icons.arrow_upward),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                windDirectionLabel(direction, l10n),
+                                style: theme.textTheme.labelMedium,
+                              ),
+                            ],
                           ),
                   ),
                 ),

@@ -319,5 +319,13 @@
   "activityPrivacyNote": "Збережені прогнози та результати риболовлі залишаються приватними на цьому пристрої.",
   "waterbodyAirTemperature": "Температура повітря",
   "waterbodyWind": "Вітер",
-  "waterbodyCarTravel": "Автомобілем"
+  "waterbodyCarTravel": "Автомобілем",
+  "windNorth": "Пн",
+  "windNorthEast": "ПнСх",
+  "windEast": "Сх",
+  "windSouthEast": "ПдСх",
+  "windSouth": "Пд",
+  "windSouthWest": "ПдЗх",
+  "windWest": "Зх",
+  "windNorthWest": "ПнЗх"
 }

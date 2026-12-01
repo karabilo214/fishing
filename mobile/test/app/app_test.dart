@@ -246,6 +246,7 @@ void main() {
     expect(find.text('Stay off the lakes.'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Sleet'), 200);
     expect(find.text('1.5\u00a0°C'), findsOneWidget);
+    expect(find.text('SW'), findsOneWidget);
     expect(
       tester.getTopLeft(find.text('Wind')).dy,
       tester.getTopLeft(find.text('Humidity')).dy,

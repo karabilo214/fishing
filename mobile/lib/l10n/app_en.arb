@@ -597,5 +597,13 @@
   "activityPrivacyNote": "Saved forecasts and fishing results remain private on this device.",
   "waterbodyAirTemperature": "Air temperature",
   "waterbodyWind": "Wind",
-  "waterbodyCarTravel": "By car"
+  "waterbodyCarTravel": "By car",
+  "windNorth": "N",
+  "windNorthEast": "NE",
+  "windEast": "E",
+  "windSouthEast": "SE",
+  "windSouth": "S",
+  "windSouthWest": "SW",
+  "windWest": "W",
+  "windNorthWest": "NW"
 }

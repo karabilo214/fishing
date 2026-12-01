@@ -319,5 +319,13 @@
   "activityPrivacyNote": "Сохранённые прогнозы и результаты рыбалок остаются приватными на этом устройстве.",
   "waterbodyAirTemperature": "Температура воздуха",
   "waterbodyWind": "Ветер",
-  "waterbodyCarTravel": "На автомобиле"
+  "waterbodyCarTravel": "На автомобиле",
+  "windNorth": "С",
+  "windNorthEast": "СВ",
+  "windEast": "В",
+  "windSouthEast": "ЮВ",
+  "windSouth": "Ю",
+  "windSouthWest": "ЮЗ",
+  "windWest": "З",
+  "windNorthWest": "СЗ"
 }
