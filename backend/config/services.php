@@ -22,6 +22,11 @@ return [
         'user_agent' => env('MET_NORWAY_USER_AGENT'),
     ],
 
+    // FMI open data (CC BY 4.0, no key); the provider registry can also switch it off.
+    'fmi_open_data' => [
+        'enabled' => (bool) env('FMI_OPEN_DATA_ENABLED', true),
+    ],
+
     // Server key of Google Maps Platform (Routes API), restricted to the server's IP address.
     'google_maps' => [
         'server_key' => env('GOOGLE_MAPS_SERVER_KEY', env('GOOGLE_WEB_API_KEY')),

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Weather;
 
+use App\Modules\Weather\Application\WeatherSamples;
 use App\Modules\Weather\Application\WeatherService;
+use App\Modules\Weather\Infrastructure\Fmi\FmiOpenDataForecast;
 use App\Modules\Weather\Infrastructure\MetNorway\MetNorwayLocationforecast;
 use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
@@ -24,10 +26,16 @@ final class WeatherServiceProvider extends ModuleServiceProvider
 
             return new MetNorwayLocationforecast($app->make(Http::class), $app->make(Cache::class), is_string($agent) ? $agent : null);
         });
+        $this->app->singleton(FmiOpenDataForecast::class, static fn(Application $app): FmiOpenDataForecast => new FmiOpenDataForecast(
+            $app->make(Http::class),
+            $app->make(Cache::class),
+            (bool) $app->make('config')->get('services.fmi_open_data.enabled', true),
+        ));
         $this->app->singleton(WeatherService::class, static fn(Application $app): WeatherService => new WeatherService(
-            [$app->make(MetNorwayLocationforecast::class)],
+            [$app->make(MetNorwayLocationforecast::class), $app->make(FmiOpenDataForecast::class)],
             $app->make(ProviderCalls::class),
             $app->make(Cache::class),
+            $app->make(WeatherSamples::class),
         ));
     }
 

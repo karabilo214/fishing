@@ -5,11 +5,19 @@ declare(strict_types=1);
 namespace Tests;
 
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Testing\TestResponse;
 use Tests\Support\OpenApiContract;
 
 abstract class TestCase extends BaseTestCase
 {
+    /** Tests never reach real external services: an unfaked request fails the test. */
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Http::preventStrayRequests();
+    }
+
     /**
      * Every test request authenticates from scratch, as a real request does.
      * Without this the guard keeps the user resolved by a previous request of the same test,

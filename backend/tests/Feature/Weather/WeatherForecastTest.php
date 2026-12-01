@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Weather\Application\WeatherService;
+use App\Modules\Weather\Infrastructure\Fmi\FmiOpenDataForecast;
 use App\Modules\Weather\Infrastructure\MetNorway\MetNorwayLocationforecast;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Carbon;
@@ -31,10 +32,11 @@ function metResponse(string $start = '2026-11-30T10:00:00Z', int $hours = 6, flo
     return ['type' => 'Feature', 'properties' => ['meta' => ['updated_at' => '2026-11-30T09:30:00Z'], 'timeseries' => $series]];
 }
 
-function configureMet(?string $agent = 'FishTactix/1.0 (+https://fishtactix.com)'): void
+function configureMet(?string $agent = 'FishTactix/1.0 (+https://fishtactix.com)', bool $fmi = false): void
 {
-    config(['services.met_norway.user_agent' => $agent]);
+    config(['services.met_norway.user_agent' => $agent, 'services.fmi_open_data.enabled' => $fmi]);
     app()->forgetInstance(MetNorwayLocationforecast::class);
+    app()->forgetInstance(FmiOpenDataForecast::class);
     app()->forgetInstance(WeatherService::class);
 }
 

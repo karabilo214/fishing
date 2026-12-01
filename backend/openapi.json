@@ -1890,6 +1890,7 @@
                     },
                     "provider": {
                         "type": "object",
+                        "description": "All sources together, for a single attribution line; details per source in `providers`.",
                         "properties": {
                             "id": {
                                 "type": "string"
@@ -1907,8 +1908,13 @@
                             "attribution"
                         ]
                     },
+                    "providers": {
+                        "type": "array",
+                        "items": {}
+                    },
                     "updated_at": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "The oldest issue among the sources."
                     },
                     "current": {
                         "anyOf": [
@@ -1974,6 +1980,7 @@
                 "required": [
                     "location",
                     "provider",
+                    "providers",
                     "updated_at",
                     "current",
                     "pressure_change_pa",
@@ -3083,6 +3090,20 @@
                             "string",
                             "null"
                         ]
+                    },
+                    "sources": {
+                        "type": "array",
+                        "description": "Providers whose values were averaged for this hour.",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "spread": {
+                        "type": "object",
+                        "description": "Disagreement between the sources, in the same units as the values (degrees for the\ndirection); only fields known to two or more sources.",
+                        "additionalProperties": {
+                            "type": "number"
+                        }
                     }
                 },
                 "required": [
@@ -3097,7 +3118,9 @@
                     "cloud_cover",
                     "precipitation_next_hour_m",
                     "thunder_probability",
-                    "symbol"
+                    "symbol",
+                    "sources",
+                    "spread"
                 ],
                 "title": "WeatherHourResource"
             },

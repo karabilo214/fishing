@@ -6,11 +6,13 @@ namespace App\Modules\Weather\Application;
 
 use App\Modules\Weather\Domain\Coordinates;
 use App\Modules\Weather\Domain\Forecast;
+use App\Modules\Weather\Domain\ForecastBlend;
 use App\Modules\Weather\Domain\PressureTendency;
 use App\Modules\Weather\Domain\ProviderForecast;
 use App\Modules\Weather\Domain\WeatherErrorCode;
 use App\Modules\Weather\Domain\WeatherHour;
 use App\Modules\Weather\Domain\WeatherProvider;
+use App\Modules\Weather\Domain\WeatherQuality;
 use App\Shared\Contracts\Providers\GeoPoint;
 use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Contracts\Providers\ProviderDefinition;
@@ -21,47 +23,65 @@ use DateTimeImmutable;
 use Illuminate\Contracts\Cache\Repository as Cache;
 
 /**
- * Normalised forecast with pressure dynamics.
+ * Normalised forecast averaged over the weather providers covering a place (spec §4, 2.2.2).
  *
- * Providers are chosen and guarded by the provider registry (fallback, circuit breaker,
- * retries, journal). Hours already in the past are kept for up to 48 h
- * from earlier forecasts of the same place, so pressure changes over 3–48 h can be shown;
- * such hours are labelled as earlier forecasts, not observations.
+ * Every enabled provider whose registry coverage contains the point is asked through the
+ * provider registry (circuit breaker, retries, quota, journal); one failing provider only
+ * removes its opinion. Each answer is checked for impossible values, its original values are
+ * kept (WeatherSamples), and the answers are averaged hour by hour (ForecastBlend) with the
+ * disagreement exposed. Hours already in the past are kept for up to 48 h from earlier
+ * forecasts of the same place, per provider, so pressure changes over 3–48 h can be shown;
+ * the change is computed within each provider's own series and then averaged, so a provider
+ * joining or dropping out never shows up as a pressure jump. Such hours are labelled as
+ * earlier forecasts, not observations.
  */
 final readonly class WeatherService
 {
     private const int HISTORY_SECONDS = 48 * 3600;
 
-    /** @param list<WeatherProvider> $providers adapters; the provider registry decides the order */
-    public function __construct(private array $providers, private ProviderCalls $calls, private Cache $cache) {}
+    /** @param list<WeatherProvider> $providers adapters in preference order (the first symbol wins) */
+    public function __construct(
+        private array $providers,
+        private ProviderCalls $calls,
+        private Cache $cache,
+        private WeatherSamples $samples,
+    ) {}
 
     public function forecast(Coordinates $at, ?DateTimeImmutable $now = null): Forecast
     {
         $now ??= CarbonImmutable::now()->toDateTimeImmutable();
-        $adapters = [];
-        foreach ($this->providers as $provider) {
-            if ($provider->enabled()) {
-                $adapters[$provider->id()] = $provider;
-            }
-        }
+        $adapters = array_values(array_filter($this->providers, static fn(WeatherProvider $p): bool => $p->enabled()));
         if ($adapters === []) {
             throw WeatherErrorCode::NotConfigured->exception();
         }
-        try {
-            $forecast = $this->calls->call(
-                ProviderKind::Weather,
-                new GeoPoint($at->latitude, $at->longitude),
-                'forecast',
-                static fn(ProviderDefinition $p): ProviderForecast => $adapters[$p->id]->forecast($at, $p->timeoutSeconds),
-                array_keys($adapters),
-            )->value;
-        } catch (ProviderUnavailable) {
+        $point = new GeoPoint($at->latitude, $at->longitude);
+        $sources = [];
+        $tendencies = [];
+        $currentHour = $now->setTime((int) $now->format('H'), 0);
+        foreach ($adapters as $adapter) {
+            try {
+                $fresh = $this->calls->call(
+                    ProviderKind::Weather,
+                    $point,
+                    'forecast',
+                    static fn(ProviderDefinition $p): ProviderForecast => $adapter->forecast($at, $p->timeoutSeconds),
+                    [$adapter->id()],
+                )->value;
+            } catch (ProviderUnavailable) {
+                continue; // outside its coverage, disabled in the registry, or failing: no opinion
+            }
+            [$checked, $rejected] = WeatherQuality::checkForecast($fresh);
+            $this->samples->store($at, $checked, $rejected, $now);
+            $series = $this->withHistory($at, $checked, $now);
+            $sources[] = new ProviderForecast($checked->provider, $checked->licence, $checked->attribution, $checked->updatedAt, $checked->expiresAt, $series);
+            $tendencies[] = PressureTendency::at($series, $currentHour);
+        }
+        if ($sources === []) {
             throw WeatherErrorCode::ProviderUnavailable->exception();
         }
-        $hours = $this->withHistory($at, $forecast, $now);
-        $currentHour = $now->setTime((int) $now->format('H'), 0);
+        $blend = ForecastBlend::of($sources);
         $current = null;
-        foreach ($hours as $hour) {
+        foreach ($blend->hours as $hour) {
             if ($hour->time <= $currentHour) {
                 $current = $hour;
             }
@@ -69,12 +89,29 @@ final readonly class WeatherService
 
         return new Forecast(
             $at,
-            $forecast,
+            $sources,
             $current,
-            $current === null ? null : PressureTendency::at($hours, $current->time),
-            $hours,
+            $current === null ? null : self::meanTendency($tendencies),
+            $blend->hours,
             $currentHour,
+            $blend->providers,
+            $blend->spread,
         );
+    }
+
+    /**
+     * @param list<array<string, float|null>> $tendencies
+     * @return array<string, float|null>
+     */
+    private static function meanTendency(array $tendencies): array
+    {
+        $out = [];
+        foreach (PressureTendency::WINDOWS_HOURS as $window) {
+            $known = array_values(array_filter(array_map(static fn(array $t): ?float => $t[$window . 'h'] ?? null, $tendencies), static fn(?float $v): bool => $v !== null));
+            $out[$window . 'h'] = $known === [] ? null : array_sum($known) / count($known);
+        }
+
+        return $out;
     }
 
     /** @return list<WeatherHour> */

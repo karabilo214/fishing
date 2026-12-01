@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Modules\Weather\Application\WeatherSamples;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schedule;
 
@@ -19,3 +20,8 @@ Schedule::call(static function (): void {
 Schedule::call(static function (): void {
     DB::table('sync_operations')->where('created_at', '<', now('UTC')->subDays(30))->delete();
 })->name('prune-sync-operations')->daily()->onOneServer();
+
+// Original weather provider values are kept for a month (spec §4, WeatherSamples).
+Schedule::call(static function (): void {
+    app(WeatherSamples::class)->prune(now('UTC')->toDateTimeImmutable());
+})->name('prune-weather-samples')->daily()->onOneServer();
