@@ -378,6 +378,34 @@ void main() {
         expect(find.byIcon(Icons.water_drop_outlined), findsOneWidget);
       },
     );
+    testWidgets('river details retain their type and source-only depths', (
+      tester,
+    ) async {
+      final details = WaterbodyDetails.fromJson({
+        'kind': 'river',
+        'area_m2': 125000,
+        'centroid': {'latitude': 64.22, 'longitude': 27.72},
+      });
+      expect(details.kind, WaterbodyKind.river);
+      await show(
+        tester,
+        WaterbodyDepths.fromJson({
+          'waterbody_id': 'w1',
+          'mode': 'C',
+          'mean_depth': null,
+          'datasets': <Object?>[],
+          'zones': {'type': 'FeatureCollection', 'features': <Object?>[]},
+        }),
+        details: details,
+      );
+      expect(find.byTooltip('River'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('missing-measured-depths')),
+        findsOneWidget,
+      );
+      expect(find.byTooltip('Average depth'), findsNothing);
+    });
+
     testWidgets(
       'missing measured depths is a full-width warning at the bottom',
       (tester) async {

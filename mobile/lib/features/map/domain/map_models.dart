@@ -148,8 +148,8 @@ class WaterbodyDepths {
       (zones['features'] as List<Object?>? ?? const []).isNotEmpty;
 }
 
-/// Source categories of HydroLAKES (`kind`).
-enum WaterbodyKind { lake, reservoir, regulatedLake }
+/// Source waterbody categories (`kind`).
+enum WaterbodyKind { lake, reservoir, regulatedLake, river }
 
 /// `GET /waterbodies/{id}` without its outline.
 class WaterbodyDetails {
@@ -166,6 +166,7 @@ class WaterbodyDetails {
       kind: switch (json['kind']) {
         'reservoir' => WaterbodyKind.reservoir,
         'regulated_lake' => WaterbodyKind.regulatedLake,
+        'river' => WaterbodyKind.river,
         _ => WaterbodyKind.lake,
       },
       areaM2: (json['area_m2']! as num).toDouble(),

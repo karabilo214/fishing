@@ -18,7 +18,7 @@ use JsonException;
  */
 final readonly class WaterbodyImporter
 {
-    private const array KINDS = ['lake', 'reservoir', 'regulated_lake'];
+    private const array KINDS = ['lake', 'reservoir', 'regulated_lake', 'river'];
 
     private const array STATUSES = ['reported', 'modelled'];
 
@@ -59,6 +59,9 @@ final readonly class WaterbodyImporter
         }
         if (! is_array($feature) || ! is_array($feature['properties'] ?? null) || ! is_array($feature['geometry'] ?? null)) {
             throw new InvalidArgumentException("Line {$number}: GeoJSON feature required.");
+        }
+        if (! in_array($feature['geometry']['type'] ?? null, ['Polygon', 'MultiPolygon'], true)) {
+            throw new InvalidArgumentException("Line {$number}: mapped water polygon required.");
         }
         /** @var array<string, mixed> $p */
         $p = $feature['properties'];

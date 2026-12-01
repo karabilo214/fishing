@@ -283,6 +283,7 @@ class _WaterbodyCard extends ConsumerWidget {
         : ref.watch(cachedImageProvider(image.url)).value;
     final distance = waterbody.distanceM;
     final kind = switch (waterbody.kind) {
+      'river' => l10n.waterbodyKindRiver,
       'lake' => l10n.waterbodyKindLake,
       'reservoir' => l10n.waterbodyKindReservoir,
       'regulated_lake' => l10n.waterbodyKindRegulatedLake,

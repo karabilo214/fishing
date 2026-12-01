@@ -335,5 +335,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "waterbodyKindRiver": "Річка"
 }

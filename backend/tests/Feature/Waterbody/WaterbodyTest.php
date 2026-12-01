@@ -91,3 +91,29 @@ it('imports a pinned file and refuses a mismatching checksum', function (): void
         ->and(DB::table('waterbodies')->count())->toBe(2);
     File::deleteDirectory($dir);
 });
+
+
+it('finds river polygons without inventing lake depth or volume', function (): void {
+    $line = waterbodyLine('w100', 27.72, 64.22, [
+        'source' => 'osm-rivers', 'kind' => 'river', 'name' => 'Kajaaninjoki',
+        'depth_avg_m' => null, 'depth_avg_status' => null,
+        'volume_m3' => null, 'volume_status' => null,
+    ]);
+    app(WaterbodyImporter::class)->import([$line]);
+    $id = WaterbodyId::for('osm-rivers', 'w100');
+    $this->getJson('/api/v1/waterbodies/nearby?lat=64.222&lon=27.722')
+        ->assertOk()->assertJsonPath('data.0.kind', 'river')
+        ->assertJsonPath('data.0.name', 'Kajaaninjoki')
+        ->assertJsonPath('data.0.depth_avg', null);
+    $this->getJson('/api/v1/waterbodies/' . $id)->assertOk()
+        ->assertJsonPath('data.geometry.type', 'MultiPolygon')
+        ->assertJsonPath('data.volume', null);
+    $this->getJson('/api/v1/waterbodies/' . $id . '/depths')->assertOk()
+        ->assertJsonPath('data.mode', 'C');
+});
+
+it('refuses river centre lines instead of manufacturing a water polygon', function (): void {
+    $feature = json_decode(waterbodyLine('line', 24, 61, ['kind' => 'river']), true, flags: JSON_THROW_ON_ERROR);
+    $feature['geometry'] = ['type' => 'LineString', 'coordinates' => [[24, 61], [24.1, 61.1]]];
+    app(WaterbodyImporter::class)->import([json_encode($feature, JSON_THROW_ON_ERROR)]);
+})->throws(InvalidArgumentException::class);

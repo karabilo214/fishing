@@ -60,3 +60,22 @@ it('rolls back an invalid replacement and never chooses arbitrarily between over
     $this->getJson('/api/v1/waterbodies/' . WaterbodyId::for('hydrolakes-v10', 'overlap') . '/fish')
         ->assertOk()->assertJsonCount(0, 'data.basin_species')->assertJsonPath('data.basin_reason', 'ambiguous_basin');
 });
+
+
+it('uses basin fish for a mapped river section without claiming local presence', function (): void {
+    app(FishDistributionImporter::class)->import(fishBasinFixture(), str_repeat('a', 64));
+    app(WaterbodyImporter::class)->import([
+        waterbodyLine('river-a', 24.2, 61, [
+            'source' => 'osm-rivers', 'kind' => 'river',
+            'depth_avg_m' => null, 'depth_avg_status' => null,
+            'volume_m3' => null, 'volume_status' => null,
+        ]),
+    ]);
+    Http::fake(['api.gbif.org/*' => Http::response(['endOfRecords' => true, 'results' => []])]);
+    $id = WaterbodyId::for('osm-rivers', 'river-a');
+    $this->getJson('/api/v1/waterbodies/' . $id . '/fish')->assertOk()
+        ->assertJsonPath('data.basin.name', 'Basin A')
+        ->assertJsonPath('data.status', 'unknown')
+        ->assertJsonCount(0, 'data.species')
+        ->assertJsonPath('data.basin_species.0.scientific_name', 'Rutilus rutilus');
+});

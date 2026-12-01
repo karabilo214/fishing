@@ -314,6 +314,7 @@ class WaterbodyCard extends StatelessWidget {
 
   static String _kindLabel(WaterbodyKind kind, AppLocalizations l10n) =>
       switch (kind) {
+        WaterbodyKind.river => l10n.waterbodyKindRiver,
         WaterbodyKind.lake => l10n.waterbodyKindLake,
         WaterbodyKind.reservoir => l10n.waterbodyKindReservoir,
         WaterbodyKind.regulatedLake => l10n.waterbodyKindRegulatedLake,
