@@ -590,5 +590,12 @@
   "activityTench": "Tench",
   "activityBasinSpecies": "River basin species",
   "activityBasinCandidate": "Known in the basin",
-  "activityBasinExplanation": "Recorded for the drainage basin. Presence in this particular waterbody is unconfirmed."
+  "activityBasinExplanation": "Recorded for the drainage basin. Presence in this particular waterbody is unconfirmed.",
+  "homeOtherWaterbodies": "Other waterbodies",
+  "waterbodyWaterTemperature": "Water temperature",
+  "activityPrivacyTitle": "Data privacy",
+  "activityPrivacyNote": "Saved forecasts and fishing results remain private on this device.",
+  "waterbodyAirTemperature": "Air temperature",
+  "waterbodyWind": "Wind",
+  "waterbodyCarTravel": "By car"
 }

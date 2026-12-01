@@ -84,9 +84,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('Esox lucius'));
+    await tester.tap(find.byKey(const ValueKey('activity-fish-Esox lucius')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Future dates:'), findsOneWidget);
+    expect(find.textContaining('Future dates:'), findsNothing);
     await tester.ensureVisible(find.text('Save forecast before fishing'));
     await tester.tap(find.text('Save forecast before fishing'));
     await tester.pumpAndSettle();

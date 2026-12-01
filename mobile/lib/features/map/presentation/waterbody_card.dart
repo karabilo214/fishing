@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:fishtactix/core/theme/app_colors.dart';
+
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
@@ -23,6 +25,7 @@ class WaterbodyCard extends StatelessWidget {
     this.distanceM,
     this.weather,
     this.travel,
+    this.waterTemperatureK,
     this.favorite,
     this.onToggleFavorite,
     super.key,
@@ -50,6 +53,9 @@ class WaterbodyCard extends StatelessWidget {
   /// By car from the user's position; null until known or without a network.
   final TravelEstimate? travel;
 
+  /// Source water measurement in kelvins; never the air temperature.
+  final double? waterTemperatureK;
+
   /// Null hides the star (no owner yet).
   final bool? favorite;
   final VoidCallback? onToggleFavorite;
@@ -62,6 +68,9 @@ class WaterbodyCard extends StatelessWidget {
     final max = depths.deepestMaxM;
     final mean = depths.meanDepthM;
     final saved = savedAt;
+    final waterTemperature = waterTemperatureK == null
+        ? '—'
+        : format.temperature(waterTemperatureK);
 
     return Card(
       margin: const EdgeInsets.all(12),
@@ -117,33 +126,137 @@ class WaterbodyCard extends StatelessWidget {
                   ],
                 ),
               ),
-            if (details case final WaterbodyDetails d)
-              Text(
-                '${_kindLabel(d.kind, l10n)} · ${format.area(d.areaM2)}',
-                style: theme.textTheme.bodyMedium,
-              ),
-            if (distanceM case final double m)
-              Text(
-                // The position is only approximate (~1 km).
-                m < nearM
-                    ? l10n.waterbodyNearYou
-                    : l10n.waterbodyDistanceFromYou(
-                        format.distance(m, fractionDigits: m >= 10000 ? 0 : 1),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final current = weather?.current;
+                final sky = skyOf(current?.symbol);
+                final routeDistance = format.distance(
+                  travel?.distanceM,
+                  fractionDigits: 0,
+                );
+                final distance = distanceM == null
+                    ? null
+                    : format.distance(
+                        distanceM,
+                        fractionDigits: distanceM! >= 10000 ? 0 : 1,
+                      );
+                final facts = <Widget>[
+                  if (details case final WaterbodyDetails d)
+                    _WaterbodyFact(
+                      icon: Icons.water_outlined,
+                      label: _kindLabel(d.kind, l10n),
+                      value: format.area(d.areaM2),
+                    ),
+                  if (distanceM case final double m)
+                    _WaterbodyFact(
+                      icon: Icons.near_me_outlined,
+                      label: l10n.mapMyLocation,
+                      value: m < nearM ? l10n.waterbodyNearYou : '≈ $distance',
+                    ),
+                  if (travel case final TravelEstimate t)
+                    _WaterbodyFact(
+                      icon: Icons.directions_car_outlined,
+                      label: t.found
+                          ? l10n.waterbodyCarTravel
+                          : l10n.waterbodyNoRoad,
+                      value: t.found
+                          ? '${_duration(t.durationS!, l10n)} · '
+                                '$routeDistance'
+                          : '—',
+                    ),
+                  _WaterbodyFact(
+                    icon: Icons.water_drop_outlined,
+                    label: l10n.waterbodyWaterTemperature,
+                    value: 't = $waterTemperature',
+                  ),
+                  if (mean != null)
+                    _WaterbodyFact(
+                      icon: Icons.height,
+                      label: l10n.depthMean,
+                      value: depths.meanDepthModelled
+                          ? '≈ ${format.length(mean)} (${l10n.depthEstimate})'
+                          : format.length(mean),
+                    ),
+                  if (min != null && max != null)
+                    _WaterbodyFact(
+                      icon: Icons.vertical_align_bottom,
+                      label: l10n.depthDeepest,
+                      value:
+                          '${format.length(min, fractionDigits: 0)} – '
+                          '${format.length(max, fractionDigits: 0)}',
+                    ),
+                  if (current != null) ...[
+                    _WaterbodyFact(
+                      icon: Icons.thermostat_outlined,
+                      label: l10n.waterbodyAirTemperature,
+                      value: format.temperature(current.airTemperatureK),
+                    ),
+                    _WaterbodyFact(
+                      icon: Icons.air,
+                      label: l10n.waterbodyWind,
+                      value: format.speed(current.windSpeed),
+                    ),
+                    if (sky != null)
+                      _WaterbodyFact(
+                        icon: sky.icon(night: isNight(current.symbol)),
+                        label: sky.label(l10n),
+                        value: sky.label(l10n),
                       ),
-                style: theme.textTheme.bodyMedium,
-              ),
-            if (travel case final TravelEstimate t)
-              Text(
-                t.found
-                    ? l10n.waterbodyDriveTime(
-                        _duration(t.durationS!, l10n),
-                        format.distance(
-                          t.distanceM,
-                          fractionDigits: t.distanceM! >= 10000 ? 0 : 1,
+                  ],
+                ];
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 6,
+                  children: [
+                    for (final fact in facts)
+                      SizedBox(
+                        width: (constraints.maxWidth - 10) / 2,
+                        child: fact,
+                      ),
+                  ],
+                );
+              },
+            ),
+            if (depths.mode == DepthMode.none)
+              Container(
+                key: const ValueKey('missing-measured-depths'),
+                width: double.infinity,
+                margin: const EdgeInsets.only(top: 8),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color:
+                      theme.extension<AppColors>()?.warning ??
+                      theme.colorScheme.tertiary,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.warning_amber_rounded,
+                      size: 20,
+                      color:
+                          theme.extension<AppColors>()?.onStatus ??
+                          theme.colorScheme.onTertiary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.depthModeNone,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color:
+                              theme.extension<AppColors>()?.onStatus ??
+                              theme.colorScheme.onTertiary,
+                          fontWeight: FontWeight.w600,
                         ),
-                      )
-                    : l10n.waterbodyNoRoad,
-                style: theme.textTheme.bodyMedium,
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            else
+              Chip(
+                avatar: Icon(_modeIcon(depths.mode), size: 18),
+                label: Text(_modeLabel(depths.mode, l10n)),
               ),
             // Bite forecast tab: each fish with its own index (ADR-0013).
             const SizedBox(height: 12),
@@ -151,45 +264,9 @@ class WaterbodyCard extends StatelessWidget {
               waterbodyId: summary.id,
               latitude: details?.centroidLatitude,
               meanDepthM: depths.meanDepthM,
+              waterTemperatureK: waterTemperatureK,
             ),
             const SizedBox(height: 4),
-            if (weather case ForecastFacts(
-              :final WeatherNow current,
-              :final attribution,
-              :final updatedAt,
-            )) ...[
-              const SizedBox(height: 8),
-              _WeatherLine(
-                now: current,
-                attribution: attribution,
-                updatedAt: updatedAt,
-                format: format,
-              ),
-            ],
-            const SizedBox(height: 4),
-            Chip(
-              avatar: Icon(_modeIcon(depths.mode), size: 18),
-              label: Text(_modeLabel(depths.mode, l10n)),
-            ),
-            if (min != null && max != null) ...[
-              const SizedBox(height: 8),
-              Text(l10n.depthDeepest, style: theme.textTheme.bodyMedium),
-              Text(
-                '${format.length(min, fractionDigits: 0)} – '
-                '${format.length(max, fractionDigits: 0)}',
-                style: theme.textTheme.titleMedium,
-              ),
-            ],
-            if (mean != null) ...[
-              const SizedBox(height: 8),
-              Text(l10n.depthMean, style: theme.textTheme.bodyMedium),
-              Text(
-                depths.meanDepthModelled
-                    ? '≈ ${format.length(mean)} (${l10n.depthEstimate})'
-                    : format.length(mean),
-                style: theme.textTheme.titleMedium,
-              ),
-            ],
             if (depths.attributions.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
@@ -249,51 +326,41 @@ class WaterbodyCard extends StatelessWidget {
   };
 }
 
-class _WeatherLine extends StatelessWidget {
-  const new({
-    required this.now,
-    required this.attribution,
-    required this.updatedAt,
-    required this.format,
-  });
-
-  final WeatherNow now;
-  final String attribution;
-  final DateTime updatedAt;
-  final MeasurementFormatter format;
-
+class _WaterbodyFact extends StatelessWidget {
+  const new({required this.icon, required this.label, required this.value});
+  final IconData icon;
+  final String label;
+  final String value;
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final sky = skyOf(now.symbol);
-    final time = DateFormat.Hm(Localizations.localeOf(context).toLanguageTag())
-        .format(updatedAt.toLocal());
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Icon(Icons.thermostat, size: 20),
-        const SizedBox(width: 6),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Tooltip(
+      message: label,
+      child: Semantics(
+        label: '$label: $value',
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 42),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Row(
             children: [
-              Text(
-                l10n.waterbodyWeatherLine(
-                  format.temperature(now.airTemperatureK),
-                  format.speed(now.windSpeed),
+              Icon(icon, size: 18, color: theme.colorScheme.primary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  value,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall,
                 ),
-                style: theme.textTheme.bodyLarge,
-              ),
-              if (sky != null) Text(sky.label(l10n)),
-              Text(
-                '$attribution · ${l10n.weatherUpdated(time)}',
-                style: theme.textTheme.bodySmall,
               ),
             ],
           ),
         ),
-      ],
+      ),
     );
   }
 }

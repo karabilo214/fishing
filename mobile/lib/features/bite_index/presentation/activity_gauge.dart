@@ -1,0 +1,52 @@
+import 'package:fishtactix/core/theme/app_colors.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Activity on the approved UI kit's circular scale, without outcome promises.
+class ActivityGauge extends StatelessWidget {
+  const new({required this.index, this.size = 148, this.color, super.key});
+  final double? index;
+  final double size;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final value = index;
+    final accent = (value ?? 0).round() > 50
+        ? (theme.extension<AppColors>()?.success ?? theme.colorScheme.primary)
+        : theme.colorScheme.primary;
+    final text = value == null
+        ? '—'
+        : NumberFormat.percentPattern(
+            Localizations.localeOf(context).toLanguageTag(),
+          ).format(value.round() / 100);
+    return SizedBox.square(
+      dimension: size,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          SizedBox.expand(
+            child: CircularProgressIndicator(
+              value: value == null ? 0 : value / 100,
+              strokeWidth: size < 100 ? 5 : 7,
+              strokeCap: StrokeCap.round,
+              color: accent,
+              backgroundColor:
+                  color?.withValues(alpha: 0.2) ??
+                  theme.colorScheme.outlineVariant,
+            ),
+          ),
+          Text(
+            text,
+            style: theme.textTheme.headlineLarge?.copyWith(
+              color: color ?? theme.colorScheme.onSurface,
+              fontWeight: FontWeight.w700,
+              fontSize: size * .28,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

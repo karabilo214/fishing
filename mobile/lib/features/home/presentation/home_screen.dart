@@ -5,6 +5,7 @@ import 'package:fishtactix/core/theme/app_colors.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
@@ -67,6 +68,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final status = ref.watch(weatherControllerProvider);
     final facts = ref.watch(weatherFactsProvider).value;
     final suggestions = ref.watch(suggestionsProvider).value ?? const [];
+    final ranked = rankByActivity(suggestions, {
+      for (final water in suggestions)
+        water.id: ref
+            .watch(
+              waterbodyActivityProvider((
+                id: water.id,
+                latitude: water.latitude,
+                meanDepthM: water.meanDepthM,
+              )),
+            )
+            ?.index,
+    });
     final units = ref.watch(displayUnitsProvider).value ?? const DisplayUnits();
     final format = MeasurementFormatter(units: units, l10n: l10n);
     final access = status.access;
@@ -101,9 +114,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               const SizedBox(height: 12),
             ],
-            if (suggestions.isNotEmpty)
-              _Carousel(items: suggestions, format: format, onOpen: _open)
-            else if (access == LocationAccess.granted)
+            if (ranked.isNotEmpty) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  l10n.homeWhereToFish,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: SizedBox(
+                  height:
+                      260 *
+                      MediaQuery.textScalerOf(context).scale(1).clamp(1, 1.6),
+                  child: _WaterbodyCard(
+                    key: ValueKey('offered-${ranked.first.id}'),
+                    waterbody: ranked.first,
+                    offered: true,
+                    format: format,
+                    onTap: () => _open(ranked.first),
+                  ),
+                ),
+              ),
+              if (ranked.length > 1) ...[
+                const SizedBox(height: 16),
+                _Carousel(
+                  items: ranked.skip(1).toList(),
+                  format: format,
+                  onOpen: _open,
+                ),
+              ],
+            ] else if (access == LocationAccess.granted)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: status.refreshing
@@ -139,7 +182,7 @@ class _Carousel extends StatefulWidget {
 }
 
 class _CarouselState extends State<_Carousel> {
-  final _pages = PageController(viewportFraction: 0.9);
+  final _pages = PageController(viewportFraction: 0.58);
   int _page = 0;
 
   @override
@@ -160,21 +203,25 @@ class _CarouselState extends State<_Carousel> {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Text(l10n.homeWhereToFish, style: theme.textTheme.titleLarge),
+          child: Text(
+            l10n.homeOtherWaterbodies,
+            style: theme.textTheme.titleMedium,
+          ),
         ),
         const SizedBox(height: 8),
         SizedBox(
           // Large text must not be cut off.
-          height: 230 * scale.clamp(1, 1.6),
+          height: 185 * scale.clamp(1, 1.6),
           child: PageView.builder(
             controller: _pages,
+            padEnds: false,
             itemCount: items.length,
             onPageChanged: (page) => setState(() => _page = page),
             itemBuilder: (context, i) => Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: _WaterbodyCard(
                 waterbody: items[i],
-                offered: i == 0,
+                offered: false,
                 format: widget.format,
                 onTap: () => widget.onOpen(items[i]),
               ),
@@ -213,6 +260,7 @@ class _WaterbodyCard extends ConsumerWidget {
     required this.offered,
     required this.format,
     required this.onTap,
+    super.key,
   });
 
   final SuggestedWaterbody waterbody;
@@ -338,9 +386,11 @@ class _WaterbodyCard extends ConsumerWidget {
                 children: [
                   Text(
                     waterbody.name ?? l10n.mapUnnamedWaterbody,
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      color: _onPicture,
-                    ),
+                    style:
+                        (offered
+                                ? theme.textTheme.headlineSmall
+                                : theme.textTheme.titleMedium)
+                            ?.copyWith(color: _onPicture),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -359,6 +409,7 @@ class _WaterbodyCard extends ConsumerWidget {
                     latitude: waterbody.latitude,
                     meanDepthM: waterbody.meanDepthM,
                     color: _onPicture,
+                    compact: !offered,
                   ),
                 ],
               ),
@@ -366,9 +417,9 @@ class _WaterbodyCard extends ConsumerWidget {
             // The credit the picture's licence requires.
             if (image != null && bytes != null)
               Positioned(
-                top: 14,
+                top: offered ? 14 : 40,
                 right: 12,
-                left: 140,
+                left: offered ? 140 : 12,
                 child: Text(
                   image.attribution,
                   textAlign: TextAlign.end,

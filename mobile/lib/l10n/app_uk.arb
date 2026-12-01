@@ -312,5 +312,12 @@
   "activityTench": "Лин",
   "activityBasinSpecies": "Види річкового басейну",
   "activityBasinCandidate": "Відомий у басейні",
-  "activityBasinExplanation": "Вид зазначений для річкового басейну. Наявність саме в цій водоймі не підтверджена."
+  "activityBasinExplanation": "Вид зазначений для річкового басейну. Наявність саме в цій водоймі не підтверджена.",
+  "homeOtherWaterbodies": "Інші водойми",
+  "waterbodyWaterTemperature": "Температура води",
+  "activityPrivacyTitle": "Приватність даних",
+  "activityPrivacyNote": "Збережені прогнози та результати риболовлі залишаються приватними на цьому пристрої.",
+  "waterbodyAirTemperature": "Температура повітря",
+  "waterbodyWind": "Вітер",
+  "waterbodyCarTravel": "Автомобілем"
 }

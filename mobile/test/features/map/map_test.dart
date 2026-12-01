@@ -4,9 +4,12 @@ import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/core/theme/app_palette.dart';
+import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
+import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
@@ -312,6 +315,8 @@ void main() {
       WaterbodyDetails? details,
       double? distanceM,
       TravelEstimate? travel,
+      double? waterTemperatureK,
+      ForecastFacts? weather,
       bool? favorite,
       VoidCallback? onToggleFavorite,
     }) async {
@@ -324,6 +329,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
+            theme: AppTheme.light(),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             home: Scaffold(
               body: WaterbodyCard(
@@ -341,6 +347,8 @@ void main() {
                 details: details,
                 distanceM: distanceM,
                 travel: travel,
+                waterTemperatureK: waterTemperatureK,
+                weather: weather,
                 favorite: favorite,
                 onToggleFavorite: onToggleFavorite,
                 onClose: () {},
@@ -351,6 +359,42 @@ void main() {
       );
     }
 
+    testWidgets(
+      'water temperature is compact and never replaced with air temperature',
+      (tester) async {
+        await show(
+          tester,
+          WaterbodyDepths.fromJson(depthsJson()),
+          weather: ForecastFacts.fromJson(forecastData()),
+        );
+        expect(find.text('t = —'), findsOneWidget);
+        expect(find.byType(TextField), findsNothing);
+        await show(
+          tester,
+          WaterbodyDepths.fromJson(depthsJson()),
+          waterTemperatureK: 282.65,
+        );
+        expect(find.text('t = 9.5 °C'), findsOneWidget);
+        expect(find.byIcon(Icons.water_drop_outlined), findsOneWidget);
+      },
+    );
+    testWidgets(
+      'missing measured depths is a full-width warning above the forecast',
+      (tester) async {
+        await show(tester, WaterbodyDepths.fromJson(depthsJson(mode: 'C')));
+        final warning = find.byKey(const ValueKey('missing-measured-depths'));
+        final container = tester.widget<Container>(warning);
+        expect(
+          (container.decoration! as BoxDecoration).color,
+          AppPalette.warning,
+        );
+        expect(tester.getSize(warning).width, greaterThan(700));
+        expect(
+          tester.getTopLeft(find.byTooltip('Average depth')).dy,
+          lessThan(tester.getTopLeft(find.byType(HybridForecastPanel)).dy),
+        );
+      },
+    );
     testWidgets('mode A shows the deepest class as a range and sources', (
       tester,
     ) async {
@@ -391,8 +435,8 @@ void main() {
         ),
         distanceM: 23456,
       );
-      expect(find.text('Reservoir · 12.3\u00a0km²'), findsOneWidget);
-      expect(find.text('≈ 23\u00a0km from you'), findsOneWidget);
+      expect(find.text('12.3\u00a0km²'), findsOneWidget);
+      expect(find.text('≈ 23\u00a0km'), findsOneWidget);
     });
 
     testWidgets('the star adds and removes a favourite', (tester) async {
@@ -423,21 +467,21 @@ void main() {
         WaterbodyDepths.fromJson(depthsJson()),
         travel: const TravelEstimate(distanceM: 18300, durationS: 1460),
       );
-      expect(find.text('≈ 25 min by car (18\u00a0km)'), findsOneWidget);
+      expect(find.text('25 min · 18\u00a0km'), findsOneWidget);
 
       await show(
         tester,
         WaterbodyDepths.fromJson(depthsJson()),
         travel: const TravelEstimate(distanceM: 95000, durationS: 4700),
       );
-      expect(find.text('≈ 1 h 20 min by car (95\u00a0km)'), findsOneWidget);
+      expect(find.text('1 h 20 min · 95\u00a0km'), findsOneWidget);
 
       await show(
         tester,
         WaterbodyDepths.fromJson(depthsJson()),
         travel: const TravelEstimate(distanceM: null, durationS: null),
       );
-      expect(find.text('No road route found'), findsOneWidget);
+      expect(find.byTooltip('No road route found'), findsOneWidget);
     });
 
     testWidgets('within the position precision it says near you', (

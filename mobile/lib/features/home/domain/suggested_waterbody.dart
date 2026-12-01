@@ -170,3 +170,17 @@ double haversineMeters(double lat1, double lon1, double lat2, double lon2) {
           math.pow(math.sin(dLon / 2), 2);
   return 2 * r * math.asin(math.min(1, math.sqrt(a)));
 }
+
+/// Known displayed indices rank first; ties preserve the existing source order.
+List<SuggestedWaterbody> rankByActivity(
+  List<SuggestedWaterbody> items,
+  Map<String, double?> indices,
+) {
+  final order = {for (var i = 0; i < items.length; i++) items[i].id: i};
+  return [...items]..sort((a, b) {
+    final rank = (indices[b.id]?.round() ?? -1).compareTo(
+      indices[a.id]?.round() ?? -1,
+    );
+    return rank != 0 ? rank : order[a.id]!.compareTo(order[b.id]!);
+  });
+}

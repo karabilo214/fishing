@@ -56,7 +56,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Activity $expected'), findsOneWidget);
+    expect(find.text('$expected%'), findsOneWidget);
   });
   testWidgets('basin species are labelled separately from local evidence', (
     tester,
@@ -98,77 +98,31 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('Esox lucius'), findsOneWidget);
-    expect(find.textContaining('Rutilus rutilus'), findsNothing);
+    expect(
+      find.byKey(const ValueKey('activity-fish-Esox lucius')),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('activity-fish-Rutilus rutilus')),
+      findsNothing,
+    );
     await tester.ensureVisible(find.text('River basin species · Oulujoki (1)'));
     await tester.tap(find.text('River basin species · Oulujoki (1)'));
     await tester.pumpAndSettle();
-    expect(find.text('Roach · Rutilus rutilus'), findsOneWidget);
+    expect(find.text('Roach'), findsOneWidget);
     expect(find.text('Known in the basin'), findsOneWidget);
-    expect(find.textContaining('Esox lucius'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('activity-fish-Esox lucius')),
+      findsOneWidget,
+    );
     expect(
       find.textContaining(
         'Presence in this particular waterbody is unconfirmed.',
       ),
-      findsOneWidget,
+      findsNothing,
     );
   });
-  testWidgets(
-    'unknown lake has no global fish and selected target is labelled',
-    (tester) async {
-      final bundle = HybridBundle(
-        File('assets/models/hybrid_activity.json').readAsStringSync(),
-      );
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            favoritesOwnerProvider.overrideWithValue(null),
-            hybridBundleProvider.overrideWith((ref) async => bundle),
-            waterbodyFishProvider.overrideWith(
-              (ref, id) => Stream.value(
-                WaterbodyFishFacts(
-                  species: const [],
-                  status: 'unknown',
-                  at: DateTime(2026),
-                ),
-              ),
-            ),
-            activityClockProvider.overrideWith(
-              (ref) => Stream.value(DateTime(2026, 6)),
-            ),
-          ],
-          child: const MaterialApp(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            home: Scaffold(
-              body: SingleChildScrollView(
-                child: HybridForecastPanel(
-                  waterbodyId: 'unknown',
-                  latitude: 61,
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.textContaining('Esox lucius'), findsNothing);
-      expect(find.textContaining('Perca fluviatilis'), findsNothing);
-      expect(find.textContaining('No confirmed species data'), findsOneWidget);
-      await tester.tap(find.text('Choose species to calculate'));
-      await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byType(TextField).last,
-        'Scardinius erythrophthalmus',
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Rudd'));
-      await tester.pumpAndSettle();
-      expect(find.text('Rudd · Scardinius erythrophthalmus'), findsOneWidget);
-      expect(find.textContaining('Selected by you;'), findsOneWidget);
-      expect(find.textContaining('Esox lucius'), findsNothing);
-    },
-  );
-  testWidgets('real weights show index and real held-out errors', (
+  testWidgets('forecast hides manual controls and calculation diagnostics', (
     tester,
   ) async {
     final bundle = HybridBundle(
@@ -178,18 +132,16 @@ void main() {
       ProviderScope(
         overrides: [
           favoritesOwnerProvider.overrideWithValue(null),
+          hybridBundleProvider.overrideWith((ref) async => bundle),
           waterbodyFishProvider.overrideWith(
             (ref, id) => Stream.value(
               WaterbodyFishFacts(
-                species: id == 'two'
-                    ? const [LocalFish('Rutilus rutilus')]
-                    : const [LocalFish('Esox lucius')],
+                species: const [LocalFish('Esox lucius')],
                 status: 'observed',
                 at: DateTime(2026),
               ),
             ),
           ),
-          hybridBundleProvider.overrideWith((ref) async => bundle),
           activityClockProvider.overrideWith(
             (ref) => Stream.value(DateTime(2026, 12)),
           ),
@@ -198,86 +150,78 @@ void main() {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           home: Scaffold(
             body: SingleChildScrollView(
-              child: HybridForecastPanel(
-                waterbodyId: 'test-lake',
-                latitude: 61,
-              ),
+              child: HybridForecastPanel(waterbodyId: 'lake', latitude: 61),
             ),
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.textContaining('Esox lucius'), findsOneWidget);
-    expect(find.textContaining('Perca fluviatilis'), findsNothing);
-    await tester.tap(find.textContaining('Esox lucius'));
+    expect(
+      find.text(
+        'Saved forecasts and fishing results remain private on this device.',
+      ),
+      findsNothing,
+    );
+    await tester.tap(find.byTooltip('Data privacy'));
     await tester.pumpAndSettle();
-    expect(find.text('Checks on real fishing observations'), findsOneWidget);
-    expect(find.textContaining('Future dates:'), findsOneWidget);
+    expect(
+      find.text(
+        'Saved forecasts and fishing results remain private on this device.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('Choose species to calculate'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('activity-fish-Esox lucius')));
+    await tester.pumpAndSettle();
+    expect(find.text('Checks on real fishing observations'), findsNothing);
+    expect(find.textContaining('Future dates:'), findsNothing);
+    expect(find.textContaining('Known inputs'), findsNothing);
     expect(tester.takeException(), isNull);
   });
-  testWidgets('a measured temperature does not follow a different lake', (
+  testWidgets('unknown species data stays quiet without inventing fish', (
     tester,
   ) async {
     final bundle = HybridBundle(
       File('assets/models/hybrid_activity.json').readAsStringSync(),
     );
-    var waterbody = 'one';
-    late StateSetter change;
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           favoritesOwnerProvider.overrideWithValue(null),
+          hybridBundleProvider.overrideWith((ref) async => bundle),
           waterbodyFishProvider.overrideWith(
             (ref, id) => Stream.value(
               WaterbodyFishFacts(
-                species: id == 'two'
-                    ? const [LocalFish('Rutilus rutilus')]
-                    : const [LocalFish('Esox lucius')],
-                status: 'observed',
+                species: const [],
+                status: 'unknown',
                 at: DateTime(2026),
               ),
             ),
           ),
-          hybridBundleProvider.overrideWith((ref) async => bundle),
-          activityClockProvider.overrideWith(
-            (ref) => Stream.value(DateTime(2026, 12)),
-          ),
         ],
-        child: MaterialApp(
+        child: const MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           home: Scaffold(
             body: SingleChildScrollView(
-              child: StatefulBuilder(
-                builder: (context, setState) {
-                  change = setState;
-                  return HybridForecastPanel(
-                    waterbodyId: waterbody,
-                    latitude: 61,
-                  );
-                },
-              ),
+              child: HybridForecastPanel(waterbodyId: 'unknown'),
             ),
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.byKey(const ValueKey('activity-water-temperature-one')),
-      '17',
-    );
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pumpAndSettle();
-    change(() => waterbody = 'two');
-    await tester.pumpAndSettle();
+    expect(find.textContaining('No confirmed species data'), findsNothing);
     expect(
-      find.byKey(const ValueKey('activity-water-temperature-one')),
+      find.byKey(const ValueKey('activity-fish-Esox lucius')),
       findsNothing,
     );
-    expect(find.textContaining('Esox lucius'), findsNothing);
-    expect(find.textContaining('Rutilus rutilus'), findsOneWidget);
-    final input = tester.widget<EditableText>(find.byType(EditableText));
-    expect(input.controller.text, isEmpty);
+    expect(
+      find.byKey(const ValueKey('activity-fish-Perca fluviatilis')),
+      findsNothing,
+    );
   });
 }

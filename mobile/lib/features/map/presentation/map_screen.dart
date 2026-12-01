@@ -448,6 +448,16 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             ),
         ],
       ),
+      bottomNavigationBar: basemap == null
+          ? null
+          : Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Text(
+                basemap.attribution,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+            ),
       body: basemap == null
           ? const Center(child: CircularProgressIndicator())
           : Stack(
@@ -496,9 +506,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     );
                   },
                   onMapClick: (_, at) => unawaited(_select(at)),
-                  // Kept clear of the card at the bottom: the attribution
-                  // must stay visible (ADR-0016).
-                  attributionButtonPosition: AttributionButtonPosition.topLeft,
+                  attributionEnabled: false,
                   // The dot comes from the phone; nothing leaves the device.
                   myLocationEnabled: _locationGranted,
                   rotateGesturesEnabled: false,

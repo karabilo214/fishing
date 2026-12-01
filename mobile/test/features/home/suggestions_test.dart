@@ -33,6 +33,23 @@ SuggestedWaterbody lake(
 );
 
 void main() {
+  test('highest displayed activity outranks distance and unknown values', () {
+    final near = lake('near', distance: 10);
+    final far = lake('far', distance: 9000);
+    final unknown = lake('unknown', distance: 5);
+    expect(
+      rankByActivity(
+        [unknown, near, far],
+        {'near': 50, 'far': 85, 'unknown': null},
+      ).map((w) => w.id),
+      ['far', 'near', 'unknown'],
+    );
+    expect(
+      rankByActivity([near, far], {'near': 50.1, 'far': 50.2}).map((w) => w.id),
+      ['near', 'far'],
+    );
+  });
+
   test('home retains source mean depth when a nearby lake is a favourite', () {
     final source = SuggestedWaterbody.fromJson({
       'id': 'depth-lake',

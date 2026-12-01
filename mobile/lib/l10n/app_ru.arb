@@ -312,5 +312,12 @@
   "activityTench": "Линь",
   "activityBasinSpecies": "Виды речного бассейна",
   "activityBasinCandidate": "Известен в бассейне",
-  "activityBasinExplanation": "Вид указан для речного бассейна. Присутствие именно в этом водоёме не подтверждено."
+  "activityBasinExplanation": "Вид указан для речного бассейна. Присутствие именно в этом водоёме не подтверждено.",
+  "homeOtherWaterbodies": "Другие водоёмы",
+  "waterbodyWaterTemperature": "Температура воды",
+  "activityPrivacyTitle": "Приватность данных",
+  "activityPrivacyNote": "Сохранённые прогнозы и результаты рыбалок остаются приватными на этом устройстве.",
+  "waterbodyAirTemperature": "Температура воздуха",
+  "waterbodyWind": "Ветер",
+  "waterbodyCarTravel": "На автомобиле"
 }

@@ -10,6 +10,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/session/account.dart';
 import 'package:fishtactix/core/sync/background_sync.dart';
+import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/profile/data/preferences_guest_data.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
@@ -63,8 +64,16 @@ void main() {
         );
   }
 
-  Widget app() => ProviderScope(
+  Widget app({Map<String, double?>? activity}) => ProviderScope(
     overrides: [
+      if (activity != null)
+        waterbodyActivityProvider.overrideWith(
+          (ref, location) => WaterbodyActivity(
+            species: 'Esox lucius',
+            index: activity[location.id],
+            regional: false,
+          ),
+        ),
       appEnvironmentProvider.overrideWithValue(
         const AppEnvironment(env: AppEnv.dev, apiBaseUrl: 'http://test/api/v1'),
       ),
@@ -207,7 +216,7 @@ void main() {
     expect(find.text('Where to fish'), findsOneWidget);
     expect(find.text('We suggest'), findsOneWidget);
     expect(find.text('Pyhäjärvi'), findsOneWidget);
-    expect(find.textContaining('Activity '), findsWidgets);
+    expect(find.text('—'), findsWidgets);
     // The picture from an open source carries its credit.
     expect(
       find.text('Photo: A. Kuvaaja, CC BY-SA 3.0, via Wikimedia Commons'),
@@ -216,6 +225,11 @@ void main() {
     expect(find.byType(Image), findsWidgets);
     expect(find.text('Sleet'), findsNothing);
     final strip = find.textContaining('1.5\u00a0°C');
+    await tester.scrollUntilVisible(
+      strip,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(strip, findsOneWidget);
     expect(find.textContaining('1,023.1\u00a0hPa'), findsOneWidget);
     // A warning is in effect: badge with "!".
@@ -240,6 +254,8 @@ void main() {
     expect(find.text('Waning gibbous'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
+    await tester.fling(find.byType(ListView).first, const Offset(0, 900), 2000);
+    await tester.pumpAndSettle();
     expect(find.text('Where to fish'), findsOneWidget);
 
     // Offline after a restart: the saved copy is shown.
@@ -249,7 +265,56 @@ void main() {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
     expect(find.text('Pyhäjärvi'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('1.5\u00a0°C'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.scrollUntilVisible(
+      find.textContaining('1.5\u00a0°C'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('1.5\u00a0°C'), findsOneWidget);
+  });
+
+  appTest('best activity is a fixed hero with smaller alternatives below', (
+    tester,
+  ) async {
+    location
+      ..state = LocationAccess.granted
+      ..point = const GridPoint(61, 24);
+    adapter
+      ..on(
+        'GET',
+        '/weather/forecast',
+        (_) => json(200, {'data': forecastData()}),
+      )
+      ..on('GET', '/waterbodies/nearby', (_) => json(200, nearbyData()))
+      ..on('GET', nearImageUrl, pictureResponse)
+      ..on('GET', '/weather/alerts', (_) => json(200, alertsData()))
+      ..on(
+        'GET',
+        '/astronomy',
+        (_) => json(200, {'data': astronomyData('2026-12-01')}),
+      );
+    await tester.pumpWidget(app(activity: {'w-near': 35, 'w-far': 85}));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Start without an account'));
+    await tester.tap(find.text('Start without an account'));
+    await tester.pumpAndSettle();
+    final hero = find.byKey(const ValueKey('offered-w-far'));
+    expect(hero, findsOneWidget);
+    expect(
+      find.descendant(of: hero, matching: find.text('85%')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: find.byType(PageView), matching: hero),
+      findsNothing,
+    );
+    expect(find.text('Other waterbodies'), findsOneWidget);
+    expect(find.text('Activity index'), findsNothing);
   });
 
   appTest('with location off the button opens the location settings', (
@@ -287,6 +352,11 @@ void main() {
 
     expect(location.locationSettingsOpened, 1);
     expect(location.requests, 0);
+    await tester.scrollUntilVisible(
+      find.textContaining('1.5\u00a0°C'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('1.5\u00a0°C'), findsOneWidget);
   });
 
@@ -325,6 +395,11 @@ void main() {
     await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(
+      find.textContaining('1.5\u00a0°C'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('1.5\u00a0°C'), findsOneWidget);
     expect(find.text('Pyhäjärvi'), findsOneWidget);
 
@@ -332,6 +407,8 @@ void main() {
     location
       ..point = null
       ..state = LocationAccess.serviceDisabled;
+    await tester.fling(find.byType(ListView), const Offset(0, 1200), 2000);
+    await tester.pumpAndSettle();
     await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);
     await tester.pumpAndSettle();
     expect(find.text('Turn on location on your phone.'), findsOneWidget);
