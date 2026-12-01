@@ -210,5 +210,16 @@
   "favoriteAdd": "Додати до обраного",
   "favoriteRemove": "Прибрати з обраного",
   "favoritesEmpty": "Натисніть зірочку в картці водойми, щоб вона з’явилася тут.",
-  "favoriteAdded": "Додано {date}"
+  "favoriteAdded": "Додано {date}",
+  "alertsTitle": "Офіційні попередження",
+  "alertsNone": "Офіційних попереджень для цього місця немає",
+  "alertsNotCovered": "Офіційні попередження для цього місця поки недоступні",
+  "alertLevelYellow": "Жовтий рівень",
+  "alertLevelOrange": "Помаранчевий рівень",
+  "alertLevelRed": "Червоний рівень",
+  "alertPeriod": "{start} – {end}",
+  "alertUntil": "до {end}",
+  "alertConsequences": "Можливі наслідки",
+  "alertInstruction": "Що робити",
+  "alertSource": "Джерело: {attribution}"
 }

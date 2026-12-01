@@ -361,5 +361,40 @@
         "type": "String"
       }
     }
+  },
+  "alertsTitle": "Official warnings",
+  "alertsNone": "No official warnings for this place",
+  "alertsNotCovered": "Official warnings are not available for this place yet",
+  "alertLevelYellow": "Yellow level",
+  "alertLevelOrange": "Orange level",
+  "alertLevelRed": "Red level",
+  "alertPeriod": "{start} – {end}",
+  "@alertPeriod": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "alertUntil": "until {end}",
+  "@alertUntil": {
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "alertConsequences": "Possible consequences",
+  "alertInstruction": "What to do",
+  "alertSource": "Source: {attribution}",
+  "@alertSource": {
+    "placeholders": {
+      "attribution": {
+        "type": "String"
+      }
+    }
   }
 }

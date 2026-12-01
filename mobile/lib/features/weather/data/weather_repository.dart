@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/features/weather/domain/weather_alerts.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,8 +21,12 @@ class WeatherRepository {
   final DateTime Function() _clock;
 
   static const refreshAfter = Duration(minutes: 30);
+
+  /// Our server re-reads the official feeds every 10 minutes.
+  static const alertsRefreshAfter = Duration(minutes: 10);
   static const _forecast = 'forecast';
   static const _astronomy = 'astronomy';
+  static const _alerts = 'alerts';
 
   Stream<WeatherFacts?> watch() =>
       _db.select(_db.weatherSnapshots).watch().map(_facts);
@@ -43,6 +48,16 @@ class WeatherRepository {
         now.difference(forecast.fetchedAt) > refreshAfter) {
       final data = await _api.get('/weather/forecast', query: _query(point));
       await _save(_forecast, point, data['data'], now);
+    }
+
+    final alerts = rows[_alerts];
+    if (force ||
+        alerts == null ||
+        !_samePoint(alerts, point) ||
+        now.difference(alerts.fetchedAt) > alertsRefreshAfter) {
+      // The whole response: the warnings and who is responsible for the point.
+      final data = await _api.get('/weather/alerts', query: _query(point));
+      await _save(_alerts, point, data, now);
     }
 
     final astronomy = rows[_astronomy];
@@ -102,6 +117,8 @@ class WeatherRepository {
     final point = GridPoint(anchor.latitude, anchor.longitude);
     // Facts of another place are never mixed into this one.
     final sameAstronomy = astronomy != null && _samePoint(astronomy, point);
+    final alerts = byKind[_alerts];
+    final sameAlerts = alerts != null && _samePoint(alerts, point);
     return WeatherFacts(
       point: point,
       forecast: forecast == null
@@ -115,6 +132,12 @@ class WeatherRepository {
               jsonDecode(astronomy.payload) as Map<String, Object?>,
             )
           : null,
+      alerts: sameAlerts
+          ? AlertsFacts.fromJson(
+              jsonDecode(alerts.payload) as Map<String, Object?>,
+            )
+          : null,
+      alertsFetchedAt: sameAlerts ? alerts.fetchedAt : null,
     );
   }
 }

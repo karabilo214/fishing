@@ -210,5 +210,16 @@
   "favoriteAdd": "Добавить в избранное",
   "favoriteRemove": "Убрать из избранного",
   "favoritesEmpty": "Нажмите звёздочку в карточке водоёма, чтобы он появился здесь.",
-  "favoriteAdded": "Добавлено {date}"
+  "favoriteAdded": "Добавлено {date}",
+  "alertsTitle": "Официальные предупреждения",
+  "alertsNone": "Официальных предупреждений для этого места нет",
+  "alertsNotCovered": "Официальные предупреждения для этого места пока недоступны",
+  "alertLevelYellow": "Жёлтый уровень",
+  "alertLevelOrange": "Оранжевый уровень",
+  "alertLevelRed": "Красный уровень",
+  "alertPeriod": "{start} – {end}",
+  "alertUntil": "до {end}",
+  "alertConsequences": "Возможные последствия",
+  "alertInstruction": "Что делать",
+  "alertSource": "Источник: {attribution}"
 }

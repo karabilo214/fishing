@@ -3,6 +3,7 @@
 /// values stay null and are shown as "No data".
 library;
 
+import 'package:fishtactix/features/weather/domain/weather_alerts.dart';
 import 'package:flutter/foundation.dart' show immutable;
 
 /// A point on the 0.01° grid (~1 km) that leaves the device.
@@ -179,6 +180,8 @@ class WeatherFacts {
     this.forecast,
     this.forecastFetchedAt,
     this.astronomy,
+    this.alerts,
+    this.alertsFetchedAt,
   });
 
   final GridPoint point;
@@ -187,6 +190,10 @@ class WeatherFacts {
   /// When this device last received the forecast.
   final DateTime? forecastFetchedAt;
   final AstronomyFacts? astronomy;
+
+  /// Official warnings at [point]; null until first received.
+  final AlertsFacts? alerts;
+  final DateTime? alertsFetchedAt;
 
   /// Older than this the forecast is marked as outdated.
   static const staleAfter = Duration(hours: 3);

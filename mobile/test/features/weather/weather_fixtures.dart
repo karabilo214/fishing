@@ -34,6 +34,59 @@ Map<String, Object?> forecastData({double? change3h = -250}) => {
   'hours': <Object?>[],
 };
 
+/// `GET /weather/alerts` response as the API returns it.
+Map<String, Object?> alertsData({
+  bool covered = true,
+  List<Map<String, Object?>> alerts = const [],
+}) => {
+  'data': alerts,
+  'meta': {
+    'covered_by': [
+      if (covered)
+        {
+          'id': 'fmi-cap-warnings',
+          'attribution': 'Warnings: Finnish Meteorological Institute',
+        },
+    ],
+  },
+};
+
+/// One warning as the API returns it.
+Map<String, Object?> alertData({
+  String id = 'urn:fmi:1',
+  String level = 'orange',
+  String expires = '2026-12-01T22:00:00Z',
+}) => {
+  'provider': 'fmi-cap-warnings',
+  'source_id': id,
+  'event': 'wind',
+  'event_name': 'Wind',
+  'severity': 'severe',
+  'certainty': 'Likely',
+  'urgency': 'Future',
+  'level': level,
+  'onset': '2026-11-30T10:00:00Z',
+  'expires': expires,
+  'area_description': 'Keski-Suomi',
+  'texts': {
+    'fi': {
+      'headline': 'Oranssi tuulivaroitus',
+      'description': 'Puuskat 25 m/s.',
+      'consequences': null,
+      'instruction': null,
+    },
+    'en': {
+      'headline': 'Orange wind warning',
+      'description': 'Gusts 25 m/s.',
+      'consequences': null,
+      'instruction': 'Stay off the lakes.',
+    },
+  },
+  'web': 'https://en.ilmatieteenlaitos.fi/warnings',
+  'attribution': 'Warnings: Finnish Meteorological Institute',
+  'licence': 'CC BY 4.0',
+};
+
 /// `GET /astronomy` data as the API returns it.
 Map<String, Object?> astronomyData(String date) => {
   'date': date,

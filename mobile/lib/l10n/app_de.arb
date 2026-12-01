@@ -210,5 +210,16 @@
   "favoriteAdd": "Zu Favoriten hinzufügen",
   "favoriteRemove": "Aus Favoriten entfernen",
   "favoritesEmpty": "Tippen Sie auf den Stern einer Gewässerkarte, um es hier zu speichern.",
-  "favoriteAdded": "Hinzugefügt am {date}"
+  "favoriteAdded": "Hinzugefügt am {date}",
+  "alertsTitle": "Amtliche Warnungen",
+  "alertsNone": "Keine amtlichen Warnungen für diesen Ort",
+  "alertsNotCovered": "Amtliche Warnungen sind für diesen Ort noch nicht verfügbar",
+  "alertLevelYellow": "Stufe Gelb",
+  "alertLevelOrange": "Stufe Orange",
+  "alertLevelRed": "Stufe Rot",
+  "alertPeriod": "{start} – {end}",
+  "alertUntil": "bis {end}",
+  "alertConsequences": "Mögliche Folgen",
+  "alertInstruction": "Was tun",
+  "alertSource": "Quelle: {attribution}"
 }

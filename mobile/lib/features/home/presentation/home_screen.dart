@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/features/home/presentation/alerts_section.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
@@ -67,6 +68,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             if (facts != null) ...[
               _Freshness(facts: facts),
               const SizedBox(height: 12),
+              if (facts.alerts case final alerts?) ...[
+                AlertsSection(alerts: alerts, now: DateTime.now()),
+                const SizedBox(height: 12),
+              ],
               _WeatherCard(now: facts.forecast?.current, format: format),
               const SizedBox(height: 12),
               _PressureCard(forecast: facts.forecast, format: format),

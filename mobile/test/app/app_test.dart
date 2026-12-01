@@ -168,6 +168,14 @@ void main() {
       )
       ..on(
         'GET',
+        '/weather/alerts',
+        (_) => json(
+          200,
+          alertsData(alerts: [alertData(expires: '2099-01-01T00:00:00Z')]),
+        ),
+      )
+      ..on(
+        'GET',
         '/astronomy',
         (o) => json(200, {
           'data': astronomyData(o.queryParameters['date']! as String),
@@ -186,12 +194,18 @@ void main() {
 
     expect(location.requests, 1);
     expect(adapter.requests.first.queryParameters, {'lat': 61.0, 'lon': 24.0});
-    expect(find.text('1.5\u00a0°C'), findsOneWidget);
-    expect(find.text('Sleet'), findsOneWidget);
-    expect(find.text('1,023.1\u00a0hPa'), findsOneWidget);
-    expect(find.textContaining('Falling over 3 h'), findsOneWidget);
     expect(find.text('Weather data from MET Norway'), findsOneWidget);
     expect(find.textContaining('Updated'), findsOneWidget);
+    // The official warning, as issued, with its level in words.
+    expect(find.text('Orange wind warning'), findsOneWidget);
+    expect(find.textContaining('Orange level'), findsOneWidget);
+    await tester.tap(find.text('Orange wind warning'));
+    await tester.pumpAndSettle();
+    expect(find.text('Stay off the lakes.'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Sleet'), 200);
+    expect(find.text('1.5\u00a0°C'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('1,023.1\u00a0hPa'), 200);
+    expect(find.textContaining('Falling over 3 h'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Waning gibbous'), 200);
     expect(find.text('Waning gibbous'), findsOneWidget);
 
@@ -218,6 +232,7 @@ void main() {
         '/weather/forecast',
         (_) => json(200, {'data': forecastData()}),
       )
+      ..on('GET', '/weather/alerts', (_) => json(200, alertsData()))
       ..on(
         'GET',
         '/astronomy',
@@ -263,6 +278,7 @@ void main() {
         '/weather/forecast',
         (_) => json(200, {'data': forecastData()}),
       )
+      ..on('GET', '/weather/alerts', (_) => json(200, alertsData()))
       ..on(
         'GET',
         '/astronomy',
