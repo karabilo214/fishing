@@ -13,6 +13,8 @@ from ..ordinal_activity import ActivityTargets, level_metrics
 from ..validation_data import load
 from ..validation_run import temporal_split
 from .biology import BiologicalEngine
+from .biology_catalog import build as build_biology_catalog
+from .domain import adjusted_index, bounded
 from .mobile_package import reference
 from .models import (
     BiologicalReadout,
@@ -21,6 +23,7 @@ from .models import (
     Vectorizer,
     activity_index_from_score,
 )
+from .weather_training import enrich as enrich_weather
 
 SHARED = "shared/all_species"
 PHONE = {
@@ -31,6 +34,11 @@ PHONE = {
     "time_sin",
     "time_cos",
     "waterbody_mean_depth_m",
+    "calendar_month",
+    "sea_level_pressure",
+    "wind_speed",
+    "relative_humidity",
+    "precipitation",
 }
 
 
@@ -98,6 +106,7 @@ def catalog(path):
 
 def dynamic(row):
     features = dict(row["features"])
+    features["calendar_month"] = int(row["date"][5:7])
     if "session_midpoint" in features:
         phase = 2 * np.pi * features.pop("session_midpoint") / 1440
         features["time_sin"], features["time_cos"] = float(np.sin(phase)), float(np.cos(phase))
@@ -106,9 +115,32 @@ def dynamic(row):
     return {**row, "features": features}
 
 
+def inference_views(rows):
+    """Train missing-input modes on the same real targets, never invent responses."""
+    output = []
+    for row in rows:
+        for keys in (None, PHONE, PHONE | {"water_temperature"}):
+            facts = (
+                row["features"]
+                if keys is None
+                else {k: v for k, v in row["features"].items() if k in keys}
+            )
+            output.append({**row, "features": facts})
+    return output
+
+
+def outside_domain(data, facts):
+    return sorted(
+        k
+        for k, (lo, hi) in data["numeric_ranges"].items()
+        if type(facts.get(k)) in (int, float) and (facts[k] < lo - 1e-9 or facts[k] > hi + 1e-9)
+    )
+
+
 class SharedModel:
-    def __init__(self, taxa, epochs=160):
-        self.taxa, self.epochs, self.biology = taxa, epochs, BiologicalEngine()
+    def __init__(self, taxa, epochs=160, biological_definitions=None):
+        self.taxa, self.epochs = taxa, epochs
+        self.biology = BiologicalEngine(definitions=biological_definitions)
 
     def prepare(self, rows):
         prepared = []
@@ -138,9 +170,10 @@ class SharedModel:
             blocked = {r["cluster"] for r in inner_test}
             inner_train = [r for r in inner_train if r["cluster"] not in blocked]
             if len(inner_train) >= 15 and len(inner_test) >= 8:
-                inner = SharedModel(self.taxa, epochs=80).fit(
-                    inner_train, targets, learn_fusion=False
-                )
+                inner = SharedModel(
+                    self.taxa, epochs=80, biological_definitions=self.biology.extra_definitions
+                ).fit(inner_train, targets, learn_fusion=False)
+                inner_test = inference_views(inner_test)
                 scores = inner.scores(inner_test)
                 counts = Counter(r["cohort"] for r in inner_test)
                 fusion = LearnedFusion().fit(
@@ -155,7 +188,10 @@ class SharedModel:
         y = np.array([targets[r["cohort"]].label(r) for r in rows], dtype=float)
         counts = Counter(r["cohort"] for r in rows)
         weights = np.array([1 / counts[r["cohort"]] for r in rows])
-        self.neural = JointActivityNetwork(epochs=self.epochs).fit(self.prepare(rows), y, weights)
+        views = inference_views(rows)
+        self.neural = JointActivityNetwork(epochs=self.epochs, drop_constant=True).fit(
+            self.prepare(views), np.repeat(y, 3), np.repeat(weights / 3, 3)
+        )
         assessments = [self.biology.assess(r) for r in rows]
         self.biological = BiologicalReadout().fit(assessments, y, weights)
         self.fusion = fusion
@@ -163,10 +199,14 @@ class SharedModel:
         return self
 
     def scores(self, rows):
+        ranges = self.export_ranges()
+        rows = [{**r, "features": bounded(ranges, r["features"])} for r in rows]
         assessments = [self.biology.assess(r) for r in rows]
         b = self.biological.predict(assessments)
         n = self.neural.predict(self.prepare(rows))
-        coverage = np.array([a["coverage"] for a in assessments])
+        coverage = np.array(
+            [sum(k in self.biological.names for k in a["features"]) / 10 for a in assessments]
+        )
         f = n if self.fusion is None else self.fusion.predict(b, n, coverage, np.ones(len(rows)))
         return {"biology": b, "neural": n, "fusion": f}
 
@@ -206,26 +246,32 @@ class SharedModel:
             )
         return output
 
+    def export_ranges(self):
+        if hasattr(self, "frozen_ranges"):
+            return self.frozen_ranges
+        return {
+            key: [min(v), max(v)]
+            for key in self.neural.vectorizer.numeric
+            if (
+                v := [
+                    float(r["features"][key])
+                    for r in self.rows
+                    if type(r["features"].get(key)) in (float, int)
+                ]
+            )
+        }
+
     def export(self):
         encoder = self.neural.vectorizer
         return {
             "species": SHARED,
             "scientific_name": "__shared__",
+            "domain_policy": "soft-temperature-support/v1",
             "training_rows": len(self.rows),
             "species_support": dict(self.support),
             "fusion_support": 1,
             "training_months": sorted({int(r["date"][5:7]) for r in self.rows}),
-            "numeric_ranges": {
-                key: [min(v), max(v)]
-                for key in encoder.numeric
-                if (
-                    v := [
-                        float(r["features"][key])
-                        for r in self.rows
-                        if type(r["features"].get(key)) in (float, int)
-                    ]
-                )
-            },
+            "numeric_ranges": self.export_ranges(),
             "encoder": {
                 key: getattr(encoder, key)
                 for key in ("numeric", "stats", "categories", "collections", "species")
@@ -239,7 +285,8 @@ class SharedModel:
             "references": self.refs(self.rows)["all"],
             "reference_groups": self.refs(self.rows),
             "biology_profiles": {
-                name: self.biology.definitions(name) for name in self.biology.profiles
+                name: self.biology.definitions(name)
+                for name in sorted(set(self.biology.profiles) | set(self.biology.extra_definitions))
             },
             "use_biological_features": True,
         }
@@ -247,8 +294,10 @@ class SharedModel:
 
 def restore(bundle):
     """Restore frozen parameters for cross-runtime checks without retraining."""
-    model = SharedModel(bundle["taxa"])
     data = bundle["shared_model"]
+    model = SharedModel(bundle["taxa"], biological_definitions=data["biology_profiles"])
+    model.biology.profiles = {}
+    model.frozen_ranges = data["numeric_ranges"]
     model.neural = JointActivityNetwork()
     model.neural.p = {k: np.asarray(v) for k, v in data["weights"].items()}
     model.neural.vectorizer = Vectorizer.__new__(Vectorizer)
@@ -294,7 +343,11 @@ def parity(bundle, rows, output):
                 "date": row["date"],
                 "features": row["features"],
                 "scores": {k: clean(v[i]) for k, v in scores.items()},
-                "index": activity_index_from_score(scores["fusion"][i], typical["fusion"][i]),
+                "index": adjusted_index(
+                    activity_index_from_score(scores["fusion"][i], typical["fusion"][i]),
+                    bundle["shared_model"]["numeric_ranges"],
+                    row["features"],
+                ),
             }
         )
     output.write_text(json.dumps({"cases": cases}, ensure_ascii=False, allow_nan=False) + "\n")
@@ -307,10 +360,19 @@ def main(argv=None):
         "--output", type=Path, default=Path("mobile/assets/models/hybrid_activity.json")
     )
     parser.add_argument("--parity-only", type=Path)
+    parser.add_argument("--weather-overlay", type=Path)
     args = parser.parse_args(argv)
     taxa = catalog(args.data / "fishtactix-species.sqlite")
     cohorts, audit = load(args.data)
     rows = [dynamic(r) for cohort in cohorts.values() for r in cohort]
+    if args.weather_overlay:
+        overlay = json.loads(args.weather_overlay.read_text())
+        if overlay["corpus_sha256"] != audit["snapshot_sha256"]["corpus"]:
+            raise ValueError("Weather overlay belongs to a different corpus")
+        rows = enrich_weather(rows, args.weather_overlay)
+    biological_definitions = build_biology_catalog(
+        args.data / "fishtactix-species.sqlite", args.data / "empirical-fishbase-1000.sqlite"
+    )
     if args.parity_only:
         parity(json.loads(args.output.read_text()), rows, args.parity_only)
         return
@@ -330,14 +392,25 @@ def main(argv=None):
     training_targets = {c: ActivityTargets([r for r in train if r["cohort"] == c]) for c in cohorts}
     train = [r for r in train if training_targets[r["cohort"]].label(r) is not None]
     test = [r for r in test if training_targets[r["cohort"]].label(r) is not None]
+    print(
+        "Weather coverage:",
+        {
+            k: sum(k in r["features"] for r in rows)
+            for k in ["sea_level_pressure", "wind_speed", "relative_humidity", "precipitation"]
+        },
+        flush=True,
+    )
     print("Fitting shared validation:", len(train), len(test), flush=True)
-    model = SharedModel(taxa).fit(train, training_targets)
+    model = SharedModel(taxa, biological_definitions=biological_definitions).fit(
+        train, training_targets
+    )
     inference = [{k: v for k, v in r.items() if k not in {"count", "effort"}} for r in test]
     inference = [
         {**r, "features": {k: v for k, v in r["features"].items() if k in PHONE}} for r in inference
     ]
     score = model.scores(inference)["fusion"]
     typical = model.scores(model.neutral(inference, model.refs(train)))["fusion"]
+    exported_domain = model.export()
     records = []
     for i, row in enumerate(test):
         target = training_targets[row["cohort"]]
@@ -347,12 +420,18 @@ def main(argv=None):
                 "cohort": row["cohort"],
                 "observed_level": target.label(row),
                 "predicted_level": float(score[i]),
-                "index": activity_index_from_score(float(score[i]), float(typical[i])),
+                "index": adjusted_index(
+                    activity_index_from_score(float(score[i]), float(typical[i])),
+                    exported_domain["numeric_ranges"],
+                    inference[i]["features"],
+                ),
+                "unsupported_features": outside_domain(exported_domain, inference[i]["features"]),
                 "typical_level": target.median_baseline(row["species"]),
             }
         )
 
     def describe(records):
+        records = [r for r in records if r["index"] is not None]
         actual = [r["observed_level"] for r in records]
         return {
             key: level_metrics(
@@ -364,34 +443,55 @@ def main(argv=None):
     validation = {
         "scheme": "future_time_all_cohorts",
         "metrics": describe(records),
+        "abstained_responses": sum(r["index"] is None for r in records),
+        "evaluated_responses": len(records),
+        "coverage": sum(r["index"] is not None for r in records) / max(1, len(records)),
         "by_species": {},
         "records": records[:60],
     }
     for name in sorted({r["scientific_name"] for r in records}):
         selected = [r for r in records if r["scientific_name"] == name]
-        validation["by_species"][name] = {"metrics": describe(selected), "records": selected[:10]}
+        validation["by_species"][name] = {
+            "metrics": describe(selected),
+            "evaluated_responses": len(selected),
+            "abstained_responses": sum(r["index"] is None for r in selected),
+            "records": selected[:10],
+        }
+    validation_path = args.output.with_suffix(".validation.json")
+    validation_path.parent.mkdir(parents=True, exist_ok=True)
+    validation_path.write_text(
+        json.dumps({"validation": validation, "all_records": records}, allow_nan=False)
+    )
     print("Validation:", validation["metrics"], flush=True)
     print(
-        "Final refit:",
-        len(usable),
+        "Frozen validated training model:",
+        len(train),
         "species",
         len({r["species"].split("/", 1)[-1] for r in usable}),
         flush=True,
     )
-    final = SharedModel(taxa).fit(usable, targets)
+    final = model
     bundle = json.loads(args.output.read_text())
     bundle.update(
         shared_model=final.export(),
         taxa=taxa,
         shared_validation=validation,
         shared_training={
-            "responses": len(usable),
+            "responses": len(train),
+            "external_holdout_responses": len(test),
+            "refit_on_holdout": False,
+            "weather_overlay_sha256": None
+            if args.weather_overlay is None
+            else __import__("hashlib").sha256(args.weather_overlay.read_bytes()).hexdigest(),
             "cohorts": len(cohorts),
             "ungradable_responses": len(rows) - len(usable),
             "corpus_sha256": audit["snapshot_sha256"],
             "trained_on": date.today().isoformat(),
-            "weighting": "equal source/protocol cohorts; within-species/protocol training quantiles",
+            "weighting": "equal source/protocol cohorts; training-only species/protocol quantiles; masked-input views share original response weight",
             "held_out_clusters_disjoint": True,
+            "extrapolation_policy": "soft_temperature_support_clamped_empirical_inputs_invalid_measurements_rejected",
+            "physical_temperature_scope": "open_water_surface_envelope_0_to_40_C_not_species_training_limits",
+            "temperature_extrapolation_rule": "training_span/(training_span+distance_outside); geometric policy, not an empirically calibrated activity law",
         },
     )
     args.output.write_text(

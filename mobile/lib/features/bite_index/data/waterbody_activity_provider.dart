@@ -1,3 +1,4 @@
+import 'package:fishtactix/features/bite_index/data/activity_weather_repository.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
@@ -5,7 +6,12 @@ import 'package:fishtactix/features/hydrology/data/surface_temperature_repositor
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
-typedef ActivityLocation = ({String id, double? latitude, double? meanDepthM});
+typedef ActivityLocation = ({
+  String id,
+  double? latitude,
+  double? longitude,
+  double? meanDepthM,
+});
 
 class WaterbodyActivity {
   const new({
@@ -32,8 +38,16 @@ waterbodyActivityProvider = Provider.autoDispose
       final facts = currentActivityFacts(
         now,
         latitude: location.latitude,
+        longitude: location.longitude,
         meanDepthM: location.meanDepthM,
         waterTemperatureK: temperature?.valueAt(now),
+        environment: {
+          ...activityWeatherFacts(
+            ref.watch(activityWeatherProvider(location.id)).value,
+            now,
+          ),
+          'water_temperature_layer': temperature?.json['layer'],
+        },
       );
       final regional = fish.species.isEmpty;
       WaterbodyActivity? best;

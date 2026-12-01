@@ -5,33 +5,84 @@
   "profiles": [
     {
       "species": "Esox lucius",
-      "temperature_environment_range_k": [283.15, 301.15],
+      "temperature_environment_range_k": [
+        283.15,
+        301.15
+      ],
       "vegetated_habitat": true,
       "quiet_water_habitat": true,
       "source": "https://www.fishbase.se/summary/258",
-      "source_sections": ["Environment", "Biology"],
-      "source_references": [12741, 5723, 86798],
+      "source_sections": [
+        "Environment",
+        "Biology"
+      ],
+      "source_references": [
+        12741,
+        5723,
+        86798
+      ],
       "source_excerpt": "10°C - 28°C",
-      "range_role": "reported_environment_range_not_feeding_optimum_or_hard_tolerance"
+      "range_role": "reported_environment_range_not_feeding_optimum_or_hard_tolerance",
+      "functions": {
+        "temperature": {
+          "kind": "optimum",
+          "field": "water_temperature",
+          "optimum": 289.65,
+          "width": 1.5,
+          "unit": "K",
+          "source": "https://pubs.usgs.gov/publication/fwsobs82_10_17",
+          "source_page": 3,
+          "source_pdf_sha256": "4ce213a70dd97e88716927006e684e712aeaf13376d16deaa0cdb1b332604569",
+          "scope": "Gaussian_descriptor_of_reported_15_to_18_C_experimental_peak_feeding_band_in_yearlings_not_universal_physiological_limit",
+          "width_role": "half_reported_band_for_mathematical_correspondence_not_measured_standard_deviation"
+        },
+        "daily_behavior": {
+          "kind": "category",
+          "field": "verified_solar_phase",
+          "preferred": [
+            "day"
+          ],
+          "source": "https://pubs.usgs.gov/publication/fwsobs82_10_17",
+          "source_page": 2,
+          "scope": "published_primarily_day_active_descriptor_not_guarantee_of_activity"
+        }
+      }
     },
     {
       "species": "Perca fluviatilis",
-      "temperature_environment_range_k": [283.15, 295.15],
+      "temperature_environment_range_k": [
+        283.15,
+        295.15
+      ],
       "feeding_phase": "diurnal_with_sunrise_sunset",
       "source": "https://www.fishbase.se/summary/Perca-fluviatilis.html",
-      "source_sections": ["Environment", "Biology"],
-      "source_references": [1672],
+      "source_sections": [
+        "Environment",
+        "Biology"
+      ],
+      "source_references": [
+        1672
+      ],
       "source_excerpt": "10°C - 22°C",
       "range_role": "reported_environment_range_not_feeding_optimum_or_hard_tolerance"
     },
     {
       "species": "Scardinius erythrophthalmus",
-      "temperature_environment_range_k": [275.15, 295.15],
+      "temperature_environment_range_k": [
+        275.15,
+        295.15
+      ],
       "vegetated_habitat": true,
       "quiet_water_habitat": true,
       "source": "https://www.fishbase.se/summary/2951",
-      "source_sections": ["Environment", "Biology"],
-      "source_references": [27368, 59043],
+      "source_sections": [
+        "Environment",
+        "Biology"
+      ],
+      "source_references": [
+        27368,
+        59043
+      ],
       "source_excerpt": "2°C - 22°C",
       "range_role": "reported_environment_range_not_feeding_optimum_or_hard_tolerance"
     }

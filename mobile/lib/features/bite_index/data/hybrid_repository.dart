@@ -126,6 +126,7 @@ class ActivityChecksRepository {
     required HybridAssessment prediction,
     Map<String, Object?>? presenceContext,
     Map<String, Object?>? waterTemperatureProvenance,
+    Map<String, Object?>? environmentProvenance,
   }) async {
     await db
         .into(db.activityChecks)
@@ -145,23 +146,11 @@ class ActivityChecksRepository {
               'provenance': {
                 for (final field in inputs.keys)
                   field:
-                      field == 'water_temperature' &&
-                          waterTemperatureProvenance != null
-                      ? waterTemperatureProvenance
-                      : {
-                          'unit': field == 'water_temperature'
-                              ? 'K'
-                              : field == 'day_length'
-                              ? 's'
-                              : field == 'waterbody_mean_depth_m'
-                              ? 'm'
-                              : '1',
-                          'source': field == 'water_temperature'
-                              ? 'user_reported_measurement'
-                              : field == 'waterbody_mean_depth_m'
-                              ? 'waterbody_card_mean_depth'
-                              : 'calendar_noaa_solar_meeus_lunar_approximation',
-                        },
+                      environmentProvenance?[field] ??
+                      (field == 'water_temperature' &&
+                              waterTemperatureProvenance != null
+                          ? waterTemperatureProvenance
+                          : _conditionProvenance(field)),
               },
             }),
             prediction: jsonEncode({
@@ -171,6 +160,19 @@ class ActivityChecksRepository {
               'known': prediction.known,
               'missing': prediction.missing,
               'outside': prediction.outside,
+              'invalid': prediction.invalid,
+              'extrapolation_factor': prediction.extrapolationFactor,
+              'thermal_scope': prediction.thermalScope,
+              'assessed_depth_m': prediction.assessedDepthM,
+              'thermal_source': prediction.thermalSource,
+              'biology_components': {
+                for (final entry in prediction.biology.entries)
+                  entry.key: {
+                    'value': entry.value.value,
+                    'missing': entry.value.missing,
+                    'source': entry.value.source,
+                  },
+              },
             }),
             createdAt: at.toUtc(),
           ),
@@ -234,3 +236,33 @@ activityChecksProvider = StreamProvider.autoDispose
       (ref, key) =>
           ref.watch(activityChecksRepositoryProvider).watch(key.$1, key.$2),
     );
+
+Map<String, Object?> _conditionProvenance(String field) => {
+  'unit': switch (field) {
+    'water_temperature' => 'K',
+    'day_length' => 's',
+    'waterbody_mean_depth_m' ||
+    'fishing_depth_m' ||
+    'habitat_layer_depth_m' ||
+    'local_measured_water_depth_m' => 'm',
+    'sea_level_pressure' => 'Pa',
+    'wind_speed' || 'current_speed' => 'm/s',
+    'precipitation' => 'm',
+    'dissolved_oxygen' => 'kg/m3',
+    'fish_age_years' => 'year',
+    _ => '1',
+  },
+  'source': switch (field) {
+    'water_temperature' => 'user_reported_measurement',
+    'waterbody_mean_depth_m' => 'waterbody_card_mean_depth',
+    'time_sin' ||
+    'time_cos' ||
+    'season_sin' ||
+    'season_cos' ||
+    'calendar_month' ||
+    'day_length' ||
+    'solar_phase' ||
+    'moon_illumination' => 'calendar_noaa_solar_meeus_lunar_approximation',
+    _ => 'source_not_provided',
+  },
+};

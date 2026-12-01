@@ -51,8 +51,12 @@ class BiologicalFunctionTests(unittest.TestCase):
 
     def test_temperature_descriptor_retains_its_source_meaning(self):
         result = BiologicalEngine().assess(row(0, {"water_temperature": 290.0}))
-        self.assertEqual(result["features"]["temperature"], 1)
-        self.assertIn("not_feeding_optimum", result["components"]["temperature"]["scope"])
+        self.assertAlmostEqual(
+            result["features"]["temperature"], np.exp(-0.5 * ((290 - 289.65) / 1.5) ** 2)
+        )
+        self.assertIn(
+            "not_universal_physiological_limit", result["components"]["temperature"]["scope"]
+        )
         invalid = BiologicalEngine().assess(row(0, {"water_temperature": "unknown"}))
         self.assertIsNone(invalid["components"]["temperature"]["value"])
 

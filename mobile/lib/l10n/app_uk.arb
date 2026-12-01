@@ -339,5 +339,14 @@
   "waterbodyKindRiver": "Річка",
   "waterbodyRiverSection": "Ділянка річки",
   "surfaceWaterTemperature": "Температура води біля поверхні",
-  "surfaceTemperatureEstimateNote": "Розрахункова температура поверхні; точність для цієї водойми не перевірена."
+  "surfaceTemperatureEstimateNote": "Розрахункова температура поверхні; точність для цієї водойми не перевірена.",
+  "activitySurfaceLayerNote": "Оцінка для поверхні. На глибині умови можуть відрізнятися.",
+  "activityDepthLayer": "Шар для розрахунку: {depth}",
+  "@activityDepthLayer": {
+    "placeholders": {
+      "depth": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -26,7 +26,7 @@ def ridge_predict(coef, x):
 class Vectorizer:
     """Training-only numeric, boolean, categorical and set-valued condition encoding."""
 
-    def __init__(self, rows):
+    def __init__(self, rows, drop_constant=False):
         self.encoder = self
         features = sorted({key for row in rows for key in row["features"]})
         self.numeric, self.stats, self.categories, self.collections = [], {}, {}, {}
@@ -35,7 +35,7 @@ class Vectorizer:
             numbers = [float(v) for v in values if isinstance(v, bool) or finite(v)]
             strings = sorted({v for v in values if isinstance(v, str)})
             collections = [v for v in values if isinstance(v, (list, tuple, set))]
-            if numbers:
+            if numbers and (not drop_constant or max(numbers) > min(numbers)):
                 self.numeric.append(key)
                 self.stats[key] = [float(np.mean(numbers)), max(float(np.std(numbers)), 1e-6)]
             if strings:
@@ -92,8 +92,9 @@ class Vectorizer:
 class JointActivityNetwork:
     """Two dense hidden layers learn nonlinear interactions of all observed factors."""
 
-    def __init__(self, seed=20261130, hidden=12, epochs=400):
+    def __init__(self, seed=20261130, hidden=12, epochs=400, drop_constant=False):
         self.seed, self.hidden, self.epochs = seed, hidden, epochs
+        self.drop_constant = drop_constant
 
     def fit(self, rows, y, weights=None):
         y = np.asarray(y, dtype=float)
@@ -109,7 +110,10 @@ class JointActivityNetwork:
             or weights.sum() <= 0
         ):
             raise ValueError("Weighted activity observations required")
-        self.vectorizer = Vectorizer([r for r, w in zip(rows, weights, strict=True) if w > 0])
+        self.vectorizer = Vectorizer(
+            [r for r, w in zip(rows, weights, strict=True) if w > 0],
+            drop_constant=self.drop_constant,
+        )
         x = self.vectorizer.transform(rows)
         weights = weights / weights.sum()
         rng = np.random.default_rng(self.seed)

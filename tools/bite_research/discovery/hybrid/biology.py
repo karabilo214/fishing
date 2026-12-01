@@ -47,6 +47,29 @@ def correspondence(definition, facts):
         if not all(finite(v) for v in (value, lo, hi)) or lo >= hi:
             raise ValueError("Finite compatible-unit biological range required")
         score = float(lo <= value <= hi)
+    elif kind == "smooth_range":
+        import math
+
+        (value,) = values
+        lo, hi = definition["preferred_range"]
+        width = definition["width"]
+        if not all(finite(v) for v in (value, lo, hi, width)) or lo >= hi or width <= 0:
+            raise ValueError("Source range and positive width required")
+        distance = max(lo - value, value - hi, 0)
+        score = math.exp(-0.5 * (distance / width) ** 2)
+    elif kind == "growth":
+        import math
+
+        (age,) = values
+        k = definition["growth_k_per_year"]
+        if not finite(age) or age < 0 or not finite(k) or k <= 0:
+            raise ValueError("Nonnegative age and source growth K required")
+        score = math.exp(-k * age)
+    elif kind == "fraction":
+        (value,) = values
+        if not finite(value) or not 0 <= value <= 1:
+            raise ValueError("Observed fraction required")
+        score = value if definition.get("preferred_present", True) else 1 - value
     elif kind == "optimum":
         (value,) = values
         optimum, width = definition["optimum"], definition["width"]
@@ -99,7 +122,8 @@ def correspondence(definition, facts):
 
 
 class BiologicalEngine:
-    def __init__(self, path=PROFILE_PATH):
+    def __init__(self, path=PROFILE_PATH, definitions=None):
+        self.extra_definitions = definitions or {}
         payload = json.loads(Path(path).read_text())
         if payload["format"] != "source-biological-profiles/v1":
             raise ValueError("Unsupported biological profiles")
@@ -123,9 +147,9 @@ class BiologicalEngine:
     def definitions(self, species):
         profile = self.profiles.get(species)
         if profile is None:
-            return {}
+            return dict(self.extra_definitions.get(species, {}))
         source = profile["source"]
-        definitions = dict(profile.get("functions", {}))
+        definitions = {**self.extra_definitions.get(species, {}), **profile.get("functions", {})}
         definitions.setdefault(
             "temperature",
             {

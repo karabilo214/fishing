@@ -339,5 +339,14 @@
   "waterbodyKindRiver": "Fluss",
   "waterbodyRiverSection": "Flussabschnitt",
   "surfaceWaterTemperature": "Wassertemperatur an der Oberfläche",
-  "surfaceTemperatureEstimateNote": "Geschätzte Oberflächentemperatur; die Genauigkeit für dieses Gewässer ist ungeprüft."
+  "surfaceTemperatureEstimateNote": "Geschätzte Oberflächentemperatur; die Genauigkeit für dieses Gewässer ist ungeprüft.",
+  "activitySurfaceLayerNote": "Bedingungen an der Oberfläche. In der Tiefe können sie abweichen.",
+  "activityDepthLayer": "Bewertete Tiefe: {depth}",
+  "@activityDepthLayer": {
+    "placeholders": {
+      "depth": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -42,7 +42,7 @@ void main() {
               ),
             ),
             activityClockProvider.overrideWith(
-              (ref) => Stream.value(DateTime(2026, 6)),
+              (ref) => Stream.value(DateTime(2026, 6, 1, 12)),
             ),
           ],
           child: const MaterialApp(
@@ -140,53 +140,57 @@ void main() {
     },
   );
 
-  testWidgets('home forwards known lake depth to the same model as details', (
-    tester,
-  ) async {
-    final bundle = HybridBundle(
-      File('assets/models/hybrid_activity.json').readAsStringSync(),
-    );
-    final now = DateTime(2026, 12, 1, 14);
-    final model = bundle.modelFor('Esox lucius')!;
-    final expected = model
-        .assess(now, currentActivityFacts(now, latitude: 64.2, meanDepthM: 9.5))
-        .index!
-        .round();
-    final missingDepth = model
-        .assess(now, currentActivityFacts(now, latitude: 64.2))
-        .index!
-        .round();
-    expect(expected, isNot(missingDepth));
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          hybridBundleProvider.overrideWith((ref) async => bundle),
-          waterbodyFishProvider.overrideWith(
-            (ref, id) => Stream.value(
-              WaterbodyFishFacts(
-                species: const [LocalFish('Esox lucius')],
-                status: 'observed',
-                at: now,
+  testWidgets(
+    'constant training depth does not create a false activity effect',
+    (tester) async {
+      final bundle = HybridBundle(
+        File('assets/models/hybrid_activity.json').readAsStringSync(),
+      );
+      final now = DateTime(2026, 6, 1, 14);
+      final model = bundle.modelFor('Esox lucius')!;
+      final expected = model
+          .assess(
+            now,
+            currentActivityFacts(now, latitude: 64.2, meanDepthM: 9.5),
+          )
+          .index!
+          .round();
+      final missingDepth = model
+          .assess(now, currentActivityFacts(now, latitude: 64.2))
+          .index!
+          .round();
+      expect(expected, missingDepth);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            hybridBundleProvider.overrideWith((ref) async => bundle),
+            waterbodyFishProvider.overrideWith(
+              (ref, id) => Stream.value(
+                WaterbodyFishFacts(
+                  species: const [LocalFish('Esox lucius')],
+                  status: 'observed',
+                  at: now,
+                ),
+              ),
+            ),
+            activityClockProvider.overrideWith((ref) => Stream.value(now)),
+          ],
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: Scaffold(
+              body: HomeActivityIndex(
+                waterbodyId: 'depth',
+                latitude: 64.2,
+                meanDepthM: 9.5,
               ),
             ),
           ),
-          activityClockProvider.overrideWith((ref) => Stream.value(now)),
-        ],
-        child: const MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          home: Scaffold(
-            body: HomeActivityIndex(
-              waterbodyId: 'depth',
-              latitude: 64.2,
-              meanDepthM: 9.5,
-            ),
-          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('$expected%'), findsOneWidget);
-  });
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('$expected%'), findsOneWidget);
+    },
+  );
   testWidgets('basin species are labelled separately from local evidence', (
     tester,
   ) async {
@@ -213,7 +217,7 @@ void main() {
             ),
           ),
           activityClockProvider.overrideWith(
-            (ref) => Stream.value(DateTime(2026, 6)),
+            (ref) => Stream.value(DateTime(2026, 6, 1, 12)),
           ),
         ],
         child: const MaterialApp(

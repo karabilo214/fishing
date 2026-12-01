@@ -1,6 +1,10 @@
 import 'dart:convert';
 
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/units/display_units.dart';
+import 'package:fishtactix/core/units/display_units_provider.dart';
+import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/features/bite_index/data/activity_weather_repository.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
@@ -10,6 +14,7 @@ import 'package:fishtactix/features/bite_index/presentation/activity_gauge.dart'
 import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -48,6 +53,7 @@ class HomeActivityIndex extends ConsumerWidget {
   const new({
     required this.waterbodyId,
     this.latitude,
+    this.longitude,
     this.meanDepthM,
     this.color,
     this.compact = false,
@@ -55,6 +61,7 @@ class HomeActivityIndex extends ConsumerWidget {
   });
   final String waterbodyId;
   final double? latitude;
+  final double? longitude;
   final double? meanDepthM;
   final Color? color;
   final bool compact;
@@ -65,6 +72,7 @@ class HomeActivityIndex extends ConsumerWidget {
       waterbodyActivityProvider((
         id: waterbodyId,
         latitude: latitude,
+        longitude: longitude,
         meanDepthM: meanDepthM,
       )),
     );
@@ -106,6 +114,8 @@ class HybridForecastPanel extends ConsumerStatefulWidget {
     this.longitude,
     this.meanDepthM,
     this.waterTemperatureK,
+    this.weather,
+    this.astronomyLongitude,
     super.key,
   });
   final String waterbodyId;
@@ -113,6 +123,8 @@ class HybridForecastPanel extends ConsumerStatefulWidget {
   final double? longitude;
   final double? meanDepthM;
   final double? waterTemperatureK;
+  final ForecastFacts? weather;
+  final double? astronomyLongitude;
   @override
   ConsumerState<HybridForecastPanel> createState() =>
       _HybridForecastPanelState();
@@ -148,11 +160,22 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
     final estimatedWaterTemperature = widget.waterTemperatureK == null
         ? temperature?.valueAt(now)
         : null;
+    final weather =
+        widget.weather ??
+        (widget.longitude == null
+            ? ref.watch(activityWeatherProvider(widget.waterbodyId)).value
+            : null);
     final facts = currentActivityFacts(
       now,
       latitude: widget.latitude,
+      longitude: widget.longitude ?? widget.astronomyLongitude,
       waterTemperatureK: widget.waterTemperatureK ?? estimatedWaterTemperature,
       meanDepthM: widget.meanDepthM,
+      environment: {
+        ...activityWeatherFacts(weather, now),
+        if (widget.waterTemperatureK == null)
+          'water_temperature_layer': temperature?.json['layer'],
+      },
     );
     final history = owner == null
         ? const <ActivityCheck>[]
@@ -199,6 +222,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             waterTemperatureProvenance: estimatedWaterTemperature == null
                 ? null
                 : temperature?.provenance,
+            environmentProvenance: activityWeatherProvenance(weather, now),
             prediction: assessment,
             presenceContext: {
               'presence_scope': species.contains(model.species)
@@ -230,6 +254,8 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
       final subtitle = [
         if (regional) l10n.activityBasinCandidate,
         if ((nameCounts[label.toLowerCase()] ?? 0) > 1) model.species,
+        if (assessment.index == null && assessment.invalid.isNotEmpty)
+          l10n.activityNoData,
       ].join('\n');
       return Padding(
         padding: const EdgeInsets.only(bottom: 6),
@@ -280,6 +306,30 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             child: Column(
               children: [
                 ActivityGauge(index: best?.$2.index),
+                if (best != null &&
+                    best.$2.extrapolationFactor < 1 &&
+                    best.$2.thermalScope == 'surface_only')
+                  Text(
+                    l10n.activitySurfaceLayerNote,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                if (best?.$2.assessedDepthM case final double depth)
+                  Text(
+                    l10n.activityDepthLayer(
+                      MeasurementFormatter(
+                        units:
+                            ref.watch(displayUnitsProvider).value ??
+                            const DisplayUnits(),
+                        l10n: l10n,
+                      ).length(depth),
+                    ),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                if (best != null &&
+                    best.$2.index == null &&
+                    best.$2.invalid.isNotEmpty)
+                  Text(l10n.activityNoData, style: theme.textTheme.bodySmall),
                 if (best != null) ...[
                   const SizedBox(height: 10),
                   Text(

@@ -8,6 +8,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/features/bite_index/data/activity_weather_repository.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
@@ -313,6 +314,7 @@ void main() {
       final estimate = SurfaceTemperature.fromJson(temperatureJson(), now);
       final container = ProviderContainer(
         overrides: [
+          activityWeatherProvider.overrideWith((ref, id) => Stream.value(null)),
           hybridBundleProvider.overrideWith((ref) async => bundle),
           activityClockProvider.overrideWith((ref) => Stream.value(now)),
           surfaceTemperatureProvider.overrideWith(
@@ -330,7 +332,12 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
-      const location = (id: 'pond', latitude: 61.0, meanDepthM: 2.0);
+      const location = (
+        id: 'pond',
+        latitude: 61.0,
+        longitude: null,
+        meanDepthM: 2.0,
+      );
       container
         ..listen(surfaceTemperatureProvider('pond'), (_, _) {})
         ..listen(waterbodyFishProvider('pond'), (_, _) {})

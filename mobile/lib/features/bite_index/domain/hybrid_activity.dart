@@ -1,5 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:fishtactix/features/bite_index/domain/activity_domain.dart';
+import 'package:fishtactix/features/bite_index/domain/activity_solar_phase.dart';
+import 'package:fishtactix/features/bite_index/domain/biological_functions.dart';
+import 'package:fishtactix/features/bite_index/domain/thermal_layers.dart';
+
 /// Frozen training-only parameters, shared with the Python research pipeline.
 class HybridActivityModel {
   const new(this.json);
@@ -9,6 +14,43 @@ class HybridActivityModel {
   int get trainingRows => json['training_rows']! as int;
 
   HybridAssessment assess(DateTime date, Map<String, Object?> facts) {
+    final layers = activityThermalLayers(facts, date);
+    if (layers.isNotEmpty) {
+      HybridAssessment? best;
+      for (final layer in layers) {
+        final result = _assess(date, factsAtThermalLayer(facts, layer))
+            .withThermalLayer(
+              layer.depthM,
+              'known_temperature_profile',
+              layer.source,
+            );
+        if (best == null || (result.index ?? -1) > (best.index ?? -1)) {
+          best = result;
+        }
+      }
+      return best!;
+    }
+    final depth = facts['fishing_depth_m'];
+    if (depth is num &&
+        depth > 0 &&
+        facts['water_temperature_layer'] == 'surface_mixed') {
+      final atDepth = {...facts}..remove('water_temperature');
+      return _assess(date, atDepth).withThermalLayer(
+        depth.toDouble(),
+        'temperature_unknown_at_selected_depth',
+        null,
+      );
+    }
+    return _assess(date, facts).withThermalLayer(
+      null,
+      facts['water_temperature_layer'] == 'surface_mixed'
+          ? 'surface_only'
+          : 'layer_unspecified',
+      null,
+    );
+  }
+
+  HybridAssessment _assess(DateTime date, Map<String, Object?> facts) {
     final reference = _map(_map(json['references'])['${date.month}']);
     final neutral = {
       for (final key in facts.keys) key: reference[key] ?? facts[key],
@@ -37,22 +79,41 @@ class HybridActivityModel {
     if (!(json['training_months']! as List<Object?>).contains(date.month)) {
       outside.add('month');
     }
+    final soft = json['domain_policy'] == 'soft-temperature-support/v1';
+    final invalid = soft ? invalidActivityFacts(facts) : <String>[];
+    final factor = soft
+        ? temperatureSupportFactor(_map(json['numeric_ranges']), facts)
+        : 1.0;
+    final blocked =
+        invalid.isNotEmpty ||
+        (json['domain_policy'] == 'block-unsupported/v1' && outside.isNotEmpty);
+    double? adjusted(double? value) =>
+        value == null || blocked ? null : (value * factor).clamp(10, 85);
     return HybridAssessment(
-      index: _index(scores['fusion'], typical['fusion']),
+      index: adjusted(_index(scores['fusion'], typical['fusion'])),
       scores: scores,
       branchIndices: {
         for (final name in scores.keys)
-          name: _index(scores[name], typical[name]),
+          name: adjusted(_index(scores[name], typical[name])),
       },
       known: known,
       missing: names.difference(known.toSet()).toList()..sort(),
       outside: outside,
+      invalid: invalid,
+      extrapolationFactor: factor,
+      biology: biologicalCorrespondence(
+        _map(json['biology_definitions']),
+        facts,
+      ),
     );
   }
 
   Map<String, double?> predict(Map<String, Object?> raw) {
-    final bioFeatures = _biology(raw);
-    final facts = _effective(raw);
+    final supported = json['domain_policy'] == 'soft-temperature-support/v1'
+        ? boundedActivityFacts(_map(json['numeric_ranges']), raw)
+        : raw;
+    final bioFeatures = _biology(supported);
+    final facts = _effective(supported);
     final encoder = _map(json['encoder']);
     final x = <double>[];
     var known = 0;
@@ -138,7 +199,8 @@ class HybridActivityModel {
         (bv - nv).abs(),
         1,
         1,
-        bioFeatures.length / 10,
+        _strings(json['biology_names']).where(bioFeatures.containsKey).length /
+            10,
         math.log(1 + (json['fusion_support'] as int? ?? trainingRows)),
       ], _numbers(json['fusion_coefficients'])).clamp(0, 4);
     }
@@ -146,20 +208,14 @@ class HybridActivityModel {
   }
 
   Map<String, double> _biology(Map<String, Object?> facts) {
-    final bioFeatures = <String, double>{};
-    for (final entry in _map(json['biology_definitions']).entries) {
-      final definition = _map(entry.value);
-      final value = facts[definition['field']];
-      if (value == null) continue;
-      final kind = definition['kind'];
-      if (kind == 'range' && value is num && value.isFinite) {
-        final range = _numbers(definition['preferred_range']);
-        bioFeatures[entry.key] = value >= range[0] && value <= range[1] ? 1 : 0;
-      } else if (kind == 'category') {
-        bioFeatures[entry.key] =
-            (definition['preferred']! as List<Object?>).contains(value) ? 1 : 0;
-      }
-    }
+    final results = biologicalCorrespondence(
+      _map(json['biology_definitions']),
+      facts,
+    );
+    final bioFeatures = {
+      for (final entry in results.entries)
+        if (entry.value.value != null) entry.key: entry.value.value!,
+    };
     return bioFeatures;
   }
 
@@ -180,6 +236,12 @@ class HybridAssessment {
     required this.known,
     required this.missing,
     required this.outside,
+    this.biology = const {},
+    this.invalid = const [],
+    this.extrapolationFactor = 1,
+    this.assessedDepthM,
+    this.thermalScope = 'layer_unspecified',
+    this.thermalSource,
   });
 
   final double? index;
@@ -188,6 +250,31 @@ class HybridAssessment {
   final List<String> known;
   final List<String> missing;
   final List<String> outside;
+  final List<String> invalid;
+  final double extrapolationFactor;
+  final double? assessedDepthM;
+  final String thermalScope;
+  final String? thermalSource;
+
+  HybridAssessment withThermalLayer(
+    double? depth,
+    String scope,
+    String? source,
+  ) => HybridAssessment(
+    index: index,
+    scores: scores,
+    branchIndices: branchIndices,
+    known: known,
+    missing: missing,
+    outside: outside,
+    biology: biology,
+    invalid: invalid,
+    extrapolationFactor: extrapolationFactor,
+    assessedDepthM: depth,
+    thermalScope: scope,
+    thermalSource: source,
+  );
+  final Map<String, BiologicalFunctionResult> biology;
 }
 
 Map<String, Object?> _map(Object? value) => value! as Map<String, Object?>;
@@ -238,8 +325,10 @@ double? _index(double? score, double? neutral) {
 Map<String, Object?> currentActivityFacts(
   DateTime day, {
   double? latitude,
+  double? longitude,
   double? waterTemperatureK,
   double? meanDepthM,
+  Map<String, Object?> environment = const {},
 }) {
   final calendar = DateTime.utc(day.year, day.month, day.day);
   final n = calendar.difference(DateTime.utc(day.year)).inDays + 1;
@@ -276,6 +365,51 @@ Map<String, Object?> currentActivityFacts(
         : 2 * math.acos(cosH) * 180 / math.pi / 15 * 3600;
   }
   return {
+    'calendar_month': day.month.toDouble(),
+    if (latitude != null &&
+        longitude != null &&
+        latitude.isFinite &&
+        longitude.isFinite &&
+        latitude.abs() <= 90 &&
+        longitude.abs() <= 180)
+      'verified_solar_phase': activitySolarPhase(day, latitude, longitude),
+    for (final key in [
+      'sea_level_pressure',
+      'wind_speed',
+      'relative_humidity',
+      'precipitation',
+    ])
+      if (environment[key] case final num value
+          when value.isFinite &&
+              (key == 'sea_level_pressure' ? value > 0 : value >= 0) &&
+              (key != 'relative_humidity' || value <= 1))
+        key: value.toDouble(),
+    for (final key in [
+      'fishing_depth_m',
+      'local_measured_water_depth_m',
+      'habitat_layer_depth_m',
+      'feeding_zone_depth_m',
+      'dissolved_oxygen',
+      'oxygen_supply_kg_s',
+      'oxygen_demand_kg_s',
+      'vegetation_fraction',
+      'fish_age_years',
+    ])
+      if (environment[key] case final num value
+          when value.isFinite &&
+              value >= 0 &&
+              (key != 'vegetation_fraction' || value <= 1))
+        key: value.toDouble(),
+    for (final key in ['current_class', 'verified_solar_phase'])
+      if (environment[key] case final String value when value.isNotEmpty)
+        key: value,
+    if (environment['water_temperature_profile']
+        case final List<Object?> profile)
+      'water_temperature_profile': profile,
+    if (environment['water_temperature_layer'] case final String layer)
+      'water_temperature_layer': layer,
+    if (environment['available_food'] case final List<String> food)
+      'available_food': food,
     'time_sin': math.sin(2 * math.pi * (day.hour * 60 + day.minute) / 1440),
     'time_cos': math.cos(2 * math.pi * (day.hour * 60 + day.minute) / 1440),
     if (meanDepthM != null && meanDepthM.isFinite && meanDepthM >= 0)

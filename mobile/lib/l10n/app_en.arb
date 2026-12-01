@@ -617,5 +617,14 @@
   "waterbodyKindRiver": "River",
   "waterbodyRiverSection": "River section",
   "surfaceWaterTemperature": "Surface water temperature",
-  "surfaceTemperatureEstimateNote": "Estimated surface temperature; accuracy for this waterbody is unverified."
+  "surfaceTemperatureEstimateNote": "Estimated surface temperature; accuracy for this waterbody is unverified.",
+  "activitySurfaceLayerNote": "Surface conditions. Conditions at depth may differ.",
+  "activityDepthLayer": "Assessed layer: {depth}",
+  "@activityDepthLayer": {
+    "placeholders": {
+      "depth": {
+        "type": "String"
+      }
+    }
+  }
 }

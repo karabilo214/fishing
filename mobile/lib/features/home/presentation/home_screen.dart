@@ -75,6 +75,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               waterbodyActivityProvider((
                 id: water.id,
                 latitude: water.latitude,
+                longitude: water.longitude,
                 meanDepthM: water.meanDepthM,
               )),
             )
@@ -416,6 +417,7 @@ class _WaterbodyCard extends ConsumerWidget {
                   HomeActivityIndex(
                     waterbodyId: waterbody.id,
                     latitude: waterbody.latitude,
+                    longitude: waterbody.longitude,
                     meanDepthM: waterbody.meanDepthM,
                     color: _onPicture,
                     compact: !offered,

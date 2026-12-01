@@ -34,8 +34,13 @@ void main() {
           reason: '${row['scientific_name']} $key',
         );
       }
-      expect(actual.index, closeTo((row['index']! as num).toDouble(), 1e-8));
-      expect(model.assess(DateTime(2026, 6), {}).index, isNull);
+      expect(
+        actual.index,
+        row['index'] == null
+            ? isNull
+            : closeTo((row['index']! as num).toDouble(), 1e-8),
+      );
+      expect(model.assess(DateTime(2026, 6, 1, 12), {}).index, isNull);
     }
     for (final name in [
       'Abramis brama',
@@ -52,9 +57,9 @@ void main() {
         bundle
             .modelFor(name)!
             .assess(
-              DateTime(2026, 6),
+              DateTime(2026, 6, 1, 12),
               currentActivityFacts(
-                DateTime(2026, 6),
+                DateTime(2026, 6, 1, 12),
                 latitude: 64.2,
                 meanDepthM: 8,
               ),
@@ -73,8 +78,8 @@ void main() {
     expect(
       transferred
           .assess(
-            DateTime(2026, 6),
-            currentActivityFacts(DateTime(2026, 6), latitude: 61),
+            DateTime(2026, 6, 1, 12),
+            currentActivityFacts(DateTime(2026, 6, 1, 12), latitude: 61),
           )
           .index,
       isNotNull,

@@ -252,8 +252,10 @@ class WaterbodyCard extends ConsumerWidget {
               waterbodyId: summary.id,
               latitude: section?.latitude ?? details?.centroidLatitude,
               longitude: section?.longitude,
+              astronomyLongitude: details?.centroidLongitude,
               meanDepthM: depths.meanDepthM,
               waterTemperatureK: waterTemperatureK,
+              weather: weather,
             ),
             if (waterTemperatureK == null && estimatedTemperatureK != null)
               Text(
