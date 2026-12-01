@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Weather;
 
+use App\Modules\Weather\Application\Facts\WeatherRecommendationFacts;
 use App\Modules\Weather\Application\WeatherAlerts;
 use App\Modules\Weather\Application\WeatherInventory;
 use App\Modules\Weather\Application\WeatherSamples;
@@ -16,6 +17,7 @@ use App\Modules\Weather\Infrastructure\MetNorway\MetNorwayAlerts;
 use App\Modules\Weather\Infrastructure\MetNorway\MetNorwayLocationforecast;
 use App\Shared\Contracts\DataAdmin\DataInventory;
 use App\Shared\Contracts\Providers\ProviderCalls;
+use App\Shared\Contracts\Recommendation\DailyFactSource;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Cache\Repository as Cache;
@@ -28,6 +30,7 @@ final class WeatherServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([WeatherRecommendationFacts::class], DailyFactSource::TAG);
         $this->app->tag([WeatherInventory::class], DataInventory::TAG);
         $this->app->singleton(MetNorwayLocationforecast::class, static function (Application $app): MetNorwayLocationforecast {
             $agent = $app->make('config')->get('services.met_norway.user_agent');

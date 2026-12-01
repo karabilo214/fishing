@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Waterbody;
 
+use App\Modules\Waterbody\Application\Facts\WaterbodyRecommendationFacts;
 use App\Modules\Waterbody\Application\Sync\FavoriteWaterbodySyncEntity;
 use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
 use App\Modules\Waterbody\Application\WaterbodyInventory;
@@ -21,6 +22,7 @@ use App\Modules\Waterbody\Infrastructure\Google\GoogleRoutes;
 use App\Shared\Contracts\DataAdmin\DataInventory;
 use App\Shared\Contracts\Providers\ProviderCache;
 use App\Shared\Contracts\Providers\ProviderCalls;
+use App\Shared\Contracts\Recommendation\RecommendationWaterbodies;
 use App\Shared\Contracts\Sync\SyncEntity;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -34,6 +36,7 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(RecommendationWaterbodies::class, WaterbodyRecommendationFacts::class);
         $this->app->tag([WaterbodyInventory::class], DataInventory::TAG);
         $this->app->singleton(WaterbodyImagesImporter::class, static fn(Application $app): WaterbodyImagesImporter => new WaterbodyImagesImporter(
             $app->make('db')->connection(),

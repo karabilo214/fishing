@@ -5,9 +5,15 @@ declare(strict_types=1);
 namespace App\Modules\Recommendation;
 
 use App\Modules\Recommendation\Application\BiteIndexService;
+use App\Modules\Recommendation\Application\DailyFactCollector;
 use App\Modules\Recommendation\Infrastructure\Console\BiteIndexCommand;
+use App\Modules\Recommendation\Infrastructure\Console\DailyFactsCommand;
 use App\Modules\Recommendation\Infrastructure\Console\ResearchPreviewCommand;
+use App\Shared\Contracts\Recommendation\DailyFactSource;
+use App\Shared\Contracts\Recommendation\RecommendationWaterbodies;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
+use Illuminate\Contracts\Foundation\Application;
+use LogicException;
 
 final class RecommendationServiceProvider extends ModuleServiceProvider
 {
@@ -15,6 +21,17 @@ final class RecommendationServiceProvider extends ModuleServiceProvider
     {
         parent::register();
         $this->app->singleton(BiteIndexService::class);
+        $this->app->bind(DailyFactCollector::class, static function (Application $app): DailyFactCollector {
+            $sources = [];
+            foreach ($app->tagged(DailyFactSource::TAG) as $source) {
+                if (! $source instanceof DailyFactSource) {
+                    throw new LogicException('Invalid daily fact source.');
+                }
+                $sources[] = $source;
+            }
+
+            return new DailyFactCollector($app->make(RecommendationWaterbodies::class), $sources);
+        });
     }
 
     public function boot(): void
@@ -22,7 +39,7 @@ final class RecommendationServiceProvider extends ModuleServiceProvider
         parent::boot();
 
         if ($this->app->runningInConsole()) {
-            $this->commands([ResearchPreviewCommand::class, BiteIndexCommand::class]);
+            $this->commands([ResearchPreviewCommand::class, BiteIndexCommand::class, DailyFactsCommand::class]);
         }
     }
 }
