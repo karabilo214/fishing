@@ -1,0 +1,858 @@
+{
+  "format": "relative-activity-validation/v1",
+  "frozen_report_sha256": "d55ab620a3d4984d1e301501ddc38426d3962714fd21ed24cc21cd99ff412423",
+  "evaluation_code_sha256": "d9fe3da989433abe3013f39d8c02a7ac8cf2b4489246bab7d4507b54b8c1b6c4",
+  "audit_snapshot_sha256": {
+    "corpus": "953cfe3ba8177bcf5702af15d180757614ba7521d65f9b6c89845bd3afad14cd",
+    "audit": "a653fb22b0cac9c338e98635404adfbe5f83877d850150ec726b74495a2eba9b"
+  },
+  "scanned_units": 639777,
+  "target": "Relative fish activity index only, ADR-0013; no event likelihood or predicted catch displayed.",
+  "reference": "Outer-training species/month medians, categorical mode; fallback to species overall when a monthly factor has no known values. Same nuisance context in actual and reference.",
+  "comparison": "Within species, spatial marker, calendar month, known angler and available nuisance categories. Effort-corrected source outcomes define observed activity under the approved operational definition.",
+  "interpretation": "Rank agreement 0.5 is the neutral constant index reference; this is an evaluation statistic, not a user-facing event percentage. Rho measures conditional ordering, not index-point accuracy.",
+  "weights_retrained": false,
+  "confirmed_rules": 0,
+  "runs": [
+    {
+      "cohort": "ayu_personal_annual_diary/source_reported_elapsed_seconds",
+      "scheme": "unseen_waterbody",
+      "groups": [],
+      "missing_waterbody_reason": "fewer_than_two_verified_waterbodies",
+      "frozen_folds_evaluated": 0
+    },
+    {
+      "cohort": "ayu_personal_annual_diary/source_reported_elapsed_seconds",
+      "scheme": "future_time",
+      "groups": [
+        {
+          "group": "herbivores",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 172,
+          "rows_with_index": 172,
+          "comparable_rows": 141,
+          "matched_blocks": 24,
+          "places_with_comparable_pairs": 10,
+          "different_response_pairs": 538,
+          "equal_response_pairs_excluded": 6,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": 0.5795999490705374,
+          "rank_agreement_ci95": [
+            0.40617648862575323,
+            0.7385882596978184
+          ],
+          "macro_place_spearman_rho": 0.1746805671902638,
+          "seed_macro_place_rank_agreement": [
+            0.6820772005772004,
+            0.5497575333163568,
+            0.5605828452593158
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": null,
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 847
+          },
+          "used_factor_counts": {
+            "season_sin": 172,
+            "season_cos": 172,
+            "moon_illuminated_fraction": 172,
+            "reported_weather_label": 161,
+            "session_midpoint": 170
+          },
+          "omission_reasons": {
+            "unknown_category": 11
+          }
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 1
+    },
+    {
+      "cohort": "casting_personal_closed_interval/reported_window_hours",
+      "scheme": "unseen_waterbody",
+      "groups": [],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 0
+    },
+    {
+      "cohort": "casting_personal_closed_interval/reported_window_hours",
+      "scheme": "future_time",
+      "groups": [
+        {
+          "group": "herbivores",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 2,
+          "rows_with_index": 0,
+          "comparable_rows": 0,
+          "matched_blocks": 0,
+          "places_with_comparable_pairs": 0,
+          "different_response_pairs": 0,
+          "equal_response_pairs_excluded": 0,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": null,
+          "rank_agreement_ci95": null,
+          "macro_place_spearman_rho": null,
+          "seed_macro_place_rank_agreement": [
+            null,
+            null,
+            null
+          ],
+          "neutral_constant_index_rank_agreement": null,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": "fewer_than_two_spatial_units_with_comparable_pairs",
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {},
+          "used_factor_counts": {},
+          "omission_reasons": {
+            "component_not_estimable": 10
+          }
+        },
+        {
+          "group": "planktivores",
+          "spatial_scope": "verified_waterbody",
+          "test_rows": 1,
+          "rows_with_index": 1,
+          "comparable_rows": 0,
+          "matched_blocks": 0,
+          "places_with_comparable_pairs": 0,
+          "different_response_pairs": 0,
+          "equal_response_pairs_excluded": 0,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": null,
+          "rank_agreement_ci95": null,
+          "macro_place_spearman_rho": null,
+          "seed_macro_place_rank_agreement": [
+            null,
+            null,
+            null
+          ],
+          "neutral_constant_index_rank_agreement": null,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": "fewer_than_two_spatial_units_with_comparable_pairs",
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 6
+          },
+          "used_factor_counts": {
+            "season_sin": 1,
+            "season_cos": 1,
+            "moon_illuminated_fraction": 1,
+            "reported_weather_label": 1,
+            "day_length": 1,
+            "session_midpoint": 1
+          },
+          "omission_reasons": {}
+        },
+        {
+          "group": "planktivores",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 10,
+          "rows_with_index": 10,
+          "comparable_rows": 2,
+          "matched_blocks": 1,
+          "places_with_comparable_pairs": 1,
+          "different_response_pairs": 1,
+          "equal_response_pairs_excluded": 0,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": 1.0,
+          "rank_agreement_ci95": null,
+          "macro_place_spearman_rho": 0.9999999999999999,
+          "seed_macro_place_rank_agreement": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": "fewer_than_two_spatial_units_with_comparable_pairs",
+          "rows_clipped_to_display_limits": 2,
+          "reference_fallbacks": {
+            "outer_training_species_overall": 15,
+            "outer_training_species_month": 18
+          },
+          "used_factor_counts": {
+            "moon_illuminated_fraction": 10,
+            "session_midpoint": 10,
+            "season_sin": 3,
+            "season_cos": 3,
+            "reported_weather_label": 7
+          },
+          "omission_reasons": {
+            "incomplete_cyclic_season_domain": 14,
+            "unknown_category": 3
+          }
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 1
+    },
+    {
+      "cohort": "casting_staff_reports/source_reported_outing_window_seconds",
+      "scheme": "unseen_waterbody",
+      "groups": [],
+      "missing_waterbody_reason": "fewer_than_two_verified_waterbodies",
+      "frozen_folds_evaluated": 0
+    },
+    {
+      "cohort": "casting_staff_reports/source_reported_outing_window_seconds",
+      "scheme": "future_time",
+      "groups": [
+        {
+          "group": "herbivores",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 208,
+          "rows_with_index": 208,
+          "comparable_rows": 108,
+          "matched_blocks": 37,
+          "places_with_comparable_pairs": 24,
+          "different_response_pairs": 139,
+          "equal_response_pairs_excluded": 2,
+          "same_cluster_pairs_excluded": 1,
+          "macro_place_rank_agreement": 0.47561728395061725,
+          "rank_agreement_ci95": [
+            0.33209104938271605,
+            0.6205362654320987
+          ],
+          "macro_place_spearman_rho": -0.060685751846798947,
+          "seed_macro_place_rank_agreement": [
+            0.43317901234567896,
+            0.40077160493827163,
+            0.508641975308642
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": null,
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 834,
+            "outer_training_species_overall": 1
+          },
+          "used_factor_counts": {
+            "season_sin": 208,
+            "season_cos": 208,
+            "moon_illuminated_fraction": 208,
+            "reported_weather_label": 208,
+            "session_midpoint": 3
+          },
+          "omission_reasons": {}
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 1
+    },
+    {
+      "cohort": "escanaba2021/person_seconds",
+      "scheme": "unseen_waterbody",
+      "groups": [],
+      "missing_waterbody_reason": "fewer_than_two_verified_waterbodies",
+      "frozen_folds_evaluated": 0
+    },
+    {
+      "cohort": "escanaba2021/person_seconds",
+      "scheme": "future_time",
+      "groups": [
+        {
+          "group": "piscivores",
+          "spatial_scope": "verified_waterbody",
+          "test_rows": 1074,
+          "rows_with_index": 1074,
+          "comparable_rows": 1042,
+          "matched_blocks": 25,
+          "places_with_comparable_pairs": 1,
+          "different_response_pairs": 21019,
+          "equal_response_pairs_excluded": 16395,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": 0.4460310859116507,
+          "rank_agreement_ci95": null,
+          "macro_place_spearman_rho": -0.10068412466621357,
+          "seed_macro_place_rank_agreement": [
+            0.4447526742366192,
+            0.4593049727728992,
+            0.45676525170723636
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": "fewer_than_two_spatial_units_with_comparable_pairs",
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 3222
+          },
+          "used_factor_counts": {
+            "season_sin": 1074,
+            "season_cos": 1074,
+            "moon_illuminated_fraction": 1074
+          },
+          "omission_reasons": {}
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 1
+    },
+    {
+      "cohort": "gunma_personal_ayu/source_reported_elapsed_seconds",
+      "scheme": "unseen_waterbody",
+      "groups": [],
+      "missing_waterbody_reason": "fewer_than_two_verified_waterbodies",
+      "frozen_folds_evaluated": 0
+    },
+    {
+      "cohort": "gunma_personal_ayu/source_reported_elapsed_seconds",
+      "scheme": "future_time",
+      "groups": [
+        {
+          "group": "herbivores",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 17,
+          "rows_with_index": 17,
+          "comparable_rows": 17,
+          "matched_blocks": 4,
+          "places_with_comparable_pairs": 1,
+          "different_response_pairs": 57,
+          "equal_response_pairs_excluded": 1,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": 0.6111111111111112,
+          "rank_agreement_ci95": null,
+          "macro_place_spearman_rho": 0.19533015429061534,
+          "seed_macro_place_rank_agreement": [
+            0.3564814814814815,
+            0.5972222222222222,
+            0.37962962962962965
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": "fewer_than_two_spatial_units_with_comparable_pairs",
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 68
+          },
+          "used_factor_counts": {
+            "season_sin": 17,
+            "season_cos": 17,
+            "moon_illuminated_fraction": 17,
+            "session_midpoint": 17
+          },
+          "omission_reasons": {}
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 1
+    },
+    {
+      "cohort": "katsuki_ayu_cached/source_reported_elapsed_seconds",
+      "scheme": "unseen_waterbody",
+      "groups": [],
+      "missing_waterbody_reason": "fewer_than_two_verified_waterbodies",
+      "frozen_folds_evaluated": 0
+    },
+    {
+      "cohort": "katsuki_ayu_cached/source_reported_elapsed_seconds",
+      "scheme": "future_time",
+      "groups": [
+        {
+          "group": "herbivores",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 212,
+          "rows_with_index": 212,
+          "comparable_rows": 212,
+          "matched_blocks": 4,
+          "places_with_comparable_pairs": 1,
+          "different_response_pairs": 7431,
+          "equal_response_pairs_excluded": 136,
+          "same_cluster_pairs_excluded": 1,
+          "macro_place_rank_agreement": 0.5259723887841813,
+          "rank_agreement_ci95": null,
+          "macro_place_spearman_rho": 0.08618170073090853,
+          "seed_macro_place_rank_agreement": [
+            0.5162080003754365,
+            0.5395709119830785,
+            0.46866767123914815
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": "fewer_than_two_spatial_units_with_comparable_pairs",
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 848
+          },
+          "used_factor_counts": {
+            "season_sin": 212,
+            "season_cos": 212,
+            "moon_illuminated_fraction": 212,
+            "session_midpoint": 212
+          },
+          "omission_reasons": {}
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 1
+    },
+    {
+      "cohort": "monk2017/rod_seconds",
+      "scheme": "unseen_waterbody",
+      "groups": [],
+      "missing_waterbody_reason": "fewer_than_two_verified_waterbodies",
+      "frozen_folds_evaluated": 0
+    },
+    {
+      "cohort": "monk2017/rod_seconds",
+      "scheme": "future_time",
+      "groups": [
+        {
+          "group": "benthic_invertebrate_feeders",
+          "spatial_scope": "verified_waterbody",
+          "test_rows": 42,
+          "rows_with_index": 42,
+          "comparable_rows": 42,
+          "matched_blocks": 2,
+          "places_with_comparable_pairs": 1,
+          "different_response_pairs": 94,
+          "equal_response_pairs_excluded": 326,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": 0.39459459459459456,
+          "rank_agreement_ci95": null,
+          "macro_place_spearman_rho": -0.09932370872239007,
+          "seed_macro_place_rank_agreement": [
+            0.39459459459459456,
+            0.39459459459459456,
+            0.39459459459459456
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": "fewer_than_two_spatial_units_with_comparable_pairs",
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 42
+          },
+          "used_factor_counts": {
+            "moon_illuminated_fraction": 42
+          },
+          "omission_reasons": {
+            "incomplete_cyclic_season_domain": 76,
+            "outside_numeric_training_domain": 8
+          }
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 1
+    },
+    {
+      "cohort": "noaa_mrip/respondent_hours_at_intercept",
+      "scheme": "unseen_waterbody",
+      "groups": [],
+      "missing_waterbody_reason": "fewer_than_two_verified_waterbodies",
+      "frozen_folds_evaluated": 0
+    },
+    {
+      "cohort": "noaa_mrip/respondent_hours_at_intercept",
+      "scheme": "future_time",
+      "groups": [
+        {
+          "group": "benthic_invertebrate_feeders",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 2596,
+          "rows_with_index": 0,
+          "comparable_rows": 0,
+          "matched_blocks": 0,
+          "places_with_comparable_pairs": 0,
+          "different_response_pairs": 0,
+          "equal_response_pairs_excluded": 0,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": null,
+          "rank_agreement_ci95": null,
+          "macro_place_spearman_rho": null,
+          "seed_macro_place_rank_agreement": [
+            null,
+            null,
+            null
+          ],
+          "neutral_constant_index_rank_agreement": null,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": "fewer_than_two_spatial_units_with_comparable_pairs",
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {},
+          "used_factor_counts": {},
+          "omission_reasons": {
+            "component_not_estimable": 7788
+          }
+        },
+        {
+          "group": "herbivores",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 51,
+          "rows_with_index": 51,
+          "comparable_rows": 12,
+          "matched_blocks": 6,
+          "places_with_comparable_pairs": 2,
+          "different_response_pairs": 6,
+          "equal_response_pairs_excluded": 0,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": 0.5,
+          "rank_agreement_ci95": [
+            0.5,
+            0.5
+          ],
+          "macro_place_spearman_rho": 0.0,
+          "seed_macro_place_rank_agreement": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": null,
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 147
+          },
+          "used_factor_counts": {
+            "season_sin": 48,
+            "season_cos": 48,
+            "moon_illuminated_fraction": 51
+          },
+          "omission_reasons": {
+            "incomplete_cyclic_season_domain": 6
+          }
+        },
+        {
+          "group": "mixed_feeders",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 563,
+          "rows_with_index": 563,
+          "comparable_rows": 471,
+          "matched_blocks": 59,
+          "places_with_comparable_pairs": 5,
+          "different_response_pairs": 1395,
+          "equal_response_pairs_excluded": 1019,
+          "same_cluster_pairs_excluded": 128,
+          "macro_place_rank_agreement": 0.5093324701829378,
+          "rank_agreement_ci95": [
+            0.43407215435028446,
+            0.6127470883194258
+          ],
+          "macro_place_spearman_rho": -0.022108856363298214,
+          "seed_macro_place_rank_agreement": [
+            0.518563883963288,
+            0.4851602059946445,
+            0.5257073387074707
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": null,
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 1689
+          },
+          "used_factor_counts": {
+            "season_sin": 563,
+            "season_cos": 563,
+            "moon_illuminated_fraction": 563
+          },
+          "omission_reasons": {}
+        },
+        {
+          "group": "piscivores",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 9157,
+          "rows_with_index": 0,
+          "comparable_rows": 0,
+          "matched_blocks": 0,
+          "places_with_comparable_pairs": 0,
+          "different_response_pairs": 0,
+          "equal_response_pairs_excluded": 0,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": null,
+          "rank_agreement_ci95": null,
+          "macro_place_spearman_rho": null,
+          "seed_macro_place_rank_agreement": [
+            null,
+            null,
+            null
+          ],
+          "neutral_constant_index_rank_agreement": null,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": "fewer_than_two_spatial_units_with_comparable_pairs",
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {},
+          "used_factor_counts": {},
+          "omission_reasons": {
+            "component_not_estimable": 27471
+          }
+        },
+        {
+          "group": "planktivores",
+          "spatial_scope": "unverified_source_location_marker",
+          "test_rows": 2258,
+          "rows_with_index": 2258,
+          "comparable_rows": 2195,
+          "matched_blocks": 44,
+          "places_with_comparable_pairs": 5,
+          "different_response_pairs": 117098,
+          "equal_response_pairs_excluded": 10664,
+          "same_cluster_pairs_excluded": 1862,
+          "macro_place_rank_agreement": 0.52554714742272,
+          "rank_agreement_ci95": [
+            0.5077798028539484,
+            0.547703175280129
+          ],
+          "macro_place_spearman_rho": 0.051744516970605156,
+          "seed_macro_place_rank_agreement": [
+            0.5177784953650626,
+            0.629151319728128,
+            0.5265053320990528
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": null,
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 6771,
+            "outer_training_species_overall": 3
+          },
+          "used_factor_counts": {
+            "season_sin": 2258,
+            "season_cos": 2258,
+            "moon_illuminated_fraction": 2258
+          },
+          "omission_reasons": {}
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 1
+    },
+    {
+      "cohort": "turunen2022-perch-ice/seconds",
+      "scheme": "unseen_waterbody",
+      "groups": [
+        {
+          "group": "unassigned_diet",
+          "spatial_scope": "verified_waterbody",
+          "test_rows": 49,
+          "rows_with_index": 49,
+          "comparable_rows": 16,
+          "matched_blocks": 8,
+          "places_with_comparable_pairs": 4,
+          "different_response_pairs": 8,
+          "equal_response_pairs_excluded": 0,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": 0.625,
+          "rank_agreement_ci95": [
+            0.5,
+            0.875
+          ],
+          "macro_place_spearman_rho": 0.24999999999999997,
+          "seed_macro_place_rank_agreement": [
+            0.5,
+            0.5,
+            0.625
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": null,
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 393
+          },
+          "used_factor_counts": {
+            "season_sin": 48,
+            "season_cos": 48,
+            "moon_illuminated_fraction": 49,
+            "bottom_oxygen_saturation": 36,
+            "gillnet_reference_npue": 40,
+            "ice_thickness": 47,
+            "secchi_depth": 31,
+            "snow_thickness": 49,
+            "session_midpoint": 45
+          },
+          "omission_reasons": {
+            "outside_numeric_training_domain": 34
+          }
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 11
+    },
+    {
+      "cohort": "turunen2022-perch-ice/seconds",
+      "scheme": "future_time",
+      "groups": [
+        {
+          "group": "unassigned_diet",
+          "spatial_scope": "verified_waterbody",
+          "test_rows": 5,
+          "rows_with_index": 5,
+          "comparable_rows": 0,
+          "matched_blocks": 0,
+          "places_with_comparable_pairs": 0,
+          "different_response_pairs": 0,
+          "equal_response_pairs_excluded": 0,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": null,
+          "rank_agreement_ci95": null,
+          "macro_place_spearman_rho": null,
+          "seed_macro_place_rank_agreement": [
+            null,
+            null,
+            null
+          ],
+          "neutral_constant_index_rank_agreement": null,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": "fewer_than_two_spatial_units_with_comparable_pairs",
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 29
+          },
+          "used_factor_counts": {
+            "moon_illuminated_fraction": 5,
+            "bottom_oxygen_saturation": 3,
+            "gillnet_reference_npue": 5,
+            "ice_thickness": 5,
+            "secchi_depth": 3,
+            "snow_thickness": 5,
+            "session_midpoint": 3
+          },
+          "omission_reasons": {
+            "outside_numeric_training_domain": 12
+          }
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 1
+    },
+    {
+      "cohort": "turunen2026-pike-cpue/seconds",
+      "scheme": "unseen_waterbody",
+      "groups": [
+        {
+          "group": "piscivores",
+          "spatial_scope": "verified_waterbody",
+          "test_rows": 50,
+          "rows_with_index": 50,
+          "comparable_rows": 37,
+          "matched_blocks": 14,
+          "places_with_comparable_pairs": 7,
+          "different_response_pairs": 37,
+          "equal_response_pairs_excluded": 1,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": 0.2685714285714286,
+          "rank_agreement_ci95": [
+            0.10317460317460317,
+            0.42603174603174604
+          ],
+          "macro_place_spearman_rho": -0.6448886772090296,
+          "seed_macro_place_rank_agreement": [
+            0.27111111111111114,
+            0.2685714285714286,
+            0.36380952380952386
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": null,
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 203,
+            "outer_training_species_overall": 12
+          },
+          "used_factor_counts": {
+            "season_sin": 44,
+            "season_cos": 44,
+            "moon_illuminated_fraction": 38,
+            "pike_density": 43,
+            "water_temperature": 46
+          },
+          "omission_reasons": {
+            "outside_numeric_training_domain": 35,
+            "no_training_reference": 8
+          }
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 8
+    },
+    {
+      "cohort": "turunen2026-pike-cpue/seconds",
+      "scheme": "future_time",
+      "groups": [
+        {
+          "group": "piscivores",
+          "spatial_scope": "verified_waterbody",
+          "test_rows": 6,
+          "rows_with_index": 6,
+          "comparable_rows": 6,
+          "matched_blocks": 2,
+          "places_with_comparable_pairs": 2,
+          "different_response_pairs": 6,
+          "equal_response_pairs_excluded": 0,
+          "same_cluster_pairs_excluded": 0,
+          "macro_place_rank_agreement": 0.8333333333333334,
+          "rank_agreement_ci95": [
+            0.8333333333333334,
+            0.8333333333333334
+          ],
+          "macro_place_spearman_rho": 0.8660254037844387,
+          "seed_macro_place_rank_agreement": [
+            0.5,
+            0.8333333333333334,
+            0.8333333333333334
+          ],
+          "neutral_constant_index_rank_agreement": 0.5,
+          "interval_unit": "whole spatial markers; only verified_waterbody scope establishes actual distinct waterbodies",
+          "interval_unavailable_reason": null,
+          "rows_clipped_to_display_limits": 0,
+          "reference_fallbacks": {
+            "outer_training_species_month": 28
+          },
+          "used_factor_counts": {
+            "season_sin": 6,
+            "season_cos": 6,
+            "moon_illuminated_fraction": 4,
+            "pike_density": 6,
+            "water_temperature": 6
+          },
+          "omission_reasons": {
+            "outside_numeric_training_domain": 2
+          }
+        }
+      ],
+      "missing_waterbody_reason": null,
+      "frozen_folds_evaluated": 1
+    }
+  ],
+  "limitations": [
+    "Observed activity follows the approved source-outcome definition; ordinal class boundaries are evaluated separately.",
+    "Frozen count-trained weights are reevaluated for relative ordering, not trained with a new ranking objective.",
+    "Retrospective diagnostic; these held-out records have been inspected previously. No hyperparameters tuned here.",
+    "Unknown geography, method, fisher skill and source selection prevent causal or universal activity claims.",
+    "A monotone display transform does not create predictive information; missing or out-of-domain factors remain neutral, no active factor means no index.",
+    "Intervals resample whole spatial markers, not individual response pairs; one-place results are descriptive only.",
+    "Independent study replication and component validation remain required before release."
+  ],
+  "group_coverage": {
+    "piscivores": {
+      "new_waterbody_test_rows": 50,
+      "new_waterbodies_with_comparable_pairs": 7,
+      "validated_for_release": false
+    },
+    "benthic_invertebrate_feeders": {
+      "new_waterbody_test_rows": 0,
+      "new_waterbodies_with_comparable_pairs": 0,
+      "validated_for_release": false
+    },
+    "planktivores": {
+      "new_waterbody_test_rows": 0,
+      "new_waterbodies_with_comparable_pairs": 0,
+      "validated_for_release": false
+    },
+    "herbivores": {
+      "new_waterbody_test_rows": 0,
+      "new_waterbodies_with_comparable_pairs": 0,
+      "validated_for_release": false
+    },
+    "mixed_feeders": {
+      "new_waterbody_test_rows": 0,
+      "new_waterbodies_with_comparable_pairs": 0,
+      "validated_for_release": false
+    }
+  }
+}

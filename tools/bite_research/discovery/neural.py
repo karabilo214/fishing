@@ -158,12 +158,14 @@ class _Network:
         mu = np.exp(eta)
         return float(np.mean(mu - y * eta))
 
-    def gradients(self, y, eta, cache, decay, embedding_decay):
+    def gradients(self, y, eta, cache, decay, embedding_decay, output_gradient=None):
         X, h1, h2, E = cache[:4]
         component_mask = cache[4] if len(cache) == 5 else None
         p = self.p
         n = len(y)
-        d_eta = (np.exp(eta) - y) / n
+        d_eta = (
+            (np.exp(eta) - y) / n if output_gradient is None else np.asarray(output_gradient) / n
+        )
         g = {"bias": np.array([d_eta.sum()])}
         if X.shape[1]:
             d_f = np.repeat(d_eta[:, None], X.shape[1], axis=1)
