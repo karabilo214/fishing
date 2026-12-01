@@ -349,5 +349,7 @@
       }
     }
   },
-  "experienceExperimental": "Fishing Experience Engine · experimentell"
+  "experienceExperimental": "Fishing Experience Engine · experimentell",
+  "activityRiverSpecies": "Arten im Fluss",
+  "activityRiverCandidate": "Im Fluss nachgewiesen"
 }

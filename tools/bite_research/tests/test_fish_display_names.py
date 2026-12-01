@@ -24,3 +24,17 @@ class DisplayNameTests(unittest.TestCase):
         a = candidate({"Language": "Russian", "ComName": "Угорь", "Rank": 1})
         b = candidate({"Language": "Russian", "ComName": "Угорь речной", "Rank": 3})
         self.assertLess(a[2], b[2])
+
+    def test_released_podkamenshchik_uses_general_name_with_source_identity(self):
+        import json
+        from pathlib import Path
+
+        data = json.loads(Path("mobile/assets/models/fish_names.json").read_text())
+        self.assertEqual(data["names"]["Cottus gobio"]["ru"], "Обыкновенный подкаменщик")
+        self.assertEqual(data["provenance"]["Cottus gobio"]["ru"]["common_name_id"], 140771)
+
+    def test_known_transliterated_source_label_gets_reviewed_cyrillic_rendering(self):
+        value = candidate(
+            {"Language": "Russian", "ComName": "Obyknovennaya bystryanka", "autoctr": 53303}
+        )
+        self.assertEqual(value[:2], ("ru", "Обыкновенная быстрянка"))

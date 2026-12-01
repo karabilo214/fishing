@@ -80,6 +80,9 @@ class HomeActivityIndex extends ConsumerWidget {
     );
     final l10n = AppLocalizations.of(context);
     final value = activity?.index;
+    final contextLabel = activity?.geographyScope == 'river_context'
+        ? l10n.activityRiverCandidate
+        : l10n.activityBasinCandidate;
     final name = activity == null || bundle == null
         ? ''
         : _displaySpecies(l10n, bundle, activity.species);
@@ -93,9 +96,7 @@ class HomeActivityIndex extends ConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Text(
-                activity!.regional
-                    ? '$name\n${l10n.activityBasinCandidate}'
-                    : name,
+                activity!.regional ? '$name\n$contextLabel' : name,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelSmall
@@ -208,6 +209,15 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                   .value ??
               const <ActivityCheck>[];
     final local = ref.watch(waterbodyFishProvider(widget.waterbodyId));
+    final riverContext = local.value?.geographyScope == 'river_context';
+    final contextLabel = riverContext
+        ? l10n.activityRiverCandidate
+        : l10n.activityBasinCandidate;
+    final contextHeading = riverContext
+        ? l10n.activityRiverSpecies
+        : l10n.activityBasinSpecies;
+    final contextName =
+        (riverContext ? local.value?.riverName : local.value?.basinName) ?? '';
     final species = <String>{
       for (final fish in local.value?.species ?? <LocalFish>[])
         fish.scientificName,
@@ -251,7 +261,11 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             presenceContext: {
               'presence_scope': species.contains(model.species)
                   ? 'waterbody_or_personal_evidence'
+                  : local.value?.geographyScope == 'river_context'
+                  ? 'river_context'
                   : 'basin_context',
+              'geography_id': local.value?.geographyId,
+              'geography_scope': local.value?.geographyScope,
               'basin_name': local.value?.basinName,
               'basin_policy': basinEligibilityPolicy,
               if (widget.latitude != null && widget.longitude != null)
@@ -276,7 +290,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
       final assessment = model.assess(now, facts);
       final label = _displaySpecies(l10n, bundle, model.species);
       final subtitle = [
-        if (regional) l10n.activityBasinCandidate,
+        if (regional) contextLabel,
         if ((nameCounts[label.toLowerCase()] ?? 0) > 1) model.species,
         if (assessment.index == null && assessment.invalid.isNotEmpty)
           l10n.activityNoData,
@@ -376,8 +390,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
             title: Text(
-              '${l10n.activityBasinSpecies} · '
-              '${local.value?.basinName ?? ''} (${basinModels.length})',
+              '$contextHeading · $contextName (${basinModels.length})',
             ),
             children: [
               for (final model in basinModels)

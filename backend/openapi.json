@@ -4017,6 +4017,13 @@
                     },
                     "basin_excluded_count": {
                         "type": "integer"
+                    },
+                    "geography": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "additionalProperties": {}
                     }
                 },
                 "required": [
@@ -4030,7 +4037,8 @@
                     "basin_species",
                     "basin_reason",
                     "basin_policy",
-                    "basin_excluded_count"
+                    "basin_excluded_count",
+                    "geography"
                 ],
                 "title": "WaterbodyFishResource"
             },

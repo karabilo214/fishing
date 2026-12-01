@@ -10,6 +10,10 @@ import re
 import sqlite3
 from pathlib import Path
 
+# Reviewed source row IDs: general names take precedence over regional synonyms.
+DISPLAY_PREFERENCES = {("Cottus gobio", "ru"): 140771}
+SCRIPT_CORRECTIONS = {53303: "Обыкновенная быстрянка"}
+
 LANGUAGES = {"Russian": "ru", "Ukrainian": "uk", "English": "en", "German": "de"}
 SOURCE_URL = "https://data.source.coop/cboettig/fishbase/fb/v26.06/parquet/comnames.parquet"
 
@@ -22,7 +26,10 @@ def candidate(row):
         return None
     if row.get("Sex") not in {None, "", "females and males"}:
         return None
-    name = html.unescape(row.get("UnicodeText") or row.get("ComName") or "").strip()
+    name = (
+        SCRIPT_CORRECTIONS.get(row.get("autoctr"))
+        or html.unescape(row.get("UnicodeText") or row.get("ComName") or "").strip()
+    )
     if not name:
         return None
     if language in {"ru", "uk"} and (
@@ -79,8 +86,16 @@ def export(table: Path, catalog: Path, output: Path, expected_sha256: str):
             language, name, priority = value
             for scientific in by_id.get(row["SpecCode"], []):
                 key = scientific, language
-                if key not in chosen or priority < chosen[key][0]:
-                    chosen[key] = priority, name, row
+                preference = DISPLAY_PREFERENCES.get(key)
+                selection_priority = (
+                    preference is not None and row["autoctr"] != preference,
+                    *priority,
+                )
+                if key not in chosen or selection_priority < chosen[key][0]:
+                    chosen[key] = selection_priority, name, row
+    for key, identity in DISPLAY_PREFERENCES.items():
+        if key not in chosen or chosen[key][2]["autoctr"] != identity:
+            raise ValueError(f"Reviewed common-name row unavailable: {key}")
     names = {}
     provenance = {}
     for (scientific, language), (_, name, row) in sorted(chosen.items()):
@@ -89,6 +104,11 @@ def export(table: Path, catalog: Path, output: Path, expected_sha256: str):
             "species_id": row["SpecCode"],
             "common_name_id": row["autoctr"],
             "reference": row["ComNamesRefNo"],
+            **(
+                {"display_transcription": "reviewed_cyrillic_rendering"}
+                if row["autoctr"] in SCRIPT_CORRECTIONS
+                else {}
+            ),
         }
     result = {
         "format": "fish-display-names/v1",
@@ -99,6 +119,13 @@ def export(table: Path, catalog: Path, output: Path, expected_sha256: str):
             "sha256": digest,
             "usage_authorization": "owner-confirmed:2026-11-29",
             "scope": "vernacular_names_only_no_model_coefficients",
+        },
+        "display_preferences": {
+            f"{name}/{language}": {
+                "common_name_id": identity,
+                "reason": "general_name_over_regional_synonym",
+            }
+            for (name, language), identity in DISPLAY_PREFERENCES.items()
         },
         "names": names,
         "provenance": provenance,

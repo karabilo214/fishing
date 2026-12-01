@@ -627,5 +627,7 @@
       }
     }
   },
-  "experienceExperimental": "Fishing Experience Engine · experimental"
+  "experienceExperimental": "Fishing Experience Engine · experimental",
+  "activityRiverSpecies": "River species",
+  "activityRiverCandidate": "Reported in the river"
 }

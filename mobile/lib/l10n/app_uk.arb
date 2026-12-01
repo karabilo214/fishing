@@ -349,5 +349,7 @@
       }
     }
   },
-  "experienceExperimental": "Fishing Experience Engine · експеримент"
+  "experienceExperimental": "Fishing Experience Engine · експеримент",
+  "activityRiverSpecies": "Види річки",
+  "activityRiverCandidate": "Відомий у річці"
 }

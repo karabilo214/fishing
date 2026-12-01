@@ -20,10 +20,12 @@ class WaterbodyActivity {
     required this.species,
     required this.index,
     required this.regional,
+    this.geographyScope,
   });
   final String species;
   final double? index;
   final bool regional;
+  final String? geographyScope;
 }
 
 /// One model assessment supplies both ranking and the displayed card value.
@@ -83,6 +85,7 @@ waterbodyActivityProvider = Provider.autoDispose
             species: species.scientificName,
             index: index,
             regional: regional,
+            geographyScope: fish.geographyScope,
           );
         }
       }

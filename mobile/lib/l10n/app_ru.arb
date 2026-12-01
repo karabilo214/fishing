@@ -349,5 +349,7 @@
       }
     }
   },
-  "experienceExperimental": "Fishing Experience Engine · эксперимент"
+  "experienceExperimental": "Fishing Experience Engine · эксперимент",
+  "activityRiverSpecies": "Виды реки",
+  "activityRiverCandidate": "Известен в реке"
 }

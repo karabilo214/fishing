@@ -25,7 +25,8 @@ final class FishHabitatProfiles
         }
         $migrations = $profile['migration'] ?? [];
         foreach (is_array($migrations) ? $migrations : [] as $migration) {
-            if (is_string($migration) && in_array($migration, ['anadromous', 'catadromous', 'amphidromous', 'oceanodromous'], true)) {
+            // Non-marine freshwater populations are not banned by a migration label.
+            if (($profile['marine'] ?? null) !== false && is_string($migration) && in_array($migration, ['anadromous', 'catadromous', 'amphidromous', 'oceanodromous'], true)) {
                 return 'local_population_confirmation_required';
             }
         }

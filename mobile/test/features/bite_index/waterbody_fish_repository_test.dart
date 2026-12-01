@@ -84,7 +84,9 @@ void main() {
           'species': [
             {'scientific_name': 'Rutilus rutilus', 'evidence': <Object?>[]},
           ],
-          if (current) 'basin_policy': basinEligibilityPolicy,
+          'basin_policy': current
+              ? basinEligibilityPolicy
+              : 'inland-habitat/v1',
           'basin_species': [
             {
               'scientific_name': current ? 'Cyprinus carpio' : 'Mugil cephalus',

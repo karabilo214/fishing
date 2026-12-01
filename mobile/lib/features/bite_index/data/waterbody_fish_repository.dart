@@ -7,7 +7,7 @@ import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
-const basinEligibilityPolicy = 'inland-habitat/v1';
+const basinEligibilityPolicy = 'inland-geography/v1';
 
 class LocalFish {
   const new(
@@ -30,6 +30,9 @@ class WaterbodyFishFacts {
     this.truncated = false,
     this.basinSpecies = const [],
     this.basinName,
+    this.geographyScope,
+    this.geographyId,
+    this.riverName,
   });
   final List<LocalFish> species;
   final String status;
@@ -37,6 +40,9 @@ class WaterbodyFishFacts {
   final bool truncated;
   final List<LocalFish> basinSpecies;
   final String? basinName;
+  final String? geographyScope;
+  final String? geographyId;
+  final String? riverName;
 }
 
 class WaterbodyFishRepository {
@@ -57,6 +63,13 @@ class WaterbodyFishRepository {
           truncated: json['truncated'] as bool? ?? false,
           basinName:
               (json['basin'] as Map<String, Object?>?)?['name'] as String?,
+          geographyId:
+              (json['geography'] as Map<String, Object?>?)?['id'] as String?,
+          geographyScope:
+              (json['geography'] as Map<String, Object?>?)?['scope'] as String?,
+          riverName:
+              (json['geography'] as Map<String, Object?>?)?['river_name']
+                  as String?,
           basinSpecies: [
             if (json['basin_policy'] == basinEligibilityPolicy)
               for (final raw in json['basin_species'] as List<Object?>? ?? [])
@@ -103,6 +116,7 @@ class WaterbodyFishRepository {
               [
                 'not_imported',
                 'habitat_profiles_disabled',
+                'geography_lists_disabled',
               ].contains(cached['basin_reason']));
       if (!force &&
           !needsBasin &&
