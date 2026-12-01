@@ -6,9 +6,11 @@ namespace App\Modules\Provider;
 
 use App\Modules\Provider\Application\CachedProviderData;
 use App\Modules\Provider\Application\CircuitBreaker;
+use App\Modules\Provider\Application\ProviderAdministrationService;
 use App\Modules\Provider\Application\ProviderGateway;
 use App\Modules\Provider\Application\ProviderJournal;
 use App\Modules\Provider\Application\ProviderRegistry;
+use App\Shared\Contracts\DataAdmin\ProviderAdministration;
 use App\Shared\Contracts\Providers\ProviderCache;
 use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
@@ -35,6 +37,7 @@ final class ProviderServiceProvider extends ModuleServiceProvider
                 self::int($config->get('providers.circuit.cooldown_seconds'), 60),
             );
         });
+        $this->app->singleton(ProviderAdministration::class, ProviderAdministrationService::class);
         $this->app->singleton(ProviderCalls::class, static fn(Application $app): ProviderGateway => new ProviderGateway(
             $app->make(ProviderRegistry::class),
             $app->make(CircuitBreaker::class),

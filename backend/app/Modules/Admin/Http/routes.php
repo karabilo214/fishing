@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Modules\Admin\Http\Controllers\AdminUserController;
 use App\Modules\Admin\Http\Controllers\AuditLogController;
 use App\Modules\Admin\Http\Controllers\AuthController;
+use App\Modules\Admin\Http\Controllers\DataController;
+use App\Modules\Admin\Http\Controllers\ProviderController;
 use App\Modules\Admin\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +34,12 @@ Route::middleware('admin.auth')->group(function (): void {
     });
 
     Route::get('audit-logs', [AuditLogController::class, 'index'])->middleware('admin.can:audit.view');
+
+    Route::middleware('admin.can:data.view')->group(function (): void {
+        Route::get('providers', [ProviderController::class, 'index']);
+        Route::get('data', [DataController::class, 'index']);
+    });
+    Route::patch('providers/{provider}', [ProviderController::class, 'update'])->middleware('admin.can:providers.manage');
 
     Route::middleware('admin.can:admins.manage')->group(function (): void {
         Route::get('admins', [AdminUserController::class, 'index']);

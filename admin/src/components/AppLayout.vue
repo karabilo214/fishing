@@ -17,6 +17,8 @@ const items = computed(() =>
       { to: '/', label: t('nav.dashboard') },
       { to: '/users', label: t('nav.users'), permission: 'users.view' },
       { to: '/admins', label: t('nav.admins'), permission: 'admins.manage' },
+      { to: '/providers', label: t('nav.providers'), permission: 'data.view' },
+      { to: '/data', label: t('nav.data'), permission: 'data.view' },
       { to: '/audit', label: t('nav.audit'), permission: 'audit.view' },
       { to: '/account', label: t('nav.account') },
     ] as { to: string; label: string; permission?: AdminPermission }[]

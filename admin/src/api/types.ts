@@ -2,7 +2,13 @@ export type AdminRole =
   'super_admin' | 'support' | 'moderator' | 'data_manager' | 'finance' | 'technical_administrator'
 
 export type AdminPermission =
-  'users.view' | 'users.block' | 'features.manage' | 'audit.view' | 'admins.manage'
+  | 'users.view'
+  | 'users.block'
+  | 'features.manage'
+  | 'audit.view'
+  | 'admins.manage'
+  | 'data.view'
+  | 'providers.manage'
 
 export const ADMIN_ROLES: AdminRole[] = [
   'super_admin',
@@ -56,3 +62,42 @@ export interface CursorPage<T> {
 }
 
 export type LoginStep = 'two_factor' | 'two_factor_setup'
+
+export interface ProviderUse {
+  requests: number
+  failures: number
+  skipped: number
+}
+
+/** An external data provider from the registry (roadmap 2.5.1). */
+export interface DataProvider {
+  id: string
+  kind: string
+  name: string
+  licence: string
+  attribution: string
+  commercial_use: boolean
+  terms_url: string | null
+  cost_model: 'free' | 'free_tier' | 'paid'
+  cost_note: string | null
+  enabled: boolean
+  priority: number
+  daily_quota: number | null
+  endpoint: string | null
+  coverage: {
+    country_code: string | null
+    regional: boolean
+    quality: string | null
+    data_date: string | null
+  }[]
+  today: ProviderUse
+  week: ProviderUse
+  circuit_open: boolean
+}
+
+/** One section of imported open data (roadmap 2.5.2). */
+export interface DataSection {
+  section: string
+  figures: Record<string, number | string | null>
+  datasets: Record<string, number | string | boolean | null>[]
+}

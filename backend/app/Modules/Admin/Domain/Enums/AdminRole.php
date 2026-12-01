@@ -27,9 +27,11 @@ enum AdminRole: string
             self::SuperAdmin => AdminPermission::cases(),
             self::Support => [AdminPermission::UsersView, AdminPermission::UsersBlock],
             self::Moderator => [AdminPermission::UsersView, AdminPermission::UsersBlock],
-            self::DataManager => [],
+            self::DataManager => [AdminPermission::DataView, AdminPermission::ProvidersManage],
             self::Finance => [AdminPermission::UsersView],
-            self::TechnicalAdministrator => [AdminPermission::FeaturesManage, AdminPermission::AuditView],
+            self::TechnicalAdministrator => [
+                AdminPermission::FeaturesManage, AdminPermission::AuditView, AdminPermission::DataView, AdminPermission::ProvidersManage,
+            ],
         };
     }
 }

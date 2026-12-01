@@ -41,4 +41,16 @@ describe('redirectFor', () => {
     )
     expect(redirectFor(route('users', '/users', { permission: 'users.view' }), support)).toBeNull()
   })
+
+  it('opens the data screens only with the data permission', () => {
+    const dataManager: Admin = {
+      ...support,
+      roles: ['data_manager'],
+      permissions: ['data.view', 'providers.manage'],
+    }
+    const providers = route('providers', '/providers', { permission: 'data.view' })
+    expect(redirectFor(providers, dataManager)).toBeNull()
+    expect(redirectFor(route('data', '/data', { permission: 'data.view' }), dataManager)).toBeNull()
+    expect(redirectFor(providers, support)).toBe('/')
+  })
 })

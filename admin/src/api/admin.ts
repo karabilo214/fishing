@@ -1,5 +1,14 @@
 import { http } from './http'
-import type { Admin, AdminRole, AppUser, AuditEntry, CursorPage, LoginStep } from './types'
+import type {
+  Admin,
+  AdminRole,
+  AppUser,
+  AuditEntry,
+  CursorPage,
+  DataProvider,
+  DataSection,
+  LoginStep,
+} from './types'
 
 /** Admin panel API (/admin-api/v1), see docs/ADMIN_PANEL.md. */
 export const adminApi = {
@@ -87,5 +96,21 @@ export const adminApi = {
       params: { ...filters, cursor: cursor ?? undefined },
     })
     return data
+  },
+
+  async providers(): Promise<DataProvider[]> {
+    const { data } = await http.get<{ data: DataProvider[] }>('/providers')
+    return data.data
+  },
+  async setProviderEnabled(id: string, enabled: boolean, reason: string): Promise<DataProvider> {
+    const { data } = await http.patch<{ data: DataProvider }>(`/providers/${id}`, {
+      enabled,
+      reason,
+    })
+    return data.data
+  },
+  async data(): Promise<DataSection[]> {
+    const { data } = await http.get<{ data: DataSection[] }>('/data')
+    return data.data
   },
 }

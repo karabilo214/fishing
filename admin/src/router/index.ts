@@ -71,6 +71,18 @@ const router = createRouter({
           component: () => import('@/views/AuditLogView.vue'),
           meta: { permission: 'audit.view' },
         },
+        {
+          path: 'providers',
+          name: 'providers',
+          component: () => import('@/views/ProvidersView.vue'),
+          meta: { permission: 'data.view' },
+        },
+        {
+          path: 'data',
+          name: 'data',
+          component: () => import('@/views/DataView.vue'),
+          meta: { permission: 'data.view' },
+        },
         { path: 'account', name: 'account', component: () => import('@/views/AccountView.vue') },
       ],
     },
