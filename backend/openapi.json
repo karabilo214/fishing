@@ -798,6 +798,51 @@
                 }
             }
         },
+        "/quota": {
+            "get": {
+                "operationId": "quota.index",
+                "summary": "Current quota periods belonging to the authenticated account. No defaults or tariff inference",
+                "tags": [
+                    "Quota"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `QuotaBalanceResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/QuotaBalanceResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/auth/token/refresh": {
             "post": {
                 "operationId": "auth.refreshToken",
@@ -3008,6 +3053,46 @@
                     "units"
                 ],
                 "title": "ProfileResource"
+            },
+            "QuotaBalanceResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "resource": {
+                        "type": "string"
+                    },
+                    "limit_units": {
+                        "type": "integer"
+                    },
+                    "reserved_units": {
+                        "type": "integer"
+                    },
+                    "consumed_units": {
+                        "type": "integer"
+                    },
+                    "available_units": {
+                        "type": "integer"
+                    },
+                    "starts_at": {
+                        "type": "string"
+                    },
+                    "ends_at": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "resource",
+                    "limit_units",
+                    "reserved_units",
+                    "consumed_units",
+                    "available_units",
+                    "starts_at",
+                    "ends_at"
+                ],
+                "title": "QuotaBalanceResource"
             },
             "RefreshTokenRequest": {
                 "type": "object",

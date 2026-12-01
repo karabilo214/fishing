@@ -18,13 +18,15 @@ use Illuminate\Database\Eloquent\Model;
  * @property array<string, mixed> $payload
  * @property ?array<string, mixed> $result
  * @property ?array{code: string, title: string} $error
+ * @property ?string $quota_request_key
+ * @property ?string $quota_request_hash
  * @property int $attempts
  * @property ?CarbonImmutable $started_at
  * @property ?CarbonImmutable $finished_at
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable $updated_at
  */
-#[Fillable(['user_id', 'type', 'status', 'payload'])]
+#[Fillable(['user_id', 'type', 'status', 'payload', 'quota_request_key', 'quota_request_hash'])]
 final class Operation extends Model
 {
     use HasUuids;

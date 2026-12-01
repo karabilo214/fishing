@@ -4,11 +4,18 @@ declare(strict_types=1);
 
 namespace App\Shared\Infrastructure\Operations;
 
+use App\Shared\Contracts\Operations\OperationContext;
 use App\Shared\Contracts\Operations\OperationHandler;
 use App\Shared\Contracts\Operations\Operations;
 use App\Shared\Contracts\Operations\OperationStatus;
+use App\Shared\Contracts\Operations\QuotaOperationHandler;
+use App\Shared\Contracts\Quota\Quotas;
+use App\Shared\Exceptions\ApiException;
+use App\Shared\Exceptions\ErrorCode;
 use Illuminate\Contracts\Bus\Dispatcher;
 use Illuminate\Contracts\Container\Container;
+use Illuminate\Database\ConnectionInterface;
+use InvalidArgumentException;
 use LogicException;
 
 final class OperationService implements Operations
@@ -19,22 +26,67 @@ final class OperationService implements Operations
     public function __construct(
         private readonly Container $container,
         private readonly Dispatcher $bus,
+        private readonly ConnectionInterface $db,
+        private readonly Quotas $quotas,
     ) {}
 
-    public function start(string $userId, string $type, array $payload = []): Operation
+    public function start(string $userId, string $type, array $payload = [], ?string $idempotencyKey = null): Operation
     {
         $handler = $this->handler($type);
 
-        $operation = Operation::query()->create([
-            'user_id' => $userId,
-            'type' => $type,
-            'status' => OperationStatus::Pending,
-            'payload' => $payload,
-        ]);
+        if ($handler instanceof QuotaOperationHandler && $idempotencyKey === null) {
+            throw ApiException::of(ErrorCode::IdempotencyKeyRequired);
+        }
+        if ($idempotencyKey !== null && preg_match('/^[A-Za-z0-9._:-]{8,255}$/D', $idempotencyKey) !== 1) {
+            throw ApiException::of(ErrorCode::IdempotencyKeyInvalid);
+        }
+        $storedKey = $idempotencyKey === null ? null : hash('sha256', $idempotencyKey);
+        $fingerprint = $storedKey === null ? null : hash('sha256', json_encode(self::canonical($payload), JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION));
 
-        $this->bus->dispatch((new RunOperation($operation->id))->onQueue($handler->queue())->afterCommit());
+        return $this->db->transaction(function () use ($userId, $type, $payload, $handler, $storedKey, $fingerprint): Operation {
+            if ($storedKey !== null) {
+                $this->db->select('SELECT pg_advisory_xact_lock(hashtextextended(?, 2))', ['operation-start:' . strtolower($userId) . ':' . $type . ':' . $storedKey]);
+                $existing = Operation::query()->where('user_id', $userId)->where('type', $type)->where('quota_request_key', $storedKey)->lockForUpdate()->first();
+                if ($existing !== null) {
+                    if ($existing->quota_request_hash !== $fingerprint) {
+                        throw ApiException::of(ErrorCode::IdempotencyKeyReused);
+                    }
+                    if (! $existing->status->isFinished()) {
+                        // Repair a lost enqueue/ack with the same operation, never a second reservation.
+                        $this->bus->dispatch((new RunOperation($existing->id))->onQueue($handler->queue())->afterCommit());
+                    }
+                    return $existing;
+                }
+            }
+            $attributes = ['user_id' => $userId, 'type' => $type, 'status' => OperationStatus::Pending, 'payload' => $payload];
+            if ($storedKey !== null) {
+                $attributes['quota_request_key'] = $storedKey;
+                $attributes['quota_request_hash'] = $fingerprint;
+            }
+            $operation = Operation::query()->create($attributes);
+            if ($handler instanceof QuotaOperationHandler) {
+                $this->quotas->reserve($userId, $operation->id, $handler->quotaCharge(new OperationContext($operation->id, $userId, $payload)));
+            }
+            $this->bus->dispatch((new RunOperation($operation->id))->onQueue($handler->queue())->afterCommit());
+            return $operation;
+        }, 3);
+    }
 
-        return $operation;
+    private static function canonical(mixed $value): mixed
+    {
+        if (is_array($value)) {
+            foreach ($value as $key => $item) {
+                $value[$key] = self::canonical($item);
+            }
+            if (! array_is_list($value)) {
+                ksort($value);
+            }
+            return $value;
+        }
+        if ($value !== null && ! is_scalar($value)) {
+            throw new InvalidArgumentException('Operation payload must contain JSON scalars and arrays only.');
+        }
+        return $value;
     }
 
     public function handler(string $type): OperationHandler

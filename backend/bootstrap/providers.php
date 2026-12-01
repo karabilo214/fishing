@@ -6,6 +6,7 @@ use App\Modules\Admin\AdminServiceProvider;
 use App\Modules\Auth\AuthServiceProvider;
 use App\Modules\Hydrology\HydrologyServiceProvider;
 use App\Modules\Provider\ProviderServiceProvider;
+use App\Modules\Quota\QuotaServiceProvider;
 use App\Modules\Recommendation\RecommendationServiceProvider;
 use App\Modules\User\UserServiceProvider;
 use App\Modules\Waterbody\WaterbodyServiceProvider;
@@ -22,6 +23,7 @@ return [
     UserServiceProvider::class,
     AdminServiceProvider::class,
     ProviderServiceProvider::class,
+    QuotaServiceProvider::class,
     RecommendationServiceProvider::class,
     WeatherServiceProvider::class,
     HydrologyServiceProvider::class,
