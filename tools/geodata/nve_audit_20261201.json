@@ -1,0 +1,1444 @@
+{
+  "format": "fishtactix.nve-depth-audit/v1",
+  "source_snapshot": {
+    "format": "fishtactix.nve-bathymetry-snapshot/v1",
+    "retrieved_at": "2026-12-01T08:51:10.385810+00:00",
+    "source": "https://kart.nve.no/enterprise/rest/services/Innsjodatabase2/MapServer",
+    "attribution": "Norges vassdrags- og energidirektorat (NVE)",
+    "licence": "NLOD 1.0",
+    "product_imported": false,
+    "layers": [
+      {
+        "layer": 1,
+        "name": "depth_points",
+        "file": "depth_points.ndjson",
+        "features": 28512,
+        "lake_refs": 425,
+        "missing_depth": 0,
+        "sha256": "e7c050f177d71825d352be2fbe7dffcfb05dc84fd1e227d8f8602bfb1d9ee4d2",
+        "bytes": 7870039,
+        "crs": "EPSG:4326",
+        "vertical_reference": "unconfirmed; preserve published dybde_m"
+      },
+      {
+        "layer": 2,
+        "name": "depth_contours",
+        "file": "depth_contours.ndjson",
+        "features": 27886,
+        "lake_refs": 526,
+        "missing_depth": 0,
+        "sha256": "04286b9fa47127902e3b7826d71884cbb2bebc5d73e288836fc755b285779c27",
+        "bytes": 353756162,
+        "crs": "EPSG:4326",
+        "vertical_reference": "unconfirmed; preserve published dybde_m"
+      },
+      {
+        "layer": 3,
+        "name": "survey_boundaries",
+        "file": "survey_boundaries.ndjson",
+        "features": 530,
+        "lake_refs": 528,
+        "missing_depth": null,
+        "sha256": "323fda523972198d1b04ad19e4b9ce32cb65731e5751915c62f13e11fb42c45e",
+        "bytes": 40512567,
+        "crs": "EPSG:4326",
+        "vertical_reference": "unconfirmed; preserve published dybde_m"
+      },
+      {
+        "layer": 4,
+        "name": "survey_catalogue",
+        "file": "survey_catalogue.ndjson",
+        "features": 686,
+        "lake_refs": 686,
+        "missing_depth": null,
+        "sha256": "3b8335e299ec3dfb74a362012e2d56d5d14d41ba20d0ecedb87291f9cf594110",
+        "bytes": 44694374,
+        "crs": "EPSG:4326",
+        "vertical_reference": "unconfirmed; preserve published dybde_m"
+      }
+    ],
+    "licence_source": "https://kartkatalog.geonorge.no/api/getdata/823b8639-9a49-41bf-8571-3608435eb149"
+  },
+  "product_imported": false,
+  "interpretation": "Flags require review, not automatic correction. Published maxima may differ by survey/date. Absence of a flag does not certify depth, datum or casting suitability.",
+  "layers": {
+    "depth_points": {
+      "features": 28512,
+      "flags": {
+        "negative_depth": 5,
+        "above_catalogue_maximum": 130
+      },
+      "review_records": [
+        {
+          "objectid": 54554,
+          "lake_ref": 667,
+          "lake_name": "Storvatnet",
+          "published_value_m": -5,
+          "catalogue_max_m": 78.8,
+          "issue": "negative_depth"
+        },
+        {
+          "objectid": 54555,
+          "lake_ref": 667,
+          "lake_name": "Storvatnet",
+          "published_value_m": -1.5,
+          "catalogue_max_m": 78.8,
+          "issue": "negative_depth"
+        },
+        {
+          "objectid": 54556,
+          "lake_ref": 667,
+          "lake_name": "Storvatnet",
+          "published_value_m": -1,
+          "catalogue_max_m": 78.8,
+          "issue": "negative_depth"
+        },
+        {
+          "objectid": 54557,
+          "lake_ref": 667,
+          "lake_name": "Storvatnet",
+          "published_value_m": -0.9,
+          "catalogue_max_m": 78.8,
+          "issue": "negative_depth"
+        },
+        {
+          "objectid": 54558,
+          "lake_ref": 667,
+          "lake_name": "Storvatnet",
+          "published_value_m": -0.2,
+          "catalogue_max_m": 78.8,
+          "issue": "negative_depth"
+        },
+        {
+          "objectid": 65538,
+          "lake_ref": 20248,
+          "lake_name": "Smukkevatnet",
+          "published_value_m": 5.1,
+          "catalogue_max_m": 5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 68548,
+          "lake_ref": 45039,
+          "lake_name": "Storvatnet",
+          "published_value_m": 8.2,
+          "catalogue_max_m": 8,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 71142,
+          "lake_ref": 134,
+          "lake_name": "Ertevannet",
+          "published_value_m": 11,
+          "catalogue_max_m": 10.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 71143,
+          "lake_ref": 134,
+          "lake_name": "Ertevannet",
+          "published_value_m": 11,
+          "catalogue_max_m": 10.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 71144,
+          "lake_ref": 134,
+          "lake_name": "Ertevannet",
+          "published_value_m": 11,
+          "catalogue_max_m": 10.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 71145,
+          "lake_ref": 134,
+          "lake_name": "Ertevannet",
+          "published_value_m": 11,
+          "catalogue_max_m": 10.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 71687,
+          "lake_ref": 32993,
+          "lake_name": "Nedre Hølen",
+          "published_value_m": 11.5,
+          "catalogue_max_m": 10.1,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 71688,
+          "lake_ref": 32993,
+          "lake_name": "Nedre Hølen",
+          "published_value_m": 11.5,
+          "catalogue_max_m": 10.1,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 76926,
+          "lake_ref": 28671,
+          "lake_name": "Dregebøvatnet",
+          "published_value_m": 21,
+          "catalogue_max_m": 20,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 80004,
+          "lake_ref": 2274,
+          "lake_name": "Polmakvannet",
+          "published_value_m": 35.3,
+          "catalogue_max_m": 35,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 80237,
+          "lake_ref": 1945,
+          "lake_name": "Vatnevatnet",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 80192,
+          "lake_ref": 4983,
+          "lake_name": "Øymarksjøen",
+          "published_value_m": 37.8,
+          "catalogue_max_m": 37.6,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 80704,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 41,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 81734,
+          "lake_ref": 29736,
+          "lake_name": "Myravatnet",
+          "published_value_m": 55,
+          "catalogue_max_m": 50,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82114,
+          "lake_ref": 832,
+          "lake_name": "Vatnvatnet",
+          "published_value_m": 64.3,
+          "catalogue_max_m": 64.25,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82469,
+          "lake_ref": 126,
+          "lake_name": null,
+          "published_value_m": 80.2,
+          "catalogue_max_m": 80,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82489,
+          "lake_ref": 1603,
+          "lake_name": "Hafslovatnet",
+          "published_value_m": 82,
+          "catalogue_max_m": 72.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82623,
+          "lake_ref": 2539,
+          "lake_name": "Engabrevatnet",
+          "published_value_m": 92.71,
+          "catalogue_max_m": 92.7,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82707,
+          "lake_ref": 833,
+          "lake_name": "Heggmovatnet",
+          "published_value_m": 105,
+          "catalogue_max_m": 104.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82804,
+          "lake_ref": 827,
+          "lake_name": "Styggevatnet",
+          "published_value_m": 122,
+          "catalogue_max_m": 115,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82806,
+          "lake_ref": 831,
+          "lake_name": "Kupvatnet",
+          "published_value_m": 122.93,
+          "catalogue_max_m": 122.9,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82929,
+          "lake_ref": 1267,
+          "lake_name": "Nisser",
+          "published_value_m": 240,
+          "catalogue_max_m": 234,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82958,
+          "lake_ref": 82,
+          "lake_name": "Våmarvatn",
+          "published_value_m": 601.7,
+          "catalogue_max_m": 94.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82959,
+          "lake_ref": 82,
+          "lake_name": "Våmarvatn",
+          "published_value_m": 608.6,
+          "catalogue_max_m": 94.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82960,
+          "lake_ref": 82,
+          "lake_name": "Våmarvatn",
+          "published_value_m": 627,
+          "catalogue_max_m": 94.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82961,
+          "lake_ref": 82,
+          "lake_name": "Våmarvatn",
+          "published_value_m": 678.4,
+          "catalogue_max_m": 94.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82962,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1088.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82963,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1088.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82964,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1088.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82965,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1088.8,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82966,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1089,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82967,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1089.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82968,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1091.7,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82969,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1093.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82970,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1093.7,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82971,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1094.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82972,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1096.3,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82973,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1096.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82974,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1097,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82975,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1097.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82976,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1097.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82977,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1097.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82978,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1097.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82979,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1097.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82980,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1097.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82981,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1098,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82982,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1098.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82983,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1098.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82984,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1099.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82985,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1099.8,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82986,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1100,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82987,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1100.3,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82988,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1100.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82989,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1101.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82990,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1101.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82991,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1101.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82992,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1102,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82993,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1102.3,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82994,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1102.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82995,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1102.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82996,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1102.7,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82997,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1103.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82998,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1103.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 82999,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1103.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83000,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1103.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83001,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1103.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83002,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1103.9,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83003,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1104,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83004,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1104,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83005,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1104,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83006,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1104.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83007,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1104.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83008,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1104.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83009,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1104.7,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83010,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1104.7,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83011,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1104.7,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83012,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1105,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83013,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1105.3,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83014,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1105.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83015,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1105.7,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83016,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1105.8,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83017,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1106,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83018,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1106,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83019,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1106.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83020,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1106.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83021,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1106.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83022,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1106.3,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83023,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1106.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83024,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1106.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83025,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1107.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83026,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1107.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83027,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1107.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83028,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1107.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83029,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1107.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83030,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1107.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83031,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1107.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83032,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1107.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83033,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83034,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83035,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83036,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83037,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83038,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83039,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83040,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83041,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83042,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108.7,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83043,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1108.8,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83044,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1109.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83045,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1109.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83046,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1109.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83047,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1109.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83048,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1109.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83049,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1109.8,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83050,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1109.9,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83051,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1109.9,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83052,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83053,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83054,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.1,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83055,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83056,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83057,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83058,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.2,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83059,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.3,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83060,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.4,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83061,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83062,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.5,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83063,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.6,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83064,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.8,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 83065,
+          "lake_ref": 394,
+          "lake_name": "Geitsjøen",
+          "published_value_m": 1110.9,
+          "catalogue_max_m": 23.2,
+          "issue": "above_catalogue_maximum"
+        }
+      ]
+    },
+    "depth_contours": {
+      "features": 27886,
+      "flags": {
+        "above_catalogue_maximum": 34,
+        "negative_depth": 1
+      },
+      "review_records": [
+        {
+          "objectid": 47182,
+          "lake_ref": 82,
+          "lake_name": "Våmarvatn",
+          "published_value_m": 97,
+          "catalogue_max_m": 94.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 47602,
+          "lake_ref": 112,
+          "lake_name": "Kilevatn",
+          "published_value_m": 100,
+          "catalogue_max_m": 98,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50033,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50034,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50035,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50036,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50037,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50038,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50039,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50040,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50041,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50042,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50043,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50044,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 38,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50045,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 40,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50046,
+          "lake_ref": 145,
+          "lake_name": "Vinstre",
+          "published_value_m": 41,
+          "catalogue_max_m": 37,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 50201,
+          "lake_ref": 151,
+          "lake_name": "Breiddalsvatnet",
+          "published_value_m": -92.25,
+          "catalogue_max_m": 45.3,
+          "issue": "negative_depth"
+        },
+        {
+          "objectid": 58595,
+          "lake_ref": 827,
+          "lake_name": "Austdalsvatnet",
+          "published_value_m": 120,
+          "catalogue_max_m": 115,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 58596,
+          "lake_ref": 827,
+          "lake_name": "Austdalsvatnet",
+          "published_value_m": 117.5,
+          "catalogue_max_m": 115,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 58639,
+          "lake_ref": 831,
+          "lake_name": "Kupvatnet",
+          "published_value_m": 122.93,
+          "catalogue_max_m": 122.9,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 59823,
+          "lake_ref": 1063,
+          "lake_name": "Byglandsfjorden",
+          "published_value_m": 170,
+          "catalogue_max_m": 167,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 60234,
+          "lake_ref": 1267,
+          "lake_name": "Nisser",
+          "published_value_m": 235,
+          "catalogue_max_m": 234,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 61501,
+          "lake_ref": 1390,
+          "lake_name": "Selura",
+          "published_value_m": 120,
+          "catalogue_max_m": 118,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 62105,
+          "lake_ref": 1603,
+          "lake_name": "Hafslovatnet",
+          "published_value_m": 80,
+          "catalogue_max_m": 72.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 62106,
+          "lake_ref": 1603,
+          "lake_name": "Hafslovatnet",
+          "published_value_m": 75,
+          "catalogue_max_m": 72.5,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 66305,
+          "lake_ref": 2376,
+          "lake_name": "Skøvatnet",
+          "published_value_m": 120,
+          "catalogue_max_m": 119,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 66307,
+          "lake_ref": 2376,
+          "lake_name": "Skøvatnet",
+          "published_value_m": 120,
+          "catalogue_max_m": 119,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 66308,
+          "lake_ref": 2376,
+          "lake_name": "Skøvatnet",
+          "published_value_m": 120,
+          "catalogue_max_m": 119,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 66419,
+          "lake_ref": 2386,
+          "lake_name": "Åndervatnet",
+          "published_value_m": 40,
+          "catalogue_max_m": 38,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 66575,
+          "lake_ref": 2412,
+          "lake_name": "Veslvatnet",
+          "published_value_m": 3,
+          "catalogue_max_m": 2.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 66582,
+          "lake_ref": 2412,
+          "lake_name": "Veslvatnet",
+          "published_value_m": 3,
+          "catalogue_max_m": 2.2,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 71281,
+          "lake_ref": 28633,
+          "lake_name": "Steinsetvatnet",
+          "published_value_m": 33,
+          "catalogue_max_m": 31,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 72164,
+          "lake_ref": 29736,
+          "lake_name": "Myravatnet",
+          "published_value_m": 55,
+          "catalogue_max_m": 50,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 72330,
+          "lake_ref": 32993,
+          "lake_name": "Nedre Hølen og Øvre Hølen",
+          "published_value_m": 11,
+          "catalogue_max_m": 10.1,
+          "issue": "above_catalogue_maximum"
+        },
+        {
+          "objectid": 72331,
+          "lake_ref": 32993,
+          "lake_name": "Nedre Hølen og Øvre Hølen",
+          "published_value_m": 11,
+          "catalogue_max_m": 10.1,
+          "issue": "above_catalogue_maximum"
+        }
+      ]
+    }
+  }
+}

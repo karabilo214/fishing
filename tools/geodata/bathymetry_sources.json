@@ -1,6 +1,6 @@
 {
   "format": "fishtactix.bathymetry-catalogue/v1",
-  "checked_at": "2026-11-30",
+  "checked_at": "2026-12-01",
   "sources": [
     {
       "id": "syke-depth-areas",
@@ -42,9 +42,68 @@
       "kind": "measured_depth_maps",
       "mode": "A",
       "licence": "NLOD 1.0",
-      "url": "http://nedlasting.nve.no/gis",
-      "content": "About 600 lake depth maps with mean/max depth, volume and survey year/method",
-      "status": "found_download_form_requires_contact_details"
+      "url": "https://kart.nve.no/enterprise/rest/services/Innsjodatabase2/MapServer",
+      "content": "REST inventory checked: 28 512 depth points, 27 886 contours, 530 survey polygons, 686 map catalogue records; these are not additive unique-lake counts",
+      "status": "downloaded_numeric_snapshot_audited_not_product_imported",
+      "layers": {
+        "depth_points": 1,
+        "depth_contours": 2,
+        "survey_boundaries": 3,
+        "survey_catalogue": 4
+      },
+      "product_imported": false,
+      "licence_source": "https://kartkatalog.geonorge.no/api/getdata/823b8639-9a49-41bf-8571-3608435eb149",
+      "snapshot": "research-data/geodata/nve-20261201/manifest.json",
+      "snapshot_layers": [
+        {
+          "layer": 1,
+          "name": "depth_points",
+          "file": "depth_points.ndjson",
+          "features": 28512,
+          "lake_refs": 425,
+          "missing_depth": 0,
+          "sha256": "e7c050f177d71825d352be2fbe7dffcfb05dc84fd1e227d8f8602bfb1d9ee4d2",
+          "bytes": 7870039,
+          "crs": "EPSG:4326",
+          "vertical_reference": "unconfirmed; preserve published dybde_m"
+        },
+        {
+          "layer": 2,
+          "name": "depth_contours",
+          "file": "depth_contours.ndjson",
+          "features": 27886,
+          "lake_refs": 526,
+          "missing_depth": 0,
+          "sha256": "04286b9fa47127902e3b7826d71884cbb2bebc5d73e288836fc755b285779c27",
+          "bytes": 353756162,
+          "crs": "EPSG:4326",
+          "vertical_reference": "unconfirmed; preserve published dybde_m"
+        },
+        {
+          "layer": 3,
+          "name": "survey_boundaries",
+          "file": "survey_boundaries.ndjson",
+          "features": 530,
+          "lake_refs": 528,
+          "missing_depth": null,
+          "sha256": "323fda523972198d1b04ad19e4b9ce32cb65731e5751915c62f13e11fb42c45e",
+          "bytes": 40512567,
+          "crs": "EPSG:4326",
+          "vertical_reference": "unconfirmed; preserve published dybde_m"
+        },
+        {
+          "layer": 4,
+          "name": "survey_catalogue",
+          "file": "survey_catalogue.ndjson",
+          "features": 686,
+          "lake_refs": 686,
+          "missing_depth": null,
+          "sha256": "3b8335e299ec3dfb74a362012e2d56d5d14d41ba20d0ecedb87291f9cf594110",
+          "bytes": 44694374,
+          "crs": "EPSG:4326",
+          "vertical_reference": "unconfirmed; preserve published dybde_m"
+        }
+      ]
     },
     {
       "id": "smhi-svar-sjodjup",
@@ -54,8 +113,8 @@
       "kind": "measured_depth_maps",
       "mode": "A",
       "licence": "CC BY 4.0 for SMHI open data; to be confirmed for depth maps",
-      "url": "https://www.smhi.se/data/hydrologi/svenskt-vattenarkiv",
-      "content": "Depth maps for about 10 000 lakes",
+      "url": "https://www.smhi.se/data/sjoar-och-vattendrag/vattenwebb/om-tjanster-i-vattenwebb/damm--och-sjoregister",
+      "content": "Primary registry confirms downloadable lake depth maps and survey metadata; usable numeric/georeferenced coverage not yet counted",
       "status": "found_licence_to_confirm"
     },
     {
@@ -82,6 +141,59 @@
       "licence": "CC BY 4.0",
       "content": "Average depth per lake = volume / area; volume reported or geostatistically estimated",
       "status": "imported_with_waterbodies"
+    },
+    {
+      "id": "tlu-estonian-lake-depths",
+      "country": "EE",
+      "provider": "Tallinn University Ecology Centre",
+      "dataset": "Eesti väikejärvede sügavuskaardid",
+      "kind": "digitised_depth_maps_and_zones",
+      "mode": null,
+      "licence": "Not specified in checked ArcGIS item records; commercial reuse unconfirmed",
+      "url": "https://www.tlu.ee/lti/teadusprojektid/eesti-vaikejarvede-sugavuskaardid",
+      "webmap_id": "6ce17a5ad823457a8fd410d816e922cd",
+      "content": "Provider describes about 200 lake maps, mainly historical surveys 1906–2019; webmap also contains newer layers. Public FeatureServer zones and contours located.",
+      "status": "found_dataset_terms_unconfirmed",
+      "product_imported": false
+    },
+    {
+      "id": "emodnet-dtm-2024",
+      "country": null,
+      "provider": "EMODnet Bathymetry",
+      "dataset": "European DTM 2024",
+      "kind": "regional_bathymetry_grid",
+      "mode": null,
+      "licence": "Check product terms and source quality before import",
+      "url": "https://emodnet.ec.europa.eu/en/emodnet-bathymetry-dtm-2024-release",
+      "content": "European seas; 1/16 arc minute (~115 m) grid, insufficient by itself for precise shoreline casting squares; high-resolution regional products require separate checks",
+      "status": "found_not_imported",
+      "product_imported": false
+    },
+    {
+      "id": "usgs-inland-bathymetry",
+      "country": "US",
+      "provider": "USGS",
+      "dataset": "Inland Bathymetric and Topobathymetric Survey Inventory",
+      "kind": "survey_catalogue",
+      "mode": null,
+      "licence": "Check each survey record",
+      "url": "https://www.usgs.gov/3d-elevation-program/inland-bathymetry",
+      "content": "Discovery inventory; coverage, numeric access and survey quality not audited",
+      "status": "queued",
+      "product_imported": false
+    },
+    {
+      "id": "noaa-great-lakes",
+      "country": null,
+      "provider": "NOAA NCEI",
+      "dataset": "Great Lakes Bathymetry",
+      "kind": "regional_bathymetry_grid",
+      "mode": null,
+      "licence": "Check product terms",
+      "url": "https://www.ncei.noaa.gov/products/great-lakes-bathymetry",
+      "content": "Great Lakes products; resolution and local casting suitability not audited",
+      "status": "queued",
+      "product_imported": false
     }
   ]
 }
