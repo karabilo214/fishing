@@ -1,0 +1,850 @@
+{
+  "format": "fishtactix.river-bathymetry-research/v1",
+  "checked_at": "2026-12-01",
+  "scope": "River depth sources; small ponds deferred by customer. No server changes in this research.",
+  "sources": [
+    {
+      "id": "syke-river-depth-zones",
+      "country": "FI",
+      "kind": "measured_depth_zones",
+      "licence": "CC BY 4.0",
+      "url": "https://wwwd3.ymparisto.fi/d3/gis_data/spesific/syvyysalue.zip",
+      "status": "already_in_depth_dataset_river_linking_not_complete",
+      "unreferenced_lake_zones": 1653,
+      "unreferenced_lake_zones_are_not_all_certified_river_zones": true,
+      "confirmed_by_survey_title": {
+        "Kymijoki": {
+          "zones": 721,
+          "survey_refs": 16
+        },
+        "Kokemäenjoki": {
+          "zones": 486,
+          "survey_refs": 4
+        },
+        "Jämsänjoki": {
+          "zones": 30,
+          "survey_refs": 2
+        }
+      }
+    },
+    {
+      "id": "wsv-dgm-w",
+      "country": "DE",
+      "kind": "survey_derived_bed_elevation",
+      "licence": "GeoNutzV, attribution and modification notice required",
+      "licence_url": "https://sg.geodatenzentrum.de/web_public/gdz/lizenz/geonutzv.pdf",
+      "url": "https://via.bund.de/wsv/inspire/",
+      "status": "catalogue_and_raster_sample_downloaded_verified_not_imported",
+      "entries": 112,
+      "entries_are_not_river_or_survey_counts": true,
+      "requires_water_surface_in_same_vertical_datum": true,
+      "downloads": [
+        {
+          "title": "Geländemodell des Wasserlaufs Havel-Oder (5801), km 120-136",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/5801_km120_136.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Havel-Oder (5801), km 80-100",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/5801_km80_100.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Havel-Oder (5801), km 100-120",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/5801_km100_120.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Nordsee (7040), km 740-753",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/7040_km740_753.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 650-670",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km650_670.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 670-690",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km670_690.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 690-710",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km690_710.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 710-728",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km710_728.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Nordsee (7040), km 727-740",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/7040_km727_740.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0792), km 607-620",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0792_km607_620.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0794), km 610-626",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0794_km610_626.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 639-650",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km639_650.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0792), km 620-639",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0792_km620_639.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 600-610",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km600_610.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 585-600",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km585_600.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Saar (4201), km 60-80",
+          "crs": "EPSG:31466",
+          "url": "https://via.bund.de/wsv/inspire/download/el/4201_km60_80.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Saar (4201), km 20-40",
+          "crs": "EPSG:31466",
+          "url": "https://via.bund.de/wsv/inspire/download/el/4201_km20_40.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Saar (4201), km 80-94",
+          "crs": "EPSG:31466",
+          "url": "https://via.bund.de/wsv/inspire/download/el/4201_km80_94.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Saar (4201), km 40-60",
+          "crs": "EPSG:31466",
+          "url": "https://via.bund.de/wsv/inspire/download/el/4201_km40_60.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Saar (4201), km 0-20",
+          "crs": "EPSG:31466",
+          "url": "https://via.bund.de/wsv/inspire/download/el/4201_km0_20.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 259-268",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km259_268.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3907), km 307-312",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3907_km307_312.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3906), km 283-292",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3906_km283_292.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3905), km 267-274",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3905_km267_274.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3904), km 248-260",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3904_km248_260.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3903), km 234-243",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3903_km234_243.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3902), km 205-227",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3902_km205_227.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3902), km 190-205",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3902_km190_205.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3902), km 173-190",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3902_km173_190.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 326-337",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km326_337.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 311-326",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km311_326.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 291-308",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km291_308.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 273-284",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km273_284.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 242-249",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km242_249.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 164-174",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km164_174.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 226-235",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km226_235.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Grenzoder (6201), km 640-660",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/6201_km640_660.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Grenzoder (6201), km 680-705",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/6201_km680_705.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Grenzoder (6201), km 660-680",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/6201_km660_680.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Grenzoder (6201), km 620-640",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/6201_km620_640.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Grenzoder (6201), km 580-600",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/6201_km580_600.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Grenzoder (6201), km 600-620",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/6201_km600_620.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Grenzoder (6201), km 560-580",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/6201_km560_580.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Grenzoder (6201), km 542-560",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/6201_km542_560.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 160-180",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km160_180.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 140-160",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km140_160.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 120-140",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km120_140.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 100-120",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km100_120.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 80-100",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km80_100.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 60-80",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km60_80.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 40-60",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km40_60.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 20-40",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km20_40.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 0-20",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km0_20.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 440-460",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km440_460.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 410-440",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km410_440.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 380-410",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km380_410.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 350-380",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km350_380.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 320-350",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km320_350.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 290-320",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km290_320.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 260-290",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km260_290.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 230-260",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km230_260.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 180-200",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km180_200.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 200-230",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km200_230.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 560-590",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km560_590.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 540-560",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km540_560.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 520-540",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km520_540.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 500-520",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km500_520.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 480-500",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km480_500.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Elbe (0701), km 460-480",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0701_km460_480.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Main (2901), km 20-40",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/2901_km20_40.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Main (2901), km 0-20",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/2901_km0_20.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Main (2901), km 60-78",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/2901_km60_78.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Main (2901), km 40-60",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/2901_km40_60.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Main-2 (2901), km 90-102",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/2901_km90_102.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Main-2 (2901), km 77-90",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/2901_km77_90.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Lahn (2401), km 80-100",
+          "crs": "EPSG:31467",
+          "url": "https://via.bund.de/wsv/inspire/download/el/2401_km80_100.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Lahn (2401), km 120-136",
+          "crs": "EPSG:31467",
+          "url": "https://via.bund.de/wsv/inspire/download/el/2401_km120_136.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Lahn (2401), km 100-120",
+          "crs": "EPSG:31467",
+          "url": "https://via.bund.de/wsv/inspire/download/el/2401_km100_120.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Nordsee (7080), km 80-100",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/7080_km80_100.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Ems (1191), km 20-40",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/1191_km20_40.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Ems (1191), km 0-20",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/1191_km0_20.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Dortmund-Ems-Kanal (0501), km 202-214",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0501_km202_214.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Dortmund-Ems-Kanal (0501), km 214-226",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/0501_km214_226.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Ems (1191), km 40-60",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/1191_km40_60.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Ems (1191), km 60-68",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/1191_km60_68.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Nordsee (7080), km 67-80",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/7080_km67_80.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Jade (7060, 7061, 7050)",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/7060_7061.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Unter-/Außenweser (5298, 7050)",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/5298_7050.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Ober-/Mittelweser (5201)",
+          "crs": "EPSG:3044",
+          "url": "https://via.bund.de/wsv/inspire/download/el/5201.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Mosel (3201)",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3201.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 639.2-739.8",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km639_739.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 739.8-865.5",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km739_865.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Geländemodell des Wasserlaufs Rhein (3901), km 332-560",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/3901_km332_560.zip",
+          "format": "image/tiff"
+        },
+        {
+          "title": "Höhenlinien Saar (4201), km 0-94",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Saar_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Havel-Oder (5801), km 80-136",
+          "crs": "EPSG:5676",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Havel-Oder_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Außenelbe (0701, 0792, 0794, 7040), km 585-752",
+          "crs": "EPSG:4326",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Aussenelbe_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Grenzoder (6201), km 542-705",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Grenzoder_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Elbe-Süd (0701), km 0-180",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Elbe-Sued_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Elbe-Mitte (0701), km 180-460",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Elbe-Mitte_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Elbe-Nord (0701), km 460-586",
+          "crs": "EPSG:25833",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Elbe-Nord_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Main-3 (2901), km 0-78",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Main-3_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Main-2 (2901), km 77-102",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Main-2_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Lahn (2401), km 80-136",
+          "crs": "EPSG:5677",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Lahn_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Unter-/Außenems (0501, 1191, 7080), km 0-97",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Aussenems_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Oberrhein-2 (3901, 3902, 3903, 3904, 3905, 3906, 3907), km 164.5-336.4",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Oberrhein-2_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Jade (7060, 7061, 7050), km 0-54",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Jade_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Mosel (3201), km 0-242",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Mosel_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Niederrhein-1 (3901), km 639.2-739.8",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Niederrhein-1_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Niederrhein-2 (3901, 4101, 4301, 5101), km 739.8-865.5",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Niederrhein-2_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Ober-/Mittelweser (5201), km 0-362.6",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/OMWeser_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Unter-/Außenweser (5298, 7050), km 40-107",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/UAWeser_Contours.zip",
+          "format": "application/x-shapefile"
+        },
+        {
+          "title": "Höhenlinien Oberrhein-1 (3901, 3913), km 332-560",
+          "crs": "EPSG:25832",
+          "url": "https://via.bund.de/wsv/inspire/download/el/Oberrhein-1_Contours.zip",
+          "format": "application/x-shapefile"
+        }
+      ],
+      "sample": {
+        "crs": "EPSG:25832",
+        "width": 10426,
+        "height": 9598,
+        "resolution_m": [
+          1.0000146922588733,
+          0.9999644145855471
+        ],
+        "bands": 1,
+        "dtype": "float32",
+        "nodata": -32768.0,
+        "bounds": [
+          415297.3474647047,
+          5388380.592351534,
+          425723.5006461957,
+          5397978.2508027265
+        ],
+        "band_units": [
+          null
+        ],
+        "zip_crc_verified": true,
+        "vertical_datum_verified": false,
+        "values_are_not_current_water_depth": true
+      }
+    },
+    {
+      "id": "usace-ehydro",
+      "country": "US",
+      "kind": "measured_soundings_and_survey_products",
+      "url": "https://www.arcgis.com/home/item.html?id=4b8f2ba307684cf597617bf1b6d2f85d",
+      "query_service": "https://services7.arcgis.com/n1YM8pTrFmm7L4hs/arcgis/rest/services/eHydro_Survey_Data/FeatureServer/0",
+      "status": "sample_downloaded_and_zip_verified_not_imported",
+      "licence": "US federal survey; per-archive rights review before product distribution",
+      "sample": {
+        "river": "Upper Mississippi River Pool 20",
+        "survey_date": "2026-11-24",
+        "high_density_points": 89998,
+        "thinned_points": 1545,
+        "do_not_add_point_counts": true,
+        "horizontal_crs": "NAD_1983_StatePlane_Illinois_West_FIPS_1202_Feet",
+        "depth_reference": "Low Operating Level (LOL), metadata refers to MSL 1912",
+        "units_sign_and_datum_conversion_not_validated": true
+      }
+    },
+    {
+      "id": "arc-19236473-v0.1",
+      "country": null,
+      "kind": "modelled_rating_curve_and_effective_bed_reference",
+      "url": "https://zenodo.org/records/19236473",
+      "licence": "CC BY 4.0",
+      "status": "pinned_reference_downloaded_not_imported_not_latest_version",
+      "rows": 32805,
+      "unique_station_ids": 32778,
+      "unique_reach_ids": 26327,
+      "basins": 1483,
+      "direct_depth_column_present": false,
+      "not_a_local_bathymetric_grid": true,
+      "suitable_for_precise_cast": false
+    },
+    {
+      "id": "traficom-depths",
+      "country": "FI",
+      "kind": "measured_depth_data",
+      "url": "https://www.traficom.fi/en/hydrography/hydrographic-data-services/bathymetric-data",
+      "status": "blocked_for_product_under_published_noncommercial_terms"
+    },
+    {
+      "id": "doris-austrian-ienc",
+      "country": "AT",
+      "kind": "measured_bathymetric_chart",
+      "url": "https://www.doris.bmimi.gv.at/en/inland-encs/downloads/inland-encs-inland-ecdis-standard-25",
+      "status": "blocked_for_product_under_published_noncommercial_terms"
+    },
+    {
+      "id": "spw-wallonie-bathymetry",
+      "country": "BE",
+      "kind": "survey_derived_bed_elevation",
+      "url": "https://geoportail.wallonie.be/catalogue/501a3a55-4f53-4eb4-999e-c726a3c0d873.html",
+      "cell_size_m": 0.5,
+      "vertical_reference": "mDNG",
+      "status": "blocked_for_data_redistribution_under_published_CGU"
+    },
+    {
+      "id": "ea-multibeam",
+      "country": "GB",
+      "kind": "survey_derived_bed_elevation",
+      "url": "https://ckan.publishing.service.gov.uk/dataset/multibeam-bathymetry",
+      "cell_size_m": 0.5,
+      "vertical_reference": "Ordnance Survey Newlyn",
+      "status": "catalogue_found_licence_not_provided_on_checked_page"
+    },
+    {
+      "id": "ukraine-water-cadastre",
+      "country": "UA",
+      "kind": "river_geography_not_verified_bathymetry",
+      "url": "https://geoportal.davr.gov.ua/",
+      "status": "not_a_confirmed_numeric_depth_source"
+    }
+  ],
+  "downloaded_files": [
+    {
+      "file": "ARCs_summary.csv",
+      "url": "https://zenodo.org/api/records/19236473/files/ARCs_summary.csv/content",
+      "bytes": 8228367,
+      "sha256": "5121db588c6ba41ac48685887bf3776101d579be38a80140b57383901ec2febc",
+      "md5": "454a1d59e79f6c76b744a3b84d2a76ce"
+    },
+    {
+      "file": "validation_ARCs.csv",
+      "url": "https://zenodo.org/api/records/19236473/files/validation_ARCs.csv/content",
+      "bytes": 373023,
+      "sha256": "2bee5b64b215ae05ead81eca76f5eafaaf068ad00929bd564707f35557b36054",
+      "md5": "e0198fc73abf1348b4a3370e459dca7a"
+    },
+    {
+      "file": "CEMVR_DIS_UM_20_MVR_20261124_CS_36053620_26G.ZIP",
+      "url": "https://ehydroprod.blob.core.usgovcloudapi.net/ehydro-surveys/CEMVR/CEMVR_DIS_UM_20_MVR_20261124_CS_36053620_26G.ZIP",
+      "bytes": 21782633,
+      "sha256": "b31d548a62925cd6229aa2a7c20b0f75282bd35487dbdee0f81093795bcfc0f9",
+      "md5": "1e895dd1102505d837ec694bf4978fd7"
+    },
+    {
+      "file": "wsv-rhein-km307-312.zip",
+      "url": "https://via.bund.de/wsv/inspire/download/el/3907_km307_312.zip",
+      "bytes": 122852158,
+      "sha256": "e85984668352024ee4f1ccd8ad40da4d284325d1a0c863e2ddf22466fad95226"
+    }
+  ],
+  "verification": {
+    "checksums_passed": true,
+    "usace_zip_crc_passed": true,
+    "arc_coordinate_ranges_passed": true,
+    "product_import_of_new_sources": false,
+    "wsv_sample_zip_crc_passed": true
+  }
+}
