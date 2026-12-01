@@ -1,0 +1,988 @@
+{
+  "format": "feeding-group-training/v1",
+  "corpus_sha256": "953cfe3ba8177bcf5702af15d180757614ba7521d65f9b6c89845bd3afad14cd",
+  "profiles_sha256": "2277c5dd79f04f09af0263f811c0178fffa6a4b38522466afb9f8d20b809f0ad",
+  "noaa_mapping_sha256": "d95118bc54f6be0345b1cef2a9b06a3845dd32a1311b31e6a1d5a05953aabde3",
+  "adapter_sha256": "c2dd69b507362e09085fca7351b8e44472e888547c771c09917ae79e0087286b",
+  "policy": {
+    "format": "fishtactix.discovery-policy/v1",
+    "version": "1.2.0",
+    "status_note": "Thresholds accepted by the customer on 30.11.2026; 1.1.0 adds the Gaussian optimum shape (ADR-0012); 1.2.0 adds the backprop-trained neural additive family (ADR-0015).",
+    "min_observations": 40,
+    "min_nonzero_observations": 15,
+    "min_groups_per_scheme": 5,
+    "required_schemes": [
+      "waterbody"
+    ],
+    "min_relative_improvement": 0.02,
+    "min_fold_win_fraction": 0.6,
+    "bootstrap_lower_bound_above": 0.0,
+    "bootstrap_replicates": 2000,
+    "min_sign_stability": 1.0,
+    "ci_level": 0.95,
+    "ci_must_exclude_zero": true,
+    "min_independent_study_groups_for_confirmed": 2,
+    "exportable_families": [
+      "glm_poisson",
+      "negative_binomial",
+      "symbolic"
+    ],
+    "engine_supported_shapes": [
+      "linear",
+      "log",
+      "gaussian"
+    ],
+    "seed": 20261130,
+    "neural": {
+      "hidden": 8,
+      "learning_rate": 0.01,
+      "max_epochs": 2000,
+      "patience": 150,
+      "weight_decay": 0.001,
+      "embedding_decay": 0.01,
+      "seeds": 3,
+      "inner_validation_fraction": 0.25
+    }
+  },
+  "python": "3.12.0",
+  "training_engine_sha256": "fa54c52797fec26dd98e61b9f172b45cc5cbda68c054a44b244be5fcd1b74cc4",
+  "numpy": "2.3.5",
+  "scanned_units": 639777,
+  "eligibility": {
+    "not_rate_ready": 325492,
+    "eligible": 31736,
+    "reviewed_target_missing": 277223,
+    "date_missing": 132,
+    "target_point_count_missing": 4070,
+    "not_count_session": 1124
+  },
+  "source_eligibility": {
+    "alos2015": {
+      "not_rate_ready": 348
+    },
+    "ayu_personal_annual_diary": {
+      "eligible": 856,
+      "not_rate_ready": 134
+    },
+    "baltic-pike-osf-cfj7x": {
+      "not_rate_ready": 244
+    },
+    "banyuls2020": {
+      "not_rate_ready": 1487
+    },
+    "belgian_recreational_fisheries": {
+      "reviewed_target_missing": 3994,
+      "not_rate_ready": 2149
+    },
+    "britton2022": {
+      "not_rate_ready": 419
+    },
+    "bunbun_target_reports": {
+      "not_rate_ready": 229
+    },
+    "casting_staff_reports": {
+      "not_rate_ready": 7823,
+      "eligible": 1154
+    },
+    "cefas_ifca2012": {
+      "not_rate_ready": 1561
+    },
+    "ct_occurrences2021": {
+      "not_rate_ready": 22981
+    },
+    "escanaba2021": {
+      "reviewed_target_missing": 3091,
+      "eligible": 5578
+    },
+    "everglades2026": {
+      "reviewed_target_missing": 202690,
+      "not_rate_ready": 6895
+    },
+    "fishing_kyiv_archive_pilot": {
+      "not_rate_ready": 117
+    },
+    "fishingsib2026": {
+      "not_rate_ready": 2980
+    },
+    "germany_rlf": {
+      "not_rate_ready": 174897
+    },
+    "gidroplankton_target_pilot": {
+      "not_rate_ready": 10
+    },
+    "gunma_personal_ayu": {
+      "date_missing": 48,
+      "eligible": 82
+    },
+    "ifiske2024": {
+      "not_rate_ready": 62002
+    },
+    "israfish_competitions": {
+      "not_rate_ready": 303
+    },
+    "iznajar2026": {
+      "not_rate_ready": 175
+    },
+    "karlsson2025-byviken": {
+      "not_rate_ready": 23
+    },
+    "katsuki_ayu_cached": {
+      "eligible": 985,
+      "not_rate_ready": 51,
+      "reviewed_target_missing": 1
+    },
+    "kaunas2022": {
+      "not_rate_ready": 929
+    },
+    "kishinami_target_reports": {
+      "not_rate_ready": 376
+    },
+    "klefoth2017": {
+      "not_rate_ready": 94
+    },
+    "lucas2026-pike-learning": {
+      "not_rate_ready": 520
+    },
+    "marukyu_hera_konan_20240706": {
+      "not_rate_ready": 41
+    },
+    "monk2017": {
+      "eligible": 89
+    },
+    "mosley2023": {
+      "not_rate_ready": 120
+    },
+    "nameste_target_pilot": {
+      "not_rate_ready": 2
+    },
+    "nies_kasumigaura_fish": {
+      "not_rate_ready": 118
+    },
+    "noaa_mrip2000": {
+      "eligible": 84,
+      "not_rate_ready": 137,
+      "target_point_count_missing": 22
+    },
+    "noaa_mrip2001": {
+      "eligible": 90,
+      "not_rate_ready": 139,
+      "target_point_count_missing": 16
+    },
+    "noaa_mrip2002": {
+      "not_rate_ready": 130,
+      "eligible": 77,
+      "target_point_count_missing": 13
+    },
+    "noaa_mrip2003": {
+      "not_rate_ready": 93,
+      "eligible": 94,
+      "target_point_count_missing": 32
+    },
+    "noaa_mrip2004": {
+      "not_rate_ready": 82,
+      "eligible": 105,
+      "target_point_count_missing": 16
+    },
+    "noaa_mrip2005": {
+      "eligible": 82,
+      "not_rate_ready": 79,
+      "target_point_count_missing": 16
+    },
+    "noaa_mrip2006": {
+      "target_point_count_missing": 26,
+      "not_rate_ready": 78,
+      "eligible": 66
+    },
+    "noaa_mrip2007": {
+      "not_rate_ready": 76,
+      "eligible": 77,
+      "target_point_count_missing": 23
+    },
+    "noaa_mrip2008": {
+      "eligible": 79,
+      "not_rate_ready": 102,
+      "target_point_count_missing": 19
+    },
+    "noaa_mrip2009": {
+      "not_rate_ready": 108,
+      "eligible": 75,
+      "target_point_count_missing": 11
+    },
+    "noaa_mrip2010": {
+      "eligible": 146,
+      "not_rate_ready": 128,
+      "target_point_count_missing": 25
+    },
+    "noaa_mrip2011": {
+      "eligible": 183,
+      "target_point_count_missing": 24,
+      "not_rate_ready": 163
+    },
+    "noaa_mrip2012": {
+      "eligible": 154,
+      "not_rate_ready": 189,
+      "target_point_count_missing": 26
+    },
+    "noaa_mrip2013": {
+      "not_rate_ready": 127,
+      "eligible": 136,
+      "target_point_count_missing": 19
+    },
+    "noaa_mrip2014": {
+      "not_rate_ready": 100,
+      "target_point_count_missing": 23,
+      "eligible": 113
+    },
+    "noaa_mrip2015": {
+      "eligible": 117,
+      "not_rate_ready": 122,
+      "target_point_count_missing": 19
+    },
+    "noaa_mrip2016": {
+      "eligible": 134,
+      "not_rate_ready": 135,
+      "target_point_count_missing": 39
+    },
+    "noaa_mrip2017": {
+      "not_rate_ready": 117,
+      "eligible": 133,
+      "target_point_count_missing": 24
+    },
+    "noaa_mrip2018": {
+      "not_rate_ready": 114,
+      "target_point_count_missing": 31,
+      "eligible": 127
+    },
+    "noaa_mrip2019": {
+      "eligible": 195,
+      "target_point_count_missing": 32,
+      "not_rate_ready": 102
+    },
+    "noaa_mrip2020": {
+      "eligible": 1193,
+      "not_rate_ready": 901,
+      "target_point_count_missing": 179
+    },
+    "noaa_mrip2021": {
+      "eligible": 1174,
+      "not_rate_ready": 467,
+      "target_point_count_missing": 183
+    },
+    "noaa_mrip2022": {
+      "eligible": 1009,
+      "not_rate_ready": 463,
+      "target_point_count_missing": 218
+    },
+    "noaa_mrip2023": {
+      "eligible": 1328,
+      "not_rate_ready": 298,
+      "target_point_count_missing": 158
+    },
+    "noaa_mrip2024": {
+      "eligible": 14599,
+      "not_rate_ready": 20484,
+      "reviewed_target_missing": 58443,
+      "target_point_count_missing": 2694
+    },
+    "noaa_mrip2025": {
+      "eligible": 1372,
+      "not_rate_ready": 249,
+      "target_point_count_missing": 182
+    },
+    "oldman2018": {
+      "not_rate_ready": 1105
+    },
+    "perch_fluorescence": {
+      "not_count_session": 498,
+      "not_rate_ready": 3
+    },
+    "pike_rig": {
+      "not_rate_ready": 777
+    },
+    "pole_skill2025": {
+      "not_count_session": 577,
+      "not_rate_ready": 2
+    },
+    "ru_primorye2025": {
+      "not_rate_ready": 40
+    },
+    "rybalka_target_pilot": {
+      "not_rate_ready": 1
+    },
+    "salmon2015": {
+      "not_rate_ready": 316
+    },
+    "swac_match_pilot": {
+      "not_rate_ready": 37
+    },
+    "symons2018": {
+      "not_rate_ready": 88
+    },
+    "turunen2022-perch-ice": {
+      "reviewed_target_missing": 49
+    },
+    "turunen2026-pike-cpue": {
+      "eligible": 50
+    },
+    "ua_livefish_pilot": {
+      "not_rate_ready": 14
+    },
+    "uk_carp_promotions_pilot": {
+      "not_count_session": 49,
+      "date_missing": 84,
+      "not_rate_ready": 79
+    },
+    "wdfw_inland": {
+      "not_rate_ready": 10819,
+      "reviewed_target_missing": 8955
+    }
+  },
+  "response_rows_by_group": {
+    "herbivores": 3714,
+    "piscivores": 15641,
+    "benthic_invertebrate_feeders": 5029,
+    "mixed_feeders": 3139,
+    "planktivores": 6172
+  },
+  "results": [
+    {
+      "cohort": "ayu_personal_annual_diary/source_reported_elapsed_seconds",
+      "rows": 856,
+      "train_rows_including_inner_validation": 684,
+      "test_rows": 172,
+      "unseen_species_test_rows_excluded": 0,
+      "test_start": "2021-07-03",
+      "train_end": "2021-06-26",
+      "train_membership_sha256": "791b478b5533636d2d30d502189cf59841272860501fc63cb74bc9e24786cc5f",
+      "test_membership_sha256": "761516df8cb51c997fa9d6b8c8f7775ef4c7ece2d2349fd9bdb356909a826d0a",
+      "baseline_deviance": 958.5185621414619,
+      "candidate_deviance": 932.8183344952784,
+      "relative_gain": 0.026812446478621854,
+      "groups": {
+        "herbivores": {
+          "test_rows": 172,
+          "baseline_deviance": 958.5185621414619,
+          "candidate_deviance": 932.8183344952784,
+          "relative_gain": 0.026812446478621854,
+          "uncertainty": {
+            "clusters": 172,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              -0.015636971094583778,
+              0.06568600264839737
+            ]
+          }
+        }
+      },
+      "baseline_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 5,
+          "epochs_run": 155,
+          "inner_validation_loss": -57.49699475865789,
+          "train_loss": -63.673600983786706
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 5,
+          "epochs_run": 155,
+          "inner_validation_loss": -57.49699475865789,
+          "train_loss": -63.673600983786706
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 5,
+          "epochs_run": 155,
+          "inner_validation_loss": -57.49699475865789,
+          "train_loss": -63.673600983786706
+        }
+      ],
+      "candidate_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 35,
+          "epochs_run": 185,
+          "inner_validation_loss": -57.53361008471613,
+          "train_loss": -63.75156561246412
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 27,
+          "epochs_run": 177,
+          "inner_validation_loss": -57.551336204479085,
+          "train_loss": -63.75646934185904
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 34,
+          "epochs_run": 184,
+          "inner_validation_loss": -57.547379261207816,
+          "train_loss": -63.75828700409822
+        }
+      ],
+      "weights": "01567e753fe17208.npz",
+      "weights_sha256": "cbd37697bca89b43994630622b0971ca9353f030c0fbd0f0620c09407aea28a3",
+      "status": "exploratory_only",
+      "waterbody_transfer_validated": false
+    },
+    {
+      "cohort": "casting_staff_reports/source_reported_outing_window_seconds",
+      "rows": 1154,
+      "train_rows_including_inner_validation": 946,
+      "test_rows": 208,
+      "unseen_species_test_rows_excluded": 0,
+      "test_start": "2024-09-28",
+      "train_end": "2024-09-26",
+      "train_membership_sha256": "446d3c7c5a95ccb9eb248c83879425b90c96a81bc7d4c3cd927a7bbb9f9adf8d",
+      "test_membership_sha256": "83f684a651a54eab51f9f18b4591b69063d8c1c7c363077ab8d19478699f4aa5",
+      "baseline_deviance": 1638.4641132861648,
+      "candidate_deviance": 1645.65694187755,
+      "relative_gain": -0.004389982382317209,
+      "groups": {
+        "herbivores": {
+          "test_rows": 208,
+          "baseline_deviance": 1638.4641132861648,
+          "candidate_deviance": 1645.65694187755,
+          "relative_gain": -0.004389982382317209,
+          "uncertainty": {
+            "clusters": 206,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              -0.026524251922227182,
+              0.021274587856157226
+            ]
+          }
+        }
+      },
+      "baseline_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 4,
+          "epochs_run": 154,
+          "inner_validation_loss": -33.827952547259876,
+          "train_loss": -29.97328869710366
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 4,
+          "epochs_run": 154,
+          "inner_validation_loss": -33.827952547259876,
+          "train_loss": -29.97328869710366
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 4,
+          "epochs_run": 154,
+          "inner_validation_loss": -33.827952547259876,
+          "train_loss": -29.97328869710366
+        }
+      ],
+      "candidate_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 5,
+          "epochs_run": 155,
+          "inner_validation_loss": -33.8337461341459,
+          "train_loss": -29.987337287923673
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 36,
+          "epochs_run": 186,
+          "inner_validation_loss": -33.87545638864241,
+          "train_loss": -29.99498408002497
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 89,
+          "epochs_run": 239,
+          "inner_validation_loss": -33.886698583939584,
+          "train_loss": -29.99505571813597
+        }
+      ],
+      "weights": "a7d7431c831c1663.npz",
+      "weights_sha256": "1a5de4408edf0d90546660801c03878d9e03e879fd1d5b0a72158d64bec43c5a",
+      "status": "exploratory_only",
+      "waterbody_transfer_validated": false
+    },
+    {
+      "cohort": "escanaba2021/person_seconds",
+      "rows": 6379,
+      "train_rows_including_inner_validation": 5305,
+      "test_rows": 1074,
+      "unseen_species_test_rows_excluded": 0,
+      "test_start": "2012-10-24",
+      "train_end": "2012-10-22",
+      "train_membership_sha256": "fab2488fa7671acef31b129720181ffe73bcc3b348ae39ba340100ef1a7c8fde",
+      "test_membership_sha256": "c14b03cf6129002e6a3dbef8d4abef705aa3f4fa1dbe906da63289c609de78c2",
+      "baseline_deviance": 4214.467025884715,
+      "candidate_deviance": 4171.3640884176875,
+      "relative_gain": 0.010227375656825693,
+      "groups": {
+        "piscivores": {
+          "test_rows": 1074,
+          "baseline_deviance": 4214.467025884715,
+          "candidate_deviance": 4171.3640884176875,
+          "relative_gain": 0.010227375656825693,
+          "uncertainty": {
+            "clusters": 957,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              -0.04714344853267768,
+              0.06893757895714786
+            ]
+          }
+        }
+      },
+      "baseline_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 1578,
+          "epochs_run": 1728,
+          "inner_validation_loss": -1.1783031451882497,
+          "train_loss": -1.8201890068523177
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 1578,
+          "epochs_run": 1728,
+          "inner_validation_loss": -1.1783031451882497,
+          "train_loss": -1.8201890068523177
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 1578,
+          "epochs_run": 1728,
+          "inner_validation_loss": -1.1783031451882497,
+          "train_loss": -1.8201890068523177
+        }
+      ],
+      "candidate_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 468,
+          "epochs_run": 618,
+          "inner_validation_loss": -1.3833557078944108,
+          "train_loss": -2.105504854251224
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 564,
+          "epochs_run": 714,
+          "inner_validation_loss": -1.385519209573095,
+          "train_loss": -2.108019389955441
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 773,
+          "epochs_run": 923,
+          "inner_validation_loss": -1.3833600356012927,
+          "train_loss": -2.1107688899640378
+        }
+      ],
+      "weights": "0e2317ec97c85442.npz",
+      "weights_sha256": "bb41a81810d002b734b5c2125ead324bd26cd5f053ceca530e21485a9793f6a8",
+      "status": "exploratory_only",
+      "waterbody_transfer_validated": false
+    },
+    {
+      "cohort": "gunma_personal_ayu/source_reported_elapsed_seconds",
+      "rows": 82,
+      "train_rows_including_inner_validation": 65,
+      "test_rows": 17,
+      "unseen_species_test_rows_excluded": 0,
+      "test_start": "2025-06-27",
+      "train_end": "2025-06-18",
+      "train_membership_sha256": "21a4ad0b49cd5658e17adb18404b81c15ce759c49103bae2c99e2a08b906eff2",
+      "test_membership_sha256": "81d30e91dd3da852ae1f41194925a84c7866741487ebfcd24df9d054ca2e9cfe",
+      "baseline_deviance": 385.6790465520794,
+      "candidate_deviance": 329.17255749636837,
+      "relative_gain": 0.1465116903831611,
+      "groups": {
+        "herbivores": {
+          "test_rows": 17,
+          "baseline_deviance": 385.6790465520794,
+          "candidate_deviance": 329.17255749636837,
+          "relative_gain": 0.1465116903831611,
+          "uncertainty": {
+            "clusters": 17,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              0.12271824835196807,
+              0.189904525780232
+            ]
+          }
+        }
+      },
+      "baseline_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 3,
+          "epochs_run": 153,
+          "inner_validation_loss": 0.22152543993596457,
+          "train_loss": 0.35409603868153977
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 3,
+          "epochs_run": 153,
+          "inner_validation_loss": 0.22152543993596457,
+          "train_loss": 0.35409603868153977
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 3,
+          "epochs_run": 153,
+          "inner_validation_loss": 0.22152543993596457,
+          "train_loss": 0.35409603868153977
+        }
+      ],
+      "candidate_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 11,
+          "epochs_run": 161,
+          "inner_validation_loss": 0.08996318444564744,
+          "train_loss": 0.3148071937796958
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 10,
+          "epochs_run": 160,
+          "inner_validation_loss": 0.12394062121344274,
+          "train_loss": 0.3138918582065717
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 13,
+          "epochs_run": 163,
+          "inner_validation_loss": 0.13605287371626584,
+          "train_loss": 0.3048548438867953
+        }
+      ],
+      "weights": "9e86cd1c6a6bda56.npz",
+      "weights_sha256": "8b3de614f783b03ad518a1938a8e2028a6b50dbe01a62f4404e7d1b84f24471f",
+      "status": "exploratory_only",
+      "waterbody_transfer_validated": false
+    },
+    {
+      "cohort": "katsuki_ayu_cached/source_reported_elapsed_seconds",
+      "rows": 985,
+      "train_rows_including_inner_validation": 773,
+      "test_rows": 212,
+      "unseen_species_test_rows_excluded": 0,
+      "test_start": "2012-07-16",
+      "train_end": "2012-07-15",
+      "train_membership_sha256": "971df0fc0107fabfd01a65e73778ac8b605fe4453d8aa37a44a6f1d0a3291113",
+      "test_membership_sha256": "0576e4464345c270c8e300da5cf10809000fad3c61b6ed2f4f38bdc13956b354",
+      "baseline_deviance": 680.0535111393158,
+      "candidate_deviance": 639.9779914538803,
+      "relative_gain": 0.058929950406837274,
+      "groups": {
+        "herbivores": {
+          "test_rows": 212,
+          "baseline_deviance": 680.0535111393158,
+          "candidate_deviance": 639.9779914538803,
+          "relative_gain": 0.058929950406837274,
+          "uncertainty": {
+            "clusters": 211,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              0.02979167760194759,
+              0.08635365200577834
+            ]
+          }
+        }
+      },
+      "baseline_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 2,
+          "epochs_run": 152,
+          "inner_validation_loss": -67.05210441998163,
+          "train_loss": -71.28972256444526
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 2,
+          "epochs_run": 152,
+          "inner_validation_loss": -67.05210441998163,
+          "train_loss": -71.28972256444526
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 2,
+          "epochs_run": 152,
+          "inner_validation_loss": -67.05210441998163,
+          "train_loss": -71.28972256444526
+        }
+      ],
+      "candidate_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 6,
+          "epochs_run": 156,
+          "inner_validation_loss": -67.0631856271733,
+          "train_loss": -71.33102452651924
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 2,
+          "epochs_run": 152,
+          "inner_validation_loss": -67.06306355407307,
+          "train_loss": -71.32393146831816
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 14,
+          "epochs_run": 164,
+          "inner_validation_loss": -67.0616359152445,
+          "train_loss": -71.32576281383717
+        }
+      ],
+      "weights": "a37d5896ac123aad.npz",
+      "weights_sha256": "d3e4a1b31e5e01d6e1a8fc426ba5b69ec61edc85f61274f9fc78dd34336c605c",
+      "status": "exploratory_only",
+      "waterbody_transfer_validated": false
+    },
+    {
+      "cohort": "monk2017/rod_seconds",
+      "rows": 178,
+      "train_rows_including_inner_validation": 136,
+      "test_rows": 42,
+      "unseen_species_test_rows_excluded": 0,
+      "test_start": "2015-10-02",
+      "train_end": "2015-10-01",
+      "train_membership_sha256": "57ed307d53cf0c9398028926fa4dcd29ae8f8959f16c4b0f3ae2bbd627187b91",
+      "test_membership_sha256": "fca76ff9945b249086689d8a3e0f8d29a8a0669af82f0cff7fb5e218dee84856",
+      "baseline_deviance": 41.78201454371103,
+      "candidate_deviance": 36.48475292730115,
+      "relative_gain": 0.12678329837035618,
+      "groups": {
+        "benthic_invertebrate_feeders": {
+          "test_rows": 42,
+          "baseline_deviance": 41.78201454371103,
+          "candidate_deviance": 36.48475292730115,
+          "relative_gain": 0.12678329837035618,
+          "uncertainty": {
+            "clusters": 21,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              -0.06253230775693269,
+              0.333255991317247
+            ]
+          }
+        }
+      },
+      "baseline_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 10,
+          "epochs_run": 160,
+          "inner_validation_loss": 0.4804763882672881,
+          "train_loss": 0.531998397500407
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 10,
+          "epochs_run": 160,
+          "inner_validation_loss": 0.4804763882672881,
+          "train_loss": 0.531998397500407
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 10,
+          "epochs_run": 160,
+          "inner_validation_loss": 0.4804763882672881,
+          "train_loss": 0.531998397500407
+        }
+      ],
+      "candidate_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 40,
+          "epochs_run": 190,
+          "inner_validation_loss": 0.45772882743957655,
+          "train_loss": 0.49493871366277664
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 40,
+          "epochs_run": 190,
+          "inner_validation_loss": 0.4558800256170641,
+          "train_loss": 0.499261350615384
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 54,
+          "epochs_run": 204,
+          "inner_validation_loss": 0.4603286085381944,
+          "train_loss": 0.49839786710947
+        }
+      ],
+      "weights": "da9bb113b00a01f4.npz",
+      "weights_sha256": "088d33795c5c353159710f689715611903fcf63cc31ec2c4514d98cb976fb8fc",
+      "status": "exploratory_only",
+      "waterbody_transfer_validated": false
+    },
+    {
+      "cohort": "noaa_mrip/respondent_hours_at_intercept",
+      "rows": 24011,
+      "train_rows_including_inner_validation": 7212,
+      "test_rows": 14625,
+      "unseen_species_test_rows_excluded": 2174,
+      "test_start": "2024-03-12",
+      "train_end": "2024-03-10",
+      "train_membership_sha256": "83864eab916abc0f4c9727a50638700881d7e230d49805f2c5a1ec98b6051414",
+      "test_membership_sha256": "156400dd2a2427a0129787913cc824c289432c12b774c36c68728b99571dbb47",
+      "baseline_deviance": 109788.90594014274,
+      "candidate_deviance": 108035.9181198811,
+      "relative_gain": 0.01596689397030127,
+      "groups": {
+        "benthic_invertebrate_feeders": {
+          "test_rows": 2596,
+          "baseline_deviance": 51505.38779251545,
+          "candidate_deviance": 45303.90199669299,
+          "relative_gain": 0.12040460351069592,
+          "uncertainty": {
+            "clusters": 1538,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              0.09809237973215411,
+              0.1392446352695323
+            ]
+          }
+        },
+        "herbivores": {
+          "test_rows": 51,
+          "baseline_deviance": 437.6681077990872,
+          "candidate_deviance": 470.3982508805166,
+          "relative_gain": -0.0747830205084404,
+          "uncertainty": {
+            "clusters": 49,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              -0.12567453628550904,
+              -0.024296829052835645
+            ]
+          }
+        },
+        "mixed_feeders": {
+          "test_rows": 563,
+          "baseline_deviance": 3721.629774592837,
+          "candidate_deviance": 3798.2034580493637,
+          "relative_gain": -0.020575309231263973,
+          "uncertainty": {
+            "clusters": 407,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              -0.05946480971396082,
+              0.017061994176582683
+            ]
+          }
+        },
+        "piscivores": {
+          "test_rows": 9157,
+          "baseline_deviance": 33500.27150788209,
+          "candidate_deviance": 36749.22435403365,
+          "relative_gain": -0.09698288103089345,
+          "uncertainty": {
+            "clusters": 6063,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              -0.11932450594057914,
+              -0.07487263889606899
+            ]
+          }
+        },
+        "planktivores": {
+          "test_rows": 2258,
+          "baseline_deviance": 20623.94875735326,
+          "candidate_deviance": 21714.190060224573,
+          "relative_gain": -0.052862878767704374,
+          "uncertainty": {
+            "clusters": 1362,
+            "resamples": 1000,
+            "relative_gain_ci95": [
+              -0.06583817116014676,
+              -0.03879094033723271
+            ]
+          }
+        }
+      },
+      "baseline_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 839,
+          "epochs_run": 989,
+          "inner_validation_loss": -6.588333967561908,
+          "train_loss": -6.546615821029488
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 839,
+          "epochs_run": 989,
+          "inner_validation_loss": -6.588333967561908,
+          "train_loss": -6.546615821029488
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 839,
+          "epochs_run": 989,
+          "inner_validation_loss": -6.588333967561908,
+          "train_loss": -6.546615821029488
+        }
+      ],
+      "candidate_history": [
+        {
+          "seed": 20261130,
+          "best_epoch": 125,
+          "epochs_run": 275,
+          "inner_validation_loss": -6.526801145480244,
+          "train_loss": -6.620029607146134
+        },
+        {
+          "seed": 20261131,
+          "best_epoch": 134,
+          "epochs_run": 284,
+          "inner_validation_loss": -6.53320754371101,
+          "train_loss": -6.617802478407373
+        },
+        {
+          "seed": 20261132,
+          "best_epoch": 250,
+          "epochs_run": 400,
+          "inner_validation_loss": -6.5408126182395,
+          "train_loss": -6.627868692726201
+        }
+      ],
+      "weights": "60021eb9fd7f9982.npz",
+      "weights_sha256": "c4bc9eae4f0e09b65fd0561cf764241d74cc27d8748122805fd6b3b2c6040d50",
+      "status": "exploratory_only",
+      "waterbody_transfer_validated": false
+    }
+  ],
+  "not_fitted": [
+    {
+      "cohort": "turunen2026-pike-cpue/seconds",
+      "rows": 50,
+      "reason": "insufficient_train_or_test"
+    }
+  ],
+  "confirmed_rules": 0,
+  "limitations": [
+    "Only exact reviewed directed count responses with known exposure and dates are trainable; other source facts remain inventoried.",
+    "Separate source/exposure cohorts; NOAA survey estimates are unweighted sample prediction, not population inference.",
+    "Joint species intercepts and a shared seasonal curve within each cohort; no causal interpretation or weather model claimed.",
+    "Source-reported quantities remain conditional on publication, decoys and actor scope; not natural personal CPUE.",
+    "Forward dates and whole related clusters held out. Inner validation uses clusters, not invented lakes.",
+    "No independent waterbody/region/source replication; five groups are not validated for production.",
+    "Mass event responses require another likelihood; not fitted as Poisson counts."
+  ],
+  "verification": {
+    "repeated_training_weights_identical": true,
+    "cohorts_compared": 7,
+    "all_weights_finite": true,
+    "cluster_bootstrap_resamples": 1000
+  }
+}
