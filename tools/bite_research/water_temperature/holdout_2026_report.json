@@ -1,0 +1,200 @@
+{
+  "schema": "surface-temperature-holdout-report/v1",
+  "year": 2026,
+  "profile_sha256": "af6e2bc2bc80373576f22c6c7dac898166bdf74a835da09d8e0b0bb478c7367c",
+  "parameters_refitted": false,
+  "scope": "Temporal holdout on existing Finnish lakes, June 15 to September 30",
+  "limitations": [
+    "Not a new geography or pond validation",
+    "Historical weather with assumed seven-day persistence, not archived forecasts",
+    "SYKE reporting dates; observation time, depth and uncertainty unknown",
+    "Sequential observations are dependent; no independent-day confidence claim"
+  ],
+  "empirical_radius_k": 2.8649306287275635,
+  "metrics": {
+    "rows": 1099,
+    "mae_k": 1.291461988195948,
+    "rmse_k": 1.6700185782539083,
+    "observed_interval_coverage": 0.9153776160145587,
+    "baseline_mae_k": 1.850265157955271
+  },
+  "selected_lakes": 12,
+  "evaluated_lakes": 11,
+  "development_groups": {
+    "training": {
+      "rows": 475,
+      "mae_k": 1.2241630020665715,
+      "rmse_k": 1.5762611085016438,
+      "observed_interval_coverage": 0.9347368421052632,
+      "baseline_mae_k": 1.8314147924781807
+    },
+    "test": {
+      "rows": 624,
+      "mae_k": 1.3426911843681495,
+      "rmse_k": 1.738001325388134,
+      "observed_interval_coverage": 0.9006410256410257,
+      "baseline_mae_k": 1.8646143944963252
+    }
+  },
+  "failures": {},
+  "lakes": [
+    {
+      "station": 2648,
+      "lake": 19482,
+      "name": "Tuusulanjärvi",
+      "lat": 60.414402965367564,
+      "lon": 25.036682662363372,
+      "development_role": "training",
+      "rows": 76,
+      "mae_k": 1.2865831454074428,
+      "rmse_k": 1.6656947061117917,
+      "observed_interval_coverage": 0.9078947368421053,
+      "baseline_mae_k": 1.987602102253989
+    },
+    {
+      "station": 1667,
+      "lake": 1069,
+      "name": "Saimaa",
+      "lat": 61.079484382548074,
+      "lon": 28.273423510251423,
+      "development_role": "test",
+      "rows": 108,
+      "mae_k": 1.3301058080430264,
+      "rmse_k": 1.8412446821664645,
+      "observed_interval_coverage": 0.8425925925925926,
+      "baseline_mae_k": 1.82374600770615
+    },
+    {
+      "station": 1691,
+      "lake": 20393,
+      "name": "Rautavesi",
+      "lat": 61.32858940171437,
+      "lon": 22.84633383420926,
+      "development_role": "training",
+      "rows": 0,
+      "mae_k": null,
+      "rmse_k": null,
+      "observed_interval_coverage": null,
+      "baseline_mae_k": null
+    },
+    {
+      "station": 1674,
+      "lake": 13356,
+      "name": "Päijänne (kesk. N60+78.10)",
+      "lat": 61.478643535361975,
+      "lon": 25.627657936790737,
+      "development_role": "test",
+      "rows": 108,
+      "mae_k": 1.3717050383588458,
+      "rmse_k": 1.7674276295237699,
+      "observed_interval_coverage": 0.8981481481481481,
+      "baseline_mae_k": 1.8918392824165597
+    },
+    {
+      "station": 2603,
+      "lake": 18359,
+      "name": "Kyyvesi",
+      "lat": 62.01265620255274,
+      "lon": 27.19241530612844,
+      "development_role": "training",
+      "rows": 91,
+      "mae_k": 1.2533265352819385,
+      "rmse_k": 1.4740196582128928,
+      "observed_interval_coverage": 0.967032967032967,
+      "baseline_mae_k": 1.8621025604290584
+    },
+    {
+      "station": 2601,
+      "lake": 16518,
+      "name": "Konnevesi",
+      "lat": 62.61656172118817,
+      "lon": 26.349645959444576,
+      "development_role": "test",
+      "rows": 87,
+      "mae_k": 1.1652971960972678,
+      "rmse_k": 1.4440373806303601,
+      "observed_interval_coverage": 0.9655172413793104,
+      "baseline_mae_k": 1.6243246151983814
+    },
+    {
+      "station": 1720,
+      "lake": 55588,
+      "name": "Hinjärv",
+      "lat": 62.68549149311136,
+      "lon": 21.347564922940293,
+      "development_role": "training",
+      "rows": 92,
+      "mae_k": 1.6970028068646321,
+      "rmse_k": 2.1200102695710474,
+      "observed_interval_coverage": 0.8369565217391305,
+      "baseline_mae_k": 1.924302754510887
+    },
+    {
+      "station": 1672,
+      "lake": 16960,
+      "name": "Nilakka",
+      "lat": 63.1992222755498,
+      "lon": 26.669866347162948,
+      "development_role": "test",
+      "rows": 107,
+      "mae_k": 1.124469485375892,
+      "rmse_k": 1.4442760410981115,
+      "observed_interval_coverage": 0.9626168224299065,
+      "baseline_mae_k": 1.7274223886229239
+    },
+    {
+      "station": 1699,
+      "lake": 29015,
+      "name": "Rehja-Nuasjärvi",
+      "lat": 64.16368970927985,
+      "lon": 28.238928133585475,
+      "development_role": "training",
+      "rows": 108,
+      "mae_k": 0.9597802692954734,
+      "rmse_k": 1.2381135786911535,
+      "observed_interval_coverage": 0.9907407407407407,
+      "baseline_mae_k": 1.706245262545327
+    },
+    {
+      "station": 1705,
+      "lake": 33733,
+      "name": "Oijärvi",
+      "lat": 65.6221811148957,
+      "lon": 25.93058902539229,
+      "development_role": "test",
+      "rows": 106,
+      "mae_k": 1.9723735871488732,
+      "rmse_k": 2.334619162428486,
+      "observed_interval_coverage": 0.7924528301886793,
+      "baseline_mae_k": 2.0805037358944096
+    },
+    {
+      "station": 2608,
+      "lake": 37465,
+      "name": "Ounasjärvi",
+      "lat": 68.38113862986931,
+      "lon": 23.610894305461542,
+      "development_role": "training",
+      "rows": 108,
+      "mae_k": 1.0172580083753897,
+      "rmse_k": 1.3352628060747538,
+      "observed_interval_coverage": 0.9537037037037037,
+      "baseline_mae_k": 1.7416906656193651
+    },
+    {
+      "station": 1711,
+      "lake": 43623,
+      "name": "Kevojärvi",
+      "lat": 69.75658942833583,
+      "lon": 27.003159303626965,
+      "development_role": "test",
+      "rows": 108,
+      "mae_k": 1.0673429296375911,
+      "rmse_k": 1.357476561353127,
+      "observed_interval_coverage": 0.9537037037037037,
+      "baseline_mae_k": 1.9958549789142108
+    }
+  ],
+  "protocol_sha256": "4cba75414b5fc79b8ad82f4e8e3cde6b2d3396dd46e43ea7e1c3a3221ec4925a",
+  "input_sha256": "b58a50129bd2c4a06660ad5045c74f825e61ab6cc1397bf26a597f0eb988ec86"
+}
