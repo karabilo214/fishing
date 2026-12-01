@@ -8,9 +8,33 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.bite_research import corpus_merge as corpus
+from tools.bite_research.discovery.schema import Observation
 
 
 class CorpusMergeTests(unittest.TestCase):
+    def test_existing_source_start_and_end_clocks_are_preserved(self):
+        observation = Observation(
+            source_id="test",
+            source_key="row:1",
+            evidence_kind="angling_session",
+            scientific_name="Esox lucius",
+            country="FI",
+            waterbody_key="lake",
+            method="rod_and_line",
+            local_date="2020-01-01",
+            local_start_minute=600,
+            local_end_minute=720,
+            catch_count=1,
+            effort=7200.0,
+            effort_unit="seconds",
+            effort_basis="row_measured",
+        )
+        source = {"test": {"rows": [observation], "input_sha256": "source_sha"}}
+        with patch.object(corpus.datasets, "load_catalogue", return_value=(source, [])):
+            records, _, _ = corpus.existing_units(Path("/unused"))
+        self.assertEqual(records[0]["context"]["clock_start_minute"], 600)
+        self.assertEqual(records[0]["context"]["clock_end_minute"], 720)
+
     def test_missing_waterbody_keeps_record_without_inventing_shared_location(self):
         first = corpus.unit("diary", "one", "non_fishing_diary_entry", "Unresolved", None)
         second = corpus.unit("diary", "two", "angling_report", "Unresolved", None)

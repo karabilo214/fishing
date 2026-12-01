@@ -137,7 +137,7 @@ class _Network:
         self.v = {k_: np.zeros_like(v) for k_, v in self.p.items()}
         self.t = 0
 
-    def forward(self, X, E, offset):
+    def forward(self, X, E, offset, component_mask=None):
         p = self.p
         if X.shape[1]:
             a1 = np.einsum("nki,kih->nkh", X, p["W1"]) + p["b1"]
@@ -147,10 +147,11 @@ class _Network:
             f = np.einsum("nkh,kh->nk", h2, p["W3"]) + p["b3"]
         else:
             h1 = h2 = f = np.zeros((len(offset), 0))
-        eta = offset + p["bias"][0] + f.sum(axis=1)
+        effects = f if component_mask is None else f * component_mask
+        eta = offset + p["bias"][0] + effects.sum(axis=1)
         for name, block in E.items():
             eta = eta + block @ p[f"E:{name}"]
-        cache = (X, h1, h2, E)
+        cache = (X, h1, h2, E) if component_mask is None else (X, h1, h2, E, component_mask)
         return np.clip(eta, -30, 30), f, cache
 
     def loss(self, y, eta):
@@ -158,13 +159,16 @@ class _Network:
         return float(np.mean(mu - y * eta))
 
     def gradients(self, y, eta, cache, decay, embedding_decay):
-        X, h1, h2, E = cache
+        X, h1, h2, E = cache[:4]
+        component_mask = cache[4] if len(cache) == 5 else None
         p = self.p
         n = len(y)
         d_eta = (np.exp(eta) - y) / n
         g = {"bias": np.array([d_eta.sum()])}
         if X.shape[1]:
             d_f = np.repeat(d_eta[:, None], X.shape[1], axis=1)
+            if component_mask is not None:
+                d_f *= component_mask
             g["W3"] = np.einsum("nk,nkh->kh", d_f, h2)
             g["b3"] = d_f.sum(axis=0)
             d_h2 = d_f[:, :, None] * p["W3"][None]

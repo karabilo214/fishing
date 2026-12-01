@@ -389,6 +389,7 @@ def existing_units(root):
                         "effort_basis": row.effort_basis,
                         "input_sha256": item["input_sha256"],
                         "clock_start_minute": row.local_start_minute,
+                        "clock_end_minute": row.local_end_minute,
                         "timezone": row.timezone,
                     },
                 )
