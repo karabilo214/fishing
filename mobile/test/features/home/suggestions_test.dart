@@ -1,0 +1,137 @@
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
+import 'package:drift/drift.dart' show Value;
+import 'package:drift/native.dart';
+import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/features/home/data/suggestions_repository.dart';
+import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
+import 'package:fishtactix/features/map/presentation/map_focus.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../core/network/fake_adapter.dart';
+import '../weather/weather_fixtures.dart';
+
+SuggestedWaterbody lake(
+  String id, {
+  double? distance,
+  bool favorite = false,
+  double? lat,
+  double? lon,
+}) => SuggestedWaterbody(
+  id: id,
+  name: id,
+  kind: 'lake',
+  areaM2: 1000000,
+  latitude: lat,
+  longitude: lon,
+  distanceM: distance,
+  favorite: favorite,
+);
+
+void main() {
+  group('suggest', () {
+    test('offers a near favourite first and a far one after the nearby', () {
+      final list = suggest(
+        nearby: [lake('b', distance: 3000), lake('a', distance: 800)],
+        favorites: [
+          lake('far', favorite: true, lat: 64, lon: 28),
+          lake('fav', favorite: true, lat: 61.05, lon: 24),
+        ],
+        from: (61.0, 24.0),
+      );
+      expect(list.map((w) => w.id), ['fav', 'a', 'b', 'far']);
+      expect(list.first.favorite, isTrue);
+      expect(list.first.distanceM, closeTo(5560, 50));
+    });
+
+    test('a favourite that is also nearby is listed once, as favourite', () {
+      final list = suggest(
+        nearby: [lake('a', distance: 800)],
+        favorites: [lake('a', favorite: true, lat: 61, lon: 24)],
+        from: (61.0, 24.0),
+      );
+      expect(list, hasLength(1));
+      expect(list.single.favorite, isTrue);
+      expect(list.single.distanceM, 800);
+      expect(list.single.kind, 'lake');
+    });
+  });
+
+  group('SuggestionsRepository', () {
+    late AppDatabase db;
+    late FakeAdapter adapter;
+    late DateTime now;
+    late SuggestionsRepository repo;
+    const point = GridPoint(61, 24);
+
+    setUp(() {
+      db = AppDatabase(NativeDatabase.memory());
+      adapter = FakeAdapter()
+        ..on('GET', '/waterbodies/nearby', (_) => json(200, nearbyData()));
+      final dio = Dio(BaseOptions(baseUrl: 'http://test/api/v1'))
+        ..httpClientAdapter = adapter;
+      now = DateTime(2026, 12, 1, 9);
+      repo = SuggestionsRepository(db, ApiClient(dio), clock: () => now);
+    });
+
+    tearDown(() => db.close());
+
+    test('keeps the nearest without outlines and refreshes daily', () async {
+      await repo.refresh(point);
+      expect(adapter.requests.single.queryParameters, {
+        'lat': 61.0,
+        'lon': 24.0,
+        'radius_m': 25000,
+        'limit': 10,
+      });
+      final row = await db.select(db.weatherSnapshots).getSingle();
+      expect(row.payload, isNot(contains('geometry')));
+      expect(
+        (jsonDecode(row.payload) as Map<String, Object?>)['items'],
+        hasLength(2),
+      );
+
+      now = now.add(const Duration(hours: 5));
+      await repo.refresh(point);
+      expect(adapter.requests, hasLength(1));
+      await repo.refresh(const GridPoint(61.5, 24));
+      expect(adapter.requests, hasLength(2));
+
+      final list = await repo.watch(null).first;
+      expect(list.map((w) => w.id), ['w-near', 'w-far']);
+    });
+
+    test("lists the owner's favourites with the nearby", () async {
+      await repo.refresh(point);
+      await db
+          .into(db.favoriteWaterbodies)
+          .insert(
+            FavoriteWaterbodiesCompanion.insert(
+              userId: 'guest',
+              waterbodyId: 'w-fav',
+              name: const Value('Näsijärvi'),
+              latitude: const Value(61.1),
+              longitude: const Value(24),
+              addedAt: now,
+            ),
+          );
+      final list = await repo.watch('guest').first;
+      expect(list.first.id, 'w-fav');
+      expect(list.first.favorite, isTrue);
+      expect(await repo.watch('other').first, hasLength(2));
+    });
+  });
+
+  test('the map takes a focus request once', () {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.read(mapFocusProvider.notifier).request = const MapFocus(61, 24);
+    final taken = container.read(mapFocusProvider.notifier).take();
+    expect(taken?.latitude, 61);
+    expect(container.read(mapFocusProvider.notifier).take(), isNull);
+  });
+}

@@ -5,6 +5,7 @@ import 'package:fishtactix/app/router.dart';
 import 'package:fishtactix/core/locale/locale_controller.dart';
 import 'package:fishtactix/core/sync/sync_providers.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
+import 'package:fishtactix/core/theme/theme_mode_controller.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -45,6 +46,7 @@ class _FishTactixAppState extends ConsumerState<FishTactixApp> {
       darkTheme: AppTheme.dark(),
       highContrastTheme: AppTheme.highContrastLight(),
       highContrastDarkTheme: AppTheme.highContrastDark(),
+      themeMode: ref.watch(themeModeControllerProvider),
       locale: ref.watch(localeControllerProvider),
       // Flutter 3.50 moved Material into the material_ui package: its own
       // delegates are required (the generated list still references the

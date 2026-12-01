@@ -87,6 +87,34 @@ Map<String, Object?> alertData({
   'licence': 'CC BY 4.0',
 };
 
+/// `GET /waterbodies/nearby` response: a lake next to the point and one
+/// further away.
+Map<String, Object?> nearbyData() => {
+  'data': [
+    {
+      'id': 'w-far',
+      'name': 'Kyyvesi',
+      'kind': 'lake',
+      'area_m2': 128000000,
+      'centroid': {'latitude': 61.9, 'longitude': 27.1},
+      'distance_m': 14200.0,
+      'geometry': {
+        'type': 'Point',
+        'coordinates': [27.1, 61.9],
+      },
+    },
+    {
+      'id': 'w-near',
+      'name': 'Pyhäjärvi',
+      'kind': 'lake',
+      'area_m2': 4500000,
+      'centroid': {'latitude': 61.01, 'longitude': 24.02},
+      'distance_m': 600.0,
+      'geometry': null,
+    },
+  ],
+};
+
 /// `GET /astronomy` data as the API returns it.
 Map<String, Object?> astronomyData(String date) => {
   'date': date,

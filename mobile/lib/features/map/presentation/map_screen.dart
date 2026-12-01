@@ -10,6 +10,7 @@ import 'package:fishtactix/features/favorites/presentation/favorites_sheet.dart'
 import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/offline_area.dart';
+import 'package:fishtactix/features/map/presentation/map_focus.dart';
 import 'package:fishtactix/features/map/presentation/offline_areas_sheet.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
@@ -96,11 +97,35 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   MapRepository get _repo => ref.read(mapRepositoryProvider);
 
+  /// A waterbody opened from the home screen before the map was created.
+  LatLng? _pendingFocus;
+
   @override
   void initState() {
     super.initState();
     unawaited(_loadBasemap());
     unawaited(_checkLocation());
+    // Home asks to open a waterbody; the tab stays alive between visits.
+    ref.listenManual(mapFocusProvider, (_, next) {
+      if (next != null) {
+        unawaited(Future.microtask(_applyFocus));
+      }
+    }, fireImmediately: true);
+  }
+
+  Future<void> _applyFocus() async {
+    final target = ref.read(mapFocusProvider.notifier).take();
+    if (target == null || !mounted) {
+      return;
+    }
+    final at = LatLng(target.latitude, target.longitude);
+    final controller = _controller;
+    if (controller == null) {
+      _pendingFocus = at;
+    } else {
+      await controller.animateCamera(CameraUpdate.newLatLngZoom(at, 11));
+    }
+    await _select(at);
   }
 
   Future<void> _checkLocation() async {
@@ -373,7 +398,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.navMap),
+        title: Text(l10n.mapTitle),
         actions: [
           if (owner != null)
             IconButton(
@@ -396,13 +421,32 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 MapLibreMap(
                   key: ValueKey(basemap.styleUrl),
                   styleString: basemap.styleUrl,
-                  initialCameraPosition: point == null
-                      ? const CameraPosition(target: LatLng(55, 25), zoom: 3.5)
-                      : CameraPosition(
-                          target: LatLng(point.latitude, point.longitude),
-                          zoom: 10,
+                  initialCameraPosition: switch ((_pendingFocus, point)) {
+                    (final focus?, _) => CameraPosition(
+                      target: focus,
+                      zoom: 11,
+                    ),
+                    (null, final p?) => CameraPosition(
+                      target: LatLng(p.latitude, p.longitude),
+                      zoom: 10,
+                    ),
+                    _ => const CameraPosition(
+                      target: LatLng(55, 25),
+                      zoom: 3.5,
+                    ),
+                  },
+                  onMapCreated: (controller) {
+                    _controller = controller;
+                    final focus = _pendingFocus;
+                    _pendingFocus = null;
+                    if (focus != null) {
+                      unawaited(
+                        controller.animateCamera(
+                          CameraUpdate.newLatLngZoom(focus, 11),
                         ),
-                  onMapCreated: (controller) => _controller = controller,
+                      );
+                    }
+                  },
                   // The current zoom decides what an offline area includes.
                   trackCameraPosition: true,
                   onStyleLoadedCallback: () {

@@ -6,6 +6,7 @@ import 'package:fishtactix/core/locale/locale_controller.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/core/session/session_controller.dart';
 import 'package:fishtactix/core/session/session_state.dart';
+import 'package:fishtactix/core/theme/theme_mode_controller.dart';
 import 'package:fishtactix/features/auth/presentation/google_button.dart';
 import 'package:fishtactix/features/profile/data/profile_repository.dart';
 import 'package:fishtactix/features/profile/presentation/profile_labels.dart';
@@ -136,6 +137,7 @@ class _ProfileForm extends ConsumerWidget {
         if (view.preferences case final Preference prefs)
           _UnitsSection(prefs: prefs),
         const _LanguageSection(),
+        const _ThemeSection(),
         const SizedBox(height: 32),
         OutlinedButton.icon(
           icon: const Icon(Icons.logout),
@@ -189,6 +191,7 @@ class _GuestProfile extends ConsumerWidget {
         ),
         if (prefs != null) _UnitsSection(prefs: prefs),
         const _LanguageSection(),
+        const _ThemeSection(),
       ],
     );
   }
@@ -252,6 +255,47 @@ class _LanguageSection extends ConsumerWidget {
           onChanged: (code) => ref
               .read(localeControllerProvider.notifier)
               .select(code == null || code.isEmpty ? null : Locale(code)),
+        ),
+      ],
+    );
+  }
+}
+
+class _ThemeSection extends ConsumerWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final mode = ref.watch(themeModeControllerProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Section(l10n.themeLabel),
+        SegmentedButton<ThemeMode>(
+          segments: [
+            ButtonSegment(
+              value: ThemeMode.system,
+              icon: const Icon(Icons.brightness_auto_outlined),
+              label: Text(l10n.themeSystem),
+            ),
+            ButtonSegment(
+              value: ThemeMode.light,
+              icon: const Icon(Icons.light_mode_outlined),
+              label: Text(l10n.themeLight),
+            ),
+            ButtonSegment(
+              value: ThemeMode.dark,
+              icon: const Icon(Icons.dark_mode_outlined),
+              label: Text(l10n.themeDark),
+            ),
+          ],
+          selected: {mode},
+          showSelectedIcon: false,
+          onSelectionChanged: (selected) => ref
+              .read(themeModeControllerProvider.notifier)
+              .select(selected.single),
         ),
       ],
     );

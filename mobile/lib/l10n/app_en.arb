@@ -5,7 +5,7 @@
     "description": "Application name (brand, not translated)."
   },
   "navHome": "Home",
-  "navMap": "Map",
+  "navMap": "Bites",
   "navFishing": "Fishing",
   "navTackle": "Tackle box",
   "navMore": "More",
@@ -394,6 +394,35 @@
     "placeholders": {
       "attribution": {
         "type": "String"
+      }
+    }
+  },
+  "themeLabel": "Theme",
+  "themeSystem": "As phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "mapTitle": "Bite forecast",
+  "weatherTitle": "Weather",
+  "homeWhereToFish": "Where to fish",
+  "homeOffered": "We suggest",
+  "homeFavorite": "Favourite",
+  "homeNearby": "Nearby",
+  "homeNoWaterbodies": "No waterbodies found within 25 km. Pick one on the map.",
+  "homeOpenMap": "Open the map",
+  "biteForecastTitle": "Fish and bite index",
+  "biteIndexSoon": "Bite index coming soon",
+  "biteIndexSoonShort": "soon",
+  "biteIndexValue": "Bite index {value}",
+  "biteIndexSoonNote": "The index will appear when the model has been checked on enough fishing data. We do not show made-up numbers.",
+  "fishGroupPiscivores": "Predatory fish",
+  "fishGroupBenthivores": "Bottom-feeding fish",
+  "fishGroupPlanktivores": "Plankton-eating fish",
+  "fishGroupHerbivores": "Plant-eating fish",
+  "fishGroupOmnivores": "Omnivorous fish",
+  "@biteIndexValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
       }
     }
   }

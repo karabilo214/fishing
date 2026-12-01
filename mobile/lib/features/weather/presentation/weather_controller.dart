@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:fishtactix/core/network/app_failure.dart';
+import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/data/weather_repository.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
@@ -25,7 +26,8 @@ class WeatherStatus {
   final bool positionUnavailable;
 }
 
-/// Updates weather only while the home screen is in use: on open, on
+/// Updates weather and the nearby waterbodies only while the home or weather
+/// screen is in use: on open, on
 /// return to the app and on pull-to-refresh. Nothing runs in the background.
 class WeatherController extends Notifier<WeatherStatus> {
   @override
@@ -80,12 +82,21 @@ class WeatherController extends Notifier<WeatherStatus> {
       );
       return;
     }
+    AppFailure? failed;
     try {
       await ref.read(weatherRepositoryProvider).refresh(point, force: force);
-      state = WeatherStatus(access: state.access);
     } on AppFailure catch (failure) {
-      state = WeatherStatus(access: state.access, failure: failure);
+      failed = failure;
     }
+    // The home screen's waterbodies are tied to the same approximate point.
+    try {
+      await ref
+          .read(suggestionsRepositoryProvider)
+          .refresh(point, force: force);
+    } on AppFailure catch (failure) {
+      failed ??= failure;
+    }
+    state = WeatherStatus(access: state.access, failure: failed);
   }
 }
 

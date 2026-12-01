@@ -1,0 +1,129 @@
+import 'dart:convert';
+
+import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
+import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Waterbodies for the home screen (Offline First: the screen reads only
+/// the local copy). The nearest ones are kept with the weather snapshot of
+/// the same grid point, so they go away with it on sign-out.
+class SuggestionsRepository {
+  const new(this._db, this._api, {DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now;
+
+  final AppDatabase _db;
+  final ApiClient _api;
+  final DateTime Function() _clock;
+
+  static const kind = 'nearby_waterbodies';
+  static const refreshAfter = Duration(days: 1);
+  static const radiusM = 25000;
+  static const limit = 10;
+
+  /// Fetches the nearest waterbodies when the point moved or the copy is
+  /// older than a day. Throws an `AppFailure` and keeps the old copy.
+  Future<void> refresh(GridPoint point, {bool force = false}) async {
+    final row = await (_db.select(
+      _db.weatherSnapshots,
+    )..where((s) => s.kind.equals(kind))).getSingleOrNull();
+    final now = _clock();
+    if (!force &&
+        row != null &&
+        GridPoint(row.latitude, row.longitude) == point &&
+        now.difference(row.fetchedAt) < refreshAfter) {
+      return;
+    }
+    final response = await _api.get(
+      '/waterbodies/nearby',
+      query: {
+        'lat': point.latitude,
+        'lon': point.longitude,
+        'radius_m': radiusM,
+        'limit': limit,
+      },
+    );
+    final data = response['data'];
+    final items = [
+      if (data is List<Object?>)
+        for (final item in data)
+          if (item is Map<String, Object?>)
+            // Outlines are not needed for the list and can be large.
+            {...item}..remove('geometry'),
+    ];
+    await _db
+        .into(_db.weatherSnapshots)
+        .insertOnConflictUpdate(
+          WeatherSnapshotsCompanion.insert(
+            kind: kind,
+            latitude: point.latitude,
+            longitude: point.longitude,
+            payload: jsonEncode({'items': items}),
+            fetchedAt: now,
+          ),
+        );
+  }
+
+  /// Favourites of [ownerId] first, then the nearest waterbodies.
+  Stream<List<SuggestedWaterbody>> watch(String? ownerId) => _db
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {_db.weatherSnapshots, _db.favoriteWaterbodies},
+      )
+      .watch()
+      .asyncMap((_) => _load(ownerId));
+
+  Future<List<SuggestedWaterbody>> _load(String? ownerId) async {
+    final row = await (_db.select(
+      _db.weatherSnapshots,
+    )..where((s) => s.kind.equals(kind))).getSingleOrNull();
+    final nearby = <SuggestedWaterbody>[];
+    if (row != null) {
+      final items = (jsonDecode(row.payload) as Map<String, Object?>)['items'];
+      if (items is List<Object?>) {
+        for (final item in items) {
+          if (item is Map<String, Object?>) {
+            nearby.add(SuggestedWaterbody.fromJson(item));
+          }
+        }
+      }
+    }
+    final favorites = ownerId == null
+        ? const <FavoriteWaterbodyRow>[]
+        : await (_db.select(
+            _db.favoriteWaterbodies,
+          )..where((f) => f.userId.equals(ownerId))).get();
+    return suggest(
+      nearby: nearby,
+      favorites: [
+        for (final f in favorites)
+          SuggestedWaterbody(
+            id: f.waterbodyId,
+            name: f.name,
+            kind: null,
+            areaM2: null,
+            latitude: f.latitude,
+            longitude: f.longitude,
+            distanceM: null,
+            favorite: true,
+          ),
+      ],
+      from: row == null ? null : (row.latitude, row.longitude),
+    );
+  }
+}
+
+final suggestionsRepositoryProvider = Provider<SuggestionsRepository>(
+  (ref) => SuggestionsRepository(
+    ref.watch(appDatabaseProvider),
+    ref.watch(apiClientProvider),
+  ),
+);
+
+final suggestionsProvider = StreamProvider<List<SuggestedWaterbody>>(
+  (ref) => ref
+      .watch(suggestionsRepositoryProvider)
+      .watch(ref.watch(favoritesOwnerProvider)),
+);

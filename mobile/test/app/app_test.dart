@@ -119,7 +119,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final bar = find.byType(NavigationBar);
-    for (final label in ['Home', 'Map', 'Fishing', 'Tackle box', 'More']) {
+    for (final label in ['Home', 'Bites', 'Fishing', 'Tackle box', 'More']) {
       expect(
         find.descendant(of: bar, matching: find.text(label)),
         findsOneWidget,
@@ -151,9 +151,10 @@ void main() {
     await tester.tap(find.descendant(of: bar, matching: find.text('Home')));
     await tester.pumpAndSettle();
     expect(find.text('Weather for your place'), findsOneWidget);
+    expect(find.text('Weather'), findsOneWidget, reason: 'the weather strip');
   });
 
-  appTest('home shows weather, pressure, moon and freshness offline', (
+  appTest('home offers waterbodies and opens the full weather from a strip', (
     tester,
   ) async {
     location
@@ -166,6 +167,7 @@ void main() {
         '/weather/forecast',
         (_) => json(200, {'data': forecastData()}),
       )
+      ..on('GET', '/waterbodies/nearby', (_) => json(200, nearbyData()))
       ..on(
         'GET',
         '/weather/alerts',
@@ -194,6 +196,27 @@ void main() {
 
     expect(location.requests, 1);
     expect(adapter.requests.first.queryParameters, {'lat': 61.0, 'lon': 24.0});
+    final nearby = adapter.requests.firstWhere(
+      (r) => r.path == '/waterbodies/nearby',
+    );
+    expect(nearby.queryParameters['lat'], 61.0);
+
+    // The nearest lake is offered first, with the bite index honestly
+    // pending; the weather is one strip.
+    expect(find.text('Where to fish'), findsOneWidget);
+    expect(find.text('We suggest'), findsOneWidget);
+    expect(find.text('Pyhäjärvi'), findsOneWidget);
+    expect(find.text('Bite index coming soon'), findsWidgets);
+    expect(find.text('Sleet'), findsNothing);
+    final strip = find.textContaining('1.5\u00a0°C');
+    expect(strip, findsOneWidget);
+    expect(find.textContaining('1,023.1\u00a0hPa'), findsOneWidget);
+    // A warning is in effect: badge with "!".
+    expect(find.byIcon(Icons.priority_high), findsOneWidget);
+
+    await tester.tap(strip);
+    await tester.pumpAndSettle();
+    expect(find.text('Weather'), findsOneWidget);
     expect(find.text('Weather data from MET Norway'), findsOneWidget);
     expect(find.textContaining('Updated'), findsOneWidget);
     // The official warning, as issued, with its level in words.
@@ -208,14 +231,18 @@ void main() {
     expect(find.textContaining('Falling over 3 h'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Waning gibbous'), 200);
     expect(find.text('Waning gibbous'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Where to fish'), findsOneWidget);
 
-    // Offline after a restart: the saved copy is shown with a notice.
+    // Offline after a restart: the saved copy is shown.
     adapter.routes.clear();
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 1));
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    expect(find.text('1.5\u00a0°C'), findsOneWidget);
+    expect(find.text('Pyhäjärvi'), findsOneWidget);
+    expect(find.textContaining('1.5\u00a0°C'), findsOneWidget);
   });
 
   appTest('with location off the button opens the location settings', (
@@ -232,6 +259,7 @@ void main() {
         '/weather/forecast',
         (_) => json(200, {'data': forecastData()}),
       )
+      ..on('GET', '/waterbodies/nearby', (_) => json(200, nearbyData()))
       ..on('GET', '/weather/alerts', (_) => json(200, alertsData()))
       ..on(
         'GET',
@@ -252,7 +280,7 @@ void main() {
 
     expect(location.locationSettingsOpened, 1);
     expect(location.requests, 0);
-    expect(find.text('Sleet'), findsOneWidget);
+    expect(find.textContaining('1.5\u00a0°C'), findsOneWidget);
   });
 
   appTest('without a position the user can retry by pulling down', (
@@ -278,6 +306,7 @@ void main() {
         '/weather/forecast',
         (_) => json(200, {'data': forecastData()}),
       )
+      ..on('GET', '/waterbodies/nearby', (_) => json(200, nearbyData()))
       ..on('GET', '/weather/alerts', (_) => json(200, alertsData()))
       ..on(
         'GET',
@@ -289,7 +318,8 @@ void main() {
     await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);
     await tester.pumpAndSettle();
 
-    expect(find.text('Sleet'), findsOneWidget);
+    expect(find.textContaining('1.5\u00a0°C'), findsOneWidget);
+    expect(find.text('Pyhäjärvi'), findsOneWidget);
 
     // Found on a phone: location turned off later read "try outdoors".
     location
@@ -302,7 +332,16 @@ void main() {
       find.text('Could not determine your location. Try again outdoors.'),
       findsNothing,
     );
-    expect(find.text('Sleet'), findsOneWidget, reason: 'saved copy stays');
+    await tester.dragUntilVisible(
+      find.textContaining('1.5\u00a0°C'),
+      find.byType(ListView),
+      const Offset(0, -200),
+    );
+    expect(
+      find.textContaining('1.5\u00a0°C'),
+      findsOneWidget,
+      reason: 'saved copy stays',
+    );
   });
 
   appTest('signing in with guest data asks whether to move it', (tester) async {
