@@ -1,0 +1,2249 @@
+{
+  "format": "fishtactix.heldout-first-research-review/v1",
+  "reviewed_on": "2026-12-01",
+  "run_id": "471c9fe30ce3ea34",
+  "result_sha256": "cfd9a0a11bade2f3c042085fc700df492f41c3bb16faefd2f7a87dd6571cce15",
+  "inputs": {
+    "code": {
+      "commit": "1daddebac0dcb46558a8d99ba656bc4010e302a8",
+      "dirty": true,
+      "engine_source_sha256": "1672a0941fc78df93246025dc02c2d6ddee01b2ebefc4bc3ec520b694d6c0bca"
+    },
+    "environment": {
+      "libraries": {
+        "catboost": "1.2.8",
+        "numpy": "2.3.5",
+        "pandas": "2.3.3",
+        "scipy": "1.16.3",
+        "statsmodels": "0.14.6"
+      },
+      "python": "3.12.8"
+    },
+    "experiment_sha256": "08c7a9d0b4c706850dfdfc123ebaeac2e7a27410ddc79b9a39da238d25051dfa",
+    "policy_sha256": "72b85d1225a9e8634744cb1aed8d7517faaf5dc4bede330955ef5d228a3769c7",
+    "store_content_sha256": "9f5a7c7d1281e7a46edc30c15e525e5331661189ca3b0d037dfc8c5b3266c076"
+  },
+  "specification_path": "tools/bite_research/discovery/experiments/heldout-first-v1.json",
+  "adapter_sha256": "0bd5791825ebcb65395e798fd22c1dfc2928de2e465ebd52d0e395c354e5911d",
+  "corpus_snapshot_sha256": "953cfe3ba8177bcf5702af15d180757614ba7521d65f9b6c89845bd3afad14cd",
+  "summary": {
+    "active_rules": 0,
+    "confirmed": 0,
+    "status_counts": {
+      "experimental": 2,
+      "insufficient_data": 4,
+      "rejected": 10
+    }
+  },
+  "datasets": {
+    "escanaba2021": {
+      "adapter_sha256": "0bd5791825ebcb65395e798fd22c1dfc2928de2e465ebd52d0e395c354e5911d",
+      "corpus_sha256": "953cfe3ba8177bcf5702af15d180757614ba7521d65f9b6c89845bd3afad14cd",
+      "licence": null,
+      "observations": 6379,
+      "release_blockers": [
+        "licence_unresolved",
+        "single_waterbody"
+      ],
+      "response_contract": "Exact target species count per reported person-second; species rows from one source session are not independent new outings.",
+      "source_csv_sha256": "24eb323285a19b6ecea2605f08ca2b56262f0cdb5376158d7d3a03c0ce218dcf",
+      "study_group": "escanaba_creel",
+      "waterbody_contract": "Single named lake only; interview districts and publication IDs are never treated as waterbodies."
+    },
+    "turunen2022-perch-ice": {
+      "citation": "Turunen et al., doi:10.1111/fme.12603; data doi:10.6084/m9.figshare.20065646.v1",
+      "input": "primary-studies/perch-ice-audit.json",
+      "input_sha256": "26fa5ec9d0b6b6d5fe556c5f8240285318ec717f0ade9f61968298933286e4ec",
+      "licence": "CC BY 4.0",
+      "rows": 49,
+      "study_group": "turunen-finland"
+    },
+    "turunen2026-pike-cpue": {
+      "citation": "Turunen et al. 2026, doi:10.1111/fme.70090; data doi:10.6084/m9.figshare.28430537.v1",
+      "input": "primary-studies/pike-survey.json",
+      "input_sha256": "a7d776535065db97b23a4886e193d04fd4dcd517228b188a53d0bad77c2b9c99",
+      "licence": "CC BY 4.0",
+      "rows": 50,
+      "study_group": "turunen-finland"
+    }
+  },
+  "checks": [
+    {
+      "species": "Esox lucius",
+      "dataset": "turunen2026-pike-cpue",
+      "factor": "pike_density",
+      "adjustments": [],
+      "family": "glm_poisson",
+      "status": "experimental",
+      "rows": 50,
+      "waterbodies": 8,
+      "gate_checks": {
+        "all_schemes_estimable": true,
+        "bootstrap_lower_bound": false,
+        "confidence_interval_excludes_zero": true,
+        "fold_win_fraction": true,
+        "held_out_improvement": true,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true,
+        "sign_stability": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 35.50330746901057,
+          "bootstrap_lower_relative_improvement": null,
+          "candidate_deviance": 29.050543664807183,
+          "fold_win_fraction": 1.0,
+          "folds": [
+            {
+              "baseline_deviance": 23.474696784427607,
+              "candidate_deviance": 18.753679548118576,
+              "held_out": "2021",
+              "status": "ok",
+              "test_rows": 17
+            },
+            {
+              "baseline_deviance": 12.028610684582965,
+              "candidate_deviance": 10.296864116688607,
+              "held_out": "2024",
+              "status": "ok",
+              "test_rows": 6
+            }
+          ],
+          "relative_improvement": 0.18175106107609132,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 65.76232748481932,
+          "bootstrap_lower_relative_improvement": -0.05021176704118295,
+          "candidate_deviance": 61.56759763007703,
+          "fold_win_fraction": 0.75,
+          "folds": [
+            {
+              "baseline_deviance": 0.8728456367207932,
+              "candidate_deviance": 0.5772572041923502,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Majajärvi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 4.730832467095707,
+              "candidate_deviance": 4.4568452454021745,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Valkea-Kotinen",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 12.561046377634561,
+              "candidate_deviance": 10.62666551857114,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Aitalampi",
+              "status": "ok",
+              "test_rows": 9
+            },
+            {
+              "baseline_deviance": 1.9958506523412858,
+              "candidate_deviance": 1.6283797067056263,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Hirskikaanrasku",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 2.774182037435586,
+              "candidate_deviance": 2.9915321834930495,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 6.237006237006231,
+              "candidate_deviance": 4.723294891000029,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Synkkä-Rasky",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 9.088483846985238,
+              "candidate_deviance": 6.287759450960607,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Valkealampi",
+              "status": "ok",
+              "test_rows": 5
+            },
+            {
+              "baseline_deviance": 27.502080229599915,
+              "candidate_deviance": 30.275863429752054,
+              "held_out": "turunen2026-pike-cpue:Rovaniemi:Perälampi",
+              "status": "ok",
+              "test_rows": 20
+            }
+          ],
+          "relative_improvement": 0.06378621340174752,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Esox lucius",
+      "dataset": "turunen2026-pike-cpue",
+      "factor": "pike_density",
+      "adjustments": [],
+      "family": "negative_binomial",
+      "status": "experimental",
+      "rows": 50,
+      "waterbodies": 8,
+      "gate_checks": {
+        "all_schemes_estimable": true,
+        "bootstrap_lower_bound": false,
+        "confidence_interval_excludes_zero": true,
+        "fold_win_fraction": true,
+        "held_out_improvement": true,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true,
+        "sign_stability": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 35.49509998939638,
+          "bootstrap_lower_relative_improvement": null,
+          "candidate_deviance": 29.05061373821391,
+          "fold_win_fraction": 1.0,
+          "folds": [
+            {
+              "baseline_deviance": 23.493243110809,
+              "candidate_deviance": 18.753782255172837,
+              "held_out": "2021",
+              "status": "ok",
+              "test_rows": 17
+            },
+            {
+              "baseline_deviance": 12.001856878587375,
+              "candidate_deviance": 10.296831483041077,
+              "held_out": "2024",
+              "status": "ok",
+              "test_rows": 6
+            }
+          ],
+          "relative_improvement": 0.18155988440961315,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 65.71723360433866,
+          "bootstrap_lower_relative_improvement": -0.05787855667946714,
+          "candidate_deviance": 61.88264875381916,
+          "fold_win_fraction": 0.625,
+          "folds": [
+            {
+              "baseline_deviance": 0.859001716343979,
+              "candidate_deviance": 0.588010877260987,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Majajärvi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 4.677818859158535,
+              "candidate_deviance": 4.761017642586908,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Valkea-Kotinen",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 12.531174348760612,
+              "candidate_deviance": 10.626625137030114,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Aitalampi",
+              "status": "ok",
+              "test_rows": 9
+            },
+            {
+              "baseline_deviance": 2.0062007976951453,
+              "candidate_deviance": 1.6284841056583352,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Hirskikaanrasku",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 2.7735664572272607,
+              "candidate_deviance": 2.991546525121502,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 6.255869339565292,
+              "candidate_deviance": 4.723286087768738,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Synkkä-Rasky",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 9.110729058086685,
+              "candidate_deviance": 6.287749489697683,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Valkealampi",
+              "status": "ok",
+              "test_rows": 5
+            },
+            {
+              "baseline_deviance": 27.502873027501156,
+              "candidate_deviance": 30.275928888694892,
+              "held_out": "turunen2026-pike-cpue:Rovaniemi:Perälampi",
+              "status": "ok",
+              "test_rows": 20
+            }
+          ],
+          "relative_improvement": 0.05834976063670365,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Esox lucius",
+      "dataset": "turunen2026-pike-cpue",
+      "factor": "water_temperature",
+      "adjustments": [],
+      "family": "glm_poisson",
+      "status": "rejected",
+      "rows": 50,
+      "waterbodies": 8,
+      "gate_checks": {
+        "held_out_improvement": false,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 35.50330746901057,
+          "bootstrap_lower_relative_improvement": null,
+          "candidate_deviance": 37.270973851708185,
+          "fold_win_fraction": 0.5,
+          "folds": [
+            {
+              "baseline_deviance": 23.474696784427607,
+              "candidate_deviance": 23.328278158375294,
+              "held_out": "2021",
+              "status": "ok",
+              "test_rows": 17
+            },
+            {
+              "baseline_deviance": 12.028610684582965,
+              "candidate_deviance": 13.94269569333289,
+              "held_out": "2024",
+              "status": "ok",
+              "test_rows": 6
+            }
+          ],
+          "relative_improvement": -0.04978878050278945,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 65.76232748481932,
+          "bootstrap_lower_relative_improvement": -0.13338844829461322,
+          "candidate_deviance": 71.6540773321355,
+          "fold_win_fraction": 0.375,
+          "folds": [
+            {
+              "baseline_deviance": 0.8728456367207932,
+              "candidate_deviance": 0.8535119993572883,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Majajärvi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 4.730832467095707,
+              "candidate_deviance": 4.702350843002805,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Valkea-Kotinen",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 12.561046377634561,
+              "candidate_deviance": 14.87753025405004,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Aitalampi",
+              "status": "ok",
+              "test_rows": 9
+            },
+            {
+              "baseline_deviance": 1.9958506523412858,
+              "candidate_deviance": 2.084477731431733,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Hirskikaanrasku",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 2.774182037435586,
+              "candidate_deviance": 2.777858763807141,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 6.237006237006231,
+              "candidate_deviance": 6.649983164326155,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Synkkä-Rasky",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 9.088483846985238,
+              "candidate_deviance": 9.069996100625875,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Valkealampi",
+              "status": "ok",
+              "test_rows": 5
+            },
+            {
+              "baseline_deviance": 27.502080229599915,
+              "candidate_deviance": 30.63836847553446,
+              "held_out": "turunen2026-pike-cpue:Rovaniemi:Perälampi",
+              "status": "ok",
+              "test_rows": 20
+            }
+          ],
+          "relative_improvement": -0.08959156515067442,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Esox lucius",
+      "dataset": "turunen2026-pike-cpue",
+      "factor": "water_temperature",
+      "adjustments": [],
+      "family": "negative_binomial",
+      "status": "rejected",
+      "rows": 50,
+      "waterbodies": 8,
+      "gate_checks": {
+        "held_out_improvement": false,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 35.49509998939638,
+          "bootstrap_lower_relative_improvement": null,
+          "candidate_deviance": 37.28696135172912,
+          "fold_win_fraction": 0.5,
+          "folds": [
+            {
+              "baseline_deviance": 23.493243110809,
+              "candidate_deviance": 23.32830244469687,
+              "held_out": "2021",
+              "status": "ok",
+              "test_rows": 17
+            },
+            {
+              "baseline_deviance": 12.001856878587375,
+              "candidate_deviance": 13.958658907032245,
+              "held_out": "2024",
+              "status": "ok",
+              "test_rows": 6
+            }
+          ],
+          "relative_improvement": -0.05048193589729372,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 65.71723360433866,
+          "bootstrap_lower_relative_improvement": -0.13698124458178462,
+          "candidate_deviance": 71.71164352344339,
+          "fold_win_fraction": 0.375,
+          "folds": [
+            {
+              "baseline_deviance": 0.859001716343979,
+              "candidate_deviance": 0.8395777211807041,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Majajärvi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 4.677818859158535,
+              "candidate_deviance": 4.649725391850508,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Valkea-Kotinen",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 12.531174348760612,
+              "candidate_deviance": 14.92486616513279,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Aitalampi",
+              "status": "ok",
+              "test_rows": 9
+            },
+            {
+              "baseline_deviance": 2.0062007976951453,
+              "candidate_deviance": 2.0984779860172704,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Hirskikaanrasku",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 2.7735664572272607,
+              "candidate_deviance": 2.7793848147661904,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 6.255869339565292,
+              "candidate_deviance": 6.674531899886525,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Synkkä-Rasky",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 9.110729058086685,
+              "candidate_deviance": 9.089233925081949,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Valkealampi",
+              "status": "ok",
+              "test_rows": 5
+            },
+            {
+              "baseline_deviance": 27.502873027501156,
+              "candidate_deviance": 30.655845619527447,
+              "held_out": "turunen2026-pike-cpue:Rovaniemi:Perälampi",
+              "status": "ok",
+              "test_rows": 20
+            }
+          ],
+          "relative_improvement": -0.0912151895375732,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Esox lucius",
+      "dataset": "turunen2026-pike-cpue",
+      "factor": "day_of_year",
+      "adjustments": [],
+      "family": "glm_poisson",
+      "status": "rejected",
+      "rows": 50,
+      "waterbodies": 8,
+      "gate_checks": {
+        "held_out_improvement": false,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 35.50330746901057,
+          "bootstrap_lower_relative_improvement": null,
+          "candidate_deviance": 40.688372875350424,
+          "fold_win_fraction": 0.0,
+          "folds": [
+            {
+              "baseline_deviance": 23.474696784427607,
+              "candidate_deviance": 25.70066260824135,
+              "held_out": "2021",
+              "status": "ok",
+              "test_rows": 17
+            },
+            {
+              "baseline_deviance": 12.028610684582965,
+              "candidate_deviance": 14.987710267109074,
+              "held_out": "2024",
+              "status": "ok",
+              "test_rows": 6
+            }
+          ],
+          "relative_improvement": -0.1460445737588164,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 65.76232748481932,
+          "bootstrap_lower_relative_improvement": -0.1995095833216666,
+          "candidate_deviance": 67.08088045410368,
+          "fold_win_fraction": 0.75,
+          "folds": [
+            {
+              "baseline_deviance": 0.8728456367207932,
+              "candidate_deviance": 0.5194503422362224,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Majajärvi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 4.730832467095707,
+              "candidate_deviance": 3.1467687841890966,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Valkea-Kotinen",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 12.561046377634561,
+              "candidate_deviance": 16.416410680486052,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Aitalampi",
+              "status": "ok",
+              "test_rows": 9
+            },
+            {
+              "baseline_deviance": 1.9958506523412858,
+              "candidate_deviance": 1.8874514061025698,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Hirskikaanrasku",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 2.774182037435586,
+              "candidate_deviance": 2.7384772101251484,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 6.237006237006231,
+              "candidate_deviance": 5.42273960036654,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Synkkä-Rasky",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 9.088483846985238,
+              "candidate_deviance": 11.393109982281594,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Valkealampi",
+              "status": "ok",
+              "test_rows": 5
+            },
+            {
+              "baseline_deviance": 27.502080229599915,
+              "candidate_deviance": 25.556472448316455,
+              "held_out": "turunen2026-pike-cpue:Rovaniemi:Perälampi",
+              "status": "ok",
+              "test_rows": 20
+            }
+          ],
+          "relative_improvement": -0.020050278323691193,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Esox lucius",
+      "dataset": "turunen2026-pike-cpue",
+      "factor": "day_of_year",
+      "adjustments": [],
+      "family": "negative_binomial",
+      "status": "rejected",
+      "rows": 50,
+      "waterbodies": 8,
+      "gate_checks": {
+        "held_out_improvement": false,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 35.49509998939638,
+          "bootstrap_lower_relative_improvement": null,
+          "candidate_deviance": 40.68837727239054,
+          "fold_win_fraction": 0.0,
+          "folds": [
+            {
+              "baseline_deviance": 23.493243110809,
+              "candidate_deviance": 25.700664345680703,
+              "held_out": "2021",
+              "status": "ok",
+              "test_rows": 17
+            },
+            {
+              "baseline_deviance": 12.001856878587375,
+              "candidate_deviance": 14.987712926709838,
+              "held_out": "2024",
+              "status": "ok",
+              "test_rows": 6
+            }
+          ],
+          "relative_improvement": -0.14630969583253947,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 65.71723360433866,
+          "bootstrap_lower_relative_improvement": -0.20881235234987294,
+          "candidate_deviance": 66.91170710953341,
+          "fold_win_fraction": 0.75,
+          "folds": [
+            {
+              "baseline_deviance": 0.859001716343979,
+              "candidate_deviance": 0.5097176216605338,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Majajärvi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 4.677818859158535,
+              "candidate_deviance": 3.06525262390954,
+              "held_out": "turunen2026-pike-cpue:Hämeenlinna:Valkea-Kotinen",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 12.531174348760612,
+              "candidate_deviance": 16.41641521478691,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Aitalampi",
+              "status": "ok",
+              "test_rows": 9
+            },
+            {
+              "baseline_deviance": 2.0062007976951453,
+              "candidate_deviance": 1.8858880150630855,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Hirskikaanrasku",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 2.7735664572272607,
+              "candidate_deviance": 2.740018973875536,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 6.255869339565292,
+              "candidate_deviance": 5.414711815649017,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Synkkä-Rasky",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 9.110729058086685,
+              "candidate_deviance": 11.393112101475353,
+              "held_out": "turunen2026-pike-cpue:Lieksa:Valkealampi",
+              "status": "ok",
+              "test_rows": 5
+            },
+            {
+              "baseline_deviance": 27.502873027501156,
+              "candidate_deviance": 25.486590743113435,
+              "held_out": "turunen2026-pike-cpue:Rovaniemi:Perälampi",
+              "status": "ok",
+              "test_rows": 20
+            }
+          ],
+          "relative_improvement": -0.0181759553724716,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Perca fluviatilis",
+      "dataset": "turunen2022-perch-ice",
+      "factor": "session_midpoint",
+      "adjustments": [],
+      "family": "glm_poisson",
+      "status": "rejected",
+      "rows": 49,
+      "waterbodies": 11,
+      "gate_checks": {
+        "held_out_improvement": false,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 253.94782254173722,
+          "bootstrap_lower_relative_improvement": -0.1292845074736911,
+          "candidate_deviance": 266.9685701503715,
+          "fold_win_fraction": 0.375,
+          "folds": [
+            {
+              "baseline_deviance": 15.175092327611651,
+              "candidate_deviance": 13.780837970214339,
+              "held_out": "2021-04-06",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 51.51674641148327,
+              "candidate_deviance": 53.41573938222826,
+              "held_out": "2021-04-07",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 32.030152975127784,
+              "candidate_deviance": 35.628327526888754,
+              "held_out": "2021-04-12",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 73.6789229140384,
+              "candidate_deviance": 76.89770075779148,
+              "held_out": "2021-04-13",
+              "status": "ok",
+              "test_rows": 10
+            },
+            {
+              "baseline_deviance": 24.762618601523776,
+              "candidate_deviance": 22.089986419972615,
+              "held_out": "2021-04-14",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 37.81470296856011,
+              "candidate_deviance": 47.27894595635306,
+              "held_out": "2021-04-15",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 13.35403576918648,
+              "candidate_deviance": 12.036735207633582,
+              "held_out": "2021-04-16",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 5.6155505742057485,
+              "candidate_deviance": 5.840296929289366,
+              "held_out": "2021-04-17",
+              "status": "ok",
+              "test_rows": 1
+            }
+          ],
+          "relative_improvement": -0.051273318582970906,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 442.4846423613956,
+          "bootstrap_lower_relative_improvement": -0.08346271479408607,
+          "candidate_deviance": 457.6271949913432,
+          "fold_win_fraction": 0.5454545454545454,
+          "folds": [
+            {
+              "baseline_deviance": 55.94998712854763,
+              "candidate_deviance": 55.463089352846374,
+              "held_out": "turunen2022-perch-ice:Aitalampi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 137.89791611991294,
+              "candidate_deviance": 144.02037383905287,
+              "held_out": "turunen2022-perch-ice:Hirsikankaan rasku",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 38.42288829918502,
+              "candidate_deviance": 36.76403577684451,
+              "held_out": "turunen2022-perch-ice:Hukkalampi",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 11.931016562938872,
+              "candidate_deviance": 12.88509348290325,
+              "held_out": "turunen2022-perch-ice:Iso Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 30.733242423015554,
+              "candidate_deviance": 29.68141859405561,
+              "held_out": "turunen2022-perch-ice:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 41.757582771158845,
+              "candidate_deviance": 40.4677047418512,
+              "held_out": "turunen2022-perch-ice:Kangas-Piilo",
+              "status": "ok",
+              "test_rows": 5
+            },
+            {
+              "baseline_deviance": 36.07625875835099,
+              "candidate_deviance": 35.811596385149294,
+              "held_out": "turunen2022-perch-ice:Litmonlampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 24.62153733390908,
+              "candidate_deviance": 30.47995672876923,
+              "held_out": "turunen2022-perch-ice:Pieni Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 20.54859679720947,
+              "candidate_deviance": 22.953062359105715,
+              "held_out": "turunen2022-perch-ice:Pieni-Piilo",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 28.063309051014777,
+              "candidate_deviance": 33.69994877122258,
+              "held_out": "turunen2022-perch-ice:Valkea Mäntyjärvi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 16.482307116152377,
+              "candidate_deviance": 15.400914959542565,
+              "held_out": "turunen2022-perch-ice:Valkealampi",
+              "status": "ok",
+              "test_rows": 4
+            }
+          ],
+          "relative_improvement": -0.034221645635285236,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Perca fluviatilis",
+      "dataset": "turunen2022-perch-ice",
+      "factor": "session_midpoint",
+      "adjustments": [],
+      "family": "negative_binomial",
+      "status": "rejected",
+      "rows": 49,
+      "waterbodies": 11,
+      "gate_checks": {
+        "held_out_improvement": false,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 252.4153549636457,
+          "bootstrap_lower_relative_improvement": -0.09439184001158159,
+          "candidate_deviance": 261.5552719186745,
+          "fold_win_fraction": 0.375,
+          "folds": [
+            {
+              "baseline_deviance": 15.164138103144092,
+              "candidate_deviance": 14.1757808497618,
+              "held_out": "2021-04-06",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 51.34761319468934,
+              "candidate_deviance": 52.58796213491784,
+              "held_out": "2021-04-07",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 30.03257001242906,
+              "candidate_deviance": 31.892289244430717,
+              "held_out": "2021-04-12",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 75.18270493862636,
+              "candidate_deviance": 77.240955927325,
+              "held_out": "2021-04-13",
+              "status": "ok",
+              "test_rows": 10
+            },
+            {
+              "baseline_deviance": 24.92838559614414,
+              "candidate_deviance": 23.137945223847048,
+              "held_out": "2021-04-14",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 37.161059832988784,
+              "candidate_deviance": 43.95249861659233,
+              "held_out": "2021-04-15",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 13.627490156683349,
+              "candidate_deviance": 13.539200713764435,
+              "held_out": "2021-04-16",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 4.971393128940601,
+              "candidate_deviance": 5.02863920803534,
+              "held_out": "2021-04-17",
+              "status": "ok",
+              "test_rows": 1
+            }
+          ],
+          "relative_improvement": -0.036209829454888716,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 445.98987823823836,
+          "bootstrap_lower_relative_improvement": -0.07109178878932935,
+          "candidate_deviance": 463.8917222564314,
+          "fold_win_fraction": 0.5454545454545454,
+          "folds": [
+            {
+              "baseline_deviance": 56.408337909356085,
+              "candidate_deviance": 56.00841843031105,
+              "held_out": "turunen2022-perch-ice:Aitalampi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 139.45910378230317,
+              "candidate_deviance": 151.45811013314238,
+              "held_out": "turunen2022-perch-ice:Hirsikankaan rasku",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 35.96436407092361,
+              "candidate_deviance": 35.217740940268094,
+              "held_out": "turunen2022-perch-ice:Hukkalampi",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 11.735117226243668,
+              "candidate_deviance": 12.168170363659033,
+              "held_out": "turunen2022-perch-ice:Iso Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 31.82473279818635,
+              "candidate_deviance": 31.23833762655585,
+              "held_out": "turunen2022-perch-ice:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 42.14000556478544,
+              "candidate_deviance": 41.706761411361725,
+              "held_out": "turunen2022-perch-ice:Kangas-Piilo",
+              "status": "ok",
+              "test_rows": 5
+            },
+            {
+              "baseline_deviance": 37.926310411050125,
+              "candidate_deviance": 37.88752755562899,
+              "held_out": "turunen2022-perch-ice:Litmonlampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 23.80481882025127,
+              "candidate_deviance": 27.12100949679442,
+              "held_out": "turunen2022-perch-ice:Pieni Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 21.294751285355897,
+              "candidate_deviance": 23.054249300124717,
+              "held_out": "turunen2022-perch-ice:Pieni-Piilo",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 28.122210754408943,
+              "candidate_deviance": 31.211363550579115,
+              "held_out": "turunen2022-perch-ice:Valkea Mäntyjärvi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 17.310125615373792,
+              "candidate_deviance": 16.82003344800606,
+              "held_out": "turunen2022-perch-ice:Valkealampi",
+              "status": "ok",
+              "test_rows": 4
+            }
+          ],
+          "relative_improvement": -0.040139574666827466,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Perca fluviatilis",
+      "dataset": "turunen2022-perch-ice",
+      "factor": "snow_thickness",
+      "adjustments": [],
+      "family": "glm_poisson",
+      "status": "rejected",
+      "rows": 49,
+      "waterbodies": 11,
+      "gate_checks": {
+        "held_out_improvement": false,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 253.94782254173722,
+          "bootstrap_lower_relative_improvement": -0.06956128404466584,
+          "candidate_deviance": 263.1517891022744,
+          "fold_win_fraction": 0.125,
+          "folds": [
+            {
+              "baseline_deviance": 15.175092327611651,
+              "candidate_deviance": 15.489578272942946,
+              "held_out": "2021-04-06",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 51.51674641148327,
+              "candidate_deviance": 56.92307692307701,
+              "held_out": "2021-04-07",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 32.030152975127784,
+              "candidate_deviance": 33.936514394376644,
+              "held_out": "2021-04-12",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 73.6789229140384,
+              "candidate_deviance": 74.91125992072742,
+              "held_out": "2021-04-13",
+              "status": "ok",
+              "test_rows": 10
+            },
+            {
+              "baseline_deviance": 24.762618601523776,
+              "candidate_deviance": 24.90865506804105,
+              "held_out": "2021-04-14",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 37.81470296856011,
+              "candidate_deviance": 38.167726990191646,
+              "held_out": "2021-04-15",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 13.35403576918648,
+              "candidate_deviance": 13.496095021981086,
+              "held_out": "2021-04-16",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 5.6155505742057485,
+              "candidate_deviance": 5.318882510936611,
+              "held_out": "2021-04-17",
+              "status": "ok",
+              "test_rows": 1
+            }
+          ],
+          "relative_improvement": -0.0362435340788341,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 442.4846423613956,
+          "bootstrap_lower_relative_improvement": -0.07006075343510572,
+          "candidate_deviance": 466.87109970178335,
+          "fold_win_fraction": 0.18181818181818182,
+          "folds": [
+            {
+              "baseline_deviance": 55.94998712854763,
+              "candidate_deviance": 57.85307640644341,
+              "held_out": "turunen2022-perch-ice:Aitalampi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 137.89791611991294,
+              "candidate_deviance": 146.8532606890429,
+              "held_out": "turunen2022-perch-ice:Hirsikankaan rasku",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 38.42288829918502,
+              "candidate_deviance": 42.67114789644949,
+              "held_out": "turunen2022-perch-ice:Hukkalampi",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 11.931016562938872,
+              "candidate_deviance": 11.763541326077984,
+              "held_out": "turunen2022-perch-ice:Iso Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 30.733242423015554,
+              "candidate_deviance": 33.03290651043148,
+              "held_out": "turunen2022-perch-ice:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 41.757582771158845,
+              "candidate_deviance": 43.799866169271795,
+              "held_out": "turunen2022-perch-ice:Kangas-Piilo",
+              "status": "ok",
+              "test_rows": 5
+            },
+            {
+              "baseline_deviance": 36.07625875835099,
+              "candidate_deviance": 38.3605730099534,
+              "held_out": "turunen2022-perch-ice:Litmonlampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 24.62153733390908,
+              "candidate_deviance": 24.40735364013674,
+              "held_out": "turunen2022-perch-ice:Pieni Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 20.54859679720947,
+              "candidate_deviance": 21.559878565560847,
+              "held_out": "turunen2022-perch-ice:Pieni-Piilo",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 28.063309051014777,
+              "candidate_deviance": 28.94782311268299,
+              "held_out": "turunen2022-perch-ice:Valkea Mäntyjärvi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 16.482307116152377,
+              "candidate_deviance": 17.621672375732306,
+              "held_out": "turunen2022-perch-ice:Valkealampi",
+              "status": "ok",
+              "test_rows": 4
+            }
+          ],
+          "relative_improvement": -0.055112550822657355,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Perca fluviatilis",
+      "dataset": "turunen2022-perch-ice",
+      "factor": "snow_thickness",
+      "adjustments": [],
+      "family": "negative_binomial",
+      "status": "rejected",
+      "rows": 49,
+      "waterbodies": 11,
+      "gate_checks": {
+        "held_out_improvement": false,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 252.4153549636457,
+          "bootstrap_lower_relative_improvement": -0.0905040622813877,
+          "candidate_deviance": 261.6137079530069,
+          "fold_win_fraction": 0.375,
+          "folds": [
+            {
+              "baseline_deviance": 15.164138103144092,
+              "candidate_deviance": 15.489578272942948,
+              "held_out": "2021-04-06",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 51.34761319468934,
+              "candidate_deviance": 56.92307692307726,
+              "held_out": "2021-04-07",
+              "status": "ok",
+              "test_rows": 3
+            },
+            {
+              "baseline_deviance": 30.03257001242906,
+              "candidate_deviance": 33.95427207774439,
+              "held_out": "2021-04-12",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 75.18270493862636,
+              "candidate_deviance": 75.11618110524613,
+              "held_out": "2021-04-13",
+              "status": "ok",
+              "test_rows": 10
+            },
+            {
+              "baseline_deviance": 24.92838559614414,
+              "candidate_deviance": 26.195554224854064,
+              "held_out": "2021-04-14",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 37.161059832988784,
+              "candidate_deviance": 35.606876895361104,
+              "held_out": "2021-04-15",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 13.627490156683349,
+              "candidate_deviance": 14.318460671126617,
+              "held_out": "2021-04-16",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 4.971393128940601,
+              "candidate_deviance": 4.0097077826543845,
+              "held_out": "2021-04-17",
+              "status": "ok",
+              "test_rows": 1
+            }
+          ],
+          "relative_improvement": -0.0364413369015763,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 445.98987823823836,
+          "bootstrap_lower_relative_improvement": -0.11006889968526423,
+          "candidate_deviance": 472.0725574961272,
+          "fold_win_fraction": 0.2727272727272727,
+          "folds": [
+            {
+              "baseline_deviance": 56.408337909356085,
+              "candidate_deviance": 55.49729035495928,
+              "held_out": "turunen2022-perch-ice:Aitalampi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 139.45910378230317,
+              "candidate_deviance": 142.28075352821784,
+              "held_out": "turunen2022-perch-ice:Hirsikankaan rasku",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 35.96436407092361,
+              "candidate_deviance": 44.11952473218265,
+              "held_out": "turunen2022-perch-ice:Hukkalampi",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 11.735117226243668,
+              "candidate_deviance": 11.370268848233893,
+              "held_out": "turunen2022-perch-ice:Iso Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 31.82473279818635,
+              "candidate_deviance": 35.72696114733877,
+              "held_out": "turunen2022-perch-ice:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 42.14000556478544,
+              "candidate_deviance": 45.131458054145384,
+              "held_out": "turunen2022-perch-ice:Kangas-Piilo",
+              "status": "ok",
+              "test_rows": 5
+            },
+            {
+              "baseline_deviance": 37.926310411050125,
+              "candidate_deviance": 42.16312693385841,
+              "held_out": "turunen2022-perch-ice:Litmonlampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 23.80481882025127,
+              "candidate_deviance": 22.21159958901678,
+              "held_out": "turunen2022-perch-ice:Pieni Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 21.294751285355897,
+              "candidate_deviance": 23.256162443738603,
+              "held_out": "turunen2022-perch-ice:Pieni-Piilo",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 28.122210754408943,
+              "candidate_deviance": 30.65701605010361,
+              "held_out": "turunen2022-perch-ice:Valkea Mäntyjärvi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 17.310125615373792,
+              "candidate_deviance": 19.658395814332003,
+              "held_out": "turunen2022-perch-ice:Valkealampi",
+              "status": "ok",
+              "test_rows": 4
+            }
+          ],
+          "relative_improvement": -0.05848267086446307,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Perca fluviatilis",
+      "dataset": "turunen2022-perch-ice",
+      "factor": "bottom_oxygen_saturation",
+      "adjustments": [],
+      "family": "glm_poisson",
+      "status": "rejected",
+      "rows": 42,
+      "waterbodies": 9,
+      "gate_checks": {
+        "held_out_improvement": false,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 187.4652644439079,
+          "bootstrap_lower_relative_improvement": -0.047854400591724015,
+          "candidate_deviance": 190.64737307661343,
+          "fold_win_fraction": 0.25,
+          "folds": [
+            {
+              "baseline_deviance": 0.0023888810878168187,
+              "candidate_deviance": 3.596060462787015e-05,
+              "held_out": "2021-04-03",
+              "status": "ok",
+              "test_rows": 1
+            },
+            {
+              "baseline_deviance": 12.794666548742047,
+              "candidate_deviance": 13.117103023786997,
+              "held_out": "2021-04-06",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 25.698246261097808,
+              "candidate_deviance": 25.879895060662697,
+              "held_out": "2021-04-12",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 81.8960059696028,
+              "candidate_deviance": 82.06558246199715,
+              "held_out": "2021-04-13",
+              "status": "ok",
+              "test_rows": 10
+            },
+            {
+              "baseline_deviance": 27.123015601488003,
+              "candidate_deviance": 28.661446706006224,
+              "held_out": "2021-04-14",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 34.24911287784873,
+              "candidate_deviance": 35.04215833670309,
+              "held_out": "2021-04-15",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 1.9953759030741691,
+              "candidate_deviance": 1.5152348460645344,
+              "held_out": "2021-04-16",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 3.70645240096653,
+              "candidate_deviance": 4.365916680788125,
+              "held_out": "2021-04-17",
+              "status": "ok",
+              "test_rows": 1
+            }
+          ],
+          "relative_improvement": -0.016974390653889188,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 375.4638917896877,
+          "bootstrap_lower_relative_improvement": -0.49311366820257224,
+          "candidate_deviance": 485.5972953707301,
+          "fold_win_fraction": 0.5555555555555556,
+          "folds": [
+            {
+              "baseline_deviance": 58.45443911451851,
+              "candidate_deviance": 57.902567017280106,
+              "held_out": "turunen2022-perch-ice:Aitalampi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 124.21168339930065,
+              "candidate_deviance": 189.39469788708914,
+              "held_out": "turunen2022-perch-ice:Hirsikankaan rasku",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 33.51408708897261,
+              "candidate_deviance": 35.46889841791011,
+              "held_out": "turunen2022-perch-ice:Hukkalampi",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 11.246218407985738,
+              "candidate_deviance": 10.974069460114864,
+              "held_out": "turunen2022-perch-ice:Iso Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 36.47631985299404,
+              "candidate_deviance": 36.03044485567041,
+              "held_out": "turunen2022-perch-ice:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 41.62681301450405,
+              "candidate_deviance": 78.10842500102106,
+              "held_out": "turunen2022-perch-ice:Litmonlampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 20.887330285184923,
+              "candidate_deviance": 29.39573213116469,
+              "held_out": "turunen2022-perch-ice:Pieni Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 29.077675518013336,
+              "candidate_deviance": 28.95888822260216,
+              "held_out": "turunen2022-perch-ice:Valkea Mäntyjärvi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 19.969325108213816,
+              "candidate_deviance": 19.363572377877528,
+              "held_out": "turunen2022-perch-ice:Valkealampi",
+              "status": "ok",
+              "test_rows": 4
+            }
+          ],
+          "relative_improvement": -0.2933262185508174,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Perca fluviatilis",
+      "dataset": "turunen2022-perch-ice",
+      "factor": "bottom_oxygen_saturation",
+      "adjustments": [],
+      "family": "negative_binomial",
+      "status": "rejected",
+      "rows": 42,
+      "waterbodies": 9,
+      "gate_checks": {
+        "held_out_improvement": false,
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": true
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 186.90069301363658,
+          "bootstrap_lower_relative_improvement": -0.05665818053210328,
+          "candidate_deviance": 191.06297609536628,
+          "fold_win_fraction": 0.25,
+          "folds": [
+            {
+              "baseline_deviance": 0.0023888810878119893,
+              "candidate_deviance": 9.189589811021276e-05,
+              "held_out": "2021-04-03",
+              "status": "ok",
+              "test_rows": 1
+            },
+            {
+              "baseline_deviance": 12.78782445606971,
+              "candidate_deviance": 13.088718084646414,
+              "held_out": "2021-04-06",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 25.73808853835257,
+              "candidate_deviance": 25.909146697240505,
+              "held_out": "2021-04-12",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 81.8554376985434,
+              "candidate_deviance": 82.00943805883466,
+              "held_out": "2021-04-13",
+              "status": "ok",
+              "test_rows": 10
+            },
+            {
+              "baseline_deviance": 26.764479695587802,
+              "candidate_deviance": 28.239254675326407,
+              "held_out": "2021-04-14",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 34.45044497395307,
+              "candidate_deviance": 36.20762043418505,
+              "held_out": "2021-04-15",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 1.8651046678014942,
+              "candidate_deviance": 1.4899180867220232,
+              "held_out": "2021-04-16",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 3.4369241022407273,
+              "candidate_deviance": 4.118788162513102,
+              "held_out": "2021-04-17",
+              "status": "ok",
+              "test_rows": 1
+            }
+          ],
+          "relative_improvement": -0.02227002487051244,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "baseline_deviance": 380.95831933444174,
+          "bootstrap_lower_relative_improvement": -0.41487453578954153,
+          "candidate_deviance": 477.9133462823287,
+          "fold_win_fraction": 0.5555555555555556,
+          "folds": [
+            {
+              "baseline_deviance": 58.85694160400998,
+              "candidate_deviance": 58.24260362178189,
+              "held_out": "turunen2022-perch-ice:Aitalampi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 128.0104095360352,
+              "candidate_deviance": 182.3056249494378,
+              "held_out": "turunen2022-perch-ice:Hirsikankaan rasku",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 32.85632052417591,
+              "candidate_deviance": 34.25744253465504,
+              "held_out": "turunen2022-perch-ice:Hukkalampi",
+              "status": "ok",
+              "test_rows": 6
+            },
+            {
+              "baseline_deviance": 11.206330619785628,
+              "candidate_deviance": 10.974070330839066,
+              "held_out": "turunen2022-perch-ice:Iso Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 36.78222305760176,
+              "candidate_deviance": 36.38438188186255,
+              "held_out": "turunen2022-perch-ice:Kaivoslampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 42.97634696511591,
+              "candidate_deviance": 73.56317876088698,
+              "held_out": "turunen2022-perch-ice:Litmonlampi",
+              "status": "ok",
+              "test_rows": 4
+            },
+            {
+              "baseline_deviance": 20.692492868710403,
+              "candidate_deviance": 33.3746224856461,
+              "held_out": "turunen2022-perch-ice:Pieni Saunajärvi",
+              "status": "ok",
+              "test_rows": 2
+            },
+            {
+              "baseline_deviance": 29.123764223501382,
+              "candidate_deviance": 28.91204547002876,
+              "held_out": "turunen2022-perch-ice:Valkea Mäntyjärvi",
+              "status": "ok",
+              "test_rows": 7
+            },
+            {
+              "baseline_deviance": 20.453489935505523,
+              "candidate_deviance": 19.89937624719049,
+              "held_out": "turunen2022-perch-ice:Valkealampi",
+              "status": "ok",
+              "test_rows": 4
+            }
+          ],
+          "relative_improvement": -0.25450297848140846,
+          "status": "evaluated"
+        }
+      }
+    },
+    {
+      "species": "Sander vitreus",
+      "dataset": "escanaba2021",
+      "factor": "day_of_year",
+      "adjustments": [
+        "bait"
+      ],
+      "family": "glm_poisson",
+      "status": "insufficient_data",
+      "rows": 2807,
+      "waterbodies": 1,
+      "gate_checks": {
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": false
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 16729.0415528157,
+          "bootstrap_lower_relative_improvement": 0.02547890325082774,
+          "candidate_deviance": 15545.489245757302,
+          "fold_win_fraction": 0.875,
+          "folds": [
+            {
+              "baseline_deviance": 1963.8479379918952,
+              "candidate_deviance": 2016.9446535397294,
+              "held_out": "2008",
+              "status": "ok",
+              "test_rows": 195
+            },
+            {
+              "baseline_deviance": 2381.78758066117,
+              "candidate_deviance": 2294.155816649662,
+              "held_out": "2009",
+              "status": "ok",
+              "test_rows": 269
+            },
+            {
+              "baseline_deviance": 2965.0921629385375,
+              "candidate_deviance": 2649.1745438298053,
+              "held_out": "2010",
+              "status": "ok",
+              "test_rows": 292
+            },
+            {
+              "baseline_deviance": 2262.9969084614136,
+              "candidate_deviance": 2234.3103735125446,
+              "held_out": "2011",
+              "status": "ok",
+              "test_rows": 256
+            },
+            {
+              "baseline_deviance": 3573.7458496255185,
+              "candidate_deviance": 3053.2741128814396,
+              "held_out": "2012",
+              "status": "ok",
+              "test_rows": 355
+            },
+            {
+              "baseline_deviance": 1610.2988264513365,
+              "candidate_deviance": 1472.5787828589569,
+              "held_out": "2013",
+              "status": "ok",
+              "test_rows": 236
+            },
+            {
+              "baseline_deviance": 993.4020108636793,
+              "candidate_deviance": 870.5933081553293,
+              "held_out": "2014",
+              "status": "ok",
+              "test_rows": 131
+            },
+            {
+              "baseline_deviance": 977.870275822149,
+              "candidate_deviance": 954.457654329836,
+              "held_out": "2015",
+              "status": "ok",
+              "test_rows": 121
+            }
+          ],
+          "relative_improvement": 0.0707483631576724,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "reason": "1_groups_below_minimum_5",
+          "status": "not_available"
+        }
+      }
+    },
+    {
+      "species": "Sander vitreus",
+      "dataset": "escanaba2021",
+      "factor": "day_of_year",
+      "adjustments": [
+        "bait"
+      ],
+      "family": "negative_binomial",
+      "status": "insufficient_data",
+      "rows": 2807,
+      "waterbodies": 1,
+      "gate_checks": {
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": false
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 16833.29603119271,
+          "bootstrap_lower_relative_improvement": 0.029965786251382083,
+          "candidate_deviance": 15708.151774167127,
+          "fold_win_fraction": 0.875,
+          "folds": [
+            {
+              "baseline_deviance": 1940.5501106731783,
+              "candidate_deviance": 1975.099769683382,
+              "held_out": "2008",
+              "status": "ok",
+              "test_rows": 195
+            },
+            {
+              "baseline_deviance": 2393.3533460329604,
+              "candidate_deviance": 2288.1022321324053,
+              "held_out": "2009",
+              "status": "ok",
+              "test_rows": 269
+            },
+            {
+              "baseline_deviance": 2967.8747138929452,
+              "candidate_deviance": 2678.905614765282,
+              "held_out": "2010",
+              "status": "ok",
+              "test_rows": 292
+            },
+            {
+              "baseline_deviance": 2293.31332255514,
+              "candidate_deviance": 2240.0113123257142,
+              "held_out": "2011",
+              "status": "ok",
+              "test_rows": 256
+            },
+            {
+              "baseline_deviance": 3544.4268774477937,
+              "candidate_deviance": 3091.7812260315395,
+              "held_out": "2012",
+              "status": "ok",
+              "test_rows": 355
+            },
+            {
+              "baseline_deviance": 1682.6354257265862,
+              "candidate_deviance": 1556.8277508092494,
+              "held_out": "2013",
+              "status": "ok",
+              "test_rows": 236
+            },
+            {
+              "baseline_deviance": 1019.1267504426083,
+              "candidate_deviance": 903.9386397568435,
+              "held_out": "2014",
+              "status": "ok",
+              "test_rows": 131
+            },
+            {
+              "baseline_deviance": 992.0154844214968,
+              "candidate_deviance": 973.4852286627112,
+              "held_out": "2015",
+              "status": "ok",
+              "test_rows": 121
+            }
+          ],
+          "relative_improvement": 0.06684040100884871,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "reason": "1_groups_below_minimum_5",
+          "status": "not_available"
+        }
+      }
+    },
+    {
+      "species": "Esox masquinongy",
+      "dataset": "escanaba2021",
+      "factor": "day_of_year",
+      "adjustments": [
+        "bait"
+      ],
+      "family": "glm_poisson",
+      "status": "insufficient_data",
+      "rows": 3572,
+      "waterbodies": 1,
+      "gate_checks": {
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": false
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 1789.4691791024584,
+          "bootstrap_lower_relative_improvement": -0.007691900746660661,
+          "candidate_deviance": 1796.8590508534667,
+          "fold_win_fraction": 0.3,
+          "folds": [
+            {
+              "baseline_deviance": 215.2815560751643,
+              "candidate_deviance": 217.86761685376075,
+              "held_out": "2006",
+              "status": "ok",
+              "test_rows": 333
+            },
+            {
+              "baseline_deviance": 232.48010064645666,
+              "candidate_deviance": 234.00493655310947,
+              "held_out": "2007",
+              "status": "ok",
+              "test_rows": 325
+            },
+            {
+              "baseline_deviance": 166.071977643563,
+              "candidate_deviance": 165.3404536856456,
+              "held_out": "2008",
+              "status": "ok",
+              "test_rows": 235
+            },
+            {
+              "baseline_deviance": 274.05524914191506,
+              "candidate_deviance": 277.3746478312008,
+              "held_out": "2009",
+              "status": "ok",
+              "test_rows": 307
+            },
+            {
+              "baseline_deviance": 180.45956253094602,
+              "candidate_deviance": 180.5332067167114,
+              "held_out": "2010",
+              "status": "ok",
+              "test_rows": 277
+            },
+            {
+              "baseline_deviance": 166.3975063095047,
+              "candidate_deviance": 166.60952186969678,
+              "held_out": "2011",
+              "status": "ok",
+              "test_rows": 242
+            },
+            {
+              "baseline_deviance": 177.12002074018963,
+              "candidate_deviance": 177.01682732013666,
+              "held_out": "2012",
+              "status": "ok",
+              "test_rows": 284
+            },
+            {
+              "baseline_deviance": 173.77291144103282,
+              "candidate_deviance": 174.16106839648637,
+              "held_out": "2013",
+              "status": "ok",
+              "test_rows": 242
+            },
+            {
+              "baseline_deviance": 127.94331496498958,
+              "candidate_deviance": 128.110095188634,
+              "held_out": "2014",
+              "status": "ok",
+              "test_rows": 191
+            },
+            {
+              "baseline_deviance": 75.88697960869649,
+              "candidate_deviance": 75.84067643808498,
+              "held_out": "2015",
+              "status": "ok",
+              "test_rows": 138
+            }
+          ],
+          "relative_improvement": -0.004129644610428447,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "reason": "1_groups_below_minimum_5",
+          "status": "not_available"
+        }
+      }
+    },
+    {
+      "species": "Esox masquinongy",
+      "dataset": "escanaba2021",
+      "factor": "day_of_year",
+      "adjustments": [
+        "bait"
+      ],
+      "family": "negative_binomial",
+      "status": "insufficient_data",
+      "rows": 3572,
+      "waterbodies": 1,
+      "gate_checks": {
+        "min_nonzero_observations": true,
+        "min_observations": true,
+        "required_schemes_available": false
+      },
+      "validation": {
+        "region": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "source": {
+          "reason": "1_groups_below_minimum_2",
+          "status": "not_available"
+        },
+        "time": {
+          "baseline_deviance": 1791.717069581107,
+          "bootstrap_lower_relative_improvement": -0.007493357057445961,
+          "candidate_deviance": 1798.5055417097822,
+          "fold_win_fraction": 0.3,
+          "folds": [
+            {
+              "baseline_deviance": 215.35932131568632,
+              "candidate_deviance": 217.8427593903487,
+              "held_out": "2006",
+              "status": "ok",
+              "test_rows": 333
+            },
+            {
+              "baseline_deviance": 232.47356049664035,
+              "candidate_deviance": 234.23622501155484,
+              "held_out": "2007",
+              "status": "ok",
+              "test_rows": 325
+            },
+            {
+              "baseline_deviance": 166.06582236149188,
+              "candidate_deviance": 165.4474235163642,
+              "held_out": "2008",
+              "status": "ok",
+              "test_rows": 235
+            },
+            {
+              "baseline_deviance": 274.17152997331493,
+              "candidate_deviance": 277.2404684220801,
+              "held_out": "2009",
+              "status": "ok",
+              "test_rows": 307
+            },
+            {
+              "baseline_deviance": 180.79709515456022,
+              "candidate_deviance": 181.0965701810227,
+              "held_out": "2010",
+              "status": "ok",
+              "test_rows": 277
+            },
+            {
+              "baseline_deviance": 166.64999356222307,
+              "candidate_deviance": 166.75879731576282,
+              "held_out": "2011",
+              "status": "ok",
+              "test_rows": 242
+            },
+            {
+              "baseline_deviance": 177.6765363360234,
+              "candidate_deviance": 177.01682974033292,
+              "held_out": "2012",
+              "status": "ok",
+              "test_rows": 284
+            },
+            {
+              "baseline_deviance": 174.19140667493915,
+              "candidate_deviance": 174.55615853301515,
+              "held_out": "2013",
+              "status": "ok",
+              "test_rows": 242
+            },
+            {
+              "baseline_deviance": 128.21638848237976,
+              "candidate_deviance": 128.28695931175739,
+              "held_out": "2014",
+              "status": "ok",
+              "test_rows": 191
+            },
+            {
+              "baseline_deviance": 76.11541522384775,
+              "candidate_deviance": 76.0233502875434,
+              "held_out": "2015",
+              "status": "ok",
+              "test_rows": 138
+            }
+          ],
+          "relative_improvement": -0.0037888080902541,
+          "status": "evaluated"
+        },
+        "waterbody": {
+          "reason": "1_groups_below_minimum_5",
+          "status": "not_available"
+        }
+      }
+    }
+  ],
+  "interpretation": [
+    "First bounded research batch, not validation of the entire pooled corpus or all five guilds.",
+    "The same rows and exposure are used for baseline and candidate in each fold. Whole waterbodies are excluded where verified; forward periods never train on future dates.",
+    "Escanaba is one lake: only forward-year diagnostics are available, never cross-waterbody confirmation. Seasonal associations are adjusted for source-reported bait only; unmeasured habitat, stock, angler and weather effects are not attributed to season.",
+    "Perch has forward-date rather than necessarily forward-year validation; actual held_out labels are retained.",
+    "Experimental or rejected describes this model and cohort, not universal presence or absence of a biological effect.",
+    "No coefficient is deployed or active rule emitted. NOAA intercept districts, publication IDs and unknown river identities require a separate analytical review before being treated as holdout waters.",
+    "Research rights do not imply product export rights; licence-unresolved Escanaba remains release-blocked."
+  ]
+}

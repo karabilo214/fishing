@@ -1,0 +1,59 @@
+{
+  "format": "fishtactix.discovery-experiment/v1",
+  "id": "heldout-first-v1",
+  "description": "Predeclared first validation after collection: verified multi-lake pike/perch plus single-lake Escanaba forward-year seasonality conditional on reported bait. No deployment; quotas do not waive evidence gates.",
+  "families": [
+    "glm_poisson",
+    "negative_binomial"
+  ],
+  "species": [
+    {
+      "scientific_name": "Esox lucius",
+      "datasets": [
+        "turunen2026-pike-cpue"
+      ],
+      "adjustments": [],
+      "factors": [
+        "pike_density",
+        "water_temperature",
+        "day_of_year"
+      ]
+    },
+    {
+      "scientific_name": "Perca fluviatilis",
+      "datasets": [
+        "turunen2022-perch-ice"
+      ],
+      "adjustments": [],
+      "factors": [
+        "session_midpoint",
+        "snow_thickness",
+        "bottom_oxygen_saturation"
+      ]
+    },
+    {
+      "scientific_name": "Sander vitreus",
+      "datasets": [
+        "escanaba2021"
+      ],
+      "adjustments": [
+        "bait"
+      ],
+      "factors": [
+        "day_of_year"
+      ]
+    },
+    {
+      "scientific_name": "Esox masquinongy",
+      "datasets": [
+        "escanaba2021"
+      ],
+      "adjustments": [
+        "bait"
+      ],
+      "factors": [
+        "day_of_year"
+      ]
+    }
+  ]
+}
