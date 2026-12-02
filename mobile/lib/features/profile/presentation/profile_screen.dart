@@ -5,6 +5,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/locale/locale_controller.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/core/session/session_controller.dart';
+import 'package:fishtactix/core/session/session_sign_out.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/core/theme/theme_mode_controller.dart';
 import 'package:fishtactix/features/auth/presentation/google_button.dart';
@@ -142,8 +143,9 @@ class _ProfileForm extends ConsumerWidget {
         OutlinedButton.icon(
           icon: const Icon(Icons.logout),
           label: Text(l10n.signOut),
-          onPressed: () =>
-              ref.read(sessionControllerProvider.notifier).signOut(),
+          onPressed: ref.watch(signOutPromptProvider)
+              ? null
+              : () => requestSignOut(context, ref),
         ),
       ],
     );

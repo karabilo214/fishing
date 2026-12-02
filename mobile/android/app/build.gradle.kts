@@ -71,3 +71,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// Official maintained EXIF parser; processing applies all eight orientations.
+dependencies {
+    implementation("androidx.exifinterface:exifinterface:1.4.2")
+}

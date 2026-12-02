@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fishtactix/app/messenger.dart';
 import 'package:fishtactix/core/session/session_controller.dart';
+import 'package:fishtactix/core/session/session_sign_out.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/features/auth/data/auth_repository.dart';
 import 'package:fishtactix/features/auth/presentation/failure_message.dart';
@@ -129,8 +130,9 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
           ),
         ),
         TextButton(
-          onPressed: () =>
-              ref.read(sessionControllerProvider.notifier).signOut(),
+          onPressed: ref.watch(signOutPromptProvider)
+              ? null
+              : () => requestSignOut(context, ref),
           child: Text(l10n.useAnotherAccount),
         ),
       ],

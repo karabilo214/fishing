@@ -12,6 +12,15 @@ abstract interface class TokenStore {
   Future<void> clear();
 }
 
+/// Commits a refresh result only while the request's session is still current.
+abstract interface class ConditionalTokenStore {
+  Future<bool> replaceIfCurrent(
+    SessionTokens expected,
+    SessionTokens? next, {
+    Future<void> Function()? onCommitted,
+  });
+}
+
 /// Tokens encrypted with a key held in the Android Keystore.
 class SecureTokenStore implements TokenStore {
   const new([this._storage = const FlutterSecureStorage()]);

@@ -52,7 +52,7 @@ return [
             'visibility' => 'private',
             'serve' => false,
             'throw' => true,
-            'report' => true,
+            'report' => false,
         ],
 
         // Anonymised public copies only (public gallery, spec §20).

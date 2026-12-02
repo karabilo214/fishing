@@ -1,9 +1,18 @@
+import 'dart:convert';
+
 import 'package:fishtactix/core/auth/token_store.dart';
 import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/core/sync/background_session.dart';
 import 'package:fishtactix/core/sync/sync_engine_factory.dart';
+import 'package:fishtactix/features/media/data/media_files.dart';
+import 'package:fishtactix/features/media/data/media_processor.dart';
+import 'package:fishtactix/features/media/data/media_repository.dart';
+import 'package:fishtactix/features/media/data/media_vault.dart';
+import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:workmanager/workmanager.dart';
 
 const _taskName = 'fishtactix.sync';
@@ -16,23 +25,85 @@ const _onceName = 'sync-once';
 void backgroundSyncDispatcher() {
   Workmanager().executeTask((task, input) async {
     const store = SecureTokenStore();
-    if (await store.read() == null) {
+    final initialTokens = await store.read();
+    if (initialTokens == null) {
       return true; // signed out: nothing to sync
     }
 
     final db = AppDatabase();
+    final vault = MediaVault();
+    MediaRepository? media;
+    var context = const MediaOwnerContext.none();
     try {
+      final rows =
+          await (db.select(db.syncState)..where(
+                (r) => r.key.isIn([
+                  'account',
+                  'session_ending',
+                  'session_generation',
+                ]),
+              ))
+              .get();
+      final values = {for (final row in rows) row.key: row.value};
+      if (values['account'] == null || values.containsKey('session_ending')) {
+        return true;
+      }
+      final account = jsonDecode(values['account']!) as Map<String, Object?>;
+      final owner = account['id']! as String;
+      final generation = values['session_generation'];
+      if (generation == null) return true;
+      final session = BackgroundSession(db, owner, generation);
+      final scopedStore = BackgroundTokenStore(store, session);
+      if (account['email_verified'] != true ||
+          account['deletion_scheduled_for'] != null) {
+        return true;
+      }
+      context = MediaOwnerContext(
+        ownerId: owner,
+        cloudAllowed: true,
+        sessionEpoch: 0,
+      );
       final client = buildApiClient(
         environment: AppEnvironment.fromDefines(),
-        store: store,
-        // The session ended on the server: drop local data like a sign-out.
-        onSessionExpired: db.clearAll,
+        store: scopedStore,
+        onSessionExpired: () async {
+          context = MediaOwnerContext(
+            ownerId: null,
+            cloudAllowed: false,
+            sessionEpoch: context.sessionEpoch + 1,
+          );
+          media?.invalidateSession();
+          await db.transaction(() async {
+            if (!await session.isCurrent()) return;
+            await media?.retainOwner(owner);
+            await db.clearAll();
+          });
+        },
       );
-      final report = await buildSyncEngine(db, client).sync();
-
-      // false asks WorkManager to retry later with its own backoff.
-      return !report.offline;
+      media = MediaRepository(
+        vault: vault,
+        api: client,
+        context: () => context,
+        files: MediaFiles(),
+        processor: const AndroidMediaProcessor(),
+        picker: ImagePicker(),
+        canUpload: () async =>
+            await session.isCurrent() && await scopedStore.read() != null,
+      );
+      final report = await buildSyncEngine(db, client, media: media).sync();
+      await media.uploadPending();
+      final jobs = await (vault.select(
+        vault.vaultJobs,
+      )..where((r) => r.ownerId.equals(owner))).get();
+      final retry = jobs.any((row) {
+        final job = jsonDecode(row.payload) as Map<String, Object?>;
+        return ['pending', 'processing', 'retry'].contains(job['state']) ||
+            job['delete_requested'] == true;
+      });
+      return !report.offline && !retry;
     } finally {
+      media?.dispose();
+      await vault.close();
       await db.close();
     }
   });

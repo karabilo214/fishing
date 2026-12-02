@@ -1,4 +1,5 @@
 import 'package:fishtactix/app/app.dart';
+import 'package:fishtactix/app/media_session_bindings.dart';
 import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:fishtactix/core/observability/error_reporting.dart';
 import 'package:fishtactix/core/sync/background_sync.dart';
@@ -15,7 +16,10 @@ Future<void> main() async {
     () => runApp(
       ProviderScope(
         observers: const [ErrorReportingObserver()],
-        overrides: [appEnvironmentProvider.overrideWithValue(environment)],
+        overrides: [
+          appEnvironmentProvider.overrideWithValue(environment),
+          ...mediaSessionOverrides,
+        ],
         child: const FishTactixApp(),
       ),
     ),

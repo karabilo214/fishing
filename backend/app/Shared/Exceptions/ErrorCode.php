@@ -23,6 +23,9 @@ enum ErrorCode: string
     case TooManyRequests = 'too_many_requests';
     case InternalError = 'internal_error';
     case ServiceUnavailable = 'service_unavailable';
+    case MediaChecksumMismatch = 'media_checksum_mismatch';
+    case MediaStorageQuotaExceeded = 'media_storage_quota_exceeded';
+
     case GeoAuthorityUnavailable = 'geo_authority_unavailable';
 
     case IdempotencyKeyRequired = 'idempotency_key_required';
@@ -38,9 +41,9 @@ enum ErrorCode: string
             self::Forbidden => 403,
             self::NotFound => 404,
             self::MethodNotAllowed => 405,
-            self::Conflict, self::IdempotencyKeyInFlight => 409,
+            self::Conflict, self::IdempotencyKeyInFlight, self::MediaStorageQuotaExceeded => 409,
             self::CsrfTokenMismatch => 419,
-            self::ValidationFailed, self::IdempotencyKeyReused => 422,
+            self::ValidationFailed, self::IdempotencyKeyReused, self::MediaChecksumMismatch => 422,
             self::TooManyRequests => 429,
             self::InternalError => 500,
             self::ServiceUnavailable, self::GeoAuthorityUnavailable => 503,
@@ -59,6 +62,8 @@ enum ErrorCode: string
             self::NotFound => 'Resource not found',
             self::MethodNotAllowed => 'Method not allowed',
             self::Conflict => 'Conflict',
+            self::MediaChecksumMismatch => 'Media checksum mismatch',
+            self::MediaStorageQuotaExceeded => 'Media storage quota exceeded',
             self::CsrfTokenMismatch => 'CSRF token mismatch, reload and try again',
             self::ValidationFailed => 'Validation failed',
             self::TooManyRequests => 'Too many requests',

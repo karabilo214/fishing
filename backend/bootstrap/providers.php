@@ -19,6 +19,8 @@ return [
     AppServiceProvider::class,
     SharedServiceProvider::class,
 
+    App\Modules\Media\MediaServiceProvider::class,
+
     // Modules
     AuthServiceProvider::class,
     UserServiceProvider::class,

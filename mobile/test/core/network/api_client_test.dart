@@ -207,4 +207,38 @@ void main() {
 
     expect(adapter.requests.single.headers['Idempotency-Key'], 'key-123');
   });
+  for (final responseStatus in [200, 401]) {
+    test(
+      'late refresh $responseStatus cannot overwrite or expire a new login',
+      () async {
+        store.tokens = tokens(
+          'old-access',
+          'old-refresh',
+          ttl: const Duration(seconds: -1),
+        );
+        adapter
+          ..on('POST', '/auth/token/refresh', (_) {
+            store.tokens = tokens('new-access', 'new-refresh');
+            return json(
+              responseStatus,
+              responseStatus == 200
+                  ? {'data': tokensJson('stale-access', 'stale-refresh')}
+                  : {
+                      'status': 401,
+                      'code': 'auth_invalid_token',
+                      'title': 'Expired',
+                    },
+            );
+          })
+          ..on(
+            'GET',
+            '/profile',
+            (_) => json(200, {'data': <String, Object?>{}}),
+          );
+        await client.get('/profile');
+        expect(store.tokens?.refreshToken, 'new-refresh');
+        expect(expiredCalls, 0);
+      },
+    );
+  }
 }

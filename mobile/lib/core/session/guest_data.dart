@@ -31,10 +31,12 @@ abstract interface class GuestDataHandler {
 /// The single place listing guest data; new features add their handler here.
 final guestDataHandlersProvider = Provider<List<GuestDataHandler>>((ref) {
   final db = ref.watch(appDatabaseProvider);
-  return [
-    PreferencesGuestData(db),
-    FavoritesGuestData(db),
-    ActivityGuestData(db),
-    TripsGuestData(db),
-  ];
+  return buildGuestDataHandlers(db);
 });
+
+List<GuestDataHandler> buildGuestDataHandlers(AppDatabase db) => [
+  PreferencesGuestData(db),
+  FavoritesGuestData(db),
+  ActivityGuestData(db),
+  TripsGuestData(db),
+];

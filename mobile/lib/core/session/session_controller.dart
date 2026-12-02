@@ -7,15 +7,19 @@ import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/core/session/account.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
+import 'package:fishtactix/core/session/session_epoch.dart';
+import 'package:fishtactix/core/session/session_media_retention.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/features/auth/data/auth_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uuid/uuid.dart';
 
 /// Owns the session: restores it at start from local data only (works
 /// offline, AC-001), refreshes the account in the background, signs out.
 class SessionController extends Notifier<SessionState> {
   static const _accountKey = 'account';
   static const _guestKey = 'guest_mode';
+  Future<void>? _signingOut;
 
   @override
   SessionState build() {
@@ -29,17 +33,42 @@ class SessionController extends Notifier<SessionState> {
   AuthRepository get _auth => ref.read(authRepositoryProvider);
   List<GuestDataHandler> get _guestData => ref.read(guestDataHandlersProvider);
 
+  SessionMediaRetention get _media => ref.read(sessionMediaRetentionProvider);
+  int get _epoch => ref.read(sessionEpochProvider).value;
+  bool _current(int epoch) => ref.mounted && _epoch == epoch;
+  int _advance({bool ending = false}) {
+    final epoch = ref
+        .read(sessionEpochProvider.notifier)
+        .advance(endingSession: ending);
+    _media.invalidateSession();
+    return epoch;
+  }
+
+  String? _owner(SessionState value) => switch (value) {
+    SignedIn(:final account) ||
+    AwaitingVerification(:final account) => account.id,
+    Guest() || ConfirmGuestData() => guestUserId,
+    _ => null,
+  };
+
+  Future<bool> hasLocalPhotos() async {
+    final owner = _owner(state);
+    return owner != null && await _media.hasLocalPhotos(owner);
+  }
+
   /// Starts using the app without an account.
   Future<void> continueAsGuest() async {
+    final epoch = _advance();
     for (final handler in _guestData) {
       await handler.prepare();
+      if (!_current(epoch)) return;
     }
     await _db
         .into(_db.syncState)
         .insertOnConflictUpdate(
           SyncStateCompanion.insert(key: _guestKey, value: '1'),
         );
-    state = const Guest();
+    if (_current(epoch)) state = const Guest();
   }
 
   /// The answer to "move the data from this phone into the account?".
@@ -49,66 +78,199 @@ class SessionController extends Notifier<SessionState> {
     if (current is! ConfirmGuestData) {
       return;
     }
+    final epoch = _epoch;
     final userId = current.account.id;
     await _db.transaction(() async {
       for (final handler in _guestData) {
+        if (!_current(epoch)) return;
         await (transfer ? handler.transferTo(userId) : handler.discard());
       }
     });
-    await _leaveGuestMode();
-    state = SignedIn(current.account);
+    if (!_current(epoch)) return;
+    await _leaveGuestMode(epoch);
+    if (_current(epoch)) state = SignedIn(current.account);
   }
 
   /// Stores the new session after sign-in or registration.
   Future<void> signedIn(AuthResult result) async {
-    await _tokens.write(result.tokens);
-    await _apply(result.account);
+    final epoch = _advance();
+    await _db.transaction(() async {
+      if (!_current(epoch)) return;
+      await _db
+          .into(_db.syncState)
+          .insertOnConflictUpdate(
+            SyncStateCompanion.insert(
+              key: 'session_generation',
+              value: const Uuid().v4(),
+            ),
+          );
+      await _tokens.write(result.tokens);
+    });
+    if (_current(epoch)) await _apply(result.account, epoch);
   }
 
   /// The email has been confirmed.
-  Future<void> verified(Account account) => _apply(account);
+  Future<void> verified(Account account) async {
+    if (_owner(state) != account.id) return;
+    await _apply(account, _epoch);
+  }
 
-  /// Signs out: tells the server (best effort) and removes all local data.
-  Future<void> signOut() async {
-    try {
-      await _auth.logout();
-    } on AppFailure {
-      // Offline or already expired: the local sign-out is what matters.
+  /// A caller asks the user before choosing to remove local-only photos.
+  Future<void> signOut({bool deleteLocalPhotos = false}) =>
+      _signOut(remote: true, deleteLocalPhotos: deleteLocalPhotos);
+
+  Future<void> _signOutLocally() => _signOut(remote: false);
+
+  Future<void> _signOut({
+    required bool remote,
+    bool deleteLocalPhotos = false,
+  }) async {
+    if (_signingOut case final Future<void> running) {
+      await running;
+      return;
     }
-    await _signOutLocally();
+    final owner = _owner(state);
+    final epoch = _advance(ending: true);
+    // Expiry can be signalled inside the credential CAS transaction. The
+    // asynchronous cleanup must not inherit that transaction's completed zone.
+    final completion = Completer<void>();
+    Zone.root.run(() {
+      unawaited(
+        _performSignOut(
+          remote: remote,
+          deleteLocalPhotos: deleteLocalPhotos,
+          owner: owner,
+          epoch: epoch,
+        ).then(completion.complete, onError: completion.completeError),
+      );
+    });
+    final task = completion.future;
+    _signingOut = task;
+    try {
+      await task;
+    } finally {
+      _signingOut = null;
+    }
+  }
+
+  Future<void> _performSignOut({
+    required bool remote,
+    required bool deleteLocalPhotos,
+    required String? owner,
+    required int epoch,
+  }) async {
+    await _db.transaction(() async {
+      if (!_current(epoch)) return;
+      await _db
+          .into(_db.syncState)
+          .insertOnConflictUpdate(
+            SyncStateCompanion.insert(key: 'session_ending', value: 'true'),
+          );
+    });
+    if (!_current(epoch)) return;
+    if (owner != null) {
+      if (deleteLocalPhotos) {
+        try {
+          await _media.deleteOwner(owner);
+        } on Object {
+          await _db.transaction(() async {
+            if (_current(epoch)) {
+              await (_db.delete(
+                _db.syncState,
+              )..where((r) => r.key.equals('session_ending'))).go();
+            }
+          });
+          if (_current(epoch)) _advance();
+          throw const SessionPhotoDeletionFailure();
+        }
+      } else {
+        try {
+          await _media.retainOwner(owner);
+        } on Object {
+          // Expiry still signs out. Preserve the vault when pausing fails.
+        }
+      }
+    }
+    if (!_current(epoch)) return;
+    if (remote) {
+      try {
+        await _auth.logout();
+      } on AppFailure {
+        // Offline or expired: local sign-out remains authoritative.
+      }
+    }
+    if (!_current(epoch)) return;
+    await _db.transaction(() async {
+      if (!_current(epoch)) return;
+      await _tokens.clear();
+      await _db.clearAll();
+    });
+    if (_current(epoch)) state = const SignedOut();
   }
 
   Future<void> _restore() async {
+    final epoch = _epoch;
     final tokens = await _tokens.read();
+    if (!_current(epoch)) return;
+    final ending = await (_db.select(
+      _db.syncState,
+    )..where((r) => r.key.equals('session_ending'))).getSingleOrNull();
+    if (!_current(epoch)) return;
+    if (ending != null) {
+      await _signOutLocally();
+      return;
+    }
     if (tokens == null) {
-      state = await _isGuest() ? const Guest() : const SignedOut();
+      final guest = await _isGuest();
+      if (_current(epoch)) state = guest ? const Guest() : const SignedOut();
       return;
     }
 
+    final generation = await (_db.select(
+      _db.syncState,
+    )..where((r) => r.key.equals('session_generation'))).getSingleOrNull();
+    if (!_current(epoch)) return;
+    if (generation == null) {
+      await _db
+          .into(_db.syncState)
+          .insertOnConflictUpdate(
+            SyncStateCompanion.insert(
+              key: 'session_generation',
+              value: const Uuid().v4(),
+            ),
+          );
+    }
     final cached = await _readCachedAccount();
+    if (!_current(epoch)) return;
     if (cached != null) {
-      state = await _stateFor(cached);
+      final next = await _stateFor(cached, epoch);
+      if (!_current(epoch)) return;
+      state = next;
       unawaited(_refreshAccount());
       return;
     }
 
     try {
-      await _apply(await _auth.fetchAccount());
+      final account = await _auth.fetchAccount();
+      if (_current(epoch)) await _apply(account, epoch);
     } on AppFailure {
-      await _signOutLocally();
+      if (_current(epoch)) await _signOutLocally();
     }
   }
 
   Future<void> _refreshAccount() async {
+    final epoch = _epoch;
     try {
-      await _apply(await _auth.fetchAccount());
+      final account = await _auth.fetchAccount();
+      if (_current(epoch)) await _apply(account, epoch);
     } on AppFailure {
       // Offline: keep the cached account. Expired sessions are handled by
       // sessionExpiredProvider.
     }
   }
 
-  Future<void> _apply(Account account) async {
+  Future<void> _apply(Account account, int epoch) async {
+    if (!_current(epoch)) return;
     await _db
         .into(_db.syncState)
         .insertOnConflictUpdate(
@@ -117,7 +279,9 @@ class SessionController extends Notifier<SessionState> {
             value: jsonEncode(account.toJson()),
           ),
         );
-    state = await _stateFor(account);
+    if (!_current(epoch)) return;
+    final next = await _stateFor(account, epoch);
+    if (_current(epoch)) state = next;
   }
 
   Future<bool> _isGuest() async =>
@@ -136,8 +300,9 @@ class SessionController extends Notifier<SessionState> {
   }
 
   /// Signed in without guest data worth asking about: leftovers go.
-  Future<void> _leaveGuestMode() async {
+  Future<void> _leaveGuestMode(int epoch) async {
     for (final handler in _guestData) {
+      if (!_current(epoch)) return;
       await handler.discard();
     }
     await (_db.delete(
@@ -155,22 +320,16 @@ class SessionController extends Notifier<SessionState> {
     return Account.fromJson(jsonDecode(row.value) as Map<String, Object?>);
   }
 
-  Future<void> _signOutLocally() async {
-    await _tokens.clear();
-    await _db.clearAll();
-    state = const SignedOut();
-  }
-
-  Future<SessionState> _stateFor(Account account) async {
+  Future<SessionState> _stateFor(Account account, int epoch) async {
     if (!account.emailVerified) {
       return AwaitingVerification(account);
     }
-    if (await _hasGuestData()) {
-      return ConfirmGuestData(account);
-    }
-    if (await _isGuest()) {
-      await _leaveGuestMode();
-    }
+    final guestData = await _hasGuestData();
+    if (!_current(epoch)) return const SignedOut();
+    if (guestData) return ConfirmGuestData(account);
+    final guest = await _isGuest();
+    if (!_current(epoch)) return const SignedOut();
+    if (guest) await _leaveGuestMode(epoch);
     return SignedIn(account);
   }
 }

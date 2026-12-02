@@ -6,7 +6,7 @@ FROM php:8.5-fpm AS base
 
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 
-RUN install-php-extensions bcmath exif intl opcache pcntl pdo_pgsql redis zip \
+RUN install-php-extensions bcmath exif gd intl opcache pcntl pdo_pgsql redis zip \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html

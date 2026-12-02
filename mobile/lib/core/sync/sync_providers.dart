@@ -3,23 +3,31 @@ import 'dart:async';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/session/session_controller.dart';
+import 'package:fishtactix/core/session/session_epoch.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/core/sync/background_sync.dart';
 import 'package:fishtactix/core/sync/sync_engine.dart';
 import 'package:fishtactix/core/sync/sync_engine_factory.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
+import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final syncQueueProvider = Provider<SyncQueue>(
   (ref) => SyncQueue(ref.watch(appDatabaseProvider)),
 );
 
-final syncEngineProvider = Provider<SyncEngine>(
-  (ref) => buildSyncEngine(
+final syncEngineProvider = Provider<SyncEngine>((ref) {
+  final epoch = ref.watch(sessionEpochProvider);
+  return buildSyncEngine(
     ref.watch(appDatabaseProvider),
     ref.watch(apiClientProvider),
-  ),
-);
+    mediaFactory: () => ref.read(mediaRepositoryProvider),
+    sessionIsCurrent: () =>
+        ref.mounted &&
+        !epoch.ending &&
+        ref.read(sessionEpochProvider).value == epoch.value,
+  );
+});
 
 /// Starts synchronisation when it makes sense: after sign-in, when the app
 /// returns to the foreground and shortly after local changes. Background

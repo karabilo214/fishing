@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:fishtactix/app/messenger.dart';
 import 'package:fishtactix/app/router.dart';
 import 'package:fishtactix/core/locale/locale_controller.dart';
+import 'package:fishtactix/core/sync/media_coordinator.dart';
 import 'package:fishtactix/core/sync/sync_providers.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/core/theme/theme_mode_controller.dart';
@@ -25,7 +26,10 @@ class _FishTactixAppState extends ConsumerState<FishTactixApp> {
     super.initState();
     // Coming back to the app is a good moment to exchange changes.
     _lifecycle = AppLifecycleListener(
-      onResume: () => unawaited(ref.read(syncCoordinatorProvider).syncNow()),
+      onResume: () {
+        unawaited(ref.read(syncCoordinatorProvider).syncNow());
+        unawaited(ref.read(mediaCoordinatorProvider).resume());
+      },
     );
   }
 
@@ -38,7 +42,9 @@ class _FishTactixAppState extends ConsumerState<FishTactixApp> {
   @override
   Widget build(BuildContext context) {
     // Creating the coordinator starts sync after sign-in.
-    ref.watch(syncCoordinatorProvider);
+    ref
+      ..watch(syncCoordinatorProvider)
+      ..watch(mediaCoordinatorProvider);
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

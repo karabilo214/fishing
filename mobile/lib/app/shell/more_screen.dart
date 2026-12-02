@@ -23,6 +23,11 @@ class MoreScreen extends StatelessWidget {
       appBar: AppBar(title: Text(l10n.navMore)),
       body: ListView(
         children: [
+          item(
+            Icons.add_photo_alternate_outlined,
+            l10n.mediaTitle,
+            AppRoutes.media,
+          ),
           item(Icons.route_outlined, l10n.tripTitle, AppRoutes.trips),
           item(Icons.person_outline, l10n.profileTitle, AppRoutes.profile),
           item(

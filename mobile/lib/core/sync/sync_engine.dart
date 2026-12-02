@@ -38,15 +38,22 @@ class SyncEngine {
     required List<SyncEntityHandler> handlers,
     this._hasBaseline,
     this.guardSession = false,
+    this.sessionIsCurrent,
   }) : _handlers = {for (final h in handlers) h.entity: h};
 
   final bool guardSession;
+  final bool Function()? sessionIsCurrent;
   String? _sessionToken;
   String? _accountId;
   static const _runKey = 'sync_active_run';
 
   Future<bool> _beginSession() => _db.transaction(() async {
     if (!guardSession) return true;
+    if (sessionIsCurrent?.call() == false) return false;
+    final ending = await (_db.select(
+      _db.syncState,
+    )..where((r) => r.key.equals('session_ending'))).getSingleOrNull();
+    if (ending != null) return false;
     final row = await (_db.select(
       _db.syncState,
     )..where((r) => r.key.equals('account'))).getSingleOrNull();
@@ -65,9 +72,10 @@ class SyncEngine {
 
   Future<void> _ensureSession() async {
     if (!guardSession) return;
+    if (sessionIsCurrent?.call() == false) throw const _SyncSessionChanged();
     final rows = await (_db.select(
       _db.syncState,
-    )..where((r) => r.key.isIn(['account', _runKey]))).get();
+    )..where((r) => r.key.isIn(['account', _runKey, 'session_ending']))).get();
     final values = {for (final row in rows) row.key: row.value};
     String? currentAccount;
     try {
@@ -78,7 +86,9 @@ class SyncEngine {
     } on Object {
       // A malformed session is never accepted as an active account.
     }
-    if (currentAccount != _accountId || values[_runKey] != _sessionToken) {
+    if (values.containsKey('session_ending') ||
+        currentAccount != _accountId ||
+        values[_runKey] != _sessionToken) {
       throw const _SyncSessionChanged();
     }
   }
@@ -244,6 +254,7 @@ class SyncEngine {
             continue;
           }
           await handler.applyRemote(change);
+          await _ensureSession();
         }
         // The cursor moves only together with the applied changes.
         await _writeCursor(page.cursor);

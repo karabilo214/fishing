@@ -85,6 +85,31 @@ class AuthInterceptor extends QueuedInterceptor {
     }
   }
 
+  Future<bool> _replace(
+    SessionTokens expected,
+    SessionTokens? next, {
+    Future<void> Function()? onCommitted,
+  }) async {
+    final store = _store;
+    if (store is ConditionalTokenStore) {
+      return await (store as ConditionalTokenStore).replaceIfCurrent(
+        expected,
+        next,
+        onCommitted: onCommitted,
+      );
+    }
+    if ((await store.read())?.refreshToken != expected.refreshToken) {
+      return false;
+    }
+    if (next == null) {
+      await store.clear();
+    } else {
+      await store.write(next);
+    }
+    await onCommitted?.call();
+    return true;
+  }
+
   /// Exchanges the refresh token. Returns null when the session is over.
   Future<SessionTokens?> _refresh(SessionTokens current) async {
     try {
@@ -95,9 +120,7 @@ class AuthInterceptor extends QueuedInterceptor {
       final tokens = SessionTokens.fromJson(
         response.data!['data'] as Map<String, Object?>,
       );
-      await _store.write(tokens);
-
-      return tokens;
+      return await _replace(current, tokens) ? tokens : null;
     } on DioException catch (e) {
       final failure = toAppFailure(e);
 
@@ -107,8 +130,7 @@ class AuthInterceptor extends QueuedInterceptor {
       }
 
       if (failure is ApiFailure && failure.status == 401) {
-        await _store.clear();
-        await _onSessionExpired();
+        await _replace(current, null, onCommitted: _onSessionExpired);
       }
 
       return null;

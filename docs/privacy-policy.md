@@ -78,6 +78,16 @@ We may process technical information necessary to operate, maintain and secure t
 
 Diagnostic information is subject to data minimisation measures.
 
+### 2.5. Photographs
+
+When you select a photograph for a supported photo feature, the App processes its image content locally to prepare a resized photo and thumbnail, correct orientation, remove unnecessary embedded metadata and calculate file checksums. Before upload, you choose normal or compact processed-image quality and preview the result. This choice does not silently change with network speed. An app-managed original copy is kept locally by default; you can change whether to keep that copy. Choosing compact quality does not replace that retained original. Original files are not uploaded to FishTactix servers.
+
+Guest photos remain on the device. For a signed-in account, requesting cloud upload sends the processed photo and thumbnail, their checksums, a photo identifier and photo category to FishTactix. These server copies are private and accessible through owner-checked authenticated requests. The current storage budgets for processed photos and thumbnails are 100 MiB per account and 5 GiB across the service; these are storage limits, not AI allowances.
+
+At explicit sign-out, the App offers a choice to keep or remove app-managed local photos. Session expiry keeps them. Kept photos remain associated with their owner and are not made available to another account. Removing local photos at sign-out does not delete copies already stored in the online account. Photo content can itself contain personal details; removing embedded metadata does not make an image anonymous.
+
+This photo-storage flow does not publish photos to a public gallery or send them to an AI provider. Photo files, their original filenames and embedded metadata are excluded from diagnostic submissions.
+
 ## 3. Guest Mode
 
 FishTactix provides functionality that can be used without creating an account.
@@ -116,7 +126,7 @@ Where external AI services are enabled, information necessary to generate recomm
 
 The AI processing system is designed to minimise disclosed information and exclude unnecessary personal identifiers, contact information and precise personal coordinates.
 
-New processing activities involving photographs, personal fishing history or other user-generated content will be disclosed before the corresponding features are introduced.
+The private photo-storage flow described in section 2.5 does not send photos to AI services. Any later AI processing of photographs, personal fishing history or other user-generated content requires a separate supported disclosure flow before that functionality is introduced.
 
 ## 6. Third-Party Services
 
@@ -135,7 +145,7 @@ These may include:
 - **Global Biodiversity Information Facility (GBIF):** published fish occurrence information. Requests from our server include the geographic boundary of a selected waterbody and fish-related search filters, rather than your account details or catch records.
 - **OpenAI and Anthropic, when external AI features are enabled:** OpenAI is the selected primary AI provider and Anthropic the selected fallback provider. Requests may include minimised environmental facts, waterbody context, language, selected fishing preferences and recommendation parameters needed for the requested feature. The disclosure system excludes account identifiers, contact details, authentication secrets and precise personal coordinates. Personal photographs, private fishing history and other user-generated content require a separate supported disclosure flow before they can be sent. These services are not called simply because you open the App.
 - **Sentry, where error reporting is enabled:** application errors, stack traces, application/operating-system versions and other diagnostic metadata. FishTactix applies filtering and disables default personal-information collection; mobile screenshots, view hierarchy and user/request attachments are not included. Direct diagnostic connections also expose network metadata to the receiving service.
-- **Hosting infrastructure and email delivery:** our hosting infrastructure processes information stored or transmitted through the service, including account information and network/security metadata. Account messages are sent through our operated mail infrastructure and delivered to your email provider; delivery involves your email address and message content, such as verification or password-reset instructions.
+- **Hosting infrastructure and email delivery:** our hosting infrastructure processes information stored or transmitted through the service, including account information, private processed photos and thumbnails when you request cloud upload, and network/security metadata. Account messages are sent through our operated mail infrastructure and delivered to your email provider; delivery involves your email address and message content, such as verification or password-reset instructions.
 
 For server-to-server requests, the provider normally sees our server's network address, in addition to the request parameters described above. For direct connections from your device, such as map resources, Google sign-in or enabled error reporting, the provider can receive your device's network address and technical connection metadata. A geographic query may reveal a place of interest even when it does not contain your name or account identifier.
 
@@ -183,6 +193,8 @@ Account information and associated user records are retained for as long as nece
 When information is no longer required, it is deleted or anonymised in accordance with applicable retention procedures.
 
 Certain information may be retained where necessary for security, fraud prevention, legal obligations or the resolution of disputes.
+
+For private server photos, a logical deletion first removes access to the record. Physical removal of the processed photo and thumbnail is performed through retryable cleanup; storage remains occupied until those files are removed. Interrupted uploads can also retain a storage reservation until recovery completes. This does not establish a retention period for local originals or promise immediate removal of every physical copy.
 
 ## 10. Account and Data Deletion
 
