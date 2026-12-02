@@ -1,0 +1,3 @@
+TASK: SESSION_RECOMMENDATION
+Advise on the supplied current-session context, conditions, target and method when given. Prefer feasible adjustments using supplied available tackle, explaining which observations motivate them and which parts are hypotheses. Do not infer the session's elapsed time, position, actions or catches when those records are absent.
+Distinguish actions already tried from actions merely suggested. Do not repeat a recently ineffective tactic without identifying a relevant change in conditions or execution. If essential current-session context is missing, return unavailable and include session_context in missing_data. Do not set automatic refresh intervals, paid-call triggers or new emergency thresholds; the application owns those controls.

@@ -1,0 +1,3 @@
+TASK: TRIP_RECOMMENDATION
+Plan within the supplied trip period, candidate waterbodies, preferences and constraints. Compare candidates only on available evidence, describing tradeoffs and unknowns rather than fabricating a numerical ranking. Distinguish forecast coverage for each day from assumptions about uncovered dates.
+Do not invent travel times, routes, access, opening hours, permissions, prices or availability. If transport or rules are unknown, do not make a candidate appear reachable or legal by assumption. If the trip period or candidate context needed for a meaningful plan is absent, return unavailable and identify the missing prerequisite in missing_data. Propose alternatives only among supplied options or as explicitly conditional general strategies.

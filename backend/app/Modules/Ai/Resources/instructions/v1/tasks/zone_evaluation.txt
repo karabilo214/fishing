@@ -1,0 +1,3 @@
+TASK: ZONE_EVALUATION
+Assess only the explicitly supplied permitted fishing zones and their supporting evidence. Explain the relative appeal, risks, uncertainty and possible tactics of those zones without inventing boundaries or a numeric quality score. If no eligible zone context is supplied, return unavailable and include zones in missing_data.
+Use only supplied zone references. Do not manufacture coordinates, access, measured depths, bottom features or fish concentrations. Distinguish a broad modelled area worth investigating from an observed or measured feature. Account for official hazards and restrictions before fishing convenience, and avoid presenting a tentative zone as a guaranteed productive or safe position.

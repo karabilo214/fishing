@@ -1,0 +1,47 @@
+{
+  "schema_version": "ai-instruction-bundle/v1",
+  "version": "fishtactix/v1-candidate",
+  "common_sha256": "4d20613fb820903be55fcc50ec875c29c4914b783be8360700c4fdb3502403a7",
+  "instructions": {
+    "DAILY_RECOMMENDATION": {
+      "file_sha256": "f0e71cafc7406e2397b6d49af88bdecdb1d6c7c61af0b742b5d989dde8eb40ab",
+      "body_sha256": "2f1f061019019927dd7aaff6621cd5016fd4f09e1ff44ab27dfa3eff7f597031"
+    },
+    "FISH_RECOGNITION": {
+      "file_sha256": "04662544a307ec3e06c907ef58a914b49089921b342b74f09855293bd7f29ccf",
+      "body_sha256": "a5671cbf40eacfc92539f25d2690c4a539012c57d841b5f630066bf04ecebfb7"
+    },
+    "NO_BITE_ANALYSIS": {
+      "file_sha256": "d5350fe892053ddc67a92829c3f86f954a2ee9d385274fa9a8ceea409fda94ad",
+      "body_sha256": "e835818765aec2d29a37b66d71a6e033cb17f9bfb34a286e208df75fd30882d3"
+    },
+    "PHOTO_ANALYSIS": {
+      "file_sha256": "e2df30d7f8af491aadc9efd5100a2a6061c990b859c656d2e589bab725e5cf28",
+      "body_sha256": "64cafd9da9a8b5bc4c54e21dbb31d972772d81e84cd8438dfde1273f81fa4c58"
+    },
+    "SESSION_RECOMMENDATION": {
+      "file_sha256": "c9638c784cd2d34c9c1aa03870a16a3616918ca5ab55a885b8dd823cdfdca8a4",
+      "body_sha256": "9bf9c99042df00d082cd0e9c822fb4f1014a4dcad6533e0051ef8b3a6a589e71"
+    },
+    "SESSION_SUMMARY": {
+      "file_sha256": "5a5903751d7c70c8f0321c47964f8f567d251223331b31a4a6e1d1e4a8e28b21",
+      "body_sha256": "deacb7ee87bae17972638870e5bb8eb30739fdb88e9d33cf419057159cf93054"
+    },
+    "TACKLE_RECOGNITION": {
+      "file_sha256": "d7d42ed2723ccc0e4c66ce15c146fc53ef6c9bd48ddade62a9f7ee147603e087",
+      "body_sha256": "54ed9265a3002b5fe0f122f733451554ed0f7904ff96ceffb16ad0c56abf87b9"
+    },
+    "TRIP_RECOMMENDATION": {
+      "file_sha256": "f22256a0a2ca9f8f207f699038d88e0057fceeb6889c93d484a20bd1d5e87212",
+      "body_sha256": "55f72cdf25d687e3e57cdaa18ea0464ddffc41dd51a82ff494bdd9aef397bf07"
+    },
+    "WATERBODY_ANALYSIS": {
+      "file_sha256": "fd06f4141273d2985efa96a930539838d08418be31fb33cb53614aa1260d07fe",
+      "body_sha256": "f9d9d679573626f82768946384b55cd40cfb8e94cd57bc2d11c91b843bc790bb"
+    },
+    "ZONE_EVALUATION": {
+      "file_sha256": "5bf79f45cb2279b802bc54711c1348ff4a412ad85bcb796be8fafc160d99f156",
+      "body_sha256": "8d9c94d533a4f3e7d411cf3c614424598a846c544906f085c132e7c25f8b36c9"
+    }
+  }
+}

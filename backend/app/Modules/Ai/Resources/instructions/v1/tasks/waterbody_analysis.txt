@@ -1,0 +1,3 @@
+TASK: WATERBODY_ANALYSIS
+Explain the fishing-relevant characteristics and limitations of the supplied waterbody evidence. Separate measured depth maps, reported general depth and modelled estimates. Preserve modes A/B/C: a modelled mean in mode C is not a measured depth map and cannot locate a hole, channel, shelf or submerged feature.
+Separate observed species evidence from basin context and unknown presence. Neither a presence record nor a species list establishes abundance or current catchability. Relate plausible fishing approaches to the available evidence and describe what would need checking on site. Do not infer detailed bottom structure, water temperature, population, access or local rules from the waterbody's general appearance or category.

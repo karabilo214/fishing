@@ -7,6 +7,7 @@ namespace App\Modules\Ai;
 use App\Modules\Ai\Application\Evaluation\EvaluationCorpus;
 use App\Modules\Ai\Application\Generation\GenerationGateway;
 use App\Modules\Ai\Application\Generation\ModelAdapters;
+use App\Modules\Ai\Application\Instructions\BundledInstructions;
 use App\Modules\Ai\Application\JsonContracts;
 use App\Modules\Ai\Application\TaskRegistry;
 use App\Modules\Ai\Application\Validation\AnswerValidator;
@@ -16,8 +17,11 @@ use App\Modules\Ai\Infrastructure\Console\BudgetCommand;
 use App\Modules\Ai\Infrastructure\Console\EvaluateCommand;
 use App\Modules\Ai\Infrastructure\Console\ExportContractCommand;
 use App\Modules\Ai\Infrastructure\Console\ExportEvaluationCommand;
+use App\Modules\Ai\Infrastructure\Console\ExportInstructionsCommand;
+use App\Modules\Ai\Infrastructure\Console\ImportInstructionsCommand;
 use App\Modules\Ai\Infrastructure\Console\ImportRegistryCommand;
 use App\Modules\Ai\Infrastructure\Console\ListRegistryCommand;
+use App\Modules\Ai\Infrastructure\Console\ShowInstructionsCommand;
 use App\Modules\Ai\Infrastructure\Console\UsageCommand;
 use App\Modules\Ai\Infrastructure\Http\AnthropicMessagesAdapter;
 use App\Modules\Ai\Infrastructure\Http\OpenAiResponsesAdapter;
@@ -37,6 +41,7 @@ final class AiServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(BundledInstructions::class, fn(): BundledInstructions => new BundledInstructions($this->modulePath('Resources/instructions/v1')));
         $this->app->singleton(EvaluationCorpus::class, fn(): EvaluationCorpus => new EvaluationCorpus($this->modulePath('Resources/evaluation/cases.v1.jsonl')));
         $this->app->singleton(ObjectAccess::class, static function (Application $app): ObjectAccess {
             $verifiers = [];
@@ -73,7 +78,7 @@ final class AiServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
         if ($this->app->runningInConsole()) {
-            $this->commands([EvaluateCommand::class, ExportEvaluationCommand::class, BudgetCommand::class, ImportRegistryCommand::class, ListRegistryCommand::class, ExportContractCommand::class, UsageCommand::class]);
+            $this->commands([ShowInstructionsCommand::class, ExportInstructionsCommand::class, ImportInstructionsCommand::class, EvaluateCommand::class, ExportEvaluationCommand::class, BudgetCommand::class, ImportRegistryCommand::class, ListRegistryCommand::class, ExportContractCommand::class, UsageCommand::class]);
         }
     }
 }
