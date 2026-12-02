@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Ai;
 
+use App\Modules\Ai\Application\Evaluation\EvaluationCorpus;
 use App\Modules\Ai\Application\Generation\GenerationGateway;
 use App\Modules\Ai\Application\Generation\ModelAdapters;
 use App\Modules\Ai\Application\JsonContracts;
@@ -12,7 +13,9 @@ use App\Modules\Ai\Application\Validation\AnswerValidator;
 use App\Modules\Ai\Application\Validation\ObjectAccess;
 use App\Modules\Ai\Application\Validation\UnknownRegulations;
 use App\Modules\Ai\Infrastructure\Console\BudgetCommand;
+use App\Modules\Ai\Infrastructure\Console\EvaluateCommand;
 use App\Modules\Ai\Infrastructure\Console\ExportContractCommand;
+use App\Modules\Ai\Infrastructure\Console\ExportEvaluationCommand;
 use App\Modules\Ai\Infrastructure\Console\ImportRegistryCommand;
 use App\Modules\Ai\Infrastructure\Console\ListRegistryCommand;
 use App\Modules\Ai\Infrastructure\Console\UsageCommand;
@@ -32,6 +35,7 @@ final class AiServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(EvaluationCorpus::class, fn(): EvaluationCorpus => new EvaluationCorpus($this->modulePath('Resources/evaluation/cases.v1.jsonl')));
         $this->app->singleton(ObjectAccess::class, static function (Application $app): ObjectAccess {
             $verifiers = [];
             foreach ($app->tagged(AiObjectVerifier::TAG) as $verifier) {
@@ -64,7 +68,7 @@ final class AiServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
         if ($this->app->runningInConsole()) {
-            $this->commands([BudgetCommand::class, ImportRegistryCommand::class, ListRegistryCommand::class, ExportContractCommand::class, UsageCommand::class]);
+            $this->commands([EvaluateCommand::class, ExportEvaluationCommand::class, BudgetCommand::class, ImportRegistryCommand::class, ListRegistryCommand::class, ExportContractCommand::class, UsageCommand::class]);
         }
     }
 }
