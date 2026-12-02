@@ -6934,6 +6934,879 @@ class TripFactSnapshotsCompanion extends UpdateCompanion<TripFactSnapshotRow> {
   }
 }
 
+class $TackleItemsTable extends TackleItems
+    with TableInfo<$TackleItemsTable, TackleItemRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TackleItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    id,
+    payload,
+    version,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'tackle_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TackleItemRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, id};
+  @override
+  TackleItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TackleItemRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $TackleItemsTable createAlias(String alias) {
+    return $TackleItemsTable(attachedDatabase, alias);
+  }
+}
+
+class TackleItemRow extends DataClass implements Insertable<TackleItemRow> {
+  final String ownerId;
+  final String id;
+  final String payload;
+  final int? version;
+  final DateTime updatedAt;
+  const TackleItemRow({
+    required this.ownerId,
+    required this.id,
+    required this.payload,
+    this.version,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['id'] = Variable<String>(id);
+    map['payload'] = Variable<String>(payload);
+    if (!nullToAbsent || version != null) {
+      map['version'] = Variable<int>(version);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  TackleItemsCompanion toCompanion(bool nullToAbsent) {
+    return TackleItemsCompanion(
+      ownerId: Value(ownerId),
+      id: Value(id),
+      payload: Value(payload),
+      version: version == null && nullToAbsent
+          ? const Value.absent()
+          : Value(version),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory TackleItemRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TackleItemRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      id: serializer.fromJson<String>(json['id']),
+      payload: serializer.fromJson<String>(json['payload']),
+      version: serializer.fromJson<int?>(json['version']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'id': serializer.toJson<String>(id),
+      'payload': serializer.toJson<String>(payload),
+      'version': serializer.toJson<int?>(version),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  TackleItemRow copyWith({
+    String? ownerId,
+    String? id,
+    String? payload,
+    Value<int?> version = const Value.absent(),
+    DateTime? updatedAt,
+  }) => TackleItemRow(
+    ownerId: ownerId ?? this.ownerId,
+    id: id ?? this.id,
+    payload: payload ?? this.payload,
+    version: version.present ? version.value : this.version,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  TackleItemRow copyWithCompanion(TackleItemsCompanion data) {
+    return TackleItemRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      id: data.id.present ? data.id.value : this.id,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      version: data.version.present ? data.version.value : this.version,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TackleItemRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('version: $version, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, id, payload, version, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TackleItemRow &&
+          other.ownerId == this.ownerId &&
+          other.id == this.id &&
+          other.payload == this.payload &&
+          other.version == this.version &&
+          other.updatedAt == this.updatedAt);
+}
+
+class TackleItemsCompanion extends UpdateCompanion<TackleItemRow> {
+  final Value<String> ownerId;
+  final Value<String> id;
+  final Value<String> payload;
+  final Value<int?> version;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const TackleItemsCompanion({
+    this.ownerId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.version = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TackleItemsCompanion.insert({
+    required String ownerId,
+    required String id,
+    required String payload,
+    this.version = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       id = Value(id),
+       payload = Value(payload),
+       updatedAt = Value(updatedAt);
+  static Insertable<TackleItemRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? id,
+    Expression<String>? payload,
+    Expression<int>? version,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (id != null) 'id': id,
+      if (payload != null) 'payload': payload,
+      if (version != null) 'version': version,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TackleItemsCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? id,
+    Value<String>? payload,
+    Value<int?>? version,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return TackleItemsCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      id: id ?? this.id,
+      payload: payload ?? this.payload,
+      version: version ?? this.version,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TackleItemsCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('version: $version, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TackleMediaIntentsTable extends TackleMediaIntents
+    with TableInfo<$TackleMediaIntentsTable, TackleMediaIntentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TackleMediaIntentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tackleIdMeta = const VerificationMeta(
+    'tackleId',
+  );
+  @override
+  late final GeneratedColumn<String> tackleId = GeneratedColumn<String>(
+    'tackle_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _actionMeta = const VerificationMeta('action');
+  @override
+  late final GeneratedColumn<String> action = GeneratedColumn<String>(
+    'action',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _photoIdsMeta = const VerificationMeta(
+    'photoIds',
+  );
+  @override
+  late final GeneratedColumn<String> photoIds = GeneratedColumn<String>(
+    'photo_ids',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    ownerId,
+    tackleId,
+    action,
+    photoIds,
+    payload,
+    state,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'tackle_media_intents';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TackleMediaIntentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('tackle_id')) {
+      context.handle(
+        _tackleIdMeta,
+        tackleId.isAcceptableOrUnknown(data['tackle_id']!, _tackleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tackleIdMeta);
+    }
+    if (data.containsKey('action')) {
+      context.handle(
+        _actionMeta,
+        action.isAcceptableOrUnknown(data['action']!, _actionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_actionMeta);
+    }
+    if (data.containsKey('photo_ids')) {
+      context.handle(
+        _photoIdsMeta,
+        photoIds.isAcceptableOrUnknown(data['photo_ids']!, _photoIdsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_photoIdsMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TackleMediaIntentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TackleMediaIntentRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      tackleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tackle_id'],
+      )!,
+      action: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}action'],
+      )!,
+      photoIds: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}photo_ids'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $TackleMediaIntentsTable createAlias(String alias) {
+    return $TackleMediaIntentsTable(attachedDatabase, alias);
+  }
+}
+
+class TackleMediaIntentRow extends DataClass
+    implements Insertable<TackleMediaIntentRow> {
+  final String id;
+  final String ownerId;
+  final String tackleId;
+  final String action;
+  final String photoIds;
+  final String payload;
+  final String state;
+  final DateTime createdAt;
+  const TackleMediaIntentRow({
+    required this.id,
+    required this.ownerId,
+    required this.tackleId,
+    required this.action,
+    required this.photoIds,
+    required this.payload,
+    required this.state,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['owner_id'] = Variable<String>(ownerId);
+    map['tackle_id'] = Variable<String>(tackleId);
+    map['action'] = Variable<String>(action);
+    map['photo_ids'] = Variable<String>(photoIds);
+    map['payload'] = Variable<String>(payload);
+    map['state'] = Variable<String>(state);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  TackleMediaIntentsCompanion toCompanion(bool nullToAbsent) {
+    return TackleMediaIntentsCompanion(
+      id: Value(id),
+      ownerId: Value(ownerId),
+      tackleId: Value(tackleId),
+      action: Value(action),
+      photoIds: Value(photoIds),
+      payload: Value(payload),
+      state: Value(state),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory TackleMediaIntentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TackleMediaIntentRow(
+      id: serializer.fromJson<String>(json['id']),
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      tackleId: serializer.fromJson<String>(json['tackleId']),
+      action: serializer.fromJson<String>(json['action']),
+      photoIds: serializer.fromJson<String>(json['photoIds']),
+      payload: serializer.fromJson<String>(json['payload']),
+      state: serializer.fromJson<String>(json['state']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'ownerId': serializer.toJson<String>(ownerId),
+      'tackleId': serializer.toJson<String>(tackleId),
+      'action': serializer.toJson<String>(action),
+      'photoIds': serializer.toJson<String>(photoIds),
+      'payload': serializer.toJson<String>(payload),
+      'state': serializer.toJson<String>(state),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  TackleMediaIntentRow copyWith({
+    String? id,
+    String? ownerId,
+    String? tackleId,
+    String? action,
+    String? photoIds,
+    String? payload,
+    String? state,
+    DateTime? createdAt,
+  }) => TackleMediaIntentRow(
+    id: id ?? this.id,
+    ownerId: ownerId ?? this.ownerId,
+    tackleId: tackleId ?? this.tackleId,
+    action: action ?? this.action,
+    photoIds: photoIds ?? this.photoIds,
+    payload: payload ?? this.payload,
+    state: state ?? this.state,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  TackleMediaIntentRow copyWithCompanion(TackleMediaIntentsCompanion data) {
+    return TackleMediaIntentRow(
+      id: data.id.present ? data.id.value : this.id,
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      tackleId: data.tackleId.present ? data.tackleId.value : this.tackleId,
+      action: data.action.present ? data.action.value : this.action,
+      photoIds: data.photoIds.present ? data.photoIds.value : this.photoIds,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      state: data.state.present ? data.state.value : this.state,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TackleMediaIntentRow(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('tackleId: $tackleId, ')
+          ..write('action: $action, ')
+          ..write('photoIds: $photoIds, ')
+          ..write('payload: $payload, ')
+          ..write('state: $state, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    ownerId,
+    tackleId,
+    action,
+    photoIds,
+    payload,
+    state,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TackleMediaIntentRow &&
+          other.id == this.id &&
+          other.ownerId == this.ownerId &&
+          other.tackleId == this.tackleId &&
+          other.action == this.action &&
+          other.photoIds == this.photoIds &&
+          other.payload == this.payload &&
+          other.state == this.state &&
+          other.createdAt == this.createdAt);
+}
+
+class TackleMediaIntentsCompanion
+    extends UpdateCompanion<TackleMediaIntentRow> {
+  final Value<String> id;
+  final Value<String> ownerId;
+  final Value<String> tackleId;
+  final Value<String> action;
+  final Value<String> photoIds;
+  final Value<String> payload;
+  final Value<String> state;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const TackleMediaIntentsCompanion({
+    this.id = const Value.absent(),
+    this.ownerId = const Value.absent(),
+    this.tackleId = const Value.absent(),
+    this.action = const Value.absent(),
+    this.photoIds = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.state = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TackleMediaIntentsCompanion.insert({
+    required String id,
+    required String ownerId,
+    required String tackleId,
+    required String action,
+    required String photoIds,
+    required String payload,
+    required String state,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       ownerId = Value(ownerId),
+       tackleId = Value(tackleId),
+       action = Value(action),
+       photoIds = Value(photoIds),
+       payload = Value(payload),
+       state = Value(state),
+       createdAt = Value(createdAt);
+  static Insertable<TackleMediaIntentRow> custom({
+    Expression<String>? id,
+    Expression<String>? ownerId,
+    Expression<String>? tackleId,
+    Expression<String>? action,
+    Expression<String>? photoIds,
+    Expression<String>? payload,
+    Expression<String>? state,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (ownerId != null) 'owner_id': ownerId,
+      if (tackleId != null) 'tackle_id': tackleId,
+      if (action != null) 'action': action,
+      if (photoIds != null) 'photo_ids': photoIds,
+      if (payload != null) 'payload': payload,
+      if (state != null) 'state': state,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TackleMediaIntentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? ownerId,
+    Value<String>? tackleId,
+    Value<String>? action,
+    Value<String>? photoIds,
+    Value<String>? payload,
+    Value<String>? state,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return TackleMediaIntentsCompanion(
+      id: id ?? this.id,
+      ownerId: ownerId ?? this.ownerId,
+      tackleId: tackleId ?? this.tackleId,
+      action: action ?? this.action,
+      photoIds: photoIds ?? this.photoIds,
+      payload: payload ?? this.payload,
+      state: state ?? this.state,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (tackleId.present) {
+      map['tackle_id'] = Variable<String>(tackleId.value);
+    }
+    if (action.present) {
+      map['action'] = Variable<String>(action.value);
+    }
+    if (photoIds.present) {
+      map['photo_ids'] = Variable<String>(photoIds.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TackleMediaIntentsCompanion(')
+          ..write('id: $id, ')
+          ..write('ownerId: $ownerId, ')
+          ..write('tackleId: $tackleId, ')
+          ..write('action: $action, ')
+          ..write('photoIds: $photoIds, ')
+          ..write('payload: $payload, ')
+          ..write('state: $state, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6960,6 +7833,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TripDraftsTable tripDrafts = $TripDraftsTable(this);
   late final $TripFactSnapshotsTable tripFactSnapshots =
       $TripFactSnapshotsTable(this);
+  late final $TackleItemsTable tackleItems = $TackleItemsTable(this);
+  late final $TackleMediaIntentsTable tackleMediaIntents =
+      $TackleMediaIntentsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6980,6 +7856,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     waterbodyTravelSnapshots,
     tripDrafts,
     tripFactSnapshots,
+    tackleItems,
+    tackleMediaIntents,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -10781,6 +11659,496 @@ typedef $$TripFactSnapshotsTableProcessedTableManager =
       TripFactSnapshotRow,
       PrefetchHooks Function()
     >;
+typedef $$TackleItemsTableCreateCompanionBuilder =
+    TackleItemsCompanion Function({
+      required String ownerId,
+      required String id,
+      required String payload,
+      Value<int?> version,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$TackleItemsTableUpdateCompanionBuilder =
+    TackleItemsCompanion Function({
+      Value<String> ownerId,
+      Value<String> id,
+      Value<String> payload,
+      Value<int?> version,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$TackleItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $TackleItemsTable> {
+  $$TackleItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TackleItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TackleItemsTable> {
+  $$TackleItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TackleItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TackleItemsTable> {
+  $$TackleItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$TackleItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TackleItemsTable,
+          TackleItemRow,
+          $$TackleItemsTableFilterComposer,
+          $$TackleItemsTableOrderingComposer,
+          $$TackleItemsTableAnnotationComposer,
+          $$TackleItemsTableCreateCompanionBuilder,
+          $$TackleItemsTableUpdateCompanionBuilder,
+          (
+            TackleItemRow,
+            BaseReferences<_$AppDatabase, $TackleItemsTable, TackleItemRow>,
+          ),
+          TackleItemRow,
+          PrefetchHooks Function()
+        > {
+  $$TackleItemsTableTableManager(_$AppDatabase db, $TackleItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TackleItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TackleItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TackleItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<int?> version = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TackleItemsCompanion(
+                ownerId: ownerId,
+                id: id,
+                payload: payload,
+                version: version,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String id,
+                required String payload,
+                Value<int?> version = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => TackleItemsCompanion.insert(
+                ownerId: ownerId,
+                id: id,
+                payload: payload,
+                version: version,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TackleItemsTable, TackleItemRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $TackleItemsTable,
+                    TackleItemRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TackleItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TackleItemsTable,
+      TackleItemRow,
+      $$TackleItemsTableFilterComposer,
+      $$TackleItemsTableOrderingComposer,
+      $$TackleItemsTableAnnotationComposer,
+      $$TackleItemsTableCreateCompanionBuilder,
+      $$TackleItemsTableUpdateCompanionBuilder,
+      (
+        TackleItemRow,
+        BaseReferences<_$AppDatabase, $TackleItemsTable, TackleItemRow>,
+      ),
+      TackleItemRow,
+      PrefetchHooks Function()
+    >;
+typedef $$TackleMediaIntentsTableCreateCompanionBuilder =
+    TackleMediaIntentsCompanion Function({
+      required String id,
+      required String ownerId,
+      required String tackleId,
+      required String action,
+      required String photoIds,
+      required String payload,
+      required String state,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$TackleMediaIntentsTableUpdateCompanionBuilder =
+    TackleMediaIntentsCompanion Function({
+      Value<String> id,
+      Value<String> ownerId,
+      Value<String> tackleId,
+      Value<String> action,
+      Value<String> photoIds,
+      Value<String> payload,
+      Value<String> state,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$TackleMediaIntentsTableFilterComposer
+    extends Composer<_$AppDatabase, $TackleMediaIntentsTable> {
+  $$TackleMediaIntentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tackleId => $composableBuilder(
+    column: $table.tackleId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get action => $composableBuilder(
+    column: $table.action,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get photoIds => $composableBuilder(
+    column: $table.photoIds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TackleMediaIntentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TackleMediaIntentsTable> {
+  $$TackleMediaIntentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tackleId => $composableBuilder(
+    column: $table.tackleId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get action => $composableBuilder(
+    column: $table.action,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get photoIds => $composableBuilder(
+    column: $table.photoIds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TackleMediaIntentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TackleMediaIntentsTable> {
+  $$TackleMediaIntentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get tackleId =>
+      $composableBuilder(column: $table.tackleId, builder: (column) => column);
+
+  GeneratedColumn<String> get action =>
+      $composableBuilder(column: $table.action, builder: (column) => column);
+
+  GeneratedColumn<String> get photoIds =>
+      $composableBuilder(column: $table.photoIds, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$TackleMediaIntentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TackleMediaIntentsTable,
+          TackleMediaIntentRow,
+          $$TackleMediaIntentsTableFilterComposer,
+          $$TackleMediaIntentsTableOrderingComposer,
+          $$TackleMediaIntentsTableAnnotationComposer,
+          $$TackleMediaIntentsTableCreateCompanionBuilder,
+          $$TackleMediaIntentsTableUpdateCompanionBuilder,
+          (
+            TackleMediaIntentRow,
+            BaseReferences<
+              _$AppDatabase,
+              $TackleMediaIntentsTable,
+              TackleMediaIntentRow
+            >,
+          ),
+          TackleMediaIntentRow,
+          PrefetchHooks Function()
+        > {
+  $$TackleMediaIntentsTableTableManager(
+    _$AppDatabase db,
+    $TackleMediaIntentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TackleMediaIntentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TackleMediaIntentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TackleMediaIntentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> ownerId = const Value.absent(),
+                Value<String> tackleId = const Value.absent(),
+                Value<String> action = const Value.absent(),
+                Value<String> photoIds = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TackleMediaIntentsCompanion(
+                id: id,
+                ownerId: ownerId,
+                tackleId: tackleId,
+                action: action,
+                photoIds: photoIds,
+                payload: payload,
+                state: state,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String ownerId,
+                required String tackleId,
+                required String action,
+                required String photoIds,
+                required String payload,
+                required String state,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => TackleMediaIntentsCompanion.insert(
+                id: id,
+                ownerId: ownerId,
+                tackleId: tackleId,
+                action: action,
+                photoIds: photoIds,
+                payload: payload,
+                state: state,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TackleMediaIntentsTable, TackleMediaIntentRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $TackleMediaIntentsTable,
+                    TackleMediaIntentRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TackleMediaIntentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TackleMediaIntentsTable,
+      TackleMediaIntentRow,
+      $$TackleMediaIntentsTableFilterComposer,
+      $$TackleMediaIntentsTableOrderingComposer,
+      $$TackleMediaIntentsTableAnnotationComposer,
+      $$TackleMediaIntentsTableCreateCompanionBuilder,
+      $$TackleMediaIntentsTableUpdateCompanionBuilder,
+      (
+        TackleMediaIntentRow,
+        BaseReferences<
+          _$AppDatabase,
+          $TackleMediaIntentsTable,
+          TackleMediaIntentRow
+        >,
+      ),
+      TackleMediaIntentRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -10827,4 +12195,8 @@ class $AppDatabaseManager {
       $$TripDraftsTableTableManager(_db, _db.tripDrafts);
   $$TripFactSnapshotsTableTableManager get tripFactSnapshots =>
       $$TripFactSnapshotsTableTableManager(_db, _db.tripFactSnapshots);
+  $$TackleItemsTableTableManager get tackleItems =>
+      $$TackleItemsTableTableManager(_db, _db.tackleItems);
+  $$TackleMediaIntentsTableTableManager get tackleMediaIntents =>
+      $$TackleMediaIntentsTableTableManager(_db, _db.tackleMediaIntents);
 }

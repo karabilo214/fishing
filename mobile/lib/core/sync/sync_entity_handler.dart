@@ -26,3 +26,8 @@ abstract interface class SyncEntityHandler {
     Map<String, Object?> record,
   );
 }
+
+/// A local dependency gate evaluated before an operation enters a batch.
+abstract interface class SyncPushPrerequisite {
+  Future<bool> canPush(OutboxData operation);
+}

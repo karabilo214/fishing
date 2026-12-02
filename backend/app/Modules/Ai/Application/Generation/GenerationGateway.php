@@ -130,7 +130,7 @@ final readonly class GenerationGateway implements AiGeneration
             $call = new AiModelCall(
                 $configuration,
                 $disclosure->json,
-                $this->contracts->schema($task, AiContractDirection::Output, $configuration->outputContractVersion),
+                $disclosure->outputSchema($this->contracts->schema($task, AiContractDirection::Output, $configuration->outputContractVersion)),
                 min((float) $policy->attemptTimeoutSeconds, $remaining),
                 hash('sha256', $context->operationId . ':' . $configuration->version . ':' . $configuration->modelKey . ':' . hash('sha256', $inputJson)),
             );

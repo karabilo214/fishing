@@ -27,6 +27,7 @@ final readonly class DailyRecommendations
         private AiTaskPlan $plan,
         private Operations $operations,
         private Repository $config,
+        private \App\Shared\Contracts\Tackle\OwnedTackle $tackle,
     ) {}
 
     /** @param array{waterbody_id: string, date: string, timezone: string, language: string} $scope
@@ -87,15 +88,18 @@ final readonly class DailyRecommendations
     /** @param array{waterbody_id: string, date: string, timezone: string, language: string} $scope */
     private function input(string $userId, array $scope): string
     {
-        return json_encode(['schema_version' => 'ai-input/v1', 'task_type' => AiTaskType::DailyRecommendation->value,
-            'language' => $scope['language'], 'facts' => $this->facts->collect(new DailyFactsRequest(
-                $scope['waterbody_id'],
-                $scope['date'],
-                $scope['timezone'],
-                CarbonImmutable::now('UTC')->toDateTimeImmutable(),
-                $userId,
-            )),
-            'relevant_history' => [], 'tackle' => [], 'constraints' => [], 'photos' => []], JSON_THROW_ON_ERROR);
+        /** @var array{sections:array<string,mixed>} $facts */
+        $facts = $this->facts->collect(new DailyFactsRequest(
+            $scope['waterbody_id'],
+            $scope['date'],
+            $scope['timezone'],
+            CarbonImmutable::now('UTC')->toDateTimeImmutable(),
+            $userId,
+        ));
+        $inventory = $this->tackle->snapshot($userId);
+        $facts['sections']['tackle'] = $inventory->facts()->toArray(CarbonImmutable::now('UTC')->toDateTimeImmutable());
+        return json_encode(['schema_version' => 'ai-input/v1', 'task_type' => AiTaskType::DailyRecommendation->value, 'language' => $scope['language'], 'facts' => $facts,
+            'relevant_history' => [], 'tackle' => $inventory->contextRecords(), 'constraints' => [], 'photos' => []], JSON_THROW_ON_ERROR);
     }
 
 }

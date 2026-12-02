@@ -136,7 +136,7 @@ class SyncEngine {
 
       while (true) {
         await _ensureSession();
-        final batch = await _queue.due();
+        final batch = await _readyBatch();
         if (batch.isEmpty) {
           break;
         }
@@ -165,6 +165,28 @@ class SyncEngine {
         offline: true,
       );
     }
+  }
+
+  Future<List<OutboxData>> _readyBatch() async {
+    final ready = <OutboxData>[];
+    int? after;
+    while (ready.length < SyncApi.maxPush) {
+      await _ensureSession();
+      final limit = SyncApi.maxPush - ready.length;
+      final page = await _queue.due(limit: limit, afterId: after);
+      if (page.isEmpty) break;
+      for (final operation in page) {
+        after = operation.id;
+        final handler = _handlers[operation.entity];
+        if (handler case final SyncPushPrerequisite prerequisite) {
+          if (!await prerequisite.canPush(operation)) continue;
+        }
+        await _ensureSession();
+        ready.add(operation);
+      }
+      if (page.length < limit) break;
+    }
+    return ready;
   }
 
   Future<(int, int, int)> _push(List<OutboxData> batch) async {

@@ -247,3 +247,30 @@ class TripFactSnapshots extends Table {
   @override
   Set<Column<Object>> get primaryKey => {ownerId, tripId, contextKey};
 }
+
+/// Private manually entered tackle, with server CAS version and local intent.
+@DataClassName('TackleItemRow')
+class TackleItems extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get id => text()();
+  TextColumn get payload => text()();
+  IntColumn get version => integer().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, id};
+}
+
+/// Durable cross-database photo work, committed with its tackle mutation.
+@DataClassName('TackleMediaIntentRow')
+class TackleMediaIntents extends Table {
+  TextColumn get id => text()();
+  TextColumn get ownerId => text()();
+  TextColumn get tackleId => text()();
+  TextColumn get action => text()();
+  TextColumn get photoIds => text()();
+  TextColumn get payload => text()();
+  TextColumn get state => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}

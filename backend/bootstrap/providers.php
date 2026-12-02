@@ -21,6 +21,8 @@ return [
 
     App\Modules\Media\MediaServiceProvider::class,
 
+    App\Modules\Tackle\TackleServiceProvider::class,
+
     // Modules
     AuthServiceProvider::class,
     UserServiceProvider::class,

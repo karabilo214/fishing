@@ -5,6 +5,7 @@ import 'package:fishtactix/app/router.dart';
 import 'package:fishtactix/core/locale/locale_controller.dart';
 import 'package:fishtactix/core/sync/media_coordinator.dart';
 import 'package:fishtactix/core/sync/sync_providers.dart';
+import 'package:fishtactix/core/sync/tackle_media_coordinator.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/core/theme/theme_mode_controller.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -29,6 +30,7 @@ class _FishTactixAppState extends ConsumerState<FishTactixApp> {
       onResume: () {
         unawaited(ref.read(syncCoordinatorProvider).syncNow());
         unawaited(ref.read(mediaCoordinatorProvider).resume());
+        unawaited(ref.read(tackleMediaCoordinatorProvider).resume());
       },
     );
   }
@@ -44,7 +46,8 @@ class _FishTactixAppState extends ConsumerState<FishTactixApp> {
     // Creating the coordinator starts sync after sign-in.
     ref
       ..watch(syncCoordinatorProvider)
-      ..watch(mediaCoordinatorProvider);
+      ..watch(mediaCoordinatorProvider)
+      ..watch(tackleMediaCoordinatorProvider);
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

@@ -13,13 +13,14 @@ use LogicException;
 
 final readonly class RankingFactCollector
 {
-    public function __construct(private DailyFactCollector $daily) {}
+    public function __construct(private DailyFactCollector $daily, private \App\Shared\Contracts\Tackle\OwnedTackle $tackle) {}
 
     /** @param list<string> $ids */
     public function collect(string $userId, array $ids, string $date, string $timezone, string $language): string
     {
         sort($ids);
         $now = CarbonImmutable::now('UTC')->toDateTimeImmutable();
+        $inventory = $this->tackle->snapshot($userId);
         $sections = [];
         $gaps = [];
         $candidates = [];
@@ -32,6 +33,7 @@ final readonly class RankingFactCollector
             if (! is_array($daily['sections']) || ! is_array($daily['gaps'])) {
                 throw new LogicException('Invalid daily facts.');
             }
+            $daily['sections']['tackle'] = $inventory->facts()->toArray($now);
             foreach ($daily['sections'] as $name => $section) {
                 if (! is_string($name) || ! is_array($section) || ! is_array($section['sources'] ?? null)) {
                     throw new LogicException('Invalid ranking section.');
@@ -60,7 +62,7 @@ final readonly class RankingFactCollector
         $json = json_encode(['schema_version' => 'ai-ranking-input/v1', 'task_type' => 'WATERBODY_ANALYSIS', 'language' => $language,
             'candidates' => $candidates, 'facts' => ['schema' => 'waterbody-ranking-facts/v1', 'date' => $date, 'timezone' => $timezone,
                 'period' => $period, 'collected_at' => $now->format(DATE_ATOM), 'sections' => (object) $sections, 'gaps' => $gaps],
-            'relevant_history' => [], 'tackle' => [], 'constraints' => [], 'photos' => []], JSON_THROW_ON_ERROR);
+            'relevant_history' => [], 'tackle' => array_map(static fn(array $record): array => [...$record, 'source_ids' => []], $inventory->contextRecords()), 'constraints' => [], 'photos' => []], JSON_THROW_ON_ERROR);
         if (strlen($json) > 2_000_000 || count($sections) > 1024) {
             throw ApiException::of(ErrorCode::ValidationFailed);
         }

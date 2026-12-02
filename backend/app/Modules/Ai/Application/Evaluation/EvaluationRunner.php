@@ -60,7 +60,7 @@ final readonly class EvaluationRunner
                 $requests[] = ['case_id' => $case->id, 'sample' => $sample, 'task_version' => $version,
                     'configuration_sha256' => $this->kernel->fingerprint($configuration), 'input_sha256' => hash('sha256', $case->inputJson),
                     'disclosure_sha256' => hash('sha256', $wire->json), 'instruction' => $configuration->instruction,
-                    'input_json' => $wire->json, 'output_schema' => $this->contracts->schema($task, AiContractDirection::Output, $configuration->outputContractVersion),
+                    'input_json' => $wire->json, 'output_schema' => $wire->outputSchema($this->contracts->schema($task, AiContractDirection::Output, $configuration->outputContractVersion)),
                     'max_output_tokens' => $configuration->maxOutputTokens];
             }
         }

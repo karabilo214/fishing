@@ -68,15 +68,18 @@ class SyncQueue {
   });
 
   /// Operations ready to be sent, oldest first.
-  Future<List<OutboxData>> due({int limit = 100}) {
+  Future<List<OutboxData>> due({int limit = 100, int? afterId}) {
     final now = _clock();
     return (_db.select(_db.outbox)
           ..where(
             (o) =>
-                o.status.equalsValue(OutboxStatus.pending) |
-                (o.status.equalsValue(OutboxStatus.retry) &
-                    (o.nextAttemptAt.isNull() |
-                        o.nextAttemptAt.isSmallerOrEqualValue(now))),
+                (o.status.equalsValue(OutboxStatus.pending) |
+                    (o.status.equalsValue(OutboxStatus.retry) &
+                        (o.nextAttemptAt.isNull() |
+                            o.nextAttemptAt.isSmallerOrEqualValue(now)))) &
+                (afterId == null
+                    ? const Constant(true)
+                    : o.id.isBiggerThanValue(afterId)),
           )
           ..orderBy([(o) => OrderingTerm.asc(o.id)])
           ..limit(limit))

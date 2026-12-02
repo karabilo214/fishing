@@ -9,6 +9,7 @@ import 'package:fishtactix/core/sync/sync_queue.dart';
 import 'package:fishtactix/features/favorites/data/favorite_sync_handler.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
 import 'package:fishtactix/features/profile/data/profile_sync_handler.dart';
+import 'package:fishtactix/features/tackle/data/tackle_sync_handler.dart';
 import 'package:fishtactix/features/trips/data/trip_sync_handler.dart';
 
 /// The single place listing synchronised entities; used by the app and by the
@@ -31,6 +32,25 @@ SyncEngine buildSyncEngine(
     FavoriteSyncHandler(db),
     TripSyncHandler(db),
     MediaMetadataSyncHandler(db, media, resolveMedia: mediaFactory),
+    TackleSyncHandler(
+      db,
+      photosReady: (owner, ids) async {
+        final repository = media ?? mediaFactory?.call();
+        if (repository == null) return false;
+        final captured = repository.context();
+        if (captured.ownerId != owner || !captured.cloudAllowed) return false;
+        for (final id in ids) {
+          final asset = await repository.read(owner, id);
+          if (asset == null || asset.remote == null || asset.remoteDeleted) {
+            return false;
+          }
+        }
+        final now = repository.context();
+        return now.ownerId == owner &&
+            now.cloudAllowed &&
+            now.sessionEpoch == captured.sessionEpoch;
+      },
+    ),
   ],
   hasBaseline: () => hasAccountBaseline(db),
 );

@@ -187,14 +187,21 @@ class MediaRepository implements MediaLifecycle {
       });
 
   Future<void> pick(MediaPurpose purpose, ImageSource source) async {
+    await pickForAttachment(purpose, source);
+  }
+
+  Future<String?> pickForAttachment(
+    MediaPurpose purpose,
+    ImageSource source,
+  ) async {
     final owner = context().ownerId;
-    if (owner == null) return;
+    if (owner == null) return null;
     final generation = _generation;
     final epoch = context().sessionEpoch;
     final id = const Uuid().v4();
     final keep = await keepOriginal(owner);
     await vault.transaction(() async {
-      if (!_valid(owner, generation, epoch)) return;
+      if (!_valid(owner, generation, epoch)) return null;
       await vault
           .into(vault.vaultSettings)
           .insertOnConflictUpdate(
@@ -209,7 +216,7 @@ class MediaRepository implements MediaLifecycle {
             ),
           );
     });
-    if (!_valid(owner, generation, epoch)) return;
+    if (!_valid(owner, generation, epoch)) return null;
     final chosen = await picker.pickImage(
       source: source,
       requestFullMetadata: false,
@@ -225,6 +232,8 @@ class MediaRepository implements MediaLifecycle {
       );
     }
     await _clearPickerIntent(id, requireAsset: chosen != null);
+    if (chosen == null || !_valid(owner, generation, epoch)) return null;
+    return await _readTrusted(owner, id) == null ? null : id;
   }
 
   Future<void> recoverPicker() async {

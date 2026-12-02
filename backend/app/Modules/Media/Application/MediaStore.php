@@ -15,9 +15,43 @@ use SensitiveParameter;
 use stdClass;
 use Throwable;
 
-final readonly class MediaStore implements PrivateMedia
+final readonly class MediaStore implements PrivateMedia, \App\Shared\Contracts\Media\MediaAttachments
 {
     public function __construct(private ConnectionInterface $db, private Factory $files, private Repository $config) {}
+
+    /** @param list<string> $ids
+     * @return list<string>
+     */
+    public function lockOwned(string $owner, array $ids): array
+    {
+        return $this->db->transaction(function () use ($owner, $ids): array {
+            $this->lock();
+            $rows = $this->db->table('media')->where('user_id', $owner)->whereIn('id', $ids)->orderBy('id')->lockForUpdate()->get();
+            $ready = [];
+            foreach ($rows as $row) {
+                if (! $row->deleted && $row->state === 'ready' && is_string($row->id)) {
+                    $ready[] = $row->id;
+                }
+            }
+            return $ready;
+        });
+    }
+
+    /** @param list<string> $ids
+     * @return list<string>
+     */
+    public function markDeleted(string $owner, array $ids): array
+    {
+        return $this->db->transaction(function () use ($owner, $ids): array {
+            $this->lockOwned($owner, $ids);
+            /** @var list<string> $ready */
+            $ready = array_values($this->db->table('media')->where('user_id', $owner)->whereIn('id', $ids)->where(fn(\Illuminate\Database\Query\Builder $q) => $q->where('deleted', true)->orWhere('state', 'ready'))->orderBy('id')->pluck('id')->all());
+            foreach ($ready as $id) {
+                $this->db->table('media')->where('id', $id)->where('deleted', false)->update(['deleted' => true, 'updated_at' => now()]);
+            }
+            return $ready;
+        });
+    }
 
     public function owns(string $ownerId, string $mediaId): bool
     {

@@ -12,11 +12,12 @@ use stdClass;
 /** Positive field selection. Never recursively forward arbitrary input objects or user prose. */
 final readonly class InputDisclosure
 {
-    public const string VERSION = 'ai-disclosure/v1';
-    public const string RANKING_VERSION = 'ai-ranking-disclosure/v1';
+    public const string VERSION = 'ai-disclosure/v2';
+    public const string RANKING_VERSION = 'ai-ranking-disclosure/v2';
 
     /** @var array<string, mixed> */
     private const array DATA = [
+        'tackle' => ['available_items_count' => 'number', 'items' => ['*' => ['category' => '=rods,reels,lines,lures,hooks,rigs,other', 'quantity' => 'number', 'length_m' => 'number', 'weight_kg' => 'number']]],
         'waterbody' => ['country_code' => 'country', 'kind' => '=lake,river,reservoir,pond,canal', 'area_m2' => 'number'],
         'depths' => ['mode' => '=A,B,C', 'mean_depth_m' => 'number', 'mean_depth_status' => '=reported,modelled,unknown', 'deepest_measured_class_m' => 'number', 'spatial_zones_included' => 'bool'],
         'profile' => ['experience' => '=beginner,amateur,experienced,professional', 'fishing_from' => '=shore,boat,both',
@@ -42,7 +43,7 @@ final readonly class InputDisclosure
 
     public function prepare(stdClass $input): Disclosure
     {
-        foreach (['relevant_history', 'tackle', 'constraints', 'photos'] as $field) {
+        foreach (['relevant_history', 'constraints', 'photos'] as $field) {
             if ($input->{$field} !== []) {
                 // These modules need reviewed task-specific extraction / sanitized media before transport.
                 throw new AiDisclosureUnavailable();
@@ -118,7 +119,25 @@ final readonly class InputDisclosure
                 $document['candidates'][] = ['id' => $candidate->id];
             }
         }
-        return new Disclosure(json_encode($document, JSON_THROW_ON_ERROR), $sources, $sections);
+        $tackleAliases = [];
+        if (! is_array($input->tackle) || count($input->tackle) > 1000) {
+            throw new AiDisclosureUnavailable();
+        }
+        if ($input->tackle !== []) {
+            $document['tackle'] = [];
+            foreach ($input->tackle as $item) {
+                if (! $item instanceof stdClass || ! is_string($item->id ?? null) || ! \Illuminate\Support\Str::isUuid($item->id) || ! $item->data instanceof stdClass || in_array($item->id, $tackleAliases, true)) {
+                    throw new AiDisclosureUnavailable();
+                }
+                if (! is_string($item->data->category ?? null) || ! is_int($item->data->quantity ?? null) || $item->data->quantity < 1) {
+                    throw new AiDisclosureUnavailable();
+                }
+                $alias = 'tackle_' . (count($tackleAliases) + 1);
+                $tackleAliases[$alias] = $item->id;
+                $document['tackle'][] = ['id' => $alias, 'data' => $this->select($item->data, ['category' => '=rods,reels,lines,lures,hooks,rigs,other', 'quantity' => 'number', 'length_m' => 'number', 'weight_kg' => 'number'])];
+            }
+        }
+        return new Disclosure(json_encode($document, JSON_THROW_ON_ERROR), $sources, $sections, $tackleAliases);
     }
 
     private function select(mixed $value, mixed $shape): mixed

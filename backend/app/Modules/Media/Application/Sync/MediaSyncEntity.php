@@ -32,6 +32,7 @@ final readonly class MediaSyncEntity implements SyncEntity
 
     public function apply(string $userId, SyncOperation $operation): SyncResult
     {
+        $this->store->lockOwned($userId, []);
         /** @var (stdClass&object{version:int,state:string,deleted:bool})|null $row */
         $row = $this->db->table('media')->where('id', $operation->id)->where('user_id', $userId)->lockForUpdate()->first();
         if ($row === null) {

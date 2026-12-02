@@ -6,6 +6,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/sync/background_session.dart';
 import 'package:fishtactix/core/sync/sync_engine_factory.dart';
+import 'package:fishtactix/core/sync/tackle_media_worker.dart';
 import 'package:fishtactix/features/media/data/media_files.dart';
 import 'package:fishtactix/features/media/data/media_processor.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
@@ -88,8 +89,17 @@ void backgroundSyncDispatcher() {
         canUpload: () async =>
             await session.isCurrent() && await scopedStore.read() != null,
       );
-      final report = await buildSyncEngine(db, client, media: media).sync();
+      final tackleMedia = TackleMediaWorker(
+        db: db,
+        media: media,
+        context: () => context,
+        canWork: session.isCurrent,
+      );
+      await tackleMedia.runOnce();
       await media.uploadPending();
+      await tackleMedia.runOnce();
+      final report = await buildSyncEngine(db, client, media: media).sync();
+      await tackleMedia.runOnce();
       final jobs = await (vault.select(
         vault.vaultJobs,
       )..where((r) => r.ownerId.equals(owner))).get();
@@ -98,7 +108,15 @@ void backgroundSyncDispatcher() {
         return ['pending', 'processing', 'retry'].contains(job['state']) ||
             job['delete_requested'] == true;
       });
-      return !report.offline && !retry;
+      final remainingMedia = await (db.select(
+        db.tackleMediaIntents,
+      )..where((row) => row.ownerId.equals(owner))).get();
+      final cleanupRetry = remainingMedia.any(
+        (row) =>
+            row.action == 'delete' &&
+            (row.state == 'ready' || row.state == 'awaiting_media'),
+      );
+      return !report.offline && !retry && !cleanupRetry;
     } finally {
       media?.dispose();
       await vault.close();

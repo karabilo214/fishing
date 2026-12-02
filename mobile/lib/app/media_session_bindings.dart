@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fishtactix/core/auth/serialized_token_store.dart';
 import 'package:fishtactix/core/auth/token_store.dart';
 import 'package:fishtactix/core/db/app_database.dart';
@@ -9,8 +11,11 @@ import 'package:fishtactix/core/session/session_epoch.dart';
 import 'package:fishtactix/core/session/session_media_retention.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/core/sync/media_coordinator.dart';
+import 'package:fishtactix/core/sync/sync_providers.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/tackle/data/tackle_guest_data.dart';
+import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
@@ -26,6 +31,7 @@ final List<Override> mediaSessionOverrides = [
   guestDataHandlersProvider.overrideWith(
     (ref) => [
       ...buildGuestDataHandlers(ref.watch(appDatabaseProvider)),
+      TackleGuestData(ref.watch(appDatabaseProvider)),
       MediaGuestData(() => ref.read(mediaRepositoryProvider)),
     ],
   ),
@@ -53,6 +59,18 @@ final List<Override> mediaSessionOverrides = [
       sessionEpoch: epoch.value,
     );
   }),
+  tackleRepositoryProvider.overrideWith(
+    (ref) => TackleRepository(
+      ref.watch(appDatabaseProvider),
+      isOwner: (owner) => ref.read(mediaOwnerContextProvider).ownerId == owner,
+      epoch: () => ref.read(mediaOwnerContextProvider).sessionEpoch,
+      onChanged: () => Zone.root.run(() {
+        if (ref.mounted && ref.read(mediaOwnerContextProvider).cloudAllowed) {
+          ref.read(syncCoordinatorProvider).requestSync();
+        }
+      }),
+    ),
+  ),
   sessionMediaRetentionProvider.overrideWith(_MediaRetentionAdapter.new),
 ];
 

@@ -12,8 +12,21 @@ use stdClass;
 /** Request-local source aliases; this object and its mapping never enter logs or accounting. */
 final readonly class Disclosure
 {
-    /** @param array<string, string> $sources */
-    public function __construct(public string $json, private array $sources, private stdClass $sections) {}
+    /**
+ * @param array<string, string> $sources
+ * @param array<string,string> $tackle */
+    public function __construct(public string $json, private array $sources, private stdClass $sections, private array $tackle = []) {}
+
+    public function outputSchema(string $schema): string
+    {
+        if ($this->tackle === []) {
+            return $schema;
+        }
+        /** @var stdClass&object{"$defs":stdClass&object{recommendation:stdClass&object{properties:stdClass&object{tackle_ids:stdClass&object{items:stdClass}}}}} $document */
+        $document = json_decode($schema, flags: JSON_THROW_ON_ERROR);
+        $document->{'$defs'}->recommendation->properties->tackle_ids->items = (object) ['type' => 'string', 'enum' => array_keys($this->tackle)];
+        return json_encode($document, JSON_THROW_ON_ERROR);
+    }
 
     public function restore(string $answer): string
     {
@@ -49,6 +62,16 @@ final readonly class Disclosure
                     $ids[] = $this->sources[$id];
                 }
                 $record->source_ids = $ids;
+                if ($field === 'recommendations' && is_array($record->tackle_ids ?? null)) {
+                    $restored = [];
+                    foreach ($record->tackle_ids as $id) {
+                        if (! is_string($id) || ! isset($this->tackle[$id])) {
+                            throw new AiResponseRejected(AiRejectionReason::ObjectAccess);
+                        }
+                        $restored[] = $this->tackle[$id];
+                    }
+                    $record->tackle_ids = $restored;
+                }
             }
         }
         return json_encode($output, JSON_THROW_ON_ERROR);

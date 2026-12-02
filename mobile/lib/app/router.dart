@@ -15,6 +15,7 @@ import 'package:fishtactix/features/home/presentation/home_screen.dart';
 import 'package:fishtactix/features/map/presentation/map_screen.dart';
 import 'package:fishtactix/features/media/presentation/media_screen.dart';
 import 'package:fishtactix/features/profile/presentation/profile_screen.dart';
+import 'package:fishtactix/features/tackle/presentation/tackle_screen.dart';
 import 'package:fishtactix/features/trips/presentation/trips_screen.dart';
 import 'package:fishtactix/features/weather/presentation/weather_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -175,13 +176,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               icon: Icons.phishing_outlined,
             ),
           ),
-          _branch(
-            AppRoutes.tackle,
-            (context) => SectionPlaceholder(
-              title: AppLocalizations.of(context).navTackle,
-              icon: Icons.inventory_2_outlined,
-            ),
-          ),
+          _branch(AppRoutes.tackle, (_) => const TackleScreen()),
           _branch(AppRoutes.more, (_) => const MoreScreen()),
         ],
       ),

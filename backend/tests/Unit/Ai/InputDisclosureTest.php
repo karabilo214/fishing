@@ -90,3 +90,22 @@ it('rejects factual claims about fields that were never disclosed', function ():
     $answer['fact_claims'] = [['section' => 'profile', 'path' => '/email', 'value' => 'PRIVATE_CANARY@example.invalid', 'source_ids' => ['source_1']]];
     expect(fn() => $disclosure->restore(AiContractFixture::json($answer)))->toThrow(AiResponseRejected::class);
 });
+
+it('discloses bounded inventory aliases and restores only the supplied eligible references', function (): void {
+    $input = disclosureFixture();
+    $input->tackle = [(object) ['id' => AiContractFixture::ID, 'data' => (object) ['category' => 'rods', 'quantity' => 2, 'length_m' => 2.4, 'weight_kg' => null,
+        'name' => 'PRIVATE_TACKLE_CANARY', 'notes' => 'PRIVATE_TACKLE_CANARY', 'type' => 'PRIVATE_TACKLE_CANARY', 'color' => 'PRIVATE_TACKLE_CANARY', 'manufacturer' => 'PRIVATE_TACKLE_CANARY', 'photos' => ['PRIVATE_TACKLE_CANARY']], 'source_ids' => []]];
+    $projection = (new InputDisclosure())->prepare($input);
+    expect($projection->json)->not->toContain(AiContractFixture::ID, 'PRIVATE_TACKLE_CANARY', 'manufacturer', 'photos');
+    $wire = json_decode($projection->json, true, flags: JSON_THROW_ON_ERROR);
+    expect($wire['tackle'][0])->toBe(['id' => 'tackle_1', 'data' => ['category' => 'rods', 'quantity' => 2, 'length_m' => 2.4, 'weight_kg' => null]]);
+    $schema = file_get_contents(dirname(__DIR__, 3) . '/app/Modules/Ai/Resources/schemas/ai-output.v2.json');
+    $projected = json_decode($projection->outputSchema($schema), true, flags: JSON_THROW_ON_ERROR);
+    expect($projected['$defs']['recommendation']['properties']['tackle_ids']['items'])->toBe(['type' => 'string', 'enum' => ['tackle_1']]);
+    $answer = AiContractFixture::output();
+    $answer['recommendations'][0]['tackle_ids'] = ['tackle_1'];
+    $restored = json_decode($projection->restore(AiContractFixture::json($answer)), true, flags: JSON_THROW_ON_ERROR);
+    expect($restored['recommendations'][0]['tackle_ids'])->toBe([AiContractFixture::ID]);
+    $answer['recommendations'][0]['tackle_ids'] = ['tackle_2'];
+    expect(fn() => $projection->restore(AiContractFixture::json($answer)))->toThrow(AiResponseRejected::class);
+});
