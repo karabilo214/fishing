@@ -1,0 +1,7 @@
+# Reviewed historical false positives only; no path-wide or rule-wide exclusions.
+# Public GBIF checklist/dataset identifiers and SHA-256 research reference hashes.
+d3e2dd18f86d66b2c29d7ac57c36841a1646afe0:backend/app/Modules/Waterbody/Infrastructure/Biodiversity/GbifFish.php:generic-api-key:25
+6848a797b139110e05119e3174e3dd106a556157:tools/bite_research/kokanee_source_review.json:generic-api-key:120
+2f4d8afdded8e5e0bd8375a35e23905a43ad16b0:tools/bite_research/dutch_angler_screen_20261130.json:generic-api-key:6
+c394469d3c776867eaafdd0c9d81b595ee1e5637:tools/bite_research/ukraine_target_review.json:generic-api-key:155
+c394469d3c776867eaafdd0c9d81b595ee1e5637:tools/bite_research/ukraine_target_review.json:generic-api-key:162
