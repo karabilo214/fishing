@@ -28,6 +28,12 @@ final readonly class ModelAdapters
 
     public function for(string $provider): ?AiModelAdapter
     {
-        return $this->adapters[$provider] ?? null;
+        $adapter = $this->adapters[$provider] ?? null;
+        return $adapter !== null && $adapter->available() ? $adapter : null;
+    }
+
+    public function revision(string $provider): ?string
+    {
+        return ($this->adapters[$provider] ?? null)?->revision();
     }
 }

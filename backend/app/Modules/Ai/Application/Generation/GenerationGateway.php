@@ -98,7 +98,8 @@ final readonly class GenerationGateway implements AiGeneration
         $this->journal->plan($request, [
             'disclosure_version' => InputDisclosure::VERSION,
             'attempt_timeout_seconds' => $policy->attemptTimeoutSeconds, 'total_timeout_seconds' => $policy->totalTimeoutSeconds,
-            'candidates' => array_map(static fn(AiTaskConfiguration $c): array => [
+            'candidates' => array_map(fn(AiTaskConfiguration $c): array => [
+                'adapter_revision' => $this->adapters->revision($c->provider),
                 'task_version' => $c->version, 'model_key' => $c->modelKey, 'provider' => $c->provider, 'remote_model' => $c->remoteModel,
                 'instruction_version' => $c->instructionVersion, 'instruction_sha256' => $c->instructionSha256,
                 'input_contract_version' => $c->inputContractVersion, 'output_contract_version' => $c->outputContractVersion,
@@ -138,6 +139,9 @@ final readonly class GenerationGateway implements AiGeneration
             } catch (AiCallFailure $failure) {
                 $this->journal->receipt($callId, $failure->usage, $failure->providerRequestId, $this->duration($callStarted), true);
                 $this->budget->settle($reservation, $failure->usage?->cost);
+                if (! $failure->allowFallback) {
+                    throw new AiUnavailable();
+                }
                 continue;
             }
             $this->journal->receipt($callId, $reply->usage, $reply->providerRequestId, $this->duration($callStarted));

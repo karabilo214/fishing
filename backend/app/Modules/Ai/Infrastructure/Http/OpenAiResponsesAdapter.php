@@ -1,0 +1,110 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Ai\Infrastructure\Http;
+
+use App\Shared\Contracts\Ai\AiCallFailure;
+use App\Shared\Contracts\Ai\AiModelAdapter;
+use App\Shared\Contracts\Ai\AiModelCall;
+use App\Shared\Contracts\Ai\AiModelReply;
+use App\Shared\Contracts\Ai\AiModelReplyStatus;
+use SensitiveParameter;
+use stdClass;
+
+final readonly class OpenAiResponsesAdapter implements AiModelAdapter
+{
+    public function __construct(private ProviderSettings $settings, private AiHttpTransport $http) {}
+    public function provider(): string
+    {
+        return 'openai';
+    }
+    public function revision(): string
+    {
+        return 'openai-responses/v1';
+    }
+    public function available(): bool
+    {
+        return $this->settings->key($this->provider()) !== null;
+    }
+    public function generate(#[SensitiveParameter] AiModelCall $call): AiModelReply
+    {
+        $key = $this->settings->key($this->provider());
+        if ($key === null) {
+            throw new AiCallFailure(allowFallback: false);
+        }
+        $instruction = TransportPrompt::instruction($call, $this->provider());
+        $envelope = $this->http->post('https://api.openai.com/v1/responses', ['Authorization' => 'Bearer ' . $key, 'X-Client-Request-Id' => $call->idempotencyKey], [
+            'model' => $call->configuration->remoteModel,
+            'input' => [['role' => 'developer', 'content' => $instruction], ['role' => 'user', 'content' => $call->inputJson]],
+            'text' => ['format' => ['type' => 'json_object']], 'max_output_tokens' => $call->configuration->maxOutputTokens,
+            'store' => false, 'stream' => false, 'background' => false, 'tools' => [],
+        ], $call->timeoutSeconds, 'x-request-id');
+        $body = $envelope->body;
+        $usage = ProviderUsage::openAi($body->usage ?? null);
+        if ($this->refused($body)) {
+            return new AiModelReply('', AiModelReplyStatus::Refused, $usage, $envelope->requestId);
+        }
+        if ($envelope->status < 200 || $envelope->status >= 300 || $body === null) {
+            throw new AiCallFailure($usage, $envelope->requestId, $envelope->transient() || ($envelope->status >= 200 && $envelope->status < 300));
+        }
+        $reason = $body->incomplete_details ?? null;
+        if (! is_array($body->output ?? null) || ! array_is_list($body->output)) {
+            throw new AiCallFailure($usage, $envelope->requestId);
+        }
+        $texts = [];
+        foreach ($body->output as $item) {
+            if (! $item instanceof stdClass || ! is_string($item->type ?? null)) {
+                throw new AiCallFailure($usage, $envelope->requestId);
+            }
+            if ($item->type === 'reasoning') {
+                continue;
+            }
+            if ($item->type !== 'message' || ($item->role ?? null) !== 'assistant' || ! is_array($item->content ?? null)) {
+                throw new AiCallFailure($usage, $envelope->requestId);
+            }
+            foreach ($item->content as $part) {
+                if (! $part instanceof stdClass) {
+                    throw new AiCallFailure($usage, $envelope->requestId);
+                }
+                if (($part->type ?? null) === 'output_text' && is_string($part->text ?? null)) {
+                    $texts[] = $part->text;
+                } else {
+                    throw new AiCallFailure($usage, $envelope->requestId);
+                }
+            }
+        }
+        if (($body->status ?? null) === 'incomplete' && $reason instanceof stdClass && ($reason->reason ?? null) === 'max_output_tokens') {
+            return new AiModelReply(implode('', $texts), AiModelReplyStatus::Truncated, $usage, $envelope->requestId);
+        }
+        if (($body->object ?? null) !== 'response' || ($body->status ?? null) !== 'completed' || ($body->error ?? null) !== null || $texts === []) {
+            throw new AiCallFailure($usage, $envelope->requestId);
+        }
+        return new AiModelReply(implode('', $texts), AiModelReplyStatus::Complete, $usage, $envelope->requestId);
+    }
+
+    private function refused(?stdClass $body): bool
+    {
+        $details = $body->incomplete_details ?? null;
+        if ($details instanceof stdClass && ($details->reason ?? null) === 'content_filter') {
+            return true;
+        }
+        $output = $body->output ?? null;
+        if (! is_array($output)) {
+            return false;
+        }
+        foreach ($output as $item) {
+            $content = $item instanceof stdClass ? ($item->content ?? null) : null;
+            if (! is_array($content)) {
+                continue;
+            }
+            foreach ($content as $part) {
+                if ($part instanceof stdClass && ($part->type ?? null) === 'refusal') {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+}

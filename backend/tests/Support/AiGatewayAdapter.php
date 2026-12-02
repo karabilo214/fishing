@@ -23,6 +23,16 @@ final class AiGatewayAdapter implements AiModelAdapter
         return $this->providerId;
     }
 
+    public function revision(): string
+    {
+        return 'fixture-adapter/v1';
+    }
+
+    public function available(): bool
+    {
+        return true;
+    }
+
     public function generate(AiModelCall $call): AiModelReply
     {
         $this->calls[] = $call;

@@ -19,6 +19,8 @@ use App\Modules\Ai\Infrastructure\Console\ExportEvaluationCommand;
 use App\Modules\Ai\Infrastructure\Console\ImportRegistryCommand;
 use App\Modules\Ai\Infrastructure\Console\ListRegistryCommand;
 use App\Modules\Ai\Infrastructure\Console\UsageCommand;
+use App\Modules\Ai\Infrastructure\Http\AnthropicMessagesAdapter;
+use App\Modules\Ai\Infrastructure\Http\OpenAiResponsesAdapter;
 use App\Modules\Ai\Infrastructure\JsonSchema\ContractSchemas;
 use App\Shared\Contracts\Ai\AiAnswerValidation;
 use App\Shared\Contracts\Ai\AiGeneration;
@@ -46,6 +48,9 @@ final class AiServiceProvider extends ModuleServiceProvider
             }
             return new ObjectAccess($verifiers);
         });
+        $this->app->singleton(OpenAiResponsesAdapter::class);
+        $this->app->singleton(AnthropicMessagesAdapter::class);
+        $this->app->tag([OpenAiResponsesAdapter::class, AnthropicMessagesAdapter::class], AiModelAdapter::TAG);
         $this->app->singleton(ModelAdapters::class, static function (Application $app): ModelAdapters {
             $adapters = [];
             foreach ($app->tagged(AiModelAdapter::TAG) as $adapter) {
