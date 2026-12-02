@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:fishtactix/app/app.dart';
+import 'package:fishtactix/app/splash_screen.dart';
 import 'package:fishtactix/core/auth/session_tokens.dart';
 import 'package:fishtactix/core/auth/token_store.dart';
 import 'package:fishtactix/core/config/app_environment.dart';
@@ -96,6 +97,7 @@ void main() {
 
   appTest('a new user sees the welcome screen', (tester) async {
     await tester.pumpWidget(app());
+    await waitForStartupImage(tester);
     await tester.pumpAndSettle();
 
     expect(find.text('Your smart fishing assistant'), findsOneWidget);
@@ -104,6 +106,7 @@ void main() {
 
   appTest('a new user starts without an account in one tap', (tester) async {
     await tester.pumpWidget(app());
+    await waitForStartupImage(tester);
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('Start without an account'));
@@ -539,6 +542,23 @@ void main() {
       findsOneWidget,
     );
   });
+}
+
+Future<void> waitForStartupImage(WidgetTester tester) async {
+  final image = find.descendant(
+    of: find.byType(SplashScreen),
+    matching: find.byType(RawImage),
+  );
+  for (var attempt = 0; attempt < 100; attempt++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
+    if (image.evaluate().isEmpty ||
+        tester.widget<RawImage>(image).image != null) {
+      break;
+    }
+  }
 }
 
 class _NoBackgroundSync implements BackgroundSync {

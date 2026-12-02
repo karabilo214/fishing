@@ -12,6 +12,24 @@ const _account = Account(
 );
 
 void main() {
+  test('a ready local session waits for the startup animation once', () {
+    for (final session in <SessionState>[
+      const SignedOut(),
+      const Guest(),
+      const SignedIn(_account),
+    ]) {
+      expect(
+        redirectFor(session, AppRoutes.home, startupComplete: false),
+        AppRoutes.splash,
+      );
+      expect(
+        redirectFor(session, AppRoutes.splash, startupComplete: false),
+        isNull,
+      );
+      expect(redirectFor(session, AppRoutes.splash), isNot(AppRoutes.splash));
+    }
+  });
+
   test('shows the splash while the session is loading', () {
     expect(
       redirectFor(const SessionLoading(), AppRoutes.home),

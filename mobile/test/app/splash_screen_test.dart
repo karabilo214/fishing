@@ -8,6 +8,39 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  testWidgets(
+    'completion waits one whole cycle after the first visible frame',
+    (tester) async {
+      var completed = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox.square(
+              dimension: 300,
+              child: SplashScreen(onAnimationComplete: () => completed++),
+            ),
+          ),
+        ),
+      );
+      for (var attempt = 0; attempt < 100; attempt++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump();
+        if (tester.widget<RawImage>(find.byType(RawImage)).image != null) break;
+      }
+      expect(tester.widget<RawImage>(find.byType(RawImage)).image, isNotNull);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1300));
+      expect(completed, 0);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(completed, 1);
+      await tester.pump(const Duration(seconds: 3));
+      expect(completed, 1);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   for (final entry in <Size, SplashArtwork>{
     const Size(360, 800): SplashArtwork.tall,
     const Size(600, 720): SplashArtwork.portrait,

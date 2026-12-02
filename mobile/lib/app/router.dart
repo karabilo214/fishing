@@ -72,38 +72,56 @@ abstract final class AppRoutes {
 }
 
 /// Where the session state sends the user (pure; covered by tests).
-String? redirectFor(SessionState session, String location) => switch (session) {
-  SessionLoading() => location == AppRoutes.splash ? null : AppRoutes.splash,
-  SignedOut() =>
-    AppRoutes.signedOut.contains(location) ? null : AppRoutes.welcome,
-  Guest() => AppRoutes.guest.contains(location) ? null : AppRoutes.home,
-  ConfirmGuestData() =>
-    location == AppRoutes.guestData ? null : AppRoutes.guestData,
-  AwaitingVerification() =>
-    location == AppRoutes.verifyEmail ? null : AppRoutes.verifyEmail,
-  SignedIn() =>
-    AppRoutes.signedOut.contains(location) ||
-            location == AppRoutes.splash ||
-            location == AppRoutes.verifyEmail ||
-            location == AppRoutes.guestData
-        ? AppRoutes.home
-        : null,
-};
+String? redirectFor(
+  SessionState session,
+  String location, {
+  bool startupComplete = true,
+}) => !startupComplete
+    ? (location == AppRoutes.splash ? null : AppRoutes.splash)
+    : switch (session) {
+        SessionLoading() =>
+          location == AppRoutes.splash ? null : AppRoutes.splash,
+        SignedOut() =>
+          AppRoutes.signedOut.contains(location) ? null : AppRoutes.welcome,
+        Guest() => AppRoutes.guest.contains(location) ? null : AppRoutes.home,
+        ConfirmGuestData() =>
+          location == AppRoutes.guestData ? null : AppRoutes.guestData,
+        AwaitingVerification() =>
+          location == AppRoutes.verifyEmail ? null : AppRoutes.verifyEmail,
+        SignedIn() =>
+          AppRoutes.signedOut.contains(location) ||
+                  location == AppRoutes.splash ||
+                  location == AppRoutes.verifyEmail ||
+                  location == AppRoutes.guestData
+              ? AppRoutes.home
+              : null,
+      };
 
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<SessionState>(
     ref.read(sessionControllerProvider),
   );
+  final startupComplete = ValueNotifier(false);
   ref
+    ..onDispose(startupComplete.dispose)
     ..listen(sessionControllerProvider, (_, next) => refresh.value = next)
     ..onDispose(refresh.dispose);
 
   final router = GoRouter(
     initialLocation: AppRoutes.splash,
-    refreshListenable: refresh,
-    redirect: (context, state) => redirectFor(refresh.value, state.uri.path),
+    refreshListenable: Listenable.merge([refresh, startupComplete]),
+    redirect: (context, state) => redirectFor(
+      refresh.value,
+      state.uri.path,
+      startupComplete: startupComplete.value,
+    ),
     routes: [
-      GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(
+        path: AppRoutes.splash,
+        builder: (_, _) => SplashScreen(
+          onAnimationComplete: () => startupComplete.value = true,
+        ),
+      ),
       GoRoute(
         path: AppRoutes.welcome,
         builder: (_, _) => const WelcomeScreen(),
