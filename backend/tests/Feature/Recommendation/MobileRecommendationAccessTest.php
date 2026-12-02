@@ -43,3 +43,13 @@ it('rejects a mobile account-binding mismatch before a paid operation is recorde
 it('rejects offsets, ambiguous abbreviations and unknown timezone names', function (string $zone): void {
     expect(App\Shared\Contracts\Recommendation\IanaTimezone::accepts($zone))->toBeFalse();
 })->with(['+03:00', 'EST', 'GMT+3', 'Mars/Olympus', 'Europe/Kiev trailing']);
+
+
+it('resolves legacy timezone names to the same seasonal clock rules', function (string $alias, string $current): void {
+    $zone = App\Shared\Contracts\Recommendation\IanaTimezone::resolve($alias);
+    expect($zone)->not->toBeNull();
+    foreach (['2026-01-01T12:00:00Z', '2026-07-01T12:00:00Z'] as $date) {
+        $instant = new DateTimeImmutable($date);
+        expect($zone->getOffset($instant))->toBe((new DateTimeZone($current))->getOffset($instant));
+    }
+})->with([['Europe/Kiev', 'Europe/Kyiv'], ['Asia/Calcutta', 'Asia/Kolkata']]);

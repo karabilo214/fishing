@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Shared\Contracts\Recommendation;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
@@ -25,10 +24,10 @@ final readonly class DailyFactsRequest
         if (! Str::isUuid($waterbodyId) || ($userId !== null && ! Str::isUuid($userId))) {
             throw new InvalidArgumentException('Invalid facts identity.');
         }
-        if (! IanaTimezone::accepts($timezone)) {
+        $zone = IanaTimezone::resolve($timezone);
+        if ($zone === null) {
             throw new InvalidArgumentException('IANA timezone required.');
         }
-        $zone = new DateTimeZone($timezone);
         $start = DateTimeImmutable::createFromFormat('!Y-m-d', $date, $zone);
         if ($start === false || $start->format('Y-m-d') !== $date) {
             throw new InvalidArgumentException('Invalid facts date.');
