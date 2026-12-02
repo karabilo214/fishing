@@ -149,67 +149,103 @@ class MediaRepository implements MediaLifecycle {
         );
   }
 
+  Future<Map<String, Object?>?> _pickerIntent(String id) async {
+    final row = await (vault.select(
+      vault.vaultSettings,
+    )..where((row) => row.key.equals('pending_picker'))).getSingleOrNull();
+    if (row == null) return null;
+    final value = jsonDecode(row.value) as Map<String, Object?>;
+    return value['id'] == id ? value : null;
+  }
+
+  Future<void> _clearPickerIntent(String id, {bool requireAsset = false}) =>
+      vault.transaction(() async {
+        final row = await (vault.select(
+          vault.vaultSettings,
+        )..where((row) => row.key.equals('pending_picker'))).getSingleOrNull();
+        if (row == null ||
+            (jsonDecode(row.value) as Map<String, Object?>)['id'] != id) {
+          return;
+        }
+        if (requireAsset) {
+          final intent = jsonDecode(row.value) as Map<String, Object?>;
+          final asset = await _readTrusted(intent['owner_id']! as String, id);
+          if (asset == null) return;
+          final original = asset.originalPath;
+          if (asset.processed == null &&
+              (original == null ||
+                  !(await files.resolve(original)).existsSync())) {
+            return;
+          }
+        }
+        await (vault.delete(vault.vaultSettings)..where(
+              (entry) =>
+                  entry.key.equals('pending_picker') &
+                  entry.value.equals(row.value),
+            ))
+            .go();
+      });
+
   Future<void> pick(MediaPurpose purpose, ImageSource source) async {
     final owner = context().ownerId;
     if (owner == null) return;
+    final generation = _generation;
+    final epoch = context().sessionEpoch;
     final id = const Uuid().v4();
     final keep = await keepOriginal(owner);
-    await vault
-        .into(vault.vaultSettings)
-        .insertOnConflictUpdate(
-          VaultSettingsCompanion.insert(
-            key: 'pending_picker',
-            value: jsonEncode({
-              'id': id,
-              'owner_id': owner,
-              'purpose': purpose.name,
-              'keep_original': keep,
-            }),
-          ),
-        );
+    await vault.transaction(() async {
+      if (!_valid(owner, generation, epoch)) return;
+      await vault
+          .into(vault.vaultSettings)
+          .insertOnConflictUpdate(
+            VaultSettingsCompanion.insert(
+              key: 'pending_picker',
+              value: jsonEncode({
+                'id': id,
+                'owner_id': owner,
+                'purpose': purpose.name,
+                'keep_original': keep,
+              }),
+            ),
+          );
+    });
+    if (!_valid(owner, generation, epoch)) return;
     final chosen = await picker.pickImage(
       source: source,
       requestFullMetadata: false,
     );
     if (chosen != null) {
-      final pendingRow = await (vault.select(
-        vault.vaultSettings,
-      )..where((row) => row.key.equals('pending_picker'))).getSingleOrNull();
-      final intent = pendingRow == null
-          ? null
-          : jsonDecode(pendingRow.value) as Map<String, Object?>;
-      if (intent?['id'] == id) {
-        await _importForOwner(
-          intent!['owner_id']! as String,
-          purpose,
-          chosen,
-          id: id,
-          keep: keep,
-        );
-      }
+      await _importForOwner(
+        owner,
+        purpose,
+        chosen,
+        id: id,
+        keep: keep,
+        pickerIntentId: id,
+      );
     }
-    await (vault.delete(
-      vault.vaultSettings,
-    )..where((row) => row.key.equals('pending_picker'))).go();
+    await _clearPickerIntent(id, requireAsset: chosen != null);
   }
 
   Future<void> recoverPicker() async {
     final row = await (vault.select(
       vault.vaultSettings,
-    )..where((row) => row.key.equals('pending_picker'))).getSingleOrNull();
+    )..where((entry) => entry.key.equals('pending_picker'))).getSingleOrNull();
     final lost = await picker.retrieveLostData();
     if (row == null || lost.files == null || lost.files!.isEmpty) return;
-    final pending = jsonDecode(row.value) as Map<String, Object?>;
+    final captured = jsonDecode(row.value) as Map<String, Object?>;
+    final id = captured['id']! as String;
+    final pending = await _pickerIntent(id);
+    if (pending == null) return;
     await _importForOwner(
       pending['owner_id']! as String,
       MediaPurpose.values.byName(pending['purpose']! as String),
       lost.files!.first,
-      id: pending['id']! as String,
+      id: id,
       keep: pending['keep_original']! as bool,
+      pickerIntentId: id,
     );
-    await (vault.delete(
-      vault.vaultSettings,
-    )..where((row) => row.key.equals('pending_picker'))).go();
+    await _clearPickerIntent(id, requireAsset: true);
   }
 
   /// Direct import requires the active local owner.
@@ -225,50 +261,83 @@ class MediaRepository implements MediaLifecycle {
   }
 
   Future<String> _importForOwner(
-    String owner,
-    MediaPurpose purpose,
+    String initialOwner,
+    MediaPurpose initialPurpose,
     XFile source, {
     String? id,
     bool? keep,
+    String? pickerIntentId,
   }) async {
+    var owner = initialOwner;
+    var purpose = initialPurpose;
     final assetId = id ?? const Uuid().v4();
-    if (owner != 'guest' && !RegExp(r'^[a-f0-9-]{36}$').hasMatch(owner)) {
-      throw const FormatException('Invalid media owner.');
-    }
-    final existing = await _readTrusted(owner, assetId);
-    if (existing != null &&
-        (existing.processed != null ||
-            existing.remoteDeleted ||
-            existing.state == MediaAssetState.deleting)) {
-      return assetId;
-    }
-    final collision = await (vault.select(
-      vault.vaultAssets,
-    )..where((row) => row.id.equals(assetId))).getSingleOrNull();
-    if (collision != null && collision.ownerId != owner) {
-      throw const FormatException('Private media identity conflict.');
-    }
+    final generation = _generation;
+    final epoch = context().sessionEpoch;
     final retained = keep ?? await keepOriginal(owner);
-    final asset = MediaAsset(
-      id: assetId,
-      ownerId: owner,
-      purpose: purpose,
-      state: MediaAssetState.importing,
-      createdAt: DateTime.now().toUtc(),
-      originalPath: '$assetId/original.source',
-      keepOriginal: retained,
-    );
-    await _put(asset);
-    try {
-      await files.copyOriginal(assetId, source);
-      if (_owns(owner)) await prepare(owner, assetId, MediaQualityMode.normal);
-    } on Object {
-      await _put(
-        asset.copyWith(
-          state: MediaAssetState.failed,
-          errorCode: 'media_import_failed',
-        ),
+    // Serialize private copying with deletion/consented transfer. A delete waits
+    // for this bounded file copy, then removes its row and bytes together.
+    await vault.transaction(() async {
+      var retainOriginal = retained;
+      if (pickerIntentId != null) {
+        final intent = await _pickerIntent(pickerIntentId);
+        if (intent == null) return;
+        owner = intent['owner_id']! as String;
+        purpose = MediaPurpose.values.byName(intent['purpose']! as String);
+        retainOriginal = intent['keep_original']! as bool;
+      } else if (!_valid(owner, generation, epoch)) {
+        return;
+      }
+      if (owner != 'guest' && !RegExp(r'^[a-f0-9-]{36}$').hasMatch(owner)) {
+        throw const FormatException('Invalid media owner.');
+      }
+      final collision = await (vault.select(
+        vault.vaultAssets,
+      )..where((row) => row.id.equals(assetId))).getSingleOrNull();
+      if (collision != null) {
+        if (collision.ownerId != owner) {
+          throw const FormatException('Private media identity conflict.');
+        }
+        final current = _decode(collision.payload);
+        if (current == null ||
+            current.processed != null ||
+            current.remoteDeleted ||
+            current.state == MediaAssetState.deleting) {
+          return;
+        }
+        final original = current.originalPath;
+        if (original != null && (await files.resolve(original)).existsSync()) {
+          return;
+        }
+      }
+      final asset = MediaAsset(
+        id: assetId,
+        ownerId: owner,
+        purpose: purpose,
+        state: MediaAssetState.importing,
+        createdAt: DateTime.now().toUtc(),
+        originalPath: '$assetId/original.source',
+        keepOriginal: retainOriginal,
       );
+      await _put(asset);
+      try {
+        await files.copyOriginal(assetId, source);
+      } on Object {
+        final current = await _readTrusted(owner, assetId);
+        if (current != null && current.state == MediaAssetState.importing) {
+          await _put(
+            current.copyWith(
+              state: MediaAssetState.failed,
+              errorCode: 'media_import_failed',
+            ),
+          );
+        }
+      }
+    });
+    if (_owns(owner) && generation == _generation) {
+      final current = await read(owner, assetId);
+      if (current?.state == MediaAssetState.importing) {
+        await prepare(owner, assetId, MediaQualityMode.normal);
+      }
     }
     return assetId;
   }

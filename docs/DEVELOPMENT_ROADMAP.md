@@ -290,7 +290,7 @@
 - [>] 4.1.3 Server: `POST /media/upload`, валидация типа и размера, `media_variants`, раздельные приватные и публичные версии
 
 Программная часть 4.1 подготовлена (ADR-0057, `docs/MEDIA.md`). Backend
-`make check`: 1302 теста / 9579 проверок; `make mobile-check`: 465 тестов,
+`make check`: 1302 теста / 9579 проверок; `make mobile-check`: 472 теста,
 обе команды код 0. Android: восемь EXIF, JPEG/alpha WebP, компактный вариант,
 original-off и canonical paths проверены; обычный APK восстановлен, все 15
 таблиц основной SQLite v12 сохранены. OpenAPI/публичная политика — код 0.

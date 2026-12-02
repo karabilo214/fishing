@@ -37,9 +37,45 @@ class UploadWriteInterceptor extends QueryInterceptor {
   }
 }
 
+class WaitingPicker extends ImagePicker {
+  final lost = Completer<LostDataResponse>();
+  final chosen = Completer<XFile?>();
+  final entered = Completer<void>();
+  @override
+  Future<LostDataResponse> retrieveLostData() {
+    entered.complete();
+    return lost.future;
+  }
+
+  @override
+  Future<XFile?> pickImage({
+    required ImageSource source,
+    double? maxWidth,
+    double? maxHeight,
+    int? imageQuality,
+    CameraDevice preferredCameraDevice = CameraDevice.rear,
+    bool requestFullMetadata = true,
+  }) {
+    entered.complete();
+    return chosen.future;
+  }
+}
+
 class FaultyMediaFiles extends MediaFiles {
   new(Future<Directory> Function() root) : super(root: root);
   bool failDelete = false;
+  Completer<void>? copyWait;
+  bool copyEntered = false;
+  @override
+  Future<String> copyOriginal(String id, XFile source) async {
+    copyEntered = true;
+    await copyWait?.future;
+    if (copyWait != null) {
+      throw const FileSystemException('Synthetic copy failure');
+    }
+    return await super.copyOriginal(id, source);
+  }
+
   @override
   Future<void> deleteAsset(String id) async {
     if (failDelete) throw const FileSystemException('Synthetic unlink failure');
@@ -438,6 +474,179 @@ void main() {
       expect((await repository.read(owner, id))!.originalPath, isNotNull);
     },
   );
+
+  test('deleted picker intent cannot recover a late original', () async {
+    final picker = WaitingPicker();
+    final pendingRepo = MediaRepository(
+      vault: vault,
+      api: ApiClient(dio),
+      context: () => access,
+      files: repository.files,
+      processor: processor,
+      picker: picker,
+    );
+    addTearDown(pendingRepo.dispose);
+    const id = '00000000-0000-4000-8000-000000000099';
+    await vault
+        .into(vault.vaultSettings)
+        .insertOnConflictUpdate(
+          VaultSettingsCompanion.insert(
+            key: 'pending_picker',
+            value: jsonEncode({
+              'id': id,
+              'owner_id': 'guest',
+              'purpose': 'fish',
+              'keep_original': true,
+            }),
+          ),
+        );
+    final source = File('${root.path}/late.jpg');
+    await source.writeAsBytes(cleanPhotoFixture());
+    final recovering = pendingRepo.recoverPicker();
+    await picker.entered.future;
+    await pendingRepo.deleteOwner('guest');
+    picker.lost.complete(LostDataResponse(files: [XFile(source.path)]));
+    await recovering;
+    expect(await pendingRepo.read('guest', id), isNull);
+    expect(Directory('${root.path}/$id').existsSync(), isFalse);
+  });
+
+  test('lost picker recovery follows consented current owner', () async {
+    final picker = WaitingPicker();
+    final pendingRepo = MediaRepository(
+      vault: vault,
+      api: ApiClient(dio),
+      context: () => access,
+      files: repository.files,
+      processor: processor,
+      picker: picker,
+    );
+    addTearDown(pendingRepo.dispose);
+    const id = '00000000-0000-4000-8000-000000000098';
+    const account = '00000000-0000-4000-8000-000000000001';
+    await vault
+        .into(vault.vaultSettings)
+        .insertOnConflictUpdate(
+          VaultSettingsCompanion.insert(
+            key: 'pending_picker',
+            value: jsonEncode({
+              'id': id,
+              'owner_id': 'guest',
+              'purpose': 'fish',
+              'keep_original': true,
+            }),
+          ),
+        );
+    final source = File('${root.path}/transferred.jpg');
+    await source.writeAsBytes(cleanPhotoFixture());
+    final recovering = pendingRepo.recoverPicker();
+    await picker.entered.future;
+    await pendingRepo.transferGuestTo(account);
+    access = const MediaOwnerContext(
+      ownerId: account,
+      cloudAllowed: true,
+      sessionEpoch: 2,
+    );
+    picker.lost.complete(LostDataResponse(files: [XFile(source.path)]));
+    await recovering;
+    expect(await pendingRepo.read(account, id), isNotNull);
+    final guestRows = await (vault.select(
+      vault.vaultAssets,
+    )..where((row) => row.ownerId.equals('guest'))).get();
+    expect(guestRows, isEmpty);
+    expect(requests, 0);
+  });
+
+  test('failed lost-data copy retains its durable picker intent', () async {
+    final picker = WaitingPicker();
+    final storage = repository.files as FaultyMediaFiles;
+    // Configure synthetic copy failure independently of construction.
+    // ignore: cascade_invocations
+    storage.copyWait = Completer<void>()..complete();
+    final pendingRepo = MediaRepository(
+      vault: vault,
+      api: ApiClient(dio),
+      context: () => access,
+      files: storage,
+      processor: processor,
+      picker: picker,
+    );
+    addTearDown(pendingRepo.dispose);
+    const id = '00000000-0000-4000-8000-000000000097';
+    await vault
+        .into(vault.vaultSettings)
+        .insertOnConflictUpdate(
+          VaultSettingsCompanion.insert(
+            key: 'pending_picker',
+            value: jsonEncode({
+              'id': id,
+              'owner_id': 'guest',
+              'purpose': 'fish',
+              'keep_original': true,
+            }),
+          ),
+        );
+    final source = File('${root.path}/retry-lost.jpg');
+    await source.writeAsBytes(cleanPhotoFixture());
+    final recovering = pendingRepo.recoverPicker();
+    await picker.entered.future;
+    picker.lost.complete(LostDataResponse(files: [XFile(source.path)]));
+    await recovering;
+    final pending = await (vault.select(
+      vault.vaultSettings,
+    )..where((row) => row.key.equals('pending_picker'))).getSingleOrNull();
+    expect(pending, isNotNull);
+    expect(
+      (await pendingRepo.read('guest', id))!.state,
+      MediaAssetState.failed,
+    );
+  });
+
+  test('old picker completion preserves a newer pending intent', () async {
+    final picker = WaitingPicker();
+    final pendingRepo = MediaRepository(
+      vault: vault,
+      api: ApiClient(dio),
+      context: () => access,
+      files: repository.files,
+      processor: processor,
+      picker: picker,
+    );
+    addTearDown(pendingRepo.dispose);
+    final picking = pendingRepo.pick(MediaPurpose.fish, ImageSource.gallery);
+    await picker.entered.future;
+    const newer = '{"id":"newer-owner-intent"}';
+    await vault
+        .into(vault.vaultSettings)
+        .insertOnConflictUpdate(
+          VaultSettingsCompanion.insert(key: 'pending_picker', value: newer),
+        );
+    picker.chosen.complete(null);
+    await picking;
+    final pending = await (vault.select(
+      vault.vaultSettings,
+    )..where((row) => row.key.equals('pending_picker'))).getSingleOrNull();
+    expect(pending?.value, newer);
+  });
+
+  test('failed asynchronous copy cannot resurrect a deleted asset', () async {
+    final storage = repository.files as FaultyMediaFiles;
+    // Configure the failure seam independently of repository construction.
+    // ignore: cascade_invocations
+    storage.copyWait = Completer<void>();
+    final importing = add();
+    while (!storage.copyEntered) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    final deleting = repository.deleteOwner('guest');
+    // Let deletion establish its durable intent before failing the copy.
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+    storage.copyWait!.complete();
+    await importing;
+    await deleting;
+    expect(await repository.watchAll('guest').first, isEmpty);
+    expect(await repository.hasLocalPhotos('guest'), isFalse);
+  });
 
   test('sync tombstones preserve originals without resurrection', () async {
     const owner = '00000000-0000-4000-8000-000000000001';

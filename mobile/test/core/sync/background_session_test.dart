@@ -192,7 +192,7 @@ void main() {
               value: 'first',
             ),
           );
-      await loginDb.customStatement('PRAGMA busy_timeout=5000');
+      await loginDb.customStatement('PRAGMA busy_timeout=0');
       final memory = DelayedTokenStore()..tokens = tokens('first');
       final worker = BackgroundTokenStore(
         memory,
@@ -200,7 +200,7 @@ void main() {
       );
       final reading = worker.read();
       await memory.entered.future;
-      final login = loginDb.transaction(() async {
+      Future<void> loginAttempt() => loginDb.transaction(() async {
         await loginDb
             .into(loginDb.syncState)
             .insertOnConflictUpdate(
@@ -211,17 +211,59 @@ void main() {
             );
         await memory.write(tokens('second'));
       });
-      final completedWhileReading = await Future.any([
-        login.then((_) => true),
-        Future<bool>.delayed(const Duration(milliseconds: 100), () => false),
-      ]);
-      memory.release.complete();
-      final returned = await reading;
-      await login;
-      expect(completedWhileReading, isFalse);
-      expect(returned?.refreshToken, 'refresh-first');
+      try {
+        // A zero busy timeout makes contention deterministic on both platforms:
+        // the second writer must be refused while secure I/O holds the lock.
+        await expectLater(
+          loginAttempt(),
+          throwsA(
+            predicate<Object>(
+              (error) =>
+                  error.toString().contains('SqliteException(5)') &&
+                  error.toString().contains('database is locked'),
+            ),
+          ),
+        );
+      } finally {
+        memory.release.complete();
+      }
+      expect((await reading)?.refreshToken, 'refresh-first');
+      await loginAttempt();
       expect(await worker.read(), isNull);
       expect(memory.tokens?.refreshToken, 'refresh-second');
     },
   );
+  for (final stale in [false, true]) {
+    test('worker expiry retains photos and only clears its own session '
+        '(stale=$stale)', () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await db
+          .into(db.syncState)
+          .insert(
+            SyncStateCompanion.insert(
+              key: 'account',
+              value: jsonEncode({'id': 'owner'}),
+            ),
+          );
+      await db
+          .into(db.syncState)
+          .insert(
+            SyncStateCompanion.insert(
+              key: 'session_generation',
+              value: stale ? 'new' : 'old',
+            ),
+          );
+      var retained = false;
+      await BackgroundSession(db, 'owner', 'old').endKeepingPhotos(() async {
+        retained = true;
+        throw StateError('Synthetic pausing failure');
+      });
+      final account = await (db.select(
+        db.syncState,
+      )..where((r) => r.key.equals('account'))).getSingleOrNull();
+      expect(retained, !stale);
+      expect(account != null, stale);
+    });
+  }
 }

@@ -73,10 +73,8 @@ void backgroundSyncDispatcher() {
             sessionEpoch: context.sessionEpoch + 1,
           );
           media?.invalidateSession();
-          await db.transaction(() async {
-            if (!await session.isCurrent()) return;
+          await session.endKeepingPhotos(() async {
             await media?.retainOwner(owner);
-            await db.clearAll();
           });
         },
       );

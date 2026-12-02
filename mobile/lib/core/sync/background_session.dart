@@ -28,6 +28,18 @@ class BackgroundSession {
     final account = jsonDecode(values['account'] ?? 'null');
     return account is Map<String, Object?> && account['id'] == owner;
   }
+
+  /// Expiry never deletes the vault, even when pausing its jobs fails.
+  Future<void> endKeepingPhotos(Future<void> Function() retain) =>
+      db.transaction(() async {
+        if (!await isCurrent()) return;
+        try {
+          await retain();
+        } on Object {
+          /* Preserve files; the session still ends. */
+        }
+        await db.clearAll();
+      });
 }
 
 /// Rotation stays in the captured session; a stale worker cannot clear or
