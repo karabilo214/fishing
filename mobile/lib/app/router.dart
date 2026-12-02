@@ -14,6 +14,7 @@ import 'package:fishtactix/features/auth/presentation/welcome_screen.dart';
 import 'package:fishtactix/features/home/presentation/home_screen.dart';
 import 'package:fishtactix/features/map/presentation/map_screen.dart';
 import 'package:fishtactix/features/profile/presentation/profile_screen.dart';
+import 'package:fishtactix/features/trips/presentation/trips_screen.dart';
 import 'package:fishtactix/features/weather/presentation/weather_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -38,6 +39,7 @@ abstract final class AppRoutes {
   static const hallOfFame = '/hall-of-fame';
   static const gallery = '/gallery';
   static const weather = '/weather';
+  static const trips = '/trips';
 
   /// The app itself: the navigation tabs and the screens opened from them.
   static const Set<String> app = {
@@ -50,6 +52,7 @@ abstract final class AppRoutes {
     hallOfFame,
     gallery,
     weather,
+    trips,
   };
 
   /// Sign-in screens (reachable without an account).
@@ -116,6 +119,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       startupComplete: startupComplete.value,
     ),
     routes: [
+      GoRoute(
+        path: AppRoutes.trips,
+        builder: (context, state) => const TripsScreen(),
+      ),
       GoRoute(
         path: AppRoutes.splash,
         builder: (_, _) => SplashScreen(

@@ -19,7 +19,6 @@ use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodiesCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodyImagesCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportWaterbodyNamesCommand;
 use App\Modules\Waterbody\Infrastructure\Console\MatchWaterbodyPointsCommand;
-use App\Modules\Waterbody\Infrastructure\Google\GoogleRoutes;
 use App\Shared\Contracts\Ai\AiObjectVerifier;
 use App\Shared\Contracts\DataAdmin\DataInventory;
 use App\Shared\Contracts\Providers\ProviderCache;
@@ -27,10 +26,10 @@ use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Contracts\Recommendation\RecommendationWaterbodies;
 use App\Shared\Contracts\Sync\SyncEntity;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
+use App\Shared\Infrastructure\Routing\GoogleRoutes;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\ConnectionInterface;
-use Illuminate\Http\Client\Factory as Http;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 
@@ -45,11 +44,6 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
             $app->make('db')->connection(),
             $app->make('filesystem')->disk('media-public'),
         ));
-        $this->app->singleton(GoogleRoutes::class, static function (Application $app): GoogleRoutes {
-            $key = $app->make('config')->get('services.google_maps.server_key');
-
-            return new GoogleRoutes($app->make(Http::class), is_string($key) ? $key : null);
-        });
         $this->app->singleton(WaterbodyRoutes::class, static fn(Application $app): WaterbodyRoutes => new WaterbodyRoutes(
             $app->make(ConnectionInterface::class),
             [$app->make(GoogleRoutes::class)],

@@ -7,17 +7,20 @@ import 'package:fishtactix/core/sync/sync_engine.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
 import 'package:fishtactix/features/favorites/data/favorite_sync_handler.dart';
 import 'package:fishtactix/features/profile/data/profile_sync_handler.dart';
+import 'package:fishtactix/features/trips/data/trip_sync_handler.dart';
 
 /// The single place listing synchronised entities; used by the app and by the
 /// background task. New entities add their handler here.
 SyncEngine buildSyncEngine(AppDatabase db, ApiClient client) => SyncEngine(
   db: db,
+  guardSession: true,
   api: SyncApi(client),
   queue: SyncQueue(db),
   handlers: [
     ProfileSyncHandler(db),
     PreferencesSyncHandler(db),
     FavoriteSyncHandler(db),
+    TripSyncHandler(db),
   ],
   hasBaseline: () => hasAccountBaseline(db),
 );

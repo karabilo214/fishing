@@ -470,5 +470,138 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tripTitle": "Поездки",
+  "tripOrigin": "Откуда",
+  "tripDestination": "Куда",
+  "tripChooseOnMap": "Выбрать на карте",
+  "tripSearchUnavailable": "Поиск мест недоступен. Повторите попытку или выберите на карте.",
+  "tripPlaceUnknown": "Место не выбрано",
+  "tripTimezoneUnknown": "Часовой пояс не определён.",
+  "tripDepartureDate": "Дата отправления",
+  "tripChooseDate": "Выбрать дату",
+  "tripPlannedDuration": "Ваше полное время в пути",
+  "tripChooseDuration": "Задать полное время в пути",
+  "tripClearDuration": "Убрать своё время в пути",
+  "tripRoadEta": "Дорожная оценка времени",
+  "tripRoadUnavailable": "Нет дорожной оценки.",
+  "tripRoadNoRoute": "Поставщик не нашёл дорожный маршрут.",
+  "tripArrivalDates": "Даты прибытия",
+  "tripArrivalUnknown": "Даты прибытия пока не определены.",
+  "tripArrivalManual": "По вашему плану пути; час отправления не выбран.",
+  "tripArrivalRoad": "Приблизительно по дорожной оценке; остановки и ночёвки не учтены.",
+  "tripDateOnlyNotice": "Дата отправления — весь местный день, а не выезд в полночь.",
+  "tripStayPeriod": "Даты пребывания в месте назначения",
+  "tripChooseStay": "Выбрать период пребывания",
+  "tripUnknown": "Не задано",
+  "tripCreate": "Спланировать поездку",
+  "tripEmpty": "Поездок пока нет.",
+  "tripNotFound": "Поездка недоступна.",
+  "tripSaveError": "Не удалось сохранить поездку.",
+  "tripDurationDays": "Дни",
+  "tripDurationHours": "Часы",
+  "tripDurationMinutes": "Минуты",
+  "tripDurationSeconds": "Секунды",
+  "tripInvalidDuration": "Введите целое неотрицательное число.",
+  "tripMapInstructions": "Переместите карту, чтобы перекрестие оказалось в выбранной точке.",
+  "tripMapPointSelected": "Выбранная точка",
+  "tripTimezone": "Часовой пояс: {zone}",
+  "@tripTimezone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "tripDurationValue": "{days} дн. {hours} ч {minutes} мин. {seconds} с",
+  "@tripDurationValue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "tripForecastTitle": "Прогноз после прибытия",
+  "tripStayForecastTitle": "Прогноз на выбранный период пребывания",
+  "tripForecastUnavailable": "На этот период нет прогноза.",
+  "tripForecastUncertainty": "Прибытие задано диапазоном. Часть данных может относиться ко времени до вашего прибытия.",
+  "tripLongRangeNotice": "Прогноз на более далёкие даты менее надёжен. Проверьте время выпуска источника и доступный горизонт.",
+  "tripForecastMissingDates": "Нет данных: {start}–{end}",
+  "@tripForecastMissingDates": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastIssued": "Выпуск источника: {date}",
+  "@tripForecastIssued": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastExpires": "Срок источника: {date}",
+  "@tripForecastExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastHorizon": "Горизонт доступных данных (UTC): {start}–{end}",
+  "@tripForecastHorizon": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastCadence": "Интервалы данных источника: {value}",
+  "@tripForecastCadence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastSparse": "Показаны только полученные данные; наличие данных за день не означает полного покрытия.",
+  "tripForecastCollected": "Получено (UTC): {date}",
+  "@tripForecastCollected": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripRefreshFacts": "Обновить данные поездки",
+  "tripRefreshError": "Не удалось обновить данные поездки. Сохранённые данные остаются.",
+  "tripSearchPlaces": "Поиск по названию",
+  "tripSearchSubmit": "Найти",
+  "tripSearchNoResults": "Места не найдены.",
+  "tripSearchPrompt": "Введите название места и нажмите «Найти».",
+  "tripResolveUnavailable": "Точка сохранена, но часовой пояс определить не удалось. Можно повторить попытку.",
+  "tripRetryTimezone": "Определить часовой пояс",
+  "tripResolvingPlace": "Определяем место и часовой пояс…",
+  "tripNearbyAddressNotice": "Это ближайший адрес, а не точное описание выбранной точки.",
+  "tripGeoapifyCredit": "Powered by Geoapify",
+  "tripOsmCredit": "© OpenStreetMap contributors",
+  "tripOpenLinkFailed": "Не удалось открыть ссылку.",
+  "tripForecastSources": "Источники и актуальность"
 }

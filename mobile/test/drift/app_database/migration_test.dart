@@ -9,6 +9,7 @@ import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v10.dart' as v10;
 import 'generated/schema_v11.dart' as v11;
+import 'generated/schema_v12.dart' as v12;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
@@ -277,4 +278,42 @@ void main() {
       },
     );
   });
+  test(
+    'migration v11 to v12 preserves private routes and guest session',
+    () async {
+      await verifier.testWithDataIntegrity(
+        oldVersion: 11,
+        newVersion: 12,
+        createOld: v11.DatabaseAtV11.new,
+        createNew: v12.DatabaseAtV12.new,
+        openTestedDatabase: AppDatabase.new,
+        createItems: (batch, oldDb) {
+          batch
+            ..insertAll(oldDb.syncState, const [
+              v11.SyncStateData(key: 'guest_mode', value: '1'),
+            ])
+            ..insertAll(oldDb.waterbodyTravelSnapshots, const [
+              v11.WaterbodyTravelSnapshotsData(
+                ownerId: 'guest',
+                contextKey: 'private-context',
+                waterbodyId: 'lake',
+                payload: '{"route":null}',
+                fetchedAt: '2026-12-02T12:00:00.000Z',
+              ),
+            ]);
+        },
+        validateItems: (newDb) async {
+          expect((await newDb.select(newDb.syncState).get()).single.value, '1');
+          expect(
+            (await newDb.select(newDb.waterbodyTravelSnapshots).get())
+                .single
+                .payload,
+            '{"route":null}',
+          );
+          expect(await newDb.select(newDb.tripDrafts).get(), isEmpty);
+          expect(await newDb.select(newDb.tripFactSnapshots).get(), isEmpty);
+        },
+      );
+    },
+  );
 }

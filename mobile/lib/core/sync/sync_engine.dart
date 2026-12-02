@@ -7,6 +7,7 @@ import 'package:fishtactix/core/sync/sync_api.dart';
 import 'package:fishtactix/core/sync/sync_entity_handler.dart';
 import 'package:fishtactix/core/sync/sync_models.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
+import 'package:uuid/uuid.dart';
 
 /// Outcome of one synchronisation run.
 class SyncReport {
@@ -36,7 +37,51 @@ class SyncEngine {
     required this._queue,
     required List<SyncEntityHandler> handlers,
     this._hasBaseline,
+    this.guardSession = false,
   }) : _handlers = {for (final h in handlers) h.entity: h};
+
+  final bool guardSession;
+  String? _sessionToken;
+  String? _accountId;
+  static const _runKey = 'sync_active_run';
+
+  Future<bool> _beginSession() => _db.transaction(() async {
+    if (!guardSession) return true;
+    final row = await (_db.select(
+      _db.syncState,
+    )..where((r) => r.key.equals('account'))).getSingleOrNull();
+    if (row == null) return false;
+    final account = jsonDecode(row.value) as Map<String, Object?>;
+    _accountId = account['id'] as String?;
+    if (_accountId == null) return false;
+    _sessionToken = const Uuid().v4();
+    await _db
+        .into(_db.syncState)
+        .insertOnConflictUpdate(
+          SyncStateCompanion.insert(key: _runKey, value: _sessionToken!),
+        );
+    return true;
+  });
+
+  Future<void> _ensureSession() async {
+    if (!guardSession) return;
+    final rows = await (_db.select(
+      _db.syncState,
+    )..where((r) => r.key.isIn(['account', _runKey]))).get();
+    final values = {for (final row in rows) row.key: row.value};
+    String? currentAccount;
+    try {
+      final account = jsonDecode(values['account'] ?? 'null');
+      if (account is Map<String, Object?>) {
+        currentAccount = account['id'] as String?;
+      }
+    } on Object {
+      // A malformed session is never accepted as an active account.
+    }
+    if (currentAccount != _accountId || values[_runKey] != _sessionToken) {
+      throw const _SyncSessionChanged();
+    }
+  }
 
   static const cursorKey = 'pull_cursor';
 
@@ -50,18 +95,37 @@ class SyncEngine {
   final Future<bool> Function()? _hasBaseline;
   Future<SyncReport>? _running;
 
-  Future<SyncReport> sync() =>
-      _running ??= _run().whenComplete(() => _running = null);
+  Future<SyncReport> sync() {
+    final running = _running;
+    if (running == null) {
+      return _running = _run().whenComplete(() => _running = null);
+    }
+    if (!guardSession) return running;
+    // A new account joining an old run must get its own run after cancellation.
+    return running.then((report) async {
+      try {
+        await _ensureSession();
+        return report;
+      } on _SyncSessionChanged {
+        return await sync();
+      }
+    });
+  }
 
   Future<SyncReport> _run() async {
-    await _queue.recoverInterrupted();
-
+    if (!await _beginSession()) return const SyncReport();
     var pushed = 0;
     var conflicts = 0;
     var failed = 0;
 
     try {
+      await _db.transaction(() async {
+        await _ensureSession();
+        await _queue.recoverInterrupted();
+      });
+
       while (true) {
+        await _ensureSession();
         final batch = await _queue.due();
         if (batch.isEmpty) {
           break;
@@ -81,6 +145,8 @@ class SyncEngine {
         failed: failed,
         pulled: pulled,
       );
+    } on _SyncSessionChanged {
+      return SyncReport(pushed: pushed, conflicts: conflicts, failed: failed);
     } on NetworkFailure {
       return SyncReport(
         pushed: pushed,
@@ -92,12 +158,16 @@ class SyncEngine {
   }
 
   Future<(int, int, int)> _push(List<OutboxData> batch) async {
+    await _ensureSession();
     await _queue.markProcessing(batch);
 
     final List<PushResult> results;
     try {
-      results = await _api.push(batch);
+      await _ensureSession();
+      results = await _api.push(batch, accountId: _accountId);
+      await _ensureSession();
     } on AppFailure catch (e) {
+      await _ensureSession();
       await _queue.scheduleRetry(batch, e.toString());
       rethrow;
     }
@@ -119,12 +189,14 @@ class SyncEngine {
       switch (result.status) {
         case PushStatus.applied:
           await _db.transaction(() async {
+            await _ensureSession();
             await handler.onApplied(op, result.version!, result.record!);
             await _queue.remove(op);
           });
           applied++;
         case PushStatus.conflict:
           await _db.transaction(() async {
+            await _ensureSession();
             final rebased = await handler.onConflict(
               op,
               result.version!,
@@ -142,6 +214,7 @@ class SyncEngine {
           });
           conflicts++;
         case PushStatus.rejected:
+          await _ensureSession();
           await _queue.markFailed(op, result.code ?? 'rejected');
           failed++;
       }
@@ -159,9 +232,11 @@ class SyncEngine {
     }
 
     while (true) {
-      final page = await _api.pull(cursor);
+      await _ensureSession();
+      final page = await _api.pull(cursor, accountId: _accountId);
 
       await _db.transaction(() async {
+        await _ensureSession();
         for (final change in page.changes) {
           final handler = _handlers[change.entity];
           if (handler == null ||
@@ -200,3 +275,7 @@ class SyncEngine {
 /// Decodes the JSON payload of an outbox entry.
 Map<String, Object?> outboxData(OutboxData op) =>
     jsonDecode(op.data) as Map<String, Object?>;
+
+final class _SyncSessionChanged implements Exception {
+  const new();
+}

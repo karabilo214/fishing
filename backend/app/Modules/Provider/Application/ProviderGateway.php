@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Provider\Application;
 
 use App\Shared\Contracts\Providers\GeoPoint;
+use App\Shared\Contracts\Providers\ProviderCallLimited;
 use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Contracts\Providers\ProviderKind;
 use App\Shared\Contracts\Providers\ProviderResult;
@@ -48,6 +49,10 @@ final readonly class ProviderGateway implements ProviderCalls
                 $started = hrtime(true);
                 try {
                     $value = $call($provider);
+                } catch (ProviderCallLimited $error) {
+                    $last = $error;
+                    $this->journal->record($provider, $operation, ProviderJournal::SKIPPED, $error->reason->value);
+                    break;
                 } catch (ProviderUnavailable $error) {
                     $last = $error;
                     $this->journal->record($provider, $operation, ProviderJournal::FAILURE, $error->retryable ? 'transient' : 'error', $attempt, self::elapsed($started), $error::class . ': ' . $error->getMessage());

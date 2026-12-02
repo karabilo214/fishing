@@ -12,9 +12,13 @@ class SyncApi {
 
   final ApiClient _client;
 
-  Future<List<PushResult>> push(List<OutboxData> operations) async {
+  Future<List<PushResult>> push(
+    List<OutboxData> operations, {
+    String? accountId,
+  }) async {
     final response = await _client.post(
       '/sync/push',
+      accountId: accountId,
       data: {
         'operations': [
           for (final op in operations)
@@ -37,9 +41,14 @@ class SyncApi {
     ];
   }
 
-  Future<PullPage> pull(String cursor, {int limit = 200}) async {
+  Future<PullPage> pull(
+    String cursor, {
+    int limit = 200,
+    String? accountId,
+  }) async {
     final response = await _client.get(
       '/sync/pull',
+      accountId: accountId,
       query: {'cursor': cursor, 'limit': limit},
     );
     final data = response['data']! as Map<String, Object?>;

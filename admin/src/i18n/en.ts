@@ -120,6 +120,7 @@ export default {
       map: 'Base map',
       waterbody: 'Waterbodies',
       bathymetry: 'Depths',
+      geocoding: 'Place search and time zones',
       routing: 'Routes',
       hydrology: 'Hydrology',
       satellite: 'Satellite',

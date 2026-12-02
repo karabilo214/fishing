@@ -2,6 +2,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/bite_index/data/activity_guest_data.dart';
 import 'package:fishtactix/features/favorites/data/favorites_guest_data.dart';
 import 'package:fishtactix/features/profile/data/preferences_guest_data.dart';
+import 'package:fishtactix/features/trips/data/trips_guest_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Local owner id of records created without an account (guest mode).
@@ -34,5 +35,6 @@ final guestDataHandlersProvider = Provider<List<GuestDataHandler>>((ref) {
     PreferencesGuestData(db),
     FavoritesGuestData(db),
     ActivityGuestData(db),
+    TripsGuestData(db),
   ];
 });

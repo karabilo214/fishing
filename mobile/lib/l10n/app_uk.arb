@@ -470,5 +470,138 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tripTitle": "Поїздки",
+  "tripOrigin": "Звідки",
+  "tripDestination": "Куди",
+  "tripChooseOnMap": "Вибрати на карті",
+  "tripSearchUnavailable": "Пошук місць недоступний. Спробуйте ще раз або виберіть на карті.",
+  "tripPlaceUnknown": "Місце не вибране",
+  "tripTimezoneUnknown": "Часовий пояс не визначений.",
+  "tripDepartureDate": "Дата відправлення",
+  "tripChooseDate": "Вибрати дату",
+  "tripPlannedDuration": "Ваш повний час у дорозі",
+  "tripChooseDuration": "Задати повний час у дорозі",
+  "tripClearDuration": "Прибрати свій час у дорозі",
+  "tripRoadEta": "Дорожня оцінка часу",
+  "tripRoadUnavailable": "Немає дорожньої оцінки.",
+  "tripRoadNoRoute": "Постачальник не знайшов дорожній маршрут.",
+  "tripArrivalDates": "Дати прибуття",
+  "tripArrivalUnknown": "Дати прибуття поки не визначені.",
+  "tripArrivalManual": "За вашим планом дороги; годину відправлення не вибрано.",
+  "tripArrivalRoad": "Приблизно за дорожньою оцінкою; зупинки та ночівлі не враховані.",
+  "tripDateOnlyNotice": "Дата відправлення — весь місцевий день, а не виїзд опівночі.",
+  "tripStayPeriod": "Дати перебування в місці призначення",
+  "tripChooseStay": "Вибрати період перебування",
+  "tripUnknown": "Не задано",
+  "tripCreate": "Спланувати поїздку",
+  "tripEmpty": "Поїздок поки немає.",
+  "tripNotFound": "Поїздка недоступна.",
+  "tripSaveError": "Не вдалося зберегти поїздку.",
+  "tripDurationDays": "Дні",
+  "tripDurationHours": "Години",
+  "tripDurationMinutes": "Хвилини",
+  "tripDurationSeconds": "Секунди",
+  "tripInvalidDuration": "Введіть ціле невід’ємне число.",
+  "tripMapInstructions": "Перемістіть карту, щоб перехрестя опинилося у вибраній точці.",
+  "tripMapPointSelected": "Вибрана точка",
+  "tripTimezone": "Часовий пояс: {zone}",
+  "@tripTimezone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "tripDurationValue": "{days} дн. {hours} год {minutes} хв {seconds} с",
+  "@tripDurationValue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "tripForecastTitle": "Прогноз після прибуття",
+  "tripStayForecastTitle": "Прогноз на вибраний період перебування",
+  "tripForecastUnavailable": "На цей період немає прогнозу.",
+  "tripForecastUncertainty": "Прибуття задане діапазоном. Частина даних може стосуватися часу до вашого прибуття.",
+  "tripLongRangeNotice": "Прогноз на віддаленіші дати менш надійний. Перевірте час випуску джерела та доступний горизонт.",
+  "tripForecastMissingDates": "Немає даних: {start}–{end}",
+  "@tripForecastMissingDates": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastIssued": "Випуск джерела: {date}",
+  "@tripForecastIssued": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastExpires": "Строк джерела: {date}",
+  "@tripForecastExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastHorizon": "Горизонт доступних даних (UTC): {start}–{end}",
+  "@tripForecastHorizon": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastCadence": "Інтервали даних джерела: {value}",
+  "@tripForecastCadence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastSparse": "Показані лише отримані дані; наявність даних за день не означає повного покриття.",
+  "tripForecastCollected": "Отримано (UTC): {date}",
+  "@tripForecastCollected": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripRefreshFacts": "Оновити дані поїздки",
+  "tripRefreshError": "Не вдалося оновити дані поїздки. Збережені дані залишаються.",
+  "tripSearchPlaces": "Пошук за назвою",
+  "tripSearchSubmit": "Знайти",
+  "tripSearchNoResults": "Місця не знайдені.",
+  "tripSearchPrompt": "Введіть назву місця та натисніть «Знайти».",
+  "tripResolveUnavailable": "Точку збережено, але часовий пояс визначити не вдалося. Можна повторити спробу.",
+  "tripRetryTimezone": "Визначити часовий пояс",
+  "tripResolvingPlace": "Визначаємо місце та часовий пояс…",
+  "tripNearbyAddressNotice": "Це найближча адреса, а не точний опис вибраної точки.",
+  "tripGeoapifyCredit": "Powered by Geoapify",
+  "tripOsmCredit": "© OpenStreetMap contributors",
+  "tripOpenLinkFailed": "Не вдалося відкрити посилання.",
+  "tripForecastSources": "Джерела й актуальність"
 }

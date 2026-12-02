@@ -123,6 +123,7 @@ export default {
       map: 'Подложка карты',
       waterbody: 'Водоёмы',
       bathymetry: 'Глубины',
+      geocoding: 'Поиск мест и часовые пояса',
       routing: 'Маршруты',
       hydrology: 'Гидрология',
       satellite: 'Спутник',

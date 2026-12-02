@@ -470,5 +470,138 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tripTitle": "Reisen",
+  "tripOrigin": "Start",
+  "tripDestination": "Ziel",
+  "tripChooseOnMap": "Auf Karte auswählen",
+  "tripSearchUnavailable": "Die Ortssuche ist nicht verfügbar. Versuchen Sie es erneut oder wählen Sie auf der Karte.",
+  "tripPlaceUnknown": "Kein Ort ausgewählt",
+  "tripTimezoneUnknown": "Zeitzone ist nicht bestimmt.",
+  "tripDepartureDate": "Abreisedatum",
+  "tripChooseDate": "Datum auswählen",
+  "tripPlannedDuration": "Ihre gesamte Reisezeit",
+  "tripChooseDuration": "Gesamte Reisezeit festlegen",
+  "tripClearDuration": "Eigene Reisezeit entfernen",
+  "tripRoadEta": "Geschätzte Fahrzeit",
+  "tripRoadUnavailable": "Keine Fahrzeitschätzung verfügbar.",
+  "tripRoadNoRoute": "Der Anbieter hat keine Straßenroute gefunden.",
+  "tripArrivalDates": "Ankunftsdaten",
+  "tripArrivalUnknown": "Ankunftsdaten sind noch nicht bestimmbar.",
+  "tripArrivalManual": "Nach Ihrem Reiseplan; keine Abfahrtsstunde gewählt.",
+  "tripArrivalRoad": "Ungefähre Daten nur anhand der Fahrzeit; Pausen und Übernachtungen sind nicht enthalten.",
+  "tripDateOnlyNotice": "Das Abreisedatum umfasst den ganzen lokalen Tag, keine angenommene Abfahrt um Mitternacht.",
+  "tripStayPeriod": "Aufenthaltsdaten am Ziel",
+  "tripChooseStay": "Aufenthaltsdaten auswählen",
+  "tripUnknown": "Nicht angegeben",
+  "tripCreate": "Reise planen",
+  "tripEmpty": "Noch keine Reisen.",
+  "tripNotFound": "Reise nicht verfügbar.",
+  "tripSaveError": "Die Reise konnte nicht gespeichert werden.",
+  "tripDurationDays": "Tage",
+  "tripDurationHours": "Stunden",
+  "tripDurationMinutes": "Minuten",
+  "tripDurationSeconds": "Sekunden",
+  "tripInvalidDuration": "Bitte eine nichtnegative ganze Zahl eingeben.",
+  "tripMapInstructions": "Verschieben Sie die Karte, bis das Fadenkreuz auf dem gewünschten Punkt liegt.",
+  "tripMapPointSelected": "Ausgewählter Punkt",
+  "tripTimezone": "Zeitzone: {zone}",
+  "@tripTimezone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "tripDurationValue": "{days} T {hours} Std {minutes} Min {seconds} Sek",
+  "@tripDurationValue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "tripForecastTitle": "Vorhersage nach Ankunft",
+  "tripStayForecastTitle": "Vorhersage für Ihren gewählten Aufenthalt",
+  "tripForecastUnavailable": "Für diesen Zeitraum ist keine Vorhersage verfügbar.",
+  "tripForecastUncertainty": "Die Ankunft ist ein Zeitraum. Einige Werte können vor Ihrer tatsächlichen Ankunft liegen.",
+  "tripLongRangeNotice": "Vorhersagen für spätere Daten sind weniger verlässlich. Prüfen Sie Ausgabezeit und verfügbaren Horizont.",
+  "tripForecastMissingDates": "Keine Werte: {start}–{end}",
+  "@tripForecastMissingDates": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastIssued": "Ausgabe der Quelle: {date}",
+  "@tripForecastIssued": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastExpires": "Ablauf der Quelle: {date}",
+  "@tripForecastExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastHorizon": "Verfügbarer Wertehorizont (UTC): {start}–{end}",
+  "@tripForecastHorizon": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastCadence": "Intervalle der Quellwerte: {value}",
+  "@tripForecastCadence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastSparse": "Nur gelieferte Werte werden angezeigt; Werte für einen Tag bedeuten keine vollständige Abdeckung.",
+  "tripForecastCollected": "Abgerufen (UTC): {date}",
+  "@tripForecastCollected": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripRefreshFacts": "Reisedaten aktualisieren",
+  "tripRefreshError": "Reisedaten konnten nicht aktualisiert werden. Gespeicherte Daten bleiben erhalten.",
+  "tripSearchPlaces": "Nach Namen suchen",
+  "tripSearchSubmit": "Suchen",
+  "tripSearchNoResults": "Keine passenden Orte gefunden.",
+  "tripSearchPrompt": "Geben Sie einen Ortsnamen ein und drücken Sie Suchen.",
+  "tripResolveUnavailable": "Der Punkt wurde gespeichert, aber die Zeitzone konnte nicht bestimmt werden. Sie können es erneut versuchen.",
+  "tripRetryTimezone": "Zeitzone bestimmen",
+  "tripResolvingPlace": "Ort und Zeitzone werden bestimmt…",
+  "tripNearbyAddressNotice": "Dies ist eine nahe gelegene Adresse, keine genaue Beschreibung des gewählten Punkts.",
+  "tripGeoapifyCredit": "Powered by Geoapify",
+  "tripOsmCredit": "© OpenStreetMap contributors",
+  "tripOpenLinkFailed": "Der Link konnte nicht geöffnet werden.",
+  "tripForecastSources": "Quellen und Aktualität"
 }

@@ -401,6 +401,104 @@
                 }
             }
         },
+        "/weather/forecast/window": {
+            "get": {
+                "operationId": "weather.forecastWindow",
+                "summary": "Existing forecast samples within an explicit half-open UTC period, grouped by IANA local date.\nSamples never imply continuous coverage. Missing ranges describe entirely empty local dates.\nSource issue times, expiry and observed cadence are preserved; no long-range forecast is invented.\nAvailable without an account. Payload follows the stable forecast-window/v1 shared contract",
+                "tags": [
+                    "ForecastWindow"
+                ],
+                "parameters": [
+                    {
+                        "name": "lat",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                        }
+                    },
+                    {
+                        "name": "lon",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                        }
+                    },
+                    {
+                        "name": "start_at",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "end_at",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "timezone",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`ForecastWindowResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ForecastWindowResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/auth/google": {
             "post": {
                 "operationId": "auth.googleLogin",
@@ -1345,7 +1443,8 @@
                                                     "enum": [
                                                         "profile",
                                                         "preferences",
-                                                        "favorite_waterbody"
+                                                        "favorite_waterbody",
+                                                        "trip_draft"
                                                     ]
                                                 },
                                                 "id": {
@@ -1520,6 +1619,435 @@
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trips/preview": {
+            "post": {
+                "operationId": "trip.preview",
+                "summary": "Stateless objective preview, available to guests. No AI calls; the road estimate excludes traffic",
+                "tags": [
+                    "Trip"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TripDraftRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`TripPreviewResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/TripPreviewResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trips": {
+            "get": {
+                "operationId": "trip.index",
+                "summary": "Own saved trip inputs. Source snapshots are fetched independently",
+                "tags": [
+                    "Trip"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `TripDraftResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/TripDraftResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "operationId": "trip.store",
+                "summary": "Save a partial draft without calling external services",
+                "tags": [
+                    "Trip"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TripDraftRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`TripDraftResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/TripDraftResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trips/{trip}": {
+            "get": {
+                "operationId": "trip.show",
+                "tags": [
+                    "Trip"
+                ],
+                "parameters": [
+                    {
+                        "name": "trip",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`TripDraftResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/TripDraftResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "operationId": "trip.update",
+                "summary": "Replace the saved input with the provided partial draft",
+                "tags": [
+                    "Trip"
+                ],
+                "parameters": [
+                    {
+                        "name": "trip",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TripDraftRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`TripDraftResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/TripDraftResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "trip.destroy",
+                "tags": [
+                    "Trip"
+                ],
+                "parameters": [
+                    {
+                        "name": "trip",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No content"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trips/places/search": {
+            "post": {
+                "operationId": "tripPlaces.search",
+                "summary": "Explicit place search; no autocomplete. Search text stays in the private POST body",
+                "tags": [
+                    "TripPlaces"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TripPlaceSearchRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`TripPlacesResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/TripPlacesResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/trips/places/resolve": {
+            "post": {
+                "operationId": "tripPlaces.resolve",
+                "summary": "Resolve the selected map point without snapping it to the nearest postal address",
+                "tags": [
+                    "TripPlaces"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TripPlaceResolveRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`TripPlacesResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/TripPlacesResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
                     },
                     "default": {
                         "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
@@ -3245,6 +3773,327 @@
                 ],
                 "title": "ForecastResource"
             },
+            "ForecastWindowResource": {
+                "type": "object",
+                "properties": {
+                    "schema_version": {
+                        "type": "string",
+                        "const": "forecast-window/v1"
+                    },
+                    "location": {
+                        "type": "object",
+                        "properties": {
+                            "latitude": {
+                                "type": "number"
+                            },
+                            "longitude": {
+                                "type": "number"
+                            },
+                            "precision_deg": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "latitude",
+                            "longitude",
+                            "precision_deg"
+                        ]
+                    },
+                    "requested_period": {
+                        "type": "object",
+                        "properties": {
+                            "start_at": {
+                                "type": "string"
+                            },
+                            "end_at": {
+                                "type": "string"
+                            },
+                            "timezone": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "start_at",
+                            "end_at",
+                            "timezone"
+                        ]
+                    },
+                    "collected_at": {
+                        "type": "string"
+                    },
+                    "availability": {
+                        "type": "string",
+                        "enum": [
+                            "has_samples",
+                            "no_samples"
+                        ]
+                    },
+                    "horizon": {
+                        "type": "object",
+                        "properties": {
+                            "first_sample_at": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "last_sample_at": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "first_sample_at",
+                            "last_sample_at"
+                        ]
+                    },
+                    "providers": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "issued_at": {
+                                    "type": "string"
+                                },
+                                "expires_at": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "licence": {
+                                    "type": "string"
+                                },
+                                "attribution": {
+                                    "type": "string"
+                                },
+                                "first_sample_at": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "last_sample_at": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "cadence_seconds": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "id",
+                                "issued_at",
+                                "expires_at",
+                                "licence",
+                                "attribution",
+                                "first_sample_at",
+                                "last_sample_at",
+                                "cadence_seconds"
+                            ]
+                        }
+                    },
+                    "hours": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "time": {
+                                    "type": "string"
+                                },
+                                "local_time": {
+                                    "type": "string"
+                                },
+                                "kind": {
+                                    "type": "string"
+                                },
+                                "air_temperature_k": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                },
+                                "sea_level_pressure_pa": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                },
+                                "wind_speed_m_s": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                },
+                                "wind_gust_m_s": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                },
+                                "wind_direction_deg": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                },
+                                "relative_humidity": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                },
+                                "cloud_cover": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                },
+                                "precipitation_next_hour_m": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                },
+                                "thunder_probability": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                },
+                                "symbol": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "sources": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "spread": {
+                                    "type": "object"
+                                }
+                            },
+                            "required": [
+                                "time",
+                                "local_time",
+                                "kind",
+                                "air_temperature_k",
+                                "sea_level_pressure_pa",
+                                "wind_speed_m_s",
+                                "wind_gust_m_s",
+                                "wind_direction_deg",
+                                "relative_humidity",
+                                "cloud_cover",
+                                "precipitation_next_hour_m",
+                                "thunder_probability",
+                                "symbol",
+                                "sources",
+                                "spread"
+                            ]
+                        }
+                    },
+                    "days": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "local_date": {
+                                    "type": "string"
+                                },
+                                "day_start_at": {
+                                    "type": "string"
+                                },
+                                "day_end_at": {
+                                    "type": "string"
+                                },
+                                "window_start_at": {
+                                    "type": "string"
+                                },
+                                "window_end_at": {
+                                    "type": "string"
+                                },
+                                "availability": {
+                                    "type": "string",
+                                    "const": "has_samples"
+                                },
+                                "sample_indices": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "integer"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "local_date",
+                                "day_start_at",
+                                "day_end_at",
+                                "window_start_at",
+                                "window_end_at",
+                                "availability",
+                                "sample_indices"
+                            ]
+                        }
+                    },
+                    "missing_date_ranges": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "local_start_date": {
+                                    "type": "string"
+                                },
+                                "local_end_exclusive_date": {
+                                    "type": "string"
+                                },
+                                "start_at": {
+                                    "type": "string"
+                                },
+                                "end_at": {
+                                    "type": "string"
+                                },
+                                "availability": {
+                                    "type": "string",
+                                    "const": "no_samples"
+                                }
+                            },
+                            "required": [
+                                "local_start_date",
+                                "local_end_exclusive_date",
+                                "start_at",
+                                "end_at",
+                                "availability"
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "schema_version",
+                    "location",
+                    "requested_period",
+                    "collected_at",
+                    "availability",
+                    "horizon",
+                    "providers",
+                    "hours",
+                    "days",
+                    "missing_date_ranges"
+                ],
+                "title": "ForecastWindowResource"
+            },
             "ForgotPasswordRequest": {
                 "type": "object",
                 "properties": {
@@ -4340,6 +5189,1195 @@
                     "cycling"
                 ],
                 "title": "TravelMode"
+            },
+            "TripDraftRequest": {
+                "type": "object",
+                "properties": {
+                    "departure_date": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date"
+                    },
+                    "planned_travel_seconds": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 0
+                    },
+                    "stay": {
+                        "type": "object",
+                        "properties": {
+                            "start_date": {
+                                "type": "string",
+                                "format": "date"
+                            },
+                            "end_exclusive_date": {
+                                "type": "string",
+                                "format": "date"
+                            }
+                        }
+                    },
+                    "origin": {
+                        "type": "object",
+                        "properties": {
+                            "latitude": {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                            },
+                            "longitude": {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                            },
+                            "timezone": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "label": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "source_id": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "source_record_id": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "attribution": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "selection": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "label_kind": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        }
+                    },
+                    "destination": {
+                        "type": "object",
+                        "properties": {
+                            "latitude": {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                            },
+                            "longitude": {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                            },
+                            "timezone": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "label": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "source_id": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "source_record_id": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "attribution": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "selection": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "label_kind": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "title": "TripDraftRequest"
+            },
+            "TripDraftResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "input": {
+                        "type": "object",
+                        "description": "Persisted optional draft fields, with explicit null clearing.",
+                        "properties": {
+                            "origin": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "properties": {
+                                    "latitude": {
+                                        "type": "number"
+                                    },
+                                    "longitude": {
+                                        "type": "number"
+                                    },
+                                    "timezone": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "label": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "source_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "source_record_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "attribution": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "selection": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "label_kind": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "latitude",
+                                    "longitude"
+                                ]
+                            },
+                            "destination": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "properties": {
+                                    "latitude": {
+                                        "type": "number"
+                                    },
+                                    "longitude": {
+                                        "type": "number"
+                                    },
+                                    "timezone": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "label": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "source_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "source_record_id": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "attribution": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "selection": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    },
+                                    "label_kind": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "latitude",
+                                    "longitude"
+                                ]
+                            },
+                            "departure_date": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "planned_travel_seconds": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "stay": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "properties": {
+                                    "start_date": {
+                                        "type": "string"
+                                    },
+                                    "end_exclusive_date": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "created_at": {
+                        "type": "string"
+                    },
+                    "updated_at": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "version",
+                    "input",
+                    "created_at",
+                    "updated_at"
+                ],
+                "title": "TripDraftResource"
+            },
+            "TripPlaceResolveRequest": {
+                "type": "object",
+                "properties": {
+                    "latitude": {
+                        "type": "number",
+                        "minimum": -90,
+                        "maximum": 90
+                    },
+                    "longitude": {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                    },
+                    "language": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[a-z]{2}$"
+                    }
+                },
+                "required": [
+                    "latitude",
+                    "longitude"
+                ],
+                "title": "TripPlaceResolveRequest"
+            },
+            "TripPlaceSearchRequest": {
+                "type": "object",
+                "properties": {
+                    "text": {
+                        "type": "string"
+                    },
+                    "language": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[a-z]{2}$"
+                    }
+                },
+                "required": [
+                    "text"
+                ],
+                "title": "TripPlaceSearchRequest"
+            },
+            "TripPlacesResource": {
+                "type": "object",
+                "properties": {
+                    "places": {
+                        "type": "array",
+                        "items": {}
+                    }
+                },
+                "required": [
+                    "places"
+                ],
+                "title": "TripPlacesResource"
+            },
+            "TripPreviewResource": {
+                "type": "object",
+                "properties": {
+                    "schema_version": {
+                        "type": "string"
+                    },
+                    "road": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "type": "string"
+                            },
+                            "duration_seconds": {
+                                "type": [
+                                    "integer",
+                                    "null"
+                                ]
+                            },
+                            "distance_m": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "provider": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "attribution": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "fetched_at": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "status",
+                            "duration_seconds",
+                            "distance_m",
+                            "provider",
+                            "attribution",
+                            "fetched_at"
+                        ]
+                    },
+                    "arrival": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "type": "string"
+                            },
+                            "basis": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "earliest_at": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "latest_exclusive_at": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "destination_local_start_date": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "destination_local_end_exclusive_date": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "reason": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "status",
+                            "basis",
+                            "earliest_at",
+                            "latest_exclusive_at",
+                            "destination_local_start_date",
+                            "destination_local_end_exclusive_date",
+                            "reason"
+                        ]
+                    },
+                    "stay_forecast": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "type": "string"
+                            },
+                            "window": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "properties": {
+                                    "schema_version": {
+                                        "type": "string",
+                                        "const": "forecast-window/v1"
+                                    },
+                                    "location": {
+                                        "type": "object",
+                                        "properties": {
+                                            "latitude": {
+                                                "type": "number"
+                                            },
+                                            "longitude": {
+                                                "type": "number"
+                                            },
+                                            "precision_deg": {
+                                                "type": "number"
+                                            }
+                                        },
+                                        "required": [
+                                            "latitude",
+                                            "longitude",
+                                            "precision_deg"
+                                        ]
+                                    },
+                                    "requested_period": {
+                                        "type": "object",
+                                        "properties": {
+                                            "start_at": {
+                                                "type": "string"
+                                            },
+                                            "end_at": {
+                                                "type": "string"
+                                            },
+                                            "timezone": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "start_at",
+                                            "end_at",
+                                            "timezone"
+                                        ]
+                                    },
+                                    "collected_at": {
+                                        "type": "string"
+                                    },
+                                    "availability": {
+                                        "type": "string",
+                                        "enum": [
+                                            "has_samples",
+                                            "no_samples"
+                                        ]
+                                    },
+                                    "horizon": {
+                                        "type": "object",
+                                        "properties": {
+                                            "first_sample_at": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ]
+                                            },
+                                            "last_sample_at": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "first_sample_at",
+                                            "last_sample_at"
+                                        ]
+                                    },
+                                    "providers": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "issued_at": {
+                                                    "type": "string"
+                                                },
+                                                "expires_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "licence": {
+                                                    "type": "string"
+                                                },
+                                                "attribution": {
+                                                    "type": "string"
+                                                },
+                                                "first_sample_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "last_sample_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "cadence_seconds": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer"
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "issued_at",
+                                                "expires_at",
+                                                "licence",
+                                                "attribution",
+                                                "first_sample_at",
+                                                "last_sample_at",
+                                                "cadence_seconds"
+                                            ]
+                                        }
+                                    },
+                                    "hours": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "time": {
+                                                    "type": "string"
+                                                },
+                                                "local_time": {
+                                                    "type": "string"
+                                                },
+                                                "kind": {
+                                                    "type": "string"
+                                                },
+                                                "air_temperature_k": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "sea_level_pressure_pa": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "wind_speed_m_s": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "wind_gust_m_s": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "wind_direction_deg": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "relative_humidity": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "cloud_cover": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "precipitation_next_hour_m": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "thunder_probability": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "symbol": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "sources": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "spread": {
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "required": [
+                                                "time",
+                                                "local_time",
+                                                "kind",
+                                                "air_temperature_k",
+                                                "sea_level_pressure_pa",
+                                                "wind_speed_m_s",
+                                                "wind_gust_m_s",
+                                                "wind_direction_deg",
+                                                "relative_humidity",
+                                                "cloud_cover",
+                                                "precipitation_next_hour_m",
+                                                "thunder_probability",
+                                                "symbol",
+                                                "sources",
+                                                "spread"
+                                            ]
+                                        }
+                                    },
+                                    "days": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "local_date": {
+                                                    "type": "string"
+                                                },
+                                                "day_start_at": {
+                                                    "type": "string"
+                                                },
+                                                "day_end_at": {
+                                                    "type": "string"
+                                                },
+                                                "window_start_at": {
+                                                    "type": "string"
+                                                },
+                                                "window_end_at": {
+                                                    "type": "string"
+                                                },
+                                                "availability": {
+                                                    "type": "string",
+                                                    "const": "has_samples"
+                                                },
+                                                "sample_indices": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer"
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "local_date",
+                                                "day_start_at",
+                                                "day_end_at",
+                                                "window_start_at",
+                                                "window_end_at",
+                                                "availability",
+                                                "sample_indices"
+                                            ]
+                                        }
+                                    },
+                                    "missing_date_ranges": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "local_start_date": {
+                                                    "type": "string"
+                                                },
+                                                "local_end_exclusive_date": {
+                                                    "type": "string"
+                                                },
+                                                "start_at": {
+                                                    "type": "string"
+                                                },
+                                                "end_at": {
+                                                    "type": "string"
+                                                },
+                                                "availability": {
+                                                    "type": "string",
+                                                    "const": "no_samples"
+                                                }
+                                            },
+                                            "required": [
+                                                "local_start_date",
+                                                "local_end_exclusive_date",
+                                                "start_at",
+                                                "end_at",
+                                                "availability"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "schema_version",
+                                    "location",
+                                    "requested_period",
+                                    "collected_at",
+                                    "availability",
+                                    "horizon",
+                                    "providers",
+                                    "hours",
+                                    "days",
+                                    "missing_date_ranges"
+                                ]
+                            },
+                            "reason": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "status",
+                            "window",
+                            "reason"
+                        ]
+                    },
+                    "after_arrival_forecast": {
+                        "type": "object",
+                        "properties": {
+                            "status": {
+                                "type": "string"
+                            },
+                            "window": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "properties": {
+                                    "schema_version": {
+                                        "type": "string",
+                                        "const": "forecast-window/v1"
+                                    },
+                                    "location": {
+                                        "type": "object",
+                                        "properties": {
+                                            "latitude": {
+                                                "type": "number"
+                                            },
+                                            "longitude": {
+                                                "type": "number"
+                                            },
+                                            "precision_deg": {
+                                                "type": "number"
+                                            }
+                                        },
+                                        "required": [
+                                            "latitude",
+                                            "longitude",
+                                            "precision_deg"
+                                        ]
+                                    },
+                                    "requested_period": {
+                                        "type": "object",
+                                        "properties": {
+                                            "start_at": {
+                                                "type": "string"
+                                            },
+                                            "end_at": {
+                                                "type": "string"
+                                            },
+                                            "timezone": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "start_at",
+                                            "end_at",
+                                            "timezone"
+                                        ]
+                                    },
+                                    "collected_at": {
+                                        "type": "string"
+                                    },
+                                    "availability": {
+                                        "type": "string",
+                                        "enum": [
+                                            "has_samples",
+                                            "no_samples"
+                                        ]
+                                    },
+                                    "horizon": {
+                                        "type": "object",
+                                        "properties": {
+                                            "first_sample_at": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ]
+                                            },
+                                            "last_sample_at": {
+                                                "type": [
+                                                    "string",
+                                                    "null"
+                                                ]
+                                            }
+                                        },
+                                        "required": [
+                                            "first_sample_at",
+                                            "last_sample_at"
+                                        ]
+                                    },
+                                    "providers": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "issued_at": {
+                                                    "type": "string"
+                                                },
+                                                "expires_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "licence": {
+                                                    "type": "string"
+                                                },
+                                                "attribution": {
+                                                    "type": "string"
+                                                },
+                                                "first_sample_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "last_sample_at": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "cadence_seconds": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer"
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "issued_at",
+                                                "expires_at",
+                                                "licence",
+                                                "attribution",
+                                                "first_sample_at",
+                                                "last_sample_at",
+                                                "cadence_seconds"
+                                            ]
+                                        }
+                                    },
+                                    "hours": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "time": {
+                                                    "type": "string"
+                                                },
+                                                "local_time": {
+                                                    "type": "string"
+                                                },
+                                                "kind": {
+                                                    "type": "string"
+                                                },
+                                                "air_temperature_k": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "sea_level_pressure_pa": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "wind_speed_m_s": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "wind_gust_m_s": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "wind_direction_deg": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "relative_humidity": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "cloud_cover": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "precipitation_next_hour_m": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "thunder_probability": {
+                                                    "type": [
+                                                        "number",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "symbol": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "sources": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "spread": {
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "required": [
+                                                "time",
+                                                "local_time",
+                                                "kind",
+                                                "air_temperature_k",
+                                                "sea_level_pressure_pa",
+                                                "wind_speed_m_s",
+                                                "wind_gust_m_s",
+                                                "wind_direction_deg",
+                                                "relative_humidity",
+                                                "cloud_cover",
+                                                "precipitation_next_hour_m",
+                                                "thunder_probability",
+                                                "symbol",
+                                                "sources",
+                                                "spread"
+                                            ]
+                                        }
+                                    },
+                                    "days": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "local_date": {
+                                                    "type": "string"
+                                                },
+                                                "day_start_at": {
+                                                    "type": "string"
+                                                },
+                                                "day_end_at": {
+                                                    "type": "string"
+                                                },
+                                                "window_start_at": {
+                                                    "type": "string"
+                                                },
+                                                "window_end_at": {
+                                                    "type": "string"
+                                                },
+                                                "availability": {
+                                                    "type": "string",
+                                                    "const": "has_samples"
+                                                },
+                                                "sample_indices": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "integer"
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "local_date",
+                                                "day_start_at",
+                                                "day_end_at",
+                                                "window_start_at",
+                                                "window_end_at",
+                                                "availability",
+                                                "sample_indices"
+                                            ]
+                                        }
+                                    },
+                                    "missing_date_ranges": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "local_start_date": {
+                                                    "type": "string"
+                                                },
+                                                "local_end_exclusive_date": {
+                                                    "type": "string"
+                                                },
+                                                "start_at": {
+                                                    "type": "string"
+                                                },
+                                                "end_at": {
+                                                    "type": "string"
+                                                },
+                                                "availability": {
+                                                    "type": "string",
+                                                    "const": "no_samples"
+                                                }
+                                            },
+                                            "required": [
+                                                "local_start_date",
+                                                "local_end_exclusive_date",
+                                                "start_at",
+                                                "end_at",
+                                                "availability"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "required": [
+                                    "schema_version",
+                                    "location",
+                                    "requested_period",
+                                    "collected_at",
+                                    "availability",
+                                    "horizon",
+                                    "providers",
+                                    "hours",
+                                    "days",
+                                    "missing_date_ranges"
+                                ]
+                            },
+                            "reason": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "uncertain_until_at": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "status",
+                            "window",
+                            "reason",
+                            "uncertain_until_at"
+                        ]
+                    }
+                },
+                "required": [
+                    "schema_version",
+                    "road",
+                    "arrival",
+                    "stay_forecast",
+                    "after_arrival_forecast"
+                ],
+                "title": "TripPreviewResource"
             },
             "UpdateProfileRequest": {
                 "type": "object",

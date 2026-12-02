@@ -221,3 +221,29 @@ class WaterbodyTravelSnapshots extends Table {
   @override
   Set<Column<Object>> get primaryKey => {ownerId, contextKey};
 }
+
+/// Private trip intent, kept offline for guests and isolated by account.
+@DataClassName('TripDraftRow')
+class TripDrafts extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get id => text()();
+  TextColumn get payload => text()();
+  IntColumn get version => integer().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, id};
+}
+
+/// Objective observations for an exact trip request; never the home forecast.
+@DataClassName('TripFactSnapshotRow')
+class TripFactSnapshots extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get tripId => text()();
+  TextColumn get contextKey => text()();
+  TextColumn get payload => text()();
+  DateTimeColumn get fetchedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, tripId, contextKey};
+}

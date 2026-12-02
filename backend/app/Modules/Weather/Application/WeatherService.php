@@ -47,7 +47,7 @@ final readonly class WeatherService
         private WeatherSamples $samples,
     ) {}
 
-    public function forecast(Coordinates $at, ?DateTimeImmutable $now = null): Forecast
+    public function forecast(Coordinates $at, ?DateTimeImmutable $now = null, bool $includeHistory = true): Forecast
     {
         $now ??= CarbonImmutable::now()->toDateTimeImmutable();
         $adapters = array_values(array_filter($this->providers, static fn(WeatherProvider $p): bool => $p->enabled()));
@@ -72,7 +72,7 @@ final readonly class WeatherService
             }
             [$checked, $rejected] = WeatherQuality::checkForecast($fresh);
             $this->samples->store($at, $checked, $rejected, $now);
-            $series = $this->withHistory($at, $checked, $now);
+            $series = $includeHistory ? $this->withHistory($at, $checked, $now) : $checked->hours;
             $sources[] = new ProviderForecast($checked->provider, $checked->licence, $checked->attribution, $checked->updatedAt, $checked->expiresAt, $series);
             $tendencies[] = PressureTendency::at($series, $currentHour);
         }

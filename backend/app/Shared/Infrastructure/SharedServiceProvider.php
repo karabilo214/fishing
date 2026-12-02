@@ -44,6 +44,12 @@ final class SharedServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(Routing\GoogleRoutes::class, static function (\Illuminate\Contracts\Foundation\Application $app): Routing\GoogleRoutes {
+            $key = $app->make('config')->get('services.google_maps.server_key');
+
+            return new Routing\GoogleRoutes($app->make(\Illuminate\Http\Client\Factory::class), is_string($key) ? $key : null);
+        });
+
         $this->app->scoped(AuditTrail::class, DatabaseAuditTrail::class);
         $this->app->singleton(OperationService::class);
         $this->app->singleton(OperationState::class, DatabaseOperationState::class);

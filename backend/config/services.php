@@ -32,6 +32,11 @@ return [
         'server_key' => env('GOOGLE_MAPS_SERVER_KEY', env('GOOGLE_WEB_API_KEY')),
     ],
 
+    // Empty key and a disabled registry entry keep Geoapify inactive.
+    'geoapify' => [
+        'api_key' => env('GEOAPIFY_API_KEY'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

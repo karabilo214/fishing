@@ -18,4 +18,5 @@ enum ProviderKind: string
     case Bathymetry = 'bathymetry';
     case Elevation = 'elevation';
     case Routing = 'routing';
+    case Geocoding = 'geocoding';
 }

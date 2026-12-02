@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Modules\Waterbody\Application\WaterbodyImporter;
 use App\Modules\Waterbody\Application\WaterbodyRoutes;
 use App\Modules\Waterbody\Domain\WaterbodyId;
-use App\Modules\Waterbody\Infrastructure\Google\GoogleRoutes;
+use App\Shared\Infrastructure\Routing\GoogleRoutes;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;

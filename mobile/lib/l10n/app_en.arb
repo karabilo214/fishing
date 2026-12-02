@@ -748,5 +748,138 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tripTitle": "Trips",
+  "tripOrigin": "From",
+  "tripDestination": "Destination",
+  "tripChooseOnMap": "Choose on map",
+  "tripSearchUnavailable": "Place search is unavailable. Try again or choose on the map.",
+  "tripPlaceUnknown": "Place not selected",
+  "tripTimezoneUnknown": "Time zone is not determined.",
+  "tripDepartureDate": "Departure date",
+  "tripChooseDate": "Choose date",
+  "tripPlannedDuration": "Your total travel time",
+  "tripChooseDuration": "Set total travel time",
+  "tripClearDuration": "Clear your travel plan",
+  "tripRoadEta": "Road travel estimate",
+  "tripRoadUnavailable": "Road estimate is unavailable.",
+  "tripRoadNoRoute": "The provider found no road route.",
+  "tripArrivalDates": "Arrival dates",
+  "tripArrivalUnknown": "Arrival dates cannot yet be determined.",
+  "tripArrivalManual": "Based on your travel plan; no departure hour was chosen.",
+  "tripArrivalRoad": "Approximate dates based only on road ETA; stops and overnight stays are not included.",
+  "tripDateOnlyNotice": "A departure date is a whole local day, not a departure at midnight.",
+  "tripStayPeriod": "Stay dates at destination",
+  "tripChooseStay": "Choose stay dates",
+  "tripUnknown": "Not specified",
+  "tripCreate": "Plan a trip",
+  "tripEmpty": "No trips yet.",
+  "tripNotFound": "Trip is unavailable.",
+  "tripSaveError": "Could not save the trip.",
+  "tripDurationDays": "Days",
+  "tripDurationHours": "Hours",
+  "tripDurationMinutes": "Minutes",
+  "tripDurationSeconds": "Seconds",
+  "tripInvalidDuration": "Enter a nonnegative whole number.",
+  "tripMapInstructions": "Move the map to place the crosshair at your chosen point.",
+  "tripMapPointSelected": "Selected point",
+  "tripTimezone": "Time zone: {zone}",
+  "@tripTimezone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "tripDurationValue": "{days} d {hours} h {minutes} min {seconds} s",
+  "@tripDurationValue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "tripForecastTitle": "Forecast after arrival",
+  "tripStayForecastTitle": "Forecast for your selected stay dates",
+  "tripForecastUnavailable": "No forecast is available for this period.",
+  "tripForecastUncertainty": "Arrival is a date range. Some samples may be before your actual arrival.",
+  "tripLongRangeNotice": "Forecasts for more distant dates are less reliable. Check the source issue time and available horizon.",
+  "tripForecastMissingDates": "No samples: {start}–{end}",
+  "@tripForecastMissingDates": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastIssued": "Source issued: {date}",
+  "@tripForecastIssued": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastExpires": "Source expiry: {date}",
+  "@tripForecastExpires": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastHorizon": "Available sample horizon (UTC): {start}–{end}",
+  "@tripForecastHorizon": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastCadence": "Source sample intervals: {value}",
+  "@tripForecastCadence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "tripForecastSparse": "Only supplied samples are shown; a day with samples does not imply complete coverage.",
+  "tripForecastCollected": "Retrieved (UTC): {date}",
+  "@tripForecastCollected": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "tripRefreshFacts": "Update trip facts",
+  "tripRefreshError": "Could not update trip facts. Saved data is retained.",
+  "tripSearchPlaces": "Search by name",
+  "tripSearchSubmit": "Search",
+  "tripSearchNoResults": "No matching places.",
+  "tripSearchPrompt": "Enter a place name and press Search.",
+  "tripResolveUnavailable": "The point was saved, but its time zone could not be determined. You can retry.",
+  "tripRetryTimezone": "Determine time zone",
+  "tripResolvingPlace": "Determining the place and time zone…",
+  "tripNearbyAddressNotice": "This is a nearby address, not the exact selected point.",
+  "tripGeoapifyCredit": "Powered by Geoapify",
+  "tripOsmCredit": "© OpenStreetMap contributors",
+  "tripOpenLinkFailed": "Could not open the link.",
+  "tripForecastSources": "Sources and freshness"
 }

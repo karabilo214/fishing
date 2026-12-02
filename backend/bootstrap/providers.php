@@ -30,4 +30,5 @@ return [
     WeatherServiceProvider::class,
     HydrologyServiceProvider::class,
     WaterbodyServiceProvider::class,
+    App\Modules\TripPlanning\TripPlanningServiceProvider::class,
 ];

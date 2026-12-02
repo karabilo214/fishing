@@ -30,6 +30,7 @@ final class WeatherServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->bind(\App\Shared\Contracts\Weather\WeatherForecastWindows::class, \App\Modules\Weather\Application\WeatherForecastWindow::class);
         $this->app->tag([WeatherRecommendationFacts::class], DailyFactSource::TAG);
         $this->app->tag([WeatherInventory::class], DataInventory::TAG);
         $this->app->singleton(MetNorwayLocationforecast::class, static function (Application $app): MetNorwayLocationforecast {

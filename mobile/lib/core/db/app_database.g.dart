@@ -6202,6 +6202,738 @@ class WaterbodyTravelSnapshotsCompanion
   }
 }
 
+class $TripDraftsTable extends TripDrafts
+    with TableInfo<$TripDraftsTable, TripDraftRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TripDraftsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    id,
+    payload,
+    version,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'trip_drafts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TripDraftRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, id};
+  @override
+  TripDraftRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TripDraftRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $TripDraftsTable createAlias(String alias) {
+    return $TripDraftsTable(attachedDatabase, alias);
+  }
+}
+
+class TripDraftRow extends DataClass implements Insertable<TripDraftRow> {
+  final String ownerId;
+  final String id;
+  final String payload;
+  final int? version;
+  final DateTime updatedAt;
+  const TripDraftRow({
+    required this.ownerId,
+    required this.id,
+    required this.payload,
+    this.version,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['id'] = Variable<String>(id);
+    map['payload'] = Variable<String>(payload);
+    if (!nullToAbsent || version != null) {
+      map['version'] = Variable<int>(version);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  TripDraftsCompanion toCompanion(bool nullToAbsent) {
+    return TripDraftsCompanion(
+      ownerId: Value(ownerId),
+      id: Value(id),
+      payload: Value(payload),
+      version: version == null && nullToAbsent
+          ? const Value.absent()
+          : Value(version),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory TripDraftRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TripDraftRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      id: serializer.fromJson<String>(json['id']),
+      payload: serializer.fromJson<String>(json['payload']),
+      version: serializer.fromJson<int?>(json['version']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'id': serializer.toJson<String>(id),
+      'payload': serializer.toJson<String>(payload),
+      'version': serializer.toJson<int?>(version),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  TripDraftRow copyWith({
+    String? ownerId,
+    String? id,
+    String? payload,
+    Value<int?> version = const Value.absent(),
+    DateTime? updatedAt,
+  }) => TripDraftRow(
+    ownerId: ownerId ?? this.ownerId,
+    id: id ?? this.id,
+    payload: payload ?? this.payload,
+    version: version.present ? version.value : this.version,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  TripDraftRow copyWithCompanion(TripDraftsCompanion data) {
+    return TripDraftRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      id: data.id.present ? data.id.value : this.id,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      version: data.version.present ? data.version.value : this.version,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TripDraftRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('version: $version, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, id, payload, version, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TripDraftRow &&
+          other.ownerId == this.ownerId &&
+          other.id == this.id &&
+          other.payload == this.payload &&
+          other.version == this.version &&
+          other.updatedAt == this.updatedAt);
+}
+
+class TripDraftsCompanion extends UpdateCompanion<TripDraftRow> {
+  final Value<String> ownerId;
+  final Value<String> id;
+  final Value<String> payload;
+  final Value<int?> version;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const TripDraftsCompanion({
+    this.ownerId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.version = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TripDraftsCompanion.insert({
+    required String ownerId,
+    required String id,
+    required String payload,
+    this.version = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       id = Value(id),
+       payload = Value(payload),
+       updatedAt = Value(updatedAt);
+  static Insertable<TripDraftRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? id,
+    Expression<String>? payload,
+    Expression<int>? version,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (id != null) 'id': id,
+      if (payload != null) 'payload': payload,
+      if (version != null) 'version': version,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TripDraftsCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? id,
+    Value<String>? payload,
+    Value<int?>? version,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return TripDraftsCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      id: id ?? this.id,
+      payload: payload ?? this.payload,
+      version: version ?? this.version,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TripDraftsCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('version: $version, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TripFactSnapshotsTable extends TripFactSnapshots
+    with TableInfo<$TripFactSnapshotsTable, TripFactSnapshotRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TripFactSnapshotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tripIdMeta = const VerificationMeta('tripId');
+  @override
+  late final GeneratedColumn<String> tripId = GeneratedColumn<String>(
+    'trip_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _contextKeyMeta = const VerificationMeta(
+    'contextKey',
+  );
+  @override
+  late final GeneratedColumn<String> contextKey = GeneratedColumn<String>(
+    'context_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
+    'fetchedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fetchedAt = GeneratedColumn<DateTime>(
+    'fetched_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    tripId,
+    contextKey,
+    payload,
+    fetchedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'trip_fact_snapshots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TripFactSnapshotRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('trip_id')) {
+      context.handle(
+        _tripIdMeta,
+        tripId.isAcceptableOrUnknown(data['trip_id']!, _tripIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tripIdMeta);
+    }
+    if (data.containsKey('context_key')) {
+      context.handle(
+        _contextKeyMeta,
+        contextKey.isAcceptableOrUnknown(data['context_key']!, _contextKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_contextKeyMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('fetched_at')) {
+      context.handle(
+        _fetchedAtMeta,
+        fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fetchedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, tripId, contextKey};
+  @override
+  TripFactSnapshotRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TripFactSnapshotRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      tripId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}trip_id'],
+      )!,
+      contextKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}context_key'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      fetchedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fetched_at'],
+      )!,
+    );
+  }
+
+  @override
+  $TripFactSnapshotsTable createAlias(String alias) {
+    return $TripFactSnapshotsTable(attachedDatabase, alias);
+  }
+}
+
+class TripFactSnapshotRow extends DataClass
+    implements Insertable<TripFactSnapshotRow> {
+  final String ownerId;
+  final String tripId;
+  final String contextKey;
+  final String payload;
+  final DateTime fetchedAt;
+  const TripFactSnapshotRow({
+    required this.ownerId,
+    required this.tripId,
+    required this.contextKey,
+    required this.payload,
+    required this.fetchedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['trip_id'] = Variable<String>(tripId);
+    map['context_key'] = Variable<String>(contextKey);
+    map['payload'] = Variable<String>(payload);
+    map['fetched_at'] = Variable<DateTime>(fetchedAt);
+    return map;
+  }
+
+  TripFactSnapshotsCompanion toCompanion(bool nullToAbsent) {
+    return TripFactSnapshotsCompanion(
+      ownerId: Value(ownerId),
+      tripId: Value(tripId),
+      contextKey: Value(contextKey),
+      payload: Value(payload),
+      fetchedAt: Value(fetchedAt),
+    );
+  }
+
+  factory TripFactSnapshotRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TripFactSnapshotRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      tripId: serializer.fromJson<String>(json['tripId']),
+      contextKey: serializer.fromJson<String>(json['contextKey']),
+      payload: serializer.fromJson<String>(json['payload']),
+      fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'tripId': serializer.toJson<String>(tripId),
+      'contextKey': serializer.toJson<String>(contextKey),
+      'payload': serializer.toJson<String>(payload),
+      'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
+    };
+  }
+
+  TripFactSnapshotRow copyWith({
+    String? ownerId,
+    String? tripId,
+    String? contextKey,
+    String? payload,
+    DateTime? fetchedAt,
+  }) => TripFactSnapshotRow(
+    ownerId: ownerId ?? this.ownerId,
+    tripId: tripId ?? this.tripId,
+    contextKey: contextKey ?? this.contextKey,
+    payload: payload ?? this.payload,
+    fetchedAt: fetchedAt ?? this.fetchedAt,
+  );
+  TripFactSnapshotRow copyWithCompanion(TripFactSnapshotsCompanion data) {
+    return TripFactSnapshotRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      tripId: data.tripId.present ? data.tripId.value : this.tripId,
+      contextKey: data.contextKey.present
+          ? data.contextKey.value
+          : this.contextKey,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TripFactSnapshotRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('tripId: $tripId, ')
+          ..write('contextKey: $contextKey, ')
+          ..write('payload: $payload, ')
+          ..write('fetchedAt: $fetchedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(ownerId, tripId, contextKey, payload, fetchedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TripFactSnapshotRow &&
+          other.ownerId == this.ownerId &&
+          other.tripId == this.tripId &&
+          other.contextKey == this.contextKey &&
+          other.payload == this.payload &&
+          other.fetchedAt == this.fetchedAt);
+}
+
+class TripFactSnapshotsCompanion extends UpdateCompanion<TripFactSnapshotRow> {
+  final Value<String> ownerId;
+  final Value<String> tripId;
+  final Value<String> contextKey;
+  final Value<String> payload;
+  final Value<DateTime> fetchedAt;
+  final Value<int> rowid;
+  const TripFactSnapshotsCompanion({
+    this.ownerId = const Value.absent(),
+    this.tripId = const Value.absent(),
+    this.contextKey = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.fetchedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TripFactSnapshotsCompanion.insert({
+    required String ownerId,
+    required String tripId,
+    required String contextKey,
+    required String payload,
+    required DateTime fetchedAt,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       tripId = Value(tripId),
+       contextKey = Value(contextKey),
+       payload = Value(payload),
+       fetchedAt = Value(fetchedAt);
+  static Insertable<TripFactSnapshotRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? tripId,
+    Expression<String>? contextKey,
+    Expression<String>? payload,
+    Expression<DateTime>? fetchedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (tripId != null) 'trip_id': tripId,
+      if (contextKey != null) 'context_key': contextKey,
+      if (payload != null) 'payload': payload,
+      if (fetchedAt != null) 'fetched_at': fetchedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TripFactSnapshotsCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? tripId,
+    Value<String>? contextKey,
+    Value<String>? payload,
+    Value<DateTime>? fetchedAt,
+    Value<int>? rowid,
+  }) {
+    return TripFactSnapshotsCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      tripId: tripId ?? this.tripId,
+      contextKey: contextKey ?? this.contextKey,
+      payload: payload ?? this.payload,
+      fetchedAt: fetchedAt ?? this.fetchedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (tripId.present) {
+      map['trip_id'] = Variable<String>(tripId.value);
+    }
+    if (contextKey.present) {
+      map['context_key'] = Variable<String>(contextKey.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (fetchedAt.present) {
+      map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TripFactSnapshotsCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('tripId: $tripId, ')
+          ..write('contextKey: $contextKey, ')
+          ..write('payload: $payload, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6225,6 +6957,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $RecommendationRequestsTable(this);
   late final $WaterbodyTravelSnapshotsTable waterbodyTravelSnapshots =
       $WaterbodyTravelSnapshotsTable(this);
+  late final $TripDraftsTable tripDrafts = $TripDraftsTable(this);
+  late final $TripFactSnapshotsTable tripFactSnapshots =
+      $TripFactSnapshotsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6243,6 +6978,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     recommendationSnapshots,
     recommendationRequests,
     waterbodyTravelSnapshots,
+    tripDrafts,
+    tripFactSnapshots,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -9611,6 +10348,439 @@ typedef $$WaterbodyTravelSnapshotsTableProcessedTableManager =
       WaterbodyTravelSnapshotRow,
       PrefetchHooks Function()
     >;
+typedef $$TripDraftsTableCreateCompanionBuilder = TripDraftsCompanion Function({
+  required String ownerId,
+  required String id,
+  required String payload,
+  Value<int?> version,
+  required DateTime updatedAt,
+  Value<int> rowid,
+});
+typedef $$TripDraftsTableUpdateCompanionBuilder = TripDraftsCompanion Function({
+  Value<String> ownerId,
+  Value<String> id,
+  Value<String> payload,
+  Value<int?> version,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+
+class $$TripDraftsTableFilterComposer
+    extends Composer<_$AppDatabase, $TripDraftsTable> {
+  $$TripDraftsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TripDraftsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TripDraftsTable> {
+  $$TripDraftsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TripDraftsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TripDraftsTable> {
+  $$TripDraftsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$TripDraftsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TripDraftsTable,
+          TripDraftRow,
+          $$TripDraftsTableFilterComposer,
+          $$TripDraftsTableOrderingComposer,
+          $$TripDraftsTableAnnotationComposer,
+          $$TripDraftsTableCreateCompanionBuilder,
+          $$TripDraftsTableUpdateCompanionBuilder,
+          (
+            TripDraftRow,
+            BaseReferences<_$AppDatabase, $TripDraftsTable, TripDraftRow>,
+          ),
+          TripDraftRow,
+          PrefetchHooks Function()
+        > {
+  $$TripDraftsTableTableManager(_$AppDatabase db, $TripDraftsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TripDraftsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TripDraftsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TripDraftsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<int?> version = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TripDraftsCompanion(
+                ownerId: ownerId,
+                id: id,
+                payload: payload,
+                version: version,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String id,
+                required String payload,
+                Value<int?> version = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => TripDraftsCompanion.insert(
+                ownerId: ownerId,
+                id: id,
+                payload: payload,
+                version: version,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TripDraftsTable, TripDraftRow>(table),
+                  BaseReferences<_$AppDatabase, $TripDraftsTable, TripDraftRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TripDraftsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TripDraftsTable,
+      TripDraftRow,
+      $$TripDraftsTableFilterComposer,
+      $$TripDraftsTableOrderingComposer,
+      $$TripDraftsTableAnnotationComposer,
+      $$TripDraftsTableCreateCompanionBuilder,
+      $$TripDraftsTableUpdateCompanionBuilder,
+      (
+        TripDraftRow,
+        BaseReferences<_$AppDatabase, $TripDraftsTable, TripDraftRow>,
+      ),
+      TripDraftRow,
+      PrefetchHooks Function()
+    >;
+typedef $$TripFactSnapshotsTableCreateCompanionBuilder =
+    TripFactSnapshotsCompanion Function({
+      required String ownerId,
+      required String tripId,
+      required String contextKey,
+      required String payload,
+      required DateTime fetchedAt,
+      Value<int> rowid,
+    });
+typedef $$TripFactSnapshotsTableUpdateCompanionBuilder =
+    TripFactSnapshotsCompanion Function({
+      Value<String> ownerId,
+      Value<String> tripId,
+      Value<String> contextKey,
+      Value<String> payload,
+      Value<DateTime> fetchedAt,
+      Value<int> rowid,
+    });
+
+class $$TripFactSnapshotsTableFilterComposer
+    extends Composer<_$AppDatabase, $TripFactSnapshotsTable> {
+  $$TripFactSnapshotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tripId => $composableBuilder(
+    column: $table.tripId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get contextKey => $composableBuilder(
+    column: $table.contextKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TripFactSnapshotsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TripFactSnapshotsTable> {
+  $$TripFactSnapshotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tripId => $composableBuilder(
+    column: $table.tripId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get contextKey => $composableBuilder(
+    column: $table.contextKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TripFactSnapshotsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TripFactSnapshotsTable> {
+  $$TripFactSnapshotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get tripId =>
+      $composableBuilder(column: $table.tripId, builder: (column) => column);
+
+  GeneratedColumn<String> get contextKey => $composableBuilder(
+    column: $table.contextKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
+}
+
+class $$TripFactSnapshotsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TripFactSnapshotsTable,
+          TripFactSnapshotRow,
+          $$TripFactSnapshotsTableFilterComposer,
+          $$TripFactSnapshotsTableOrderingComposer,
+          $$TripFactSnapshotsTableAnnotationComposer,
+          $$TripFactSnapshotsTableCreateCompanionBuilder,
+          $$TripFactSnapshotsTableUpdateCompanionBuilder,
+          (
+            TripFactSnapshotRow,
+            BaseReferences<
+              _$AppDatabase,
+              $TripFactSnapshotsTable,
+              TripFactSnapshotRow
+            >,
+          ),
+          TripFactSnapshotRow,
+          PrefetchHooks Function()
+        > {
+  $$TripFactSnapshotsTableTableManager(
+    _$AppDatabase db,
+    $TripFactSnapshotsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TripFactSnapshotsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TripFactSnapshotsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TripFactSnapshotsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> tripId = const Value.absent(),
+                Value<String> contextKey = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<DateTime> fetchedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TripFactSnapshotsCompanion(
+                ownerId: ownerId,
+                tripId: tripId,
+                contextKey: contextKey,
+                payload: payload,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String tripId,
+                required String contextKey,
+                required String payload,
+                required DateTime fetchedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => TripFactSnapshotsCompanion.insert(
+                ownerId: ownerId,
+                tripId: tripId,
+                contextKey: contextKey,
+                payload: payload,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TripFactSnapshotsTable, TripFactSnapshotRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $TripFactSnapshotsTable,
+                    TripFactSnapshotRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TripFactSnapshotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TripFactSnapshotsTable,
+      TripFactSnapshotRow,
+      $$TripFactSnapshotsTableFilterComposer,
+      $$TripFactSnapshotsTableOrderingComposer,
+      $$TripFactSnapshotsTableAnnotationComposer,
+      $$TripFactSnapshotsTableCreateCompanionBuilder,
+      $$TripFactSnapshotsTableUpdateCompanionBuilder,
+      (
+        TripFactSnapshotRow,
+        BaseReferences<
+          _$AppDatabase,
+          $TripFactSnapshotsTable,
+          TripFactSnapshotRow
+        >,
+      ),
+      TripFactSnapshotRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9653,4 +10823,8 @@ class $AppDatabaseManager {
         _db,
         _db.waterbodyTravelSnapshots,
       );
+  $$TripDraftsTableTableManager get tripDrafts =>
+      $$TripDraftsTableTableManager(_db, _db.tripDrafts);
+  $$TripFactSnapshotsTableTableManager get tripFactSnapshots =>
+      $$TripFactSnapshotsTableTableManager(_db, _db.tripFactSnapshots);
 }
