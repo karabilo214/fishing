@@ -334,3 +334,11 @@ Geoapify Routing наследовал разрешённую активацию 
 переведён в proxy к staging; кеш того же маршрута не увеличил authority-ledger
 (проверка Redis только чтением). Поиск/IANA через proxy подтверждены. Новых
 секретов и ручных серверных изменений нет; платный тариф не включался.
+
+02.12.2026, ADR-0057: с явного разрешения заказчика штатный GitHub Actions
+Deploy staging run 46933615710 развернул `ecce716` (приватные фото).
+Backend/Mobile/Security/Public site проверки зелёные. Read-only bootstrap:
+GD, JPEG и WebP включены; миграция `create_private_media` применена; квоты
+104857600/5368709120 байт. Health — 200, список/upload/вариант фото без сессии —
+401. OpenAI/Anthropic выключены; BW не затрагивался. Ручной abort-pending не
+запускался, секреты не менялись.
