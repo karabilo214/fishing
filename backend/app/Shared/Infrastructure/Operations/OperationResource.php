@@ -28,6 +28,11 @@ final class OperationResource extends JsonResource
             ->header('Location', '/api/v1/operations/' . $operation->id);
     }
 
+    public function withResponse(Request $request, JsonResponse $response): void
+    {
+        $response->headers->set('Cache-Control', 'no-store, private');
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -35,11 +40,13 @@ final class OperationResource extends JsonResource
     {
         $operation = $this->resource;
 
+        $result = app(OperationResults::class)->read($operation);
         return [
             'id' => $operation->id,
             'type' => $operation->type,
             'status' => $operation->status->value,
-            'result' => $operation->result,
+            /** @var array<string,mixed>|null */
+            'result' => $result,
             'error' => $operation->error,
             'created_at' => $operation->created_at->format(DATE_ATOM),
             'finished_at' => $operation->finished_at?->format(DATE_ATOM),

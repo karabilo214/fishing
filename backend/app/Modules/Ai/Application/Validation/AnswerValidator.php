@@ -27,7 +27,7 @@ final readonly class AnswerValidator implements AiAnswerValidation
         if (($configuration->inputContractVersion === 'ai-ranking-input/v1') !== ($configuration->outputContractVersion === 'ai-ranking-output/v1')) {
             throw new AiResponseRejected(AiRejectionReason::Structure);
         }
-        if (! in_array($configuration->outputContractVersion, ['ai-output/v2', 'ai-ranking-output/v1'], true)) {
+        if (! in_array($configuration->outputContractVersion, ['ai-output/v2', 'ai-ranking-output/v1', 'ai-tackle-recognition-output/v1'], true)) {
             throw new AiResponseRejected(AiRejectionReason::Structure);
         }
         try {
@@ -48,6 +48,15 @@ final readonly class AnswerValidator implements AiAnswerValidation
         }
         $facts = new FactSnapshot($input->facts, $now);
         $this->references->check($context, $input, $output, $facts, $now, $zoneIds);
+        if ($configuration->outputContractVersion === 'ai-tackle-recognition-output/v1') {
+            if ($configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::TackleRecognition || $configuration->inputContractVersion !== 'ai-tackle-recognition-input/v1'
+                || $output->valid_until !== null || ($output->status === 'unavailable' && ($output->proposed_fields !== null || $output->recommendations !== []))
+                || ($output->status !== 'unavailable' && ! $output->proposed_fields instanceof stdClass)
+                || ($output->status === 'ok' && $output->missing_data !== []) || ($output->data_quality === 'complete' && $output->missing_data !== [])) {
+                throw new AiResponseRejected(AiRejectionReason::Facts);
+            }
+            return new CheckedAiAnswer(json_encode($output, JSON_THROW_ON_ERROR), AiRegulationDecision::Unknown, ['ai_interpretation_not_guaranteed', 'recognition_requires_confirmation', 'recognition_measurements_unverified'], $now->format(DATE_ATOM), hash('sha256', $inputJson));
+        }
         $decision = $this->rules->decision($context, $inputJson, $now);
         $this->claims->check($output, $facts, $now, $decision);
         $recommendations = ValidationValues::objects($output->recommendations);

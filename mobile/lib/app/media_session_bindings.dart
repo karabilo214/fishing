@@ -15,6 +15,7 @@ import 'package:fishtactix/core/sync/sync_providers.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/tackle/data/tackle_guest_data.dart';
+import 'package:fishtactix/features/tackle/data/tackle_recognition_repository.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -28,6 +29,7 @@ final List<Override> mediaSessionOverrides = [
     ),
   ),
   mediaCoordinatorEnabledProvider.overrideWithValue(true),
+  tackleRecognitionRecoveryEnabledProvider.overrideWithValue(true),
   guestDataHandlersProvider.overrideWith(
     (ref) => [
       ...buildGuestDataHandlers(ref.watch(appDatabaseProvider)),

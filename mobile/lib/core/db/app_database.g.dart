@@ -7807,6 +7807,318 @@ class TackleMediaIntentsCompanion
   }
 }
 
+class $TackleRecognitionsTable extends TackleRecognitions
+    with TableInfo<$TackleRecognitionsTable, TackleRecognitionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TackleRecognitionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [ownerId, id, payload, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'tackle_recognitions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TackleRecognitionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, id};
+  @override
+  TackleRecognitionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TackleRecognitionRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $TackleRecognitionsTable createAlias(String alias) {
+    return $TackleRecognitionsTable(attachedDatabase, alias);
+  }
+}
+
+class TackleRecognitionRow extends DataClass
+    implements Insertable<TackleRecognitionRow> {
+  final String ownerId;
+  final String id;
+  final String payload;
+  final DateTime updatedAt;
+  const TackleRecognitionRow({
+    required this.ownerId,
+    required this.id,
+    required this.payload,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['id'] = Variable<String>(id);
+    map['payload'] = Variable<String>(payload);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  TackleRecognitionsCompanion toCompanion(bool nullToAbsent) {
+    return TackleRecognitionsCompanion(
+      ownerId: Value(ownerId),
+      id: Value(id),
+      payload: Value(payload),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory TackleRecognitionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TackleRecognitionRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      id: serializer.fromJson<String>(json['id']),
+      payload: serializer.fromJson<String>(json['payload']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'id': serializer.toJson<String>(id),
+      'payload': serializer.toJson<String>(payload),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  TackleRecognitionRow copyWith({
+    String? ownerId,
+    String? id,
+    String? payload,
+    DateTime? updatedAt,
+  }) => TackleRecognitionRow(
+    ownerId: ownerId ?? this.ownerId,
+    id: id ?? this.id,
+    payload: payload ?? this.payload,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  TackleRecognitionRow copyWithCompanion(TackleRecognitionsCompanion data) {
+    return TackleRecognitionRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      id: data.id.present ? data.id.value : this.id,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TackleRecognitionRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, id, payload, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TackleRecognitionRow &&
+          other.ownerId == this.ownerId &&
+          other.id == this.id &&
+          other.payload == this.payload &&
+          other.updatedAt == this.updatedAt);
+}
+
+class TackleRecognitionsCompanion
+    extends UpdateCompanion<TackleRecognitionRow> {
+  final Value<String> ownerId;
+  final Value<String> id;
+  final Value<String> payload;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const TackleRecognitionsCompanion({
+    this.ownerId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TackleRecognitionsCompanion.insert({
+    required String ownerId,
+    required String id,
+    required String payload,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       id = Value(id),
+       payload = Value(payload),
+       updatedAt = Value(updatedAt);
+  static Insertable<TackleRecognitionRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? id,
+    Expression<String>? payload,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (id != null) 'id': id,
+      if (payload != null) 'payload': payload,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TackleRecognitionsCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? id,
+    Value<String>? payload,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return TackleRecognitionsCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      id: id ?? this.id,
+      payload: payload ?? this.payload,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TackleRecognitionsCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7836,6 +8148,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TackleItemsTable tackleItems = $TackleItemsTable(this);
   late final $TackleMediaIntentsTable tackleMediaIntents =
       $TackleMediaIntentsTable(this);
+  late final $TackleRecognitionsTable tackleRecognitions =
+      $TackleRecognitionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7858,6 +8172,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     tripFactSnapshots,
     tackleItems,
     tackleMediaIntents,
+    tackleRecognitions,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -12149,6 +12464,211 @@ typedef $$TackleMediaIntentsTableProcessedTableManager =
       TackleMediaIntentRow,
       PrefetchHooks Function()
     >;
+typedef $$TackleRecognitionsTableCreateCompanionBuilder =
+    TackleRecognitionsCompanion Function({
+      required String ownerId,
+      required String id,
+      required String payload,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$TackleRecognitionsTableUpdateCompanionBuilder =
+    TackleRecognitionsCompanion Function({
+      Value<String> ownerId,
+      Value<String> id,
+      Value<String> payload,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$TackleRecognitionsTableFilterComposer
+    extends Composer<_$AppDatabase, $TackleRecognitionsTable> {
+  $$TackleRecognitionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TackleRecognitionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TackleRecognitionsTable> {
+  $$TackleRecognitionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TackleRecognitionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TackleRecognitionsTable> {
+  $$TackleRecognitionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$TackleRecognitionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TackleRecognitionsTable,
+          TackleRecognitionRow,
+          $$TackleRecognitionsTableFilterComposer,
+          $$TackleRecognitionsTableOrderingComposer,
+          $$TackleRecognitionsTableAnnotationComposer,
+          $$TackleRecognitionsTableCreateCompanionBuilder,
+          $$TackleRecognitionsTableUpdateCompanionBuilder,
+          (
+            TackleRecognitionRow,
+            BaseReferences<
+              _$AppDatabase,
+              $TackleRecognitionsTable,
+              TackleRecognitionRow
+            >,
+          ),
+          TackleRecognitionRow,
+          PrefetchHooks Function()
+        > {
+  $$TackleRecognitionsTableTableManager(
+    _$AppDatabase db,
+    $TackleRecognitionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TackleRecognitionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TackleRecognitionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TackleRecognitionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TackleRecognitionsCompanion(
+                ownerId: ownerId,
+                id: id,
+                payload: payload,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String id,
+                required String payload,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => TackleRecognitionsCompanion.insert(
+                ownerId: ownerId,
+                id: id,
+                payload: payload,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TackleRecognitionsTable, TackleRecognitionRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $TackleRecognitionsTable,
+                    TackleRecognitionRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TackleRecognitionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TackleRecognitionsTable,
+      TackleRecognitionRow,
+      $$TackleRecognitionsTableFilterComposer,
+      $$TackleRecognitionsTableOrderingComposer,
+      $$TackleRecognitionsTableAnnotationComposer,
+      $$TackleRecognitionsTableCreateCompanionBuilder,
+      $$TackleRecognitionsTableUpdateCompanionBuilder,
+      (
+        TackleRecognitionRow,
+        BaseReferences<
+          _$AppDatabase,
+          $TackleRecognitionsTable,
+          TackleRecognitionRow
+        >,
+      ),
+      TackleRecognitionRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -12199,4 +12719,6 @@ class $AppDatabaseManager {
       $$TackleItemsTableTableManager(_db, _db.tackleItems);
   $$TackleMediaIntentsTableTableManager get tackleMediaIntents =>
       $$TackleMediaIntentsTableTableManager(_db, _db.tackleMediaIntents);
+  $$TackleRecognitionsTableTableManager get tackleRecognitions =>
+      $$TackleRecognitionsTableTableManager(_db, _db.tackleRecognitions);
 }

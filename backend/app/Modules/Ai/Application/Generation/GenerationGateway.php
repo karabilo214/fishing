@@ -32,6 +32,7 @@ use App\Shared\Contracts\Operations\OperationContext;
 use Carbon\CarbonImmutable;
 use Closure;
 use stdClass;
+use Throwable;
 
 /** At most one primary and one fallback call, both inside one logical user operation. */
 final readonly class GenerationGateway implements AiGeneration
@@ -51,6 +52,7 @@ final readonly class GenerationGateway implements AiGeneration
         private SpendingBudget $budget,
         private InputDisclosure $disclosure,
         ?Closure $clock = null,
+        private ?\App\Shared\Contracts\Media\PrivateAiPhotos $photos = null,
     ) {
         $this->clock = $clock ?? static fn(): float => (float) hrtime(true) / 1e9;
     }
@@ -64,6 +66,9 @@ final readonly class GenerationGateway implements AiGeneration
             fn(RequestSession $request): AiGenerationResult => $this->perform($task, $context, $inputJson, $zoneIds, $request),
             function (stdClass $cached) use ($task, $context, $inputJson, $zoneIds): AiGenerationResult {
                 $configuration = $this->registry->resolve($task, ValidationValues::text($cached->task_version));
+                if ($configuration->inputContractVersion === 'ai-tackle-recognition-input/v1') {
+                    $this->images($context, $inputJson);
+                }
                 $checked = $this->validation->validate($configuration, $context, $inputJson, ValidationValues::text($cached->answer), $zoneIds);
                 if (! is_bool($cached->used_fallback) || ! is_int($cached->calls)) {
                     throw new \App\Shared\Contracts\Ai\AiRequestIndeterminate();
@@ -94,12 +99,16 @@ final readonly class GenerationGateway implements AiGeneration
         }
         $rankingInput = $primary->inputContractVersion === 'ai-ranking-input/v1';
         $rankingOutput = $primary->outputContractVersion === 'ai-ranking-output/v1';
+        $vision = $primary->inputContractVersion === 'ai-tackle-recognition-input/v1';
+        if ($vision !== ($primary->outputContractVersion === 'ai-tackle-recognition-output/v1') || ($vision && $task !== AiTaskType::TackleRecognition)) {
+            throw new AiUnavailable();
+        }
         if ($rankingInput !== $rankingOutput || ($rankingInput && $task !== AiTaskType::WaterbodyAnalysis)
-            || (! $rankingInput && $primary->outputContractVersion !== 'ai-output/v2')) {
+            || (! $rankingInput && ! $vision && $primary->outputContractVersion !== 'ai-output/v2')) {
             throw new AiUnavailable();
         }
         $this->journal->plan($request, [
-            'disclosure_version' => $primary->inputContractVersion === 'ai-ranking-input/v1' ? InputDisclosure::RANKING_VERSION : InputDisclosure::VERSION,
+            'disclosure_version' => $vision ? InputDisclosure::VISION_VERSION : ($primary->inputContractVersion === 'ai-ranking-input/v1' ? InputDisclosure::RANKING_VERSION : InputDisclosure::VERSION),
             'attempt_timeout_seconds' => $policy->attemptTimeoutSeconds, 'total_timeout_seconds' => $policy->totalTimeoutSeconds,
             'candidates' => array_map(fn(AiTaskConfiguration $c): array => [
                 'adapter_revision' => $this->adapters->revision($c->provider),
@@ -119,12 +128,17 @@ final readonly class GenerationGateway implements AiGeneration
                 throw new AiUnavailable();
             }
             $adapter = $this->adapters->for($configuration->provider);
-            if ($adapter === null || ($input->photos !== [] && ! $configuration->acceptsImages)) {
+            if ($adapter === null || ($input->photos !== [] && (! $configuration->acceptsImages || ! $adapter instanceof \App\Shared\Contracts\Ai\AiVisionAdapter))) {
                 continue;
             }
+            $images = $vision ? $this->images($context, $inputJson) : [];
             $reservation = $this->budget->reserve($configuration);
             $remaining = $deadline - ($this->clock)();
             if ($remaining <= 0) {
+                if ($vision) {
+                    // No call receipt exists yet, and transport has not been entered.
+                    $this->budget->cancelBeforeDispatch($reservation, static function (): void {});
+                }
                 throw new AiUnavailable();
             }
             $call = new AiModelCall(
@@ -133,16 +147,42 @@ final readonly class GenerationGateway implements AiGeneration
                 $disclosure->outputSchema($this->contracts->schema($task, AiContractDirection::Output, $configuration->outputContractVersion)),
                 min((float) $policy->attemptTimeoutSeconds, $remaining),
                 hash('sha256', $context->operationId . ':' . $configuration->version . ':' . $configuration->modelKey . ':' . hash('sha256', $inputJson)),
+                $images,
             );
             $callId = $this->journal->startCall($request, $index + 1, $call);
             $calls++;
+            if ($vision) {
+                try {
+                    // No database or journal work belongs between this fresh receipt check and transport.
+                    $this->preflight($configuration, $context, $inputJson, $zoneIds);
+                    $this->images($context, $inputJson);
+                    $remaining = $deadline - ($this->clock)();
+                    if ($remaining <= 0) {
+                        throw new AiUnavailable();
+                    }
+                    $call = new AiModelCall(
+                        $configuration,
+                        $disclosure->json,
+                        $call->outputSchema,
+                        min((float) $policy->attemptTimeoutSeconds, $remaining),
+                        $call->idempotencyKey,
+                        $images,
+                    );
+                } catch (Throwable $error) {
+                    $this->budget->cancelBeforeDispatch($reservation, fn() => $this->journal->notSent($callId));
+                    if ($error instanceof \App\Shared\Exceptions\ApiException) {
+                        throw $error;
+                    }
+                    throw new AiUnavailable();
+                }
+            }
             $callStarted = ($this->clock)();
             try {
                 $reply = $adapter->generate($call);
             } catch (AiCallFailure $failure) {
                 $this->journal->receipt($callId, $failure->usage, $failure->providerRequestId, $this->duration($callStarted), true);
                 $this->budget->settle($reservation, $failure->usage?->cost);
-                if (! $failure->allowFallback) {
+                if (! $failure->allowFallback || ($vision && $failure->ambiguous)) {
                     throw new AiUnavailable();
                 }
                 continue;
@@ -179,6 +219,24 @@ final readonly class GenerationGateway implements AiGeneration
             return new AiGenerationResult($checked, $configuration->version, $configuration->modelKey, $index > 0, $calls);
         }
         throw new AiUnavailable();
+    }
+
+    /** @return list<\App\Shared\Contracts\Ai\AiModelImage> */
+    private function images(OperationContext $context, string $inputJson): array
+    {
+        $input = json_decode($inputJson, flags: JSON_THROW_ON_ERROR);
+        if (! $input instanceof stdClass || ! is_array($input->photos ?? null)) {
+            throw new AiUnavailable();
+        }
+        $photo = $input->photos[0] ?? null;
+        if (! $photo instanceof stdClass || ! is_string($photo->id ?? null) || ! is_string($photo->sha256 ?? null) || $this->photos === null) {
+            throw new AiUnavailable();
+        }
+        $projection = $this->photos->project($context->userId, $photo->id, $photo->sha256);
+        if (($context->payload['projection_sha256'] ?? null) !== $projection->sha256 || ($context->payload['projection_revision'] ?? null) !== $projection->revision) {
+            throw new AiUnavailable();
+        }
+        return [new \App\Shared\Contracts\Ai\AiModelImage('photo_1', $projection)];
     }
 
     private function duration(float $started): int

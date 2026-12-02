@@ -3,22 +3,12 @@
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
-import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_editor.dart';
+import 'package:fishtactix/features/tackle/presentation/tackle_labels.dart';
+import 'package:fishtactix/features/tackle/presentation/tackle_recognition_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-
-String tackleCategoryLabel(AppLocalizations l, TackleCategory category) =>
-    switch (category) {
-      TackleCategory.rods => l.tackleRods,
-      TackleCategory.reels => l.tackleReels,
-      TackleCategory.lines => l.tackleLines,
-      TackleCategory.lures => l.tackleLures,
-      TackleCategory.hooks => l.tackleHooks,
-      TackleCategory.rigs => l.tackleRigs,
-      TackleCategory.other => l.tackleOther,
-    };
 
 class TackleScreen extends ConsumerStatefulWidget {
   const new({super.key});
@@ -75,6 +65,16 @@ class _TackleScreenState extends ConsumerState<TackleScreen> {
                     return ListView(
                       padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
                       children: [
+                        OutlinedButton.icon(
+                          onPressed: () => Navigator.push<void>(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const TackleRecognitionScreen(),
+                            ),
+                          ),
+                          icon: const Icon(Icons.image_search),
+                          label: Text(l.tackleRecognize),
+                        ),
                         TextField(
                           decoration: InputDecoration(
                             labelText: l.tackleName,

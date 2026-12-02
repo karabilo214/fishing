@@ -96,6 +96,14 @@ Deleting an entry asks whether its photos should also be deleted. Photos used by
 
 If external AI recommendations are later enabled, a restricted inventory projection may include category, quantity, length and weight of currently available, non-archived entries with quantity greater than zero, together with request-local references. This projection excludes item names, free-text fields, notes, photographs, account identifiers and persistent inventory identifiers. The current release does not activate external AI calls.
 
+### 2.7. Optional tackle photo recognition
+
+Photo recognition is a separate explicit action for verified accounts, subject to the feature being enabled, an available AI package allowance and server spending limits. Saving or synchronising a photo does not request recognition. Before requesting a new analysis, the App explains that one AI package unit will be used and the selected processed photograph will be sent for AI processing. Reading an existing result does not start a new analysis.
+
+For this action, our server prepares a separate copy of the selected photograph with its longest edge at most 1024 pixels, removes image metadata and verifies private access and integrity. The app-managed original is not sent to the AI provider. The copy retains visible content, including any people, surroundings or readable labels; removing metadata does not anonymise what is visible in the image. This copy is transmitted in the request, without creating a public photo URL. The request also includes the task and language, but excludes account identifiers, private file paths and inventory notes.
+
+The provider returns tentative identification and field suggestions. The App stores the request and result privately and lets you review, edit and apply suggested fields before saving an inventory entry. Recognition does not automatically create or modify tackle records. Recognition may be inaccurate and cannot establish a product's authenticity or exact specifications from appearance alone. External AI providers remain disabled in the current configuration; this section describes the separately supported flow when enabled.
+
 ## 3. Guest Mode
 
 FishTactix provides functionality that can be used without creating an account.
@@ -134,7 +142,7 @@ Where external AI services are enabled, information necessary to generate recomm
 
 The AI processing system is designed to minimise disclosed information and exclude unnecessary personal identifiers, contact information and precise personal coordinates.
 
-The private photo-storage flow described in section 2.5 does not send photos to AI services. Any later AI processing of photographs, personal fishing history or other user-generated content requires a separate supported disclosure flow before that functionality is introduced.
+The private photo-storage flow described in section 2.5 does not send photos to AI services. Tackle photo recognition uses the separate explicit flow in section 2.7 when enabled. Other AI processing of photographs, personal fishing history or other user-generated content requires a separately supported disclosure flow before introduction.
 
 ## 6. Third-Party Services
 

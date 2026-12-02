@@ -8,6 +8,7 @@ use App\Shared\Contracts\Ai\AiBudgetUnavailable;
 use App\Shared\Contracts\Ai\AiReportedCost;
 use App\Shared\Contracts\Ai\AiTaskConfiguration;
 use Carbon\CarbonImmutable;
+use Closure;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Str;
 use LogicException;
@@ -83,6 +84,29 @@ final readonly class SpendingBudget
                     'control_version' => $this->db->raw('control_version + 1'), 'stopped' => true, 'reason' => $mismatch ? 'currency_mismatch' : 'estimate_exceeded', 'changed_at' => CarbonImmutable::now('UTC'),
                 ]);
             }
+        });
+    }
+
+    /**
+     * Only for a proven pre-transport cancellation; never refunds an uncertain provider attempt.
+     * @param Closure(): void $recordCancellation Atomic durable proof in the same database transaction.
+     */
+    public function cancelBeforeDispatch(string $id, Closure $recordCancellation): void
+    {
+        $this->requireAutocommit();
+        $this->db->transaction(function () use ($id, $recordCancellation): void {
+            $this->db->table('ai_budget_control')->where('id', 1)->lockForUpdate()->first();
+            $row = $this->db->table('ai_budget_reservations')->where('id', $id)->lockForUpdate()->first();
+            if ($row === null) {
+                throw new LogicException('Missing AI budget reservation.');
+            }
+            if ($row->state !== 'held') {
+                return;
+            }
+            $recordCancellation();
+            $this->db->table('ai_budget_reservations')->where('id', $id)->update([
+                'state' => 'settled', 'charged' => '0', 'settled_at' => CarbonImmutable::now('UTC'),
+            ]);
         });
     }
 

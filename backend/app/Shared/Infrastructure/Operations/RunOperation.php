@@ -155,7 +155,11 @@ final class RunOperation implements ShouldQueue
                 }
             }
             $locked->status = $status;
-            $locked->result = $result;
+            $storedResult = $result;
+            if ($result !== null && app(OperationService::class)->handler($locked->type) instanceof \App\Shared\Contracts\Operations\ConfidentialOperation) {
+                $storedResult = ['_private_result_v1' => app(\Illuminate\Contracts\Encryption\Encrypter::class)->encrypt(json_encode($result, JSON_THROW_ON_ERROR), false)];
+            }
+            $locked->result = $storedResult;
             $locked->error = $error;
             $locked->finished_at = CarbonImmutable::now();
             $locked->save();

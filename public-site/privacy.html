@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="How we handle information across FishTactix and its related services.">
     <meta name="theme-color" content="#0B1F2A">
-    <meta name="policy-source-sha256" content="40e59245703232fed4fb97a9bd739d20184a6f7d4a91e5ba5e9aa08805a03cde">
+    <meta name="policy-source-sha256" content="4b93f13728626c8bbe659f7f4419c99d0d0996ab9b9d65aa84bc43471aad9fb1">
     <title>Privacy Policy — FishTactix</title>
     <link rel="canonical" href="https://fishtactix.com/privacy">
     <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -97,6 +97,10 @@
 <p>When you use the tackle library, the App stores the categories, names, optional descriptions and measurements, quantities, availability, archive state, notes and selected photo references that you enter. Guest entries remain local. For signed-in accounts, saving an entry queues its fields and selected processed photo copies for private synchronisation; the App explains this before saving. App-managed original photos remain on the device according to your photo setting.</p>
 <p>Deleting an entry asks whether its photos should also be deleted. Photos used by another tackle entry are preserved. Deletions waiting for a connection remain pending; confirmed logical deletion and physical file cleanup are separate, as described in section 2.5.</p>
 <p>If external AI recommendations are later enabled, a restricted inventory projection may include category, quantity, length and weight of currently available, non-archived entries with quantity greater than zero, together with request-local references. This projection excludes item names, free-text fields, notes, photographs, account identifiers and persistent inventory identifiers. The current release does not activate external AI calls.</p>
+<h3>2.7. Optional tackle photo recognition</h3>
+<p>Photo recognition is a separate explicit action for verified accounts, subject to the feature being enabled, an available AI package allowance and server spending limits. Saving or synchronising a photo does not request recognition. Before requesting a new analysis, the App explains that one AI package unit will be used and the selected processed photograph will be sent for AI processing. Reading an existing result does not start a new analysis.</p>
+<p>For this action, our server prepares a separate copy of the selected photograph with its longest edge at most 1024 pixels, removes image metadata and verifies private access and integrity. The app-managed original is not sent to the AI provider. The copy retains visible content, including any people, surroundings or readable labels; removing metadata does not anonymise what is visible in the image. This copy is transmitted in the request, without creating a public photo URL. The request also includes the task and language, but excludes account identifiers, private file paths and inventory notes.</p>
+<p>The provider returns tentative identification and field suggestions. The App stores the request and result privately and lets you review, edit and apply suggested fields before saving an inventory entry. Recognition does not automatically create or modify tackle records. Recognition may be inaccurate and cannot establish a product's authenticity or exact specifications from appearance alone. External AI providers remain disabled in the current configuration; this section describes the separately supported flow when enabled.</p>
 <h2 id="3-guest-mode">3. Guest Mode</h2>
 <p>FishTactix provides functionality that can be used without creating an account.</p>
 <p>Certain information may be stored locally on your device in guest mode.</p>
@@ -122,7 +126,7 @@
 <p>Fishing forecasts are approximate and do not guarantee fishing success.</p>
 <p>Where external AI services are enabled, information necessary to generate recommendations may be processed by approved AI service providers.</p>
 <p>The AI processing system is designed to minimise disclosed information and exclude unnecessary personal identifiers, contact information and precise personal coordinates.</p>
-<p>The private photo-storage flow described in section 2.5 does not send photos to AI services. Any later AI processing of photographs, personal fishing history or other user-generated content requires a separate supported disclosure flow before that functionality is introduced.</p>
+<p>The private photo-storage flow described in section 2.5 does not send photos to AI services. Tackle photo recognition uses the separate explicit flow in section 2.7 when enabled. Other AI processing of photographs, personal fishing history or other user-generated content requires a separately supported disclosure flow before introduction.</p>
 <h2 id="6-third-party-services">6. Third-Party Services</h2>
 <p>FishTactix uses external service providers to support application functionality.</p>
 <p>These may include:</p>

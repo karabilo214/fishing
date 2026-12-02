@@ -14,6 +14,8 @@ final class MediaServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->bind(PrivateMedia::class, MediaStore::class);
+        $this->app->tag([Application\AiPhotoObjectVerifier::class], \App\Shared\Contracts\Ai\AiObjectVerifier::TAG);
+        $this->app->bind(\App\Shared\Contracts\Media\PrivateAiPhotos::class, Application\PrivateAiPhotoService::class);
         $this->app->bind(\App\Shared\Contracts\Media\MediaAttachments::class, MediaStore::class);
         $this->app->tag([Application\Sync\MediaSyncEntity::class], \App\Shared\Contracts\Sync\SyncEntity::TAG);
     }

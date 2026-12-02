@@ -10,6 +10,7 @@ final class TackleServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([Application\Recognition\RecognitionHandler::class], \App\Shared\Contracts\Operations\OperationHandler::TAG);
         $this->app->bind(\App\Shared\Contracts\Tackle\OwnedTackle::class, Application\TackleStore::class);
         $this->app->tag([Application\Sync\TackleSyncEntity::class], \App\Shared\Contracts\Sync\SyncEntity::TAG);
         $this->app->tag([Application\Facts\TackleFacts::class], \App\Shared\Contracts\Recommendation\DailyFactSource::TAG);

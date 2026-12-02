@@ -5,14 +5,13 @@ declare(strict_types=1);
 namespace App\Modules\Ai\Infrastructure\Http;
 
 use App\Shared\Contracts\Ai\AiCallFailure;
-use App\Shared\Contracts\Ai\AiModelAdapter;
 use App\Shared\Contracts\Ai\AiModelCall;
 use App\Shared\Contracts\Ai\AiModelReply;
 use App\Shared\Contracts\Ai\AiModelReplyStatus;
 use SensitiveParameter;
 use stdClass;
 
-final readonly class AnthropicMessagesAdapter implements AiModelAdapter
+final readonly class AnthropicMessagesAdapter implements \App\Shared\Contracts\Ai\AiVisionAdapter
 {
     public const string API_VERSION = '2026-10-21';
     public function __construct(private ProviderSettings $settings, private AiHttpTransport $http) {}
@@ -22,7 +21,7 @@ final readonly class AnthropicMessagesAdapter implements AiModelAdapter
     }
     public function revision(): string
     {
-        return 'anthropic-messages/2026-10-21/v1';
+        return 'anthropic-messages/2026-10-21/v2';
     }
     public function available(): bool
     {
@@ -35,11 +34,16 @@ final readonly class AnthropicMessagesAdapter implements AiModelAdapter
             throw new AiCallFailure(allowFallback: false);
         }
         $instruction = TransportPrompt::instruction($call, $this->provider());
+        $imageContent = [['type' => 'text', 'text' => $call->inputJson]];
+        foreach ($call->images as $image) {
+            $imageContent[] = ['type' => 'image', 'source' => ['type' => 'base64', 'media_type' => $image->projection->mime, 'data' => base64_encode($image->projection->bytes)]];
+        }
+        $content = $call->images === [] ? $call->inputJson : $imageContent;
         $envelope = $this->http->post('https://api.anthropic.com/v1/messages', ['x-api-key' => $key, 'anthropic-version' => self::API_VERSION], [
             'model' => $call->configuration->remoteModel, 'system' => $instruction,
-            'messages' => [['role' => 'user', 'content' => $call->inputJson]],
+            'messages' => [['role' => 'user', 'content' => $content]],
             'max_tokens' => $call->configuration->maxOutputTokens, 'stream' => false, 'tools' => [],
-        ], $call->timeoutSeconds, 'request-id');
+        ], $call->timeoutSeconds, 'request-id', $call->images !== []);
         $body = $envelope->body;
         $usage = ProviderUsage::anthropic($body->usage ?? null);
         $reason = $body->stop_reason ?? null;
@@ -48,22 +52,22 @@ final readonly class AnthropicMessagesAdapter implements AiModelAdapter
             return new AiModelReply('', AiModelReplyStatus::Refused, $usage, $envelope->requestId);
         }
         if ($envelope->status < 200 || $envelope->status >= 300 || $body === null) {
-            throw new AiCallFailure($usage, $envelope->requestId, $envelope->transient() || ($envelope->status >= 200 && $envelope->status < 300));
+            throw new AiCallFailure($usage, $envelope->requestId, $envelope->transient() || ($envelope->status >= 200 && $envelope->status < 300), ambiguous: $call->images !== [] && ($envelope->status >= 500 || ($envelope->status >= 200 && $envelope->status < 300)));
         }
         if (($body->type ?? null) !== 'message' || ($body->role ?? null) !== 'assistant' || ! is_array($body->content ?? null)
             || ! array_is_list($body->content)) {
-            throw new AiCallFailure($usage, $envelope->requestId);
+            throw new AiCallFailure($usage, $envelope->requestId, ambiguous: $call->images !== []);
         }
         $texts = [];
         foreach ($body->content as $part) {
             if (! $part instanceof stdClass) {
-                throw new AiCallFailure($usage, $envelope->requestId);
+                throw new AiCallFailure($usage, $envelope->requestId, ambiguous: $call->images !== []);
             }
             if (in_array($part->type ?? null, ['thinking', 'redacted_thinking'], true)) {
                 continue;
             }
             if (($part->type ?? null) !== 'text' || ! is_string($part->text ?? null)) {
-                throw new AiCallFailure($usage, $envelope->requestId);
+                throw new AiCallFailure($usage, $envelope->requestId, ambiguous: $call->images !== []);
             }
             $texts[] = $part->text;
         }
@@ -71,7 +75,7 @@ final readonly class AnthropicMessagesAdapter implements AiModelAdapter
             return new AiModelReply(implode('', $texts), AiModelReplyStatus::Truncated, $usage, $envelope->requestId);
         }
         if ($reason !== 'end_turn' || $texts === []) {
-            throw new AiCallFailure($usage, $envelope->requestId);
+            throw new AiCallFailure($usage, $envelope->requestId, ambiguous: $call->images !== []);
         }
         return new AiModelReply(implode('', $texts), AiModelReplyStatus::Complete, $usage, $envelope->requestId);
     }

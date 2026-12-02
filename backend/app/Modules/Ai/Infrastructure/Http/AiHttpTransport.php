@@ -23,16 +23,17 @@ final readonly class AiHttpTransport
      * @param array<string, string> $headers
      * @param array<string, mixed> $payload
      */
-    public function post(string $url, #[SensitiveParameter] array $headers, #[SensitiveParameter] array $payload, float $timeout, string $requestIdHeader): ProviderEnvelope
+    public function post(string $url, #[SensitiveParameter] array $headers, #[SensitiveParameter] array $payload, float $timeout, string $requestIdHeader, bool $privateImageBody = false): ProviderEnvelope
     {
         if (! in_array($url, ['https://api.openai.com/v1/responses', 'https://api.anthropic.com/v1/messages'], true)
             || ! is_finite($timeout) || $timeout < 0.001 || $timeout > 45) {
             throw new AiCallFailure(allowFallback: false);
         }
-        $sink = fopen('php://temp/maxmemory:1048576', 'w+b');
+        $sink = fopen('php://memory', 'w+b');
         if ($sink === false) {
             throw new AiCallFailure(allowFallback: false);
         }
+        $requestBody = null;
         try {
             // Snapshot a builder without global middleware/options; restore the shared factory before I/O.
             $request = $this->http->withoutGlobalConfiguration(fn(): PendingRequest => $this->http->acceptJson()->asJson()
@@ -56,7 +57,22 @@ final readonly class AiHttpTransport
                         }
                     },
                 ]));
-            $response = $request->post($url, $payload);
+            if ($privateImageBody) {
+                $requestBody = fopen('php://memory', 'w+b');
+                if ($requestBody === false) {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+                $json = json_encode($payload, JSON_THROW_ON_ERROR);
+                // One bounded 8 MiB projection plus existing 2 MiB text/schema bounds and JSON encoding.
+                if (strlen($json) > 16 * 1024 * 1024 || fwrite($requestBody, $json) !== strlen($json)) {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+                unset($json);
+                rewind($requestBody);
+                $response = $request->withBody(new \GuzzleHttp\Psr7\Stream($requestBody), 'application/json')->send('POST', $url);
+            } else {
+                $response = $request->post($url, $payload);
+            }
             $id = $response->header($requestIdHeader);
             $id = preg_match('/^[a-zA-Z0-9._:-]{1,256}$/D', $id) ? $id : null;
             $stream = $response->toPsrResponse()->getBody();
@@ -76,8 +92,11 @@ final readonly class AiHttpTransport
             }
             return new ProviderEnvelope($response->status(), $decoded instanceof stdClass ? $decoded : null, $id);
         } catch (ConnectionException|GuzzleException|ResponseLimitExceeded) {
-            throw new AiCallFailure();
+            throw new AiCallFailure(ambiguous: true);
         } finally {
+            if (is_resource($requestBody)) {
+                fclose($requestBody);
+            }
             fclose($sink);
         }
     }

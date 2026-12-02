@@ -26,9 +26,9 @@ final readonly class UsageSummary
         return [
             'requests' => self::rows($this->db->select('SELECT task_type, state, COUNT(*)::text AS requests
                 FROM ai_requests WHERE created_at >= ? AND created_at < ? GROUP BY task_type, state ORDER BY task_type, state', $bounds)),
-            'calls' => self::rows($this->db->select('SELECT provider, state, COUNT(*)::text AS calls,
-                COUNT(*) FILTER (WHERE cost_amount IS NULL)::text AS unknown_cost_calls,
-                COUNT(*) FILTER (WHERE NOT usage_reported)::text AS unknown_usage_calls
+            'calls' => self::rows($this->db->select('SELECT provider, state, COUNT(*) FILTER (WHERE state <> \'not_sent\')::text AS calls,
+                COUNT(*) FILTER (WHERE cost_amount IS NULL AND state <> \'not_sent\')::text AS unknown_cost_calls,
+                COUNT(*) FILTER (WHERE NOT usage_reported AND state <> \'not_sent\')::text AS unknown_usage_calls
                 FROM ai_provider_calls WHERE started_at >= ? AND started_at < ? GROUP BY provider, state ORDER BY provider, state', $bounds)),
             'costs' => self::rows($this->db->select('SELECT provider, cost_currency AS currency, SUM(cost_amount)::text AS reported_amount, COUNT(*)::text AS reported_calls
                 FROM ai_provider_calls WHERE started_at >= ? AND started_at < ? AND cost_amount IS NOT NULL
@@ -48,9 +48,9 @@ final readonly class UsageSummary
         $utc = new DateTimeZone('UTC');
         $bounds = [$from->setTimezone($utc)->format('Y-m-d H:i:s.uP'), $until->setTimezone($utc)->format('Y-m-d H:i:s.uP')];
         return [
-            'calls_by_task_provider' => self::rows($this->db->select('SELECT r.task_type, c.provider, c.state, COUNT(*)::text AS calls,
-                COUNT(*) FILTER (WHERE c.cost_amount IS NULL)::text AS unknown_cost_calls,
-                COUNT(*) FILTER (WHERE NOT c.usage_reported)::text AS unknown_usage_calls
+            'calls_by_task_provider' => self::rows($this->db->select('SELECT r.task_type, c.provider, c.state, COUNT(*) FILTER (WHERE c.state <> \'not_sent\')::text AS calls,
+                COUNT(*) FILTER (WHERE c.cost_amount IS NULL AND c.state <> \'not_sent\')::text AS unknown_cost_calls,
+                COUNT(*) FILTER (WHERE NOT c.usage_reported AND c.state <> \'not_sent\')::text AS unknown_usage_calls
                 FROM ai_provider_calls c JOIN ai_requests r ON r.id = c.request_id
                 WHERE c.started_at >= ? AND c.started_at < ? GROUP BY r.task_type,c.provider,c.state ORDER BY r.task_type,c.provider,c.state', $bounds)),
             'costs_by_task_provider' => self::rows($this->db->select('SELECT r.task_type,c.provider,c.cost_currency AS currency,

@@ -30,8 +30,40 @@ final class TransportPrompt
         } catch (JsonException) {
             throw new AiCallFailure(allowFallback: false);
         }
-        if (! $input instanceof stdClass || ($input->schema_version ?? null) !== InputDisclosure::VERSION
+        if (! $input instanceof stdClass || ! in_array(($input->schema_version ?? null), [InputDisclosure::VERSION, InputDisclosure::RANKING_VERSION, InputDisclosure::VISION_VERSION], true)
             || ($input->task_type ?? null) !== $call->configuration->task->value || ! $schema instanceof stdClass) {
+            throw new AiCallFailure(allowFallback: false);
+        }
+        if ($input->schema_version === InputDisclosure::VISION_VERSION) {
+            if ($call->configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::TackleRecognition || $call->configuration->inputContractVersion !== 'ai-tackle-recognition-input/v1' || $call->configuration->outputContractVersion !== 'ai-tackle-recognition-output/v1'
+                || ! is_array($input->photos ?? null) || count($input->photos) !== 1 || count($call->images) !== 1) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            $descriptor = $input->photos[0];
+            if (! $descriptor instanceof stdClass || ($descriptor->id ?? null) !== 'photo_1' || ($descriptor->media_type ?? null) !== $call->images[0]->projection->mime) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            $keys = array_keys(get_object_vars($descriptor));
+            sort($keys);
+            if ($keys !== ['id', 'media_type']) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+        }
+        if ($call->images !== []) {
+            if ($input->schema_version !== InputDisclosure::VISION_VERSION || ! $call->configuration->acceptsImages) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            foreach ($call->images as $image) {
+                if ($image->id !== 'photo_1') {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+                $photo = $image->projection;
+                $info = @getimagesizefromstring($photo->bytes);
+                if ($photo->bytes === '' || strlen($photo->bytes) > 8388608 || ! hash_equals($photo->sha256, hash('sha256', $photo->bytes)) || ! in_array($photo->mime, ['image/jpeg', 'image/webp'], true) || $info === false || $info['mime'] !== $photo->mime || $info[0] !== $photo->width || $info[1] !== $photo->height || min($photo->width, $photo->height) < 1 || max($photo->width, $photo->height) > 1024) {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+            }
+        } elseif ($input->schema_version === InputDisclosure::VISION_VERSION) {
             throw new AiCallFailure(allowFallback: false);
         }
         return $call->configuration->instruction . "\n\nReturn exactly one JSON object conforming to the following JSON Schema. Do not use Markdown fences.\n" . $call->outputSchema;

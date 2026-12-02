@@ -274,3 +274,14 @@ class TackleMediaIntents extends Table {
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
+
+/// Private explicit photo-recognition requests and validated replies.
+@DataClassName('TackleRecognitionRow')
+class TackleRecognitions extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get id => text()();
+  TextColumn get payload => text()();
+  DateTimeColumn get updatedAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, id};
+}

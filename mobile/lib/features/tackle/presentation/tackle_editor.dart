@@ -1,19 +1,29 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/tackle/data/tackle_recognition_repository.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
+import 'package:fishtactix/features/tackle/domain/tackle_recognition.dart';
+import 'package:fishtactix/features/tackle/presentation/tackle_labels.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_photo_picker.dart';
-import 'package:fishtactix/features/tackle/presentation/tackle_screen.dart';
+import 'package:fishtactix/features/tackle/presentation/tackle_recognition_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 class TackleEditor extends ConsumerStatefulWidget {
-  const new({required this.ownerId, this.itemId, super.key});
+  const new({
+    required this.ownerId,
+    this.itemId,
+    this.recognitionSelection,
+    super.key,
+  });
+  final TackleRecognitionSelection? recognitionSelection;
   final String ownerId;
   final String? itemId;
   @override
@@ -23,6 +33,14 @@ class TackleEditor extends ConsumerStatefulWidget {
 class _TackleEditorState extends ConsumerState<TackleEditor> {
   final controllers = <String, TextEditingController>{};
   final changed = <String>{};
+  final _revisions = <String, int>{};
+  final _proposalExpected = <String, Object?>{};
+  void edited(String key) {
+    changed.add(key);
+    _revisions[key] = (_revisions[key] ?? 0) + 1;
+    _proposalExpected.remove(key);
+  }
+
   TackleCategory? category;
   bool available = true;
   bool busy = false;
@@ -78,6 +96,10 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
       );
     }
     setState(() => loaded = true);
+    if (widget.recognitionSelection
+        case final TackleRecognitionSelection selection) {
+      await applyProposal(selection, const {});
+    }
   }
 
   @override
@@ -142,6 +164,7 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
       'updated_at': DateTime.now().toUtc().toIso8601String(),
     });
     final repo = ref.read(tackleRepositoryProvider);
+    final conflicts = <String>{};
     final bool saved;
     if (widget.itemId == null) {
       saved = await repo.create(
@@ -156,23 +179,147 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
         ),
       );
     } else {
-      saved = await repo.update(
-        widget.ownerId,
-        widget.itemId!,
-        (latest) => !current
-            ? null
-            : latest.change({
-                for (final key in changed) key: values[key],
-                'updated_at': values['updated_at'],
-              }),
-      );
+      saved = await repo.update(widget.ownerId, widget.itemId!, (latest) {
+        if (!current) return null;
+        for (final entry in _proposalExpected.entries) {
+          if (jsonEncode(latest.data[entry.key]) != jsonEncode(entry.value)) {
+            conflicts.add(entry.key);
+          }
+        }
+        if (conflicts.isNotEmpty) return null;
+        return latest.change({
+          for (final key in changed) key: values[key],
+          'updated_at': values['updated_at'],
+        });
+      });
     }
     if (!mounted || !current) return;
     if (saved) {
       Navigator.pop(context);
     } else {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.tackleDeleted)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            conflicts.isEmpty ? l.tackleDeleted : l.recognitionConflict,
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> applyProposal(
+    TackleRecognitionSelection selection,
+    Map<String, int> revisions,
+  ) async {
+    if (!current) return;
+    final repo = ref.read(tackleRecognitionRepositoryProvider);
+    final saved = await repo.read(widget.ownerId, selection.requestId);
+    if (saved == null ||
+        saved.phase != 'succeeded' ||
+        !await repo.sourceCurrent(saved) ||
+        !current) {
+      if (mounted && current) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).recognitionSourceUnavailable,
+            ),
+          ),
+        );
+      }
+      return;
+    }
+    final proposed = saved.answer?.proposed;
+    if (proposed == null) return;
+    final latest = widget.itemId == null
+        ? null
+        : await ref
+              .read(tackleRepositoryProvider)
+              .watch(widget.ownerId, widget.itemId!)
+              .first;
+    if (!mounted || !current) return;
+    if (widget.itemId != null && latest == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).tackleDeleted)),
+      );
+      return;
+    }
+    final shouldAttach =
+        selection.attachPhoto && !photos.contains(saved.mediaId);
+    if (shouldAttach) {
+      final source = await ref
+          .read(mediaRepositoryProvider)
+          .read(widget.ownerId, saved.mediaId);
+      if (!mounted || !current) return;
+      if (source == null || source.remoteDeleted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).recognitionSourceUnavailable,
+            ),
+          ),
+        );
+        return;
+      }
+    }
+    if (!await repo.sourceCurrent(saved) || !mounted || !current) {
+      if (mounted && current) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).recognitionSourceUnavailable,
+            ),
+          ),
+        );
+      }
+      return;
+    }
+    final conflicts = <String>{};
+    for (final field in selection.fields.where(
+      TackleRecognitionAnswer.fields.contains,
+    )) {
+      final value = proposed[field];
+      if (value == null) continue;
+      if ((_revisions[field] ?? 0) != (revisions[field] ?? 0) ||
+          latest != null &&
+              jsonEncode(latest.data[field]) !=
+                  jsonEncode(initial?.data[field])) {
+        conflicts.add(field);
+        continue;
+      }
+      if (field == 'category') {
+        category = TackleCategory.values.byName(value as String);
+      } else {
+        final display = field == 'length_m'
+            ? (value as num) / (lengthUnit == 'ft' ? 0.3048 : 1)
+            : field == 'weight_kg'
+            ? (value as num) / (weightUnit == 'lb' ? 0.45359237 : 1)
+            : value;
+        controllers[field]!.text = display.toString();
+      }
+      changed.add(field);
+      _revisions[field] = (_revisions[field] ?? 0) + 1;
+      if (latest != null) _proposalExpected[field] = latest.data[field];
+    }
+    if (shouldAttach) {
+      if ((_revisions['photo_ids'] ?? 0) != (revisions['photo_ids'] ?? 0) ||
+          latest != null &&
+              jsonEncode(latest.photoIds) != jsonEncode(initial?.photoIds)) {
+        conflicts.add('photo_ids');
+      } else {
+        photos = [...photos, saved.mediaId];
+        changed.add('photo_ids');
+        if (latest != null) _proposalExpected['photo_ids'] = latest.photoIds;
+      }
+    }
+    if (!mounted || !current) return;
+    setState(() {});
+    if (conflicts.isNotEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).recognitionConflict),
+        ),
+      );
     }
   }
 
@@ -267,7 +414,7 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
                 ? null
                 : (value) => setState(() {
                     category = value;
-                    changed.add('category');
+                    edited('category');
                   }),
           ),
           for (final entry in labels.entries)
@@ -283,7 +430,7 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
                     ['length_m', 'weight_kg', 'quantity'].contains(entry.key)
                     ? const TextInputType.numberWithOptions(decimal: true)
                     : TextInputType.text,
-                onChanged: (_) => changed.add(entry.key),
+                onChanged: (_) => edited(entry.key),
               ),
             ),
           SwitchListTile(
@@ -293,8 +440,30 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
                 ? null
                 : (value) => setState(() {
                     available = value;
-                    changed.add('available');
+                    edited('available');
                   }),
+          ),
+          OutlinedButton.icon(
+            onPressed: busy
+                ? null
+                : () async {
+                    final revisions = Map<String, int>.of(_revisions);
+                    final result =
+                        await Navigator.push<TackleRecognitionSelection>(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => TackleRecognitionScreen(
+                              returnSelection: true,
+                              attachedPhotoIds: photos.toSet(),
+                            ),
+                          ),
+                        );
+                    if (result != null && current) {
+                      await run(() => applyProposal(result, revisions));
+                    }
+                  },
+            icon: const Icon(Icons.image_search),
+            label: Text(l.tackleRecognize),
           ),
           OutlinedButton.icon(
             onPressed: busy
@@ -309,7 +478,7 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
                     if (selected != null && current) {
                       setState(() {
                         photos = selected;
-                        changed.add('photo_ids');
+                        edited('photo_ids');
                       });
                     }
                   },

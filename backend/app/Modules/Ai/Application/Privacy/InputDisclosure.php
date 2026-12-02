@@ -12,6 +12,7 @@ use stdClass;
 /** Positive field selection. Never recursively forward arbitrary input objects or user prose. */
 final readonly class InputDisclosure
 {
+    public const string VISION_VERSION = 'ai-tackle-recognition-disclosure/v1';
     public const string VERSION = 'ai-disclosure/v2';
     public const string RANKING_VERSION = 'ai-ranking-disclosure/v2';
 
@@ -43,6 +44,16 @@ final readonly class InputDisclosure
 
     public function prepare(stdClass $input): Disclosure
     {
+        if (($input->schema_version ?? null) === 'ai-tackle-recognition-input/v1') {
+            if (($input->task_type ?? null) !== 'TACKLE_RECOGNITION' || ! in_array($input->language ?? null, ['en', 'de', 'ru', 'uk'], true) || ! is_array($input->photos) || count($input->photos) !== 1) {
+                throw new AiDisclosureUnavailable();
+            }
+            $photo = $input->photos[0];
+            if (! $photo instanceof stdClass || ! in_array($photo->media_type ?? null, ['image/jpeg', 'image/webp'], true)) {
+                throw new AiDisclosureUnavailable();
+            }
+            return new Disclosure(json_encode(['schema_version' => self::VISION_VERSION, 'task_type' => 'TACKLE_RECOGNITION', 'language' => $input->language, 'photos' => [['id' => 'photo_1', 'media_type' => $photo->media_type]]], JSON_THROW_ON_ERROR), [], new stdClass());
+        }
         foreach (['relevant_history', 'constraints', 'photos'] as $field) {
             if ($input->{$field} !== []) {
                 // These modules need reviewed task-specific extraction / sanitized media before transport.

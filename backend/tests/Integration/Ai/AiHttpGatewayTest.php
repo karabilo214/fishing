@@ -93,8 +93,8 @@ it('uses actual HTTP adapters inside the journal budget and single user quota li
         ->and(DB::table('ai_budget_reservations')->count())->toBe(2)->and(DB::table('ai_budget_reservations')->where('state', 'uncertain')->count())->toBe(2)
         ->and(DB::table('ai_provider_calls')->whereNotNull('cost_amount')->count())->toBe(0);
     $plan = json_decode(DB::table('ai_requests')->value('plan_snapshot'), true, flags: JSON_THROW_ON_ERROR);
-    expect($plan['candidates'][0]['adapter_revision'])->toBe('openai-responses/v1')
-        ->and($plan['candidates'][1]['adapter_revision'])->toBe('anthropic-messages/2026-10-21/v1');
+    expect($plan['candidates'][0]['adapter_revision'])->toBe('openai-responses/v2')
+        ->and($plan['candidates'][1]['adapter_revision'])->toBe('anthropic-messages/2026-10-21/v2');
     ($this->run)();
     Http::assertSentCount(2);
     expect(DB::table('ai_provider_calls')->count())->toBe(2)->and(DB::table('quota_ledger')->where('event', 'QUOTA_RESERVED')->count())->toBe(1);

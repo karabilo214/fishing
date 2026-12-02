@@ -121,6 +121,16 @@ final readonly class RequestJournal
         return $id;
     }
 
+    /** A committed receipt which is proven never to have reached transport. */
+    public function notSent(string $callId): void
+    {
+        if ($this->db->table('ai_provider_calls')->useWritePdo()->where('id', $callId)->where('state', 'started')->update([
+            'state' => 'not_sent', 'failure_code' => 'pre_dispatch_unavailable', 'finished_at' => now('UTC'), 'duration_ms' => 0,
+        ]) !== 1) {
+            throw new LogicException('Invalid AI pre-transport cancellation.');
+        }
+    }
+
     /** Save reported usage even when the output is malformed, refused, truncated or late. */
     public function receipt(string $callId, ?AiUsageReport $usage, ?string $providerRequestId, int $durationMs, bool $transportFailed = false): void
     {

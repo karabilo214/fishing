@@ -13,7 +13,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TacklePhotoPicker extends ConsumerStatefulWidget {
-  const new({required this.selected, super.key});
+  const new({required this.selected, this.singleSelection = false, super.key});
+  final bool singleSelection;
   final List<String> selected;
   @override
   ConsumerState<TacklePhotoPicker> createState() => _TacklePhotoPickerState();
@@ -150,6 +151,9 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
                                       ? null
                                       : (value) => setState(() {
                                           if (value == true) {
+                                            if (widget.singleSelection) {
+                                              selected.clear();
+                                            }
                                             selected.add(asset.id);
                                           } else {
                                             selected.remove(asset.id);
@@ -282,6 +286,9 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
                                 ? null
                                 : (value) => setState(() {
                                     if (value == true) {
+                                      if (widget.singleSelection) {
+                                        selected.clear();
+                                      }
                                       selected.add(id);
                                     } else {
                                       selected.remove(id);
