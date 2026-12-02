@@ -44,8 +44,16 @@ final readonly class DailyRecommendationCache
                 $this->cache->forget($key);
                 return null;
             }
+            $answer = json_decode($record->answer, flags: JSON_THROW_ON_ERROR);
+            if (! $answer instanceof stdClass || ! is_string($answer->valid_until ?? null)) {
+                $this->cache->forget($key);
+                return null;
+            }
+            // Restrict delivery validity to both the original cache bound and current weather.
+            $until = min(new DateTimeImmutable($answer->valid_until), new DateTimeImmutable($record->expires_at), $identity->weatherExpiresAt);
+            $answer->valid_until = $until->format(DATE_ATOM);
             // Recheck current account/object access, rules, source values and expiry on every hit.
-            return $this->validation->validate($configuration, $context, $inputJson, $record->answer);
+            return $this->validation->validate($configuration, $context, $inputJson, json_encode($answer, JSON_THROW_ON_ERROR));
         } catch (DecryptException|JsonException|DateMalformedStringException|AiResponseRejected) {
             $this->cache->forget($key);
             return null;

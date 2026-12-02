@@ -351,5 +351,71 @@
     }
   },
   "activityRiverSpecies": "Види річки",
-  "activityRiverCandidate": "Відомий у річці"
+  "activityRiverCandidate": "Відомий у річці",
+  "recTitle": "Рекомендації ШІ",
+  "recTomorrow": "Завтра",
+  "recWeek": "7 днів",
+  "recChooseWaterbody": "Водойма",
+  "recGuest": "Увійдіть, щоб отримувати персональний аналіз ШІ.",
+  "recSignIn": "Увійти",
+  "recTimezoneUnavailable": "Не вдалося отримати часовий пояс пристрою. Спробуйте ще раз.",
+  "recTimezone": "Дати в часовому поясі телефона: {zone}",
+  "@recTimezone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "recEmpty": "Готового аналізу на цей день немає.",
+  "recUnavailable": "Недостатньо відомостей для корисної рекомендації.",
+  "recRequest": "Отримати аналіз · 1 запит",
+  "recCost": "Новий аналіз витрачає один запит. Актуальний кеш — безкоштовно.",
+  "recResume": "Продовжити цей запит",
+  "recPending": "Готуємо аналіз…",
+  "recWaiting": "Надсилання запиту не підтверджено. Продовжте його, щоб перевірити результат.",
+  "recSaved": "Збережений аналіз · умови могли змінитися",
+  "recFreshUntil": "Актуально до {time}",
+  "@recFreshUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recUnknownValidity": "Строк актуальності невідомий",
+  "recNotGuaranteed": "ШІ інтерпретує доступні факти. Улов не гарантовано.",
+  "recMissingHeading": "Яких даних бракує",
+  "recDataComplete": "Дані: повні",
+  "recDataPartial": "Дані: часткові",
+  "recDataInsufficient": "Даних недостатньо",
+  "recLegalityUnknown": "Законність риболовлі не підтверджено. Перевірте місцеві правила.",
+  "recProhibited": "Для запитаної дії діє заборона.",
+  "recConfidence": "Суб’єктивна оцінка моделі: {value}/1",
+  "@recConfidence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "recUnitUsed": "Використано 1 запит",
+  "recFree": "Відповідь із кешу · запит не списано",
+  "recQuotaExhausted": "Доступні запити ШІ закінчилися.",
+  "recServiceUnavailable": "ШІ-аналіз зараз недоступний.",
+  "recInvalid": "Не вдалося перевірити відповідь. Продовжте цей самий запит пізніше.",
+  "recConnectionUnknown": "Зв’язок перервано. Результат запиту поки невідомий.",
+  "recRefreshFailed": "Не вдалося перевірити поточні умови. Збережені відповіді доступні.",
+  "recFailedNoCharge": "Запит не виконано; квоту не списано.",
+  "recFuture": "Прогноз майбутніх днів може змінитися.",
+  "recNoWaterbody": "Виберіть водойму на карті або дочекайтеся списку найближчих.",
+  "recRefresh": "Перевірити готовий аналіз",
+  "recWeather": "Погода",
+  "recRules": "Правила й доступ",
+  "recRoute": "Маршрут",
+  "recDepths": "Глибини",
+  "recSpecies": "Відомості про види",
+  "recProfile": "Особисті вподобання",
+  "recHistory": "Історія та снасті",
+  "recOtherData": "Інші відомості про умови"
 }

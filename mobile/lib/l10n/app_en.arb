@@ -629,5 +629,71 @@
     }
   },
   "activityRiverSpecies": "River species",
-  "activityRiverCandidate": "Reported in the river"
+  "activityRiverCandidate": "Reported in the river",
+  "recTitle": "AI recommendations",
+  "recTomorrow": "Tomorrow",
+  "recWeek": "7 days",
+  "recChooseWaterbody": "Waterbody",
+  "recGuest": "Sign in to get personal AI analysis.",
+  "recSignIn": "Sign in",
+  "recTimezoneUnavailable": "The device time zone is unavailable. Try again.",
+  "recTimezone": "Dates in the device time zone: {zone}",
+  "@recTimezone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "recEmpty": "No ready analysis for this day.",
+  "recUnavailable": "There is not enough information for a useful recommendation.",
+  "recRequest": "Get analysis · 1 request",
+  "recCost": "A new analysis uses one request. A current cached answer is free.",
+  "recResume": "Continue the same request",
+  "recPending": "Preparing analysis…",
+  "recWaiting": "The request has not been confirmed. Continue to check the result.",
+  "recSaved": "Saved analysis · conditions may have changed",
+  "recFreshUntil": "Current until {time}",
+  "@recFreshUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recUnknownValidity": "Validity is unknown",
+  "recNotGuaranteed": "AI interprets the available facts. Catching fish is not guaranteed.",
+  "recMissingHeading": "Missing information",
+  "recDataComplete": "Data: complete",
+  "recDataPartial": "Data: partial",
+  "recDataInsufficient": "Data: insufficient",
+  "recLegalityUnknown": "Fishing legality is unconfirmed. Check local rules.",
+  "recProhibited": "A prohibition applies to the requested activity.",
+  "recConfidence": "Subjective model assessment: {value}/1",
+  "@recConfidence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "recUnitUsed": "Used: 1 request",
+  "recFree": "Cached answer · no request used",
+  "recQuotaExhausted": "No AI requests are available in your quota.",
+  "recServiceUnavailable": "AI analysis is currently unavailable.",
+  "recInvalid": "The response could not be checked. Continue the same request later.",
+  "recConnectionUnknown": "Connection lost. The request outcome is not confirmed yet.",
+  "recRefreshFailed": "Could not check current conditions. Saved answers remain available.",
+  "recFailedNoCharge": "The request failed; no quota was consumed.",
+  "recFuture": "Forecasts for future days may change.",
+  "recNoWaterbody": "Select a waterbody on the map or wait for nearby places.",
+  "recRefresh": "Check saved analysis",
+  "recWeather": "Weather",
+  "recRules": "Regulations and access",
+  "recRoute": "Route",
+  "recDepths": "Depths",
+  "recSpecies": "Species evidence",
+  "recProfile": "Personal preferences",
+  "recHistory": "History and tackle",
+  "recOtherData": "Other environmental information"
 }

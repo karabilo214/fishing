@@ -4898,6 +4898,928 @@ class WaterbodyFishSnapshotsCompanion
   }
 }
 
+class $RecommendationSnapshotsTable extends RecommendationSnapshots
+    with TableInfo<$RecommendationSnapshotsTable, RecommendationSnapshotRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecommendationSnapshotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scopeKeyMeta = const VerificationMeta(
+    'scopeKey',
+  );
+  @override
+  late final GeneratedColumn<String> scopeKey = GeneratedColumn<String>(
+    'scope_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isCurrentMeta = const VerificationMeta(
+    'isCurrent',
+  );
+  @override
+  late final GeneratedColumn<bool> isCurrent = GeneratedColumn<bool>(
+    'is_current',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_current" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _checkedAtMeta = const VerificationMeta(
+    'checkedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> checkedAt = GeneratedColumn<DateTime>(
+    'checked_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    userId,
+    scopeKey,
+    payload,
+    isCurrent,
+    checkedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recommendation_snapshots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecommendationSnapshotRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('scope_key')) {
+      context.handle(
+        _scopeKeyMeta,
+        scopeKey.isAcceptableOrUnknown(data['scope_key']!, _scopeKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_scopeKeyMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    }
+    if (data.containsKey('is_current')) {
+      context.handle(
+        _isCurrentMeta,
+        isCurrent.isAcceptableOrUnknown(data['is_current']!, _isCurrentMeta),
+      );
+    }
+    if (data.containsKey('checked_at')) {
+      context.handle(
+        _checkedAtMeta,
+        checkedAt.isAcceptableOrUnknown(data['checked_at']!, _checkedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_checkedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId, scopeKey};
+  @override
+  RecommendationSnapshotRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecommendationSnapshotRow(
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      scopeKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scope_key'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      ),
+      isCurrent: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_current'],
+      )!,
+      checkedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}checked_at'],
+      )!,
+    );
+  }
+
+  @override
+  $RecommendationSnapshotsTable createAlias(String alias) {
+    return $RecommendationSnapshotsTable(attachedDatabase, alias);
+  }
+}
+
+class RecommendationSnapshotRow extends DataClass
+    implements Insertable<RecommendationSnapshotRow> {
+  final String userId;
+  final String scopeKey;
+  final String? payload;
+  final bool isCurrent;
+  final DateTime checkedAt;
+  const RecommendationSnapshotRow({
+    required this.userId,
+    required this.scopeKey,
+    this.payload,
+    required this.isCurrent,
+    required this.checkedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['user_id'] = Variable<String>(userId);
+    map['scope_key'] = Variable<String>(scopeKey);
+    if (!nullToAbsent || payload != null) {
+      map['payload'] = Variable<String>(payload);
+    }
+    map['is_current'] = Variable<bool>(isCurrent);
+    map['checked_at'] = Variable<DateTime>(checkedAt);
+    return map;
+  }
+
+  RecommendationSnapshotsCompanion toCompanion(bool nullToAbsent) {
+    return RecommendationSnapshotsCompanion(
+      userId: Value(userId),
+      scopeKey: Value(scopeKey),
+      payload: payload == null && nullToAbsent
+          ? const Value.absent()
+          : Value(payload),
+      isCurrent: Value(isCurrent),
+      checkedAt: Value(checkedAt),
+    );
+  }
+
+  factory RecommendationSnapshotRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecommendationSnapshotRow(
+      userId: serializer.fromJson<String>(json['userId']),
+      scopeKey: serializer.fromJson<String>(json['scopeKey']),
+      payload: serializer.fromJson<String?>(json['payload']),
+      isCurrent: serializer.fromJson<bool>(json['isCurrent']),
+      checkedAt: serializer.fromJson<DateTime>(json['checkedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'userId': serializer.toJson<String>(userId),
+      'scopeKey': serializer.toJson<String>(scopeKey),
+      'payload': serializer.toJson<String?>(payload),
+      'isCurrent': serializer.toJson<bool>(isCurrent),
+      'checkedAt': serializer.toJson<DateTime>(checkedAt),
+    };
+  }
+
+  RecommendationSnapshotRow copyWith({
+    String? userId,
+    String? scopeKey,
+    Value<String?> payload = const Value.absent(),
+    bool? isCurrent,
+    DateTime? checkedAt,
+  }) => RecommendationSnapshotRow(
+    userId: userId ?? this.userId,
+    scopeKey: scopeKey ?? this.scopeKey,
+    payload: payload.present ? payload.value : this.payload,
+    isCurrent: isCurrent ?? this.isCurrent,
+    checkedAt: checkedAt ?? this.checkedAt,
+  );
+  RecommendationSnapshotRow copyWithCompanion(
+    RecommendationSnapshotsCompanion data,
+  ) {
+    return RecommendationSnapshotRow(
+      userId: data.userId.present ? data.userId.value : this.userId,
+      scopeKey: data.scopeKey.present ? data.scopeKey.value : this.scopeKey,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      isCurrent: data.isCurrent.present ? data.isCurrent.value : this.isCurrent,
+      checkedAt: data.checkedAt.present ? data.checkedAt.value : this.checkedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecommendationSnapshotRow(')
+          ..write('userId: $userId, ')
+          ..write('scopeKey: $scopeKey, ')
+          ..write('payload: $payload, ')
+          ..write('isCurrent: $isCurrent, ')
+          ..write('checkedAt: $checkedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(userId, scopeKey, payload, isCurrent, checkedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecommendationSnapshotRow &&
+          other.userId == this.userId &&
+          other.scopeKey == this.scopeKey &&
+          other.payload == this.payload &&
+          other.isCurrent == this.isCurrent &&
+          other.checkedAt == this.checkedAt);
+}
+
+class RecommendationSnapshotsCompanion
+    extends UpdateCompanion<RecommendationSnapshotRow> {
+  final Value<String> userId;
+  final Value<String> scopeKey;
+  final Value<String?> payload;
+  final Value<bool> isCurrent;
+  final Value<DateTime> checkedAt;
+  final Value<int> rowid;
+  const RecommendationSnapshotsCompanion({
+    this.userId = const Value.absent(),
+    this.scopeKey = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.isCurrent = const Value.absent(),
+    this.checkedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecommendationSnapshotsCompanion.insert({
+    required String userId,
+    required String scopeKey,
+    this.payload = const Value.absent(),
+    this.isCurrent = const Value.absent(),
+    required DateTime checkedAt,
+    this.rowid = const Value.absent(),
+  }) : userId = Value(userId),
+       scopeKey = Value(scopeKey),
+       checkedAt = Value(checkedAt);
+  static Insertable<RecommendationSnapshotRow> custom({
+    Expression<String>? userId,
+    Expression<String>? scopeKey,
+    Expression<String>? payload,
+    Expression<bool>? isCurrent,
+    Expression<DateTime>? checkedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (userId != null) 'user_id': userId,
+      if (scopeKey != null) 'scope_key': scopeKey,
+      if (payload != null) 'payload': payload,
+      if (isCurrent != null) 'is_current': isCurrent,
+      if (checkedAt != null) 'checked_at': checkedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecommendationSnapshotsCompanion copyWith({
+    Value<String>? userId,
+    Value<String>? scopeKey,
+    Value<String?>? payload,
+    Value<bool>? isCurrent,
+    Value<DateTime>? checkedAt,
+    Value<int>? rowid,
+  }) {
+    return RecommendationSnapshotsCompanion(
+      userId: userId ?? this.userId,
+      scopeKey: scopeKey ?? this.scopeKey,
+      payload: payload ?? this.payload,
+      isCurrent: isCurrent ?? this.isCurrent,
+      checkedAt: checkedAt ?? this.checkedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (scopeKey.present) {
+      map['scope_key'] = Variable<String>(scopeKey.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (isCurrent.present) {
+      map['is_current'] = Variable<bool>(isCurrent.value);
+    }
+    if (checkedAt.present) {
+      map['checked_at'] = Variable<DateTime>(checkedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecommendationSnapshotsCompanion(')
+          ..write('userId: $userId, ')
+          ..write('scopeKey: $scopeKey, ')
+          ..write('payload: $payload, ')
+          ..write('isCurrent: $isCurrent, ')
+          ..write('checkedAt: $checkedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RecommendationRequestsTable extends RecommendationRequests
+    with TableInfo<$RecommendationRequestsTable, RecommendationRequestRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecommendationRequestsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scopeKeyMeta = const VerificationMeta(
+    'scopeKey',
+  );
+  @override
+  late final GeneratedColumn<String> scopeKey = GeneratedColumn<String>(
+    'scope_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _requestKeyMeta = const VerificationMeta(
+    'requestKey',
+  );
+  @override
+  late final GeneratedColumn<String> requestKey = GeneratedColumn<String>(
+    'request_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _operationIdMeta = const VerificationMeta(
+    'operationId',
+  );
+  @override
+  late final GeneratedColumn<String> operationId = GeneratedColumn<String>(
+    'operation_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<
+    RecommendationRequestPhase,
+    String
+  >
+  phase =
+      GeneratedColumn<String>(
+        'phase',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<RecommendationRequestPhase>(
+        $RecommendationRequestsTable.$converterphase,
+      );
+  static const VerificationMeta _errorCodeMeta = const VerificationMeta(
+    'errorCode',
+  );
+  @override
+  late final GeneratedColumn<String> errorCode = GeneratedColumn<String>(
+    'error_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _quotaUnitsMeta = const VerificationMeta(
+    'quotaUnits',
+  );
+  @override
+  late final GeneratedColumn<int> quotaUnits = GeneratedColumn<int>(
+    'quota_units',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    userId,
+    scopeKey,
+    requestKey,
+    operationId,
+    phase,
+    errorCode,
+    quotaUnits,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recommendation_requests';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecommendationRequestRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('scope_key')) {
+      context.handle(
+        _scopeKeyMeta,
+        scopeKey.isAcceptableOrUnknown(data['scope_key']!, _scopeKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_scopeKeyMeta);
+    }
+    if (data.containsKey('request_key')) {
+      context.handle(
+        _requestKeyMeta,
+        requestKey.isAcceptableOrUnknown(data['request_key']!, _requestKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_requestKeyMeta);
+    }
+    if (data.containsKey('operation_id')) {
+      context.handle(
+        _operationIdMeta,
+        operationId.isAcceptableOrUnknown(
+          data['operation_id']!,
+          _operationIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('error_code')) {
+      context.handle(
+        _errorCodeMeta,
+        errorCode.isAcceptableOrUnknown(data['error_code']!, _errorCodeMeta),
+      );
+    }
+    if (data.containsKey('quota_units')) {
+      context.handle(
+        _quotaUnitsMeta,
+        quotaUnits.isAcceptableOrUnknown(data['quota_units']!, _quotaUnitsMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId, scopeKey};
+  @override
+  RecommendationRequestRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecommendationRequestRow(
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      scopeKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scope_key'],
+      )!,
+      requestKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}request_key'],
+      )!,
+      operationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_id'],
+      ),
+      phase: $RecommendationRequestsTable.$converterphase.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}phase'],
+        )!,
+      ),
+      errorCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}error_code'],
+      ),
+      quotaUnits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quota_units'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $RecommendationRequestsTable createAlias(String alias) {
+    return $RecommendationRequestsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<RecommendationRequestPhase, String, String>
+  $converterphase = const EnumNameConverter<RecommendationRequestPhase>(
+    RecommendationRequestPhase.values,
+  );
+}
+
+class RecommendationRequestRow extends DataClass
+    implements Insertable<RecommendationRequestRow> {
+  final String userId;
+  final String scopeKey;
+  final String requestKey;
+  final String? operationId;
+  final RecommendationRequestPhase phase;
+  final String? errorCode;
+  final int? quotaUnits;
+  final DateTime updatedAt;
+  const RecommendationRequestRow({
+    required this.userId,
+    required this.scopeKey,
+    required this.requestKey,
+    this.operationId,
+    required this.phase,
+    this.errorCode,
+    this.quotaUnits,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['user_id'] = Variable<String>(userId);
+    map['scope_key'] = Variable<String>(scopeKey);
+    map['request_key'] = Variable<String>(requestKey);
+    if (!nullToAbsent || operationId != null) {
+      map['operation_id'] = Variable<String>(operationId);
+    }
+    {
+      map['phase'] = Variable<String>(
+        $RecommendationRequestsTable.$converterphase.toSql(phase),
+      );
+    }
+    if (!nullToAbsent || errorCode != null) {
+      map['error_code'] = Variable<String>(errorCode);
+    }
+    if (!nullToAbsent || quotaUnits != null) {
+      map['quota_units'] = Variable<int>(quotaUnits);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  RecommendationRequestsCompanion toCompanion(bool nullToAbsent) {
+    return RecommendationRequestsCompanion(
+      userId: Value(userId),
+      scopeKey: Value(scopeKey),
+      requestKey: Value(requestKey),
+      operationId: operationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(operationId),
+      phase: Value(phase),
+      errorCode: errorCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(errorCode),
+      quotaUnits: quotaUnits == null && nullToAbsent
+          ? const Value.absent()
+          : Value(quotaUnits),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory RecommendationRequestRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecommendationRequestRow(
+      userId: serializer.fromJson<String>(json['userId']),
+      scopeKey: serializer.fromJson<String>(json['scopeKey']),
+      requestKey: serializer.fromJson<String>(json['requestKey']),
+      operationId: serializer.fromJson<String?>(json['operationId']),
+      phase: $RecommendationRequestsTable.$converterphase.fromJson(
+        serializer.fromJson<String>(json['phase']),
+      ),
+      errorCode: serializer.fromJson<String?>(json['errorCode']),
+      quotaUnits: serializer.fromJson<int?>(json['quotaUnits']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'userId': serializer.toJson<String>(userId),
+      'scopeKey': serializer.toJson<String>(scopeKey),
+      'requestKey': serializer.toJson<String>(requestKey),
+      'operationId': serializer.toJson<String?>(operationId),
+      'phase': serializer.toJson<String>(
+        $RecommendationRequestsTable.$converterphase.toJson(phase),
+      ),
+      'errorCode': serializer.toJson<String?>(errorCode),
+      'quotaUnits': serializer.toJson<int?>(quotaUnits),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  RecommendationRequestRow copyWith({
+    String? userId,
+    String? scopeKey,
+    String? requestKey,
+    Value<String?> operationId = const Value.absent(),
+    RecommendationRequestPhase? phase,
+    Value<String?> errorCode = const Value.absent(),
+    Value<int?> quotaUnits = const Value.absent(),
+    DateTime? updatedAt,
+  }) => RecommendationRequestRow(
+    userId: userId ?? this.userId,
+    scopeKey: scopeKey ?? this.scopeKey,
+    requestKey: requestKey ?? this.requestKey,
+    operationId: operationId.present ? operationId.value : this.operationId,
+    phase: phase ?? this.phase,
+    errorCode: errorCode.present ? errorCode.value : this.errorCode,
+    quotaUnits: quotaUnits.present ? quotaUnits.value : this.quotaUnits,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  RecommendationRequestRow copyWithCompanion(
+    RecommendationRequestsCompanion data,
+  ) {
+    return RecommendationRequestRow(
+      userId: data.userId.present ? data.userId.value : this.userId,
+      scopeKey: data.scopeKey.present ? data.scopeKey.value : this.scopeKey,
+      requestKey: data.requestKey.present
+          ? data.requestKey.value
+          : this.requestKey,
+      operationId: data.operationId.present
+          ? data.operationId.value
+          : this.operationId,
+      phase: data.phase.present ? data.phase.value : this.phase,
+      errorCode: data.errorCode.present ? data.errorCode.value : this.errorCode,
+      quotaUnits: data.quotaUnits.present
+          ? data.quotaUnits.value
+          : this.quotaUnits,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecommendationRequestRow(')
+          ..write('userId: $userId, ')
+          ..write('scopeKey: $scopeKey, ')
+          ..write('requestKey: $requestKey, ')
+          ..write('operationId: $operationId, ')
+          ..write('phase: $phase, ')
+          ..write('errorCode: $errorCode, ')
+          ..write('quotaUnits: $quotaUnits, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    userId,
+    scopeKey,
+    requestKey,
+    operationId,
+    phase,
+    errorCode,
+    quotaUnits,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecommendationRequestRow &&
+          other.userId == this.userId &&
+          other.scopeKey == this.scopeKey &&
+          other.requestKey == this.requestKey &&
+          other.operationId == this.operationId &&
+          other.phase == this.phase &&
+          other.errorCode == this.errorCode &&
+          other.quotaUnits == this.quotaUnits &&
+          other.updatedAt == this.updatedAt);
+}
+
+class RecommendationRequestsCompanion
+    extends UpdateCompanion<RecommendationRequestRow> {
+  final Value<String> userId;
+  final Value<String> scopeKey;
+  final Value<String> requestKey;
+  final Value<String?> operationId;
+  final Value<RecommendationRequestPhase> phase;
+  final Value<String?> errorCode;
+  final Value<int?> quotaUnits;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const RecommendationRequestsCompanion({
+    this.userId = const Value.absent(),
+    this.scopeKey = const Value.absent(),
+    this.requestKey = const Value.absent(),
+    this.operationId = const Value.absent(),
+    this.phase = const Value.absent(),
+    this.errorCode = const Value.absent(),
+    this.quotaUnits = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecommendationRequestsCompanion.insert({
+    required String userId,
+    required String scopeKey,
+    required String requestKey,
+    this.operationId = const Value.absent(),
+    required RecommendationRequestPhase phase,
+    this.errorCode = const Value.absent(),
+    this.quotaUnits = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : userId = Value(userId),
+       scopeKey = Value(scopeKey),
+       requestKey = Value(requestKey),
+       phase = Value(phase),
+       updatedAt = Value(updatedAt);
+  static Insertable<RecommendationRequestRow> custom({
+    Expression<String>? userId,
+    Expression<String>? scopeKey,
+    Expression<String>? requestKey,
+    Expression<String>? operationId,
+    Expression<String>? phase,
+    Expression<String>? errorCode,
+    Expression<int>? quotaUnits,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (userId != null) 'user_id': userId,
+      if (scopeKey != null) 'scope_key': scopeKey,
+      if (requestKey != null) 'request_key': requestKey,
+      if (operationId != null) 'operation_id': operationId,
+      if (phase != null) 'phase': phase,
+      if (errorCode != null) 'error_code': errorCode,
+      if (quotaUnits != null) 'quota_units': quotaUnits,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecommendationRequestsCompanion copyWith({
+    Value<String>? userId,
+    Value<String>? scopeKey,
+    Value<String>? requestKey,
+    Value<String?>? operationId,
+    Value<RecommendationRequestPhase>? phase,
+    Value<String?>? errorCode,
+    Value<int?>? quotaUnits,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return RecommendationRequestsCompanion(
+      userId: userId ?? this.userId,
+      scopeKey: scopeKey ?? this.scopeKey,
+      requestKey: requestKey ?? this.requestKey,
+      operationId: operationId ?? this.operationId,
+      phase: phase ?? this.phase,
+      errorCode: errorCode ?? this.errorCode,
+      quotaUnits: quotaUnits ?? this.quotaUnits,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (scopeKey.present) {
+      map['scope_key'] = Variable<String>(scopeKey.value);
+    }
+    if (requestKey.present) {
+      map['request_key'] = Variable<String>(requestKey.value);
+    }
+    if (operationId.present) {
+      map['operation_id'] = Variable<String>(operationId.value);
+    }
+    if (phase.present) {
+      map['phase'] = Variable<String>(
+        $RecommendationRequestsTable.$converterphase.toSql(phase.value),
+      );
+    }
+    if (errorCode.present) {
+      map['error_code'] = Variable<String>(errorCode.value);
+    }
+    if (quotaUnits.present) {
+      map['quota_units'] = Variable<int>(quotaUnits.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecommendationRequestsCompanion(')
+          ..write('userId: $userId, ')
+          ..write('scopeKey: $scopeKey, ')
+          ..write('requestKey: $requestKey, ')
+          ..write('operationId: $operationId, ')
+          ..write('phase: $phase, ')
+          ..write('errorCode: $errorCode, ')
+          ..write('quotaUnits: $quotaUnits, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4915,6 +5837,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ActivityChecksTable activityChecks = $ActivityChecksTable(this);
   late final $WaterbodyFishSnapshotsTable waterbodyFishSnapshots =
       $WaterbodyFishSnapshotsTable(this);
+  late final $RecommendationSnapshotsTable recommendationSnapshots =
+      $RecommendationSnapshotsTable(this);
+  late final $RecommendationRequestsTable recommendationRequests =
+      $RecommendationRequestsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4930,6 +5856,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     cachedImages,
     activityChecks,
     waterbodyFishSnapshots,
+    recommendationSnapshots,
+    recommendationRequests,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -7532,6 +8460,537 @@ typedef $$WaterbodyFishSnapshotsTableProcessedTableManager =
       WaterbodyFishSnapshot,
       PrefetchHooks Function()
     >;
+typedef $$RecommendationSnapshotsTableCreateCompanionBuilder =
+    RecommendationSnapshotsCompanion Function({
+      required String userId,
+      required String scopeKey,
+      Value<String?> payload,
+      Value<bool> isCurrent,
+      required DateTime checkedAt,
+      Value<int> rowid,
+    });
+typedef $$RecommendationSnapshotsTableUpdateCompanionBuilder =
+    RecommendationSnapshotsCompanion Function({
+      Value<String> userId,
+      Value<String> scopeKey,
+      Value<String?> payload,
+      Value<bool> isCurrent,
+      Value<DateTime> checkedAt,
+      Value<int> rowid,
+    });
+
+class $$RecommendationSnapshotsTableFilterComposer
+    extends Composer<_$AppDatabase, $RecommendationSnapshotsTable> {
+  $$RecommendationSnapshotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scopeKey => $composableBuilder(
+    column: $table.scopeKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isCurrent => $composableBuilder(
+    column: $table.isCurrent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get checkedAt => $composableBuilder(
+    column: $table.checkedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RecommendationSnapshotsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecommendationSnapshotsTable> {
+  $$RecommendationSnapshotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scopeKey => $composableBuilder(
+    column: $table.scopeKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isCurrent => $composableBuilder(
+    column: $table.isCurrent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get checkedAt => $composableBuilder(
+    column: $table.checkedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RecommendationSnapshotsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecommendationSnapshotsTable> {
+  $$RecommendationSnapshotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get scopeKey =>
+      $composableBuilder(column: $table.scopeKey, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<bool> get isCurrent =>
+      $composableBuilder(column: $table.isCurrent, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get checkedAt =>
+      $composableBuilder(column: $table.checkedAt, builder: (column) => column);
+}
+
+class $$RecommendationSnapshotsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RecommendationSnapshotsTable,
+          RecommendationSnapshotRow,
+          $$RecommendationSnapshotsTableFilterComposer,
+          $$RecommendationSnapshotsTableOrderingComposer,
+          $$RecommendationSnapshotsTableAnnotationComposer,
+          $$RecommendationSnapshotsTableCreateCompanionBuilder,
+          $$RecommendationSnapshotsTableUpdateCompanionBuilder,
+          (
+            RecommendationSnapshotRow,
+            BaseReferences<
+              _$AppDatabase,
+              $RecommendationSnapshotsTable,
+              RecommendationSnapshotRow
+            >,
+          ),
+          RecommendationSnapshotRow,
+          PrefetchHooks Function()
+        > {
+  $$RecommendationSnapshotsTableTableManager(
+    _$AppDatabase db,
+    $RecommendationSnapshotsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecommendationSnapshotsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$RecommendationSnapshotsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$RecommendationSnapshotsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> userId = const Value.absent(),
+                Value<String> scopeKey = const Value.absent(),
+                Value<String?> payload = const Value.absent(),
+                Value<bool> isCurrent = const Value.absent(),
+                Value<DateTime> checkedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecommendationSnapshotsCompanion(
+                userId: userId,
+                scopeKey: scopeKey,
+                payload: payload,
+                isCurrent: isCurrent,
+                checkedAt: checkedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String userId,
+                required String scopeKey,
+                Value<String?> payload = const Value.absent(),
+                Value<bool> isCurrent = const Value.absent(),
+                required DateTime checkedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => RecommendationSnapshotsCompanion.insert(
+                userId: userId,
+                scopeKey: scopeKey,
+                payload: payload,
+                isCurrent: isCurrent,
+                checkedAt: checkedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $RecommendationSnapshotsTable,
+                    RecommendationSnapshotRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RecommendationSnapshotsTable,
+                    RecommendationSnapshotRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RecommendationSnapshotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RecommendationSnapshotsTable,
+      RecommendationSnapshotRow,
+      $$RecommendationSnapshotsTableFilterComposer,
+      $$RecommendationSnapshotsTableOrderingComposer,
+      $$RecommendationSnapshotsTableAnnotationComposer,
+      $$RecommendationSnapshotsTableCreateCompanionBuilder,
+      $$RecommendationSnapshotsTableUpdateCompanionBuilder,
+      (
+        RecommendationSnapshotRow,
+        BaseReferences<
+          _$AppDatabase,
+          $RecommendationSnapshotsTable,
+          RecommendationSnapshotRow
+        >,
+      ),
+      RecommendationSnapshotRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RecommendationRequestsTableCreateCompanionBuilder =
+    RecommendationRequestsCompanion Function({
+      required String userId,
+      required String scopeKey,
+      required String requestKey,
+      Value<String?> operationId,
+      required RecommendationRequestPhase phase,
+      Value<String?> errorCode,
+      Value<int?> quotaUnits,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$RecommendationRequestsTableUpdateCompanionBuilder =
+    RecommendationRequestsCompanion Function({
+      Value<String> userId,
+      Value<String> scopeKey,
+      Value<String> requestKey,
+      Value<String?> operationId,
+      Value<RecommendationRequestPhase> phase,
+      Value<String?> errorCode,
+      Value<int?> quotaUnits,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$RecommendationRequestsTableFilterComposer
+    extends Composer<_$AppDatabase, $RecommendationRequestsTable> {
+  $$RecommendationRequestsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scopeKey => $composableBuilder(
+    column: $table.scopeKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get requestKey => $composableBuilder(
+    column: $table.requestKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<
+    RecommendationRequestPhase,
+    RecommendationRequestPhase,
+    String
+  >
+  get phase => $composableBuilder(
+    column: $table.phase,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get errorCode => $composableBuilder(
+    column: $table.errorCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quotaUnits => $composableBuilder(
+    column: $table.quotaUnits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RecommendationRequestsTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecommendationRequestsTable> {
+  $$RecommendationRequestsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scopeKey => $composableBuilder(
+    column: $table.scopeKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get requestKey => $composableBuilder(
+    column: $table.requestKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phase => $composableBuilder(
+    column: $table.phase,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get errorCode => $composableBuilder(
+    column: $table.errorCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quotaUnits => $composableBuilder(
+    column: $table.quotaUnits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RecommendationRequestsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecommendationRequestsTable> {
+  $$RecommendationRequestsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get scopeKey =>
+      $composableBuilder(column: $table.scopeKey, builder: (column) => column);
+
+  GeneratedColumn<String> get requestKey => $composableBuilder(
+    column: $table.requestKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<RecommendationRequestPhase, String>
+  get phase =>
+      $composableBuilder(column: $table.phase, builder: (column) => column);
+
+  GeneratedColumn<String> get errorCode =>
+      $composableBuilder(column: $table.errorCode, builder: (column) => column);
+
+  GeneratedColumn<int> get quotaUnits => $composableBuilder(
+    column: $table.quotaUnits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$RecommendationRequestsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RecommendationRequestsTable,
+          RecommendationRequestRow,
+          $$RecommendationRequestsTableFilterComposer,
+          $$RecommendationRequestsTableOrderingComposer,
+          $$RecommendationRequestsTableAnnotationComposer,
+          $$RecommendationRequestsTableCreateCompanionBuilder,
+          $$RecommendationRequestsTableUpdateCompanionBuilder,
+          (
+            RecommendationRequestRow,
+            BaseReferences<
+              _$AppDatabase,
+              $RecommendationRequestsTable,
+              RecommendationRequestRow
+            >,
+          ),
+          RecommendationRequestRow,
+          PrefetchHooks Function()
+        > {
+  $$RecommendationRequestsTableTableManager(
+    _$AppDatabase db,
+    $RecommendationRequestsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecommendationRequestsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$RecommendationRequestsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$RecommendationRequestsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> userId = const Value.absent(),
+                Value<String> scopeKey = const Value.absent(),
+                Value<String> requestKey = const Value.absent(),
+                Value<String?> operationId = const Value.absent(),
+                Value<RecommendationRequestPhase> phase = const Value.absent(),
+                Value<String?> errorCode = const Value.absent(),
+                Value<int?> quotaUnits = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecommendationRequestsCompanion(
+                userId: userId,
+                scopeKey: scopeKey,
+                requestKey: requestKey,
+                operationId: operationId,
+                phase: phase,
+                errorCode: errorCode,
+                quotaUnits: quotaUnits,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String userId,
+                required String scopeKey,
+                required String requestKey,
+                Value<String?> operationId = const Value.absent(),
+                required RecommendationRequestPhase phase,
+                Value<String?> errorCode = const Value.absent(),
+                Value<int?> quotaUnits = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => RecommendationRequestsCompanion.insert(
+                userId: userId,
+                scopeKey: scopeKey,
+                requestKey: requestKey,
+                operationId: operationId,
+                phase: phase,
+                errorCode: errorCode,
+                quotaUnits: quotaUnits,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $RecommendationRequestsTable,
+                    RecommendationRequestRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RecommendationRequestsTable,
+                    RecommendationRequestRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RecommendationRequestsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RecommendationRequestsTable,
+      RecommendationRequestRow,
+      $$RecommendationRequestsTableFilterComposer,
+      $$RecommendationRequestsTableOrderingComposer,
+      $$RecommendationRequestsTableAnnotationComposer,
+      $$RecommendationRequestsTableCreateCompanionBuilder,
+      $$RecommendationRequestsTableUpdateCompanionBuilder,
+      (
+        RecommendationRequestRow,
+        BaseReferences<
+          _$AppDatabase,
+          $RecommendationRequestsTable,
+          RecommendationRequestRow
+        >,
+      ),
+      RecommendationRequestRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7558,5 +9017,15 @@ class $AppDatabaseManager {
       $$WaterbodyFishSnapshotsTableTableManager(
         _db,
         _db.waterbodyFishSnapshots,
+      );
+  $$RecommendationSnapshotsTableTableManager get recommendationSnapshots =>
+      $$RecommendationSnapshotsTableTableManager(
+        _db,
+        _db.recommendationSnapshots,
+      );
+  $$RecommendationRequestsTableTableManager get recommendationRequests =>
+      $$RecommendationRequestsTableTableManager(
+        _db,
+        _db.recommendationRequests,
       );
 }

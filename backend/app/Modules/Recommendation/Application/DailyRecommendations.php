@@ -50,7 +50,7 @@ final readonly class DailyRecommendations
         foreach ($configurations as $configuration) {
             $checked = $this->cache->read($configuration, new OperationContext((string) Str::uuid(), $userId, []), $input);
             if ($checked !== null) {
-                return DailyRecommendationDelivery::result($checked, $configuration->version, true);
+                return DailyRecommendationDelivery::result($checked, $configuration->version, true, $input);
             }
         }
         return null;

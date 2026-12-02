@@ -570,6 +570,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "name": "X-Account-Scope",
+                        "in": "header",
+                        "description": "Optional SHA-256 of the expected account UUID.",
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -890,6 +898,14 @@
                                 "uk"
                             ]
                         }
+                    },
+                    {
+                        "name": "X-Account-Scope",
+                        "in": "header",
+                        "description": "Optional SHA-256 of the expected account UUID. A mismatch is rejected before processing.",
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -906,6 +922,12 @@
                                                 "null"
                                             ],
                                             "properties": {
+                                                "cache_valid_until": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
                                                 "recommendation": {},
                                                 "task_version": {
                                                     "type": "string"
@@ -932,6 +954,7 @@
                                                 }
                                             },
                                             "required": [
+                                                "cache_valid_until",
                                                 "recommendation",
                                                 "task_version",
                                                 "cached",
@@ -953,6 +976,9 @@
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
                     },
                     "default": {
                         "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
@@ -980,6 +1006,14 @@
                         "in": "header",
                         "required": true,
                         "description": "Stable key for this user operation; 8\u2013255 ASCII letters, digits or . _ : -.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "X-Account-Scope",
+                        "in": "header",
+                        "description": "Optional SHA-256 of the expected account UUID. A mismatch is rejected before processing.",
                         "schema": {
                             "type": "string"
                         }
@@ -1047,6 +1081,9 @@
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
                     },
                     "default": {
                         "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
@@ -2159,6 +2196,14 @@
                                 "uk"
                             ]
                         }
+                    },
+                    {
+                        "name": "X-Account-Scope",
+                        "in": "header",
+                        "description": "Optional SHA-256 of the expected account UUID. A mismatch is rejected before processing.",
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -2266,6 +2311,9 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
                     "default": {
                         "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
                         "content": {
@@ -2292,6 +2340,14 @@
                         "in": "header",
                         "required": true,
                         "description": "Stable key for this user operation; 8\u2013255 ASCII letters, digits or . _ : -.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "X-Account-Scope",
+                        "in": "header",
+                        "description": "Optional SHA-256 of the expected account UUID. A mismatch is rejected before processing.",
                         "schema": {
                             "type": "string"
                         }
@@ -2430,6 +2486,9 @@
                     },
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
                     },
                     "default": {
                         "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
@@ -5307,6 +5366,16 @@
             },
             "ValidationException": {
                 "description": "Validation error",
+                "content": {
+                    "application/problem+json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/ProblemDetails"
+                        }
+                    }
+                }
+            },
+            "AuthorizationException": {
+                "description": "Authorization error",
                 "content": {
                     "application/problem+json": {
                         "schema": {

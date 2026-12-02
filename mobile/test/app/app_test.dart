@@ -216,6 +216,7 @@ void main() {
 
     // The nearest lake is offered first, with the computed activity index;
     // the weather is one strip.
+    expect(find.textContaining('© OpenStreetMap'), findsNothing);
     expect(find.text('Where to fish'), findsOneWidget);
     expect(find.text('We suggest'), findsOneWidget);
     expect(find.text('Pyhäjärvi'), findsOneWidget);
@@ -428,6 +429,8 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.textContaining('1.5\u00a0°C'), findsOneWidget);
+    await tester.fling(find.byType(ListView).first, const Offset(0, 900), 2000);
+    await tester.pumpAndSettle();
     expect(find.text('Pyhäjärvi'), findsOneWidget);
 
     // Found on a phone: location turned off later read "try outdoors".

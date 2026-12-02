@@ -351,5 +351,71 @@
     }
   },
   "activityRiverSpecies": "Виды реки",
-  "activityRiverCandidate": "Известен в реке"
+  "activityRiverCandidate": "Известен в реке",
+  "recTitle": "ИИ-рекомендации",
+  "recTomorrow": "Завтра",
+  "recWeek": "7 дней",
+  "recChooseWaterbody": "Водоём",
+  "recGuest": "Войдите, чтобы получать персональный анализ ИИ.",
+  "recSignIn": "Войти",
+  "recTimezoneUnavailable": "Не удалось получить часовой пояс устройства. Повторите попытку.",
+  "recTimezone": "Даты в часовом поясе телефона: {zone}",
+  "@recTimezone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "recEmpty": "Готового анализа на этот день нет.",
+  "recUnavailable": "Недостаточно сведений для полезной рекомендации.",
+  "recRequest": "Получить анализ · 1 запрос",
+  "recCost": "Новый анализ расходует один запрос. Актуальный кеш — бесплатно.",
+  "recResume": "Продолжить этот запрос",
+  "recPending": "Готовим анализ…",
+  "recWaiting": "Отправка запроса не подтверждена. Продолжите его, чтобы проверить результат.",
+  "recSaved": "Сохранённый анализ · условия могли измениться",
+  "recFreshUntil": "Актуально до {time}",
+  "@recFreshUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recUnknownValidity": "Срок актуальности неизвестен",
+  "recNotGuaranteed": "ИИ интерпретирует доступные факты. Улов не гарантирован.",
+  "recMissingHeading": "Каких данных не хватает",
+  "recDataComplete": "Данные: полные",
+  "recDataPartial": "Данные: частичные",
+  "recDataInsufficient": "Данных недостаточно",
+  "recLegalityUnknown": "Законность рыбалки не подтверждена. Проверьте местные правила.",
+  "recProhibited": "Для запрошенного действия действует запрет.",
+  "recConfidence": "Субъективная оценка модели: {value}/1",
+  "@recConfidence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "recUnitUsed": "Использован 1 запрос",
+  "recFree": "Ответ из кеша · запрос не списан",
+  "recQuotaExhausted": "Доступные запросы ИИ закончились.",
+  "recServiceUnavailable": "ИИ-анализ сейчас недоступен.",
+  "recInvalid": "Не удалось проверить ответ. Продолжите этот же запрос позже.",
+  "recConnectionUnknown": "Связь прервана. Результат запроса пока неизвестен.",
+  "recRefreshFailed": "Не удалось проверить текущие условия. Сохранённые ответы доступны.",
+  "recFailedNoCharge": "Запрос не выполнен; квота не списана.",
+  "recFuture": "Прогноз будущих дней может измениться.",
+  "recNoWaterbody": "Выберите водоём на карте или дождитесь списка ближайших.",
+  "recRefresh": "Проверить готовый анализ",
+  "recWeather": "Погода",
+  "recRules": "Правила и доступ",
+  "recRoute": "Маршрут",
+  "recDepths": "Глубины",
+  "recSpecies": "Сведения о видах",
+  "recProfile": "Личные предпочтения",
+  "recHistory": "История и снасти",
+  "recOtherData": "Другие сведения об условиях"
 }

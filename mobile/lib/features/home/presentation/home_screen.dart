@@ -11,6 +11,7 @@ import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/home/presentation/waterbody_silhouette.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
+import 'package:fishtactix/features/recommendations/presentation/recommendations_section.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
@@ -154,6 +155,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ? const Center(child: CircularProgressIndicator())
                     : _NoWaterbodies(onMap: () => context.go(AppRoutes.map)),
               ),
+            const SizedBox(height: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: RecommendationsSection(waterbodies: ranked),
+            ),
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -425,18 +431,6 @@ class _WaterbodyCard extends ConsumerWidget {
                 ],
               ),
             ),
-            if (waterbody.source == 'osm-rivers' && bytes == null)
-              Positioned(
-                top: offered ? 50 : 40,
-                left: 12,
-                right: 12,
-                child: Text(
-                  '© OpenStreetMap · ODbL 1.0',
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: _onPicture,
-                  ),
-                ),
-              ),
             // The credit the picture's licence requires.
             if (image != null && bytes != null)
               Positioned(

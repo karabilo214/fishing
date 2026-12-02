@@ -23,6 +23,8 @@ part 'app_database.g.dart';
     CachedImages,
     ActivityChecks,
     WaterbodyFishSnapshots,
+    RecommendationSnapshots,
+    RecommendationRequests,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -37,7 +39,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 9;
+  int get schemaVersion => 10;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -55,6 +57,10 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
       from8To9: (m, schema) => m.createTable(schema.waterbodyFishSnapshots),
+      from9To10: (m, schema) async {
+        await m.createTable(schema.recommendationSnapshots);
+        await m.createTable(schema.recommendationRequests);
+      },
       from7To8: (m, schema) => m.alterTable(
         TableMigration(
           schema.activityChecks,

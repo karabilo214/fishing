@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace App\Modules\Recommendation\Http\Requests;
 
 use App\Modules\Auth\Contracts\Accounts;
+use App\Shared\Infrastructure\Http\AccountRequestScope;
+use App\Shared\Security\ActorKey;
 use Closure;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
@@ -13,11 +16,17 @@ use LogicException;
 
 final class WaterbodyRankingRequest extends FormRequest
 {
+    public function authorize(): bool
+    {
+        $user = $this->user();
+        return $user instanceof Authenticatable && AccountRequestScope::matches($this, ActorKey::identifier($user));
+    }
+
     /** @return array<string, mixed> */
     public function rules(): array
     {
         return ['waterbody_ids' => ['required', 'array', 'min:1', 'max:64'], 'waterbody_ids.*' => ['required', 'uuid', 'distinct:ignore_case'], 'date' => ['required', 'date_format:Y-m-d'],
-            'timezone' => ['required', 'timezone:all'], 'language' => ['required', Rule::in(Accounts::LOCALES)]];
+            'timezone' => ['required', 'timezone:all_with_bc'], 'language' => ['required', Rule::in(Accounts::LOCALES)]];
     }
 
     /** @return list<Closure(Validator): void> */

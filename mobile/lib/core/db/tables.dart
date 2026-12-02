@@ -176,3 +176,34 @@ class WaterbodyFishSnapshots extends Table {
   @override
   Set<Column<Object>> get primaryKey => {waterbodyId};
 }
+
+/// A private checked AI response; the UI never reads the network directly.
+@DataClassName('RecommendationSnapshotRow')
+class RecommendationSnapshots extends Table {
+  TextColumn get userId => text()();
+  TextColumn get scopeKey => text()();
+  TextColumn get payload => text().nullable()();
+  BoolColumn get isCurrent => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get checkedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {userId, scopeKey};
+}
+
+enum RecommendationRequestPhase { waiting, queued, running, succeeded, failed }
+
+/// The last explicit request for a scope, retained across network loss/restart.
+@DataClassName('RecommendationRequestRow')
+class RecommendationRequests extends Table {
+  TextColumn get userId => text()();
+  TextColumn get scopeKey => text()();
+  TextColumn get requestKey => text()();
+  TextColumn get operationId => text().nullable()();
+  TextColumn get phase => textEnum<RecommendationRequestPhase>()();
+  TextColumn get errorCode => text().nullable()();
+  IntColumn get quotaUnits => integer().nullable()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {userId, scopeKey};
+}

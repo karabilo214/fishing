@@ -96,7 +96,7 @@ final readonly class DailyRecommendationHandler implements QuotaResultAccounting
             $stored->input_json,
             $result['answer'],
         );
-        return [...DailyRecommendationDelivery::result($checked, $result['task_version'], $result['cached']), 'quota_units' => $stored->generated ? 1 : 0];
+        return [...DailyRecommendationDelivery::result($checked, $result['task_version'], $result['cached'], $stored->input_json), 'quota_units' => $stored->generated ? 1 : 0];
     }
 
     public function consumesQuota(OperationContext $context, array $result): bool

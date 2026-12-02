@@ -6,7 +6,7 @@
          failOnRisky="true"
          failOnWarning="true"
          controlGarbageCollector="true"
-         numberOfTestsBeforeGarbageCollection="10"
+         numberOfTestsBeforeGarbageCollection="1"
 >
     <testsuites>
         <testsuite name="Architecture">

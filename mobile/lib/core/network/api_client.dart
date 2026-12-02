@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:fishtactix/core/auth/token_store.dart';
 import 'package:fishtactix/core/config/app_environment.dart';
@@ -16,18 +19,25 @@ class ApiClient {
   Future<Map<String, dynamic>> get(
     String path, {
     Map<String, Object?>? query,
-  }) =>
-      _send(() => dio.get<Map<String, dynamic>>(path, queryParameters: query));
+    String? accountId,
+  }) => _send(
+    () => dio.get<Map<String, dynamic>>(
+      path,
+      queryParameters: query,
+      options: _options(null, accountId),
+    ),
+  );
 
   Future<Map<String, dynamic>> post(
     String path, {
     Object? data,
     String? idempotencyKey,
+    String? accountId,
   }) => _send(
     () => dio.post<Map<String, dynamic>>(
       path,
       data: data,
-      options: _idempotency(idempotencyKey),
+      options: _options(idempotencyKey, accountId),
     ),
   );
 
@@ -58,6 +68,20 @@ class ApiClient {
       throw toAppFailure(e);
     }
   }
+
+  /// The server rejects a token that belongs to a different expected account.
+  Options? _options(String? key, String? accountId) =>
+      key == null && accountId == null
+      ? null
+      : Options(
+          headers: {
+            'Idempotency-Key': ?key,
+            if (accountId != null)
+              'X-Account-Scope': sha256
+                  .convert(utf8.encode(accountId))
+                  .toString(),
+          },
+        );
 
   Options? _idempotency(String? key) =>
       key == null ? null : Options(headers: {'Idempotency-Key': key});

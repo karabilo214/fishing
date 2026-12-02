@@ -7,11 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'generated/schema.dart';
 
 import 'generated/schema_v1.dart' as v1;
+import 'generated/schema_v10.dart' as v10;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
 import 'generated/schema_v6.dart' as v6;
+import 'generated/schema_v9.dart' as v9;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -211,6 +213,31 @@ void main() {
           'nearby_waterbodies',
         );
         expect(await newDb.select(newDb.cachedImages).get(), isEmpty);
+      },
+    );
+  });
+
+  test('migration v9 to v10 preserves existing private data '
+      'and creates empty AI tables', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 9,
+      newVersion: 10,
+      createOld: v9.DatabaseAtV9.new,
+      createNew: v10.DatabaseAtV10.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) => batch.insertAll(oldDb.syncState, const [
+        v9.SyncStateData(key: 'account', value: '{}'),
+      ]),
+      validateItems: (newDb) async {
+        expect(
+          (await newDb.select(newDb.syncState).get()).single.key,
+          'account',
+        );
+        expect(
+          await newDb.select(newDb.recommendationSnapshots).get(),
+          isEmpty,
+        );
+        expect(await newDb.select(newDb.recommendationRequests).get(), isEmpty);
       },
     );
   });

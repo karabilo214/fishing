@@ -35,6 +35,7 @@ use Tests\Support\AiGatewayFixture as GatewayFixture;
 final class RecommendationApiWeather implements DailyFactSource
 {
     public float $wind = 1.0;
+    public string $expiresAt = '2026-12-01T13:00:00Z';
     public function collect(DailyFactsRequest $request, GeoPoint $location): array
     {
         return ['weather' => FactSection::known(
@@ -43,8 +44,8 @@ final class RecommendationApiWeather implements DailyFactSource
                 'wind_gust_m_s' => null, 'wind_direction_deg' => 90.0, 'relative_humidity' => 0.7, 'cloud_cover' => 0.2,
                 'precipitation_next_hour_m' => 0.0, 'thunder_probability' => null, 'symbol' => 'cloudy', 'sources' => ['fixture-weather'], 'spread' => []]],
                 'pressure_change_pa' => null, 'pressure_change_at' => null, 'location_precision_deg' => 0.01],
-            [['id' => 'fixture-weather', 'expires_at' => '2026-12-01T13:00:00Z']],
-            new DateTimeImmutable('2026-12-01T13:00:00Z'),
+            [['id' => 'fixture-weather', 'expires_at' => $this->expiresAt]],
+            new DateTimeImmutable($this->expiresAt),
         ),
             'weather_alerts' => FactSection::missing('fixture_unavailable'), 'astronomy' => FactSection::missing('fixture_unavailable')];
     }
@@ -282,4 +283,20 @@ it('rejects a parallel context before spending money and releases its reservatio
         $other->selectOne('SELECT pg_advisory_unlock(hashtextextended(?, 3))', [$lock]);
         DB::purge($name);
     }
+});
+
+
+it('delivers the effective cache bound separately from a longer model validity', function (): void {
+    $this->weather->expiresAt = '2026-12-01T12:20:00Z';
+    $id = ($this->start)()->assertAccepted()->json('data.id');
+    $finished = ($this->run)($id);
+    expect($finished->result['cache_valid_until'] ?? null)->toBe('2026-12-01T12:20:00+00:00');
+    $this->getJson($this->url, $this->headers)->assertOk()->assertJsonPath('data.cache_valid_until', '2026-12-01T12:20:00+00:00');
+});
+
+it('does not extend a cached delivery when the next forecast extends source expiry', function (): void {
+    $this->weather->expiresAt = '2026-12-01T12:20:00Z';
+    ($this->run)(($this->start)()->assertAccepted()->json('data.id'));
+    $this->weather->expiresAt = '2026-12-01T12:40:00Z';
+    $this->getJson($this->url, $this->headers)->assertOk()->assertJsonPath('data.cache_valid_until', '2026-12-01T12:20:00+00:00');
 });

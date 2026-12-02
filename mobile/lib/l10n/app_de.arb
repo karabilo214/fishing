@@ -351,5 +351,71 @@
     }
   },
   "activityRiverSpecies": "Arten im Fluss",
-  "activityRiverCandidate": "Im Fluss nachgewiesen"
+  "activityRiverCandidate": "Im Fluss nachgewiesen",
+  "recTitle": "KI-Empfehlungen",
+  "recTomorrow": "Morgen",
+  "recWeek": "7 Tage",
+  "recChooseWaterbody": "Gewässer",
+  "recGuest": "Für persönliche KI-Analysen bitte anmelden.",
+  "recSignIn": "Anmelden",
+  "recTimezoneUnavailable": "Die Zeitzone des Geräts ist nicht verfügbar. Erneut versuchen.",
+  "recTimezone": "Datum in der Gerätezeitzone: {zone}",
+  "@recTimezone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "recEmpty": "Für diesen Tag liegt keine Analyse vor.",
+  "recUnavailable": "Für eine hilfreiche Empfehlung fehlen Informationen.",
+  "recRequest": "Analyse anfordern · 1 Anfrage",
+  "recCost": "Eine neue Analyse verbraucht eine Anfrage. Ein aktueller gespeicherter Antwortstand ist kostenlos.",
+  "recResume": "Dieselbe Anfrage fortsetzen",
+  "recPending": "Analyse wird vorbereitet…",
+  "recWaiting": "Die Anfrage ist noch nicht bestätigt. Zum Prüfen des Ergebnisses fortsetzen.",
+  "recSaved": "Gespeicherte Analyse · Bedingungen können sich geändert haben",
+  "recFreshUntil": "Aktuell bis {time}",
+  "@recFreshUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recUnknownValidity": "Gültigkeitsdauer unbekannt",
+  "recNotGuaranteed": "KI interpretiert die verfügbaren Fakten. Ein Fang ist nicht garantiert.",
+  "recMissingHeading": "Fehlende Informationen",
+  "recDataComplete": "Daten: vollständig",
+  "recDataPartial": "Daten: teilweise",
+  "recDataInsufficient": "Daten: unzureichend",
+  "recLegalityUnknown": "Die Zulässigkeit ist nicht bestätigt. Örtliche Regeln prüfen.",
+  "recProhibited": "Für die angefragte Tätigkeit gilt ein Verbot.",
+  "recConfidence": "Subjektive Modelleinschätzung: {value}/1",
+  "@recConfidence": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "recUnitUsed": "Verbraucht: 1 Anfrage",
+  "recFree": "Gespeicherte Antwort · keine Anfrage verbraucht",
+  "recQuotaExhausted": "Keine KI-Anfragen im Kontingent verfügbar.",
+  "recServiceUnavailable": "KI-Analyse ist zurzeit nicht verfügbar.",
+  "recInvalid": "Die Antwort konnte nicht geprüft werden. Dieselbe Anfrage später fortsetzen.",
+  "recConnectionUnknown": "Verbindung unterbrochen. Das Ergebnis ist noch nicht bestätigt.",
+  "recRefreshFailed": "Aktuelle Bedingungen konnten nicht geprüft werden. Gespeicherte Antworten bleiben verfügbar.",
+  "recFailedNoCharge": "Anfrage fehlgeschlagen; kein Kontingent verbraucht.",
+  "recFuture": "Prognosen für kommende Tage können sich ändern.",
+  "recNoWaterbody": "Ein Gewässer auf der Karte auswählen oder auf nahe Gewässer warten.",
+  "recRefresh": "Gespeicherte Analyse prüfen",
+  "recWeather": "Wetter",
+  "recRules": "Regeln und Zugang",
+  "recRoute": "Route",
+  "recDepths": "Tiefen",
+  "recSpecies": "Artennachweise",
+  "recProfile": "Persönliche Vorlieben",
+  "recHistory": "Historie und Ausrüstung",
+  "recOtherData": "Weitere Umweltdaten"
 }

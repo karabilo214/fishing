@@ -21,6 +21,7 @@ final readonly class WaterbodyRankingController
 
     /** Current waterbody ranking from verified cache. Null means no reusable answer; never starts AI. */
     #[DocumentedResponse(200, type: 'array{data: array{sources: list<array<string, mixed>>, ranking: list<array<string, mixed>>, excluded: list<array<string, mixed>>, fact_claims: list<array<string, mixed>>, status: string, data_quality: string, missing_data: list<string>, valid_until: string|null, task_version: string, cached: bool, checked_at: string, warnings: list<string>}|null}')]
+    #[HeaderParameter('X-Account-Scope', description: 'Optional SHA-256 of the expected account UUID. A mismatch is rejected before processing.', required: false, type: 'string')]
     public function index(WaterbodyRankingRequest $request): JsonResponse
     {
         return response()->json(['data' => $this->recommendations->read($this->owner($request), $request->scope())]);
@@ -31,6 +32,7 @@ final readonly class WaterbodyRankingController
      */
     #[DocumentedResponse(200, type: 'array{data: array{sources: list<array<string, mixed>>, ranking: list<array<string, mixed>>, excluded: list<array<string, mixed>>, fact_claims: list<array<string, mixed>>, status: string, data_quality: string, missing_data: list<string>, valid_until: string|null, task_version: string, cached: bool, checked_at: string, warnings: list<string>, quota_units: int}}')]
     #[HeaderParameter('Idempotency-Key', description: 'Stable key for this user operation; 8–255 ASCII letters, digits or . _ : -.', required: true, type: 'string')]
+    #[HeaderParameter('X-Account-Scope', description: 'Optional SHA-256 of the expected account UUID. A mismatch is rejected before processing.', required: false, type: 'string')]
     public function generate(WaterbodyRankingRequest $request): JsonResponse
     {
         $result = $this->recommendations->generate($this->owner($request), $request->scope(), $request->header('Idempotency-Key', ''));
