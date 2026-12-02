@@ -14,10 +14,27 @@ import 'package:uuid/uuid.dart';
 
 /// Explicit requests have a durable key. Reads and resume never create a new
 /// key.
-class RecommendationsRepository {
-  new(this._db, this._api, {required this.isOwner, DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now;
+class RecommendationOperations<
+  S extends RecommendationContext,
+  T extends RecommendationResult
+> {
+  new(
+    AppDatabase db,
+    ApiClient api, {
+    required this.isOwner,
+    required this.readPath,
+    required this.operationType,
+    required this.deliveryField,
+    required this.decode,
+    DateTime Function()? clock,
+  }) : _db = db,
+       _api = api,
+       _clock = clock ?? DateTime.now;
 
+  final String readPath;
+  final String operationType;
+  final String deliveryField;
+  final T Function(S, Map<String, Object?>) decode;
   final AppDatabase _db;
   final ApiClient _api;
   final bool Function(String) isOwner;
@@ -27,18 +44,18 @@ class RecommendationsRepository {
 
   void dispose() => _closed = true;
 
-  Stream<SavedRecommendation> watch(RecommendationScope scope) =>
+  Stream<SavedRecommendation<T>> watch(S scope) =>
       (_db.select(_db.recommendationSnapshots)..where(
             (r) => r.userId.equals(scope.userId) & r.scopeKey.equals(scope.key),
           ))
           .watchSingleOrNull()
           .map((row) {
-            RecommendationAnswer? answer;
+            T? answer;
             if (!_closed && isOwner(scope.userId)) {
               final payload = row?.payload;
               if (payload != null) {
                 try {
-                  answer = _decode(jsonDecode(payload));
+                  answer = _decode(scope, jsonDecode(payload));
                 } on Object {
                   answer = null;
                 }
@@ -51,24 +68,24 @@ class RecommendationsRepository {
             );
           });
 
-  Stream<RecommendationRequestRow?> watchRequest(RecommendationScope scope) =>
+  Stream<RecommendationRequestRow?> watchRequest(S scope) =>
       (_db.select(_db.recommendationRequests)..where(
             (r) => r.userId.equals(scope.userId) & r.scopeKey.equals(scope.key),
           ))
           .watchSingleOrNull()
           .map((row) => !_closed && isOwner(scope.userId) ? row : null);
 
-  Future<void> refresh(RecommendationScope scope) async {
+  Future<void> refresh(S scope) async {
     await _requireOwner(scope);
     try {
       final response = await _api.get(
-        '/recommendations',
+        readPath,
         query: scope.query,
         accountId: scope.userId,
       );
       if (_closed || !isOwner(scope.userId)) return;
       final data = response['data'];
-      if (data != null) _decode(data);
+      if (data != null) _decode(scope, data);
       await _guarded(scope, () async {
         final old = await _snapshot(scope);
         await _db
@@ -103,7 +120,7 @@ class RecommendationsRepository {
   }
 
   /// Called only by an explicit button. A pending operation keeps its old key.
-  Future<void> request(RecommendationScope scope) async {
+  Future<void> request(S scope) async {
     await _requireOwner(scope);
     await _guarded(scope, () async {
       final old = await _request(scope);
@@ -128,10 +145,7 @@ class RecommendationsRepository {
 
   /// Resumes an already authorised request; never starts an unsolicited
   /// analysis.
-  Future<void> resume(
-    RecommendationScope scope, {
-    bool allowPost = false,
-  }) async {
+  Future<void> resume(S scope, {bool allowPost = false}) async {
     await _requireOwner(scope);
     final work = '${scope.userId}:${scope.key}';
     if (!_busy.add(work)) return;
@@ -142,7 +156,7 @@ class RecommendationsRepository {
       await _requireOwner(scope);
       final response = request.operationId == null
           ? await _api.post(
-              '/recommendations/generate',
+              '$readPath/generate',
               data: scope.query,
               idempotencyKey: request.requestKey,
               accountId: scope.userId,
@@ -154,7 +168,7 @@ class RecommendationsRepository {
       await _requireOwner(scope);
       final data = response['data'];
       if (data is! Map<String, Object?>) _invalid();
-      if (data.containsKey('recommendation')) {
+      if (data.containsKey(deliveryField)) {
         await _complete(scope, request, data, current: true);
         return;
       }
@@ -163,7 +177,7 @@ class RecommendationsRepository {
       if (id is! String ||
           !RegExp(r'^[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$')
               .hasMatch(id) ||
-          data['type'] != 'ai.daily_recommendation' ||
+          data['type'] != operationType ||
           !const [
             'pending',
             'running',
@@ -260,12 +274,12 @@ class RecommendationsRepository {
   }
 
   Future<void> _complete(
-    RecommendationScope scope,
+    S scope,
     RecommendationRequestRow request,
     Map<String, Object?> data, {
     required bool current,
   }) async {
-    _decode(data);
+    _decode(scope, data);
     final units = data['quota_units'];
     if (units != 0 && units != 1) _invalid();
     await _guarded(scope, () async {
@@ -294,13 +308,13 @@ class RecommendationsRepository {
   }
 
   Future<void> _saveRequest(
-    RecommendationScope scope,
+    S scope,
     String key,
     RecommendationRequestsCompanion changes,
   ) => _guarded(scope, () => _updateRequest(scope, key, changes));
 
   Future<int> _updateRequest(
-    RecommendationScope scope,
+    S scope,
     String key,
     RecommendationRequestsCompanion changes,
   ) =>
@@ -312,17 +326,14 @@ class RecommendationsRepository {
           ))
           .write(changes);
 
-  Future<void> _guarded(
-    RecommendationScope scope,
-    Future<void> Function() write,
-  ) async {
+  Future<void> _guarded(S scope, Future<void> Function() write) async {
     if (_closed) return;
     await _db.transaction(() async {
       if (await _authorised(scope)) await write();
     });
   }
 
-  Future<void> _requireOwner(RecommendationScope scope) async {
+  Future<void> _requireOwner(S scope) async {
     if (!await _authorised(scope)) {
       throw const ApiFailure(
         status: 401,
@@ -332,7 +343,7 @@ class RecommendationsRepository {
     }
   }
 
-  Future<bool> _authorised(RecommendationScope scope) async {
+  Future<bool> _authorised(S scope) async {
     if (_closed || !isOwner(scope.userId)) return false;
     final row = await (_db.select(
       _db.syncState,
@@ -349,12 +360,12 @@ class RecommendationsRepository {
         account['email_verified'] == true;
   }
 
-  Future<RecommendationSnapshotRow?> _snapshot(RecommendationScope scope) =>
+  Future<RecommendationSnapshotRow?> _snapshot(S scope) =>
       (_db.select(_db.recommendationSnapshots)..where(
             (r) => r.userId.equals(scope.userId) & r.scopeKey.equals(scope.key),
           ))
           .getSingleOrNull();
-  Future<RecommendationRequestRow?> _request(RecommendationScope scope) =>
+  Future<RecommendationRequestRow?> _request(S scope) =>
       (_db.select(_db.recommendationRequests)..where(
             (r) => r.userId.equals(scope.userId) & r.scopeKey.equals(scope.key),
           ))
@@ -364,10 +375,10 @@ class RecommendationsRepository {
     RecommendationRequestPhase.queued,
     RecommendationRequestPhase.running,
   ].contains(phase);
-  static RecommendationAnswer _decode(Object? value) {
+  T _decode(S scope, Object? value) {
     try {
       if (value is! Map<String, Object?>) _invalid();
-      return RecommendationAnswer.fromJson(value);
+      return decode(scope, value);
     } on Object {
       _invalid();
     }
@@ -376,6 +387,24 @@ class RecommendationsRepository {
   static Never _invalid() => throw const UnexpectedFailure(
     FormatException('Invalid recommendation response.'),
   );
+}
+
+class RecommendationsRepository
+    extends
+        RecommendationOperations<RecommendationScope, RecommendationAnswer> {
+  new(super.db, super.api, {required super.isOwner, super.clock})
+    : super(
+        readPath: '/recommendations',
+        operationType: 'ai.daily_recommendation',
+        deliveryField: 'recommendation',
+        decode: _daily,
+      );
+  static RecommendationAnswer _daily(
+    RecommendationScope scope,
+    Map<String, Object?> json,
+  ) => RecommendationAnswer.fromJson(json);
+  static bool pending(RecommendationRequestPhase phase) =>
+      RecommendationOperations.pending(phase);
 }
 
 final recommendationOwnerProvider = Provider<String?>(
@@ -395,9 +424,12 @@ final recommendationsRepositoryProvider = Provider<RecommendationsRepository>((
   ref.onDispose(repo.dispose);
   return repo;
 });
-final StreamProviderFamily<SavedRecommendation, RecommendationScope>
+final StreamProviderFamily<
+  SavedRecommendation<RecommendationAnswer>,
+  RecommendationScope
+>
 savedRecommendationProvider = StreamProvider.autoDispose
-    .family<SavedRecommendation, RecommendationScope>(
+    .family<SavedRecommendation<RecommendationAnswer>, RecommendationScope>(
       (ref, scope) => ref.watch(recommendationsRepositoryProvider).watch(scope),
     );
 final StreamProviderFamily<RecommendationRequestRow?, RecommendationScope>

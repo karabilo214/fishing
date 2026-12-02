@@ -5,8 +5,11 @@ import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
+import 'package:fishtactix/core/units/display_units.dart';
+import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/recommendations/data/device_timezone.dart';
+import 'package:fishtactix/features/recommendations/data/recommendation_clock.dart';
 import 'package:fishtactix/features/recommendations/data/recommendations_repository.dart';
 import 'package:fishtactix/features/recommendations/presentation/recommendations_section.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -15,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/network/fake_adapter.dart';
+import 'ranking_fixtures.dart';
 import 'recommendation_fixtures.dart';
 
 class FixedTimezone extends DeviceTimezone {
@@ -40,7 +44,8 @@ void main() {
   setUp(() async {
     db = AppDatabase(NativeDatabase.memory());
     adapter = FakeAdapter()
-      ..on('GET', '/recommendations', (_) => json(200, {'data': null}));
+      ..on('GET', '/recommendations', (_) => json(200, {'data': null}))
+      ..on('GET', '/recommendations/ranking', (_) => json(200, {'data': null}));
     await db
         .into(db.syncState)
         .insert(
@@ -57,6 +62,7 @@ void main() {
     bool guest = false,
     String language = 'en',
     double scale = 1,
+    bool compare = false,
   }) async {
     tester.view.physicalSize = const Size(430, 1000);
     tester.view.devicePixelRatio = 1;
@@ -66,6 +72,9 @@ void main() {
       ProviderScope(
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
+          displayUnitsProvider.overrideWithValue(
+            const AsyncData(DisplayUnits()),
+          ),
           apiClientProvider.overrideWithValue(
             ApiClient(
               Dio(BaseOptions(baseUrl: 'http://test/api/v1'))
@@ -90,9 +99,24 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           home: MediaQuery(
             data: MediaQueryData(textScaler: TextScaler.linear(scale)),
-            child: const Scaffold(
+            child: Scaffold(
               body: SingleChildScrollView(
-                child: RecommendationsSection(waterbodies: [_waterbody]),
+                child: RecommendationsSection(
+                  waterbodies: [
+                    _waterbody,
+                    if (compare)
+                      const SuggestedWaterbody(
+                        id: otherWaterbody,
+                        name: 'Other Lake',
+                        kind: 'lake',
+                        areaM2: null,
+                        latitude: null,
+                        longitude: null,
+                        distanceM: null,
+                        favorite: false,
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -194,16 +218,73 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('comparison starts only by tap and polls its own operation', (
+    tester,
+  ) async {
+    adapter
+      ..on(
+        'POST',
+        '/recommendations/ranking/generate',
+        (_) => json(202, {'data': rankingOperation('pending')}),
+      )
+      ..on(
+        'GET',
+        '/operations/$testOperation',
+        (_) => json(200, {'data': rankingOperation('succeeded')}),
+      );
+    await show(tester, compare: true);
+    expect(adapter.requests.where((r) => r.method == 'POST'), isEmpty);
+    final button = find.byKey(const ValueKey('ranking-request-2026-12-02'));
+    await tester.scrollUntilVisible(button, 250);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    adapter.on(
+      'GET',
+      '/recommendations/ranking',
+      (_) => json(200, {'data': rankingDelivery()}),
+    );
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('1. Other Lake'), findsOneWidget);
+    expect(adapter.requests.where((r) => r.method == 'POST'), hasLength(1));
+    expect(
+      adapter.requests.firstWhere((r) => r.method == 'POST').path,
+      '/recommendations/ranking/generate',
+    );
+    await close(tester);
+  });
+
+  testWidgets('week comparisons read seven days without automatic paid calls', (
+    tester,
+  ) async {
+    await show(tester, compare: true);
+    await tester.tap(find.text('7 days'));
+    await tester.pumpAndSettle();
+    final dates = adapter.requests
+        .where((r) => r.path == '/recommendations/ranking')
+        .map((r) => r.queryParameters['date'])
+        .toSet();
+    expect(dates, hasLength(7));
+    expect(adapter.requests.every((r) => r.method == 'GET'), isTrue);
+    await close(tester);
+  });
+
   for (final language in ['en', 'de', 'ru', 'uk']) {
     testWidgets(
       'fits large text in $language without overflow or automatic paid calls',
       (tester) async {
-        adapter.on(
-          'GET',
-          '/recommendations',
-          (_) => json(200, {'data': delivery()}),
-        );
-        await show(tester, language: language, scale: 2);
+        adapter
+          ..on(
+            'GET',
+            '/recommendations',
+            (_) => json(200, {'data': delivery()}),
+          )
+          ..on(
+            'GET',
+            '/recommendations/ranking',
+            (_) => json(200, {'data': rankingDelivery()}),
+          );
+        await show(tester, language: language, scale: 2, compare: true);
         expect(tester.takeException(), isNull);
         expect(adapter.requests.every((r) => r.method == 'GET'), isTrue);
         await close(tester);

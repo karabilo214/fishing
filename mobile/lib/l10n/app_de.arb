@@ -417,5 +417,32 @@
   "recSpecies": "Artennachweise",
   "recProfile": "Persönliche Vorlieben",
   "recHistory": "Historie und Ausrüstung",
-  "recOtherData": "Weitere Umweltdaten"
+  "recOtherData": "Weitere Umweltdaten",
+  "recRankingTitle": "Gewässer vergleichen",
+  "recRankingRequest": "Vergleichen · 1 Anfrage",
+  "recRankingEmpty": "Kein aktueller Vergleich für diesen Tag.",
+  "recRankingCost": "Ein Vergleich der angezeigten Gewässer verbraucht eine Anfrage. Aktuelle gespeicherte Ergebnisse sind kostenlos.",
+  "recRankingExcluded": "In dieser Analyse nicht empfohlen",
+  "recRankingNone": "Die Analyse hat kein geeignetes Gewässer vorgeschlagen.",
+  "recRankingMissing": "Einige Fakten fehlen. Prüfe die Gründe und die örtlichen Regeln vor dem Angeln.",
+  "recRankingSources": "Quellen",
+  "recRankingOpen": "Auf der Karte öffnen",
+  "recRankingTooMany": "Zu viele Gewässer für einen Vergleich (höchstens 64).",
+  "recRankingOrder": "KI-Reihenfolge · {date}",
+  "recRankingFallback": "Reihenfolge nach aktuellem experimentellem Aktivitätsindex",
+  "@recRankingOrder": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recRankingCandidates": "Verglichene Gewässer ({count})",
+  "@recRankingCandidates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

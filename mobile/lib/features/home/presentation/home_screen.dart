@@ -11,6 +11,11 @@ import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/home/presentation/waterbody_silhouette.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
+import 'package:fishtactix/features/recommendations/data/recommendations_repository.dart';
+import 'package:fishtactix/features/recommendations/data/waterbody_rankings_repository.dart';
+import 'package:fishtactix/features/recommendations/domain/recommendation.dart';
+import 'package:fishtactix/features/recommendations/domain/waterbody_ranking.dart';
+import 'package:fishtactix/features/recommendations/presentation/recommendation_calendar.dart';
 import 'package:fishtactix/features/recommendations/presentation/recommendations_section.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
@@ -20,6 +25,7 @@ import 'package:fishtactix/features/weather/presentation/weather_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Home (§6): where to go fishing. The offered waterbody on top with the
@@ -69,7 +75,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final status = ref.watch(weatherControllerProvider);
     final facts = ref.watch(weatherFactsProvider).value;
     final suggestions = ref.watch(suggestionsProvider).value ?? const [];
-    final ranked = rankByActivity(suggestions, {
+    final candidates = rankByActivity(suggestions, {
       for (final water in suggestions)
         water.id: ref
             .watch(
@@ -82,6 +88,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             )
             ?.index,
     });
+    final owner = ref.watch(recommendationOwnerProvider);
+    final period = ref.watch(recommendationPeriodProvider);
+    final calendar = ref.watch(recommendationCalendarProvider);
+    final day = recommendationDays(period, calendar).first;
+    WaterbodyRanking? comparison;
+    if (owner != null && candidates.length >= 2 && candidates.length <= 64) {
+      final timezone = ref.watch(recommendationTimezoneProvider).value;
+      if (timezone != null) {
+        final scope = WaterbodyRankingScope(
+          userId: owner,
+          waterbodyIds: candidates.map((w) => w.id),
+          date: RecommendationScope.day(day),
+          timezone: timezone,
+          language: Localizations.localeOf(context).languageCode,
+        );
+        ref.watch(rankingRefreshProvider(scope));
+        comparison = ref.watch(currentWaterbodyRankingProvider(scope));
+      }
+    }
+    final ranked = comparison?.order(candidates) ?? candidates;
     final units = ref.watch(displayUnitsProvider).value ?? const DisplayUnits();
     final format = MeasurementFormatter(units: units, l10n: l10n);
     final access = status.access;
@@ -94,7 +120,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appTitle)),
       body: RefreshIndicator(
-        onRefresh: () => _controller.refresh(force: true),
+        onRefresh: () async {
+          await _controller.refresh(force: true);
+          ref.invalidate(rankingRefreshProvider);
+        },
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.symmetric(vertical: 16),
@@ -124,6 +153,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  comparison == null
+                      ? l10n.recRankingFallback
+                      : l10n.recRankingOrder(
+                          DateFormat.MMMEd(l10n.localeName).format(day),
+                        ),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
               const SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -148,7 +188,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onOpen: _open,
                 ),
               ],
-            ] else if (access == LocationAccess.granted)
+            ] else if (comparison != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Text(l10n.recRankingNone),
+              )
+            else if (access == LocationAccess.granted)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: status.refreshing
@@ -158,7 +203,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: RecommendationsSection(waterbodies: ranked),
+              child: RecommendationsSection(waterbodies: candidates),
             ),
             const SizedBox(height: 16),
             Padding(

@@ -417,5 +417,32 @@
   "recSpecies": "Відомості про види",
   "recProfile": "Особисті вподобання",
   "recHistory": "Історія та снасті",
-  "recOtherData": "Інші відомості про умови"
+  "recOtherData": "Інші відомості про умови",
+  "recRankingTitle": "Порівняння водойм",
+  "recRankingRequest": "Порівняти · 1 запит",
+  "recRankingEmpty": "Немає актуального порівняння на цей день.",
+  "recRankingCost": "Одне порівняння показаних водойм — один запит. Актуальний кеш безплатний.",
+  "recRankingExcluded": "Не рекомендовані в цьому аналізі",
+  "recRankingNone": "Аналіз не запропонував відповідну водойму.",
+  "recRankingMissing": "Частина фактів відсутня. Перевірте причини вибору та місцеві правила перед риболовлею.",
+  "recRankingSources": "Джерела",
+  "recRankingOpen": "Відкрити на карті",
+  "recRankingTooMany": "Забагато водойм для одного порівняння (максимум 64).",
+  "recRankingOrder": "Порядок ШІ · {date}",
+  "recRankingFallback": "Порядок за поточним експериментальним індексом активності",
+  "@recRankingOrder": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recRankingCandidates": "Порівнювані водойми ({count})",
+  "@recRankingCandidates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -695,5 +695,32 @@
   "recSpecies": "Species evidence",
   "recProfile": "Personal preferences",
   "recHistory": "History and tackle",
-  "recOtherData": "Other environmental information"
+  "recOtherData": "Other environmental information",
+  "recRankingTitle": "Compare waterbodies",
+  "recRankingRequest": "Compare · 1 request",
+  "recRankingEmpty": "No current comparison for this day.",
+  "recRankingCost": "One comparison of the displayed waterbodies uses one request. Current cached results are free.",
+  "recRankingExcluded": "Not recommended in this analysis",
+  "recRankingNone": "The analysis did not suggest a suitable waterbody.",
+  "recRankingMissing": "Some facts are missing. Check the reasons and local rules before fishing.",
+  "recRankingSources": "Sources",
+  "recRankingOpen": "Open on map",
+  "recRankingTooMany": "Too many waterbodies to compare in one request (maximum 64).",
+  "recRankingOrder": "AI order · {date}",
+  "recRankingFallback": "Order by current experimental activity index",
+  "@recRankingOrder": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recRankingCandidates": "Compared waterbodies ({count})",
+  "@recRankingCandidates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

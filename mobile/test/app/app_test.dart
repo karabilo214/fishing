@@ -13,6 +13,8 @@ import 'package:fishtactix/core/session/account.dart';
 import 'package:fishtactix/core/sync/background_sync.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/profile/data/preferences_guest_data.dart';
+import 'package:fishtactix/features/recommendations/data/device_timezone.dart';
+import 'package:fishtactix/features/recommendations/data/recommendation_clock.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,6 +22,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/network/fake_adapter.dart';
+import '../features/recommendations/ranking_fixtures.dart';
 import '../features/weather/weather_fixtures.dart';
 
 const _account = Account(
@@ -65,35 +68,43 @@ void main() {
         );
   }
 
-  Widget app({Map<String, double?>? activity}) => ProviderScope(
-    overrides: [
-      if (activity != null)
-        waterbodyActivityProvider.overrideWith(
-          (ref, location) => WaterbodyActivity(
-            species: 'Esox lucius',
-            index: activity[location.id],
-            regional: false,
+  Widget app({Map<String, double?>? activity, DateTime Function()? clock}) =>
+      ProviderScope(
+        overrides: [
+          if (clock != null) ...[
+            recommendationClockProvider.overrideWithValue(clock),
+            deviceTimezoneProvider.overrideWithValue(const _UtcTimezone()),
+          ],
+          if (activity != null)
+            waterbodyActivityProvider.overrideWith(
+              (ref, location) => WaterbodyActivity(
+                species: 'Esox lucius',
+                index: activity[location.id],
+                regional: false,
+              ),
+            ),
+          appEnvironmentProvider.overrideWithValue(
+            const AppEnvironment(
+              env: AppEnv.dev,
+              apiBaseUrl: 'http://test/api/v1',
+            ),
           ),
-        ),
-      appEnvironmentProvider.overrideWithValue(
-        const AppEnvironment(env: AppEnv.dev, apiBaseUrl: 'http://test/api/v1'),
-      ),
-      appDatabaseProvider.overrideWithValue(db),
-      tokenStoreProvider.overrideWithValue(tokens),
-      backgroundSyncProvider.overrideWithValue(_NoBackgroundSync()),
-      locationServiceProvider.overrideWithValue(location),
-      // Offline: every request fails with a connection error (AC-001).
-      apiClientProvider.overrideWith(
-        (ref) => buildApiClient(
-          environment: ref.watch(appEnvironmentProvider),
-          store: tokens,
-          onSessionExpired: () async {},
-          adapter: adapter,
-        ),
-      ),
-    ],
-    child: const FishTactixApp(),
-  );
+          appDatabaseProvider.overrideWithValue(db),
+          tokenStoreProvider.overrideWithValue(tokens),
+          backgroundSyncProvider.overrideWithValue(_NoBackgroundSync()),
+          locationServiceProvider.overrideWithValue(location),
+          // Offline: every request fails with a connection error (AC-001).
+          apiClientProvider.overrideWith(
+            (ref) => buildApiClient(
+              environment: ref.watch(appEnvironmentProvider),
+              store: tokens,
+              onSessionExpired: () async {},
+              adapter: adapter,
+            ),
+          ),
+        ],
+        child: const FishTactixApp(),
+      );
 
   appTest('a new user sees the welcome screen', (tester) async {
     await tester.pumpWidget(app());
@@ -522,6 +533,52 @@ void main() {
     expect(find.text('Ваш умный помощник на рыбалке'), findsOneWidget);
   });
 
+  appTest(
+    'fresh AI order overrides activity and expires back to the labelled index',
+    (tester) async {
+      await signIn(verified: true);
+      var now = DateTime.utc(2026, 12, 2, 12);
+      location
+        ..state = LocationAccess.granted
+        ..point = const GridPoint(61, 24);
+      final ranking = rankingDelivery(until: '2026-12-02T12:00:02Z');
+      ((ranking['ranking']! as List)[0] as Map)['waterbody_id'] = 'w-near';
+      ((ranking['ranking']! as List)[1] as Map)['waterbody_id'] = 'w-far';
+      adapter
+        ..on('GET', '/waterbodies/nearby', (_) => json(200, nearbyData()))
+        ..on(
+          'GET',
+          '/weather/forecast',
+          (_) => json(200, {'data': forecastData()}),
+        )
+        ..on(
+          'GET',
+          '/recommendations/ranking',
+          (_) => json(200, {'data': ranking}),
+        );
+      await tester.pumpWidget(
+        app(activity: {'w-near': 50, 'w-far': 85}, clock: () => now),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('offered-w-near')), findsOneWidget);
+      expect(find.textContaining('AI order'), findsOneWidget);
+      now = DateTime.utc(2026, 12, 2, 12, 0, 2);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('offered-w-far')), findsOneWidget);
+      expect(
+        find.text('Order by current experimental activity index'),
+        findsOneWidget,
+      );
+      expect(
+        adapter.requests.where(
+          (r) => r.method == 'POST' && r.path.contains('recommendations'),
+        ),
+        isEmpty,
+      );
+    },
+  );
+
   appTest('a signed-in user opens the home screen without a network', (
     tester,
   ) async {
@@ -586,3 +643,9 @@ void appTest(String description, WidgetTesterCallback body) =>
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(milliseconds: 1));
     });
+
+class _UtcTimezone extends DeviceTimezone {
+  const new();
+  @override
+  Future<String?> read() async => 'UTC';
+}

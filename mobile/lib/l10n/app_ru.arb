@@ -417,5 +417,32 @@
   "recSpecies": "Сведения о видах",
   "recProfile": "Личные предпочтения",
   "recHistory": "История и снасти",
-  "recOtherData": "Другие сведения об условиях"
+  "recOtherData": "Другие сведения об условиях",
+  "recRankingTitle": "Сравнение водоёмов",
+  "recRankingRequest": "Сравнить · 1 запрос",
+  "recRankingEmpty": "Нет актуального сравнения на этот день.",
+  "recRankingCost": "Одно сравнение показанных водоёмов — один запрос. Актуальный кеш бесплатный.",
+  "recRankingExcluded": "Не рекомендованы в этом анализе",
+  "recRankingNone": "Анализ не предложил подходящий водоём.",
+  "recRankingMissing": "Часть фактов отсутствует. Проверьте причины выбора и местные правила перед рыбалкой.",
+  "recRankingSources": "Источники",
+  "recRankingOpen": "Открыть на карте",
+  "recRankingTooMany": "Слишком много водоёмов для одного сравнения (максимум 64).",
+  "recRankingOrder": "Порядок ИИ · {date}",
+  "recRankingFallback": "Порядок по текущему экспериментальному индексу активности",
+  "@recRankingOrder": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recRankingCandidates": "Сравниваемые водоёмы ({count})",
+  "@recRankingCandidates": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

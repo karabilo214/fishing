@@ -2,10 +2,20 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show immutable;
 
+abstract interface class RecommendationContext {
+  String get userId;
+  String get key;
+  Map<String, Object?> get query;
+}
+
+abstract interface class RecommendationResult {
+  DateTime? get effectiveUntil;
+}
+
 /// A day in the phone's explicitly identified time zone, never inferred from
 /// GPS.
 @immutable
-class RecommendationScope {
+class RecommendationScope implements RecommendationContext {
   const new({
     required this.userId,
     required this.waterbodyId,
@@ -14,13 +24,16 @@ class RecommendationScope {
     required this.language,
   });
 
+  @override
   final String userId;
   final String waterbodyId;
   final String date;
   final String timezone;
   final String language;
 
+  @override
   String get key => jsonEncode([waterbodyId, date, timezone, language]);
+  @override
   Map<String, Object?> get query => {
     'waterbody_id': waterbodyId,
     'date': date,
@@ -57,7 +70,7 @@ class RecommendationAdvice {
 
 /// The delivery wrapper is trusted only after type/range checks, not a
 /// quality claim.
-class RecommendationAnswer {
+class RecommendationAnswer implements RecommendationResult {
   const new({
     required this.advice,
     required this.status,
@@ -134,6 +147,7 @@ class RecommendationAnswer {
   final List<String> warnings;
   final String regulations;
   final DateTime checkedAt;
+  @override
   final DateTime? effectiveUntil;
 
   static Never _invalid() =>
@@ -155,13 +169,13 @@ class RecommendationAnswer {
   }
 }
 
-class SavedRecommendation {
+class SavedRecommendation<T extends RecommendationResult> {
   const new({
     required this.answer,
     required this.confirmedCurrent,
     required this.checkedAt,
   });
-  final RecommendationAnswer? answer;
+  final T? answer;
   final bool confirmedCurrent;
   final DateTime? checkedAt;
 

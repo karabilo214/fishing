@@ -6,20 +6,18 @@ import 'package:fishtactix/core/db/tables.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/core/theme/app_colors.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
-import 'package:fishtactix/features/recommendations/data/device_timezone.dart';
+import 'package:fishtactix/features/recommendations/data/recommendation_clock.dart';
 import 'package:fishtactix/features/recommendations/data/recommendations_repository.dart';
 import 'package:fishtactix/features/recommendations/domain/recommendation.dart';
+import 'package:fishtactix/features/recommendations/domain/waterbody_ranking.dart';
+import 'package:fishtactix/features/recommendations/presentation/recommendation_calendar.dart';
+import 'package:fishtactix/features/recommendations/presentation/recommendation_labels.dart';
+import 'package:fishtactix/features/recommendations/presentation/waterbody_ranking_day.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-
-final recommendationClockProvider = Provider<DateTime Function()>(
-  (ref) => DateTime.now,
-);
-
-enum _Period { today, tomorrow, week }
 
 /// Read-only background refresh; a model request needs an explicit signed-in
 /// tap.
@@ -33,9 +31,7 @@ class RecommendationsSection extends ConsumerStatefulWidget {
 
 class _RecommendationsSectionState
     extends ConsumerState<RecommendationsSection> {
-  late Future<String?> _timezone;
   late final AppLifecycleListener _lifecycle;
-  _Period _period = _Period.today;
   String? _selected;
   String _signature = '';
   List<RecommendationScope> _scopes = const [];
@@ -48,7 +44,6 @@ class _RecommendationsSectionState
   int _epoch = 0;
   Timer? _poll;
   Timer? _expiry;
-  Timer? _midnight;
   DateTime? _expiryAt;
 
   RecommendationsRepository get _repository =>
@@ -58,7 +53,6 @@ class _RecommendationsSectionState
   @override
   void initState() {
     super.initState();
-    _timezone = ref.read(deviceTimezoneProvider).read();
     _lifecycle = AppLifecycleListener(
       onStateChange: (state) {
         _visible = state == AppLifecycleState.resumed;
@@ -66,30 +60,13 @@ class _RecommendationsSectionState
           _poll?.cancel();
           _poll = null;
         } else if (mounted) {
-          _scheduleMidnight();
           setState(() {
-            _timezone = ref.read(deviceTimezoneProvider).read();
             _signature = '';
             _pollPaused = false;
           });
         }
       },
     );
-    _scheduleMidnight();
-  }
-
-  void _scheduleMidnight() {
-    _midnight?.cancel();
-    final now = _now;
-    final next = now.isUtc
-        ? DateTime.utc(now.year, now.month, now.day + 1)
-        : DateTime(now.year, now.month, now.day + 1);
-    _midnight = Timer(next.difference(now), () {
-      if (mounted) {
-        setState(() => _signature = '');
-        _scheduleMidnight();
-      }
-    });
   }
 
   @override
@@ -97,7 +74,6 @@ class _RecommendationsSectionState
     _lifecycle.dispose();
     _poll?.cancel();
     _expiry?.cancel();
-    _midnight?.cancel();
     super.dispose();
   }
 
@@ -193,7 +169,9 @@ class _RecommendationsSectionState
     });
   }
 
-  void _scheduleExpiry(List<SavedRecommendation?> answers) {
+  void _scheduleExpiry(
+    List<SavedRecommendation<RecommendationResult>?> answers,
+  ) {
     final dates = [
       for (final saved in answers)
         if (saved?.answer?.effectiveUntil case final DateTime until)
@@ -213,6 +191,8 @@ class _RecommendationsSectionState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final period = ref.watch(recommendationPeriodProvider);
+    final calendar = ref.watch(recommendationCalendarProvider);
     final owner = ref.watch(recommendationOwnerProvider);
     final heading = Text(
       l10n.recTitle,
@@ -296,15 +276,17 @@ class _RecommendationsSectionState
             Wrap(
               spacing: 8,
               children: [
-                for (final period in _Period.values)
+                for (final option in RecommendationPeriod.values)
                   ChoiceChip(
-                    label: Text(switch (period) {
-                      _Period.today => l10n.weatherToday,
-                      _Period.tomorrow => l10n.recTomorrow,
-                      _Period.week => l10n.recWeek,
+                    label: Text(switch (option) {
+                      RecommendationPeriod.today => l10n.weatherToday,
+                      RecommendationPeriod.tomorrow => l10n.recTomorrow,
+                      RecommendationPeriod.week => l10n.recWeek,
                     }),
-                    selected: period == _period,
-                    onSelected: (_) => setState(() => _period = period),
+                    selected: option == period,
+                    onSelected: (_) => ref
+                        .read(recommendationPeriodProvider.notifier)
+                        .select(option),
                   ),
               ],
             ),
@@ -316,7 +298,7 @@ class _RecommendationsSectionState
             const SizedBox(height: 8),
             Text(l10n.recCost, style: Theme.of(context).textTheme.bodySmall),
             FutureBuilder<String?>(
-              future: _timezone,
+              future: ref.watch(recommendationTimezoneProvider.future),
               builder: (context, snapshot) {
                 if (snapshot.connectionState != ConnectionState.done) {
                   return const LinearProgressIndicator();
@@ -327,24 +309,15 @@ class _RecommendationsSectionState
                     children: [
                       Text(l10n.recTimezoneUnavailable),
                       TextButton(
-                        onPressed: () => setState(
-                          () => _timezone = ref
-                              .read(deviceTimezoneProvider)
-                              .read(),
-                        ),
+                        onPressed: () =>
+                            ref.invalidate(recommendationTimezoneProvider),
                         child: Text(l10n.recRefresh),
                       ),
                     ],
                   );
                 }
                 final now = _now;
-                final offsets = _period == _Period.week
-                    ? List.generate(7, (i) => i)
-                    : [if (_period == _Period.tomorrow) 1 else 0];
-                final days = [
-                  for (final offset in offsets)
-                    DateTime(now.year, now.month, now.day + offset),
-                ];
+                final days = recommendationDays(period, calendar);
                 final scopes = [
                   for (final day in days)
                     RecommendationScope(
@@ -381,7 +354,7 @@ class _RecommendationsSectionState
                       l10n.recTimezone(timezone),
                       style: Theme.of(context).textTheme.labelSmall,
                     ),
-                    if (_period != _Period.today)
+                    if (period != RecommendationPeriod.today)
                       Text(
                         l10n.recFuture,
                         style: Theme.of(context).textTheme.bodySmall,
@@ -396,7 +369,23 @@ class _RecommendationsSectionState
                     ),
                     if (_refreshing) const LinearProgressIndicator(),
                     if (_refreshFailed) _Notice(text: l10n.recRefreshFailed),
-                    for (var i = 0; i < scopes.length; i++)
+                    if (widget.waterbodies.length > 64)
+                      Text(l10n.recRankingTooMany),
+                    for (var i = 0; i < scopes.length; i++) ...[
+                      if (widget.waterbodies.length >= 2 &&
+                          widget.waterbodies.length <= 64)
+                        WaterbodyRankingDay(
+                          key: ValueKey('ranking-${scopes[i].date}'),
+                          scope: WaterbodyRankingScope(
+                            userId: owner,
+                            waterbodyIds: widget.waterbodies.map((w) => w.id),
+                            date: scopes[i].date,
+                            timezone: timezone,
+                            language: scopes[i].language,
+                          ),
+                          waterbodies: widget.waterbodies,
+                          compact: scopes.length > 1,
+                        ),
                       _DayCard(
                         day: days[i],
                         saved: answers[i],
@@ -407,6 +396,7 @@ class _RecommendationsSectionState
                         busy: _requesting != null,
                         onRequest: () => unawaited(_request(scopes[i])),
                       ),
+                    ],
                   ],
                 );
               },
@@ -430,7 +420,7 @@ class _DayCard extends StatelessWidget {
     required this.onRequest,
   });
   final DateTime day;
-  final SavedRecommendation? saved;
+  final SavedRecommendation<RecommendationAnswer>? saved;
   final RecommendationRequestRow? request;
   final DateTime now;
   final bool currentAllowed;
@@ -512,8 +502,10 @@ class _DayCard extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    {for (final gap in answer.missingData) _gap(l10n, gap)}
-                        .join(', '),
+                    {
+                      for (final gap in answer.missingData)
+                        recommendationGap(l10n, gap),
+                    }.join(', '),
                   ),
                 ),
               ],
@@ -572,16 +564,6 @@ class _DayCard extends StatelessWidget {
     'ai_response_invalid' => l10n.recInvalid,
     'network_unknown' => l10n.recConnectionUnknown,
     _ => l10n.recServiceUnavailable,
-  };
-  static String _gap(AppLocalizations l10n, String field) => switch (field) {
-    'weather' || 'astronomy' || 'weather_alerts' => l10n.recWeather,
-    'regulations' || 'accessibility' => l10n.recRules,
-    'route' => l10n.recRoute,
-    'depths' => l10n.recDepths,
-    'species' => l10n.recSpecies,
-    'profile' => l10n.recProfile,
-    'history' || 'tackle' => l10n.recHistory,
-    _ => l10n.recOtherData,
   };
 }
 
