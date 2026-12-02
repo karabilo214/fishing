@@ -1,0 +1,101 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Recommendation\Application;
+
+use App\Modules\Recommendation\Application\Cache\DailyRecommendationCache;
+use App\Modules\Recommendation\Domain\Models\DailyRecommendationInput;
+use App\Shared\Contracts\Ai\AiConfigurationUnavailable;
+use App\Shared\Contracts\Ai\AiTaskPlan;
+use App\Shared\Contracts\Ai\AiTaskType;
+use App\Shared\Contracts\Ai\AiUnavailable;
+use App\Shared\Contracts\Operations\OperationContext;
+use App\Shared\Contracts\Operations\Operations;
+use App\Shared\Contracts\Recommendation\DailyFactsRequest;
+use App\Shared\Infrastructure\Operations\Operation;
+use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Config\Repository;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
+final readonly class DailyRecommendations
+{
+    public function __construct(
+        private DailyFactCollector $facts,
+        private DailyRecommendationCache $cache,
+        private AiTaskPlan $plan,
+        private Operations $operations,
+        private Repository $config,
+    ) {}
+
+    /** @param array{waterbody_id: string, date: string, timezone: string, language: string} $scope
+     * @return array<string, mixed>|null
+     */
+    public function read(string $userId, array $scope): ?array
+    {
+        try {
+            $configurations = $this->plan->configurations(AiTaskType::DailyRecommendation);
+        } catch (AiUnavailable|AiConfigurationUnavailable) {
+            return null;
+        }
+        return $this->cached($userId, $this->input($userId, $scope), $configurations);
+    }
+
+    /** @param non-empty-list<\App\Shared\Contracts\Ai\AiTaskConfiguration> $configurations
+     * @return array<string, mixed>|null
+     */
+    private function cached(string $userId, string $input, array $configurations): ?array
+    {
+        foreach ($configurations as $configuration) {
+            $checked = $this->cache->read($configuration, new OperationContext((string) Str::uuid(), $userId, []), $input);
+            if ($checked !== null) {
+                return DailyRecommendationDelivery::result($checked, $configuration->version, true);
+            }
+        }
+        return null;
+    }
+
+    /** @param array{waterbody_id: string, date: string, timezone: string, language: string} $scope
+     * @return Operation|array<string, mixed>
+     */
+    public function generate(string $userId, array $scope, string $requestKey): Operation|array
+    {
+        // Resolve a durable repeat before consulting fresh weather or a potentially changed configuration.
+        if ($this->operations->findRequest($userId, DailyRecommendationHandler::TYPE, $requestKey) !== null) {
+            return $this->operations->start($userId, DailyRecommendationHandler::TYPE, $scope, $requestKey);
+        }
+        $configurations = $this->plan->configurations(AiTaskType::DailyRecommendation);
+        $input = $this->input($userId, $scope);
+        $cached = $this->cached($userId, $input, $configurations);
+        if ($cached !== null) {
+            return $cached;
+        }
+        if ($this->config->get('recommendation.generation_enabled') !== true) {
+            throw new AiUnavailable();
+        }
+        return DB::transaction(function () use ($userId, $scope, $requestKey, $input): Operation {
+            $operation = $this->operations->start($userId, DailyRecommendationHandler::TYPE, $scope, $requestKey);
+            DailyRecommendationInput::query()->firstOrCreate(
+                ['operation_id' => $operation->id],
+                ['user_id' => $userId, 'input_json' => $input, 'created_at' => CarbonImmutable::now('UTC')],
+            );
+            return $operation;
+        });
+    }
+
+    /** @param array{waterbody_id: string, date: string, timezone: string, language: string} $scope */
+    private function input(string $userId, array $scope): string
+    {
+        return json_encode(['schema_version' => 'ai-input/v1', 'task_type' => AiTaskType::DailyRecommendation->value,
+            'language' => $scope['language'], 'facts' => $this->facts->collect(new DailyFactsRequest(
+                $scope['waterbody_id'],
+                $scope['date'],
+                $scope['timezone'],
+                CarbonImmutable::now('UTC')->toDateTimeImmutable(),
+                $userId,
+            )),
+            'relevant_history' => [], 'tackle' => [], 'constraints' => [], 'photos' => []], JSON_THROW_ON_ERROR);
+    }
+
+}

@@ -843,6 +843,224 @@
                 }
             }
         },
+        "/recommendations": {
+            "get": {
+                "operationId": "recommendation.index",
+                "summary": "Current daily recommendation from verified cache. Null means no reusable answer; never starts AI",
+                "tags": [
+                    "Recommendation"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "timezone",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "language",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "en",
+                                "de",
+                                "ru",
+                                "uk"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": [
+                                                "object",
+                                                "null"
+                                            ],
+                                            "properties": {
+                                                "recommendation": {},
+                                                "task_version": {
+                                                    "type": "string"
+                                                },
+                                                "cached": {
+                                                    "type": "boolean"
+                                                },
+                                                "checked_at": {
+                                                    "type": "string"
+                                                },
+                                                "regulations": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                        "allowed",
+                                                        "prohibited",
+                                                        "unknown"
+                                                    ]
+                                                },
+                                                "warnings": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "recommendation",
+                                                "task_version",
+                                                "cached",
+                                                "checked_at",
+                                                "regulations",
+                                                "warnings"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/recommendations/generate": {
+            "post": {
+                "operationId": "recommendation.generate",
+                "summary": "Generate a daily recommendation asynchronously, or return a free verified cache hit (200).\nA queued operation returns 202 with Location; poll GET /operations/{id} for its checked result",
+                "tags": [
+                    "Recommendation"
+                ],
+                "parameters": [
+                    {
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": true,
+                        "description": "Stable key for this user operation; 8\u2013255 ASCII letters, digits or . _ : -.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DailyRecommendationRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "`OperationResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OperationResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "quota_units": {
+                                                    "type": "integer",
+                                                    "const": 0
+                                                }
+                                            },
+                                            "required": [
+                                                "quota_units"
+                                            ],
+                                            "additionalProperties": {}
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/auth/token/refresh": {
             "post": {
                 "operationId": "auth.refreshToken",
@@ -2387,6 +2605,38 @@
                     "code"
                 ],
                 "title": "ConfirmDeletionRequest"
+            },
+            "DailyRecommendationRequest": {
+                "type": "object",
+                "properties": {
+                    "waterbody_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "timezone": {
+                        "type": "string"
+                    },
+                    "language": {
+                        "type": "string",
+                        "enum": [
+                            "en",
+                            "de",
+                            "ru",
+                            "uk"
+                        ]
+                    }
+                },
+                "required": [
+                    "waterbody_id",
+                    "date",
+                    "timezone",
+                    "language"
+                ],
+                "title": "DailyRecommendationRequest"
             },
             "DeviceResource": {
                 "type": "object",

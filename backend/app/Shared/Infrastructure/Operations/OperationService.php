@@ -31,6 +31,12 @@ final class OperationService implements Operations
         private readonly Quotas $quotas,
     ) {}
 
+    public function findRequest(string $userId, string $type, string $idempotencyKey): ?Operation
+    {
+        return Operation::query()->where('user_id', $userId)->where('type', $type)
+            ->where('quota_request_key', hash('sha256', $idempotencyKey))->first();
+    }
+
     public function start(string $userId, string $type, array $payload = [], ?string $idempotencyKey = null): Operation
     {
         $handler = $this->handler($type);

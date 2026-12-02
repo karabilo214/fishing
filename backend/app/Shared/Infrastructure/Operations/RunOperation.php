@@ -7,6 +7,7 @@ namespace App\Shared\Infrastructure\Operations;
 use App\Shared\Contracts\Operations\OperationContext;
 use App\Shared\Contracts\Operations\OperationStatus;
 use App\Shared\Contracts\Operations\QuotaOperationHandler;
+use App\Shared\Contracts\Operations\QuotaResultAccounting;
 use App\Shared\Contracts\Quota\Quotas;
 use App\Shared\Exceptions\ApiException;
 use App\Shared\Exceptions\ErrorCode;
@@ -81,7 +82,8 @@ final class RunOperation implements ShouldQueue
 
             return;
         }
-        $this->finish($operation, OperationStatus::Succeeded, result: $result);
+        $consume = ! $handler instanceof QuotaResultAccounting || $handler->consumesQuota($context, $result);
+        $this->finish($operation, OperationStatus::Succeeded, result: $result, consumeQuota: $consume);
     }
 
     /**
@@ -136,16 +138,16 @@ final class RunOperation implements ShouldQueue
      * @param  array<string, mixed>|null  $result
      * @param  array{code: string, title: string}|null  $error
      */
-    private function finish(Operation $operation, OperationStatus $status, ?array $result = null, ?array $error = null): void
+    private function finish(Operation $operation, OperationStatus $status, ?array $result = null, ?array $error = null, bool $consumeQuota = true): void
     {
-        DB::transaction(function () use ($operation, $status, $result, $error): void {
+        DB::transaction(function () use ($operation, $status, $result, $error, $consumeQuota): void {
             $locked = Operation::query()->lockForUpdate()->find($operation->id);
             if ($locked === null || $locked->status->isFinished()) {
                 return; // A delayed failure must never overwrite another attempt's success.
             }
             $quotas = app(Quotas::class);
             if ($quotas->reservation($locked->user_id, $locked->id) !== null) {
-                if ($status === OperationStatus::Succeeded) {
+                if ($status === OperationStatus::Succeeded && $consumeQuota) {
                     $quotas->validated($locked->user_id, $locked->id);
                     $quotas->commit($locked->user_id, $locked->id);
                 } else {
