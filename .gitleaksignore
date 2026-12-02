@@ -5,3 +5,12 @@ d3e2dd18f86d66b2c29d7ac57c36841a1646afe0:backend/app/Modules/Waterbody/Infrastru
 2f4d8afdded8e5e0bd8375a35e23905a43ad16b0:tools/bite_research/dutch_angler_screen_20261130.json:generic-api-key:6
 c394469d3c776867eaafdd0c9d81b595ee1e5637:tools/bite_research/ukraine_target_review.json:generic-api-key:155
 c394469d3c776867eaafdd0c9d81b595ee1e5637:tools/bite_research/ukraine_target_review.json:generic-api-key:162
+
+# Reviewed synthetic public Idempotency-Key fixture values, not credentials.
+a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/TackleRecognitionTest.php:generic-api-key:74
+a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/TackleRecognitionTest.php:generic-api-key:102
+a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/TackleRecognitionTest.php:generic-api-key:113
+a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/TackleRecognitionTest.php:generic-api-key:133
+a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/TackleRecognitionTest.php:generic-api-key:156
+a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/TackleRecognitionTest.php:generic-api-key:165
+a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/TackleRecognitionTest.php:generic-api-key:170
