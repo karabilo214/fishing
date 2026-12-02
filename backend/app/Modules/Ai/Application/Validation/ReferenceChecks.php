@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Ai\Application\Validation;
 
+use App\Modules\Ai\Application\Ranking\RankingInput;
 use App\Shared\Contracts\Ai\AiObjectKind;
 use App\Shared\Contracts\Ai\AiRejectionReason;
 use App\Shared\Contracts\Ai\AiResponseRejected;
@@ -69,6 +70,11 @@ final readonly class ReferenceChecks
         $this->access->check($owner, AiObjectKind::Account, $owner);
         if ($waterbody !== null) {
             $this->access->check($owner, AiObjectKind::Waterbody, $waterbody, $waterbody);
+        }
+        if ($input->schema_version === 'ai-ranking-input/v1') {
+            foreach ((new RankingInput($input, \Carbon\CarbonImmutable::now('UTC')))->candidates as $candidate) {
+                $this->access->check($owner, AiObjectKind::Waterbody, $candidate['waterbody_id'], $candidate['waterbody_id']);
+            }
         }
         $tackle = $this->contextRecords($owner, AiObjectKind::Tackle, ValidationValues::objects($input->tackle), $waterbody, $facts);
         $this->contextRecords($owner, AiObjectKind::Session, ValidationValues::objects($input->relevant_history), $waterbody, $facts);

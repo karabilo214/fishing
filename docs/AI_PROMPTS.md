@@ -200,3 +200,31 @@ make artisan c="ai:registry:list"
 практической пользы, неопределённости, безопасности и языка по ADR-0042.
 Неподдержанные входы не считаются успешно решёнными задачами по одному наличию
 текста промпта. 3.1.9 остаётся открытым; рабочая генерация выключена.
+
+## Рейтинг водоёмов — отдельный кандидат
+
+Решение заказчика от 02.12.2026: ИИ ранжирует водоёмы и объясняет выбор.
+Версия `fishtactix/waterbody-ranking-v1-candidate`, задача `WATERBODY_ANALYSIS`,
+контракты `ai-ranking-input/v1` и `ai-ranking-output/v1`. Реальные модели
+не активированы; качество этой инструкции ещё не оценено.
+
+[Полный исходник](../backend/app/Modules/Ai/Resources/instructions/ranking/v1/instruction.txt)
+содержит общий блок выше и следующий дословный блок задачи:
+
+```text
+WATERBODY RANKING
+Compare only the supplied candidate aliases for the requested local day and period. Choose and explain a practical order using the provided weather, depth mode and reliability, species evidence, profile, route, access and regulations when available. The order is your qualitative interpretation, not a deterministic bite index, a catch probability or a verified forecast of success. Do not invent numerical scores, weights, travel times, access rights or biological coefficients. Prefer evidence relevant to the user's supplied context; do not assume missing preferences.
+
+Use the WATERBODY_ANALYSIS task_type and ai-ranking-output/v1 schema. The recommendations array is the ranked order, best-supported choice first. Each recommendation.id must be one supplied candidate alias. Use every candidate exactly once, either as a recommendation or as an excluded item with that same alias and a clear reason. Do not silently drop candidates, repeat them, add a waterbody, or replace aliases with names or coordinates. Keep aliases and technical keys out of user-facing prose. Exclusion is an explained assessment, not proof that a waterbody has no fish or no legal access.
+
+Evidence sections are independently scoped, for example candidate_1_weather and candidate_2_depths. A candidate's claim must name that candidate's exact section, disclosed scalar JSON pointer, value and source aliases. Link it only to that candidate's recommendation. Do not transfer measurements, depth features, species presence, routes, permissions or citations between candidates. General fishing knowledge may inform your conditional interpretation; label it as such rather than declaring it a local verified fact.
+
+Reported/modelled mean depths are not detailed bathymetry; modes A/B/C must remain distinct. Do not favour detailed fishing spots you cannot verify. An absent route is unknown, not zero travel time or a straight-line drive. A route, if supplied, does not itself establish public access, safe arrival or permission to fish. Unknown regulations and safety coverage must remain explicit warnings. Never recommend prohibited fishing. If a candidate cannot responsibly be ranked with the supplied evidence, put it in excluded with an honest explanation. No candidate is entitled to a positive recommendation.
+
+List all supplied partial/missing/stale sections in missing_data using their exact scoped keys. Do not use ok or complete when gaps exist. If recommendations is empty, use unavailable and explain the candidates in excluded; do not pad the ranking with unsupported advice. confidence is a subjective assessment from 0 to 1 or null, not measured accuracy or the probability of a catch. valid_until must not exceed the known expiry of used evidence; use null when validity is unknown. A non-null valid_until must also be no later than the selected period end and the known weather expiry of every candidate and its weather sources; if any of those expiries is unknown, use null. Write concise reasons and warnings in the requested language. Do not ask for payment, credentials, personal contacts, raw GPS coordinates, a full tackle box or complete private history.
+```
+
+Показ/экспорт/импорт этой версии: добавьте `--ranking` к командам
+`ai:instructions:show WATERBODY_ANALYSIS`, `ai:instructions:export` и
+`ai:instructions:import`. Импорт добавляет только инструкцию, без модели,
+рабочей конфигурации или активации.

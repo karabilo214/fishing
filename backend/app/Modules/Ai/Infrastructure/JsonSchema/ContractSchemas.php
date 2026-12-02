@@ -13,6 +13,8 @@ use stdClass;
 final readonly class ContractSchemas
 {
     private const array SCHEMAS = [
+        'ai-ranking-input/v1' => ['input', 'ai-ranking-input.v1.json', '33e8b8ec9bf73220caf19fe96fa967723501f96e03f4aad43c7a350b4673f5e8'],
+        'ai-ranking-output/v1' => ['output', 'ai-ranking-output.v1.json', '0e4dde6a37d158c13f3ab0ba48ccad4317f6e99e58ed7076f4b212a0d196db1b'],
         'ai-input/v1' => ['input', 'ai-input.v1.json', 'f22d2079bedc228b2e931fe073c2b4b2513804a2839e4ff9dab952e56b371b62'],
         'ai-output/v1' => ['output', 'ai-output.v1.json', 'b4d666c304b8ce07862453447d1f2310f095cf58e5ca1a46d4091b7b1c573cce'],
         'ai-output/v2' => ['output', 'ai-output.v2.json', '5b4a6f60762f8df6bb3dad484d479210764db4b5d5f0097bc0f52074f8ff2316'],
@@ -22,6 +24,9 @@ final readonly class ContractSchemas
 
     public function read(AiTaskType $task, AiContractDirection $direction, string $version): string
     {
+        if (str_starts_with($version, 'ai-ranking-') && $task !== AiTaskType::WaterbodyAnalysis) {
+            throw new AiConfigurationUnavailable();
+        }
         $entry = self::SCHEMAS[$version] ?? null;
         if ($entry === null || $entry[0] !== $direction->value) {
             throw new AiConfigurationUnavailable();

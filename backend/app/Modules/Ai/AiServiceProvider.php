@@ -9,6 +9,7 @@ use App\Modules\Ai\Application\Generation\GenerationGateway;
 use App\Modules\Ai\Application\Generation\ModelAdapters;
 use App\Modules\Ai\Application\Generation\TaskPlan;
 use App\Modules\Ai\Application\Instructions\BundledInstructions;
+use App\Modules\Ai\Application\Instructions\RankingInstructions;
 use App\Modules\Ai\Application\JsonContracts;
 use App\Modules\Ai\Application\TaskRegistry;
 use App\Modules\Ai\Application\Validation\AnswerValidator;
@@ -43,6 +44,7 @@ final class AiServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(RankingInstructions::class, fn(): RankingInstructions => new RankingInstructions($this->modulePath('Resources/instructions/ranking/v1/instruction.txt')));
         $this->app->singleton(BundledInstructions::class, fn(): BundledInstructions => new BundledInstructions($this->modulePath('Resources/instructions/v1')));
         $this->app->singleton(EvaluationCorpus::class, fn(): EvaluationCorpus => new EvaluationCorpus($this->modulePath('Resources/evaluation/cases.v1.jsonl')));
         $this->app->singleton(ObjectAccess::class, static function (Application $app): ObjectAccess {

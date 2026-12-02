@@ -7,6 +7,7 @@ namespace App\Modules\Recommendation;
 use App\Modules\Recommendation\Application\BiteIndexService;
 use App\Modules\Recommendation\Application\DailyFactCollector;
 use App\Modules\Recommendation\Application\DailyRecommendationHandler;
+use App\Modules\Recommendation\Application\Ranking\WaterbodyRankingHandler;
 use App\Modules\Recommendation\Infrastructure\Console\BiteIndexCommand;
 use App\Modules\Recommendation\Infrastructure\Console\DailyFactsCommand;
 use App\Modules\Recommendation\Infrastructure\Console\ResearchPreviewCommand;
@@ -22,7 +23,7 @@ final class RecommendationServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         parent::register();
-        $this->app->tag([DailyRecommendationHandler::class], OperationHandler::TAG);
+        $this->app->tag([DailyRecommendationHandler::class, WaterbodyRankingHandler::class], OperationHandler::TAG);
         $this->app->singleton(BiteIndexService::class);
         $this->app->bind(DailyFactCollector::class, static function (Application $app): DailyFactCollector {
             $sources = [];

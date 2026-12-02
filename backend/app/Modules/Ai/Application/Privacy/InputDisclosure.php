@@ -13,6 +13,7 @@ use stdClass;
 final readonly class InputDisclosure
 {
     public const string VERSION = 'ai-disclosure/v1';
+    public const string RANKING_VERSION = 'ai-ranking-disclosure/v1';
 
     /** @var array<string, mixed> */
     private const array DATA = [
@@ -57,16 +58,18 @@ final readonly class InputDisclosure
         if (! $input->facts instanceof stdClass || ! $input->facts->sections instanceof stdClass) {
             throw new AiDisclosureUnavailable();
         }
+        $ranking = ($input->schema_version ?? null) === 'ai-ranking-input/v1';
         $sections = new stdClass();
         $sources = [];
         $aliases = [];
         foreach (get_object_vars($input->facts->sections) as $name => $section) {
-            if (! in_array($name, self::SECTIONS, true) || ! $section instanceof stdClass) {
+            $base = $ranking ? preg_replace('/^candidate_[1-9][0-9]*_/', '', $name) : $name;
+            if (! in_array($base, self::SECTIONS, true) || ! $section instanceof stdClass) {
                 throw new AiDisclosureUnavailable();
             }
             $data = null;
             if ($section->data !== null) {
-                $shape = self::DATA[$name] ?? null;
+                $shape = self::DATA[$base] ?? null;
                 if ($shape === null) {
                     throw new AiDisclosureUnavailable();
                 }
@@ -97,11 +100,25 @@ final readonly class InputDisclosure
         }
         $facts = ['collected_at' => $this->select($input->facts->collected_at, 'instant'), 'sections' => $sections, 'gaps' => $input->facts->gaps];
         // The daily collector's period is needed, its catalogue UUID and reference point are not.
-        if (AiTaskType::tryFrom($input->task_type) === AiTaskType::DailyRecommendation) {
+        if (AiTaskType::tryFrom($input->task_type) === AiTaskType::DailyRecommendation || $ranking) {
             $facts['period'] = $this->select($input->facts->period, ['start' => 'instant', 'end_exclusive' => 'instant']);
         }
-        return new Disclosure(json_encode(['schema_version' => self::VERSION, 'task_type' => $input->task_type,
-            'language' => $language, 'facts' => $facts], JSON_THROW_ON_ERROR), $sources, $sections);
+        $document = ['schema_version' => $ranking ? self::RANKING_VERSION : self::VERSION, 'task_type' => $input->task_type,
+            'language' => $language, 'facts' => $facts];
+        if ($ranking) {
+            if (! is_array($input->candidates)) {
+                throw new AiDisclosureUnavailable();
+            }
+            $document['candidates'] = [];
+            foreach ($input->candidates as $candidate) {
+                if (! $candidate instanceof stdClass || ! is_string($candidate->id ?? null)
+                    || preg_match('/^candidate_[1-9][0-9]*$/D', $candidate->id) !== 1 || strlen($candidate->id) > 32) {
+                    throw new AiDisclosureUnavailable();
+                }
+                $document['candidates'][] = ['id' => $candidate->id];
+            }
+        }
+        return new Disclosure(json_encode($document, JSON_THROW_ON_ERROR), $sources, $sections);
     }
 
     private function select(mixed $value, mixed $shape): mixed

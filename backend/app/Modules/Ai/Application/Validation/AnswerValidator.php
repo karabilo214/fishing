@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Ai\Application\Validation;
 
+use App\Modules\Ai\Application\Ranking\RankingAnswerValidator;
 use App\Shared\Contracts\Ai\AiAnswerValidation;
 use App\Shared\Contracts\Ai\AiContractViolation;
 use App\Shared\Contracts\Ai\AiJsonContracts;
@@ -23,7 +24,10 @@ final readonly class AnswerValidator implements AiAnswerValidation
 
     public function validate(AiTaskConfiguration $configuration, OperationContext $context, string $inputJson, string $outputJson, array $zoneIds = []): CheckedAiAnswer
     {
-        if ($configuration->outputContractVersion !== 'ai-output/v2') {
+        if (($configuration->inputContractVersion === 'ai-ranking-input/v1') !== ($configuration->outputContractVersion === 'ai-ranking-output/v1')) {
+            throw new AiResponseRejected(AiRejectionReason::Structure);
+        }
+        if (! in_array($configuration->outputContractVersion, ['ai-output/v2', 'ai-ranking-output/v1'], true)) {
             throw new AiResponseRejected(AiRejectionReason::Structure);
         }
         try {
@@ -36,6 +40,12 @@ final readonly class AnswerValidator implements AiAnswerValidation
             throw new AiResponseRejected(AiRejectionReason::Structure);
         }
         $now = CarbonImmutable::now('UTC');
+        if ($configuration->outputContractVersion === 'ai-ranking-output/v1') {
+            if ($configuration->inputContractVersion !== 'ai-ranking-input/v1') {
+                throw new AiResponseRejected(AiRejectionReason::Structure);
+            }
+            return (new RankingAnswerValidator($this->references, $this->claims, $this->rules))->validate($context, $input, $output, $inputJson, $now);
+        }
         $facts = new FactSnapshot($input->facts, $now);
         $this->references->check($context, $input, $output, $facts, $now, $zoneIds);
         $decision = $this->rules->decision($context, $inputJson, $now);
