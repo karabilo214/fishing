@@ -52,7 +52,7 @@ final readonly class AnthropicMessagesAdapter implements \App\Shared\Contracts\A
             return new AiModelReply('', AiModelReplyStatus::Refused, $usage, $envelope->requestId);
         }
         if ($envelope->status < 200 || $envelope->status >= 300 || $body === null) {
-            throw new AiCallFailure($usage, $envelope->requestId, $envelope->transient() || ($envelope->status >= 200 && $envelope->status < 300), ambiguous: $call->images !== [] && ($envelope->status >= 500 || ($envelope->status >= 200 && $envelope->status < 300)));
+            throw new AiCallFailure($usage, $envelope->requestId, $envelope->transient() || ($envelope->status >= 200 && $envelope->status < 300), ambiguous: $call->images !== [] && ($envelope->status === 408 || $envelope->status >= 500 || ($envelope->status >= 200 && $envelope->status < 300)));
         }
         if (($body->type ?? null) !== 'message' || ($body->role ?? null) !== 'assistant' || ! is_array($body->content ?? null)
             || ! array_is_list($body->content)) {

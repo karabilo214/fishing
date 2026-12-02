@@ -89,3 +89,21 @@ it('keeps image requests larger than two MiB in an explicit memory stream with e
     expect($observed)->toBeTrue();
     Http::assertSentCount(1);
 });
+
+it('treats HTTP 408 as uncertain only for vision and preserves text fallback classification', function (string $provider, bool $vision): void {
+    config(['ai.providers.' . $provider => ['enabled' => true, 'api_key' => 'SYNTHETIC_TEST_KEY']]);
+    Http::preventStrayRequests();
+    Http::fake(['api.' . $provider . '.com/*' => Http::response(['synthetic' => 'timeout'], 408)]);
+    $configuration = $vision ? visionConfig($provider) : new AiTaskConfiguration(AiTaskType::SessionSummary, 'fixture/v1', 'synthetic-model', $provider, 'synthetic-snapshot', false, 4096, 'fixture/v1', 'Synthetic instruction.', hash('sha256', 'Synthetic instruction.'), 'ai-input/v1', 'ai-output/v2', 512);
+    $input = $vision
+        ? ['schema_version' => InputDisclosure::VISION_VERSION, 'task_type' => 'TACKLE_RECOGNITION', 'language' => 'en', 'photos' => [['id' => 'photo_1', 'media_type' => 'image/jpeg']]]
+        : ['schema_version' => InputDisclosure::VERSION, 'task_type' => 'SESSION_SUMMARY'];
+    $adapter = app($provider === 'openai' ? OpenAiResponsesAdapter::class : AnthropicMessagesAdapter::class);
+    try {
+        $adapter->generate(new AiModelCall($configuration, json_encode($input, JSON_THROW_ON_ERROR), '{}', 2, str_repeat('a', 64), $vision ? visionImages() : []));
+        $this->fail('HTTP 408 must not be accepted as a model answer.');
+    } catch (AiCallFailure $failure) {
+        expect($failure->ambiguous)->toBe($vision)->and($failure->allowFallback)->toBeTrue();
+    }
+    Http::assertSentCount(1);
+})->with([['openai', true], ['anthropic', true], ['openai', false], ['anthropic', false]]);

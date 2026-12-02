@@ -127,21 +127,41 @@ it('does not consume quota or call a provider for guests scope mismatch disabled
 
 it('does not fall back or redispatch an uncertain image request and returns the user unit', function (string $mode): void {
     config(['ai.routes.TACKLE_RECOGNITION.fallback_version' => 'fallback/v1']);
-    Http::fake(['api.openai.com/*' => static function (): void {
-        throw new Illuminate\Http\Client\ConnectionException('SYNTHETIC_UNCERTAIN_PRIVATE_CANARY');
-    }]);
+    $dispatches = 0;
+    Http::fake([
+        'api.openai.com/*' => static function () use ($mode, &$dispatches) {
+            $dispatches++;
+            if ($mode === 'timeout') {
+                throw new Illuminate\Http\Client\ConnectionException('SYNTHETIC_UNCERTAIN_PRIVATE_CANARY');
+            }
+            return Http::response(['synthetic' => 'invalid'], match ($mode) {
+                'server_error' => 503,
+                'http_timeout' => 408,
+                default => 200,
+            });
+        },
+        'api.anthropic.com/*' => static function () use (&$dispatches) {
+            $dispatches++;
+            return Http::response(['synthetic' => 'unavailable'], 503);
+        },
+    ]);
     $this->withHeader('Idempotency-Key', 'recognition-uncertain-0001');
     $id = $this->postJson('/api/v1/tackle/recognize', ['media_id' => $this->photo, 'language' => 'en'])->assertAccepted()->json('data.id');
     (new RunOperation($id))->handle(app(App\Shared\Infrastructure\Operations\OperationService::class));
     $operation = Operation::findOrFail($id);
     expect($operation->status)->toBe(OperationStatus::Failed);
     expect(json_encode($operation->error))->not->toContain('SYNTHETIC_UNCERTAIN_PRIVATE_CANARY');
+    if ($mode !== 'timeout') {
+        Http::assertSentCount(1);
+    }
+    expect($dispatches)->toBe(1);
     expect(DB::table('ai_provider_calls')->count())->toBe(1);
     expect(app(QuotaService::class)->balancesFor($this->owner->id)[0]->consumedUnits)->toBe(0);
     $this->postJson('/api/v1/tackle/recognize', ['media_id' => $this->photo, 'language' => 'en'])->assertAccepted()->assertJsonPath('data.id', $id);
     (new RunOperation($id))->handle(app(App\Shared\Infrastructure\Operations\OperationService::class));
+    expect($dispatches)->toBe(1);
     expect(DB::table('ai_provider_calls')->count())->toBe(1);
-})->with(['timeout', 'server_error', 'malformed_success']);
+})->with(['timeout', 'server_error', 'malformed_success', 'http_timeout']);
 
 it('rejects malformed proposals and source changes during provider execution without storing a ready answer', function (bool $sourceChanged): void {
     Http::fake(['api.openai.com/*' => function () use ($sourceChanged) {

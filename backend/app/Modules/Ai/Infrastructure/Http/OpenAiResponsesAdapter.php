@@ -50,7 +50,7 @@ final readonly class OpenAiResponsesAdapter implements \App\Shared\Contracts\Ai\
             return new AiModelReply('', AiModelReplyStatus::Refused, $usage, $envelope->requestId);
         }
         if ($envelope->status < 200 || $envelope->status >= 300 || $body === null) {
-            throw new AiCallFailure($usage, $envelope->requestId, $envelope->transient() || ($envelope->status >= 200 && $envelope->status < 300), ambiguous: $call->images !== [] && ($envelope->status >= 500 || ($envelope->status >= 200 && $envelope->status < 300)));
+            throw new AiCallFailure($usage, $envelope->requestId, $envelope->transient() || ($envelope->status >= 200 && $envelope->status < 300), ambiguous: $call->images !== [] && ($envelope->status === 408 || $envelope->status >= 500 || ($envelope->status >= 200 && $envelope->status < 300)));
         }
         $reason = $body->incomplete_details ?? null;
         if (! is_array($body->output ?? null) || ! array_is_list($body->output)) {
