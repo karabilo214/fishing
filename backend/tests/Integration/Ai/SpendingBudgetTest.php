@@ -48,6 +48,7 @@ beforeEach(function (): void {
         app(ReferenceChecks::class),
         app(RequestJournal::class),
         $this->budget,
+        app(App\Modules\Ai\Application\Privacy\InputDisclosure::class),
     ))
         ->generate(AiTaskType::SessionSummary, $this->context, AiContractFixture::json(AiContractFixture::input(AiTaskType::SessionSummary)));
 });

@@ -1,0 +1,146 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Ai\Application\Privacy;
+
+use App\Shared\Contracts\Ai\AiDisclosureUnavailable;
+use App\Shared\Contracts\Ai\AiTaskType;
+use Opis\JsonSchema\Formats\DateTimeFormats;
+use stdClass;
+
+/** Positive field selection. Never recursively forward arbitrary input objects or user prose. */
+final readonly class InputDisclosure
+{
+    public const string VERSION = 'ai-disclosure/v1';
+
+    /** @var array<string, mixed> */
+    private const array DATA = [
+        'waterbody' => ['country_code' => 'country', 'kind' => '=lake,river,reservoir,pond,canal', 'area_m2' => 'number'],
+        'depths' => ['mode' => '=A,B,C', 'mean_depth_m' => 'number', 'mean_depth_status' => '=reported,modelled,unknown', 'deepest_measured_class_m' => 'number', 'spatial_zones_included' => 'bool'],
+        'profile' => ['experience' => '=beginner,amateur,experienced,professional', 'fishing_from' => '=shore,boat,both',
+            'fishing_methods' => ['*' => '=spinning,float,feeder,fly,carp,trolling,ice,sea']],
+        'weather' => ['hours' => ['*' => ['time' => 'instant', 'kind' => '=earlier_forecast,forecast', 'air_temperature_k' => 'number',
+            'sea_level_pressure_pa' => 'number', 'wind_speed_m_s' => 'number', 'wind_gust_m_s' => 'number', 'wind_direction_deg' => 'number',
+            'relative_humidity' => 'number', 'cloud_cover' => 'number', 'precipitation_next_hour_m' => 'number', 'thunder_probability' => 'number']],
+            'pressure_change_pa' => ['3h' => 'number', '6h' => 'number', '12h' => 'number', '24h' => 'number', '48h' => 'number'], 'pressure_change_at' => 'instant'],
+        'astronomy' => ['solar_events' => ['*' => ['type' => '=sunrise,sunset', 'time' => 'instant']], 'polar' => '=polar_day,polar_night',
+            'moon_phase' => '=new_moon,full_moon,waxing_crescent,waxing_gibbous,waning_crescent,waning_gibbous',
+            'moon_illuminated_fraction' => 'number', 'moon_phase_at' => 'instant', 'moonrise' => 'instant', 'moonset' => 'instant'],
+        'weather_alerts' => ['alerts' => ['*' => ['event' => 'event', 'severity' => '=minor,moderate,severe,extreme,unknown',
+            'certainty' => '=Observed,Likely,Possible,Unlikely,Unknown', 'urgency' => '=Immediate,Expected,Future,Past,Unknown',
+            'level' => '=green,yellow,orange,red', 'onset' => 'instant', 'expires' => 'instant', 'sent' => 'instant']]],
+        'species' => ['status' => '=observed,unknown', 'species' => ['*' => ['scientific_name' => 'species']],
+            'basin_species' => ['*' => ['scientific_name' => 'species', 'presence_scope' => '=basin_context,river_context']],
+            'truncated' => 'bool', 'checked_at' => 'instant', 'basin_excluded_count' => 'number'],
+    ];
+
+    /** @var list<string> */
+    private const array SECTIONS = ['waterbody', 'depths', 'species', 'weather', 'astronomy', 'weather_alerts', 'profile', 'tackle', 'history',
+        'regulations', 'accessibility', 'hydrology', 'population', 'fishing_pressure', 'route'];
+
+    public function prepare(stdClass $input): Disclosure
+    {
+        foreach (['relevant_history', 'tackle', 'constraints', 'photos'] as $field) {
+            if ($input->{$field} !== []) {
+                // These modules need reviewed task-specific extraction / sanitized media before transport.
+                throw new AiDisclosureUnavailable();
+            }
+        }
+        if (! is_string($input->language) || ! is_string($input->task_type)) {
+            throw new AiDisclosureUnavailable();
+        }
+        $language = strtolower(explode('-', $input->language)[0]);
+        if (! in_array($language, ['en', 'de', 'ru', 'uk'], true)) {
+            throw new AiDisclosureUnavailable();
+        }
+        if (! $input->facts instanceof stdClass || ! $input->facts->sections instanceof stdClass) {
+            throw new AiDisclosureUnavailable();
+        }
+        $sections = new stdClass();
+        $sources = [];
+        $aliases = [];
+        foreach (get_object_vars($input->facts->sections) as $name => $section) {
+            if (! in_array($name, self::SECTIONS, true) || ! $section instanceof stdClass) {
+                throw new AiDisclosureUnavailable();
+            }
+            $data = null;
+            if ($section->data !== null) {
+                $shape = self::DATA[$name] ?? null;
+                if ($shape === null) {
+                    throw new AiDisclosureUnavailable();
+                }
+                $data = $this->select($section->data, $shape);
+                if (! $data instanceof stdClass || get_object_vars($data) === []) {
+                    throw new AiDisclosureUnavailable();
+                }
+            }
+            $refs = [];
+            if (! is_array($section->sources)) {
+                throw new AiDisclosureUnavailable();
+            }
+            foreach ($section->sources as $source) {
+                if (! $source instanceof stdClass || ! is_string($source->id)) {
+                    throw new AiDisclosureUnavailable();
+                }
+                $alias = $aliases[$source->id] ??= 'source_' . (count($aliases) + 1);
+                $sources[$alias] = $source->id;
+                $ref = ['id' => $alias];
+                if (property_exists($source, 'expires_at')) {
+                    $ref['expires_at'] = $this->select($source->expires_at, 'instant');
+                }
+                $refs[] = $ref;
+            }
+            $sections->{$name} = ['status' => $section->status, 'data' => $data, 'sources' => $refs,
+                'reason' => $section->status === 'available' ? null : ($section->status === 'missing' ? 'data_unavailable' : 'partial_data'),
+                'expires_at' => $this->select($section->expires_at, 'instant'), 'stale' => $section->stale];
+        }
+        $facts = ['collected_at' => $this->select($input->facts->collected_at, 'instant'), 'sections' => $sections, 'gaps' => $input->facts->gaps];
+        // The daily collector's period is needed, its catalogue UUID and reference point are not.
+        if (AiTaskType::tryFrom($input->task_type) === AiTaskType::DailyRecommendation) {
+            $facts['period'] = $this->select($input->facts->period, ['start' => 'instant', 'end_exclusive' => 'instant']);
+        }
+        return new Disclosure(json_encode(['schema_version' => self::VERSION, 'task_type' => $input->task_type,
+            'language' => $language, 'facts' => $facts], JSON_THROW_ON_ERROR), $sources, $sections);
+    }
+
+    private function select(mixed $value, mixed $shape): mixed
+    {
+        if ($value === null) {
+            return null;
+        }
+        if (is_array($shape)) {
+            if (array_key_exists('*', $shape)) {
+                if (! is_array($value) || ! array_is_list($value) || count($value) > 1000) {
+                    throw new AiDisclosureUnavailable();
+                }
+                return array_map(fn(mixed $item): mixed => $this->select($item, $shape['*']), $value);
+            }
+            if (! $value instanceof stdClass) {
+                throw new AiDisclosureUnavailable();
+            }
+            $result = new stdClass();
+            foreach ($shape as $field => $type) {
+                $key = (string) $field;
+                if (property_exists($value, $key)) {
+                    $result->{$key} = $this->select($value->{$key}, $type);
+                }
+            }
+            return $result;
+        }
+        $valid = match ($shape) {
+            'number' => (is_int($value) || is_float($value)) && is_finite((float) $value),
+            'bool' => is_bool($value),
+            'country' => is_string($value) && preg_match('/^[A-Z]{2}$/D', $value) === 1,
+            'instant' => is_string($value) && DateTimeFormats::dateTime($value),
+            'species' => is_string($value) && preg_match('/^[A-Z][a-z]{1,40} [a-z]{1,40}$/D', $value) === 1,
+            'event' => is_string($value) && in_array($value, ['wind', 'rain', 'snow', 'ice', 'flood', 'thunderstorm', 'lightning', 'forestFire', 'avalanches',
+                'coastalEvent', 'blowingSnow', 'drivingConditions', 'freezingRain', 'polarLow', 'stormSurge', 'unknown'], true),
+            default => is_string($shape) && str_starts_with($shape, '=') && is_string($value) && in_array($value, explode(',', substr($shape, 1)), true),
+        };
+        if (! $valid) {
+            throw new AiDisclosureUnavailable();
+        }
+        return $value;
+    }
+}

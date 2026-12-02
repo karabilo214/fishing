@@ -7,6 +7,7 @@ namespace App\Modules\Ai\Application\Generation;
 use App\Modules\Ai\Application\Accounting\RequestJournal;
 use App\Modules\Ai\Application\Accounting\RequestSession;
 use App\Modules\Ai\Application\Budgets\SpendingBudget;
+use App\Modules\Ai\Application\Privacy\InputDisclosure;
 use App\Modules\Ai\Application\Validation\FactSnapshot;
 use App\Modules\Ai\Application\Validation\ReferenceChecks;
 use App\Modules\Ai\Application\Validation\ValidationValues;
@@ -48,6 +49,7 @@ final readonly class GenerationGateway implements AiGeneration
         private ReferenceChecks $references,
         private RequestJournal $journal,
         private SpendingBudget $budget,
+        private InputDisclosure $disclosure,
         ?Closure $clock = null,
     ) {
         $this->clock = $clock ?? static fn(): float => (float) hrtime(true) / 1e9;
@@ -94,6 +96,7 @@ final readonly class GenerationGateway implements AiGeneration
             throw new AiUnavailable();
         }
         $this->journal->plan($request, [
+            'disclosure_version' => InputDisclosure::VERSION,
             'attempt_timeout_seconds' => $policy->attemptTimeoutSeconds, 'total_timeout_seconds' => $policy->totalTimeoutSeconds,
             'candidates' => array_map(static fn(AiTaskConfiguration $c): array => [
                 'task_version' => $c->version, 'model_key' => $c->modelKey, 'provider' => $c->provider, 'remote_model' => $c->remoteModel,
@@ -106,6 +109,7 @@ final readonly class GenerationGateway implements AiGeneration
         $calls = 0;
         foreach ($candidates as $index => $configuration) {
             $input = $this->preflight($configuration, $context, $inputJson, $zoneIds);
+            $disclosure = $this->disclosure->prepare($input);
             $remaining = $deadline - ($this->clock)();
             if ($remaining <= 0) {
                 throw new AiUnavailable();
@@ -121,7 +125,7 @@ final readonly class GenerationGateway implements AiGeneration
             }
             $call = new AiModelCall(
                 $configuration,
-                $inputJson,
+                $disclosure->json,
                 $this->contracts->schema($task, AiContractDirection::Output, $configuration->outputContractVersion),
                 min((float) $policy->attemptTimeoutSeconds, $remaining),
                 hash('sha256', $context->operationId . ':' . $configuration->version . ':' . $configuration->modelKey . ':' . hash('sha256', $inputJson)),
@@ -152,7 +156,7 @@ final readonly class GenerationGateway implements AiGeneration
                 continue;
             }
             try {
-                $checked = $this->validation->validate($configuration, $context, $inputJson, $reply->json, $zoneIds);
+                $checked = $this->validation->validate($configuration, $context, $inputJson, $disclosure->restore($reply->json), $zoneIds);
             } catch (AiResponseRejected $error) {
                 $this->journal->outcome($callId, 'rejected', 'validation_error');
                 if (! in_array($error->reason, [AiRejectionReason::Structure, AiRejectionReason::Facts, AiRejectionReason::Source], true)) {

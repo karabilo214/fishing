@@ -48,6 +48,7 @@ beforeEach(function (): void {
             app(ReferenceChecks::class),
             app(RequestJournal::class),
             app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
+            app(App\Modules\Ai\Application\Privacy\InputDisclosure::class),
             fn(): float => $this->clock->seconds,
         );
     };
@@ -66,7 +67,7 @@ it('returns a checked primary answer without spending a fallback call', function
         ->and($result->modelKey)->toBe('gateway-primary')->and($result->taskVersion)->toBe('primary/v1')
         ->and($result->answer->warnings)->toContain('legality_unconfirmed')
         ->and($this->primary->calls)->toHaveCount(1)->and($this->fallback->calls)->toBe([])
-        ->and($this->primary->calls[0]->inputJson)->toBe($this->input)
+        ->and($this->primary->calls[0]->inputJson)->toBe(app(App\Modules\Ai\Application\Privacy\InputDisclosure::class)->prepare(json_decode($this->input, flags: JSON_THROW_ON_ERROR))->json)
         ->and($this->primary->calls[0]->configuration->maxOutputTokens)->toBe(1024);
     Http::assertNothingSent();
 });
@@ -76,7 +77,7 @@ it('switches once on an expected failure and passes the same facts with the fall
     $result = ($this->generate)();
     expect($result->usedFallback)->toBeTrue()->and($result->calls)->toBe(2)
         ->and($result->modelKey)->toBe('gateway-fallback')->and($this->fallback->calls)->toHaveCount(1)
-        ->and($this->fallback->calls[0]->inputJson)->toBe($this->input)
+        ->and($this->fallback->calls[0]->inputJson)->toBe(app(App\Modules\Ai\Application\Privacy\InputDisclosure::class)->prepare(json_decode($this->input, flags: JSON_THROW_ON_ERROR))->json)
         ->and($this->fallback->calls[0]->configuration->maxOutputTokens)->toBe(512);
     $schema = json_decode($this->fallback->calls[0]->outputSchema, flags: JSON_THROW_ON_ERROR);
     expect($schema->properties->task_type->const)->toBe('SESSION_SUMMARY');
@@ -216,6 +217,7 @@ it('handles absent adapters and an explicitly absent reserve without hidden retr
         app(ReferenceChecks::class),
         app(RequestJournal::class),
         app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
+        app(App\Modules\Ai\Application\Privacy\InputDisclosure::class),
     );
     expect(fn() => $gateway->generate($this->task, $this->context, $this->input))->toThrow(AiUnavailable::class);
     $operation = App\Shared\Infrastructure\Operations\Operation::query()->create(['user_id' => $this->user->id, 'type' => 'test.gateway-second', 'status' => App\Shared\Contracts\Operations\OperationStatus::Running, 'payload' => []]);
@@ -348,6 +350,7 @@ it('does not send a paid call if reserving money exhausts the shared deadline', 
         app(ReferenceChecks::class),
         app(RequestJournal::class),
         app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
+        app(App\Modules\Ai\Application\Privacy\InputDisclosure::class),
         static fn(): float => Illuminate\Support\Facades\DB::table('ai_budget_reservations')->exists() ? 40.0 : 0.0,
     );
     expect(fn() => $gateway->generate($this->task, $this->context, $this->input))->toThrow(AiUnavailable::class);
@@ -365,6 +368,7 @@ it('reduces transport timeout by time already spent reserving money', function (
         app(ReferenceChecks::class),
         app(RequestJournal::class),
         app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
+        app(App\Modules\Ai\Application\Privacy\InputDisclosure::class),
         static fn(): float => Illuminate\Support\Facades\DB::table('ai_budget_reservations')->exists() ? 30.0 : 0.0,
     );
     $gateway->generate($this->task, $this->context, $this->input);

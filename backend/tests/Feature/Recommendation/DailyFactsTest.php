@@ -143,3 +143,15 @@ it('fits collected database facts into the versioned AI input without replacing 
         ->and($parsed->facts->sections->astronomy->sources[0]->id)->toBe('noaa-meeus-local-approximation');
     Http::assertNothingSent();
 });
+
+it('projects collected daily facts without catalogue identity or reclassifying modelled depths', function (): void {
+    $input = AiContractFixture::input();
+    $input['facts'] = app(DailyFactCollector::class)->collect($this->request);
+    $parsed = app(AiJsonContracts::class)->input(AiContractFixture::configuration(), AiContractFixture::json($input));
+    $wire = app(App\Modules\Ai\Application\Privacy\InputDisclosure::class)->prepare($parsed)->json;
+    $data = json_decode($wire, true, flags: JSON_THROW_ON_ERROR);
+    expect($wire)->not->toContain($this->waterbodyId, 'Facts Lake', 'record_id', 'hydrolakes-v10')
+        ->and($data['facts']['sections']['depths']['data']['mean_depth_status'])->toBe('modelled')
+        ->and($data['facts']['sections']['depths']['data']['mode'])->toBe('C')
+        ->and($data['facts']['period'])->toBe($input['facts']['period']);
+});

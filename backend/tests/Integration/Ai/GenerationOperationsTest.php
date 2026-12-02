@@ -86,6 +86,7 @@ it('keeps primary and fallback inside one operation and one quota lifecycle', fu
             app(ReferenceChecks::class),
             app(RequestJournal::class),
             app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
+            app(App\Modules\Ai\Application\Privacy\InputDisclosure::class),
         ));
         app()->tag([GatewayOperationFixture::class], OperationHandler::TAG);
         $user = User::factory()->create();
@@ -137,6 +138,7 @@ it('reuses the checked result after a worker retry caused by operation storage f
             app(ReferenceChecks::class),
             app(RequestJournal::class),
             app(App\Modules\Ai\Application\Budgets\SpendingBudget::class),
+            app(App\Modules\Ai\Application\Privacy\InputDisclosure::class),
         ));
         app()->tag([GatewayOperationFixture::class], OperationHandler::TAG);
         $user = User::factory()->create();

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Shared\Contracts\Ai;
 
-/** Private server-side call; never log its instruction, input or schema data. */
+/** Minimized ai-disclosure/v1 transport call; never log its instruction, input or schema data. */
 final readonly class AiModelCall
 {
     public function __construct(
