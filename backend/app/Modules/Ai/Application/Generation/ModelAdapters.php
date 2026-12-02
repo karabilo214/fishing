@@ -26,6 +26,12 @@ final readonly class ModelAdapters
         $this->adapters = $registered;
     }
 
+    /** @return list<array{id:string,available:bool}> */
+    public function statuses(): array
+    {
+        return array_values(array_map(static fn(AiModelAdapter $adapter): array => ['id' => $adapter->provider(), 'available' => $adapter->available()], $this->adapters));
+    }
+
     public function for(string $provider): ?AiModelAdapter
     {
         $adapter = $this->adapters[$provider] ?? null;

@@ -40,8 +40,12 @@ abstract class TestCase extends BaseTestCase
 
         $response = parent::call($method, $uri, $parameters, $cookies, $files, $server, $content);
         $route = $this->app?->make('router')->current();
-        if ($route !== null && str_starts_with($route->uri(), 'api/v1/') && ! str_starts_with($route->uri(), 'api/v1/_test/')) {
-            OpenApiContract::assertResponse($response, $method, '/' . substr($route->uri(), strlen('api/v1/')));
+        if ($route !== null) {
+            foreach (['api/v1/' => 'openapi.json', 'admin-api/v1/' => 'admin-openapi.json'] as $prefix => $document) {
+                if (str_starts_with($route->uri(), $prefix) && ! str_starts_with($route->uri(), $prefix . '_test/')) {
+                    OpenApiContract::assertResponse($response, $method, '/' . substr($route->uri(), strlen($prefix)), $document);
+                }
+            }
         }
 
         return $response;

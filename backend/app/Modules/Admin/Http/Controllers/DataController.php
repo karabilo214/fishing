@@ -25,6 +25,6 @@ final readonly class DataController
             }
         }
 
-        return new JsonResponse(['data' => $sections]);
+        return new JsonResponse([/** @var list<array{section:string,figures:array<string,int|float|string|null>,datasets:list<array<string,int|float|string|bool|null>>}> */ 'data' => $sections]);
     }
 }

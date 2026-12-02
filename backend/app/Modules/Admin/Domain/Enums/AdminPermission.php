@@ -16,4 +16,8 @@ enum AdminPermission: string
     case AdminsManage = 'admins.manage';
     case DataView = 'data.view';
     case ProvidersManage = 'providers.manage';
+    case AiView = 'ai.view';
+    case AiManage = 'ai.manage';
+    case AiBudgetManage = 'ai.budget.manage';
+    case AiUsageView = 'ai.usage.view';
 }

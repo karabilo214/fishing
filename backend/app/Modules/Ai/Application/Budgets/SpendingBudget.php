@@ -8,7 +8,6 @@ use App\Shared\Contracts\Ai\AiBudgetUnavailable;
 use App\Shared\Contracts\Ai\AiReportedCost;
 use App\Shared\Contracts\Ai\AiTaskConfiguration;
 use Carbon\CarbonImmutable;
-use Illuminate\Contracts\Config\Repository;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Str;
 use LogicException;
@@ -17,22 +16,23 @@ use stdClass;
 /** Global monetary exposure, independent of private account journals and user quotas. */
 final readonly class SpendingBudget
 {
-    public function __construct(private ConnectionInterface $db, private Repository $config) {}
+    public function __construct(private ConnectionInterface $db, private BudgetSettings $budgetSettings, private \App\Shared\Contracts\Audit\AuditTrail $audit) {}
 
     public function reserve(AiTaskConfiguration $configuration): string
     {
         $this->requireAutocommit();
-        $settings = $this->settings();
-        $estimates = $this->config->get('ai.budget.estimates');
-        $estimate = is_array($estimates) ? ($estimates[$configuration->modelKey] ?? null) : null;
-        if (! is_array($estimate) || ! is_string($estimate['version'] ?? null)
-            || ! preg_match('/^[a-zA-Z0-9._\/-]{1,64}$/D', $estimate['version'])
-            || ! $this->amount($estimate['ceiling'] ?? null, true)
-            || in_array($configuration->task->value, $settings['disabled_tasks'], true)) {
-            throw new AiBudgetUnavailable();
-        }
-        return $this->db->transaction(function () use ($settings, $estimate): string {
+        return $this->db->transaction(function () use ($configuration): string {
             $control = $this->db->table('ai_budget_control')->where('id', 1)->lockForUpdate()->first();
+            $effective = $this->budgetSettings->effective($control);
+            $settings = $this->settings($effective);
+            $estimates = $effective['estimates'] ?? null;
+            $estimate = is_array($estimates) ? ($estimates[$configuration->modelKey] ?? null) : null;
+            if (! is_array($estimate) || ! is_string($estimate['version'] ?? null)
+                || ! preg_match('/^[a-zA-Z0-9._\/-]{1,64}$/D', $estimate['version'])
+                || ! $this->amount($estimate['ceiling'] ?? null, true)
+                || in_array($configuration->task->value, $settings['disabled_tasks'], true)) {
+                throw new AiBudgetUnavailable();
+            }
             if ($control === null || $control->stopped || ($control->currency !== null && $control->currency !== $settings['currency'])) {
                 throw new AiBudgetUnavailable();
             }
@@ -80,19 +80,25 @@ final readonly class SpendingBudget
             if ($mismatch || $overshoot) {
                 $this->db->table('ai_budget_events')->insert(['event' => $mismatch ? 'currency_mismatch' : 'estimate_exceeded', 'created_at' => CarbonImmutable::now('UTC')]);
                 $this->db->table('ai_budget_control')->where('id', 1)->update([
-                    'stopped' => true, 'reason' => $mismatch ? 'currency_mismatch' : 'estimate_exceeded', 'changed_at' => CarbonImmutable::now('UTC'),
+                    'control_version' => $this->db->raw('control_version + 1'), 'stopped' => true, 'reason' => $mismatch ? 'currency_mismatch' : 'estimate_exceeded', 'changed_at' => CarbonImmutable::now('UTC'),
                 ]);
             }
         });
     }
 
-    public function stop(bool $stopped): void
+    public function stop(bool $stopped, ?int $baseControlVersion = null, ?string $reason = null): void
     {
         $this->requireAutocommit();
-        $this->db->transaction(function () use ($stopped): void {
-            $this->db->table('ai_budget_control')->where('id', 1)->lockForUpdate()->first();
+        $this->db->transaction(function () use ($stopped, $baseControlVersion, $reason): void {
+            $control = $this->db->table('ai_budget_control')->where('id', 1)->lockForUpdate()->first();
+            if ($control === null || ($baseControlVersion !== null && $control->control_version !== $baseControlVersion)) {
+                throw \App\Shared\Exceptions\ApiException::of(\App\Shared\Exceptions\ErrorCode::Conflict);
+            }
             $this->db->table('ai_budget_events')->insert(['event' => $stopped ? 'operator_stop' : 'operator_resume', 'created_at' => CarbonImmutable::now('UTC')]);
-            $this->db->table('ai_budget_control')->where('id', 1)->update(['stopped' => $stopped, 'reason' => $stopped ? 'operator_stop' : null, 'changed_at' => CarbonImmutable::now('UTC')]);
+            $this->db->table('ai_budget_control')->where('id', 1)->update(['control_version' => $this->db->raw('control_version + 1'), 'stopped' => $stopped, 'reason' => $stopped ? 'operator_stop' : null, 'changed_at' => CarbonImmutable::now('UTC')]);
+            if ($reason !== null) {
+                $this->audit->record($stopped ? 'admin.ai.budget_stopped' : 'admin.ai.budget_resumed', 'ai_budget_control', '1', ['reason' => $reason, 'base_control_version' => $baseControlVersion]);
+            }
         });
     }
 
@@ -141,11 +147,12 @@ final readonly class SpendingBudget
         return $row->total;
     }
 
-    /** @return array{currency: string, daily: string, monthly: string, disabled_tasks: list<string>} */
-    private function settings(): array
+    /** @param array<string,mixed>|null $effective
+     * @return array{currency: string, daily: string, monthly: string, disabled_tasks: list<string>} */
+    private function settings(?array $effective = null): array
     {
-        $value = $this->config->get('ai.budget');
-        if (! is_array($value) || ($value['enabled'] ?? null) !== true || ! is_string($value['currency'] ?? null)
+        $value = $effective ?? $this->budgetSettings->effective();
+        if (($value['enabled'] ?? null) !== true || ! is_string($value['currency'] ?? null)
             || ! preg_match('/^[A-Z]{3}$/D', $value['currency']) || ! $this->amount($value['daily'] ?? null)
             || ! $this->amount($value['monthly'] ?? null) || ! is_array($value['disabled_tasks'] ?? null)) {
             throw new AiBudgetUnavailable();

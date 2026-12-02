@@ -9,6 +9,7 @@ declare module 'vue-router' {
     public?: boolean
     /** Permission required to open the screen. */
     permission?: AdminPermission
+    superAdmin?: boolean
   }
 }
 
@@ -19,6 +20,9 @@ export function redirectFor(to: RouteLocationNormalized, admin: Admin | null): s
   }
   if (!admin) {
     return `/login?redirect=${encodeURIComponent(to.fullPath)}`
+  }
+  if (to.meta.superAdmin && !admin.roles.includes('super_admin')) {
+    return '/'
   }
   if (to.meta.permission && !admin.permissions.includes(to.meta.permission)) {
     return '/'
@@ -82,6 +86,12 @@ const router = createRouter({
           name: 'data',
           component: () => import('@/views/DataView.vue'),
           meta: { permission: 'data.view' },
+        },
+        {
+          path: 'ai',
+          name: 'ai',
+          component: () => import('@/views/AiView.vue'),
+          meta: { superAdmin: true },
         },
         { path: 'account', name: 'account', component: () => import('@/views/AccountView.vue') },
       ],

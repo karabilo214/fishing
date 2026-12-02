@@ -21,6 +21,24 @@ Route::prefix('auth')->group(function (): void {
 });
 
 Route::middleware('admin.auth')->group(function (): void {
+    Route::prefix('ai')->middleware(App\Modules\Admin\Http\Middleware\NoStoreAiResponses::class)->group(function (): void {
+        Route::middleware('admin.can:ai.view')->group(function (): void {
+            Route::get('metadata', [App\Modules\Admin\Http\Controllers\AiController::class, 'metadata']);
+            Route::get('models', [App\Modules\Admin\Http\Controllers\AiController::class, 'models']);
+            Route::get('instructions', [App\Modules\Admin\Http\Controllers\AiController::class, 'instructions']);
+            Route::get('instructions/show', [App\Modules\Admin\Http\Controllers\AiController::class, 'instruction']);
+            Route::get('task-configurations', [App\Modules\Admin\Http\Controllers\AiController::class, 'tasks']);
+            Route::get('budget', [App\Modules\Admin\Http\Controllers\AiController::class, 'budget']);
+        });
+        Route::middleware('admin.can:ai.manage')->group(function (): void {
+            Route::post('models', [App\Modules\Admin\Http\Controllers\AiController::class, 'storeModel']);
+            Route::post('instructions', [App\Modules\Admin\Http\Controllers\AiController::class, 'storeInstruction']);
+            Route::post('task-configurations', [App\Modules\Admin\Http\Controllers\AiController::class, 'storeTask']);
+        });
+        Route::put('budget', [App\Modules\Admin\Http\Controllers\AiController::class, 'configureBudget'])->middleware('admin.can:ai.budget.manage');
+        Route::post('budget/control', [App\Modules\Admin\Http\Controllers\AiController::class, 'controlBudget'])->middleware('admin.can:ai.budget.manage');
+        Route::get('usage', [App\Modules\Admin\Http\Controllers\AiController::class, 'usage'])->middleware('admin.can:ai.usage.view');
+    });
     Route::get('auth/me', [AuthController::class, 'me']);
     Route::post('auth/password', [AuthController::class, 'changePassword']);
 

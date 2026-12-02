@@ -25,6 +25,8 @@ final class AdminServiceProvider extends ModuleServiceProvider
     public function boot(): void
     {
         parent::boot();
+        \Dedoc\Scramble\Scramble::registerApi('admin', ['api_path' => 'admin-api/v1', 'export_path' => 'admin-openapi.json'])
+            ->withDocumentTransformers(new \App\Shared\Infrastructure\Http\ProblemDetailsDocumentation());
 
         $router = $this->app->make(Router::class);
         $router->aliasMiddleware('admin.auth', AuthenticateAdmin::class);

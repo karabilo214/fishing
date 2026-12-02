@@ -87,4 +87,4 @@ jobs:
         run: |
           php artisan migrate --force --no-interaction
           composer openapi
-          git diff --exit-code -- openapi.json || (echo "::error::openapi.json is outdated, run 'make openapi' and commit it" && exit 1)
+          git diff --exit-code -- openapi.json admin-openapi.json || (echo "::error::OpenAPI documents are outdated, run 'make openapi' and commit them" && exit 1)

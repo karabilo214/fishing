@@ -22,6 +22,21 @@ final readonly class ContractSchemas
 
     public function __construct(private string $directory) {}
 
+    /** @return list<string> */
+    public function versions(AiTaskType $task, AiContractDirection $direction): array
+    {
+        $versions = [];
+        foreach (array_keys(self::SCHEMAS) as $version) {
+            try {
+                $this->read($task, $direction, $version);
+                $versions[] = $version;
+            } catch (AiConfigurationUnavailable) {
+                // Only currently readable pinned artifacts are advertised.
+            }
+        }
+        return $versions;
+    }
+
     public function read(AiTaskType $task, AiContractDirection $direction, string $version): string
     {
         if (str_starts_with($version, 'ai-ranking-') && $task !== AiTaskType::WaterbodyAnalysis) {

@@ -12,9 +12,9 @@ use stdClass;
 
 final class OpenApiContract
 {
-    public static function assertResponse(TestResponse $response, string $method, string $path): void
+    public static function assertResponse(TestResponse $response, string $method, string $path, string $documentName = 'openapi.json'): void
     {
-        $document = json_decode(file_get_contents(dirname(__DIR__, 2) . '/openapi.json'), flags: JSON_THROW_ON_ERROR);
+        $document = json_decode(file_get_contents(dirname(__DIR__, 2) . '/' . $documentName), flags: JSON_THROW_ON_ERROR);
         $operation = $document->paths->{$path}->{strtolower($method)} ?? null;
         Assert::assertInstanceOf(stdClass::class, $operation, "Undocumented operation: {$method} {$path}");
         $status = (string) $response->getStatusCode();

@@ -26,6 +26,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(AssignRequestId::class);
         $middleware->throttleApi();
+        // Immutable instruction hashes must use the exact submitted bytes, including CRLF and surrounding whitespace.
+        $middleware->trimStrings(except: [fn(Request $request): bool => $request->isMethod('POST') && $request->is('admin-api/v1/ai/instructions')]);
         // API only: there is no login page, a guest gets 401 problem details whatever it accepts.
         $middleware->redirectGuestsTo(null);
         $middleware->alias([

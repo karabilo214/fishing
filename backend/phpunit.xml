@@ -33,6 +33,14 @@
     <php>
         <!-- Tests always run against a real PostgreSQL + PostGIS database (spec §33), never SQLite. -->
         <env name="APP_ENV" value="testing" force="true"/>
+        <!-- Private provider configuration must never select test transports. -->
+        <env name="GEOAPIFY_MODE" value="authority" force="true"/>
+        <env name="GEOAPIFY_PROXY_BASE_URL" value="" force="true"/>
+        <env name="GEOAPIFY_API_KEY" value="" force="true"/>
+        <env name="AI_OPENAI_ENABLED" value="false" force="true"/>
+        <env name="AI_ANTHROPIC_ENABLED" value="false" force="true"/>
+        <env name="OPENAI_API_KEY" value="" force="true"/>
+        <env name="ANTHROPIC_API_KEY" value="" force="true"/>
         <env name="DB_CONNECTION" value="pgsql" force="true"/>
         <env name="DB_DATABASE" value="fishing_testing" force="true"/>
         <env name="DB_URL" value="" force="true"/>

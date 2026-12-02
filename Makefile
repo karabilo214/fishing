@@ -68,7 +68,7 @@ analyse: ## Run static analysis
 check: ## Run everything CI runs: style, static analysis, tests
 	$(EXEC) composer check
 
-openapi: ## Regenerate backend/openapi.json from the code
+openapi: ## Regenerate public and admin OpenAPI documents from the code
 	$(EXEC) composer openapi
 
 mobile-get: ## Mobile: fetch dependencies and generate localizations

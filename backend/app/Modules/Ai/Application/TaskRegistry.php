@@ -22,16 +22,20 @@ final readonly class TaskRegistry implements AiTaskRegistry
     public function __construct(private ConnectionInterface $db, private AuditTrail $audit, private AiJsonContracts $contracts) {}
 
     /** Atomic append-only import. Identical replay is allowed; a changed identity is rejected. */
-    public function import(RegistryManifest $manifest): void
+    public function import(RegistryManifest $manifest, string $channel = 'console', ?string $reason = null): void
     {
-        $this->db->transaction(function () use ($manifest): void {
+        $this->db->transaction(function () use ($manifest, $channel, $reason): void {
+            $auditContext = ['channel' => $channel];
+            if ($reason !== null) {
+                $auditContext['reason'] = $reason;
+            }
             // Serialize rare operator imports, including conflicting concurrent revisions.
             $this->db->select("SELECT pg_advisory_xact_lock(hashtextextended('ai-registry-import', 0))");
             foreach ($manifest->models as $model) {
-                $this->append('ai_models', ['key' => $model['key']], $model);
+                $this->append('ai_models', ['key' => $model['key']], $model, $auditContext);
             }
             foreach ($manifest->instructions as $instruction) {
-                $this->append('ai_instruction_versions', ['task_type' => $instruction['task_type'], 'version' => $instruction['version']], $instruction);
+                $this->append('ai_instruction_versions', ['task_type' => $instruction['task_type'], 'version' => $instruction['version']], $instruction, $auditContext);
             }
             foreach ($manifest->tasks as $task) {
                 $model = $this->db->table('ai_models')->where('key', $task['model_key'])->first();
@@ -41,7 +45,7 @@ final readonly class TaskRegistry implements AiTaskRegistry
                 $type = AiTaskType::from($task['task_type']);
                 $this->contracts->schema($type, AiContractDirection::Input, $task['input_contract_version']);
                 $this->contracts->schema($type, AiContractDirection::Output, $task['output_contract_version']);
-                $this->append('ai_task_versions', ['task_type' => $task['task_type'], 'version' => $task['version']], [...$task, 'model_max_output_tokens' => $model->max_output_tokens]);
+                $this->append('ai_task_versions', ['task_type' => $task['task_type'], 'version' => $task['version']], [...$task, 'model_max_output_tokens' => $model->max_output_tokens], $auditContext);
             }
         });
     }
@@ -118,8 +122,9 @@ final readonly class TaskRegistry implements AiTaskRegistry
     /**
      * @param array<string, string> $identity
      * @param array<string, string|int|bool> $values
+     * @param array<string,string> $auditContext
      */
-    private function append(string $table, array $identity, array $values): void
+    private function append(string $table, array $identity, array $values, array $auditContext): void
     {
         $query = $this->db->table($table)->where($identity);
         $existing = $query->first();
@@ -132,7 +137,7 @@ final readonly class TaskRegistry implements AiTaskRegistry
             return;
         }
         $this->db->table($table)->insert([...$values, 'created_at' => now()->utc()]);
-        $this->audit->record('ai.registry.revision_registered', $table, context: ['identity' => $identity, 'channel' => 'console']);
+        $this->audit->record('ai.registry.revision_registered', $table, context: ['identity' => $identity, ...$auditContext]);
     }
 
     private static function string(mixed $value): string

@@ -39,6 +39,31 @@ final readonly class UsageSummary
         ];
     }
 
+    /** @return array<string,list<array<array-key,mixed>>> */
+    public function byTaskAndProvider(DateTimeImmutable $from, DateTimeImmutable $until): array
+    {
+        if ($from >= $until) {
+            throw new InvalidArgumentException('Invalid AI usage period.');
+        }
+        $utc = new DateTimeZone('UTC');
+        $bounds = [$from->setTimezone($utc)->format('Y-m-d H:i:s.uP'), $until->setTimezone($utc)->format('Y-m-d H:i:s.uP')];
+        return [
+            'calls_by_task_provider' => self::rows($this->db->select('SELECT r.task_type, c.provider, c.state, COUNT(*)::text AS calls,
+                COUNT(*) FILTER (WHERE c.cost_amount IS NULL)::text AS unknown_cost_calls,
+                COUNT(*) FILTER (WHERE NOT c.usage_reported)::text AS unknown_usage_calls
+                FROM ai_provider_calls c JOIN ai_requests r ON r.id = c.request_id
+                WHERE c.started_at >= ? AND c.started_at < ? GROUP BY r.task_type,c.provider,c.state ORDER BY r.task_type,c.provider,c.state', $bounds)),
+            'costs_by_task_provider' => self::rows($this->db->select('SELECT r.task_type,c.provider,c.cost_currency AS currency,
+                SUM(c.cost_amount)::text AS reported_amount,COUNT(*)::text AS reported_calls
+                FROM ai_provider_calls c JOIN ai_requests r ON r.id = c.request_id
+                WHERE c.started_at >= ? AND c.started_at < ? AND c.cost_amount IS NOT NULL
+                GROUP BY r.task_type,c.provider,c.cost_currency ORDER BY r.task_type,c.provider,c.cost_currency', $bounds)),
+            'usage_by_task_provider' => self::rows($this->db->select('SELECT r.task_type,c.provider,u.meter,u.unit,SUM(u.quantity)::text AS quantity,
+                COUNT(DISTINCT c.id)::text AS calls FROM ai_usage u JOIN ai_provider_calls c ON c.id=u.call_id JOIN ai_requests r ON r.id=c.request_id
+                WHERE c.started_at >= ? AND c.started_at < ? GROUP BY r.task_type,c.provider,u.meter,u.unit ORDER BY r.task_type,c.provider,u.meter,u.unit', $bounds)),
+        ];
+    }
+
     /**
      * @param array<mixed> $rows
      * @return list<array<array-key, mixed>>

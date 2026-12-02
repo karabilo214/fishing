@@ -9,6 +9,10 @@ export type AdminPermission =
   | 'admins.manage'
   | 'data.view'
   | 'providers.manage'
+  | 'ai.view'
+  | 'ai.manage'
+  | 'ai.budget.manage'
+  | 'ai.usage.view'
 
 export const ADMIN_ROLES: AdminRole[] = [
   'super_admin',
