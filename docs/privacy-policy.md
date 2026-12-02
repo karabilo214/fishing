@@ -9,9 +9,9 @@ FishTactix: Fishing Assistant ("FishTactix", "the App", "we", "our") is a mobile
 
 This Privacy Policy explains how we collect, process, store, protect and disclose information when you use FishTactix and its related services.
 
-**Application package:** com.fishtactix.app  
-**Website:** https://fishtactix.com  
-**Data controller:** Karabylo Volodymyr  
+**Application package:** com.fishtactix.app\
+**Website:** https://fishtactix.com\
+**Data controller:** Karabylo Volodymyr\
 **Privacy contact:** support@fishtactix.com
 
 ## 2. Information We Collect

@@ -50,6 +50,7 @@ def render(source_path, target, title, description):
     </html>
     '''.replace('CONTENTS', '\n'.join(contents)).replace('BODY', body).replace('SOURCE_SHA', source_sha)
     page = page.replace('PAGE_TITLE', title).replace('PAGE_DESCRIPTION', description).replace('PAGE_URL', 'https://fishtactix.com/' + target.removesuffix('.html'))
+    page = '\n'.join(line.rstrip() for line in page.splitlines()).rstrip() + '\n'
     (ROOT / 'public-site' / target).write_text(page)
     print(f'Rendered {target}: {len(contents)} sections')
 
