@@ -13,7 +13,8 @@
 |---|---|---|
 | Google Sign-In | Взаимодействие авторизации, сетевые/технические данные устройства; приложение получает ID token и данные входа | `mobile/lib/features/auth/`, `Auth/Infrastructure/Google/GoogleJwksIdTokenVerifier.php`; проверка токена сервером локальная, наружу запрашиваются ключи |
 | Android / Google Play services | Позиция устройства через настроенный системный provider, в зависимости от разрешений и настроек | `mobile/lib/features/weather/data/location_service.dart`; `geolocator_android` использует FusedLocationClient при доступности Google Play services |
-| Google Routes | Начальная/конечная координата и способ перемещения; IP сервера | `Waterbody/Infrastructure/Google/GoogleRoutes.php` |
+| Google Routes | Начальная/конечная координата и способ перемещения; IP сервера | `Shared/Infrastructure/Routing/GoogleRoutes.php` |
+| Geoapify | Явно отправленный текст поиска и язык либо координаты подтверждённой точки карты для reverse и отдельного timezone-запроса; IP сервера; без ID/данных аккаунта | `TripPlanning/Infrastructure/Geoapify/GeoapifyPlaces.php`, `Application/GeoapifyTripPlaces.php`; исходная точка не перемещается к ближайшему адресу |
 | OpenFreeMap | IP устройства, стили/тайлы/шрифты и просматриваемая область | `mobile/lib/features/map/domain/map_models.dart`, MapLibre |
 | MET Norway | Точка прогноза с двумя знаками после запятой; предупреждения загружаются общей лентой | `Weather/Infrastructure/MetNorway/` |
 | FMI | Точка с двумя знаками, время и параметры прогноза; общая лента предупреждений | `Weather/Infrastructure/Fmi/` |
@@ -98,3 +99,8 @@ CSP сохранён, cookies и Content-Disposition отсутствуют. `/t
 относительный 301 `/terms`, сохраняющий HTTPS; обе прежние страницы доступны
 и ссылаются на условия. Публичная mobile-версия просмотрена, предупреждение
 видно и горизонтальной прокрутки нет. Изменений общего Caddy/BW не потребовалось.
+
+02.12.2026, Geoapify: после выбора заказчика и отдельной активации staging
+разделы 2.2/6 политики дополнены фактическими полями поиска/точки и серверным
+получателем. Ручной выбор точки не требует разрешения геопозиции устройства.
+Новых обещаний хранения, анонимности или международного размещения не добавлено.

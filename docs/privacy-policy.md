@@ -43,6 +43,8 @@ With your permission, FishTactix may access your device location to:
 - Calculate distances and estimated travel times;
 - Provide location-specific fishing recommendations.
 
+When you enter a place name or confirm a point for trip planning, the App also processes your search text and the selected point's coordinates. These actions do not require device location permission.
+
 Location information may be processed by our servers and relevant service providers when necessary to deliver these features.
 
 Your personal fishing locations are private by default.
@@ -125,6 +127,7 @@ These may include:
 - **Google Sign-In:** account authentication when you choose Google sign-in. Google processes the sign-in interaction and associated account, device and network information. FishTactix receives the information needed to authenticate your account; we do not receive your Google password.
 - **Android location services, including Google Play services where available:** when you grant location permission and use a location-based feature, the App requests a position from the device's configured location provider. That provider may process location, device and network information according to your device settings. FishTactix requests approximate location for local environmental information; you can disable location access in device settings.
 - **Google Maps Platform (Routes API):** route information and estimated travel times. Requests from our server include the route's origin and destination coordinates and selected travel mode. These coordinates may include your location or a place you select. We do not include your FishTactix account details in route requests.
+- **Geoapify:** place search, nearby address information and time zone lookup when you explicitly submit a search or confirm a point on the map. Requests from our server include your search text and optional result language, or the selected point's latitude and longitude for reverse geocoding and a separate time zone lookup. Geoapify receives our server's network address. We do not include FishTactix account identifiers or other account details in these requests.
 - **OpenFreeMap:** map styles, tiles, fonts and related map resources requested directly by the App. These requests disclose the device's network address and requested map areas or tile identifiers, which can indicate the area you are viewing or downloading.
 - **MET Norway:** weather forecasts and environmental alerts. Forecast requests from our server include the requested location rounded to two decimal places. Alert feeds are retrieved for geographic coverage and filtered by FishTactix. We do not include your account details in these requests.
 - **Finnish Meteorological Institute (FMI):** weather forecasts and environmental alerts. Forecast requests from our server include the requested location rounded to two decimal places, the forecast time and requested weather parameters. We do not include your account details in these requests.

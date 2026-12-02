@@ -13,7 +13,7 @@ source = (ROOT / 'docs/privacy-policy.md').read_bytes()
 assert f'content="{hashlib.sha256(source).hexdigest()}"' in page, 'Rebuild the policy from its source'
 assert '[confirmed' not in page
 assert len(re.findall(r'<h2 id=', page)) == 15
-for provider in ['Google Sign-In', 'Google Maps Platform', 'OpenFreeMap', 'MET Norway',
+for provider in ['Google Sign-In', 'Google Maps Platform', 'Geoapify', 'OpenFreeMap', 'MET Norway',
                  'Finnish Meteorological Institute', 'NASA POWER', 'GBIF', 'OpenAI', 'Anthropic', 'Sentry']:
     assert provider in page, provider
 assert '<script' not in page and 'https://fonts.' not in page
