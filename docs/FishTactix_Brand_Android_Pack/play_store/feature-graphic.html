@@ -14,6 +14,7 @@ body { font-family: Arial, Helvetica, sans-serif; color: #0b1f2a; background: #0
 .copy { position: absolute; left: 70px; top: 220px; width: 414px; }
 .eyebrow { margin: 0 0 16px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: #156d7a; }
 h1 { margin: 0; font-size: 40px; line-height: 1.18; letter-spacing: -.025em; font-weight: 700; }
+h1 span { color: #156d7a; }
 .caption { margin: 24px 0 0; font-size: 16px; line-height: 1.5; color: #1e293b; }
 .accent { position: absolute; top: 0; left: 524px; width: 3px; height: 500px; background: #22b3c6; }
 .frame { position: absolute; inset: 0; border: 4px solid #156d7a; pointer-events: none; }
@@ -24,18 +25,18 @@ h1 { margin: 0; font-size: 40px; line-height: 1.18; letter-spacing: -.025em; fon
 <img class="art" src="feature-graphic-carp.png" alt="Carp above the water">
 <img class="logo" src="../logo/fishtactix_logo_horizontal.png" alt="FishTactix">
 <div class="copy">
-<p class="eyebrow">Your fishing assistant</p>
-<h1>Weather. Maps.<br>Fishing insights.</h1>
-<p class="caption">Information for your next fishing trip.</p>
+<p class="eyebrow">Insights for your next fishing trip</p>
+<h1><span>AI</span>-powered<br>fishing assistant.</h1>
+<p class="caption">Weather · Maps · Personal recommendations</p>
 </div>
 <div class="accent"></div><div class="frame"></div>
 </div>
 <script>
 if (new URLSearchParams(location.search).get('lang') === 'ru') {
   document.documentElement.lang = 'ru';
-  document.querySelector('.eyebrow').textContent = 'Ваш помощник на рыбалке';
-  document.querySelector('h1').innerHTML = 'Погода. Карты.<br>Тактика рыбалки.';
-  document.querySelector('.caption').textContent = 'Данные для ваших решений.';
+  document.querySelector('.eyebrow').textContent = 'Данные для ваших решений';
+  document.querySelector('h1').innerHTML = '<span>ИИ</span>-помощник<br>на рыбалке';
+  document.querySelector('.caption').textContent = 'Погода · Карты · Персональные рекомендации';
 }
 </script>
 </body>
