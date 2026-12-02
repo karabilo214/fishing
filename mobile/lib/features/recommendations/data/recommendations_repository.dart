@@ -281,7 +281,7 @@ class RecommendationOperations<
   }) async {
     _decode(scope, data);
     final units = data['quota_units'];
-    if (units != 0 && units != 1) _invalid();
+    if (units is! int || (units != 0 && units != 1)) _invalid();
     await _guarded(scope, () async {
       await _db
           .into(_db.recommendationSnapshots)
@@ -300,7 +300,7 @@ class RecommendationOperations<
         RecommendationRequestsCompanion(
           phase: const Value(RecommendationRequestPhase.succeeded),
           errorCode: const Value(null),
-          quotaUnits: Value(units! as int),
+          quotaUnits: Value(units),
           updatedAt: Value(_clock().toUtc()),
         ),
       );

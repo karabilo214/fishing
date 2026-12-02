@@ -153,6 +153,17 @@ void main() {
       );
     },
   );
+  test('invalid fractional quota receipt is a controlled failure', () async {
+    final invalid = rankingDelivery();
+    invalid['quota_units'] = 1.0;
+    adapter.on(
+      'POST',
+      '/recommendations/ranking/generate',
+      (_) => json(200, {'data': invalid}),
+    );
+    await expectLater(repo.request(rankingScope()), throwsA(isA<AppFailure>()));
+    expect(await db.select(db.recommendationSnapshots).get(), isEmpty);
+  });
   test('guest and foreign-owner requests cannot reach HTTP', () async {
     owner = null;
     await expectLater(repo.request(rankingScope()), throwsA(isA<AppFailure>()));
