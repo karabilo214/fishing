@@ -1,6 +1,13 @@
 name: Mobile
 
 on:
+  workflow_dispatch:
+    inputs:
+      build_release:
+        description: 'Build unsigned staging release bundle (only on owner request)'
+        required: false
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -72,9 +79,11 @@ jobs:
         run: flutter build apk --debug --dart-define-from-file=config/dev.json
 
       - name: Android release bundle (unsigned, staging)
+        if: github.event_name == 'workflow_dispatch' && inputs.build_release
         run: flutter build appbundle --release --dart-define-from-file=config/staging.json
 
       - name: Upload staging bundle
+        if: github.event_name == 'workflow_dispatch' && inputs.build_release
         uses: actions/upload-artifact@v7
         with:
           name: fishtactix-staging-unsigned-${{ github.sha }}

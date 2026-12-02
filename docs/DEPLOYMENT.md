@@ -40,7 +40,7 @@ make help    # список команд
 GitHub Actions (`.github/workflows/`):
 
 - `backend.yml` — Pint (стиль), Larastan на уровне max (статанализ), Pest (архитектурные, unit и feature тесты) на PostgreSQL + PostGIS и Redis. Запускается при изменениях в `backend/`.
-- `mobile.yml` — формат, анализ, тесты, проверка сгенерированного кода, сборка debug APK и release AAB для staging. AAB сохраняется в артефактах запуска на 14 дней.
+- `mobile.yml` — автоматически: формат, анализ, тесты, проверка сгенерированного кода и сборка debug APK. По решению заказчика от 02.12.2026 release AAB собирается только по его запросу: ручной запуск Mobile (`workflow_dispatch`) с `build_release=true`; по умолчанию выключен. Только такой запуск сохраняет unsigned staging AAB в артефактах на 14 дней.
 - `admin.yml` — формат, линтеры (oxlint, ESLint), проверка типов (vue-tsc), тесты (Vitest), сборка.
 - `security.yml` — поиск секретов в истории git (gitleaks) на каждый push и PR.
 - `dependabot.yml` — еженедельные обновления зависимостей Composer, GitHub Actions и Docker-образов.
@@ -49,7 +49,7 @@ Git-хук `pre-commit` (ставится `make hooks`) проверяет фо�
 
 ### Android App Bundle
 
-`make mobile-aab` собирает release AAB с `mobile/config/staging.json`. Результат:
+Только по запросу заказчика: `make mobile-aab` собирает release AAB с `mobile/config/staging.json`. Результат:
 `mobile/build/app/outputs/bundle/release/app-release.aab`.
 В GitHub Actions это артефакт `fishtactix-staging-unsigned-<SHA>`.
 
