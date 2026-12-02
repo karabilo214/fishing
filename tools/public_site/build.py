@@ -1,4 +1,4 @@
-"""Render the owner-maintained policy using the project's CommonMark renderer."""
+"""Render public legal pages using the project's CommonMark renderer."""
 from pathlib import Path
 import hashlib
 import re
@@ -38,14 +38,14 @@ def render(source_path, target, title, description):
     <link rel="stylesheet" href="/assets/privacy.css">
     </head>
     <body>
-    <a class="skip-link" href="#policy">Skip to privacy policy</a>
-    <header class="site-header"><div class="container"><a href="/privacy" aria-label="FishTactix privacy policy"><img src="/assets/fishtactix-logo.png" width="300" height="100" alt="FishTactix"></a><span>Fishing Assistant</span></div></header>
+    <a class="skip-link" href="#policy">Skip to content</a>
+    <header class="site-header"><div class="container"><a href="/privacy" aria-label="FishTactix legal information"><img src="/assets/fishtactix-logo.png" width="300" height="100" alt="FishTactix"></a><span>Fishing Assistant</span></div></header>
     <div class="hero"><div class="container"><p class="eyebrow">Your information. Your choices.</p><h1>PAGE_TITLE</h1><p>PAGE_DESCRIPTION</p></div></div>
     <main class="container layout">
     <nav aria-label="Policy sections"><h2>On this page</h2><ol>CONTENTS</ol></nav>
     <article id="policy" tabindex="-1">BODY</article>
     </main>
-    <footer><div class="container"><strong>FishTactix</strong><a href="mailto:support@fishtactix.com">support@fishtactix.com</a><a href="#policy">Back to policy</a></div></footer>
+    <footer><div class="container"><strong>FishTactix</strong><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/delete-account">Account Deletion</a><a href="mailto:support@fishtactix.com">support@fishtactix.com</a></div></footer>
     </body>
     </html>
     '''.replace('CONTENTS', '\n'.join(contents)).replace('BODY', body).replace('SOURCE_SHA', source_sha)
@@ -58,3 +58,5 @@ render('docs/privacy-policy.md', 'privacy.html', 'Privacy Policy',
        'How we handle information across FishTactix and its related services.')
 render('docs/account-deletion.md', 'delete-account.html', 'Account Deletion',
        'How to request deletion of your FishTactix account and personal information.')
+render('docs/terms-of-use.md', 'terms.html', 'Terms of Use',
+       'Fishing analytics and recommendations. No guarantee of bites or catches.')

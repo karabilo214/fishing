@@ -22,6 +22,7 @@ server {
     listen 80;
     server_name fishtactix.com;
     root /usr/share/nginx/public-site;
+    absolute_redirect off;
 
     add_header X-Frame-Options "DENY" always;
     add_header X-Content-Type-Options "nosniff" always;
@@ -31,6 +32,8 @@ server {
 
     location = /privacy { try_files /privacy.html =404; }
     location = /privacy/ { return 301 /privacy; }
+    location = /terms { try_files /terms.html =404; }
+    location = /terms/ { return 301 /terms; }
     location = /delete-account { try_files /delete-account.html =404; }
     location = /delete-account/ { return 301 /delete-account; }
     location /assets/ { try_files $uri =404; }

@@ -23,6 +23,14 @@ assert f'content="{deletion_sha}"' in deletion
 assert len(re.findall(r'<h2 id=', deletion)) == 3
 assert 'mailto:support@fishtactix.com' in deletion
 assert '<form' not in deletion and '<script' not in deletion
+terms = (ROOT / 'public-site/terms.html').read_text()
+terms_sha = hashlib.sha256((ROOT / 'docs/terms-of-use.md').read_bytes()).hexdigest()
+assert f'content="{terms_sha}"' in terms, 'Rebuild the terms from their source'
+assert len(re.findall(r'<h2 id=', terms)) == 10
+assert 'FishTactix does not guarantee bites, a catch, or the capture of any fish.' in terms
+assert 'it does not purchase or guarantee a fishing result.' in terms
+assert 'Nothing in these terms excludes or limits mandatory consumer rights' in terms
+assert '<script' not in terms and '<form' not in terms and '[confirmed' not in terms
 for anchor in re.findall(r'href="#([^"]+)"', page):
     assert f'id="{anchor}"' in page, anchor
 
@@ -62,9 +70,16 @@ with tempfile.TemporaryDirectory(prefix='fishtactix-public-check-') as folder:
         assert 'Set-Cookie' not in headers
         assert get('/delete-account')[2].decode() == deletion
         assert get('/delete-account/')[0] == 301
+        terms_status, terms_headers, terms_body = get('/terms')
+        assert terms_status == 200 and terms_body.decode() == terms
+        assert terms_headers['Content-Type'].startswith('text/html')
+        assert 'Set-Cookie' not in terms_headers
+        redirect_status, redirect_headers, _ = get('/terms/')
+        assert redirect_status == 301
+        assert redirect_headers['Location'] == '/terms', 'Preserve HTTPS behind the TLS proxy'
         for asset in ['privacy.css', 'fishtactix-logo.png', 'favicon.png']:
             assert get('/assets/' + asset)[0] == 200
-        for path in ['/', '/privacy.html', '/api/v1/me', '/assets/absent.png']:
+        for path in ['/', '/privacy.html', '/terms.html', '/api/v1/me', '/assets/absent.png']:
             assert get(path)[0] == 404, path
         assert get('/privacy/')[0] == 301
         try:

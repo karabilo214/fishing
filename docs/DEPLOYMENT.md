@@ -72,6 +72,7 @@ Git-хук `pre-commit` (ставится `make hooks`) проверяет фо�
 | `https://api-staging.fishtactix.com` | API мобильного приложения |
 | `https://admin-staging.fishtactix.com` | админ-панель и её API (`/admin-api`) |
 | `https://fishtactix.com/privacy` | публичная политика конфиденциальности |
+| `https://fishtactix.com/terms` | публичные условия использования, аналитика без гарантии улова |
 | `https://fishtactix.com/delete-account` | публичная инструкция запроса удаления аккаунта |
 
 **Устройство.** Отдельный compose-проект `fishtactix-staging` (`infrastructure/staging/compose.yaml`):
