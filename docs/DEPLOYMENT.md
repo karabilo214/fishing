@@ -42,6 +42,7 @@ GitHub Actions (`.github/workflows/`):
 - `backend.yml` — Pint (стиль), Larastan на уровне max (статанализ), Pest (архитектурные, unit и feature тесты) на PostgreSQL + PostGIS и Redis. Запускается при изменениях в `backend/`.
 - `mobile.yml` — автоматически: формат, анализ, тесты, проверка сгенерированного кода и сборка debug APK. По решению заказчика от 02.12.2026 release AAB собирается только по его запросу: ручной запуск Mobile (`workflow_dispatch`) с `build_release=true`; по умолчанию выключен. Только такой запуск сохраняет unsigned staging AAB в артефактах на 14 дней.
 - `admin.yml` — формат, линтеры (oxlint, ESLint), проверка типов (vue-tsc), тесты (Vitest), сборка.
+- `public-site.yml` — исходник политики/HTML, локальные ресурсы, заголовки безопасности и настоящие nginx-маршруты публичных страниц; после успеха запускает Deploy staging.
 - `security.yml` — поиск секретов в истории git (gitleaks) на каждый push и PR.
 - `dependabot.yml` — еженедельные обновления зависимостей Composer, GitHub Actions и Docker-образов.
 
@@ -70,6 +71,8 @@ Git-хук `pre-commit` (ставится `make hooks`) проверяет фо�
 |---|---|
 | `https://api-staging.fishtactix.com` | API мобильного приложения |
 | `https://admin-staging.fishtactix.com` | админ-панель и её API (`/admin-api`) |
+| `https://fishtactix.com/privacy` | публичная политика конфиденциальности |
+| `https://fishtactix.com/delete-account` | публичная инструкция запроса удаления аккаунта |
 
 **Устройство.** Отдельный compose-проект `fishtactix-staging` (`infrastructure/staging/compose.yaml`):
 - **backend** — `app` (php-fpm), `queue` и `scheduler` на одном образе;
@@ -86,7 +89,9 @@ Git-хук `pre-commit` (ставится `make hooks`) проверяет фо�
 
 **Секреты** лежат только на сервере: `/opt/fishtactix/staging/.env`, образец — `infrastructure/staging/.env.staging.example`.
 
-**Автодеплой.** Workflow `.github/workflows/deploy-staging.yml` выкатывает `main` на staging, когда на этом коммите проходят проверки Backend или Admin. Его можно запустить и вручную (Run workflow).
+**Автодеплой.** Workflow `.github/workflows/deploy-staging.yml` выкатывает `main` на staging, когда на этом коммите проходят проверки Backend, Admin или Public site. Его можно запустить и вручную (Run workflow).
+
+Публичные legal-страницы — отдельный host nginx с локальной статикой `public-site/`, без API/входа/cookies/внешних шрифтов и JavaScript. Источники, аудит получателей данных и пересборка — `docs/PUBLIC_PRIVACY_PAGE.md`. HTTPS для `fishtactix.com` добавлен в общий Caddy коммитом репозитория BW; отдельный `infra/production/deploy.sh proxy-only <commit>` выполняет validate/reload без rollout приложения BW. Последующие правки текста выкатываются только FishTactix CI.
 
 - **Доступ.** CI подключается отдельным ключом `fishtactix-staging-ci`. В `authorized_keys` он записан с `restrict` и forced command `/opt/fishtactix/staging/ci-deploy.sh`. Этот скрипт лежит вне рабочей копии, владелец — root, исходник в `infrastructure/staging/ci-deploy.sh`.
 - **Что может ключ.** Только передать полный SHA коммита из `origin/main`. Коммит старше развёрнутого пропускается, параллельные деплои блокируются `flock`. Сборка идёт с пониженным приоритетом, потому что на хосте работает BW.

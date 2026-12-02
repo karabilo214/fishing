@@ -1,0 +1,249 @@
+## Page URL
+- https://fishtactix.com/privacy
+
+# Privacy Policy — FishTactix
+
+## 1. Introduction
+
+FishTactix: Fishing Assistant ("FishTactix", "the App", "we", "our") is a mobile application designed to provide fishing forecasts, environmental information, waterbody analysis, fishing recommendations and personal fishing records.
+
+This Privacy Policy explains how we collect, process, store, protect and disclose information when you use FishTactix and its related services.
+
+**Application package:** com.fishtactix.app  
+**Website:** https://fishtactix.com  
+**Data controller:** Karabylo Volodymyr  
+**Privacy contact:** support@fishtactix.com
+
+## 2. Information We Collect
+
+Depending on the features you use, we may process the following categories of information.
+
+### 2.1. Account information
+
+When you create an account, we may collect:
+
+- Email address;
+- Username or display name;
+- Account identifier;
+- Authentication information;
+- Language and application preferences;
+- Fishing experience and preferences.
+
+If you sign in using Google, we receive the account information necessary to authenticate you. We do not receive your Google account password.
+
+Passwords created directly within FishTactix are stored using secure password hashing.
+
+### 2.2. Location information
+
+With your permission, FishTactix may access your device location to:
+
+- Identify nearby waterbodies;
+- Provide local weather and fishing forecasts;
+- Display your position on a map;
+- Calculate distances and estimated travel times;
+- Provide location-specific fishing recommendations.
+
+Location information may be processed by our servers and relevant service providers when necessary to deliver these features.
+
+Your personal fishing locations are private by default.
+
+You can manage or revoke location permissions through your device settings.
+
+### 2.3. Fishing activity and preferences
+
+When you use fishing-related features, we may process:
+
+- Selected and favourite waterbodies;
+- Target fish species;
+- Fishing methods and preferences;
+- Fishing dates and duration;
+- Catch records and unsuccessful fishing sessions;
+- Environmental conditions associated with fishing activity;
+- Saved forecasts and feedback on recommendations.
+
+This information is used to provide fishing-related functionality and personalise your experience.
+
+### 2.4. Technical and diagnostic information
+
+We may process technical information necessary to operate, maintain and secure the App, including:
+
+- IP address;
+- Device type and operating system;
+- Application version;
+- Session and device identifiers;
+- Application errors and crash reports;
+- Security and authentication events.
+
+Diagnostic information is subject to data minimisation measures.
+
+## 3. Guest Mode
+
+FishTactix provides functionality that can be used without creating an account.
+
+Certain information may be stored locally on your device in guest mode.
+
+Creating an account enables additional functionality, including synchronisation between devices.
+
+Existing guest records are transferred to your account only with your approval.
+
+## 4. How We Use Your Information
+
+We process information for the following purposes:
+
+- Providing and maintaining application functionality;
+- Authenticating users and protecting accounts;
+- Providing fishing forecasts and recommendations;
+- Displaying maps, weather and waterbody information;
+- Saving and synchronising user preferences and records;
+- Responding to support requests;
+- Diagnosing technical problems;
+- Preventing abuse, fraud and unauthorised access;
+- Complying with applicable legal obligations.
+
+We do not sell personal information.
+
+## 5. Artificial Intelligence and Automated Recommendations
+
+FishTactix uses computational models to generate fishing activity estimates and recommendations.
+
+These estimates may be based on biological information, historical fishing observations, environmental conditions and statistical models.
+
+Fishing forecasts are approximate and do not guarantee fishing success.
+
+Where external AI services are enabled, information necessary to generate recommendations may be processed by approved AI service providers.
+
+The AI processing system is designed to minimise disclosed information and exclude unnecessary personal identifiers, contact information and precise personal coordinates.
+
+New processing activities involving photographs, personal fishing history or other user-generated content will be disclosed before the corresponding features are introduced.
+
+## 6. Third-Party Services
+
+FishTactix uses external service providers to support application functionality.
+
+These may include:
+
+- **Google Sign-In:** account authentication when you choose Google sign-in. Google processes the sign-in interaction and associated account, device and network information. FishTactix receives the information needed to authenticate your account; we do not receive your Google password.
+- **Android location services, including Google Play services where available:** when you grant location permission and use a location-based feature, the App requests a position from the device's configured location provider. That provider may process location, device and network information according to your device settings. FishTactix requests approximate location for local environmental information; you can disable location access in device settings.
+- **Google Maps Platform (Routes API):** route information and estimated travel times. Requests from our server include the route's origin and destination coordinates and selected travel mode. These coordinates may include your location or a place you select. We do not include your FishTactix account details in route requests.
+- **OpenFreeMap:** map styles, tiles, fonts and related map resources requested directly by the App. These requests disclose the device's network address and requested map areas or tile identifiers, which can indicate the area you are viewing or downloading.
+- **MET Norway:** weather forecasts and environmental alerts. Forecast requests from our server include the requested location rounded to two decimal places. Alert feeds are retrieved for geographic coverage and filtered by FishTactix. We do not include your account details in these requests.
+- **Finnish Meteorological Institute (FMI):** weather forecasts and environmental alerts. Forecast requests from our server include the requested location rounded to two decimal places, the forecast time and requested weather parameters. We do not include your account details in these requests.
+- **NASA POWER:** historical weather data used to estimate surface water temperature. Requests from our server include a location rounded to one decimal place, a date range and requested weather parameters. We do not include your account details or precise personal location in these requests.
+- **Global Biodiversity Information Facility (GBIF):** published fish occurrence information. Requests from our server include the geographic boundary of a selected waterbody and fish-related search filters, rather than your account details or catch records.
+- **OpenAI and Anthropic, when external AI features are enabled:** OpenAI is the selected primary AI provider and Anthropic the selected fallback provider. Requests may include minimised environmental facts, waterbody context, language, selected fishing preferences and recommendation parameters needed for the requested feature. The disclosure system excludes account identifiers, contact details, authentication secrets and precise personal coordinates. Personal photographs, private fishing history and other user-generated content require a separate supported disclosure flow before they can be sent. These services are not called simply because you open the App.
+- **Sentry, where error reporting is enabled:** application errors, stack traces, application/operating-system versions and other diagnostic metadata. FishTactix applies filtering and disables default personal-information collection; mobile screenshots, view hierarchy and user/request attachments are not included. Direct diagnostic connections also expose network metadata to the receiving service.
+- **Hosting infrastructure and email delivery:** our hosting infrastructure processes information stored or transmitted through the service, including account information and network/security metadata. Account messages are sent through our operated mail infrastructure and delivered to your email provider; delivery involves your email address and message content, such as verification or password-reset instructions.
+
+For server-to-server requests, the provider normally sees our server's network address, in addition to the request parameters described above. For direct connections from your device, such as map resources, Google sign-in or enabled error reporting, the provider can receive your device's network address and technical connection metadata. A geographic query may reveal a place of interest even when it does not contain your name or account identifier.
+
+Reference datasets imported into FishTactix, such as FishBase, HydroLAKES, OpenStreetMap extracts and Finnish Environment Institute (Syke) depth data, are distinct from the live requests described above. Using these local datasets does not by itself send your account information or fishing records to their publishers.
+
+These providers may process information necessary to deliver their respective services.
+
+Their processing is also subject to applicable contractual obligations and their own privacy policies.
+
+We disclose information only where necessary for the relevant functionality, service operation or legal obligations.
+
+## 7. Legal Basis for Processing
+
+Where applicable data protection laws, including the General Data Protection Regulation (GDPR), apply, we process personal information on the following legal bases:
+
+- Performance of a contract or provision of requested services;
+- Your consent, where consent is required;
+- Legitimate interests in maintaining, securing and improving the service;
+- Compliance with applicable legal obligations.
+
+You may withdraw consent at any time where processing is based on consent. Withdrawal does not affect the lawfulness of processing carried out before withdrawal.
+
+## 8. Data Storage and Security
+
+FishTactix uses local device storage and server-side infrastructure to provide its services.
+
+We implement technical and organisational security measures designed to protect information against unauthorised access, loss, alteration and disclosure.
+
+These measures include:
+
+- Encrypted network communications;
+- Secure authentication and access controls;
+- Password hashing;
+- Session and token management;
+- Restricted administrative access;
+- Data minimisation;
+- Security monitoring.
+
+No method of electronic storage or transmission can guarantee absolute security.
+
+## 9. Data Retention
+
+Account information and associated user records are retained for as long as necessary to provide the requested services or fulfil legitimate legal and operational purposes.
+
+When information is no longer required, it is deleted or anonymised in accordance with applicable retention procedures.
+
+Certain information may be retained where necessary for security, fraud prevention, legal obligations or the resolution of disputes.
+
+## 10. Account and Data Deletion
+
+You may request permanent deletion of your FishTactix account by contacting our privacy support address. Where your App version provides an account-deletion option, you may also submit the request through the account settings.
+
+Account deletion requires verification to protect against unauthorised requests.
+
+The standard cancellation period is 14 days. Signing in during this period cancels the scheduled deletion request.
+
+After the cancellation period, your account and associated personal information are deleted, except where retention is required or permitted by applicable law.
+
+You may also request account deletion without using the App by contacting our privacy support address or visiting our account deletion page.
+
+**Account deletion page:** https://fishtactix.com/delete-account
+
+Uninstalling the App does not automatically delete information stored in your online account.
+
+## 11. International Data Transfers
+
+Some service providers may process information outside your country of residence.
+
+Where required by applicable law, international transfers of personal information are subject to appropriate data protection safeguards.
+
+## 12. Your Privacy Rights
+
+Depending on your jurisdiction, you may have the right to:
+
+- Access your personal information;
+- Correct inaccurate information;
+- Request deletion of personal information;
+- Restrict certain processing activities;
+- Object to processing;
+- Request data portability;
+- Withdraw consent;
+- Submit a complaint to a competent data protection authority.
+
+To exercise these rights, contact us using the privacy contact details provided in this Policy.
+
+We may request appropriate verification of your identity before processing certain requests.
+
+## 13. Children's Privacy
+
+FishTactix processes children's personal information only where permitted by applicable law and subject to applicable consent requirements.
+
+Where parental or guardian consent is legally required, the relevant services may not be used without that consent.
+
+If we become aware that personal information has been collected unlawfully from a child, we will take appropriate measures to delete that information.
+
+## 14. Changes to This Privacy Policy
+
+We may update this Privacy Policy to reflect changes in application functionality, data processing practices, service providers or legal requirements.
+
+The latest version will be available on our website.
+
+Where required, we will provide additional notice of significant changes.
+
+## 15. Contact Information
+
+For questions, privacy inquiries or requests concerning your personal information, please contact:
+
+**FishTactix**
+
+Website: https://fishtactix.com
+
+Email: support@fishtactix.com
+
+Data controller: Karabylo Volodymyr

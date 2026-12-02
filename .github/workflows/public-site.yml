@@ -1,0 +1,39 @@
+name: Public site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public-site/**'
+      - 'docs/privacy-policy.md'
+      - 'docs/account-deletion.md'
+      - 'tools/public_site/**'
+      - 'infrastructure/docker/web.Dockerfile'
+      - 'infrastructure/docker/web/default.conf.template'
+      - '.github/workflows/public-site.yml'
+  pull_request:
+    paths:
+      - 'public-site/**'
+      - 'docs/privacy-policy.md'
+      - 'docs/account-deletion.md'
+      - 'tools/public_site/**'
+      - 'infrastructure/docker/web.Dockerfile'
+      - 'infrastructure/docker/web/default.conf.template'
+      - '.github/workflows/public-site.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Public policy and nginx routing
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify public policy and web configuration
+        run: python3 tools/public_site/check.py

@@ -19,3 +19,4 @@ FROM nginx:stable-alpine
 
 COPY infrastructure/docker/web/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=admin /app/dist /usr/share/nginx/admin
+COPY public-site/ /usr/share/nginx/public-site/

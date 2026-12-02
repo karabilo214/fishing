@@ -1,10 +1,10 @@
 name: Deploy staging
 
-# Deploys main to staging after the Backend or Admin checks pass on it, or on demand.
+# Deploys main after the Backend, Admin or Public site checks pass, or on demand.
 # The SSH key may only run infrastructure/staging/ci-deploy.sh on the server (forced command).
 on:
   workflow_run:
-    workflows: [Backend, Admin]
+    workflows: [Backend, Admin, Public site]
     types: [completed]
     branches: [main]
   workflow_dispatch:

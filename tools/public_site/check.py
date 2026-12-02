@@ -1,0 +1,78 @@
+"""Check the source artifact and actual public nginx routing in isolation."""
+from pathlib import Path
+import hashlib
+import http.client
+import re
+import subprocess
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[2]
+page = (ROOT / 'public-site/privacy.html').read_text()
+source = (ROOT / 'docs/privacy-policy.md').read_bytes()
+assert f'content="{hashlib.sha256(source).hexdigest()}"' in page, 'Rebuild the policy from its source'
+assert '[confirmed' not in page
+assert len(re.findall(r'<h2 id=', page)) == 15
+for provider in ['Google Sign-In', 'Google Maps Platform', 'OpenFreeMap', 'MET Norway',
+                 'Finnish Meteorological Institute', 'NASA POWER', 'GBIF', 'OpenAI', 'Anthropic', 'Sentry']:
+    assert provider in page, provider
+assert '<script' not in page and 'https://fonts.' not in page
+deletion = (ROOT / 'public-site/delete-account.html').read_text()
+deletion_sha = hashlib.sha256((ROOT / 'docs/account-deletion.md').read_bytes()).hexdigest()
+assert f'content="{deletion_sha}"' in deletion
+assert len(re.findall(r'<h2 id=', deletion)) == 3
+assert 'mailto:support@fishtactix.com' in deletion
+assert '<form' not in deletion and '<script' not in deletion
+for anchor in re.findall(r'href="#([^"]+)"', page):
+    assert f'id="{anchor}"' in page, anchor
+
+with tempfile.TemporaryDirectory(prefix='fishtactix-public-check-') as folder:
+    config = (ROOT / 'infrastructure/docker/web/default.conf.template').read_text()
+    config = config.replace('${API_HOST}', 'api.example.test').replace('${ADMIN_HOST}', 'admin.example.test')
+    target = Path(folder) / 'default.conf'
+    target.write_text(config)
+    container = subprocess.check_output([
+        'docker', 'run', '--rm', '-d', '-p', '127.0.0.1::80',
+        '-v', f'{target}:/etc/nginx/conf.d/default.conf:ro',
+        '-v', f'{ROOT / "public-site"}:/usr/share/nginx/public-site:ro',
+        'nginx:stable-alpine',
+    ], text=True).strip()
+    try:
+        port = subprocess.check_output(['docker', 'port', container, '80/tcp'], text=True).strip().rsplit(':', 1)[1]
+        def get(path, host='fishtactix.com'):
+            conn = http.client.HTTPConnection('127.0.0.1', int(port), timeout=5)
+            conn.request('GET', path, headers={'Host': host})
+            response = conn.getresponse()
+            result = response.status, dict(response.getheaders()), response.read()
+            conn.close()
+            return result
+        for attempt in range(50):
+            try:
+                status, headers, body = get('/privacy')
+                break
+            except (OSError, http.client.HTTPException):
+                if attempt == 49: raise
+                time.sleep(.1)
+        assert status == 200 and body.decode() == page
+        assert headers['Content-Type'].startswith('text/html')
+        assert headers['X-Frame-Options'] == 'DENY'
+        assert headers['X-Content-Type-Options'] == 'nosniff'
+        assert headers['Referrer-Policy'] == 'no-referrer'
+        assert "default-src 'none'" in headers['Content-Security-Policy']
+        assert 'Set-Cookie' not in headers
+        assert get('/delete-account')[2].decode() == deletion
+        assert get('/delete-account/')[0] == 301
+        for asset in ['privacy.css', 'fishtactix-logo.png', 'favicon.png']:
+            assert get('/assets/' + asset)[0] == 200
+        for path in ['/', '/privacy.html', '/api/v1/me', '/assets/absent.png']:
+            assert get(path)[0] == 404, path
+        assert get('/privacy/')[0] == 301
+        try:
+            get('/privacy', 'untrusted.example')
+        except http.client.RemoteDisconnected:
+            pass
+        else:
+            raise AssertionError('Unknown host must be rejected')
+        print('Policy source, content, assets, security headers and nginx routing passed')
+    finally:
+        subprocess.run(['docker', 'stop', container], check=True, stdout=subprocess.DEVNULL)
