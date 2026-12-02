@@ -38,3 +38,8 @@ it('rejects a mobile account-binding mismatch before a paid operation is recorde
         [...$headers, 'X-Account-Scope' => hash('sha256', $user->id)],
     )->assertOk();
 });
+
+
+it('rejects offsets, ambiguous abbreviations and unknown timezone names', function (string $zone): void {
+    expect(App\Shared\Contracts\Recommendation\IanaTimezone::accepts($zone))->toBeFalse();
+})->with(['+03:00', 'EST', 'GMT+3', 'Mars/Olympus', 'Europe/Kiev trailing']);

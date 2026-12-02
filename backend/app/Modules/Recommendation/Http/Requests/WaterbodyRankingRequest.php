@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Recommendation\Http\Requests;
 
 use App\Modules\Auth\Contracts\Accounts;
+use App\Shared\Contracts\Recommendation\IanaTimezone;
 use App\Shared\Infrastructure\Http\AccountRequestScope;
 use App\Shared\Security\ActorKey;
 use Closure;
@@ -26,7 +27,11 @@ final class WaterbodyRankingRequest extends FormRequest
     public function rules(): array
     {
         return ['waterbody_ids' => ['required', 'array', 'min:1', 'max:64'], 'waterbody_ids.*' => ['required', 'uuid', 'distinct:ignore_case'], 'date' => ['required', 'date_format:Y-m-d'],
-            'timezone' => ['required', 'timezone:all_with_bc'], 'language' => ['required', Rule::in(Accounts::LOCALES)]];
+            'timezone' => ['required', static function (string $attribute, mixed $value, Closure $fail): void {
+                if (! IanaTimezone::accepts($value)) {
+                    $fail('IANA timezone required.');
+                }
+            }], 'language' => ['required', Rule::in(Accounts::LOCALES)]];
     }
 
     /** @return list<Closure(Validator): void> */

@@ -25,7 +25,7 @@ final readonly class DailyFactsRequest
         if (! Str::isUuid($waterbodyId) || ($userId !== null && ! Str::isUuid($userId))) {
             throw new InvalidArgumentException('Invalid facts identity.');
         }
-        if (! in_array($timezone, DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC), true)) {
+        if (! IanaTimezone::accepts($timezone)) {
             throw new InvalidArgumentException('IANA timezone required.');
         }
         $zone = new DateTimeZone($timezone);
