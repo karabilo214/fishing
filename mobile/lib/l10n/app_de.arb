@@ -444,5 +444,31 @@
         "type": "int"
       }
     }
+  },
+  "waterbodyOpenDetails": "Vollständige Gewässerdetails",
+  "waterbodyDetailsTitle": "Gewässerdetails",
+  "waterbodyDataUnknown": "Keine Daten",
+  "waterbodyKindUnknown": "Typ unbekannt",
+  "waterbodyTravelUnknown": "Keine Daten zur Fahrzeit.",
+  "waterbodyWeatherUnknown": "Keine Wetterdaten verfügbar.",
+  "waterbodyRulesUnknown": "Angelregeln und Zugang sind unbestätigt. Prüfe vor dem Angeln die offiziellen Regeln.",
+  "waterbodyAnalysisCatalogPoint": "Die KI-Auswertung verwendet den Referenzpunkt des Gewässerkatalogs, nicht den ausgewählten Flussabschnitt.",
+  "waterbodyWeatherSavedAt": "Wetter gespeichert: {date}",
+  "waterbodyTravelSavedAt": "Route gespeichert: {date}",
+  "waterbodyRulesNotice": "Geprüfte Einschränkungen stehen in der Analyse unten. Fehlende Informationen bedeuten keine Angelerlaubnis.",
+  "waterbodyAnalysisWholeWaterbody": "Die KI-Auswertung bezieht sich auf den Referenzpunkt des Gewässerkatalogs. Die ausgewählte Uferstelle wird nicht separat analysiert.",
+  "@waterbodyWeatherSavedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@waterbodyTravelSavedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -722,5 +722,31 @@
         "type": "int"
       }
     }
+  },
+  "waterbodyOpenDetails": "Full waterbody details",
+  "waterbodyDetailsTitle": "Waterbody details",
+  "waterbodyDataUnknown": "No data",
+  "waterbodyKindUnknown": "Type unknown",
+  "waterbodyTravelUnknown": "Travel time is unavailable.",
+  "waterbodyWeatherUnknown": "Weather data is unavailable.",
+  "waterbodyRulesUnknown": "Fishing rules and access are unconfirmed. Check official rules before fishing.",
+  "waterbodyAnalysisCatalogPoint": "AI advice uses the waterbody catalog reference point, not the selected river section.",
+  "waterbodyWeatherSavedAt": "Weather saved: {date}",
+  "waterbodyTravelSavedAt": "Route saved: {date}",
+  "waterbodyRulesNotice": "Checked restrictions are shown in the analysis below. Missing information does not mean fishing is permitted.",
+  "waterbodyAnalysisWholeWaterbody": "AI advice concerns the waterbody at its catalog reference point. The selected shore location is not analysed separately.",
+  "@waterbodyWeatherSavedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@waterbodyTravelSavedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

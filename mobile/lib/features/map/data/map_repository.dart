@@ -1,9 +1,13 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/core/network/app_failure.dart';
+import 'package:fishtactix/core/session/guest_data.dart';
+import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/outline.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
@@ -11,14 +15,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Base map choice and waterbody facts for the map screen.
 class MapRepository {
-  const new(this._db, this._api, {DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now;
+  new(
+    this._db,
+    this._api, {
+    DateTime Function()? clock,
+    bool Function(String)? isOwner,
+  }) : _clock = clock ?? DateTime.now,
+       _isOwner = isOwner ?? _anyOwner;
 
   final AppDatabase _db;
   final ApiClient _api;
   final DateTime Function() _clock;
+  final bool Function(String) _isOwner;
+  bool _closed = false;
+  int _sessionGeneration = 0;
 
-  /// Opened waterbodies kept on the phone; the least recently viewed go first.
+  static bool _anyOwner(String ownerId) => true;
+  void dispose() => _closed = true;
+
+  /// Cancels pending private writes across a session transition, including
+  /// logout followed by another guest with the same local identity.
+  void invalidateSession() {
+    _sessionGeneration++;
+  }
+
+  /// Storage budget for viewed waterbodies and each owner's route cache.
   static const savedLimit = 50;
 
   static const _basemapsKey = 'map.basemaps';
@@ -203,38 +224,67 @@ class MapRepository {
   /// [WaterbodyFacts.weatherRefreshAfter]. The point inside the waterbody is
   /// rounded to the same 0.01° grid as the home screen.
   Future<WaterbodyFacts> refreshWeather(WaterbodyFacts facts) async {
+    final generation = _sessionGeneration;
     final point = facts.weatherLocation;
     final now = _clock();
-    if (point == null || !facts.weatherIsStale(now)) {
+    if (_closed || point == null || !facts.weatherIsStale(now)) {
       return facts;
     }
+    final session = facts.section == null ? null : await _sessionFingerprint();
+    if (_closed || generation != _sessionGeneration) return facts;
     final response = await _api.get(
       '/weather/forecast',
       query: {'lat': point.latitude, 'lon': point.longitude},
     );
-    final data = response['data']! as Map<String, Object?>;
+    if (_closed || generation != _sessionGeneration) return facts;
+    late Map<String, Object?> data;
+    late ForecastFacts parsed;
+    try {
+      final raw = response['data'];
+      if (raw is! Map<String, Object?>) {
+        throw const FormatException('Missing waterbody weather response.');
+      }
+      parsed = ForecastFacts.fromJson(raw);
+      data = raw;
+    } on Object {
+      throw const UnexpectedFailure(
+        FormatException('Invalid waterbody weather response.'),
+      );
+    }
     if (facts.section != null) {
-      final t = _db.weatherSnapshots;
-      await _db
-          .into(t)
-          .insertOnConflictUpdate(
-            WeatherSnapshotsCompanion.insert(
-              kind: _sectionWeatherKey(point),
-              latitude: point.latitude,
-              longitude: point.longitude,
-              payload: jsonEncode(data),
-              fetchedAt: now,
-            ),
-          );
-      final keep = _db.selectOnly(t)
-        ..addColumns([t.kind])
-        ..where(t.kind.like('river-weather/%'))
-        ..orderBy([OrderingTerm.desc(t.fetchedAt)])
-        ..limit(savedLimit);
-      await (_db.delete(t)..where(
-            (r) => r.kind.like('river-weather/%') & r.kind.isNotInQuery(keep),
-          ))
-          .go();
+      var written = false;
+      await _db.transaction(() async {
+        if (_closed || generation != _sessionGeneration) return;
+        final currentSession = await _sessionFingerprint();
+        if (_closed ||
+            generation != _sessionGeneration ||
+            currentSession != session) {
+          return;
+        }
+        final t = _db.weatherSnapshots;
+        await _db
+            .into(t)
+            .insertOnConflictUpdate(
+              WeatherSnapshotsCompanion.insert(
+                kind: _sectionWeatherKey(point),
+                latitude: point.latitude,
+                longitude: point.longitude,
+                payload: jsonEncode(data),
+                fetchedAt: now,
+              ),
+            );
+        final keep = _db.selectOnly(t)
+          ..addColumns([t.kind])
+          ..where(t.kind.like('river-weather/%'))
+          ..orderBy([OrderingTerm.desc(t.fetchedAt)])
+          ..limit(savedLimit);
+        await (_db.delete(t)..where(
+              (r) => r.kind.like('river-weather/%') & r.kind.isNotInQuery(keep),
+            ))
+            .go();
+        written = true;
+      });
+      if (!written) return facts;
     } else {
       await (_db.update(
         _db.waterbodyCards,
@@ -245,28 +295,209 @@ class MapRepository {
         ),
       );
     }
-    return facts.withWeather(ForecastFacts.fromJson(data), now);
+    return facts.withWeather(parsed, now);
   }
 
-  /// By car from the user's approximate position (already on the 0.01°
-  /// grid) to the nearest shore point.
+  /// SQLite is the only source for an opened card, including section weather.
+  Stream<WaterbodyFacts?> watchWaterbody(String id, {RiverSection? section}) =>
+      _db
+          .customSelect(
+            'SELECT 1',
+            readsFrom: {_db.waterbodyCards, _db.weatherSnapshots},
+          )
+          .watch()
+          .asyncMap((_) async {
+            if (_closed) return null;
+            final row = await _row(id);
+            if (_closed || row == null) return null;
+            final facts = _facts(row);
+            return section == null
+                ? facts
+                : await atSection(facts, section.latitude, section.longitude);
+          });
+
+  /// A historical route for this exact owner, origin, destination and mode.
+  /// Watching never refreshes the network or assigns an artificial expiry.
+  Stream<SavedTravelEstimate?> watchTravel(
+    String ownerId,
+    String waterbodyId,
+    GridPoint from, {
+    RiverSection? section,
+    String mode = 'driving',
+  }) {
+    final key = _travelKey(waterbodyId, from, section, mode);
+    return _db
+        .customSelect(
+          'SELECT 1',
+          readsFrom: {_db.waterbodyTravelSnapshots, _db.syncState},
+        )
+        .watch()
+        .asyncMap((_) async {
+          if (!await _authorised(ownerId)) return null;
+          final row =
+              await (_db.select(_db.waterbodyTravelSnapshots)..where(
+                    (r) => r.ownerId.equals(ownerId) & r.contextKey.equals(key),
+                  ))
+                  .getSingleOrNull();
+          if (row == null || !await _authorised(ownerId)) return null;
+          return SavedTravelEstimate(
+            estimate: TravelEstimate.fromJson(
+              jsonDecode(row.payload) as Map<String, Object?>,
+            ),
+            fetchedAt: row.fetchedAt,
+          );
+        });
+  }
+
+  /// From an approximate origin to the catalogue shore or chosen section.
+  /// An owner persists the observation; legacy calls remain read-only.
   Future<TravelEstimate> travel(
     String waterbodyId,
     GridPoint from, {
     RiverSection? section,
+    String? ownerId,
+    String mode = 'driving',
   }) async {
+    final generation = _sessionGeneration;
+    if (ownerId != null &&
+        (!await _authorised(ownerId) || generation != _sessionGeneration)) {
+      _unauthorised();
+    }
+    final point = GridPoint.rounded(from.latitude, from.longitude);
     final response = await _api.get(
       '/waterbodies/$waterbodyId/route',
       query: {
-        'lat': from.latitude,
-        'lon': from.longitude,
-        'mode': 'driving',
+        'lat': point.latitude,
+        'lon': point.longitude,
+        'mode': mode,
         if (section != null) 'destination_lat': _round(section.latitude),
         if (section != null) 'destination_lon': _round(section.longitude),
       },
     );
-    return TravelEstimate.fromJson(response['data']! as Map<String, Object?>);
+    final data = response['data'];
+    late TravelEstimate estimate;
+    try {
+      if (data is! Map<String, Object?> ||
+          data['waterbody_id'] != waterbodyId ||
+          data['mode'] != mode ||
+          !data.containsKey('route')) {
+        throw const FormatException(
+          'Route context does not match the request.',
+        );
+      }
+      estimate = TravelEstimate.fromJson(data);
+    } on Object catch (error) {
+      throw UnexpectedFailure(error);
+    }
+    if (ownerId != null && !_closed && generation == _sessionGeneration) {
+      await _db.transaction(() async {
+        if (!await _authorised(ownerId) || generation != _sessionGeneration) {
+          return;
+        }
+        await _db
+            .into(_db.waterbodyTravelSnapshots)
+            .insertOnConflictUpdate(
+              WaterbodyTravelSnapshotsCompanion.insert(
+                ownerId: ownerId,
+                contextKey: _travelKey(waterbodyId, point, section, mode),
+                waterbodyId: waterbodyId,
+                payload: jsonEncode(data),
+                fetchedAt: _clock().toUtc(),
+              ),
+            );
+        await _trimTravel(
+          ownerId,
+          _travelKey(waterbodyId, point, section, mode),
+        );
+      });
+    }
+    return estimate;
   }
+
+  Future<void> _trimTravel(String ownerId, String currentKey) async {
+    final t = _db.waterbodyTravelSnapshots;
+    final keep = _db.selectOnly(t)
+      ..addColumns([t.contextKey])
+      ..where(t.ownerId.equals(ownerId))
+      ..orderBy([
+        // A just-saved row is retained even if the clock has equal timestamps.
+        OrderingTerm.desc(t.contextKey.equals(currentKey)),
+        OrderingTerm.desc(t.fetchedAt),
+        OrderingTerm.asc(t.contextKey),
+      ])
+      ..limit(savedLimit);
+    await (_db.delete(t)..where(
+          (row) =>
+              row.ownerId.equals(ownerId) & row.contextKey.isNotInQuery(keep),
+        ))
+        .go();
+  }
+
+  static String _travelKey(
+    String id,
+    GridPoint from,
+    RiverSection? section,
+    String mode,
+  ) {
+    final point = GridPoint.rounded(from.latitude, from.longitude);
+    return jsonEncode([
+      id,
+      point.latitude,
+      point.longitude,
+      mode,
+      if (section != null)
+        [_round(section.latitude), _round(section.longitude)]
+      else
+        null,
+    ]);
+  }
+
+  /// The fingerprint lives only during a section request.
+  /// Account payloads never leave RAM or appear in errors/logs.
+  Future<String> _sessionFingerprint() async {
+    final rows =
+        await (_db.select(_db.syncState)
+              ..where((row) => row.key.isIn(['account', 'guest_mode']))
+              ..orderBy([(row) => OrderingTerm.asc(row.key)]))
+            .get();
+    return sha256
+        .convert(
+          utf8.encode(
+            jsonEncode([
+              for (final row in rows) [row.key, row.value],
+            ]),
+          ),
+        )
+        .toString();
+  }
+
+  Future<bool> _authorised(String ownerId) async {
+    if (_closed || !_isOwner(ownerId)) return false;
+    final account = await (_db.select(
+      _db.syncState,
+    )..where((s) => s.key.equals('account'))).getSingleOrNull();
+    if (_closed || !_isOwner(ownerId)) return false;
+    if (ownerId == guestUserId) {
+      if (account != null) return false;
+      final guest = await (_db.select(
+        _db.syncState,
+      )..where((s) => s.key.equals('guest_mode'))).getSingleOrNull();
+      return !_closed && _isOwner(ownerId) && guest?.value == '1';
+    }
+    if (account == null) return false;
+    try {
+      final value = jsonDecode(account.value);
+      return value is Map<String, Object?> && value['id'] == ownerId;
+    } on FormatException {
+      return false;
+    }
+  }
+
+  static Never _unauthorised() => throw const ApiFailure(
+    status: 401,
+    code: 'unauthenticated',
+    title: 'Active local owner required.',
+  );
 
   Future<WaterbodyCardRow?> _row(String id) => (_db.select(
     _db.waterbodyCards,
@@ -337,9 +568,16 @@ class MapRepository {
   static double _round(double value) => (value * 1e4).roundToDouble() / 1e4;
 }
 
-final mapRepositoryProvider = Provider<MapRepository>(
-  (ref) => MapRepository(
+final mapRepositoryProvider = Provider<MapRepository>((ref) {
+  final repository = MapRepository(
     ref.watch(appDatabaseProvider),
     ref.watch(apiClientProvider),
-  ),
-);
+    isOwner: (ownerId) => ref.read(favoritesOwnerProvider) == ownerId,
+  );
+  ref
+    ..listen(favoritesOwnerProvider, (previous, next) {
+      if (previous != next) repository.invalidateSession();
+    })
+    ..onDispose(repository.dispose);
+  return repository;
+});

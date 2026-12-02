@@ -31,6 +31,10 @@ class WaterbodyCard extends ConsumerWidget {
     this.section,
     this.favorite,
     this.onToggleFavorite,
+    this.onOpenDetails,
+    this.expanded = false,
+    this.weatherSavedAt,
+    this.travelSavedAt,
     super.key,
   });
 
@@ -63,6 +67,10 @@ class WaterbodyCard extends ConsumerWidget {
   /// Null hides the star (no owner yet).
   final bool? favorite;
   final VoidCallback? onToggleFavorite;
+  final VoidCallback? onOpenDetails;
+  final bool expanded;
+  final DateTime? weatherSavedAt;
+  final DateTime? travelSavedAt;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -121,13 +129,25 @@ class WaterbodyCard extends ConsumerWidget {
                     ),
                     onPressed: onToggleFavorite,
                   ),
-                IconButton(
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  icon: const Icon(Icons.close),
-                  onPressed: onClose,
-                ),
+                if (!expanded)
+                  IconButton(
+                    tooltip: MaterialLocalizations.of(context)
+                        .closeButtonTooltip,
+                    icon: const Icon(Icons.close),
+                    onPressed: onClose,
+                  ),
               ],
             ),
+            if (onOpenDetails != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: OutlinedButton.icon(
+                  key: const ValueKey('open-waterbody-details'),
+                  onPressed: onOpenDetails,
+                  icon: const Icon(Icons.open_in_full),
+                  label: Text(l10n.waterbodyOpenDetails),
+                ),
+              ),
             if (saved != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
@@ -165,36 +185,62 @@ class WaterbodyCard extends ConsumerWidget {
                 final facts = <Widget>[
                   if (details case final WaterbodyDetails d)
                     _WaterbodyFact(
+                      showLabel: expanded,
                       icon: Icons.water_outlined,
                       label: _kindLabel(d.kind, l10n),
                       value: d.kind == WaterbodyKind.river
                           ? l10n.waterbodyRiverSection
                           : format.area(d.areaM2),
                     ),
+                  if (expanded && details == null)
+                    _WaterbodyFact(
+                      showLabel: expanded,
+                      icon: Icons.water_outlined,
+                      label: l10n.waterbodyKindUnknown,
+                      value: l10n.waterbodyKindUnknown,
+                    ),
+                  if (expanded && distanceM == null)
+                    _WaterbodyFact(
+                      showLabel: expanded,
+                      icon: Icons.near_me_outlined,
+                      label: expanded ? l10n.unitDistance : l10n.mapMyLocation,
+                      value: l10n.waterbodyDataUnknown,
+                    ),
                   if (distanceM case final double m)
                     _WaterbodyFact(
+                      showLabel: expanded,
                       icon: Icons.near_me_outlined,
-                      label: l10n.mapMyLocation,
+                      label: expanded ? l10n.unitDistance : l10n.mapMyLocation,
                       value: m < nearM ? l10n.waterbodyNearYou : '≈ $distance',
                     ),
                   if (travel case final TravelEstimate t)
                     _WaterbodyFact(
+                      showLabel: expanded,
                       icon: Icons.directions_car_outlined,
-                      label: t.found
+                      label: expanded || t.found
                           ? l10n.waterbodyCarTravel
                           : l10n.waterbodyNoRoad,
                       value: t.found
                           ? '${_duration(t.durationS!, l10n)} · '
                                 '$routeDistance'
-                          : '—',
+                          : l10n.waterbodyNoRoad,
+                    ),
+                  if (expanded && travel == null)
+                    _WaterbodyFact(
+                      showLabel: expanded,
+                      icon: Icons.directions_car_outlined,
+                      label: l10n.waterbodyCarTravel,
+                      value: l10n.waterbodyTravelUnknown,
                     ),
                   _WaterbodyFact(
+                    showLabel: expanded,
                     icon: Icons.water_drop_outlined,
                     label: l10n.surfaceWaterTemperature,
                     value: 't = $waterTemperature',
                   ),
                   if (mean != null)
                     _WaterbodyFact(
+                      showLabel: expanded,
                       icon: Icons.height,
                       label: l10n.depthMean,
                       value: depths.meanDepthModelled
@@ -203,44 +249,88 @@ class WaterbodyCard extends ConsumerWidget {
                     ),
                   if (min != null && max != null)
                     _WaterbodyFact(
+                      showLabel: expanded,
                       icon: Icons.vertical_align_bottom,
                       label: l10n.depthDeepest,
                       value:
                           '${format.length(min, fractionDigits: 0)} – '
                           '${format.length(max, fractionDigits: 0)}',
                     ),
-                  if (current != null) ...[
+                  if (expanded && current == null)
                     _WaterbodyFact(
+                      showLabel: expanded,
+                      icon: Icons.cloud_off_outlined,
+                      label: l10n.weatherTitle,
+                      value: l10n.waterbodyWeatherUnknown,
+                    ),
+                  if (current != null) ...[
+                    if (expanded)
+                      _WaterbodyFact(
+                        showLabel: expanded,
+                        icon: Icons.speed,
+                        label: l10n.weatherPressure,
+                        value: format.pressure(current.pressurePa),
+                      ),
+                    _WaterbodyFact(
+                      showLabel: expanded,
                       icon: Icons.thermostat_outlined,
                       label: l10n.waterbodyAirTemperature,
                       value: format.temperature(current.airTemperatureK),
                     ),
                     _WaterbodyFact(
+                      showLabel: expanded,
                       icon: Icons.air,
                       label: l10n.waterbodyWind,
                       value: format.speed(current.windSpeed),
                     ),
                     if (sky != null)
                       _WaterbodyFact(
+                        showLabel: expanded,
                         icon: sky.icon(night: isNight(current.symbol)),
                         label: sky.label(l10n),
                         value: sky.label(l10n),
                       ),
                   ],
                 ];
+                final textScale = MediaQuery.textScalerOf(context).scale(1);
+                final minWidth = (expanded ? 240 : 160) * textScale;
+                final columns = constraints.maxWidth >= minWidth * 2 + 10
+                    ? 2
+                    : 1;
                 return Wrap(
                   spacing: 10,
                   runSpacing: 6,
                   children: [
                     for (final fact in facts)
                       SizedBox(
-                        width: (constraints.maxWidth - 10) / 2,
+                        width:
+                            (constraints.maxWidth - (columns - 1) * 10) /
+                            columns,
                         child: fact,
                       ),
                   ],
                 );
               },
             ),
+            if (expanded && weatherSavedAt != null)
+              Text(
+                l10n.waterbodyWeatherSavedAt(_date(weatherSavedAt!, l10n)),
+                style: theme.textTheme.bodySmall,
+              ),
+            if (expanded && weather != null) ...[
+              Text(
+                l10n.weatherUpdated(_date(weather!.updatedAt, l10n)),
+                style: theme.textTheme.bodySmall,
+              ),
+              Text(weather!.attribution, style: theme.textTheme.bodySmall),
+            ],
+            if (expanded && travelSavedAt != null)
+              Text(
+                l10n.waterbodyTravelSavedAt(_date(travelSavedAt!, l10n)),
+                style: theme.textTheme.bodySmall,
+              ),
+            if (expanded && travel?.attribution != null)
+              Text(travel!.attribution!, style: theme.textTheme.bodySmall),
             if (depths.mode != DepthMode.none)
               Chip(
                 avatar: Icon(_modeIcon(depths.mode), size: 18),
@@ -289,10 +379,12 @@ class WaterbodyCard extends ConsumerWidget {
                   color: theme.colorScheme.error,
                 ),
                 const SizedBox(width: 6),
-                Text(
-                  l10n.mapNotForNavigation,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.error,
+                Expanded(
+                  child: Text(
+                    l10n.mapNotForNavigation,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.error,
+                    ),
                   ),
                 ),
               ],
@@ -339,6 +431,9 @@ class WaterbodyCard extends ConsumerWidget {
     );
   }
 
+  static String _date(DateTime date, AppLocalizations l10n) =>
+      DateFormat.yMMMd(l10n.localeName).add_Hm().format(date.toLocal());
+
   static String _modeLabel(DepthMode mode, AppLocalizations l10n) =>
       switch (mode) {
         DepthMode.measured => l10n.depthModeMeasured,
@@ -348,6 +443,7 @@ class WaterbodyCard extends ConsumerWidget {
 
   /// Rounded to 5 minutes: the start is only approximate.
   static String _duration(double seconds, AppLocalizations l10n) {
+    if (seconds == 0) return l10n.durationMinutes('0');
     final minutes = math.max(5, ((seconds / 60) / 5).round() * 5);
     return minutes < 60
         ? l10n.durationMinutes('$minutes')
@@ -356,6 +452,7 @@ class WaterbodyCard extends ConsumerWidget {
 
   static String _kindLabel(WaterbodyKind kind, AppLocalizations l10n) =>
       switch (kind) {
+        WaterbodyKind.unknown => l10n.waterbodyKindUnknown,
         WaterbodyKind.river => l10n.waterbodyKindRiver,
         WaterbodyKind.lake => l10n.waterbodyKindLake,
         WaterbodyKind.reservoir => l10n.waterbodyKindReservoir,
@@ -370,10 +467,16 @@ class WaterbodyCard extends ConsumerWidget {
 }
 
 class _WaterbodyFact extends StatelessWidget {
-  const new({required this.icon, required this.label, required this.value});
+  const new({
+    required this.icon,
+    required this.label,
+    required this.value,
+    this.showLabel = false,
+  });
   final IconData icon;
   final String label;
   final String value;
+  final bool showLabel;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -382,7 +485,7 @@ class _WaterbodyFact extends StatelessWidget {
       child: Semantics(
         label: '$label: $value',
         child: Container(
-          constraints: const BoxConstraints(minHeight: 42),
+          constraints: const BoxConstraints(minHeight: 56),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           decoration: BoxDecoration(
             color: theme.colorScheme.surfaceContainerLowest,
@@ -393,11 +496,23 @@ class _WaterbodyFact extends StatelessWidget {
               Icon(icon, size: 18, color: theme.colorScheme.primary),
               const SizedBox(width: 6),
               Expanded(
-                child: Text(
-                  value,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (showLabel)
+                      Text(label, style: theme.textTheme.labelSmall),
+                    Text(
+                      value,
+                      maxLines: showLabel ? null : 2,
+                      overflow: showLabel
+                          ? TextOverflow.visible
+                          : TextOverflow.ellipsis,
+                      style: showLabel
+                          ? theme.textTheme.bodyMedium
+                          : theme.textTheme.bodySmall,
+                    ),
+                  ],
                 ),
               ),
             ],

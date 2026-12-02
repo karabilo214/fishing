@@ -207,3 +207,17 @@ class RecommendationRequests extends Table {
   @override
   Set<Column<Object>> get primaryKey => {userId, scopeKey};
 }
+
+/// Private historical routes, isolated by owner
+/// and the complete requested context.
+@DataClassName('WaterbodyTravelSnapshotRow')
+class WaterbodyTravelSnapshots extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get contextKey => text()();
+  TextColumn get waterbodyId => text()();
+  TextColumn get payload => text()();
+  DateTimeColumn get fetchedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, contextKey};
+}

@@ -444,5 +444,31 @@
         "type": "int"
       }
     }
+  },
+  "waterbodyOpenDetails": "Полная карточка водоёма",
+  "waterbodyDetailsTitle": "Карточка водоёма",
+  "waterbodyDataUnknown": "Нет данных",
+  "waterbodyKindUnknown": "Тип неизвестен",
+  "waterbodyTravelUnknown": "Нет данных о времени поездки.",
+  "waterbodyWeatherUnknown": "Нет данных о погоде.",
+  "waterbodyRulesUnknown": "Правила рыбалки и доступность не подтверждены. Перед рыбалкой проверьте официальные правила.",
+  "waterbodyAnalysisCatalogPoint": "ИИ-анализ использует опорную точку каталога водоёма, а не выбранный участок реки.",
+  "waterbodyWeatherSavedAt": "Погода сохранена: {date}",
+  "waterbodyTravelSavedAt": "Маршрут сохранён: {date}",
+  "waterbodyRulesNotice": "Проверенные ограничения показываются в анализе ниже. Отсутствие данных не означает, что рыбалка разрешена.",
+  "waterbodyAnalysisWholeWaterbody": "ИИ-анализ относится к водоёму по опорной точке каталога. Выбранная точка берега отдельно не анализируется.",
+  "@waterbodyWeatherSavedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@waterbodyTravelSavedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -444,5 +444,31 @@
         "type": "int"
       }
     }
+  },
+  "waterbodyOpenDetails": "Повна картка водойми",
+  "waterbodyDetailsTitle": "Картка водойми",
+  "waterbodyDataUnknown": "Немає даних",
+  "waterbodyKindUnknown": "Тип невідомий",
+  "waterbodyTravelUnknown": "Немає даних про час поїздки.",
+  "waterbodyWeatherUnknown": "Немає даних про погоду.",
+  "waterbodyRulesUnknown": "Правила риболовлі та доступність не підтверджені. Перед риболовлею перевірте офіційні правила.",
+  "waterbodyAnalysisCatalogPoint": "ШІ-аналіз використовує опорну точку каталогу водойми, а не вибрану ділянку річки.",
+  "waterbodyWeatherSavedAt": "Погоду збережено: {date}",
+  "waterbodyTravelSavedAt": "Маршрут збережено: {date}",
+  "waterbodyRulesNotice": "Перевірені обмеження показано в аналізі нижче. Відсутність даних не означає, що риболовлю дозволено.",
+  "waterbodyAnalysisWholeWaterbody": "ШІ-аналіз стосується водойми за опорною точкою каталогу. Вибрана точка берега окремо не аналізується.",
+  "@waterbodyWeatherSavedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@waterbodyTravelSavedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

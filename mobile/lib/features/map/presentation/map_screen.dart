@@ -8,14 +8,16 @@ import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/favorites/domain/favorite_waterbody.dart';
 import 'package:fishtactix/features/favorites/presentation/favorites_sheet.dart';
+import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/offline_area.dart';
-import 'package:fishtactix/features/map/domain/outline.dart';
 import 'package:fishtactix/features/map/presentation/map_actions.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
 import 'package:fishtactix/features/map/presentation/offline_areas_sheet.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
+import 'package:fishtactix/features/map/presentation/waterbody_details_screen.dart';
+import 'package:fishtactix/features/map/presentation/waterbody_selection_distance.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
@@ -93,8 +95,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   int _request = 0;
   int _cameraRequest = 0;
 
-  /// Travel estimates of this visit, by waterbody id.
-  final Map<String, TravelEstimate> _travel = {};
+  /// Only in-flight keys stay in memory; route answers are read from local DB.
+  final Set<String> _travelInFlight = {};
+  final Set<String> _travelCompleted = {};
 
   bool _locating = false;
 
@@ -221,21 +224,26 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final point = ref.read(weatherFactsProvider).value?.point;
     final outline = facts.outline;
     final id = facts.summary.id;
-    final key = facts.travelKey;
+    final owner = ref.read(favoritesOwnerProvider);
+    final key =
+        '$owner/${facts.travelKey}/${point?.latitude}/${point?.longitude}';
     final distance = _distanceToSelection(facts, point);
-    if (point == null ||
+    if (owner == null ||
+        point == null ||
         outline == null ||
-        _travel.containsKey(key) ||
+        _travelInFlight.contains(key) ||
+        _travelCompleted.contains(key) ||
         (distance != null && distance < WaterbodyCard.nearM)) {
       return;
     }
+    _travelInFlight.add(key);
     try {
-      final travel = await _repo.travel(id, point, section: facts.section);
-      if (mounted) {
-        setState(() => _travel[key] = travel);
-      }
+      await _repo.travel(id, point, section: facts.section, ownerId: owner);
+      _travelCompleted.add(key);
     } on AppFailure {
-      // Without a network or a provider the card shows the straight distance.
+      // An error leaves an unknown route, not a claim that no road exists.
+    } finally {
+      _travelInFlight.remove(key);
     }
   }
 
@@ -355,19 +363,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     _sectionMarker = marker;
   }
 
-  double? _distanceToSelection(WaterbodyFacts facts, GridPoint? user) {
-    if (user == null) return null;
-    final section = facts.section;
-    if (section != null) {
-      return Outline.pointDistanceMeters(
-        user.latitude,
-        user.longitude,
-        section.latitude,
-        section.longitude,
-      );
-    }
-    return facts.outline?.distanceMeters(user.latitude, user.longitude);
-  }
+  double? _distanceToSelection(WaterbodyFacts facts, GridPoint? user) =>
+      waterbodySelectionDistance(facts, user);
 
   Future<void> _clear() async {
     final request = ++_request;
@@ -695,20 +692,60 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final favorite = owner == null
         ? null
         : ref.watch(isFavoriteProvider((owner, facts.summary.id))).value;
+    final stored = ref.watch(
+      waterbodyFactsProvider((id: facts.summary.id, section: facts.section)),
+    );
+    final local = stored.value;
+    if (local == null) {
+      return stored.isLoading
+          ? const Padding(
+              padding: EdgeInsets.all(24),
+              child: CircularProgressIndicator(),
+            )
+          : _Hint(
+              text: AppLocalizations.of(context).waterbodyDataUnknown,
+              icon: Icons.cloud_off,
+            );
+    }
+    final route = owner == null || userPoint == null
+        ? null
+        : ref
+              .watch(
+                savedTravelProvider((
+                  ownerId: owner,
+                  id: facts.summary.id,
+                  from: userPoint,
+                  section: facts.section,
+                )),
+              )
+              .value;
     return WaterbodyCard(
-      summary: facts.summary,
-      depths: facts.depths,
+      summary: local.summary,
+      depths: local.depths,
       format: format,
-      savedAt: offline ? facts.fetchedAt : null,
-      details: facts.details,
-      distanceM: _distanceToSelection(facts, userPoint),
-      section: facts.section,
-      weather: facts.weather,
-      travel: _travel[facts.travelKey],
+      savedAt: offline ? local.fetchedAt : null,
+      details: local.details,
+      distanceM: _distanceToSelection(local, userPoint),
+      section: local.section,
+      weather: local.weather,
+      travel: route?.estimate,
+      weatherSavedAt: local.weatherFetchedAt,
+      travelSavedAt: route?.fetchedAt,
+      onOpenDetails: () {
+        Navigator.of(context).push<void>(
+          MaterialPageRoute<void>(
+            builder: (_) => WaterbodyDetailsScreen(
+              waterbodyId: local.summary.id,
+              section: local.section,
+              offline: offline,
+            ),
+          ),
+        );
+      },
       favorite: favorite,
       onToggleFavorite: owner == null || favorite == null
           ? null
-          : () => unawaited(_toggleFavorite(owner, facts, favorite)),
+          : () => unawaited(_toggleFavorite(owner, local, favorite)),
       onClose: () => unawaited(_clear()),
     );
   }

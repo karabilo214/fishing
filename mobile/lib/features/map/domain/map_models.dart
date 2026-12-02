@@ -149,7 +149,7 @@ class WaterbodyDepths {
 }
 
 /// Source waterbody categories (`kind`).
-enum WaterbodyKind { lake, reservoir, regulatedLake, river }
+enum WaterbodyKind { lake, reservoir, regulatedLake, river, unknown }
 
 /// `GET /waterbodies/{id}` without its outline.
 class WaterbodyDetails {
@@ -159,17 +159,25 @@ class WaterbodyDetails {
     required this.centroidLatitude,
     required this.centroidLongitude,
     this.source,
+    this.sourceRecord,
+    this.nameSource,
+    this.countryCode,
   });
 
   factory fromJson(Map<String, Object?> json) {
     final centroid = json['centroid']! as Map<String, Object?>;
     return WaterbodyDetails(
       source: (json['source'] as Map<String, Object?>?)?['id'] as String?,
+      sourceRecord:
+          (json['source'] as Map<String, Object?>?)?['record'] as String?,
+      nameSource: json['name_source'] as String?,
+      countryCode: json['country_code'] as String?,
       kind: switch (json['kind']) {
         'reservoir' => WaterbodyKind.reservoir,
         'regulated_lake' => WaterbodyKind.regulatedLake,
         'river' => WaterbodyKind.river,
-        _ => WaterbodyKind.lake,
+        'lake' => WaterbodyKind.lake,
+        _ => WaterbodyKind.unknown,
       },
       areaM2: (json['area_m2'] as num?)?.toDouble(),
       centroidLatitude: (centroid['latitude']! as num).toDouble(),
@@ -178,6 +186,9 @@ class WaterbodyDetails {
   }
 
   final String? source;
+  final String? sourceRecord;
+  final String? nameSource;
+  final String? countryCode;
   final WaterbodyKind kind;
   final double? areaM2;
 
@@ -277,19 +288,47 @@ class WaterbodyFacts {
 
 /// Travel by car to the nearest shore point (`GET /waterbodies/{id}/route`).
 class TravelEstimate {
-  const new({required this.distanceM, required this.durationS});
+  const new({
+    required this.distanceM,
+    required this.durationS,
+    this.provider,
+    this.attribution,
+  });
 
   /// Null values: the provider knows no road route.
   factory fromJson(Map<String, Object?> json) {
     final route = json['route'] as Map<String, Object?>?;
+    if (route != null) {
+      final distance = route['distance_m'];
+      final duration = route['duration_s'];
+      if (distance is! num ||
+          duration is! num ||
+          !distance.isFinite ||
+          !duration.isFinite ||
+          distance < 0 ||
+          duration < 0) {
+        throw const FormatException('Invalid route values.');
+      }
+    }
     return TravelEstimate(
       distanceM: (route?['distance_m'] as num?)?.toDouble(),
       durationS: (route?['duration_s'] as num?)?.toDouble(),
+      provider: json['provider'] as String?,
+      attribution: json['attribution'] as String?,
     );
   }
 
   final double? distanceM;
   final double? durationS;
+  final String? provider;
+  final String? attribution;
 
   bool get found => distanceM != null && durationS != null;
+}
+
+/// A historical route observation, not a guaranteed current travel time.
+class SavedTravelEstimate {
+  const new({required this.estimate, required this.fetchedAt});
+  final TravelEstimate estimate;
+  final DateTime fetchedAt;
 }
