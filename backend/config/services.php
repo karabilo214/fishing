@@ -34,6 +34,9 @@ return [
 
     // Empty key and a disabled registry entry keep Geoapify inactive.
     'geoapify' => [
+        'mode' => env('GEOAPIFY_MODE', 'authority'),
+        // Operator-configured HTTPS origin only, without path, query or credentials.
+        'proxy_base_url' => env('GEOAPIFY_PROXY_BASE_URL'),
         'api_key' => env('GEOAPIFY_API_KEY'),
     ],
 

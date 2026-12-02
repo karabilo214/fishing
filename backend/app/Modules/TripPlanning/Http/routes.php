@@ -5,8 +5,9 @@ declare(strict_types=1);
 use App\Modules\TripPlanning\Http\Controllers\TripController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('trips/places/search', [App\Modules\TripPlanning\Http\Controllers\TripPlacesController::class, 'search'])->middleware('throttle:routes');
-Route::post('trips/places/resolve', [App\Modules\TripPlanning\Http\Controllers\TripPlacesController::class, 'resolve'])->middleware('throttle:routes');
+Route::post('trips/places/search', [App\Modules\TripPlanning\Http\Controllers\TripPlacesController::class, 'search'])->middleware(['throttle:routes', App\Modules\TripPlanning\Http\Middleware\RejectGeoProxyLoop::class]);
+Route::post('trips/places/resolve', [App\Modules\TripPlanning\Http\Controllers\TripPlacesController::class, 'resolve'])->middleware(['throttle:routes', App\Modules\TripPlanning\Http\Middleware\RejectGeoProxyLoop::class]);
+Route::post('trips/route', App\Modules\TripPlanning\Http\Controllers\TripRouteController::class)->middleware(['throttle:routes', App\Modules\TripPlanning\Http\Middleware\RejectGeoProxyLoop::class]);
 Route::post('trips/preview', [TripController::class, 'preview'])->middleware('throttle:routes');
 Route::middleware(['auth:sanctum', 'account.active'])->group(function (): void {
     Route::get('trips', [TripController::class, 'index']);

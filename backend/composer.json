@@ -44,7 +44,9 @@
     "scripts": {
         "test": [
             "@php artisan config:clear --ansi",
-            "@php artisan test"
+            "@php artisan test --testsuite=Architecture,Unit",
+            "@php artisan test --testsuite=Feature",
+            "@php artisan test --testsuite=Integration,Concurrency"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",

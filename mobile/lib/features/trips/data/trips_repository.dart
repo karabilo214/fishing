@@ -61,6 +61,16 @@ class TripsRepository {
     return saved;
   }
 
+  Future<bool> update(
+    String ownerId,
+    String id,
+    TripDraft? Function(TripDraft) change,
+  ) async {
+    final saved = await store.updateDraft(ownerId, id, change);
+    if (saved && ownerId != guestUserId) onChanged?.call();
+    return saved;
+  }
+
   Future<void> delete(String ownerId, String id) async {
     await store.deleteDraft(ownerId, id);
     if (ownerId != guestUserId) onChanged?.call();

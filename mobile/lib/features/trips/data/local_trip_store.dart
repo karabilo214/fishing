@@ -91,6 +91,46 @@ class LocalTripStore {
     });
   }
 
+  /// Reconciles a field edit against the latest intent under one DB lock.
+  /// Unlike creation, an edit never recreates a deleted draft.
+  Future<bool> updateDraft(
+    String ownerId,
+    String id,
+    TripDraft? Function(TripDraft) change,
+  ) {
+    final generation = _generation;
+    return db.transaction(() async {
+      if (!await _authorised(ownerId) || generation != _generation) {
+        return false;
+      }
+      final row =
+          await (db.select(db.tripDrafts)
+                ..where((r) => r.ownerId.equals(ownerId) & r.id.equals(id)))
+              .getSingleOrNull();
+      if (row == null || generation != _generation) return false;
+      late final TripDraft latest;
+      try {
+        latest = TripDraft.fromJson(
+          jsonDecode(row.payload) as Map<String, Object?>,
+        );
+      } on Object {
+        return false;
+      }
+      if (latest.ownerId != ownerId || latest.id != id) return false;
+      final updated = change(latest);
+      if (updated == null || generation != _generation) return false;
+      if (updated.id != id || updated.ownerId != ownerId) {
+        throw ArgumentError('A trip edit cannot change its identity or owner.');
+      }
+      return await saveDraft(
+        ownerId: ownerId,
+        id: id,
+        payload: updated.toJson(),
+        updatedAt: updated.updatedAt,
+      );
+    });
+  }
+
   Stream<TripFactSnapshotRow?> watchFacts(
     String ownerId,
     String tripId,

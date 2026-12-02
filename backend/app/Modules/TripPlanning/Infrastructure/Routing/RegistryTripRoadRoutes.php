@@ -23,15 +23,17 @@ final readonly class RegistryTripRoadRoutes implements TripRoadRoutes
 
     public function estimate(GeoPoint $origin, GeoPoint $destination): array
     {
-        $key = hash('sha256', implode(':', [round($origin->latitude, 2), round($origin->longitude, 2), round($destination->latitude, 5), round($destination->longitude, 5), 'driving']));
+        $key = hash('sha256', json_encode([$origin->latitude, $origin->longitude, $destination->latitude, $destination->longitude, 'driving'], JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION));
 
-        return $this->cache->remember('routing', 'trip:' . $key, fn(): array => $this->fetch($origin, $destination));
+        return $this->cache->remember('routing', 'trip:geoapify-routing-v1:geometry-v1:' . $key, fn(): array => $this->fetch($origin, $destination));
     }
 
-    /** @return array{status:'available'|'no_route'|'unavailable',duration_seconds:int|null,distance_m:float|null,provider:string|null,attribution:string|null,fetched_at:string} */
+    /** @return array{status:'available'|'no_route'|'unavailable',duration_seconds:int|null,distance_m:float|null,provider:string|null,attribution:string|null,fetched_at:string,geometry?:array{type:'MultiLineString',coordinates:list<list<array{float,float}>>}|null,geometry_status?:'available'|'unavailable',geometry_reason?:string|null,usage?:array{credits:int|null,budget_policy:'soft_actual_cost'|'proxy',charge_status:'settled'|'conservative'|'unknown'}} */
     private function fetch(GeoPoint $origin, GeoPoint $destination): array
     {
         $base = ['status' => 'unavailable', 'duration_seconds' => null, 'distance_m' => null, 'provider' => null,
+            'geometry' => null, 'geometry_status' => 'unavailable', 'geometry_reason' => 'source_unavailable',
+            'usage' => ['credits' => null, 'budget_policy' => 'soft_actual_cost', 'charge_status' => 'unknown'],
             'attribution' => null, 'fetched_at' => ForecastWindowRequest::utc(CarbonImmutable::now()->toDateTimeImmutable())];
         $adapters = [];
         foreach ($this->providers as $provider) {
@@ -42,8 +44,8 @@ final readonly class RegistryTripRoadRoutes implements TripRoadRoutes
         if ($adapters === []) {
             return $base;
         }
-        $from = new GeoPoint(round($origin->latitude, 2), round($origin->longitude, 2));
-        $to = new GeoPoint(round($destination->latitude, 5), round($destination->longitude, 5));
+        $from = $origin;
+        $to = $destination;
         try {
             $result = $this->calls->call(
                 ProviderKind::Routing,
@@ -57,10 +59,19 @@ final readonly class RegistryTripRoadRoutes implements TripRoadRoutes
             $base['attribution'] = $result->provider->attribution;
             if ($route === null) {
                 $base['status'] = 'no_route';
+                $base['geometry_reason'] = 'no_route';
+                $base['usage']['charge_status'] = 'conservative';
+            } elseif ($route->impassable) {
+                $base['geometry_reason'] = 'known_impassable';
+                $base['usage'] = ['credits' => $route->credits, 'budget_policy' => 'soft_actual_cost', 'charge_status' => 'settled'];
             } elseif (is_finite($route->durationS) && is_finite($route->distanceM) && $route->durationS >= 0 && $route->distanceM >= 0 && $route->durationS < PHP_INT_MAX) {
                 $base['status'] = 'available';
                 $base['duration_seconds'] = (int) ceil($route->durationS);
                 $base['distance_m'] = $route->distanceM;
+                $base['geometry'] = $route->geometry;
+                $base['geometry_status'] = $route->geometry === null ? 'unavailable' : 'available';
+                $base['geometry_reason'] = $route->geometryReason;
+                $base['usage'] = ['credits' => $route->credits, 'budget_policy' => 'soft_actual_cost', 'charge_status' => $route->credits === null ? 'unknown' : 'settled'];
             }
         } catch (ProviderUnavailable) {
             // A draft remains usable when routing cannot deliver facts.

@@ -603,5 +603,29 @@
   "tripGeoapifyCredit": "Powered by Geoapify",
   "tripOsmCredit": "© OpenStreetMap contributors",
   "tripOpenLinkFailed": "Der Link konnte nicht geöffnet werden.",
-  "tripForecastSources": "Quellen und Aktualität"
+  "tripForecastSources": "Quellen und Aktualität",
+  "tripDelete": "Reise löschen",
+  "tripDeleteConfirm": "Diese Reise löschen?",
+  "tripDeleteMessage": "Der Plan und seine gespeicherten Vorhersagen werden entfernt.",
+  "tripDeleteError": "Die Reise konnte nicht gelöscht werden.",
+  "tripRouteTitle": "Route und Vorhersage",
+  "tripOpenRoute": "Route und Vorhersage öffnen",
+  "tripRouteMissingPoints": "Wählen Sie Start und Ziel, um die Route anzuzeigen.",
+  "tripRouteGeometryUnavailable": "Die Routenlinie ist nicht verfügbar. Die gewählten Punkte werden ohne Verbindungslinie angezeigt.",
+  "tripRouteRefreshRequired": "Aktualisieren Sie die Reisedaten für eine Route auf dieser Karte. Frühere Fahrzeitschätzungen werden hier nicht angezeigt.",
+  "tripRouteAccessUnknown": "Dies ist eine Planungsroute. Zugang, Angelerlaubnis und der letzte Weg zum gewählten Punkt sind nicht bestätigt.",
+  "tripRouteMapUnavailable": "Die Karte ist nicht verfügbar. Gespeicherte Reisedaten finden Sie unten.",
+  "tripRouteDistance": "Straßenentfernung",
+  "tripRouteCredits": "Verbrauchte Quelleinheiten: {value}",
+  "tripRouteCreditsConservative": "Quellenkosten wurden reserviert; die endgültige Abbuchung ist nicht bestätigt.",
+  "tripRouteCreditsUnknown": "Die Quellenkosten sind unbekannt.",
+  "tripRouteProxyPolicy": "Die Kosten werden vom Routing-Proxy kontrolliert.",
+  "tripRouteSoftBudget": "Eine Route kann das verbleibende Quellenkontingent überschreiten; ein kostenpflichtiger Tarif wird nicht automatisch aktiviert.",
+  "@tripRouteCredits": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

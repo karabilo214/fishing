@@ -603,5 +603,29 @@
   "tripGeoapifyCredit": "Powered by Geoapify",
   "tripOsmCredit": "© OpenStreetMap contributors",
   "tripOpenLinkFailed": "Не вдалося відкрити посилання.",
-  "tripForecastSources": "Джерела й актуальність"
+  "tripForecastSources": "Джерела й актуальність",
+  "tripDelete": "Видалити поїздку",
+  "tripDeleteConfirm": "Видалити цю поїздку?",
+  "tripDeleteMessage": "Буде видалено план і збережені прогнози поїздки.",
+  "tripDeleteError": "Не вдалося видалити поїздку.",
+  "tripRouteTitle": "Маршрут і прогноз",
+  "tripOpenRoute": "Відкрити маршрут і прогноз",
+  "tripRouteMissingPoints": "Виберіть відправлення та призначення для перегляду маршруту.",
+  "tripRouteGeometryUnavailable": "Лінія маршруту недоступна. Вибрані точки показані без з’єднувальної лінії.",
+  "tripRouteRefreshRequired": "Оновіть дані поїздки, щоб отримати маршрут для цієї карти. Попередні дорожні оцінки тут не відображаються.",
+  "tripRouteAccessUnknown": "Це маршрут для планування. Доступ, дозвіл на риболовлю та підхід до вибраної точки не підтверджені.",
+  "tripRouteMapUnavailable": "Карта недоступна. Збережені дані поїздки доступні нижче.",
+  "tripRouteDistance": "Відстань дорогою",
+  "tripRouteCredits": "Витрачено одиниць джерела: {value}",
+  "tripRouteCreditsConservative": "Витрати джерела зарезервовані; остаточне списання не підтверджене.",
+  "tripRouteCreditsUnknown": "Витрати джерела невідомі.",
+  "tripRouteProxyPolicy": "Витрати контролюються проксі маршрутів.",
+  "tripRouteSoftBudget": "Один маршрут може перевищити залишок ліміту джерела; платний тариф автоматично не вмикається.",
+  "@tripRouteCredits": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

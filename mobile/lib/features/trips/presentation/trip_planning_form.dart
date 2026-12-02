@@ -27,6 +27,7 @@ class TripPlanningForm extends StatelessWidget {
     this.onRetryOriginTimezone,
     this.onRetryDestinationTimezone,
     this.resolvingPlace = false,
+    this.onOpenRoute,
     this.road,
     this.arrival,
     this.forecast,
@@ -44,6 +45,7 @@ class TripPlanningForm extends StatelessWidget {
   final VoidCallback onChooseStayPeriod;
   final VoidCallback onChooseTravelDuration;
   final VoidCallback onClearTravelDuration;
+  final VoidCallback? onOpenRoute;
   final TripRoadEstimate? road;
   final TripArrivalDates? arrival;
   final Widget? forecast;
@@ -144,6 +146,12 @@ class TripPlanningForm extends StatelessWidget {
               child: Text(l.tripClearDuration),
             ),
         ]),
+        if (onOpenRoute != null)
+          OutlinedButton.icon(
+            onPressed: onOpenRoute,
+            icon: const Icon(Icons.route_outlined),
+            label: Text(l.tripOpenRoute),
+          ),
         section(l.tripRoadEta, [
           Text(switch (road?.status) {
             TripRoadStatus.available => tripDurationText(

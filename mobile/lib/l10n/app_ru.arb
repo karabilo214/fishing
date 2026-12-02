@@ -603,5 +603,29 @@
   "tripGeoapifyCredit": "Powered by Geoapify",
   "tripOsmCredit": "© OpenStreetMap contributors",
   "tripOpenLinkFailed": "Не удалось открыть ссылку.",
-  "tripForecastSources": "Источники и актуальность"
+  "tripForecastSources": "Источники и актуальность",
+  "tripDelete": "Удалить поездку",
+  "tripDeleteConfirm": "Удалить эту поездку?",
+  "tripDeleteMessage": "Будут удалены план и сохранённые прогнозы поездки.",
+  "tripDeleteError": "Не удалось удалить поездку.",
+  "tripRouteTitle": "Маршрут и прогноз",
+  "tripOpenRoute": "Открыть маршрут и прогноз",
+  "tripRouteMissingPoints": "Выберите отправление и назначение для просмотра маршрута.",
+  "tripRouteGeometryUnavailable": "Линия маршрута недоступна. Выбранные точки показаны без соединяющей линии.",
+  "tripRouteRefreshRequired": "Обновите данные поездки, чтобы получить маршрут для этой карты. Прежние дорожные оценки здесь не отображаются.",
+  "tripRouteAccessUnknown": "Это маршрут для планирования. Доступ, разрешение на рыбалку и подход к выбранной точке не подтверждены.",
+  "tripRouteMapUnavailable": "Карта недоступна. Сохранённые данные поездки доступны ниже.",
+  "tripRouteDistance": "Расстояние по дороге",
+  "tripRouteCredits": "Израсходовано единиц источника: {value}",
+  "tripRouteCreditsConservative": "Расход источника зарезервирован; итоговое списание не подтверждено.",
+  "tripRouteCreditsUnknown": "Расход источника неизвестен.",
+  "tripRouteProxyPolicy": "Расход контролируется прокси маршрутов.",
+  "tripRouteSoftBudget": "Один маршрут может превысить остаток лимита источника; платный тариф автоматически не включается.",
+  "@tripRouteCredits": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

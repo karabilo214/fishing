@@ -5,14 +5,26 @@ import 'package:url_launcher/url_launcher.dart';
 
 /// Provider text remains plain text; only these fixed attribution URLs open.
 class TripPlaceCredits extends StatelessWidget {
-  const new({required this.place, this.onOpen, super.key});
-  final TripPlace place;
+  new({required TripPlace place, this.onOpen, super.key})
+    : sourceId = place.sourceId,
+      attribution = place.attribution;
+  const new source({
+    required this.sourceId,
+    required this.attribution,
+    this.onOpen,
+    super.key,
+  });
+  final String? sourceId;
+  final String? attribution;
   final Future<bool> Function(Uri)? onOpen;
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    if (place.sourceId != 'geoapify-geocoding-v1') {
-      return Text(place.attribution ?? '');
+    if (!const [
+      'geoapify-geocoding-v1',
+      'geoapify-routing-v1',
+    ].contains(sourceId)) {
+      return Text(attribution ?? '');
     }
     Future<void> open(String url) async {
       final uri = Uri.parse(url);
@@ -33,7 +45,7 @@ class TripPlaceCredits extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(place.attribution ?? ''),
+        Text(attribution ?? ''),
         Wrap(
           spacing: 8,
           children: [

@@ -881,5 +881,29 @@
   "tripGeoapifyCredit": "Powered by Geoapify",
   "tripOsmCredit": "© OpenStreetMap contributors",
   "tripOpenLinkFailed": "Could not open the link.",
-  "tripForecastSources": "Sources and freshness"
+  "tripForecastSources": "Sources and freshness",
+  "tripDelete": "Delete trip",
+  "tripDeleteConfirm": "Delete this trip?",
+  "tripDeleteMessage": "This removes the plan and its saved forecasts.",
+  "tripDeleteError": "Could not delete the trip.",
+  "tripRouteTitle": "Route and forecast",
+  "tripOpenRoute": "View route and forecast",
+  "tripRouteMissingPoints": "Choose a starting point and destination to view the route.",
+  "tripRouteGeometryUnavailable": "The route line is unavailable. The selected points are shown without a connecting line.",
+  "tripRouteRefreshRequired": "Update the trip to get a route compatible with this map. Previous route estimates are not displayed here.",
+  "tripRouteAccessUnknown": "This is a planning route. Access, fishing permission and the final approach to the selected point are not confirmed.",
+  "tripRouteMapUnavailable": "The map is unavailable. Saved trip details remain below.",
+  "tripRouteDistance": "Road distance",
+  "tripRouteCredits": "Source credits used: {value}",
+  "tripRouteCreditsConservative": "Reserved source cost; the final charge is not confirmed.",
+  "tripRouteCreditsUnknown": "The source cost is unknown.",
+  "tripRouteProxyPolicy": "Cost is controlled by the routing proxy.",
+  "tripRouteSoftBudget": "One route can use more than the remaining source allowance; automatic paid-tier activation is disabled.",
+  "@tripRouteCredits": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

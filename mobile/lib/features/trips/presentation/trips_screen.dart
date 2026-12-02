@@ -64,7 +64,9 @@ class TripsScreen extends ConsumerWidget {
                                 minTileHeight: 64,
                                 title: Text(
                                   draft.destination?.label ??
-                                      l.tripMapPointSelected,
+                                      (draft.destination == null
+                                          ? l.tripPlaceUnknown
+                                          : l.tripMapPointSelected),
                                 ),
                                 subtitle: Text(
                                   draft.departureDate?.iso ?? l.tripUnknown,

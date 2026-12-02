@@ -91,6 +91,7 @@ it('journals locally limited calls as skipped without HTTP retry or an upstream 
         ->and(DB::table('provider_usage')->where('provider_id', GeoapifyPlaces::ID)->sum('failures'))->toBe(0);
     // Clearing only the synthetic local budget permits a real call: no upstream circuit opened.
     $cache->forget('geoapify:free-budget:attempts');
+    $cache->forget('geoapify:free-budget:credits-v2');
     Http::fake(['api.geoapify.com/*' => Http::response(['results' => []])]);
     $this->postJson('/api/v1/trips/places/search', ['text' => 'Fixture'])->assertOk();
     Http::assertSentCount(1);

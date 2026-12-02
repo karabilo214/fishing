@@ -7,6 +7,7 @@ import 'package:fishtactix/features/trips/data/local_trip_store.dart';
 import 'package:fishtactix/features/trips/data/trips_repository.dart';
 import 'package:fishtactix/features/trips/domain/trip_draft.dart';
 import 'package:fishtactix/features/trips/domain/trip_preview.dart';
+import 'package:fishtactix/features/trips/domain/trip_timing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
@@ -63,15 +64,34 @@ class TripPreviewRepository {
       },
     );
     late final Map<String, Object?> data;
+    late final TripPreview incoming;
     try {
       data = response['data']! as Map<String, Object?>;
-      TripPreview.fromJson(data);
+      incoming = TripPreview.fromJson(data);
     } on Object {
       throw const ApiFailure(
         status: 502,
         code: 'trip_response_invalid',
         title: 'Invalid trip preview.',
       );
+    }
+    // A transport-successful response can still represent a transient source
+    // failure. Retain the last verified line, with its original source time.
+    // Confirmed no-route and known impassability must replace the old result.
+    if (incoming.road.status == TripRoadStatus.unavailable &&
+        const {
+          'source_unavailable',
+          'authority_unavailable',
+        }.contains(incoming.road.geometryReason)) {
+      final cached = await watch(draft).first;
+      if (cached?.road.supportsPlanningMap == true &&
+          cached?.road.geometry != null) {
+        throw const ApiFailure(
+          status: 503,
+          code: 'trip_route_unavailable',
+          title: 'Trip route source is unavailable.',
+        );
+      }
     }
     await store.saveFacts(
       ownerId: draft.ownerId,

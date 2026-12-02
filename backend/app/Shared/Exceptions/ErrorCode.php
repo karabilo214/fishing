@@ -23,6 +23,7 @@ enum ErrorCode: string
     case TooManyRequests = 'too_many_requests';
     case InternalError = 'internal_error';
     case ServiceUnavailable = 'service_unavailable';
+    case GeoAuthorityUnavailable = 'geo_authority_unavailable';
 
     case IdempotencyKeyRequired = 'idempotency_key_required';
     case IdempotencyKeyInvalid = 'idempotency_key_invalid';
@@ -42,7 +43,7 @@ enum ErrorCode: string
             self::ValidationFailed, self::IdempotencyKeyReused => 422,
             self::TooManyRequests => 429,
             self::InternalError => 500,
-            self::ServiceUnavailable => 503,
+            self::ServiceUnavailable, self::GeoAuthorityUnavailable => 503,
         };
     }
 
@@ -63,6 +64,7 @@ enum ErrorCode: string
             self::TooManyRequests => 'Too many requests',
             self::InternalError => 'Internal server error',
             self::ServiceUnavailable => 'Service unavailable',
+            self::GeoAuthorityUnavailable => 'Geo data authority is unavailable',
             self::IdempotencyKeyRequired => 'Idempotency-Key header is required',
             self::IdempotencyKeyInvalid => 'Idempotency-Key header is invalid',
             self::IdempotencyKeyReused => 'Idempotency-Key was already used with a different request',

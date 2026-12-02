@@ -35,9 +35,7 @@ class TripForecastView extends ConsumerWidget {
             Text(l10n.tripForecastUncertainty),
           _Window(forecast, MeasurementFormatter(units: units, l10n: l10n)),
         ],
-        if (forecast == null &&
-            observation?.stayForecast != null &&
-            units != null)
+        if (observation?.stayForecast != null && units != null)
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
             title: Text(l10n.tripStayForecastTitle),

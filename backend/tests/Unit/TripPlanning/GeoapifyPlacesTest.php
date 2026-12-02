@@ -79,8 +79,9 @@ it('shares a rolling five request global second and 3000 attempt free day', func
     CarbonImmutable::setTestNow('2026-12-02T12:00:01Z');
     $two->reserve();
     $now = (float) CarbonImmutable::now()->format('U.u');
-    $cache->put('geoapify:free-budget:attempts', array_fill(0, 3000, $now - 2), 86400);
-    expect(fn() => $one->reserve())->toThrow(ProviderUnavailable::class);
+    $dailyCache = new Repository(new ArrayStore());
+    $dailyCache->put('geoapify:free-budget:attempts', array_fill(0, 3000, $now - 2), 86400);
+    expect(fn() => new GeoapifyFreeBudget($dailyCache, true)->reserve())->toThrow(ProviderUnavailable::class);
 });
 
 it('fails closed when a production budget has no distributed Redis store', function (): void {

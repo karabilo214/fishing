@@ -7,6 +7,7 @@ import 'package:fishtactix/features/trips/presentation/trip_forecast_view.dart';
 import 'package:fishtactix/features/trips/presentation/trip_place_search_screen.dart';
 import 'package:fishtactix/features/trips/presentation/trip_planning_form.dart';
 import 'package:fishtactix/features/trips/presentation/trip_point_picker_screen.dart';
+import 'package:fishtactix/features/trips/presentation/trip_route_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -52,17 +53,15 @@ class _TripPlanningScreenState extends ConsumerState<TripPlanningScreen> {
     if (ref.read(tripOwnerProvider) != draft.ownerId) {
       return false;
     }
-    final repository = ref.read(tripsRepositoryProvider);
-    final latest = await repository.watch(draft.ownerId, draft.id).first;
-    if (!mounted ||
-        latest == null ||
-        ref.read(tripOwnerProvider) != draft.ownerId) {
-      return false;
-    }
-    final changed = change(latest);
-    if (changed == null) return false;
-    final saved = await repository.save(
-      changed.copyWith(updatedAt: DateTime.now().toUtc()),
+    final saved = await ref.read(tripsRepositoryProvider).update(
+      draft.ownerId,
+      draft.id,
+      (latest) {
+        if (!mounted || ref.read(tripOwnerProvider) != draft.ownerId) {
+          return null;
+        }
+        return change(latest)?.copyWith(updatedAt: DateTime.now().toUtc());
+      },
     );
     if (!saved && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -70,6 +69,44 @@ class _TripPlanningScreenState extends ConsumerState<TripPlanningScreen> {
       );
     }
     return saved;
+  }
+
+  Future<void> _delete(TripDraft draft) async {
+    final l = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        scrollable: true,
+        title: Text(l.tripDeleteConfirm),
+        content: Text(l.tripDeleteMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l.tripDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true ||
+        !mounted ||
+        ref.read(tripOwnerProvider) != draft.ownerId) {
+      return;
+    }
+    try {
+      await ref.read(tripsRepositoryProvider).delete(draft.ownerId, draft.id);
+      if (mounted && ref.read(tripOwnerProvider) == draft.ownerId) {
+        Navigator.of(context).pop();
+      }
+    } on Object {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l.tripDeleteError)));
+      }
+    }
   }
 
   Future<void> _place(TripDraft draft, bool origin) async {
@@ -224,80 +261,91 @@ class _TripPlanningScreenState extends ConsumerState<TripPlanningScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final owner = ref.watch(tripOwnerProvider);
+    final draftState = owner == null
+        ? null
+        : ref.watch(tripDraftProvider((ownerId: owner, id: widget.draftId)));
+    final loadedDraft = draftState?.asData?.value;
     return Scaffold(
-      appBar: AppBar(title: Text(l.tripTitle)),
+      appBar: AppBar(
+        title: Text(l.tripTitle),
+        actions: [
+          if (loadedDraft != null)
+            IconButton(
+              tooltip: l.tripDelete,
+              onPressed: () => _delete(loadedDraft),
+              icon: const Icon(Icons.delete_outline),
+            ),
+        ],
+      ),
       body: owner == null
           ? Center(child: Text(l.tripNotFound))
-          : ref
-                .watch(tripDraftProvider((ownerId: owner, id: widget.draftId)))
-                .when(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  error: (_, _) => Center(child: Text(l.tripNotFound)),
-                  data: (draft) => draft == null
-                      ? Center(child: Text(l.tripNotFound))
-                      : SingleChildScrollView(
-                          padding: const EdgeInsets.all(16),
-                          child: TripPlanningForm(
-                            draft: draft,
-                            resolvingPlace: _resolvingPlace,
-                            onSearchOrigin: () => _search(draft, true),
-                            onSearchDestination: () => _search(draft, false),
-                            onRetryOriginTimezone: draft.origin == null
-                                ? null
-                                : () =>
-                                      _resolvePlace(draft, draft.origin!, true),
-                            onRetryDestinationTimezone:
-                                draft.destination == null
-                                ? null
-                                : () => _resolvePlace(
-                                    draft,
-                                    draft.destination!,
-                                    false,
-                                  ),
-                            road: ref
-                                .watch(tripPreviewProvider(draft))
-                                .asData
-                                ?.value
-                                ?.road,
-                            arrival: ref
-                                .watch(tripPreviewProvider(draft))
-                                .asData
-                                ?.value
-                                ?.arrival,
-                            forecast: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                FilledButton(
-                                  onPressed: _refreshing
-                                      ? null
-                                      : () => _refresh(draft),
-                                  child: Text(l.tripRefreshFacts),
-                                ),
-                                if (_refreshing)
-                                  const LinearProgressIndicator(),
-                                TripForecastView(
-                                  preview: ref
-                                      .watch(tripPreviewProvider(draft))
-                                      .asData
-                                      ?.value,
-                                ),
-                              ],
-                            ),
-                            onChooseOriginOnMap: () => _place(draft, true),
-                            onChooseDestinationOnMap: () =>
-                                _place(draft, false),
-                            onChooseDepartureDate: () => _date(draft),
-                            onChooseStayPeriod: () => _stay(draft),
-                            onChooseTravelDuration: () => _duration(draft),
-                            onClearTravelDuration: () => _save(
-                              draft,
-                              (latest) =>
-                                  latest.copyWith(clearPlannedTravel: true),
-                            ),
+          : draftState!.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, _) => Center(child: Text(l.tripNotFound)),
+              data: (draft) => draft == null
+                  ? Center(child: Text(l.tripNotFound))
+                  : SingleChildScrollView(
+                      padding: const EdgeInsets.all(16),
+                      child: TripPlanningForm(
+                        draft: draft,
+                        onOpenRoute: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => TripRouteScreen(draftId: draft.id),
                           ),
                         ),
-                ),
+                        resolvingPlace: _resolvingPlace,
+                        onSearchOrigin: () => _search(draft, true),
+                        onSearchDestination: () => _search(draft, false),
+                        onRetryOriginTimezone: draft.origin == null
+                            ? null
+                            : () => _resolvePlace(draft, draft.origin!, true),
+                        onRetryDestinationTimezone: draft.destination == null
+                            ? null
+                            : () => _resolvePlace(
+                                draft,
+                                draft.destination!,
+                                false,
+                              ),
+                        road: ref
+                            .watch(tripPreviewProvider(draft))
+                            .asData
+                            ?.value
+                            ?.road,
+                        arrival: ref
+                            .watch(tripPreviewProvider(draft))
+                            .asData
+                            ?.value
+                            ?.arrival,
+                        forecast: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            FilledButton(
+                              onPressed: _refreshing
+                                  ? null
+                                  : () => _refresh(draft),
+                              child: Text(l.tripRefreshFacts),
+                            ),
+                            if (_refreshing) const LinearProgressIndicator(),
+                            TripForecastView(
+                              preview: ref
+                                  .watch(tripPreviewProvider(draft))
+                                  .asData
+                                  ?.value,
+                            ),
+                          ],
+                        ),
+                        onChooseOriginOnMap: () => _place(draft, true),
+                        onChooseDestinationOnMap: () => _place(draft, false),
+                        onChooseDepartureDate: () => _date(draft),
+                        onChooseStayPeriod: () => _stay(draft),
+                        onChooseTravelDuration: () => _duration(draft),
+                        onClearTravelDuration: () => _save(
+                          draft,
+                          (latest) => latest.copyWith(clearPlannedTravel: true),
+                        ),
+                      ),
+                    ),
+            ),
     );
   }
 }

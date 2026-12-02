@@ -95,21 +95,25 @@ it('syncs trip inputs with owner isolation tombstones and optimistic conflict', 
 });
 
 it('uses the registered traffic unaware road provider and rounds fractional seconds upward', function (): void {
-    config(['services.google_maps.server_key' => 'test-key']);
-    app()->forgetInstance(App\Shared\Infrastructure\Routing\GoogleRoutes::class);
-    Http::fake(['routes.googleapis.com/*' => Http::response(['routes' => [['distanceMeters' => 12, 'duration' => '0.2s']]])]);
+    config(['services.geoapify.api_key' => 'fixture-key', 'services.geoapify.mode' => 'authority']);
+    app()->forgetInstance(App\Modules\TripPlanning\Infrastructure\Geoapify\GeoapifyRoutes::class);
+    app()->instance(App\Modules\TripPlanning\Infrastructure\Geoapify\GeoapifyFreeBudget::class, new App\Modules\TripPlanning\Infrastructure\Geoapify\GeoapifyFreeBudget(new Illuminate\Cache\Repository(new Illuminate\Cache\ArrayStore()), true));
+    Illuminate\Support\Facades\DB::table('data_providers')->where('id', 'geoapify-routing-v1')->update(['enabled' => true]);
+    Http::fake(['api.geoapify.com/*' => Http::response(['type' => 'FeatureCollection', 'features' => [['type' => 'Feature', 'properties' => ['distance' => 12, 'distance_units' => 'meters', 'time' => 0.2], 'geometry' => null]]])]);
     $this->postJson('/api/v1/trips/preview', [
         'origin' => ['latitude' => 50, 'longitude' => 10, 'timezone' => 'Europe/Berlin'],
         'destination' => ['latitude' => 51, 'longitude' => 11, 'timezone' => null], 'departure_date' => '2026-12-10',
     ])->assertOk()->assertJsonPath('data.road.status', 'available')->assertJsonPath('data.road.duration_seconds', 1)
         ->assertJsonPath('data.arrival.status', 'unavailable');
-    Http::assertSent(fn(Illuminate\Http\Client\Request $request): bool => $request['routingPreference'] === 'TRAFFIC_UNAWARE' && ! isset($request['departureTime']));
+    Http::assertSent(fn(Illuminate\Http\Client\Request $request): bool => $request['traffic'] === 'free_flow' && ! isset($request['departure_time']));
 });
 
 it('distinguishes known no route from an unavailable provider', function (): void {
-    config(['services.google_maps.server_key' => 'test-key']);
-    app()->forgetInstance(App\Shared\Infrastructure\Routing\GoogleRoutes::class);
-    Http::fake(['routes.googleapis.com/*' => Http::response([])]);
+    config(['services.geoapify.api_key' => 'fixture-key', 'services.geoapify.mode' => 'authority']);
+    app()->forgetInstance(App\Modules\TripPlanning\Infrastructure\Geoapify\GeoapifyRoutes::class);
+    app()->instance(App\Modules\TripPlanning\Infrastructure\Geoapify\GeoapifyFreeBudget::class, new App\Modules\TripPlanning\Infrastructure\Geoapify\GeoapifyFreeBudget(new Illuminate\Cache\Repository(new Illuminate\Cache\ArrayStore()), true));
+    Illuminate\Support\Facades\DB::table('data_providers')->where('id', 'geoapify-routing-v1')->update(['enabled' => true]);
+    Http::fake(['api.geoapify.com/*' => Http::response(['type' => 'FeatureCollection', 'features' => []])]);
     $draft = ['origin' => ['latitude' => 50, 'longitude' => 10], 'destination' => ['latitude' => 51, 'longitude' => 11]];
     $this->postJson('/api/v1/trips/preview', $draft)->assertOk()->assertJsonPath('data.road.status', 'no_route');
 });
