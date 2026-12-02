@@ -12,6 +12,7 @@ import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/offline_area.dart';
 import 'package:fishtactix/features/map/domain/outline.dart';
+import 'package:fishtactix/features/map/presentation/map_actions.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
 import 'package:fishtactix/features/map/presentation/offline_areas_sheet.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
@@ -90,6 +91,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   int _markerGeneration = 0;
   _Selection _selection = const _Nothing();
   int _request = 0;
+  int _cameraRequest = 0;
 
   /// Travel estimates of this visit, by waterbody id.
   final Map<String, TravelEstimate> _travel = {};
@@ -269,22 +271,32 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Future<void> _frame(WaterbodyFacts facts) async {
     final controller = _controller;
     final outline = facts.outline;
-    if (controller == null || outline == null || !mounted) {
+    final section = facts.section;
+    final details = facts.details;
+    if (controller == null ||
+        !mounted ||
+        (outline == null && section == null && details == null)) {
       return;
     }
+    final cameraRequest = ++_cameraRequest;
+    if (_locating) setState(() => _locating = false);
     _framedId = facts.summary.id;
     _framedSection = facts.section;
-    final section = facts.section;
-    if (section != null) {
+    if (section != null || outline == null) {
       final request = _request;
       final zoom = math.max<double>(controller.cameraPosition?.zoom ?? 13, 13);
       await controller.animateCamera(
         CameraUpdate.newLatLngZoom(
-          LatLng(section.latitude, section.longitude),
+          LatLng(
+            section?.latitude ?? details!.centroidLatitude,
+            section?.longitude ?? details!.centroidLongitude,
+          ),
           zoom,
         ),
       );
-      if (!mounted || request != _request) return;
+      if (!mounted || request != _request || cameraRequest != _cameraRequest) {
+        return;
+      }
       await controller.animateCamera(
         CameraUpdate.scrollBy(0, MediaQuery.sizeOf(context).height * 0.25),
       );
@@ -396,6 +408,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   /// Moves the map to the user's approximate position, asking for the
   /// permission (or opening the settings) first when needed.
   Future<void> _goToMyLocation() async {
+    final cameraRequest = ++_cameraRequest;
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final location = ref.read(locationServiceProvider);
@@ -404,7 +417,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       await ref.read(weatherControllerProvider.notifier).allow();
       access = await location.access();
     }
-    if (!mounted) {
+    if (!mounted || cameraRequest != _cameraRequest) {
       return;
     }
     setState(() => _locationGranted = access == LocationAccess.granted);
@@ -422,7 +435,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     }
     setState(() => _locating = true);
     final fresh = await location.current();
-    if (!mounted) {
+    if (!mounted || cameraRequest != _cameraRequest) {
       return;
     }
     setState(() => _locating = false);
@@ -617,18 +630,17 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                 Positioned(
                   top: 16,
                   right: 16,
-                  child: FloatingActionButton(
-                    heroTag: 'my-location',
-                    tooltip: l10n.mapMyLocation,
-                    onPressed: _locating
-                        ? null
-                        : () => unawaited(_goToMyLocation()),
-                    child: _locating
-                        ? const SizedBox.square(
-                            dimension: 24,
-                            child: CircularProgressIndicator(strokeWidth: 3),
-                          )
-                        : const Icon(Icons.my_location),
+                  child: MapActions(
+                    locating: _locating,
+                    onMyLocation: () => unawaited(_goToMyLocation()),
+                    onReturnToSelection: switch (_selection) {
+                      _Found(:final facts)
+                          when facts.outline != null ||
+                              facts.section != null ||
+                              facts.details != null =>
+                        () => unawaited(_frame(facts)),
+                      _ => null,
+                    },
                   ),
                 ),
                 Align(

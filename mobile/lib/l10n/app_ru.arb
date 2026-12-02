@@ -200,6 +200,7 @@
   "waterbodyWeatherLine": "{temperature} · ветер {wind}",
   "waterbodyNearYou": "Рядом с вами",
   "mapMyLocation": "Моё местоположение",
+  "mapReturnToWaterbody": "Вернуться к выбранному водоёму",
   "mapLocationNeeded": "Разрешите приблизительную геопозицию, чтобы увидеть себя на карте.",
   "waterbodyDriveTime": "≈ {time} на машине ({distance})",
   "durationMinutes": "{minutes} мин",
@@ -349,7 +350,6 @@
       }
     }
   },
-  "experienceExperimental": "Fishing Experience Engine · эксперимент",
   "activityRiverSpecies": "Виды реки",
   "activityRiverCandidate": "Известен в реке"
 }

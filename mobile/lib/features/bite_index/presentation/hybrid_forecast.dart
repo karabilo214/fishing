@@ -344,11 +344,6 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             child: Column(
               children: [
                 ActivityGauge(index: best?.$2.index),
-                if (bundle.experience != null)
-                  Text(
-                    l10n.experienceExperimental,
-                    style: theme.textTheme.labelSmall,
-                  ),
                 if (best != null &&
                     best.$2.extrapolationFactor < 1 &&
                     best.$2.thermalScope == 'surface_only')

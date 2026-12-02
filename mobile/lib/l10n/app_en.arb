@@ -317,6 +317,7 @@
   },
   "waterbodyNearYou": "Near you",
   "mapMyLocation": "My location",
+  "mapReturnToWaterbody": "Return to selected waterbody",
   "mapLocationNeeded": "Allow approximate location to see where you are on the map.",
   "waterbodyDriveTime": "≈ {time} by car ({distance})",
   "@waterbodyDriveTime": {
@@ -627,7 +628,6 @@
       }
     }
   },
-  "experienceExperimental": "Fishing Experience Engine · experimental",
   "activityRiverSpecies": "River species",
   "activityRiverCandidate": "Reported in the river"
 }

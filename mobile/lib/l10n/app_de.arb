@@ -200,6 +200,7 @@
   "waterbodyWeatherLine": "{temperature} · Wind {wind}",
   "waterbodyNearYou": "In Ihrer Nähe",
   "mapMyLocation": "Mein Standort",
+  "mapReturnToWaterbody": "Zum ausgewählten Gewässer zurückkehren",
   "mapLocationNeeded": "Erlauben Sie den ungefähren Standort, um sich auf der Karte zu sehen.",
   "waterbodyDriveTime": "≈ {time} mit dem Auto ({distance})",
   "durationMinutes": "{minutes} Min.",
@@ -349,7 +350,6 @@
       }
     }
   },
-  "experienceExperimental": "Fishing Experience Engine · experimentell",
   "activityRiverSpecies": "Arten im Fluss",
   "activityRiverCandidate": "Im Fluss nachgewiesen"
 }

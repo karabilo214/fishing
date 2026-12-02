@@ -88,7 +88,7 @@ void main() {
     expect(saved['index'], result.index);
   });
 
-  testWidgets('labels the adjusted index and saves rule provenance', (
+  testWidgets('hides the engine caption and saves rule provenance', (
     tester,
   ) async {
     final db = AppDatabase(NativeDatabase.memory());
@@ -136,10 +136,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(
-      find.text('Fishing Experience Engine · experimental'),
-      findsOneWidget,
-    );
+    expect(find.text('Fishing Experience Engine · experimental'), findsNothing);
     await tester.ensureVisible(find.text('My saved forecasts'));
     await tester.tap(find.text('My saved forecasts'));
     await tester.pumpAndSettle();

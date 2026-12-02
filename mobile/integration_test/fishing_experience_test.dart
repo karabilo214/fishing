@@ -84,10 +84,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(
-      find.text('Fishing Experience Engine · experimental'),
-      findsOneWidget,
-    );
+    expect(find.text('Fishing Experience Engine · experimental'), findsNothing);
     await tester.ensureVisible(find.text('My saved forecasts'));
     await tester.tap(find.text('My saved forecasts'));
     await tester.pumpAndSettle();
