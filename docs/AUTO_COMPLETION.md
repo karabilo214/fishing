@@ -50,3 +50,21 @@ widget-набором: перевод в paused останавливает ка�
 `composer check` в изолированном Docker/PostgreSQL: код 0, 1679 тестов /
 13 685 проверок, включая архитектуру и конкурентность. OpenAPI обеих API
 экспортирован с кодом 0, прежние пути сохранены, admin-спецификация не изменилась.
+
+## Staging
+
+Коммит `d157963` автоматически развёрнут из CI. Read-only проверка показала:
+сервер на этом SHA; Tohloppi — полная граница 548 байт с корректными SHA и
+ревизией; Luttojoki — `source_contour_unavailable`; языковые имена и источники
+сохранены в обоих ответах. Публичная политика совпала побайтно. Флаги PHOTO_ANALYSIS,
+распознавания рыбы, обоих ИИ-провайдеров и бюджета остались выключенными;
+инструкция PHOTO_ANALYSIS, одна модель и 11 конфигураций задач сохранены.
+
+GitHub Actions для `d157963`: [Backend](https://github.com/karabilo214/fishing/actions/runs/47199954406),
+[Mobile](https://github.com/karabilo214/fishing/actions/runs/47199954194),
+[Public site](https://github.com/karabilo214/fishing/actions/runs/47199954254),
+[Security](https://github.com/karabilo214/fishing/actions/runs/47199954093) — success.
+Оба автоматических deploy завершены: [после Public site](https://github.com/karabilo214/fishing/actions/runs/47200007260)
+и [после Backend](https://github.com/karabilo214/fishing/actions/runs/47200799910).
+Полевой прогон GPS и расширение источников полной границы остаются открытыми;
+5.4.1 не объявлен полностью принятым.
