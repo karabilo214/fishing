@@ -22,6 +22,7 @@ return [
     App\Modules\Media\MediaServiceProvider::class,
 
     App\Modules\Tackle\TackleServiceProvider::class,
+    App\Modules\Species\SpeciesServiceProvider::class,
 
     // Modules
     AuthServiceProvider::class,

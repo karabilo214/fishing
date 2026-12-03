@@ -7,6 +7,7 @@ flutter
 mobile
 docs
 tests
+research-data
 **/.DS_Store
 
 backend/vendor
@@ -18,6 +19,7 @@ backend/storage/framework/cache/*
 backend/storage/framework/sessions/*
 backend/storage/framework/views/*
 backend/storage/app/media/*
+backend/storage/app/private/*
 backend/bootstrap/cache/*.php
 backend/.phpunit.cache
 backend/tests

@@ -8119,6 +8119,897 @@ class TackleRecognitionsCompanion
   }
 }
 
+class $SpeciesCatalogSnapshotsTable extends SpeciesCatalogSnapshots
+    with TableInfo<$SpeciesCatalogSnapshotsTable, SpeciesCatalogSnapshotRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SpeciesCatalogSnapshotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<String> version = GeneratedColumn<String>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _metadataMeta = const VerificationMeta(
+    'metadata',
+  );
+  @override
+  late final GeneratedColumn<String> metadata = GeneratedColumn<String>(
+    'metadata',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    version,
+    metadata,
+    state,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'species_catalog_snapshots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SpeciesCatalogSnapshotRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    if (data.containsKey('metadata')) {
+      context.handle(
+        _metadataMeta,
+        metadata.isAcceptableOrUnknown(data['metadata']!, _metadataMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_metadataMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SpeciesCatalogSnapshotRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SpeciesCatalogSnapshotRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}version'],
+      )!,
+      metadata: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}metadata'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SpeciesCatalogSnapshotsTable createAlias(String alias) {
+    return $SpeciesCatalogSnapshotsTable(attachedDatabase, alias);
+  }
+}
+
+class SpeciesCatalogSnapshotRow extends DataClass
+    implements Insertable<SpeciesCatalogSnapshotRow> {
+  final String id;
+  final String version;
+  final String metadata;
+  final String state;
+  final DateTime createdAt;
+  const SpeciesCatalogSnapshotRow({
+    required this.id,
+    required this.version,
+    required this.metadata,
+    required this.state,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['version'] = Variable<String>(version);
+    map['metadata'] = Variable<String>(metadata);
+    map['state'] = Variable<String>(state);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  SpeciesCatalogSnapshotsCompanion toCompanion(bool nullToAbsent) {
+    return SpeciesCatalogSnapshotsCompanion(
+      id: Value(id),
+      version: Value(version),
+      metadata: Value(metadata),
+      state: Value(state),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory SpeciesCatalogSnapshotRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SpeciesCatalogSnapshotRow(
+      id: serializer.fromJson<String>(json['id']),
+      version: serializer.fromJson<String>(json['version']),
+      metadata: serializer.fromJson<String>(json['metadata']),
+      state: serializer.fromJson<String>(json['state']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'version': serializer.toJson<String>(version),
+      'metadata': serializer.toJson<String>(metadata),
+      'state': serializer.toJson<String>(state),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  SpeciesCatalogSnapshotRow copyWith({
+    String? id,
+    String? version,
+    String? metadata,
+    String? state,
+    DateTime? createdAt,
+  }) => SpeciesCatalogSnapshotRow(
+    id: id ?? this.id,
+    version: version ?? this.version,
+    metadata: metadata ?? this.metadata,
+    state: state ?? this.state,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  SpeciesCatalogSnapshotRow copyWithCompanion(
+    SpeciesCatalogSnapshotsCompanion data,
+  ) {
+    return SpeciesCatalogSnapshotRow(
+      id: data.id.present ? data.id.value : this.id,
+      version: data.version.present ? data.version.value : this.version,
+      metadata: data.metadata.present ? data.metadata.value : this.metadata,
+      state: data.state.present ? data.state.value : this.state,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SpeciesCatalogSnapshotRow(')
+          ..write('id: $id, ')
+          ..write('version: $version, ')
+          ..write('metadata: $metadata, ')
+          ..write('state: $state, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, version, metadata, state, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SpeciesCatalogSnapshotRow &&
+          other.id == this.id &&
+          other.version == this.version &&
+          other.metadata == this.metadata &&
+          other.state == this.state &&
+          other.createdAt == this.createdAt);
+}
+
+class SpeciesCatalogSnapshotsCompanion
+    extends UpdateCompanion<SpeciesCatalogSnapshotRow> {
+  final Value<String> id;
+  final Value<String> version;
+  final Value<String> metadata;
+  final Value<String> state;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const SpeciesCatalogSnapshotsCompanion({
+    this.id = const Value.absent(),
+    this.version = const Value.absent(),
+    this.metadata = const Value.absent(),
+    this.state = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SpeciesCatalogSnapshotsCompanion.insert({
+    required String id,
+    required String version,
+    required String metadata,
+    required String state,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       version = Value(version),
+       metadata = Value(metadata),
+       state = Value(state),
+       createdAt = Value(createdAt);
+  static Insertable<SpeciesCatalogSnapshotRow> custom({
+    Expression<String>? id,
+    Expression<String>? version,
+    Expression<String>? metadata,
+    Expression<String>? state,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (version != null) 'version': version,
+      if (metadata != null) 'metadata': metadata,
+      if (state != null) 'state': state,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SpeciesCatalogSnapshotsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? version,
+    Value<String>? metadata,
+    Value<String>? state,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return SpeciesCatalogSnapshotsCompanion(
+      id: id ?? this.id,
+      version: version ?? this.version,
+      metadata: metadata ?? this.metadata,
+      state: state ?? this.state,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<String>(version.value);
+    }
+    if (metadata.present) {
+      map['metadata'] = Variable<String>(metadata.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SpeciesCatalogSnapshotsCompanion(')
+          ..write('id: $id, ')
+          ..write('version: $version, ')
+          ..write('metadata: $metadata, ')
+          ..write('state: $state, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SpeciesTaxaTable extends SpeciesTaxa
+    with TableInfo<$SpeciesTaxaTable, SpeciesTaxonRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SpeciesTaxaTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _snapshotIdMeta = const VerificationMeta(
+    'snapshotId',
+  );
+  @override
+  late final GeneratedColumn<String> snapshotId = GeneratedColumn<String>(
+    'snapshot_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _searchTextMeta = const VerificationMeta(
+    'searchText',
+  );
+  @override
+  late final GeneratedColumn<String> searchText = GeneratedColumn<String>(
+    'search_text',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [snapshotId, id, payload, searchText];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'species_taxa';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SpeciesTaxonRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('snapshot_id')) {
+      context.handle(
+        _snapshotIdMeta,
+        snapshotId.isAcceptableOrUnknown(data['snapshot_id']!, _snapshotIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_snapshotIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('search_text')) {
+      context.handle(
+        _searchTextMeta,
+        searchText.isAcceptableOrUnknown(data['search_text']!, _searchTextMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_searchTextMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {snapshotId, id};
+  @override
+  SpeciesTaxonRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SpeciesTaxonRow(
+      snapshotId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}snapshot_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      searchText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}search_text'],
+      )!,
+    );
+  }
+
+  @override
+  $SpeciesTaxaTable createAlias(String alias) {
+    return $SpeciesTaxaTable(attachedDatabase, alias);
+  }
+}
+
+class SpeciesTaxonRow extends DataClass implements Insertable<SpeciesTaxonRow> {
+  final String snapshotId;
+  final String id;
+  final String payload;
+  final String searchText;
+  const SpeciesTaxonRow({
+    required this.snapshotId,
+    required this.id,
+    required this.payload,
+    required this.searchText,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['snapshot_id'] = Variable<String>(snapshotId);
+    map['id'] = Variable<String>(id);
+    map['payload'] = Variable<String>(payload);
+    map['search_text'] = Variable<String>(searchText);
+    return map;
+  }
+
+  SpeciesTaxaCompanion toCompanion(bool nullToAbsent) {
+    return SpeciesTaxaCompanion(
+      snapshotId: Value(snapshotId),
+      id: Value(id),
+      payload: Value(payload),
+      searchText: Value(searchText),
+    );
+  }
+
+  factory SpeciesTaxonRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SpeciesTaxonRow(
+      snapshotId: serializer.fromJson<String>(json['snapshotId']),
+      id: serializer.fromJson<String>(json['id']),
+      payload: serializer.fromJson<String>(json['payload']),
+      searchText: serializer.fromJson<String>(json['searchText']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'snapshotId': serializer.toJson<String>(snapshotId),
+      'id': serializer.toJson<String>(id),
+      'payload': serializer.toJson<String>(payload),
+      'searchText': serializer.toJson<String>(searchText),
+    };
+  }
+
+  SpeciesTaxonRow copyWith({
+    String? snapshotId,
+    String? id,
+    String? payload,
+    String? searchText,
+  }) => SpeciesTaxonRow(
+    snapshotId: snapshotId ?? this.snapshotId,
+    id: id ?? this.id,
+    payload: payload ?? this.payload,
+    searchText: searchText ?? this.searchText,
+  );
+  SpeciesTaxonRow copyWithCompanion(SpeciesTaxaCompanion data) {
+    return SpeciesTaxonRow(
+      snapshotId: data.snapshotId.present
+          ? data.snapshotId.value
+          : this.snapshotId,
+      id: data.id.present ? data.id.value : this.id,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      searchText: data.searchText.present
+          ? data.searchText.value
+          : this.searchText,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SpeciesTaxonRow(')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('searchText: $searchText')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(snapshotId, id, payload, searchText);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SpeciesTaxonRow &&
+          other.snapshotId == this.snapshotId &&
+          other.id == this.id &&
+          other.payload == this.payload &&
+          other.searchText == this.searchText);
+}
+
+class SpeciesTaxaCompanion extends UpdateCompanion<SpeciesTaxonRow> {
+  final Value<String> snapshotId;
+  final Value<String> id;
+  final Value<String> payload;
+  final Value<String> searchText;
+  final Value<int> rowid;
+  const SpeciesTaxaCompanion({
+    this.snapshotId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.searchText = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SpeciesTaxaCompanion.insert({
+    required String snapshotId,
+    required String id,
+    required String payload,
+    required String searchText,
+    this.rowid = const Value.absent(),
+  }) : snapshotId = Value(snapshotId),
+       id = Value(id),
+       payload = Value(payload),
+       searchText = Value(searchText);
+  static Insertable<SpeciesTaxonRow> custom({
+    Expression<String>? snapshotId,
+    Expression<String>? id,
+    Expression<String>? payload,
+    Expression<String>? searchText,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (snapshotId != null) 'snapshot_id': snapshotId,
+      if (id != null) 'id': id,
+      if (payload != null) 'payload': payload,
+      if (searchText != null) 'search_text': searchText,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SpeciesTaxaCompanion copyWith({
+    Value<String>? snapshotId,
+    Value<String>? id,
+    Value<String>? payload,
+    Value<String>? searchText,
+    Value<int>? rowid,
+  }) {
+    return SpeciesTaxaCompanion(
+      snapshotId: snapshotId ?? this.snapshotId,
+      id: id ?? this.id,
+      payload: payload ?? this.payload,
+      searchText: searchText ?? this.searchText,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (snapshotId.present) {
+      map['snapshot_id'] = Variable<String>(snapshotId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (searchText.present) {
+      map['search_text'] = Variable<String>(searchText.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SpeciesTaxaCompanion(')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('searchText: $searchText, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SpeciesCatalogStateTable extends SpeciesCatalogState
+    with TableInfo<$SpeciesCatalogStateTable, SpeciesCatalogStateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SpeciesCatalogStateTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'species_catalog_state';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SpeciesCatalogStateRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  SpeciesCatalogStateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SpeciesCatalogStateRow(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $SpeciesCatalogStateTable createAlias(String alias) {
+    return $SpeciesCatalogStateTable(attachedDatabase, alias);
+  }
+}
+
+class SpeciesCatalogStateRow extends DataClass
+    implements Insertable<SpeciesCatalogStateRow> {
+  final String key;
+  final String value;
+  const SpeciesCatalogStateRow({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<String>(value);
+    return map;
+  }
+
+  SpeciesCatalogStateCompanion toCompanion(bool nullToAbsent) {
+    return SpeciesCatalogStateCompanion(key: Value(key), value: Value(value));
+  }
+
+  factory SpeciesCatalogStateRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SpeciesCatalogStateRow(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<String>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<String>(value),
+    };
+  }
+
+  SpeciesCatalogStateRow copyWith({String? key, String? value}) =>
+      SpeciesCatalogStateRow(key: key ?? this.key, value: value ?? this.value);
+  SpeciesCatalogStateRow copyWithCompanion(SpeciesCatalogStateCompanion data) {
+    return SpeciesCatalogStateRow(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SpeciesCatalogStateRow(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SpeciesCatalogStateRow &&
+          other.key == this.key &&
+          other.value == this.value);
+}
+
+class SpeciesCatalogStateCompanion
+    extends UpdateCompanion<SpeciesCatalogStateRow> {
+  final Value<String> key;
+  final Value<String> value;
+  final Value<int> rowid;
+  const SpeciesCatalogStateCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SpeciesCatalogStateCompanion.insert({
+    required String key,
+    required String value,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<SpeciesCatalogStateRow> custom({
+    Expression<String>? key,
+    Expression<String>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SpeciesCatalogStateCompanion copyWith({
+    Value<String>? key,
+    Value<String>? value,
+    Value<int>? rowid,
+  }) {
+    return SpeciesCatalogStateCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SpeciesCatalogStateCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -8150,6 +9041,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $TackleMediaIntentsTable(this);
   late final $TackleRecognitionsTable tackleRecognitions =
       $TackleRecognitionsTable(this);
+  late final $SpeciesCatalogSnapshotsTable speciesCatalogSnapshots =
+      $SpeciesCatalogSnapshotsTable(this);
+  late final $SpeciesTaxaTable speciesTaxa = $SpeciesTaxaTable(this);
+  late final $SpeciesCatalogStateTable speciesCatalogState =
+      $SpeciesCatalogStateTable(this);
+  late final Index speciesTaxaSearchOrder = Index(
+    'species_taxa_search_order',
+    'CREATE INDEX species_taxa_search_order ON species_taxa (snapshot_id, search_text, id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -8173,6 +9073,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     tackleItems,
     tackleMediaIntents,
     tackleRecognitions,
+    speciesCatalogSnapshots,
+    speciesTaxa,
+    speciesCatalogState,
+    speciesTaxaSearchOrder,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -12669,6 +13573,602 @@ typedef $$TackleRecognitionsTableProcessedTableManager =
       TackleRecognitionRow,
       PrefetchHooks Function()
     >;
+typedef $$SpeciesCatalogSnapshotsTableCreateCompanionBuilder =
+    SpeciesCatalogSnapshotsCompanion Function({
+      required String id,
+      required String version,
+      required String metadata,
+      required String state,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$SpeciesCatalogSnapshotsTableUpdateCompanionBuilder =
+    SpeciesCatalogSnapshotsCompanion Function({
+      Value<String> id,
+      Value<String> version,
+      Value<String> metadata,
+      Value<String> state,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$SpeciesCatalogSnapshotsTableFilterComposer
+    extends Composer<_$AppDatabase, $SpeciesCatalogSnapshotsTable> {
+  $$SpeciesCatalogSnapshotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get metadata => $composableBuilder(
+    column: $table.metadata,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SpeciesCatalogSnapshotsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SpeciesCatalogSnapshotsTable> {
+  $$SpeciesCatalogSnapshotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get metadata => $composableBuilder(
+    column: $table.metadata,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SpeciesCatalogSnapshotsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SpeciesCatalogSnapshotsTable> {
+  $$SpeciesCatalogSnapshotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get metadata =>
+      $composableBuilder(column: $table.metadata, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$SpeciesCatalogSnapshotsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SpeciesCatalogSnapshotsTable,
+          SpeciesCatalogSnapshotRow,
+          $$SpeciesCatalogSnapshotsTableFilterComposer,
+          $$SpeciesCatalogSnapshotsTableOrderingComposer,
+          $$SpeciesCatalogSnapshotsTableAnnotationComposer,
+          $$SpeciesCatalogSnapshotsTableCreateCompanionBuilder,
+          $$SpeciesCatalogSnapshotsTableUpdateCompanionBuilder,
+          (
+            SpeciesCatalogSnapshotRow,
+            BaseReferences<
+              _$AppDatabase,
+              $SpeciesCatalogSnapshotsTable,
+              SpeciesCatalogSnapshotRow
+            >,
+          ),
+          SpeciesCatalogSnapshotRow,
+          PrefetchHooks Function()
+        > {
+  $$SpeciesCatalogSnapshotsTableTableManager(
+    _$AppDatabase db,
+    $SpeciesCatalogSnapshotsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SpeciesCatalogSnapshotsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$SpeciesCatalogSnapshotsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$SpeciesCatalogSnapshotsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> version = const Value.absent(),
+                Value<String> metadata = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SpeciesCatalogSnapshotsCompanion(
+                id: id,
+                version: version,
+                metadata: metadata,
+                state: state,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String version,
+                required String metadata,
+                required String state,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SpeciesCatalogSnapshotsCompanion.insert(
+                id: id,
+                version: version,
+                metadata: metadata,
+                state: state,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $SpeciesCatalogSnapshotsTable,
+                    SpeciesCatalogSnapshotRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SpeciesCatalogSnapshotsTable,
+                    SpeciesCatalogSnapshotRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SpeciesCatalogSnapshotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SpeciesCatalogSnapshotsTable,
+      SpeciesCatalogSnapshotRow,
+      $$SpeciesCatalogSnapshotsTableFilterComposer,
+      $$SpeciesCatalogSnapshotsTableOrderingComposer,
+      $$SpeciesCatalogSnapshotsTableAnnotationComposer,
+      $$SpeciesCatalogSnapshotsTableCreateCompanionBuilder,
+      $$SpeciesCatalogSnapshotsTableUpdateCompanionBuilder,
+      (
+        SpeciesCatalogSnapshotRow,
+        BaseReferences<
+          _$AppDatabase,
+          $SpeciesCatalogSnapshotsTable,
+          SpeciesCatalogSnapshotRow
+        >,
+      ),
+      SpeciesCatalogSnapshotRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SpeciesTaxaTableCreateCompanionBuilder =
+    SpeciesTaxaCompanion Function({
+      required String snapshotId,
+      required String id,
+      required String payload,
+      required String searchText,
+      Value<int> rowid,
+    });
+typedef $$SpeciesTaxaTableUpdateCompanionBuilder =
+    SpeciesTaxaCompanion Function({
+      Value<String> snapshotId,
+      Value<String> id,
+      Value<String> payload,
+      Value<String> searchText,
+      Value<int> rowid,
+    });
+
+class $$SpeciesTaxaTableFilterComposer
+    extends Composer<_$AppDatabase, $SpeciesTaxaTable> {
+  $$SpeciesTaxaTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SpeciesTaxaTableOrderingComposer
+    extends Composer<_$AppDatabase, $SpeciesTaxaTable> {
+  $$SpeciesTaxaTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SpeciesTaxaTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SpeciesTaxaTable> {
+  $$SpeciesTaxaTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => column,
+  );
+}
+
+class $$SpeciesTaxaTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SpeciesTaxaTable,
+          SpeciesTaxonRow,
+          $$SpeciesTaxaTableFilterComposer,
+          $$SpeciesTaxaTableOrderingComposer,
+          $$SpeciesTaxaTableAnnotationComposer,
+          $$SpeciesTaxaTableCreateCompanionBuilder,
+          $$SpeciesTaxaTableUpdateCompanionBuilder,
+          (
+            SpeciesTaxonRow,
+            BaseReferences<_$AppDatabase, $SpeciesTaxaTable, SpeciesTaxonRow>,
+          ),
+          SpeciesTaxonRow,
+          PrefetchHooks Function()
+        > {
+  $$SpeciesTaxaTableTableManager(_$AppDatabase db, $SpeciesTaxaTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SpeciesTaxaTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SpeciesTaxaTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SpeciesTaxaTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> snapshotId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<String> searchText = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SpeciesTaxaCompanion(
+                snapshotId: snapshotId,
+                id: id,
+                payload: payload,
+                searchText: searchText,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String snapshotId,
+                required String id,
+                required String payload,
+                required String searchText,
+                Value<int> rowid = const Value.absent(),
+              }) => SpeciesTaxaCompanion.insert(
+                snapshotId: snapshotId,
+                id: id,
+                payload: payload,
+                searchText: searchText,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SpeciesTaxaTable, SpeciesTaxonRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SpeciesTaxaTable,
+                    SpeciesTaxonRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SpeciesTaxaTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SpeciesTaxaTable,
+      SpeciesTaxonRow,
+      $$SpeciesTaxaTableFilterComposer,
+      $$SpeciesTaxaTableOrderingComposer,
+      $$SpeciesTaxaTableAnnotationComposer,
+      $$SpeciesTaxaTableCreateCompanionBuilder,
+      $$SpeciesTaxaTableUpdateCompanionBuilder,
+      (
+        SpeciesTaxonRow,
+        BaseReferences<_$AppDatabase, $SpeciesTaxaTable, SpeciesTaxonRow>,
+      ),
+      SpeciesTaxonRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SpeciesCatalogStateTableCreateCompanionBuilder =
+    SpeciesCatalogStateCompanion Function({
+      required String key,
+      required String value,
+      Value<int> rowid,
+    });
+typedef $$SpeciesCatalogStateTableUpdateCompanionBuilder =
+    SpeciesCatalogStateCompanion Function({
+      Value<String> key,
+      Value<String> value,
+      Value<int> rowid,
+    });
+
+class $$SpeciesCatalogStateTableFilterComposer
+    extends Composer<_$AppDatabase, $SpeciesCatalogStateTable> {
+  $$SpeciesCatalogStateTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SpeciesCatalogStateTableOrderingComposer
+    extends Composer<_$AppDatabase, $SpeciesCatalogStateTable> {
+  $$SpeciesCatalogStateTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SpeciesCatalogStateTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SpeciesCatalogStateTable> {
+  $$SpeciesCatalogStateTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$SpeciesCatalogStateTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SpeciesCatalogStateTable,
+          SpeciesCatalogStateRow,
+          $$SpeciesCatalogStateTableFilterComposer,
+          $$SpeciesCatalogStateTableOrderingComposer,
+          $$SpeciesCatalogStateTableAnnotationComposer,
+          $$SpeciesCatalogStateTableCreateCompanionBuilder,
+          $$SpeciesCatalogStateTableUpdateCompanionBuilder,
+          (
+            SpeciesCatalogStateRow,
+            BaseReferences<
+              _$AppDatabase,
+              $SpeciesCatalogStateTable,
+              SpeciesCatalogStateRow
+            >,
+          ),
+          SpeciesCatalogStateRow,
+          PrefetchHooks Function()
+        > {
+  $$SpeciesCatalogStateTableTableManager(
+    _$AppDatabase db,
+    $SpeciesCatalogStateTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SpeciesCatalogStateTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SpeciesCatalogStateTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$SpeciesCatalogStateTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> key = const Value.absent(),
+                Value<String> value = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SpeciesCatalogStateCompanion(
+                key: key,
+                value: value,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String value,
+                Value<int> rowid = const Value.absent(),
+              }) => SpeciesCatalogStateCompanion.insert(
+                key: key,
+                value: value,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $SpeciesCatalogStateTable,
+                    SpeciesCatalogStateRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SpeciesCatalogStateTable,
+                    SpeciesCatalogStateRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SpeciesCatalogStateTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SpeciesCatalogStateTable,
+      SpeciesCatalogStateRow,
+      $$SpeciesCatalogStateTableFilterComposer,
+      $$SpeciesCatalogStateTableOrderingComposer,
+      $$SpeciesCatalogStateTableAnnotationComposer,
+      $$SpeciesCatalogStateTableCreateCompanionBuilder,
+      $$SpeciesCatalogStateTableUpdateCompanionBuilder,
+      (
+        SpeciesCatalogStateRow,
+        BaseReferences<
+          _$AppDatabase,
+          $SpeciesCatalogStateTable,
+          SpeciesCatalogStateRow
+        >,
+      ),
+      SpeciesCatalogStateRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -12721,4 +14221,13 @@ class $AppDatabaseManager {
       $$TackleMediaIntentsTableTableManager(_db, _db.tackleMediaIntents);
   $$TackleRecognitionsTableTableManager get tackleRecognitions =>
       $$TackleRecognitionsTableTableManager(_db, _db.tackleRecognitions);
+  $$SpeciesCatalogSnapshotsTableTableManager get speciesCatalogSnapshots =>
+      $$SpeciesCatalogSnapshotsTableTableManager(
+        _db,
+        _db.speciesCatalogSnapshots,
+      );
+  $$SpeciesTaxaTableTableManager get speciesTaxa =>
+      $$SpeciesTaxaTableTableManager(_db, _db.speciesTaxa);
+  $$SpeciesCatalogStateTableTableManager get speciesCatalogState =>
+      $$SpeciesCatalogStateTableTableManager(_db, _db.speciesCatalogState);
 }

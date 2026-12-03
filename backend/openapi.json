@@ -1691,6 +1691,241 @@
                 "security": []
             }
         },
+        "/species/catalog": {
+            "get": {
+                "operationId": "species.catalog",
+                "summary": "Current public taxonomy/name-alias release. No presence, legality or measurement assertions",
+                "tags": [
+                    "Species"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`CatalogueResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/CatalogueResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/species": {
+            "get": {
+                "operationId": "species.index",
+                "summary": "A full snapshot page pinned to an immutable version; at most 500 records, UUID ascending",
+                "tags": [
+                    "Species"
+                ],
+                "parameters": [
+                    {
+                        "name": "version",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                        }
+                    },
+                    {
+                        "name": "after",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `TaxonResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/TaxonResource"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "version": {
+                                                    "type": "string"
+                                                },
+                                                "content_sha256": {
+                                                    "type": "string"
+                                                },
+                                                "count": {
+                                                    "type": "integer"
+                                                },
+                                                "next_after": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "version",
+                                                "content_sha256",
+                                                "count",
+                                                "next_after"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/species/{species}": {
+            "get": {
+                "operationId": "species.show",
+                "tags": [
+                    "Species"
+                ],
+                "parameters": [
+                    {
+                        "name": "species",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "version",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`TaxonResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/TaxonResource"
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "version": {
+                                                    "type": "string"
+                                                },
+                                                "content_sha256": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "version",
+                                                "content_sha256"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data",
+                                        "meta"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/hydrology/water-temperature": {
             "get": {
                 "operationId": "hydrology.surfaceTemperature",
@@ -4569,6 +4804,71 @@
                 ],
                 "title": "BathymetryObservationsResource"
             },
+            "CatalogueResource": {
+                "type": "object",
+                "properties": {
+                    "schema_version": {
+                        "type": "string",
+                        "const": "species-catalog/v1"
+                    },
+                    "version": {
+                        "type": "string"
+                    },
+                    "content_sha256": {
+                        "type": "string"
+                    },
+                    "digest_algorithm": {
+                        "type": "string",
+                        "const": "sha256-canonical-json-lines/v1"
+                    },
+                    "count": {
+                        "type": "integer"
+                    },
+                    "canonical_bytes": {
+                        "type": "integer"
+                    },
+                    "canonical_gzip_bytes": {
+                        "type": "integer"
+                    },
+                    "published_at": {
+                        "type": "string"
+                    },
+                    "scope": {
+                        "type": "string",
+                        "const": "taxonomy_name_aliases_only"
+                    },
+                    "page_limit": {
+                        "type": "integer",
+                        "const": 500
+                    },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "schema_version",
+                    "version",
+                    "content_sha256",
+                    "digest_algorithm",
+                    "count",
+                    "canonical_bytes",
+                    "canonical_gzip_bytes",
+                    "published_at",
+                    "scope",
+                    "page_limit",
+                    "sources"
+                ],
+                "title": "CatalogueResource"
+            },
             "ConfirmDeletionRequest": {
                 "type": "object",
                 "properties": {
@@ -6556,6 +6856,148 @@
                     "updated_at"
                 ],
                 "title": "TackleResource"
+            },
+            "TaxonResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "scientific_name": {
+                        "type": "string"
+                    },
+                    "classification": {
+                        "type": "object",
+                        "properties": {
+                            "kingdom": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "phylum": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "class": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "order": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "family": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "genus": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "kingdom",
+                            "phylum",
+                            "class",
+                            "order",
+                            "family",
+                            "genus"
+                        ]
+                    },
+                    "aliases": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "language": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                },
+                                "source_ids": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "language",
+                                "name",
+                                "source_ids"
+                            ]
+                        }
+                    },
+                    "extinct": {
+                        "type": [
+                            "boolean",
+                            "null"
+                        ]
+                    },
+                    "extinction_status": {
+                        "type": "string"
+                    },
+                    "source_conflicts": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "kind": {
+                                    "type": "string"
+                                },
+                                "status": {
+                                    "type": "string"
+                                },
+                                "source_ids": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "kind",
+                                "status",
+                                "source_ids"
+                            ]
+                        }
+                    },
+                    "source_records": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "id",
+                    "scientific_name",
+                    "classification",
+                    "aliases",
+                    "extinct",
+                    "extinction_status",
+                    "source_conflicts",
+                    "source_records"
+                ],
+                "title": "TaxonResource"
             },
             "TemperatureUnit": {
                 "type": "string",

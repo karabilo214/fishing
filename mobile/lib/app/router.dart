@@ -15,6 +15,7 @@ import 'package:fishtactix/features/home/presentation/home_screen.dart';
 import 'package:fishtactix/features/map/presentation/map_screen.dart';
 import 'package:fishtactix/features/media/presentation/media_screen.dart';
 import 'package:fishtactix/features/profile/presentation/profile_screen.dart';
+import 'package:fishtactix/features/species/presentation/species_screen.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_screen.dart';
 import 'package:fishtactix/features/trips/presentation/trips_screen.dart';
 import 'package:fishtactix/features/weather/presentation/weather_screen.dart';
@@ -43,6 +44,7 @@ abstract final class AppRoutes {
   static const weather = '/weather';
   static const trips = '/trips';
   static const media = '/photos';
+  static const species = '/species';
 
   /// The app itself: the navigation tabs and the screens opened from them.
   static const Set<String> app = {
@@ -57,6 +59,7 @@ abstract final class AppRoutes {
     weather,
     trips,
     media,
+    species,
   };
 
   /// Sign-in screens (reachable without an account).
@@ -123,6 +126,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       startupComplete: startupComplete.value,
     ),
     routes: [
+      GoRoute(
+        path: AppRoutes.species,
+        builder: (context, state) => const SpeciesScreen(),
+      ),
       GoRoute(
         path: AppRoutes.media,
         builder: (context, state) => const MediaScreen(),

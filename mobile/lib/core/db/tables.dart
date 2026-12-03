@@ -285,3 +285,39 @@ class TackleRecognitions extends Table {
   @override
   Set<Column<Object>> get primaryKey => {ownerId, id};
 }
+
+/// Public catalog snapshots; retained across account changes.
+@DataClassName('SpeciesCatalogSnapshotRow')
+class SpeciesCatalogSnapshots extends Table {
+  TextColumn get id => text()();
+  TextColumn get version => text()();
+  TextColumn get metadata => text()();
+  TextColumn get state => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Public taxonomy/name facts staged page by page, activated as one snapshot.
+@TableIndex(
+  name: 'species_taxa_search_order',
+  columns: {#snapshotId, #searchText, #id},
+)
+@DataClassName('SpeciesTaxonRow')
+class SpeciesTaxa extends Table {
+  TextColumn get snapshotId => text()();
+  TextColumn get id => text()();
+  TextColumn get payload => text()();
+  TextColumn get searchText => text()();
+  @override
+  Set<Column<Object>> get primaryKey => {snapshotId, id};
+}
+
+/// Public active snapshot pointer and explicit-download progress.
+@DataClassName('SpeciesCatalogStateRow')
+class SpeciesCatalogState extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}

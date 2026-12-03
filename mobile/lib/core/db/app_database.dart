@@ -31,6 +31,9 @@ part 'app_database.g.dart';
     TackleItems,
     TackleMediaIntents,
     TackleRecognitions,
+    SpeciesCatalogSnapshots,
+    SpeciesTaxa,
+    SpeciesCatalogState,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -45,7 +48,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -63,6 +66,12 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
       from8To9: (m, schema) => m.createTable(schema.waterbodyFishSnapshots),
+      from14To15: (m, schema) async {
+        await m.createTable(schema.speciesCatalogSnapshots);
+        await m.createTable(schema.speciesTaxa);
+        await m.createTable(schema.speciesCatalogState);
+        await m.createIndex(schema.speciesTaxaSearchOrder);
+      },
       from13To14: (m, schema) => m.createTable(schema.tackleRecognitions),
       from12To13: (m, schema) async {
         await m.createTable(schema.tackleItems);
@@ -92,9 +101,16 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
-  /// Removes all local data (sign-out, account deletion).
+  /// Removes private local data; the public species catalog survives sign-out.
   Future<void> clearAll() => transaction(() async {
     for (final table in allTables) {
+      if ({
+        'species_catalog_snapshots',
+        'species_taxa',
+        'species_catalog_state',
+      }.contains(table.actualTableName)) {
+        continue;
+      }
       await delete(table).go();
     }
   });

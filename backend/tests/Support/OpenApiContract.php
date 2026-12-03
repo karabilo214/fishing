@@ -45,7 +45,12 @@ final class OpenApiContract
             'components' => $document->components,
             'allOf' => [$schema],
         ];
-        $result = (new Validator())->validate(json_decode($response->getContent(), flags: JSON_THROW_ON_ERROR), $root);
+        $body = $response->getContent();
+        if ($response->headers->get('Content-Encoding') === 'gzip') {
+            $body = gzdecode($body);
+            Assert::assertIsString($body, 'Invalid gzip-encoded JSON response.');
+        }
+        $result = (new Validator())->validate(json_decode($body, flags: JSON_THROW_ON_ERROR), $root);
         $error = $result->error();
         Assert::assertTrue($result->isValid(), $error === null ? '' : json_encode((new ErrorFormatter())->format($error), JSON_THROW_ON_ERROR));
         if ($response->getStatusCode() >= 400) {

@@ -1,0 +1,57 @@
+{
+  "format": "species-canonical-golden/v1",
+  "entries": [
+    {
+      "id": "c9d5b5b8-01c7-5f16-808d-9adb0891f35d",
+      "scientific_name": "Perca exemplaris",
+      "classification": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": null,
+        "order": null,
+        "family": "Percidae",
+        "genus": "Perca"
+      },
+      "aliases": [
+        {
+          "language": "ru",
+          "name": "Рыба / \"пример\"\t\n  ",
+          "source_ids": [
+            "col:317005:TEST1"
+          ]
+        }
+      ],
+      "extinct": null,
+      "extinction_status": "unknown",
+      "source_conflicts": [],
+      "source_records": [
+        {
+          "id": "col:317005:TEST1",
+          "source_id": "species_col_base",
+          "provider": "col",
+          "provider_version": "317005",
+          "taxonomic_status": "accepted",
+          "accepted_name": "Perca exemplaris",
+          "accepted_provider_id": "TEST1",
+          "source_locator": "https://api.checklistbank.org/dataset/317005/nameusage/TEST1",
+          "asset_url": "https://api.checklistbank.org/dataset/317005/nameusage/search?rank=species&offset=0",
+          "asset_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "fetched_at": "2026-12-03T00:00:00+00:00",
+          "source_review_status": "requires_review",
+          "license": "cc by",
+          "rights": "open_license",
+          "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Catalogue / Δοκιμή",
+          "doi": "10.48580/example",
+          "dataset_title": "Catalogue of Life",
+          "dataset_version": "2026-11-11",
+          "rights_review": "required_before_release",
+          "permission_status": null,
+          "permission_reference": null
+        }
+      ]
+    }
+  ],
+  "canonical_json_lines": "{\"aliases\":[{\"language\":\"ru\",\"name\":\"Рыба / \\\"пример\\\"\\t\\n  \",\"source_ids\":[\"col:317005:TEST1\"]}],\"classification\":{\"class\":null,\"family\":\"Percidae\",\"genus\":\"Perca\",\"kingdom\":\"Animalia\",\"order\":null,\"phylum\":\"Chordata\"},\"extinct\":null,\"extinction_status\":\"unknown\",\"id\":\"c9d5b5b8-01c7-5f16-808d-9adb0891f35d\",\"scientific_name\":\"Perca exemplaris\",\"source_conflicts\":[],\"source_records\":[{\"accepted_name\":\"Perca exemplaris\",\"accepted_provider_id\":\"TEST1\",\"asset_sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"asset_url\":\"https://api.checklistbank.org/dataset/317005/nameusage/search?rank=species&offset=0\",\"attribution\":\"Catalogue / Δοκιμή\",\"dataset_title\":\"Catalogue of Life\",\"dataset_version\":\"2026-11-11\",\"doi\":\"10.48580/example\",\"fetched_at\":\"2026-12-03T00:00:00+00:00\",\"id\":\"col:317005:TEST1\",\"license\":\"cc by\",\"permission_reference\":null,\"permission_status\":null,\"provider\":\"col\",\"provider_version\":\"317005\",\"rights\":\"open_license\",\"rights_review\":\"required_before_release\",\"rights_url\":\"https://creativecommons.org/licenses/by/4.0/\",\"source_id\":\"species_col_base\",\"source_locator\":\"https://api.checklistbank.org/dataset/317005/nameusage/TEST1\",\"source_review_status\":\"requires_review\",\"taxonomic_status\":\"accepted\"}]}\n",
+  "sha256": "8772c659af173b610ffa748830db7dc9021a99b00af40262f1020ad05e1ae99a"
+}

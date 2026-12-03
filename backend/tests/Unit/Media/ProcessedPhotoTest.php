@@ -6,6 +6,7 @@ namespace Tests\Unit\Media;
 
 use App\Modules\Media\Application\ProcessedPhoto;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\Process\Process;
 use Tests\TestCase;
 
 final class ProcessedPhotoTest extends TestCase
@@ -66,13 +67,27 @@ final class ProcessedPhotoTest extends TestCase
 
     public function test_webp_above_the_measured_native_memory_pixel_budget_is_rejected(): void
     {
-        $image = imagecreatetruecolor(2049, 2048);
-        ob_start();
-        imagewebp($image, null, 15);
-        $bytes = (string) ob_get_clean();
-        unset($image);
-        $this->expectException(ValidationException::class);
-        (new ProcessedPhoto())->clean($bytes, 'processed');
+        // Isolate native fixture encoding from the full suite's accumulated framework/schema memory.
+        $path = tempnam(sys_get_temp_dir(), 'fishtactix-webp-boundary-');
+        self::assertIsString($path);
+        try {
+            $process = new Process([PHP_BINARY, '-d', 'memory_limit=512M', __DIR__ . '/../../Support/Media/oversized_webp_fixture_worker.php', $path]);
+            $process->setTimeout(30);
+            $process->run();
+            self::assertTrue($process->isSuccessful(), 'The bounded synthetic WebP encoder failed.');
+            $metadata = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+            self::assertSame([2049, 2048, 15], [$metadata['width'], $metadata['height'], $metadata['quality']]);
+            self::assertLessThanOrEqual(8388608, $metadata['bytes']);
+            $bytes = file_get_contents($path, false, null, 0, 8388609);
+            self::assertIsString($bytes);
+            $info = getimagesizefromstring($bytes);
+            self::assertIsArray($info);
+            self::assertSame([2049, 2048, 'image/webp'], [$info[0], $info[1], $info['mime']]);
+            $this->expectException(ValidationException::class);
+            (new ProcessedPhoto())->clean($bytes, 'processed');
+        } finally {
+            @unlink($path);
+        }
     }
 
 }

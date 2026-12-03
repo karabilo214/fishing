@@ -13,6 +13,7 @@ RUN install-php-extensions \
         opcache \
         pcntl \
         pdo_pgsql \
+        pdo_sqlite \
         redis \
         zip \
     && rm -rf /var/lib/apt/lists/*

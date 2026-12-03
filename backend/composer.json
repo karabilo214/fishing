@@ -7,6 +7,7 @@
     "license": "proprietary",
     "require": {
         "php": "^8.3",
+        "ext-pdo_sqlite": "*",
         "dedoc/scramble": "^0.13.55",
         "firebase/php-jwt": "^7.2",
         "laravel/framework": "^13.17",
