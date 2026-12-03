@@ -165,4 +165,12 @@ PHOTO_ANALYSIS/распознавания рыбы/провайдеров/бюд
 [Security](https://github.com/karabilo214/fishing/actions/runs/47212496242) и оба
 [deploy](https://github.com/karabilo214/fishing/actions/runs/47212548099)
 [staging](https://github.com/karabilo214/fishing/actions/runs/47213759600).
-Отдельная правка согласованности pull проходит последующую выкладку.
+Правка согласованности pull развёрнута отдельным коммитом `dabf255`.
+
+04.12.2026: `dabf255` прошёл [Backend](https://github.com/karabilo214/fishing/actions/runs/47215578599),
+[Security](https://github.com/karabilo214/fishing/actions/runs/47215578754) и
+[Deploy staging](https://github.com/karabilo214/fishing/actions/runs/47216827248).
+Read-only: сервер на этом SHA; хеш `SyncService.php` работающего контейнера
+совпал с проверенным файлом (`1a33e018…`), миграция и четыре таблицы присутствуют,
+private API — 401, health — 200, политика совпала побайтно. ИИ-флаги выключены,
+модель и 11 конфигураций задач совпали с прежними контрольными суммами.
