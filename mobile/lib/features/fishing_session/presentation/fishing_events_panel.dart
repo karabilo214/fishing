@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:fishtactix/features/catches/data/catch_repository.dart';
 import 'package:fishtactix/features/catches/presentation/catch_detail_editor.dart';
+import 'package:fishtactix/features/catches/presentation/catch_local_thumbnail.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
@@ -43,6 +45,12 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
   void notice(String message) {
     if (!mounted || !current) return;
     showNotice(SnackBar(content: Text(message)));
+  }
+
+  void clearNotice() {
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..removeCurrentSnackBar();
   }
 
   void showNotice(SnackBar bar) {
@@ -89,6 +97,7 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
       showNotice(
         SnackBar(
           content: Text(l.fishingEventSaved),
+          persist: false,
           action: SnackBarAction(
             label: l.fishingEventUndo,
             onPressed: () => unawaited(cancel(event.id)),
@@ -106,6 +115,7 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
 
   Future<void> editCatch({String? eventId, bool capture = false}) async {
     if (!current) return;
+    clearNotice();
     await Navigator.push<bool>(
       context,
       MaterialPageRoute(
@@ -120,6 +130,7 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
   }
 
   Future<void> offerPhoto(String eventId) async {
+    clearNotice();
     final l = AppLocalizations.of(context);
     final camera = await showModalBottomSheet<bool>(
       context: context,
@@ -260,17 +271,41 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
             onPressed: busy ? null : () => mark(FishingEventType.catchMark),
             child: Text(l.fishingEventCatch, textAlign: TextAlign.center),
           ),
-          OutlinedButton(
-            key: const ValueKey('fishing-event-move'),
-            onPressed: busy ? null : () => mark(FishingEventType.pointChange),
-            child: Text(l.fishingEventMove, textAlign: TextAlign.center),
+          const SizedBox(height: 12),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    key: const ValueKey('fishing-event-move'),
+                    onPressed: busy
+                        ? null
+                        : () => mark(FishingEventType.pointChange),
+                    child: Text(
+                      l.fishingEventMove,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton(
+                    key: const ValueKey('fishing-catch-add'),
+                    onPressed: busy ? null : editCatch,
+                    child: Text(l.fishingCatchAdd, textAlign: TextAlign.center),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ],
-        OutlinedButton(
-          key: const ValueKey('fishing-catch-add'),
-          onPressed: busy ? null : editCatch,
-          child: Text(l.fishingCatchAdd),
-        ),
+        ] else
+          OutlinedButton(
+            key: const ValueKey('fishing-catch-add'),
+            onPressed: busy ? null : editCatch,
+            child: Text(l.fishingCatchAdd),
+          ),
+        const SizedBox(height: 12),
         if (canMark) ...[
           Text(
             l.fishingEventBiteMarks(
@@ -304,6 +339,13 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
             for (final event in events.take(visibleMarks))
               ListTile(
                 key: ValueKey('fishing-event-row-${event.id}'),
+                leading: event.type == FishingEventType.catchMark
+                    ? _CatchJournalPhoto(
+                        owner: widget.session.ownerId,
+                        sessionId: widget.session.id,
+                        eventId: event.id,
+                      )
+                    : null,
                 onTap:
                     event.type == FishingEventType.catchMark &&
                         !event.deleted &&
@@ -370,4 +412,32 @@ String eventLabel(FishingEventType type, AppLocalizations l) => switch (type) {
 String eventDate(DateTime date, AppLocalizations l) {
   final value = DateFormat.yMd(l.localeName).add_Hms().format(date.toUtc());
   return '$value UTC';
+}
+
+class _CatchJournalPhoto extends ConsumerWidget {
+  const new({
+    required this.owner,
+    required this.sessionId,
+    required this.eventId,
+  });
+  final String owner;
+  final String sessionId;
+  final String eventId;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final detail = ref
+        .watch(catchDetailsProvider((owner: owner, eventId: eventId)))
+        .value;
+    if (detail == null ||
+        detail.deleted ||
+        detail.sessionId != sessionId ||
+        detail.input.photoIds.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return CatchLocalThumbnail(
+      owner: owner,
+      photoIds: detail.input.photoIds,
+      bindings: detail.photoBindings,
+    );
+  }
 }

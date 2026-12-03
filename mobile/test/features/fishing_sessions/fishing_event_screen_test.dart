@@ -51,7 +51,7 @@ void fishingEventWidgetTests() {
   });
   tearDown(() async => await fixture.close());
   testWidgets(
-    'one catch adds one bite and latest undo cancels only that catch',
+    'one catch adds one bite and journal undo cancels only that catch',
     (tester) async {
       final container = await mountFishing(
         tester,
@@ -73,8 +73,18 @@ void fishingEventWidgetTests() {
       await tester.pumpAndSettle();
       expect(find.text('Bite marks: 2'), findsOneWidget);
       expect(find.text('Catch marks: 1'), findsOneWidget);
-      await tester.tap(find.widgetWithText(SnackBarAction, 'Undo'));
-      await tester.pumpAndSettle();
+      expect(find.byType(SnackBar), findsNothing);
+      await tapFishing(
+        tester,
+        find.byKey(const ValueKey('fishing-event-journal')),
+      );
+      final undo = find.descendant(
+        of: find.byKey(
+          ValueKey('fishing-event-row-${committed.events.last.id}'),
+        ),
+        matching: find.byTooltip('Undo'),
+      );
+      await tapFishing(tester, undo);
       expect(find.text('Bite marks: 1'), findsOneWidget);
       expect(find.text('Catch marks: 0'), findsOneWidget);
       final saved = (await tester.runAsync(() => activity(fixture)))!;
@@ -234,6 +244,10 @@ void fishingEventWidgetTests() {
       () => fixture.repository.watchActive(guestUserId).first,
     );
     expect(started, isNotNull);
+    await revealFishing(
+      tester,
+      find.byKey(const ValueKey('fishing-event-bite')),
+    );
     final biteRect = tester.getRect(
       find.byKey(const ValueKey('fishing-event-bite')),
     );

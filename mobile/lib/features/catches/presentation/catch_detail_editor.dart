@@ -246,7 +246,14 @@ class _CatchDetailEditorState extends ConsumerState<CatchDetailEditor> {
     }
   }
 
+  void clearNotice() {
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..removeCurrentSnackBar();
+  }
+
   Future<void> chooseSpecies() async {
+    clearNotice();
     final value = await Navigator.push<SpeciesSelection>(
       context,
       MaterialPageRoute(
@@ -265,6 +272,7 @@ class _CatchDetailEditorState extends ConsumerState<CatchDetailEditor> {
   }
 
   Future<void> choosePhotos({List<String>? candidate}) async {
+    clearNotice();
     final result = await Navigator.push<List<String>>(
       context,
       MaterialPageRoute(
@@ -280,6 +288,7 @@ class _CatchDetailEditorState extends ConsumerState<CatchDetailEditor> {
   Future<void> capture() async {
     if (!current || busy) return;
     final l = AppLocalizations.of(context);
+    clearNotice();
     setState(() => busy = true);
     try {
       final id = await ref
@@ -295,6 +304,7 @@ class _CatchDetailEditorState extends ConsumerState<CatchDetailEditor> {
   }
 
   Future<void> chooseTackle() async {
+    clearNotice();
     final result = await Navigator.push<List<String>>(
       context,
       MaterialPageRoute(builder: (_) => CatchTacklePicker(selected: tackle)),
@@ -303,6 +313,7 @@ class _CatchDetailEditorState extends ConsumerState<CatchDetailEditor> {
   }
 
   Future<void> chooseRecognition() async {
+    clearNotice();
     final value = await Navigator.push<CatchRecognitionSelection>(
       context,
       MaterialPageRoute(builder: (_) => CatchAiPicker(owner: widget.owner)),
@@ -313,6 +324,7 @@ class _CatchDetailEditorState extends ConsumerState<CatchDetailEditor> {
   }
 
   Future<void> chooseTime() async {
+    clearNotice();
     final initial = caughtAt?.toLocal() ?? DateTime.now();
     final date = await showDatePicker(
       context: context,
@@ -551,54 +563,61 @@ class _CatchDetailEditorState extends ConsumerState<CatchDetailEditor> {
                       ),
                   ],
                 ),
-                Text(l.fishingCatchTimeNotice),
-                OutlinedButton(
-                  onPressed: busy ? null : choosePhotos,
-                  child: Text('${l.fishingCatchPhotos}: ${photos.length}'),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 12,
+                  children: [
+                    Text(l.fishingCatchTimeNotice),
+                    OutlinedButton(
+                      onPressed: busy ? null : choosePhotos,
+                      child: Text('${l.fishingCatchPhotos}: ${photos.length}'),
+                    ),
+                    OutlinedButton(
+                      onPressed: busy ? null : chooseTackle,
+                      child: Text(l.fishingCatchTackle),
+                    ),
+                    for (final id in tackle)
+                      Text(
+                        equipment
+                                ?.where((item) => item.id == id)
+                                .firstOrNull
+                                ?.name ??
+                            l.noData,
+                      ),
+                    Text(
+                      l.fishingCatchAi,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    OutlinedButton(
+                      onPressed: busy ? null : chooseRecognition,
+                      child: Text(l.fishingCatchChooseAi),
+                    ),
+                    if (recognition?.snapshot ?? saved?.aiSnapshot
+                        case final CatchAiSnapshot snapshot)
+                      CatchAiEstimates(snapshot: snapshot),
+                    TextField(
+                      key: const ValueKey('catch-notes'),
+                      controller: notes,
+                      enabled: !busy,
+                      maxLength: 10000,
+                      maxLines: null,
+                      decoration: InputDecoration(
+                        labelText: l.fishingCatchNotes,
+                      ),
+                    ),
+                    FilledButton(
+                      key: const ValueKey('catch-save'),
+                      onPressed: busy ? null : save,
+                      child: Text(l.fishingCatchSave),
+                    ),
+                    if (widget.eventId != null)
+                      TextButton(
+                        key: const ValueKey('catch-delete'),
+                        onPressed: busy ? null : delete,
+                        child: Text(l.fishingCatchDelete),
+                      ),
+                  ],
                 ),
-                OutlinedButton(
-                  onPressed: busy ? null : chooseTackle,
-                  child: Text(l.fishingCatchTackle),
-                ),
-                for (final id in tackle)
-                  Text(
-                    equipment
-                            ?.where((item) => item.id == id)
-                            .firstOrNull
-                            ?.name ??
-                        l.noData,
-                  ),
-                Text(
-                  l.fishingCatchAi,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                OutlinedButton(
-                  onPressed: busy ? null : chooseRecognition,
-                  child: Text(l.fishingCatchChooseAi),
-                ),
-                if (recognition?.snapshot ?? saved?.aiSnapshot
-                    case final CatchAiSnapshot snapshot)
-                  CatchAiEstimates(snapshot: snapshot),
-                TextField(
-                  key: const ValueKey('catch-notes'),
-                  controller: notes,
-                  enabled: !busy,
-                  maxLength: 10000,
-                  maxLines: null,
-                  decoration: InputDecoration(labelText: l.fishingCatchNotes),
-                ),
-                const SizedBox(height: 16),
-                FilledButton(
-                  key: const ValueKey('catch-save'),
-                  onPressed: busy ? null : save,
-                  child: Text(l.fishingCatchSave),
-                ),
-                if (widget.eventId != null)
-                  TextButton(
-                    key: const ValueKey('catch-delete'),
-                    onPressed: busy ? null : delete,
-                    child: Text(l.fishingCatchDelete),
-                  ),
               ],
             ),
     );
