@@ -39,6 +39,9 @@ part 'app_database.g.dart';
     TackleCategoryCatalogs,
     FishingSessions,
     FishingEvents,
+    CatchDetails,
+    CatchPhotoLinks,
+    MediaDeletionGuards,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -53,7 +56,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 19;
+  int get schemaVersion => 20;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -71,6 +74,11 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
       from8To9: (m, schema) => m.createTable(schema.waterbodyFishSnapshots),
+      from19To20: (m, schema) async {
+        await m.createTable(schema.catchDetails);
+        await m.createTable(schema.catchPhotoLinks);
+        await m.createTable(schema.mediaDeletionGuards);
+      },
       from18To19: (m, schema) async {
         await m.createTable(schema.fishingEvents);
         await m.createIndex(schema.fishingEventsSessionOrdinal);
@@ -130,6 +138,9 @@ class AppDatabase extends _$AppDatabase {
         'tackle_category_catalogs',
         'fishing_sessions',
         'fishing_events',
+        'catch_details',
+        'catch_photo_links',
+        'media_deletion_guards',
       }.contains(table.actualTableName)) {
         continue;
       }

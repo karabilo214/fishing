@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fishtactix/features/catches/presentation/catch_detail_editor.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
@@ -63,6 +64,11 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
       repository = repo;
       final event = await switch (type) {
         FishingEventType.bite => repo.recordBite(owner, id, eventId: eventId),
+        FishingEventType.baitChange => repo.recordBaitChange(
+          owner,
+          id,
+          eventId: eventId,
+        ),
         FishingEventType.catchMark => repo.recordCatch(
           owner,
           id,
@@ -90,10 +96,59 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
         ),
       );
       if (type == FishingEventType.pointChange) unawaited(tryPointFix(event));
+      if (type == FishingEventType.catchMark) await offerPhoto(event.id);
     } on Object {
       notice(l.fishingSaveFailed);
     } finally {
       if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> editCatch({String? eventId, bool capture = false}) async {
+    if (!current) return;
+    await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CatchDetailEditor(
+          owner: widget.session.ownerId,
+          sessionId: widget.session.id,
+          eventId: eventId,
+          captureOnOpen: capture,
+        ),
+      ),
+    );
+  }
+
+  Future<void> offerPhoto(String eventId) async {
+    final l = AppLocalizations.of(context);
+    final camera = await showModalBottomSheet<bool>(
+      context: context,
+      useRootNavigator: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.fishingCatchPhotoOffer),
+              FilledButton(
+                key: const ValueKey('catch-offer-camera'),
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(l.fishingCatchCamera),
+              ),
+              TextButton(
+                key: const ValueKey('catch-offer-skip'),
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(l.fishingCatchSkipPhoto),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (current && camera == true) {
+      await editCatch(eventId: eventId, capture: true);
     }
   }
 
@@ -168,51 +223,54 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (canMark)
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              FilledButton(
-                key: const ValueKey('fishing-event-bite'),
-                onPressed: busy ? null : () => mark(FishingEventType.bite),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.touch_app_outlined),
-                    const SizedBox(width: 8),
-                    Flexible(child: Text(l.fishingEventBite)),
-                  ],
+        if (canMark) ...[
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: FilledButton(
+                    key: const ValueKey('fishing-event-bite'),
+                    onPressed: busy ? null : () => mark(FishingEventType.bite),
+                    child: Text(
+                      l.fishingEventBite,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 ),
-              ),
-              FilledButton(
-                key: const ValueKey('fishing-event-catch'),
-                onPressed: busy ? null : () => mark(FishingEventType.catchMark),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.phishing),
-                    const SizedBox(width: 8),
-                    Flexible(child: Text(l.fishingEventCatch)),
-                  ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton(
+                    key: const ValueKey('fishing-event-bait'),
+                    onPressed: busy
+                        ? null
+                        : () => mark(FishingEventType.baitChange),
+                    child: Text(
+                      l.fishingEventBait,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 ),
-              ),
-              OutlinedButton(
-                key: const ValueKey('fishing-event-move'),
-                onPressed: busy
-                    ? null
-                    : () => mark(FishingEventType.pointChange),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.place_outlined),
-                    const SizedBox(width: 8),
-                    Flexible(child: Text(l.fishingEventMove)),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
+          const SizedBox(height: 12),
+          FilledButton(
+            key: const ValueKey('fishing-event-catch'),
+            onPressed: busy ? null : () => mark(FishingEventType.catchMark),
+            child: Text(l.fishingEventCatch, textAlign: TextAlign.center),
+          ),
+          OutlinedButton(
+            key: const ValueKey('fishing-event-move'),
+            onPressed: busy ? null : () => mark(FishingEventType.pointChange),
+            child: Text(l.fishingEventMove, textAlign: TextAlign.center),
+          ),
+        ],
+        OutlinedButton(
+          key: const ValueKey('fishing-catch-add'),
+          onPressed: busy ? null : editCatch,
+          child: Text(l.fishingCatchAdd),
+        ),
         Text(
           l.fishingEventBiteMarks(
             activity == null ? l.noData : count.format(activity.biteMarks),
@@ -244,6 +302,12 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
             for (final event in events.take(visibleMarks))
               ListTile(
                 key: ValueKey('fishing-event-row-${event.id}'),
+                onTap:
+                    event.type == FishingEventType.catchMark &&
+                        !event.deleted &&
+                        !busy
+                    ? () => editCatch(eventId: event.id)
+                    : null,
                 title: Text(
                   eventLabel(event.type, l),
                   style: TextStyle(
@@ -260,6 +324,8 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
                     if (event.pointReceivedAt case final DateTime time)
                       Text(l.fishingEventPointReceived(eventDate(time, l))),
                     if (event.deleted) Text(l.fishingEventCancelled),
+                    if (event.type == FishingEventType.baitChange)
+                      Text(l.fishingEventBaitNotice),
                   ],
                 ),
                 trailing: canMark && !event.deleted
@@ -295,6 +361,7 @@ String pointLabel(FishingEventPlace place, AppLocalizations l) {
 
 String eventLabel(FishingEventType type, AppLocalizations l) => switch (type) {
   FishingEventType.bite => l.fishingEventBite,
+  FishingEventType.baitChange => l.fishingEventBait,
   FishingEventType.catchMark => l.fishingEventCatch,
   FishingEventType.pointChange => l.fishingEventMove,
 };

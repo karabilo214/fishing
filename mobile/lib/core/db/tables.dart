@@ -396,3 +396,51 @@ class FishingEvents extends Table {
     'FOREIGN KEY (owner_id, session_id) REFERENCES fishing_sessions (owner_id, id)',
   ];
 }
+
+/// Private catch details. The existing catch-mark UUID is the identity.
+@DataClassName('CatchDetailRow')
+class CatchDetails extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get eventId => text()();
+  TextColumn get sessionId => text()();
+  IntColumn get version => integer()();
+  BoolColumn get deleted => boolean()();
+  TextColumn get payload => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, eventId};
+  @override
+  List<String> get customConstraints => [
+    // Owner and event are one composite reference.
+    'FOREIGN KEY (owner_id, event_id) REFERENCES fishing_events (owner_id, id)',
+  ];
+}
+
+@DataClassName('CatchPhotoLinkRow')
+class CatchPhotoLinks extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get eventId => text()();
+  TextColumn get mediaId => text()();
+  TextColumn get scope => text()();
+  IntColumn get position => integer().nullable()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, eventId, mediaId};
+  @override
+  List<String> get customConstraints => [
+    // Owner and catch are one composite reference.
+    // ignore: lines_longer_than_80_chars
+    'FOREIGN KEY (owner_id, event_id) REFERENCES catch_details (owner_id, event_id)',
+  ];
+}
+
+@DataClassName('MediaDeletionGuardRow')
+class MediaDeletionGuards extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get mediaId => text()();
+  TextColumn get token => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  TextColumn get reason => text().nullable()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, mediaId};
+}

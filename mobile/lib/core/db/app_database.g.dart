@@ -10937,6 +10937,1259 @@ class FishingEventsCompanion extends UpdateCompanion<FishingEventRow> {
   }
 }
 
+class $CatchDetailsTable extends CatchDetails
+    with TableInfo<$CatchDetailsTable, CatchDetailRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CatchDetailsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _eventIdMeta = const VerificationMeta(
+    'eventId',
+  );
+  @override
+  late final GeneratedColumn<String> eventId = GeneratedColumn<String>(
+    'event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<String> sessionId = GeneratedColumn<String>(
+    'session_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    eventId,
+    sessionId,
+    version,
+    deleted,
+    payload,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'catch_details';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CatchDetailRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('event_id')) {
+      context.handle(
+        _eventIdMeta,
+        eventId.isAcceptableOrUnknown(data['event_id']!, _eventIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_eventIdMeta);
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sessionIdMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deletedMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, eventId};
+  @override
+  CatchDetailRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CatchDetailRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      eventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}event_id'],
+      )!,
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_id'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CatchDetailsTable createAlias(String alias) {
+    return $CatchDetailsTable(attachedDatabase, alias);
+  }
+}
+
+class CatchDetailRow extends DataClass implements Insertable<CatchDetailRow> {
+  final String ownerId;
+  final String eventId;
+  final String sessionId;
+  final int version;
+  final bool deleted;
+  final String payload;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const CatchDetailRow({
+    required this.ownerId,
+    required this.eventId,
+    required this.sessionId,
+    required this.version,
+    required this.deleted,
+    required this.payload,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['event_id'] = Variable<String>(eventId);
+    map['session_id'] = Variable<String>(sessionId);
+    map['version'] = Variable<int>(version);
+    map['deleted'] = Variable<bool>(deleted);
+    map['payload'] = Variable<String>(payload);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  CatchDetailsCompanion toCompanion(bool nullToAbsent) {
+    return CatchDetailsCompanion(
+      ownerId: Value(ownerId),
+      eventId: Value(eventId),
+      sessionId: Value(sessionId),
+      version: Value(version),
+      deleted: Value(deleted),
+      payload: Value(payload),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory CatchDetailRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CatchDetailRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      eventId: serializer.fromJson<String>(json['eventId']),
+      sessionId: serializer.fromJson<String>(json['sessionId']),
+      version: serializer.fromJson<int>(json['version']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      payload: serializer.fromJson<String>(json['payload']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'eventId': serializer.toJson<String>(eventId),
+      'sessionId': serializer.toJson<String>(sessionId),
+      'version': serializer.toJson<int>(version),
+      'deleted': serializer.toJson<bool>(deleted),
+      'payload': serializer.toJson<String>(payload),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  CatchDetailRow copyWith({
+    String? ownerId,
+    String? eventId,
+    String? sessionId,
+    int? version,
+    bool? deleted,
+    String? payload,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => CatchDetailRow(
+    ownerId: ownerId ?? this.ownerId,
+    eventId: eventId ?? this.eventId,
+    sessionId: sessionId ?? this.sessionId,
+    version: version ?? this.version,
+    deleted: deleted ?? this.deleted,
+    payload: payload ?? this.payload,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  CatchDetailRow copyWithCompanion(CatchDetailsCompanion data) {
+    return CatchDetailRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      eventId: data.eventId.present ? data.eventId.value : this.eventId,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      version: data.version.present ? data.version.value : this.version,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CatchDetailRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('eventId: $eventId, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('version: $version, ')
+          ..write('deleted: $deleted, ')
+          ..write('payload: $payload, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    ownerId,
+    eventId,
+    sessionId,
+    version,
+    deleted,
+    payload,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CatchDetailRow &&
+          other.ownerId == this.ownerId &&
+          other.eventId == this.eventId &&
+          other.sessionId == this.sessionId &&
+          other.version == this.version &&
+          other.deleted == this.deleted &&
+          other.payload == this.payload &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class CatchDetailsCompanion extends UpdateCompanion<CatchDetailRow> {
+  final Value<String> ownerId;
+  final Value<String> eventId;
+  final Value<String> sessionId;
+  final Value<int> version;
+  final Value<bool> deleted;
+  final Value<String> payload;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const CatchDetailsCompanion({
+    this.ownerId = const Value.absent(),
+    this.eventId = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.version = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CatchDetailsCompanion.insert({
+    required String ownerId,
+    required String eventId,
+    required String sessionId,
+    required int version,
+    required bool deleted,
+    required String payload,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       eventId = Value(eventId),
+       sessionId = Value(sessionId),
+       version = Value(version),
+       deleted = Value(deleted),
+       payload = Value(payload),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<CatchDetailRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? eventId,
+    Expression<String>? sessionId,
+    Expression<int>? version,
+    Expression<bool>? deleted,
+    Expression<String>? payload,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (eventId != null) 'event_id': eventId,
+      if (sessionId != null) 'session_id': sessionId,
+      if (version != null) 'version': version,
+      if (deleted != null) 'deleted': deleted,
+      if (payload != null) 'payload': payload,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CatchDetailsCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? eventId,
+    Value<String>? sessionId,
+    Value<int>? version,
+    Value<bool>? deleted,
+    Value<String>? payload,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return CatchDetailsCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      eventId: eventId ?? this.eventId,
+      sessionId: sessionId ?? this.sessionId,
+      version: version ?? this.version,
+      deleted: deleted ?? this.deleted,
+      payload: payload ?? this.payload,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (eventId.present) {
+      map['event_id'] = Variable<String>(eventId.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<String>(sessionId.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CatchDetailsCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('eventId: $eventId, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('version: $version, ')
+          ..write('deleted: $deleted, ')
+          ..write('payload: $payload, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CatchPhotoLinksTable extends CatchPhotoLinks
+    with TableInfo<$CatchPhotoLinksTable, CatchPhotoLinkRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CatchPhotoLinksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _eventIdMeta = const VerificationMeta(
+    'eventId',
+  );
+  @override
+  late final GeneratedColumn<String> eventId = GeneratedColumn<String>(
+    'event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mediaIdMeta = const VerificationMeta(
+    'mediaId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaId = GeneratedColumn<String>(
+    'media_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scopeMeta = const VerificationMeta('scope');
+  @override
+  late final GeneratedColumn<String> scope = GeneratedColumn<String>(
+    'scope',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    eventId,
+    mediaId,
+    scope,
+    position,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'catch_photo_links';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CatchPhotoLinkRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('event_id')) {
+      context.handle(
+        _eventIdMeta,
+        eventId.isAcceptableOrUnknown(data['event_id']!, _eventIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_eventIdMeta);
+    }
+    if (data.containsKey('media_id')) {
+      context.handle(
+        _mediaIdMeta,
+        mediaId.isAcceptableOrUnknown(data['media_id']!, _mediaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaIdMeta);
+    }
+    if (data.containsKey('scope')) {
+      context.handle(
+        _scopeMeta,
+        scope.isAcceptableOrUnknown(data['scope']!, _scopeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_scopeMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, eventId, mediaId};
+  @override
+  CatchPhotoLinkRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CatchPhotoLinkRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      eventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}event_id'],
+      )!,
+      mediaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_id'],
+      )!,
+      scope: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scope'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      ),
+    );
+  }
+
+  @override
+  $CatchPhotoLinksTable createAlias(String alias) {
+    return $CatchPhotoLinksTable(attachedDatabase, alias);
+  }
+}
+
+class CatchPhotoLinkRow extends DataClass
+    implements Insertable<CatchPhotoLinkRow> {
+  final String ownerId;
+  final String eventId;
+  final String mediaId;
+  final String scope;
+  final int? position;
+  const CatchPhotoLinkRow({
+    required this.ownerId,
+    required this.eventId,
+    required this.mediaId,
+    required this.scope,
+    this.position,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['event_id'] = Variable<String>(eventId);
+    map['media_id'] = Variable<String>(mediaId);
+    map['scope'] = Variable<String>(scope);
+    if (!nullToAbsent || position != null) {
+      map['position'] = Variable<int>(position);
+    }
+    return map;
+  }
+
+  CatchPhotoLinksCompanion toCompanion(bool nullToAbsent) {
+    return CatchPhotoLinksCompanion(
+      ownerId: Value(ownerId),
+      eventId: Value(eventId),
+      mediaId: Value(mediaId),
+      scope: Value(scope),
+      position: position == null && nullToAbsent
+          ? const Value.absent()
+          : Value(position),
+    );
+  }
+
+  factory CatchPhotoLinkRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CatchPhotoLinkRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      eventId: serializer.fromJson<String>(json['eventId']),
+      mediaId: serializer.fromJson<String>(json['mediaId']),
+      scope: serializer.fromJson<String>(json['scope']),
+      position: serializer.fromJson<int?>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'eventId': serializer.toJson<String>(eventId),
+      'mediaId': serializer.toJson<String>(mediaId),
+      'scope': serializer.toJson<String>(scope),
+      'position': serializer.toJson<int?>(position),
+    };
+  }
+
+  CatchPhotoLinkRow copyWith({
+    String? ownerId,
+    String? eventId,
+    String? mediaId,
+    String? scope,
+    Value<int?> position = const Value.absent(),
+  }) => CatchPhotoLinkRow(
+    ownerId: ownerId ?? this.ownerId,
+    eventId: eventId ?? this.eventId,
+    mediaId: mediaId ?? this.mediaId,
+    scope: scope ?? this.scope,
+    position: position.present ? position.value : this.position,
+  );
+  CatchPhotoLinkRow copyWithCompanion(CatchPhotoLinksCompanion data) {
+    return CatchPhotoLinkRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      eventId: data.eventId.present ? data.eventId.value : this.eventId,
+      mediaId: data.mediaId.present ? data.mediaId.value : this.mediaId,
+      scope: data.scope.present ? data.scope.value : this.scope,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CatchPhotoLinkRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('eventId: $eventId, ')
+          ..write('mediaId: $mediaId, ')
+          ..write('scope: $scope, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, eventId, mediaId, scope, position);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CatchPhotoLinkRow &&
+          other.ownerId == this.ownerId &&
+          other.eventId == this.eventId &&
+          other.mediaId == this.mediaId &&
+          other.scope == this.scope &&
+          other.position == this.position);
+}
+
+class CatchPhotoLinksCompanion extends UpdateCompanion<CatchPhotoLinkRow> {
+  final Value<String> ownerId;
+  final Value<String> eventId;
+  final Value<String> mediaId;
+  final Value<String> scope;
+  final Value<int?> position;
+  final Value<int> rowid;
+  const CatchPhotoLinksCompanion({
+    this.ownerId = const Value.absent(),
+    this.eventId = const Value.absent(),
+    this.mediaId = const Value.absent(),
+    this.scope = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CatchPhotoLinksCompanion.insert({
+    required String ownerId,
+    required String eventId,
+    required String mediaId,
+    required String scope,
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       eventId = Value(eventId),
+       mediaId = Value(mediaId),
+       scope = Value(scope);
+  static Insertable<CatchPhotoLinkRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? eventId,
+    Expression<String>? mediaId,
+    Expression<String>? scope,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (eventId != null) 'event_id': eventId,
+      if (mediaId != null) 'media_id': mediaId,
+      if (scope != null) 'scope': scope,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CatchPhotoLinksCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? eventId,
+    Value<String>? mediaId,
+    Value<String>? scope,
+    Value<int?>? position,
+    Value<int>? rowid,
+  }) {
+    return CatchPhotoLinksCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      eventId: eventId ?? this.eventId,
+      mediaId: mediaId ?? this.mediaId,
+      scope: scope ?? this.scope,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (eventId.present) {
+      map['event_id'] = Variable<String>(eventId.value);
+    }
+    if (mediaId.present) {
+      map['media_id'] = Variable<String>(mediaId.value);
+    }
+    if (scope.present) {
+      map['scope'] = Variable<String>(scope.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CatchPhotoLinksCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('eventId: $eventId, ')
+          ..write('mediaId: $mediaId, ')
+          ..write('scope: $scope, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MediaDeletionGuardsTable extends MediaDeletionGuards
+    with TableInfo<$MediaDeletionGuardsTable, MediaDeletionGuardRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MediaDeletionGuardsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mediaIdMeta = const VerificationMeta(
+    'mediaId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaId = GeneratedColumn<String>(
+    'media_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tokenMeta = const VerificationMeta('token');
+  @override
+  late final GeneratedColumn<String> token = GeneratedColumn<String>(
+    'token',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    mediaId,
+    token,
+    createdAt,
+    reason,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'media_deletion_guards';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MediaDeletionGuardRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('media_id')) {
+      context.handle(
+        _mediaIdMeta,
+        mediaId.isAcceptableOrUnknown(data['media_id']!, _mediaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaIdMeta);
+    }
+    if (data.containsKey('token')) {
+      context.handle(
+        _tokenMeta,
+        token.isAcceptableOrUnknown(data['token']!, _tokenMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_tokenMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, mediaId};
+  @override
+  MediaDeletionGuardRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MediaDeletionGuardRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      mediaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_id'],
+      )!,
+      token: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}token'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      ),
+    );
+  }
+
+  @override
+  $MediaDeletionGuardsTable createAlias(String alias) {
+    return $MediaDeletionGuardsTable(attachedDatabase, alias);
+  }
+}
+
+class MediaDeletionGuardRow extends DataClass
+    implements Insertable<MediaDeletionGuardRow> {
+  final String ownerId;
+  final String mediaId;
+  final String token;
+  final DateTime createdAt;
+  final String? reason;
+  const MediaDeletionGuardRow({
+    required this.ownerId,
+    required this.mediaId,
+    required this.token,
+    required this.createdAt,
+    this.reason,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['media_id'] = Variable<String>(mediaId);
+    map['token'] = Variable<String>(token);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || reason != null) {
+      map['reason'] = Variable<String>(reason);
+    }
+    return map;
+  }
+
+  MediaDeletionGuardsCompanion toCompanion(bool nullToAbsent) {
+    return MediaDeletionGuardsCompanion(
+      ownerId: Value(ownerId),
+      mediaId: Value(mediaId),
+      token: Value(token),
+      createdAt: Value(createdAt),
+      reason: reason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reason),
+    );
+  }
+
+  factory MediaDeletionGuardRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MediaDeletionGuardRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      mediaId: serializer.fromJson<String>(json['mediaId']),
+      token: serializer.fromJson<String>(json['token']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      reason: serializer.fromJson<String?>(json['reason']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'mediaId': serializer.toJson<String>(mediaId),
+      'token': serializer.toJson<String>(token),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'reason': serializer.toJson<String?>(reason),
+    };
+  }
+
+  MediaDeletionGuardRow copyWith({
+    String? ownerId,
+    String? mediaId,
+    String? token,
+    DateTime? createdAt,
+    Value<String?> reason = const Value.absent(),
+  }) => MediaDeletionGuardRow(
+    ownerId: ownerId ?? this.ownerId,
+    mediaId: mediaId ?? this.mediaId,
+    token: token ?? this.token,
+    createdAt: createdAt ?? this.createdAt,
+    reason: reason.present ? reason.value : this.reason,
+  );
+  MediaDeletionGuardRow copyWithCompanion(MediaDeletionGuardsCompanion data) {
+    return MediaDeletionGuardRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      mediaId: data.mediaId.present ? data.mediaId.value : this.mediaId,
+      token: data.token.present ? data.token.value : this.token,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      reason: data.reason.present ? data.reason.value : this.reason,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaDeletionGuardRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('mediaId: $mediaId, ')
+          ..write('token: $token, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('reason: $reason')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, mediaId, token, createdAt, reason);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MediaDeletionGuardRow &&
+          other.ownerId == this.ownerId &&
+          other.mediaId == this.mediaId &&
+          other.token == this.token &&
+          other.createdAt == this.createdAt &&
+          other.reason == this.reason);
+}
+
+class MediaDeletionGuardsCompanion
+    extends UpdateCompanion<MediaDeletionGuardRow> {
+  final Value<String> ownerId;
+  final Value<String> mediaId;
+  final Value<String> token;
+  final Value<DateTime> createdAt;
+  final Value<String?> reason;
+  final Value<int> rowid;
+  const MediaDeletionGuardsCompanion({
+    this.ownerId = const Value.absent(),
+    this.mediaId = const Value.absent(),
+    this.token = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MediaDeletionGuardsCompanion.insert({
+    required String ownerId,
+    required String mediaId,
+    required String token,
+    required DateTime createdAt,
+    this.reason = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       mediaId = Value(mediaId),
+       token = Value(token),
+       createdAt = Value(createdAt);
+  static Insertable<MediaDeletionGuardRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? mediaId,
+    Expression<String>? token,
+    Expression<DateTime>? createdAt,
+    Expression<String>? reason,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (mediaId != null) 'media_id': mediaId,
+      if (token != null) 'token': token,
+      if (createdAt != null) 'created_at': createdAt,
+      if (reason != null) 'reason': reason,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MediaDeletionGuardsCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? mediaId,
+    Value<String>? token,
+    Value<DateTime>? createdAt,
+    Value<String?>? reason,
+    Value<int>? rowid,
+  }) {
+    return MediaDeletionGuardsCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      mediaId: mediaId ?? this.mediaId,
+      token: token ?? this.token,
+      createdAt: createdAt ?? this.createdAt,
+      reason: reason ?? this.reason,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (mediaId.present) {
+      map['media_id'] = Variable<String>(mediaId.value);
+    }
+    if (token.present) {
+      map['token'] = Variable<String>(token.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MediaDeletionGuardsCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('mediaId: $mediaId, ')
+          ..write('token: $token, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('reason: $reason, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -10984,6 +12237,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $FishingEventsTable fishingEvents = $FishingEventsTable(this);
+  late final $CatchDetailsTable catchDetails = $CatchDetailsTable(this);
+  late final $CatchPhotoLinksTable catchPhotoLinks = $CatchPhotoLinksTable(
+    this,
+  );
+  late final $MediaDeletionGuardsTable mediaDeletionGuards =
+      $MediaDeletionGuardsTable(this);
   late final Index speciesTaxaSearchOrder = Index(
     'species_taxa_search_order',
     'CREATE INDEX species_taxa_search_order ON species_taxa (snapshot_id, search_text, id)',
@@ -11027,6 +12286,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     tackleCategoryCatalogs,
     fishingSessions,
     fishingEvents,
+    catchDetails,
+    catchPhotoLinks,
+    mediaDeletionGuards,
     speciesTaxaSearchOrder,
     fishingSessionsOneActiveOwner,
     fishingEventsSessionOrdinal,
@@ -17271,6 +18533,714 @@ typedef $$FishingEventsTableProcessedTableManager =
       FishingEventRow,
       PrefetchHooks Function()
     >;
+typedef $$CatchDetailsTableCreateCompanionBuilder =
+    CatchDetailsCompanion Function({
+      required String ownerId,
+      required String eventId,
+      required String sessionId,
+      required int version,
+      required bool deleted,
+      required String payload,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$CatchDetailsTableUpdateCompanionBuilder =
+    CatchDetailsCompanion Function({
+      Value<String> ownerId,
+      Value<String> eventId,
+      Value<String> sessionId,
+      Value<int> version,
+      Value<bool> deleted,
+      Value<String> payload,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$CatchDetailsTableFilterComposer
+    extends Composer<_$AppDatabase, $CatchDetailsTable> {
+  $$CatchDetailsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get eventId => $composableBuilder(
+    column: $table.eventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CatchDetailsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CatchDetailsTable> {
+  $$CatchDetailsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get eventId => $composableBuilder(
+    column: $table.eventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CatchDetailsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CatchDetailsTable> {
+  $$CatchDetailsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get eventId =>
+      $composableBuilder(column: $table.eventId, builder: (column) => column);
+
+  GeneratedColumn<String> get sessionId =>
+      $composableBuilder(column: $table.sessionId, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$CatchDetailsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CatchDetailsTable,
+          CatchDetailRow,
+          $$CatchDetailsTableFilterComposer,
+          $$CatchDetailsTableOrderingComposer,
+          $$CatchDetailsTableAnnotationComposer,
+          $$CatchDetailsTableCreateCompanionBuilder,
+          $$CatchDetailsTableUpdateCompanionBuilder,
+          (
+            CatchDetailRow,
+            BaseReferences<_$AppDatabase, $CatchDetailsTable, CatchDetailRow>,
+          ),
+          CatchDetailRow,
+          PrefetchHooks Function()
+        > {
+  $$CatchDetailsTableTableManager(_$AppDatabase db, $CatchDetailsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CatchDetailsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CatchDetailsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CatchDetailsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> eventId = const Value.absent(),
+                Value<String> sessionId = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CatchDetailsCompanion(
+                ownerId: ownerId,
+                eventId: eventId,
+                sessionId: sessionId,
+                version: version,
+                deleted: deleted,
+                payload: payload,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String eventId,
+                required String sessionId,
+                required int version,
+                required bool deleted,
+                required String payload,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CatchDetailsCompanion.insert(
+                ownerId: ownerId,
+                eventId: eventId,
+                sessionId: sessionId,
+                version: version,
+                deleted: deleted,
+                payload: payload,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CatchDetailsTable, CatchDetailRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CatchDetailsTable,
+                    CatchDetailRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CatchDetailsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CatchDetailsTable,
+      CatchDetailRow,
+      $$CatchDetailsTableFilterComposer,
+      $$CatchDetailsTableOrderingComposer,
+      $$CatchDetailsTableAnnotationComposer,
+      $$CatchDetailsTableCreateCompanionBuilder,
+      $$CatchDetailsTableUpdateCompanionBuilder,
+      (
+        CatchDetailRow,
+        BaseReferences<_$AppDatabase, $CatchDetailsTable, CatchDetailRow>,
+      ),
+      CatchDetailRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CatchPhotoLinksTableCreateCompanionBuilder =
+    CatchPhotoLinksCompanion Function({
+      required String ownerId,
+      required String eventId,
+      required String mediaId,
+      required String scope,
+      Value<int?> position,
+      Value<int> rowid,
+    });
+typedef $$CatchPhotoLinksTableUpdateCompanionBuilder =
+    CatchPhotoLinksCompanion Function({
+      Value<String> ownerId,
+      Value<String> eventId,
+      Value<String> mediaId,
+      Value<String> scope,
+      Value<int?> position,
+      Value<int> rowid,
+    });
+
+class $$CatchPhotoLinksTableFilterComposer
+    extends Composer<_$AppDatabase, $CatchPhotoLinksTable> {
+  $$CatchPhotoLinksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get eventId => $composableBuilder(
+    column: $table.eventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mediaId => $composableBuilder(
+    column: $table.mediaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scope => $composableBuilder(
+    column: $table.scope,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CatchPhotoLinksTableOrderingComposer
+    extends Composer<_$AppDatabase, $CatchPhotoLinksTable> {
+  $$CatchPhotoLinksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get eventId => $composableBuilder(
+    column: $table.eventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mediaId => $composableBuilder(
+    column: $table.mediaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scope => $composableBuilder(
+    column: $table.scope,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CatchPhotoLinksTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CatchPhotoLinksTable> {
+  $$CatchPhotoLinksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get eventId =>
+      $composableBuilder(column: $table.eventId, builder: (column) => column);
+
+  GeneratedColumn<String> get mediaId =>
+      $composableBuilder(column: $table.mediaId, builder: (column) => column);
+
+  GeneratedColumn<String> get scope =>
+      $composableBuilder(column: $table.scope, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+}
+
+class $$CatchPhotoLinksTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CatchPhotoLinksTable,
+          CatchPhotoLinkRow,
+          $$CatchPhotoLinksTableFilterComposer,
+          $$CatchPhotoLinksTableOrderingComposer,
+          $$CatchPhotoLinksTableAnnotationComposer,
+          $$CatchPhotoLinksTableCreateCompanionBuilder,
+          $$CatchPhotoLinksTableUpdateCompanionBuilder,
+          (
+            CatchPhotoLinkRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CatchPhotoLinksTable,
+              CatchPhotoLinkRow
+            >,
+          ),
+          CatchPhotoLinkRow,
+          PrefetchHooks Function()
+        > {
+  $$CatchPhotoLinksTableTableManager(
+    _$AppDatabase db,
+    $CatchPhotoLinksTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CatchPhotoLinksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CatchPhotoLinksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CatchPhotoLinksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> eventId = const Value.absent(),
+                Value<String> mediaId = const Value.absent(),
+                Value<String> scope = const Value.absent(),
+                Value<int?> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CatchPhotoLinksCompanion(
+                ownerId: ownerId,
+                eventId: eventId,
+                mediaId: mediaId,
+                scope: scope,
+                position: position,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String eventId,
+                required String mediaId,
+                required String scope,
+                Value<int?> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CatchPhotoLinksCompanion.insert(
+                ownerId: ownerId,
+                eventId: eventId,
+                mediaId: mediaId,
+                scope: scope,
+                position: position,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CatchPhotoLinksTable, CatchPhotoLinkRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CatchPhotoLinksTable,
+                    CatchPhotoLinkRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CatchPhotoLinksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CatchPhotoLinksTable,
+      CatchPhotoLinkRow,
+      $$CatchPhotoLinksTableFilterComposer,
+      $$CatchPhotoLinksTableOrderingComposer,
+      $$CatchPhotoLinksTableAnnotationComposer,
+      $$CatchPhotoLinksTableCreateCompanionBuilder,
+      $$CatchPhotoLinksTableUpdateCompanionBuilder,
+      (
+        CatchPhotoLinkRow,
+        BaseReferences<_$AppDatabase, $CatchPhotoLinksTable, CatchPhotoLinkRow>,
+      ),
+      CatchPhotoLinkRow,
+      PrefetchHooks Function()
+    >;
+typedef $$MediaDeletionGuardsTableCreateCompanionBuilder =
+    MediaDeletionGuardsCompanion Function({
+      required String ownerId,
+      required String mediaId,
+      required String token,
+      required DateTime createdAt,
+      Value<String?> reason,
+      Value<int> rowid,
+    });
+typedef $$MediaDeletionGuardsTableUpdateCompanionBuilder =
+    MediaDeletionGuardsCompanion Function({
+      Value<String> ownerId,
+      Value<String> mediaId,
+      Value<String> token,
+      Value<DateTime> createdAt,
+      Value<String?> reason,
+      Value<int> rowid,
+    });
+
+class $$MediaDeletionGuardsTableFilterComposer
+    extends Composer<_$AppDatabase, $MediaDeletionGuardsTable> {
+  $$MediaDeletionGuardsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mediaId => $composableBuilder(
+    column: $table.mediaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get token => $composableBuilder(
+    column: $table.token,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$MediaDeletionGuardsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MediaDeletionGuardsTable> {
+  $$MediaDeletionGuardsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mediaId => $composableBuilder(
+    column: $table.mediaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get token => $composableBuilder(
+    column: $table.token,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MediaDeletionGuardsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MediaDeletionGuardsTable> {
+  $$MediaDeletionGuardsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get mediaId =>
+      $composableBuilder(column: $table.mediaId, builder: (column) => column);
+
+  GeneratedColumn<String> get token =>
+      $composableBuilder(column: $table.token, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+}
+
+class $$MediaDeletionGuardsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MediaDeletionGuardsTable,
+          MediaDeletionGuardRow,
+          $$MediaDeletionGuardsTableFilterComposer,
+          $$MediaDeletionGuardsTableOrderingComposer,
+          $$MediaDeletionGuardsTableAnnotationComposer,
+          $$MediaDeletionGuardsTableCreateCompanionBuilder,
+          $$MediaDeletionGuardsTableUpdateCompanionBuilder,
+          (
+            MediaDeletionGuardRow,
+            BaseReferences<
+              _$AppDatabase,
+              $MediaDeletionGuardsTable,
+              MediaDeletionGuardRow
+            >,
+          ),
+          MediaDeletionGuardRow,
+          PrefetchHooks Function()
+        > {
+  $$MediaDeletionGuardsTableTableManager(
+    _$AppDatabase db,
+    $MediaDeletionGuardsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MediaDeletionGuardsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MediaDeletionGuardsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$MediaDeletionGuardsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> mediaId = const Value.absent(),
+                Value<String> token = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<String?> reason = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaDeletionGuardsCompanion(
+                ownerId: ownerId,
+                mediaId: mediaId,
+                token: token,
+                createdAt: createdAt,
+                reason: reason,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String mediaId,
+                required String token,
+                required DateTime createdAt,
+                Value<String?> reason = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MediaDeletionGuardsCompanion.insert(
+                ownerId: ownerId,
+                mediaId: mediaId,
+                token: token,
+                createdAt: createdAt,
+                reason: reason,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MediaDeletionGuardsTable, MediaDeletionGuardRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $MediaDeletionGuardsTable,
+                    MediaDeletionGuardRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$MediaDeletionGuardsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MediaDeletionGuardsTable,
+      MediaDeletionGuardRow,
+      $$MediaDeletionGuardsTableFilterComposer,
+      $$MediaDeletionGuardsTableOrderingComposer,
+      $$MediaDeletionGuardsTableAnnotationComposer,
+      $$MediaDeletionGuardsTableCreateCompanionBuilder,
+      $$MediaDeletionGuardsTableUpdateCompanionBuilder,
+      (
+        MediaDeletionGuardRow,
+        BaseReferences<
+          _$AppDatabase,
+          $MediaDeletionGuardsTable,
+          MediaDeletionGuardRow
+        >,
+      ),
+      MediaDeletionGuardRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -17348,4 +19318,10 @@ class $AppDatabaseManager {
       $$FishingSessionsTableTableManager(_db, _db.fishingSessions);
   $$FishingEventsTableTableManager get fishingEvents =>
       $$FishingEventsTableTableManager(_db, _db.fishingEvents);
+  $$CatchDetailsTableTableManager get catchDetails =>
+      $$CatchDetailsTableTableManager(_db, _db.catchDetails);
+  $$CatchPhotoLinksTableTableManager get catchPhotoLinks =>
+      $$CatchPhotoLinksTableTableManager(_db, _db.catchPhotoLinks);
+  $$MediaDeletionGuardsTableTableManager get mediaDeletionGuards =>
+      $$MediaDeletionGuardsTableTableManager(_db, _db.mediaDeletionGuards);
 }

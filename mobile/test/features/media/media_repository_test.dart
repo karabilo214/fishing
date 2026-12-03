@@ -7,7 +7,9 @@ import 'package:dio/dio.dart';
 import 'package:drift/drift.dart'
     show ApplyInterceptor, QueryExecutor, QueryInterceptor;
 import 'package:drift/native.dart';
+import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/features/media/data/local_media_references.dart';
 import 'package:fishtactix/features/media/data/media_files.dart';
 import 'package:fishtactix/features/media/data/media_processor.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
@@ -17,6 +19,65 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'media_fixture.dart';
+
+class PausedDeletionReferences extends LocalMediaReferences {
+  new(super.db, super.vault);
+  final reserved = Completer<void>();
+  final resume = Completer<void>();
+  bool first = true;
+  @override
+  Future<void> reserveDeletion(String owner, String id) async {
+    await super.reserveDeletion(owner, id);
+    if (first) {
+      first = false;
+      reserved.complete();
+      await resume.future;
+    }
+  }
+}
+
+class PausedLocalDeletionReferences extends LocalMediaReferences {
+  new(super.db, super.vault);
+  final entered = Completer<void>();
+  final resume = Completer<void>();
+  @override
+  Future<bool> deleteLocal(
+    String owner,
+    String id,
+    Future<void> Function() action, {
+    bool preserveReferences = false,
+  }) => super.deleteLocal(owner, id, () async {
+    entered.complete();
+    await resume.future;
+    await action();
+  }, preserveReferences: preserveReferences);
+}
+
+class PausedStatusMediaRepository extends MediaRepository {
+  new(MediaRepository original, MediaOwnerContext Function() access)
+    : super(
+        vault: original.vault,
+        api: original.api,
+        context: access,
+        files: original.files,
+        processor: original.processor,
+        picker: original.picker,
+        deletionGuard: original.deletionGuard,
+      );
+  final entered = Completer<void>();
+  final resume = Completer<void>();
+  bool first = true;
+  @override
+  Future<Map<String, Object?>?> uploadStatus(String owner, String id) async {
+    final result = await super.uploadStatus(owner, id);
+    if (first) {
+      first = false;
+      entered.complete();
+      await resume.future;
+    }
+    return result;
+  }
+}
 
 class UploadWriteInterceptor extends QueryInterceptor {
   void Function()? onProcessing;
@@ -64,6 +125,7 @@ class WaitingPicker extends ImagePicker {
 class FaultyMediaFiles extends MediaFiles {
   new(Future<Directory> Function() root) : super(root: root);
   bool failDelete = false;
+  void Function()? afterDelete;
   Completer<void>? copyWait;
   bool copyEntered = false;
   @override
@@ -80,6 +142,7 @@ class FaultyMediaFiles extends MediaFiles {
   Future<void> deleteAsset(String id) async {
     if (failDelete) throw const FileSystemException('Synthetic unlink failure');
     await super.deleteAsset(id);
+    afterDelete?.call();
   }
 }
 
@@ -122,6 +185,8 @@ class FakeProcessor implements MediaProcessor {
 void main() {
   late Directory root;
   late MediaVault vault;
+  late AppDatabase mainDb;
+  late LocalMediaReferences references;
   late MediaRepository repository;
   late FakeProcessor processor;
   late Dio dio;
@@ -162,6 +227,8 @@ void main() {
     root = await Directory.systemTemp.createTemp('media-vault-test-');
     writes = UploadWriteInterceptor();
     vault = MediaVault(NativeDatabase.memory().interceptWith(writes));
+    mainDb = AppDatabase(NativeDatabase.memory());
+    references = LocalMediaReferences(mainDb, vault);
     processor = FakeProcessor();
     access = const MediaOwnerContext(
       ownerId: 'guest',
@@ -213,12 +280,14 @@ void main() {
       processor: processor,
       picker: ImagePicker(),
       canUpload: () async => wireAllowed,
+      deletionGuard: references,
     );
   });
   tearDown(() async {
     repository.dispose();
     dio.close(force: true);
     await vault.close();
+    await mainDb.close();
     await root.delete(recursive: true);
   });
   Future<String> add() async {
@@ -736,6 +805,246 @@ void main() {
     await until(() => deleted);
     await Future<void>.delayed(const Duration(milliseconds: 50));
     expect(await repository.read(owner, id), isNull);
+    expect(File('${root.path}/gallery-source.jpg').existsSync(), isTrue);
+  });
+
+  test(
+    'cloud cleanup preserves intent if session changes during local unlink',
+    () async {
+      const owner = '00000000-0000-4000-8000-000000000001';
+      access = const MediaOwnerContext(
+        ownerId: owner,
+        cloudAllowed: true,
+        sessionEpoch: 1,
+      );
+      final id = await add();
+      await repository.enqueueUpload(owner, id);
+      for (
+        var i = 0;
+        i < 100 &&
+            (await repository.uploadStatus(owner, id))?['state'] != 'synced';
+        i++
+      ) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      final record = (await repository.read(owner, id))!.remote!;
+      var unlinked = false;
+      (repository.files as FaultyMediaFiles).afterDelete = () {
+        unlinked = true;
+        access = const MediaOwnerContext(
+          ownerId: owner,
+          cloudAllowed: true,
+          sessionEpoch: 2,
+        );
+        repository.invalidateSession();
+      };
+      dio.interceptors.clear();
+      dio.interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (request, handler) {
+            handler.resolve(
+              Response<Map<String, Object?>>(
+                requestOptions: request,
+                statusCode: request.method == 'GET' ? 200 : 204,
+                data: request.method == 'GET' ? {'data': record} : null,
+              ),
+            );
+          },
+        ),
+      );
+      await repository.deleteCloudPhoto(owner, id);
+      await until(() => unlinked);
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+      expect(
+        (await repository.uploadStatus(owner, id))?['delete_requested'],
+        isTrue,
+      );
+      expect(
+        await mainDb.select(mainDb.mediaDeletionGuards).get(),
+        hasLength(1),
+      );
+    },
+  );
+
+  test(
+    'local-only cloud deletion stops after owner changes during status read',
+    () async {
+      const owner = '00000000-0000-4000-8000-000000000001';
+      access = const MediaOwnerContext(
+        ownerId: owner,
+        cloudAllowed: true,
+        sessionEpoch: 1,
+      );
+      final id = await add();
+      final waiting = PausedStatusMediaRepository(repository, () => access);
+      repository.dispose();
+      repository = waiting;
+      final deletion = waiting.deleteCloudPhoto(owner, id);
+      await waiting.entered.future;
+      access = const MediaOwnerContext(
+        ownerId: '00000000-0000-4000-8000-000000000002',
+        cloudAllowed: true,
+        sessionEpoch: 2,
+      );
+      waiting.resume.complete();
+      await deletion;
+      expect(await vault.select(vault.vaultAssets).get(), hasLength(1));
+      expect((await root.list().toList()).whereType<Directory>(), isNotEmpty);
+    },
+  );
+
+  test(
+    'local deletion waiting for writer lock stops after same-account reentry',
+    () async {
+      final id = await add();
+      final guard = PausedLocalDeletionReferences(mainDb, vault);
+      final original = repository;
+      repository = MediaRepository(
+        vault: vault,
+        api: original.api,
+        context: () => access,
+        files: original.files,
+        processor: processor,
+        picker: ImagePicker(),
+        deletionGuard: guard,
+      );
+      original.dispose();
+      final deletion = repository.deleteLocalPhoto('guest', id);
+      await guard.entered.future;
+      access = const MediaOwnerContext(
+        ownerId: 'guest',
+        cloudAllowed: false,
+        sessionEpoch: 2,
+      );
+      guard.resume.complete();
+      await deletion;
+      expect(await repository.read('guest', id), isNotNull);
+    },
+  );
+
+  test('stale deletion cannot clear a new session reservation', () async {
+    const owner = '00000000-0000-4000-8000-000000000001';
+    access = const MediaOwnerContext(
+      ownerId: owner,
+      cloudAllowed: true,
+      sessionEpoch: 1,
+    );
+    final id = await add();
+    await repository.enqueueUpload(owner, id);
+    for (
+      var i = 0;
+      i < 100 &&
+          (await repository.uploadStatus(owner, id))?['state'] != 'synced';
+      i++
+    ) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    final oldFiles = repository.files;
+    repository.dispose();
+    final paused = PausedDeletionReferences(mainDb, vault);
+    repository = MediaRepository(
+      vault: vault,
+      api: ApiClient(dio),
+      context: () => access,
+      files: oldFiles,
+      processor: processor,
+      picker: ImagePicker(),
+      canUpload: () async => false,
+      deletionGuard: paused,
+    );
+    final stale = repository.deleteCloudPhoto(owner, id);
+    await paused.reserved.future;
+    access = const MediaOwnerContext(
+      ownerId: owner,
+      cloudAllowed: true,
+      sessionEpoch: 2,
+    );
+    await repository.deleteCloudPhoto(owner, id);
+    paused.resume.complete();
+    await stale;
+    expect(await mainDb.select(mainDb.mediaDeletionGuards).get(), hasLength(1));
+    expect(
+      (await repository.uploadStatus(owner, id))?['delete_requested'],
+      isTrue,
+    );
+  });
+
+  test('local removal during cloud deletion retains its reservation '
+      'until remote acknowledgement', () async {
+    const owner = '00000000-0000-4000-8000-000000000001';
+    access = const MediaOwnerContext(
+      ownerId: owner,
+      cloudAllowed: true,
+      sessionEpoch: 1,
+    );
+    final id = await add();
+    await repository.enqueueUpload(owner, id);
+    for (
+      var i = 0;
+      i < 100 &&
+          (await repository.uploadStatus(owner, id))?['state'] != 'synced';
+      i++
+    ) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    final record = (await repository.read(owner, id))!.remote!;
+    final entered = Completer<void>();
+    final release = Completer<void>();
+    var remoteDeleted = false;
+    dio.interceptors.clear();
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (request, handler) async {
+          if (request.method == 'GET') {
+            if (remoteDeleted) {
+              handler.reject(
+                DioException(
+                  requestOptions: request,
+                  type: DioExceptionType.badResponse,
+                  response: Response<Object?>(
+                    requestOptions: request,
+                    statusCode: 404,
+                  ),
+                ),
+              );
+            } else {
+              handler.resolve(
+                Response<Map<String, Object?>>(
+                  requestOptions: request,
+                  statusCode: 200,
+                  data: {'data': record},
+                ),
+              );
+            }
+          } else {
+            entered.complete();
+            await release.future;
+            remoteDeleted = true;
+            handler.resolve(
+              Response<Object?>(requestOptions: request, statusCode: 204),
+            );
+          }
+        },
+      ),
+    );
+    await repository.deleteCloudPhoto(owner, id);
+    await entered.future;
+    expect(await references.pendingIds(owner), contains(id));
+    await repository.deleteLocalPhoto(owner, id);
+    expect(
+      (await repository.uploadStatus(owner, id))?['delete_requested'],
+      isTrue,
+    );
+    expect(await references.pendingIds(owner), contains(id));
+    release.complete();
+    for (var i = 0; i < 100; i++) {
+      await repository.uploadPending();
+      if (await repository.uploadStatus(owner, id) == null) break;
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    expect(remoteDeleted, isTrue);
+    expect(await repository.uploadStatus(owner, id), isNull);
+    expect(await references.pendingIds(owner), isEmpty);
     expect(File('${root.path}/gallery-source.jpg').existsSync(), isTrue);
   });
 }

@@ -168,7 +168,9 @@ class TackleRepository {
 
   Future<void> _write(TackleItem item, int? version, TackleItem? old) async {
     final deleting = await pendingDeletePhotos(item.ownerId);
-    if (item.photoIds.any(deleting.contains)) {
+    if (item.photoIds.any(
+      (id) => !(old?.photoIds.contains(id) ?? false) && deleting.contains(id),
+    )) {
       throw const FormatException('A selected photo is pending deletion.');
     }
     await db
@@ -232,6 +234,14 @@ class TackleRepository {
             ))
             .get();
     return {
+      for (final row
+          in await db
+              .customSelect(
+                'SELECT media_id FROM media_deletion_guards WHERE owner_id = ?',
+                variables: [Variable.withString(owner)],
+              )
+              .get())
+        row.read<String>('media_id'),
       for (final row in intents)
         ...(jsonDecode(row.photoIds) as List).cast<String>(),
     };
@@ -256,6 +266,14 @@ class TackleRepository {
       final shared = {
         for (final other in others)
           if (decode(other) case final TackleItem value) ...value.photoIds,
+        for (final row
+            in await db
+                .customSelect(
+                  'SELECT media_id FROM catch_photo_links WHERE owner_id = ?',
+                  variables: [Variable.withString(owner)],
+                )
+                .get())
+          row.read<String>('media_id'),
       };
       final candidates = deletePhotos
           ? (item?.photoIds ?? <String>[])

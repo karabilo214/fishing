@@ -13,6 +13,7 @@ import 'package:fishtactix/features/media/data/media_files.dart';
 import 'package:fishtactix/features/media/data/media_processor.dart';
 import 'package:fishtactix/features/media/data/media_vault.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/media/domain/media_deletion_guard.dart';
 import 'package:fishtactix/features/media/domain/media_models.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
@@ -26,6 +27,7 @@ class MediaRepository implements MediaLifecycle {
     required this.processor,
     required this.picker,
     this.canUpload,
+    this.deletionGuard,
   });
   final MediaVault vault;
   final ApiClient api;
@@ -34,6 +36,7 @@ class MediaRepository implements MediaLifecycle {
   final MediaProcessor processor;
   final ImagePicker picker;
   final Future<bool> Function()? canUpload;
+  final MediaDeletionGuard? deletionGuard;
   int _generation = 0;
   bool _uploading = false;
   bool _wakePending = false;
@@ -1078,13 +1081,27 @@ class MediaRepository implements MediaLifecycle {
   }
 
   Future<void> deleteCloudPhoto(String owner, String id) async {
+    final generation = _generation;
+    final epoch = context().sessionEpoch;
     if (!_owns(owner) || !context().cloudAllowed || owner == 'guest') return;
     final asset = await read(owner, id);
     if (asset == null) return;
     final existing = await uploadStatus(owner, id);
     final manifest = asset.remote?['upload_manifest'] as Map<String, Object?>?;
+    if (!_valid(owner, generation, epoch)) return;
     if (existing == null && manifest == null) {
-      await deleteLocalPhoto(owner, id);
+      await _completeCloudDeletion(
+        owner,
+        id,
+        generation: generation,
+        epoch: epoch,
+      );
+      return;
+    }
+    await deletionGuard?.reserveDeletion(owner, id);
+    if (!_valid(owner, generation, epoch)) {
+      // Another session may already have adopted the same durable intent.
+      // Only acknowledged deletion clears it; the owner can retry explicitly.
       return;
     }
     if (_activeUploadId == id) _cancel?.cancel('media_delete_requested');
@@ -1146,7 +1163,12 @@ class MediaRepository implements MediaLifecycle {
             '1',
         null,
       );
-      await _deleteLocal(owner, onlyId: id);
+      await _completeCloudDeletion(
+        owner,
+        id,
+        generation: generation,
+        epoch: epoch,
+      );
     } on Object {
       if (_valid(owner, generation, epoch)) {
         await _job(owner, id, {
@@ -1159,6 +1181,34 @@ class MediaRepository implements MediaLifecycle {
           'error_code': 'media_delete_pending',
         });
       }
+    }
+  }
+
+  Future<void> _completeCloudDeletion(
+    String owner,
+    String id, {
+    required int generation,
+    required int epoch,
+  }) async {
+    Future<void> finishLocal() async {
+      if (!_valid(owner, generation, epoch)) return;
+      await _deleteLocal(owner, onlyId: id);
+      // Local deletion invalidates this repository once itself. Any additional
+      // invalidation or identity change belongs to another session/action.
+      if (!_valid(owner, generation + 1, epoch)) return;
+      // A previous local-only removal can leave no asset row to drive cleanup.
+      await (vault.delete(
+            vault.vaultJobs,
+          )..where((row) => row.ownerId.equals(owner) & row.assetId.equals(id)))
+          .go();
+      await deletionGuard?.finishDeletion(owner, id);
+    }
+
+    final guard = deletionGuard;
+    if (guard == null) {
+      await finishLocal();
+    } else {
+      await guard.deleteLocal(owner, id, finishLocal);
     }
   }
 
@@ -1202,12 +1252,31 @@ class MediaRepository implements MediaLifecycle {
   @override
   Future<void> deleteOwner(String owner) => _deleteLocal(owner);
 
-  Future<void> deleteLocalPhoto(String owner, String id) async {
-    if (!_owns(owner)) return;
-    await _deleteLocal(owner, onlyId: id);
+  Future<void> deleteLocalPhoto(
+    String owner,
+    String id, {
+    bool preserveReferences = false,
+  }) async {
+    final generation = _generation;
+    final epoch = context().sessionEpoch;
+    if (!_valid(owner, generation, epoch)) return;
+    final guard = deletionGuard;
+    if (guard == null) {
+      await _deleteLocal(owner, onlyId: id, preserveCloudDelete: true);
+      return;
+    }
+    await guard.deleteLocal(owner, id, () async {
+      if (_valid(owner, generation, epoch)) {
+        await _deleteLocal(owner, onlyId: id, preserveCloudDelete: true);
+      }
+    }, preserveReferences: preserveReferences);
   }
 
-  Future<void> _deleteLocal(String owner, {String? onlyId}) async {
+  Future<void> _deleteLocal(
+    String owner, {
+    String? onlyId,
+    bool preserveCloudDelete = false,
+  }) async {
     invalidateSession();
     final generation = _generation;
     final rows =
@@ -1250,6 +1319,7 @@ class MediaRepository implements MediaLifecycle {
               .get();
       for (final row in jobs) {
         final job = jsonDecode(row.payload) as Map<String, Object?>;
+        if (preserveCloudDelete && job['delete_requested'] == true) continue;
         await _job(owner, row.assetId, {...job, 'state': 'paused'});
       }
     });
@@ -1266,11 +1336,14 @@ class MediaRepository implements MediaLifecycle {
             generation != _generation) {
           return;
         }
-        await (vault.delete(vault.vaultJobs)..where(
-              (value) =>
-                  value.ownerId.equals(owner) & value.assetId.equals(row.id),
-            ))
-            .go();
+        final job = await uploadStatus(owner, row.id);
+        if (!preserveCloudDelete || job?['delete_requested'] != true) {
+          await (vault.delete(vault.vaultJobs)..where(
+                (value) =>
+                    value.ownerId.equals(owner) & value.assetId.equals(row.id),
+              ))
+              .go();
+        }
         if (current!.remote != null) {
           await _put(
             current.copyWith(state: MediaAssetState.ready, clearLocal: true),

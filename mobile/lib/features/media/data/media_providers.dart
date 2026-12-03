@@ -1,4 +1,5 @@
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/features/media/data/local_media_references.dart';
 import 'package:fishtactix/features/media/data/media_files.dart';
 import 'package:fishtactix/features/media/data/media_processor.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
@@ -20,6 +21,7 @@ final mediaRepositoryProvider = Provider<MediaRepository>((ref) {
     files: MediaFiles(),
     processor: const AndroidMediaProcessor(),
     picker: ImagePicker(),
+    deletionGuard: ref.watch(localMediaReferencesProvider),
   );
   ref.listen(mediaOwnerContextProvider, (previous, next) {
     if (previous?.ownerId != next.ownerId ||

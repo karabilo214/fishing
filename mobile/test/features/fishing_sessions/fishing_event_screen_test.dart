@@ -67,6 +67,7 @@ void fishingEventWidgetTests() {
         tester,
         find.byKey(const ValueKey('fishing-event-catch')),
       );
+      await tapFishing(tester, find.byKey(const ValueKey('catch-offer-skip')));
       final committed = await tester.runAsync(() => activity(fixture));
       expect(committed!.events, hasLength(2));
       await tester.pumpAndSettle();
@@ -233,7 +234,22 @@ void fishingEventWidgetTests() {
       () => fixture.repository.watchActive(guestUserId).first,
     );
     expect(started, isNotNull);
+    final biteRect = tester.getRect(
+      find.byKey(const ValueKey('fishing-event-bite')),
+    );
+    final baitRect = tester.getRect(
+      find.byKey(const ValueKey('fishing-event-bait')),
+    );
+    expect(biteRect.width, baitRect.width);
+    expect(biteRect.height, baitRect.height);
+    expect(biteRect.top, baitRect.top);
+    await tapFishing(tester, find.byKey(const ValueKey('fishing-event-bait')));
+    final baitOnly = await tester.runAsync(() => activity(fixture));
+    expect(baitOnly!.biteMarks, 0);
+    expect(baitOnly.catchMarks, 0);
+    expect(baitOnly.events.single.type, FishingEventType.baitChange);
     await tapFishing(tester, find.byKey(const ValueKey('fishing-event-catch')));
+    await tapFishing(tester, find.byKey(const ValueKey('catch-offer-skip')));
     expect(tester.takeException(), isNull);
     expect(find.text('Bite marks: 1'), findsOneWidget);
     await unmountFishing(tester, container);

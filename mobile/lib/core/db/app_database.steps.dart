@@ -5640,6 +5640,595 @@ i1.GeneratedColumn<String> _column_87(String aliasedName) =>
       type: i1.DriftSqlType.string,
       $customConstraints: 'NOT NULL',
     );
+
+final class Schema20 extends i0.VersionedSchema {
+  Schema20({required super.database}) : super(version: 20);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    syncState,
+    outbox,
+    profiles,
+    preferences,
+    weatherSnapshots,
+    waterbodyCards,
+    favoriteWaterbodies,
+    cachedImages,
+    activityChecks,
+    waterbodyFishSnapshots,
+    recommendationSnapshots,
+    recommendationRequests,
+    waterbodyTravelSnapshots,
+    tripDrafts,
+    tripFactSnapshots,
+    tackleItems,
+    tackleMediaIntents,
+    tackleRecognitions,
+    fishRecognitions,
+    fishRecognitionReviews,
+    speciesCatalogSnapshots,
+    speciesTaxa,
+    speciesCatalogState,
+    tackleCategoryCatalogs,
+    fishingSessions,
+    fishingEvents,
+    catchDetails,
+    catchPhotoLinks,
+    mediaDeletionGuards,
+    speciesTaxaSearchOrder,
+    fishingSessionsOneActiveOwner,
+    fishingEventsSessionOrdinal,
+  ];
+  late final Shape0 syncState = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'sync_state',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY("key")'],
+      columns: [_column_0, _column_1],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 outbox = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'outbox',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+        _column_14,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 profiles = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'profiles',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(user_id)'],
+      columns: [
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_19,
+        _column_20,
+        _column_21,
+        _column_22,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 preferences = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'preferences',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(user_id)'],
+      columns: [
+        _column_15,
+        _column_23,
+        _column_24,
+        _column_25,
+        _column_26,
+        _column_27,
+        _column_28,
+        _column_22,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 weatherSnapshots = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'weather_snapshots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(kind)'],
+      columns: [_column_29, _column_30, _column_31, _column_32, _column_33],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 waterbodyCards = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'waterbody_cards',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_34,
+        _column_35,
+        _column_36,
+        _column_37,
+        _column_38,
+        _column_39,
+        _column_40,
+        _column_41,
+        _column_43,
+        _column_44,
+        _column_45,
+        _column_33,
+        _column_42,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 favoriteWaterbodies = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'favorite_waterbodies',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(user_id, waterbody_id)'],
+      columns: [
+        _column_15,
+        _column_46,
+        _column_35,
+        _column_47,
+        _column_48,
+        _column_49,
+        _column_50,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape8 cachedImages = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'cached_images',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(url)'],
+      columns: [_column_51, _column_52, _column_33],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape10 activityChecks = Shape10(
+    source: i0.VersionedTable(
+      entityName: 'activity_checks',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_34,
+        _column_53,
+        _column_46,
+        _column_54,
+        _column_55,
+        _column_56,
+        _column_57,
+        _column_13,
+        _column_58,
+        _column_61,
+        _column_60,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape11 waterbodyFishSnapshots = Shape11(
+    source: i0.VersionedTable(
+      entityName: 'waterbody_fish_snapshots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(waterbody_id)'],
+      columns: [_column_46, _column_32, _column_33],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape12 recommendationSnapshots = Shape12(
+    source: i0.VersionedTable(
+      entityName: 'recommendation_snapshots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(user_id, scope_key)'],
+      columns: [_column_15, _column_62, _column_63, _column_64, _column_65],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape13 recommendationRequests = Shape13(
+    source: i0.VersionedTable(
+      entityName: 'recommendation_requests',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(user_id, scope_key)'],
+      columns: [
+        _column_15,
+        _column_62,
+        _column_66,
+        _column_67,
+        _column_68,
+        _column_69,
+        _column_70,
+        _column_14,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape14 waterbodyTravelSnapshots = Shape14(
+    source: i0.VersionedTable(
+      entityName: 'waterbody_travel_snapshots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(owner_id, context_key)'],
+      columns: [_column_53, _column_71, _column_46, _column_32, _column_33],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 tripDrafts = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'trip_drafts',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(owner_id, id)'],
+      columns: [_column_53, _column_34, _column_32, _column_72, _column_14],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape16 tripFactSnapshots = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'trip_fact_snapshots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(owner_id, trip_id, context_key)'],
+      columns: [_column_53, _column_73, _column_71, _column_32, _column_33],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 tackleItems = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'tackle_items',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(owner_id, id)'],
+      columns: [_column_53, _column_34, _column_32, _column_72, _column_14],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape17 tackleMediaIntents = Shape17(
+    source: i0.VersionedTable(
+      entityName: 'tackle_media_intents',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_34,
+        _column_53,
+        _column_74,
+        _column_6,
+        _column_75,
+        _column_32,
+        _column_76,
+        _column_13,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape18 tackleRecognitions = Shape18(
+    source: i0.VersionedTable(
+      entityName: 'tackle_recognitions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(owner_id, id)'],
+      columns: [_column_53, _column_34, _column_32, _column_14],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape18 fishRecognitions = Shape18(
+    source: i0.VersionedTable(
+      entityName: 'fish_recognitions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(owner_id, id)'],
+      columns: [_column_53, _column_34, _column_32, _column_14],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape18 fishRecognitionReviews = Shape18(
+    source: i0.VersionedTable(
+      entityName: 'fish_recognition_reviews',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(owner_id, id)'],
+      columns: [_column_53, _column_34, _column_32, _column_14],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape19 speciesCatalogSnapshots = Shape19(
+    source: i0.VersionedTable(
+      entityName: 'species_catalog_snapshots',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_34, _column_77, _column_78, _column_76, _column_13],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape20 speciesTaxa = Shape20(
+    source: i0.VersionedTable(
+      entityName: 'species_taxa',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(snapshot_id, id)'],
+      columns: [_column_79, _column_34, _column_32, _column_80],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape0 speciesCatalogState = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'species_catalog_state',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY("key")'],
+      columns: [_column_0, _column_1],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape21 tackleCategoryCatalogs = Shape21(
+    source: i0.VersionedTable(
+      entityName: 'tackle_category_catalogs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY("key")'],
+      columns: [_column_0, _column_32, _column_33],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape22 fishingSessions = Shape22(
+    source: i0.VersionedTable(
+      entityName: 'fishing_sessions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(owner_id, id)'],
+      columns: [
+        _column_53,
+        _column_34,
+        _column_9,
+        _column_32,
+        _column_22,
+        _column_81,
+        _column_82,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape23 fishingEvents = Shape23(
+    source: i0.VersionedTable(
+      entityName: 'fishing_events',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [
+        'PRIMARY KEY(owner_id, id)',
+        'FOREIGN KEY(owner_id, session_id)REFERENCES fishing_sessions(owner_id, id)',
+      ],
+      columns: [
+        _column_53,
+        _column_34,
+        _column_83,
+        _column_22,
+        _column_84,
+        _column_85,
+        _column_86,
+        _column_87,
+        _column_32,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape24 catchDetails = Shape24(
+    source: i0.VersionedTable(
+      entityName: 'catch_details',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [
+        'PRIMARY KEY(owner_id, event_id)',
+        'FOREIGN KEY(owner_id, event_id)REFERENCES fishing_events(owner_id, id)',
+      ],
+      columns: [
+        _column_53,
+        _column_88,
+        _column_83,
+        _column_22,
+        _column_86,
+        _column_32,
+        _column_13,
+        _column_14,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape25 catchPhotoLinks = Shape25(
+    source: i0.VersionedTable(
+      entityName: 'catch_photo_links',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [
+        'PRIMARY KEY(owner_id, event_id, media_id)',
+        'FOREIGN KEY(owner_id, event_id)REFERENCES catch_details(owner_id, event_id)',
+      ],
+      columns: [_column_53, _column_88, _column_89, _column_90, _column_91],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape26 mediaDeletionGuards = Shape26(
+    source: i0.VersionedTable(
+      entityName: 'media_deletion_guards',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(owner_id, media_id)'],
+      columns: [_column_53, _column_89, _column_92, _column_13, _column_93],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Index speciesTaxaSearchOrder = i1.Index(
+    'species_taxa_search_order',
+    'CREATE INDEX species_taxa_search_order ON species_taxa (snapshot_id, search_text, id)',
+  );
+  final i1.Index fishingSessionsOneActiveOwner = i1.Index(
+    'fishing_sessions_one_active_owner',
+    'CREATE UNIQUE INDEX fishing_sessions_one_active_owner ON fishing_sessions (owner_id) WHERE status = \'active\'',
+  );
+  final i1.Index fishingEventsSessionOrdinal = i1.Index(
+    'fishing_events_session_ordinal',
+    'CREATE UNIQUE INDEX fishing_events_session_ordinal ON fishing_events (owner_id, session_id, local_ordinal)',
+  );
+}
+
+class Shape24 extends i0.VersionedTable {
+  Shape24({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get ownerId =>
+      columnsByName['owner_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get eventId =>
+      columnsByName['event_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get sessionId =>
+      columnsByName['session_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get version =>
+      columnsByName['version']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get payload =>
+      columnsByName['payload']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_88(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'event_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+
+class Shape25 extends i0.VersionedTable {
+  Shape25({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get ownerId =>
+      columnsByName['owner_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get eventId =>
+      columnsByName['event_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get mediaId =>
+      columnsByName['media_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get scope =>
+      columnsByName['scope']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get position =>
+      columnsByName['position']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<String> _column_89(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'media_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_90(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'scope',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_91(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'position',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NULL',
+    );
+
+class Shape26 extends i0.VersionedTable {
+  Shape26({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get ownerId =>
+      columnsByName['owner_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get mediaId =>
+      columnsByName['media_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get token =>
+      columnsByName['token']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get reason =>
+      columnsByName['reason']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_92(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'token',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_93(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'reason',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
@@ -5659,6 +6248,7 @@ i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema17 schema) from16To17,
   required Future<void> Function(i1.Migrator m, Schema18 schema) from17To18,
   required Future<void> Function(i1.Migrator m, Schema19 schema) from18To19,
+  required Future<void> Function(i1.Migrator m, Schema20 schema) from19To20,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -5752,6 +6342,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from18To19(migrator, schema);
         return 19;
+      case 19:
+        final schema = Schema20(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from19To20(migrator, schema);
+        return 20;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -5777,6 +6372,7 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema17 schema) from16To17,
   required Future<void> Function(i1.Migrator m, Schema18 schema) from17To18,
   required Future<void> Function(i1.Migrator m, Schema19 schema) from18To19,
+  required Future<void> Function(i1.Migrator m, Schema20 schema) from19To20,
 }) => i0.VersionedSchema.stepByStepHelper(
   step: migrationSteps(
     from1To2: from1To2,
@@ -5797,5 +6393,6 @@ i1.OnUpgrade stepByStep({
     from16To17: from16To17,
     from17To18: from17To18,
     from18To19: from18To19,
+    from19To20: from19To20,
   ),
 );

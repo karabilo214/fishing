@@ -4,10 +4,10 @@ import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/features/media/data/local_media_references.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/tackle/data/tackle_sync_handler.dart';
-import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
 
 /// Bridges local databases using intents committed with the tackle edit.
 /// Network requests stay outside the main database transaction.
@@ -106,22 +106,12 @@ class TackleMediaWorker {
           // switches. Local unlink is awaited; no network work is started here.
           await db.transaction(() async {
             if (!await _current(captured) || !await _exists(intent)) return;
-            final rows = await (db.select(
-              db.tackleItems,
-            )..where((row) => row.ownerId.equals(owner))).get();
-            final used = <String>{};
-            for (final row in rows) {
-              final item = TackleItem.fromJson(
-                jsonDecode(row.payload) as Map<String, Object?>,
-              );
-              if (item.ownerId != owner || item.id != row.id) {
-                throw const FormatException('Invalid private tackle identity.');
-              }
-              used.addAll(item.photoIds);
-            }
+            final used = await LocalMediaReferences.usedPhotoIds(db, owner);
             for (final id in ids) {
               if (!await _current(captured)) return;
-              if (!used.contains(id)) await media.deleteLocalPhoto(owner, id);
+              if (!used.contains(id)) {
+                await media.deleteLocalPhoto(owner, id);
+              }
             }
             if (!await _current(captured)) return;
             await (db.delete(

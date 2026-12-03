@@ -129,11 +129,30 @@ mixin _FishingEventsRepository {
     String sessionId, {
     required String eventId,
   }) => _append(owner, sessionId, eventId, FishingEventType.bite, null);
+  Future<FishingSessionEvent?> recordBaitChange(
+    String owner,
+    String sessionId, {
+    required String eventId,
+  }) => _append(owner, sessionId, eventId, FishingEventType.baitChange, null);
   Future<FishingSessionEvent?> recordCatch(
     String owner,
     String sessionId, {
     required String eventId,
   }) => _append(owner, sessionId, eventId, FishingEventType.catchMark, null);
+
+  /// Used only by the outer atomic catch-detail save transaction.
+  Future<FishingSessionEvent?> recordCatchForDetails(
+    String owner,
+    String sessionId, {
+    required String eventId,
+  }) => _append(
+    owner,
+    sessionId,
+    eventId,
+    FishingEventType.catchMark,
+    null,
+    forCatchDetails: true,
+  );
   Future<FishingSessionEvent?> changePoint(
     String owner,
     String sessionId, {
@@ -164,8 +183,9 @@ mixin _FishingEventsRepository {
     String sessionId,
     String id,
     FishingEventType type,
-    GridPoint? point,
-  ) async {
+    GridPoint? point, {
+    bool forCatchDetails = false,
+  }) async {
     if (_closed) return null;
     final supplied = type == FishingEventType.pointChange
         ? FishingEventPlace(
@@ -200,7 +220,10 @@ mixin _FishingEventsRepository {
               ? value
               : null;
         }
-        if (session.status != 'active' ||
+        if ((forCatchDetails &&
+                session.endedAt != null &&
+                occurred.isBefore(session.endedAt!)) ||
+            (!forCatchDetails && session.status != 'active') ||
             occurred.isBefore(session.startedAt)) {
           return null;
         }
@@ -219,8 +242,14 @@ mixin _FishingEventsRepository {
           occurredAt: occurred,
           recordedAt: recorded,
           localOrdinal: (events.lastOrNull?.localOrdinal ?? 0) + 1,
-          place: supplied ?? previous?.place ?? _initialPlace(session),
-          locationEventId: type == FishingEventType.pointChange
+          place: forCatchDetails && session.status == 'completed'
+              ? FishingEventPlace(source: 'reported_unknown')
+              : supplied ?? previous?.place ?? _initialPlace(session),
+          origin: forCatchDetails ? 'catch_details' : 'quick_mark',
+          lateEntry: forCatchDetails && session.status == 'completed',
+          locationEventId: forCatchDetails && session.status == 'completed'
+              ? null
+              : type == FishingEventType.pointChange
               ? id
               : previous?.id,
           pointSnapshot: type == FishingEventType.pointChange
@@ -351,6 +380,48 @@ mixin _FishingEventsRepository {
         final old = _event(row);
         if (old == null || old.version != baseVersion) return false;
         if (old.deleted) return true;
+        if (old.type == FishingEventType.catchMark) {
+          final detailRow =
+              await (db.select(db.catchDetails)..where(
+                    (r) => r.ownerId.equals(owner) & r.eventId.equals(eventId),
+                  ))
+                  .getSingleOrNull();
+          if (detailRow != null) {
+            final detail = FishingCatchDetails.fromJson(
+              catchObject(jsonDecode(detailRow.payload)),
+            );
+            final now = clock().toUtc();
+            if (detail.ownerId != owner ||
+                detail.eventId != eventId ||
+                detail.sessionId != sessionId ||
+                detail.version != detailRow.version ||
+                detail.deleted != detailRow.deleted ||
+                detail.createdAt != detailRow.createdAt ||
+                detail.updatedAt != detailRow.updatedAt ||
+                now.isBefore(detail.updatedAt)) {
+              return false;
+            }
+            final data = detail.toJson()
+              ..['version'] = detail.version + 1
+              ..['deleted'] = true
+              ..['updated_at'] = now.toIso8601String();
+            await (db.update(db.catchDetails)..where(
+                  (r) => r.ownerId.equals(owner) & r.eventId.equals(eventId),
+                ))
+                .write(
+                  CatchDetailsCompanion(
+                    version: Value(detail.version + 1),
+                    deleted: const Value(true),
+                    updatedAt: Value(now),
+                    payload: Value(jsonEncode(data)),
+                  ),
+                );
+          }
+          await (db.delete(db.catchPhotoLinks)..where(
+                (r) => r.ownerId.equals(owner) & r.eventId.equals(eventId),
+              ))
+              .go();
+        }
         await _writeEvent(old.revise(deleted: true));
         if (captured != epoch() ||
             generation != await _generation() ||

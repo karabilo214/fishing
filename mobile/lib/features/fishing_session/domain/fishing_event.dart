@@ -3,6 +3,7 @@ import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 
 enum FishingEventType {
   bite('bite'),
+  baitChange('bait_change'),
   catchMark('catch'),
   pointChange('point_change');
 
@@ -102,7 +103,14 @@ class FishingSessionEvent {
     this.pointSnapshot,
     this.pointReceivedAt,
     this.deleted = false,
+    this.origin = 'quick_mark',
+    this.lateEntry = false,
   }) {
+    if (!const ['quick_mark', 'catch_details'].contains(origin) ||
+        origin == 'catch_details' && type != FishingEventType.catchMark ||
+        lateEntry && origin != 'catch_details') {
+      throw const FormatException('Invalid event origin.');
+    }
     if (!_eventUuid.hasMatch(id) ||
         !_eventUuid.hasMatch(sessionId) ||
         ownerId != 'guest' && !_eventUuid.hasMatch(ownerId) ||
@@ -157,8 +165,12 @@ class FishingSessionEvent {
           ? null
           : _eventTime(data['point_received_at']),
       deleted: data['deleted']! as bool,
+      origin: data['origin'] as String? ?? 'quick_mark',
+      lateEntry: data['late_entry'] as bool? ?? false,
     );
   }
+  final String origin;
+  final bool lateEntry;
   final String id;
   final String ownerId;
   final String sessionId;
@@ -201,6 +213,8 @@ class FishingSessionEvent {
     pointSnapshot: pointSnapshot ?? this.pointSnapshot,
     pointReceivedAt: pointReceivedAt ?? this.pointReceivedAt,
     deleted: deleted ?? this.deleted,
+    origin: origin,
+    lateEntry: lateEntry,
   );
   Map<String, Object?> toJson() => {
     'schema_version': 'fishing-session-event/v1',
@@ -219,6 +233,8 @@ class FishingSessionEvent {
     'point_received_at': pointReceivedAt?.toIso8601String(),
     'request_fingerprint': requestFingerprint,
     'deleted': deleted,
+    'origin': origin,
+    'late_entry': lateEntry,
   };
 }
 

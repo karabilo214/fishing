@@ -749,4 +749,39 @@ void main() {
       },
     );
   }
+  test(
+    'bait change is an idempotent zero-contribution mark with frozen context',
+    () async {
+      final bait = (await repo.recordBaitChange(
+        'guest',
+        session,
+        eventId: eventId(1),
+      ))!;
+      expect(bait.type, FishingEventType.baitChange);
+      expect(bait.biteContribution, 0);
+      expect(bait.catchContribution, 0);
+      await repo.changePoint(
+        'guest',
+        session,
+        eventId: eventId(2),
+        point: null,
+      );
+      expect(
+        (await repo.recordBaitChange(
+          'guest',
+          session,
+          eventId: bait.id,
+        ))!.toJson(),
+        bait.toJson(),
+      );
+      expect(
+        await repo.cancelEvent('guest', session, bait.id, baseVersion: 1),
+        isTrue,
+      );
+      final activity = (await repo.watchActivity('guest', session).first)!;
+      expect(activity.biteMarks, 0);
+      expect(activity.catchMarks, 0);
+      expect(activity.events.first.deleted, isTrue);
+    },
+  );
 }

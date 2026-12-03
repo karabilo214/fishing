@@ -5,6 +5,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
+import 'package:fishtactix/features/catches/data/catch_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_screen.dart';
@@ -136,10 +137,12 @@ Future<ProviderContainer> mountFishing(
   double textScale = 1,
   SpeciesCatalogEntry? speciesEntry,
   LocationService? location,
+  CatchRepository? catches,
 }) async {
   final container = ProviderContainer(
     overrides: [
       appDatabaseProvider.overrideWithValue(fixture.db),
+      if (catches != null) catchRepositoryProvider.overrideWithValue(catches),
       mediaOwnerContextProvider.overrideWith(
         (ref) => ref.watch(fixtureAccessProvider),
       ),
@@ -183,7 +186,7 @@ Future<void> unmountFishing(
   await tester.pumpAndSettle();
 }
 
-Future<void> tapFishing(WidgetTester tester, Finder finder) async {
+Future<void> revealFishing(WidgetTester tester, Finder finder) async {
   for (var attempt = 0; finder.evaluate().isEmpty && attempt < 50; attempt++) {
     final state = tester.state<ScrollableState>(find.byType(Scrollable).first);
     final position = state.position;
@@ -192,6 +195,10 @@ Future<void> tapFishing(WidgetTester tester, Finder finder) async {
   }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
+}
+
+Future<void> tapFishing(WidgetTester tester, Finder finder) async {
+  await revealFishing(tester, finder);
   await tester.tap(finder);
   await tester.pumpAndSettle();
 }
@@ -213,6 +220,7 @@ void fishingSessionWidgetTests() {
       );
       await tapFishing(tester, find.byKey(const ValueKey('fishing-start')));
       expect(find.text('Fishing in progress'), findsWidgets);
+      await revealFishing(tester, find.text('Waterbody unknown'));
       expect(find.text('Waterbody unknown'), findsOneWidget);
       await tapFishing(
         tester,

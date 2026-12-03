@@ -234,14 +234,19 @@ void main() {
       (await db.select(db.fishingSessions).get()).single.payload,
     ) as Map)['initial_snapshot'];
     await action('fishing-event-bite');
+    await action('fishing-event-bait');
     await action('fishing-event-catch');
+    expect(find.byKey(const ValueKey('catch-offer-camera')), findsOneWidget);
+    expect(await db.select(db.fishingEvents).get(), hasLength(3));
+    await action('catch-offer-skip');
     await action('fishing-event-move');
     final rows = await db.select(db.fishingEvents).get();
-    expect(rows, hasLength(3));
+    expect(rows, hasLength(4));
     expect(rows.every((row) => row.ownerId == guestUserId), isTrue);
     expect(rows.map((row) => row.type).toSet(), {
       'bite',
       'catch',
+      'bait_change',
       'point_change',
     });
     final session = (await db.select(db.fishingSessions).get()).single;
@@ -250,9 +255,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.descendant(of: bar, matching: find.text('Fishing')));
     await tester.pumpAndSettle();
+    tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position
+        .jumpTo(0);
+    await tester.pumpAndSettle();
     for (
       var attempt = 0;
-      attempt < 100 && find.text('Offline event fixture').evaluate().isEmpty;
+      attempt < 100 &&
+          find.byKey(const ValueKey('fishing-event-bite')).evaluate().isEmpty;
       attempt++
     ) {
       await tester.runAsync(
@@ -260,7 +271,22 @@ void main() {
       );
       await tester.pump();
     }
+    await tester.scrollUntilVisible(
+      find.text('Offline event fixture'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('fishing-list')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text('Offline event fixture'), findsWidgets);
+    tester
+        .state<ScrollableState>(find.byType(Scrollable).first)
+        .position
+        .jumpTo(0);
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Bite marks: 2'),
       200,
