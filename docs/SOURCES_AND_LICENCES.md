@@ -34,3 +34,9 @@ LicensePage, обработка ошибок, соответствие гене�
 
 Локальный результат: `make mobile-check` — 687 тестов, код 0;
 `python3 tools/public_site/check.py` — код 0; Android debug APK — код 0.
+
+Публикация коммита `4d18f87` проверена 03.12.2026: Public site CI
+`47095129605`, Mobile CI `47095129489`, Security `47095129592` и Deploy
+staging `47095174277` завершились успешно. Все четыре публичных URL
+отдают HTTP 200 и побайтово совпадают со сгенерированными страницами;
+русская страница: https://fishtactix.com/sources/ru.
