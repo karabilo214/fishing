@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'public-site/**'
+      - 'mobile/assets/legal/**'
       - 'docs/privacy-policy.md'
       - 'docs/account-deletion.md'
       - 'docs/terms-of-use.md'
@@ -16,6 +17,7 @@ on:
   pull_request:
     paths:
       - 'public-site/**'
+      - 'mobile/assets/legal/**'
       - 'docs/privacy-policy.md'
       - 'docs/account-deletion.md'
       - 'docs/terms-of-use.md'

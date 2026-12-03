@@ -6,6 +6,9 @@ import re
 import subprocess
 import tempfile
 import time
+import json
+
+from sources import LANGUAGES, render_sources
 
 ROOT = Path(__file__).resolve().parents[2]
 page = (ROOT / 'public-site/privacy.html').read_text()
@@ -31,6 +34,22 @@ assert 'FishTactix does not guarantee bites, a catch, or the capture of any fish
 assert 'it does not purchase or guarantee a fishing result.' in terms
 assert 'Nothing in these terms excludes or limits mandatory consumer rights' in terms
 assert '<script' not in terms and '<form' not in terms and '[confirmed' not in terms
+source_register = json.loads((ROOT / 'mobile/assets/legal/data_sources.json').read_text())
+assert len(source_register['sections']) == 8
+source_entries = [entry for section in source_register['sections'] for entry in section['entries']]
+assert len({entry['id'] for entry in source_entries}) == len(source_entries)
+for language in LANGUAGES:
+    suffix = '' if language == 'en' else '-' + language
+    document = (ROOT / 'public-site' / f'sources{suffix}.html').read_text()
+    assert document == render_sources(ROOT, language), 'Rebuild sources pages from the shared asset'
+    assert f'<html lang="{language}">' in document
+    assert '<script' not in document and '<form' not in document
+    assert 'https://fonts.' not in document
+    for entry in source_entries:
+        assert f'id="{entry["id"]}"' in document
+    for anchor in re.findall(r'href="#([^"]+)"', document):
+        assert f'id="{anchor}"' in document
+
 for anchor in re.findall(r'href="#([^"]+)"', page):
     assert f'id="{anchor}"' in page, anchor
 
@@ -77,9 +96,19 @@ with tempfile.TemporaryDirectory(prefix='fishtactix-public-check-') as folder:
         redirect_status, redirect_headers, _ = get('/terms/')
         assert redirect_status == 301
         assert redirect_headers['Location'] == '/terms', 'Preserve HTTPS behind the TLS proxy'
-        for asset in ['privacy.css', 'fishtactix-logo.png', 'favicon.png']:
+        for language in LANGUAGES:
+            suffix = '' if language == 'en' else '/' + language
+            expected = render_sources(ROOT, language)
+            source_status, source_headers, source_body = get('/sources' + suffix)
+            assert source_status == 200 and source_body.decode() == expected
+            assert source_headers['Content-Type'].startswith('text/html')
+            assert 'Set-Cookie' not in source_headers
+            assert "default-src 'none'" in source_headers['Content-Security-Policy']
+            code, redirect, _ = get('/sources' + suffix + '/')
+            assert code == 301 and redirect['Location'] == '/sources' + suffix
+        for asset in ['privacy.css', 'sources.css', 'fishtactix-logo.png', 'favicon.png']:
             assert get('/assets/' + asset)[0] == 200
-        for path in ['/', '/privacy.html', '/terms.html', '/api/v1/me', '/assets/absent.png']:
+        for path in ['/', '/privacy.html', '/terms.html', '/sources.html', '/sources-ru.html', '/sources/fr', '/api/v1/me', '/assets/absent.png']:
             assert get(path)[0] == 404, path
         assert get('/privacy/')[0] == 301
         try:

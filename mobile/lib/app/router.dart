@@ -14,6 +14,7 @@ import 'package:fishtactix/features/auth/presentation/welcome_screen.dart';
 import 'package:fishtactix/features/fish_recognition/presentation/fish_recognition_screen.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_screen.dart';
 import 'package:fishtactix/features/home/presentation/home_screen.dart';
+import 'package:fishtactix/features/legal/presentation/sources_licenses_screen.dart';
 import 'package:fishtactix/features/map/presentation/map_screen.dart';
 import 'package:fishtactix/features/media/presentation/media_screen.dart';
 import 'package:fishtactix/features/profile/presentation/profile_screen.dart';
@@ -41,6 +42,7 @@ abstract final class AppRoutes {
   static const tackle = '/tackle';
   static const more = '/more';
   static const profile = '/profile';
+  static const sources = '/sources';
   static const hallOfFame = '/hall-of-fame';
   static const gallery = '/gallery';
   static const weather = '/weather';
@@ -57,6 +59,7 @@ abstract final class AppRoutes {
     tackle,
     more,
     profile,
+    sources,
     hallOfFame,
     gallery,
     weather,
@@ -195,6 +198,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const WeatherScreen(),
       ),
       // Opened from "More" above the navigation bar; back returns to the tab.
+      GoRoute(
+        path: AppRoutes.sources,
+        builder: (_, _) => const SourcesLicensesScreen(),
+      ),
       GoRoute(
         path: AppRoutes.profile,
         builder: (_, _) => const ProfileScreen(),

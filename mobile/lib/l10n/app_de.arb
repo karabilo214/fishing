@@ -926,5 +926,8 @@
       }
     }
   },
-  "fishingLocalOnly": "Auf diesem Gerät gespeichert. Die Synchronisierung von Angelsitzungen ist noch nicht verfügbar."
+  "fishingLocalOnly": "Auf diesem Gerät gespeichert. Die Synchronisierung von Angelsitzungen ist noch nicht verfügbar.",
+  "sourcesTitle": "Datenquellen und Lizenzen",
+  "sourcesWebsite": "Website öffnen",
+  "softwareLicenses": "Softwarelizenzen"
 }

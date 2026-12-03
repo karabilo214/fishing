@@ -36,6 +36,7 @@ class MoreScreen extends StatelessWidget {
             AppRoutes.fishRecognition,
           ),
           item(Icons.person_outline, l10n.profileTitle, AppRoutes.profile),
+          item(Icons.info_outline, l10n.sourcesTitle, AppRoutes.sources),
           item(
             Icons.emoji_events_outlined,
             l10n.hallOfFameTitle,

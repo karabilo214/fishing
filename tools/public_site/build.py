@@ -4,6 +4,8 @@ import hashlib
 import re
 import subprocess
 
+from sources import LANGUAGES, render_sources
+
 ROOT = Path(__file__).resolve().parents[2]
 def render(source_path, target, title, description):
     source = (ROOT / source_path).read_text()
@@ -45,7 +47,7 @@ def render(source_path, target, title, description):
     <nav aria-label="Policy sections"><h2>On this page</h2><ol>CONTENTS</ol></nav>
     <article id="policy" tabindex="-1">BODY</article>
     </main>
-    <footer><div class="container"><strong>FishTactix</strong><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/delete-account">Account Deletion</a><a href="mailto:support@fishtactix.com">support@fishtactix.com</a></div></footer>
+    <footer><div class="container"><strong>FishTactix</strong><a href="/sources">Sources &amp; licences</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/delete-account">Account Deletion</a><a href="mailto:support@fishtactix.com">support@fishtactix.com</a></div></footer>
     </body>
     </html>
     '''.replace('CONTENTS', '\n'.join(contents)).replace('BODY', body).replace('SOURCE_SHA', source_sha)
@@ -60,3 +62,7 @@ render('docs/account-deletion.md', 'delete-account.html', 'Account Deletion',
        'How to request deletion of your FishTactix account and personal information.')
 render('docs/terms-of-use.md', 'terms.html', 'Terms of Use',
        'Fishing analytics and recommendations. No guarantee of bites or catches.')
+
+for language in LANGUAGES:
+    suffix = "" if language == "en" else "-" + language
+    (ROOT / "public-site" / f"sources{suffix}.html").write_text(render_sources(ROOT, language))

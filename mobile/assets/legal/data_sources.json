@@ -1,0 +1,789 @@
+{
+  "updated_at": "2026-12-03",
+  "introduction": {
+    "en": "Sources, services and software used by FishTactix. Availability varies by feature, region and configuration. Credits on maps and photographs remain in place; this register does not replace them. A copy is bundled with the app for offline reading; external links need a connection.",
+    "ru": "Источники, сервисы и программные компоненты FishTactix. Доступность зависит от функции, региона и настроек. Подписи на картах и фотографиях сохраняются; этот реестр их не заменяет. Копия включена в приложение для чтения офлайн; внешним ссылкам нужен интернет.",
+    "uk": "Джерела, сервіси та програмні компоненти FishTactix. Доступність залежить від функції, регіону й налаштувань. Підписи на картах і фотографіях зберігаються; цей реєстр їх не замінює. Копію включено до застосунку для читання офлайн; зовнішнім посиланням потрібен інтернет.",
+    "de": "Quellen, Dienste und Softwarekomponenten von FishTactix. Verfügbarkeit hängt von Funktion, Region und Konfiguration ab. Hinweise auf Karten und Fotos bleiben erhalten; dieses Verzeichnis ersetzt sie nicht. Eine Kopie ist in der App offline lesbar; externe Links benötigen eine Verbindung."
+  },
+  "sections": [
+    {
+      "id": "weather-water",
+      "title": {
+        "en": "Weather and water temperature",
+        "ru": "Погода и температура воды",
+        "uk": "Погода й температура води",
+        "de": "Wetter und Wassertemperatur"
+      },
+      "entries": [
+        {
+          "id": "met-norway",
+          "name": "MET Norway",
+          "description": {
+            "en": "Weather forecasts and official warnings; FishTactix normalises units and combines available forecasts. Credit: MET Norway. Licence / terms: CC BY 4.0; MET Norway API Terms.",
+            "ru": "Прогнозы и официальные предупреждения; FishTactix нормализует единицы и объединяет доступные прогнозы. Источник: MET Norway. Лицензия / условия: CC BY 4.0; MET Norway API Terms.",
+            "uk": "Прогнози та офіційні попередження; FishTactix нормалізує одиниці й об’єднує доступні прогнози. Джерело: MET Norway. Ліцензія / умови: CC BY 4.0; MET Norway API Terms.",
+            "de": "Wettervorhersagen und amtliche Warnungen; FishTactix vereinheitlicht Einheiten und kombiniert verfügbare Vorhersagen. Quelle: MET Norway. Lizenz / Bedingungen: CC BY 4.0; MET Norway API Terms."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "API terms",
+              "url": "https://docs.api.met.no/doc/TermsOfService"
+            },
+            {
+              "label": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ]
+        },
+        {
+          "id": "fmi",
+          "name": "Finnish Meteorological Institute (FMI)",
+          "description": {
+            "en": "Forecasts and official CAP warnings for Finland. Credit: Finnish Meteorological Institute. Licence / terms: CC BY 4.0.",
+            "ru": "Прогнозы и официальные CAP-предупреждения для Финляндии. Источник: Finnish Meteorological Institute. Лицензия / условия: CC BY 4.0.",
+            "uk": "Прогнози та офіційні CAP-попередження для Фінляндії. Джерело: Finnish Meteorological Institute. Ліцензія / умови: CC BY 4.0.",
+            "de": "Vorhersagen und amtliche CAP-Warnungen für Finnland. Quelle: Finnish Meteorological Institute. Lizenz / Bedingungen: CC BY 4.0."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "FMI open-data licence",
+              "url": "https://en.ilmatieteenlaitos.fi/open-data-licence"
+            },
+            {
+              "label": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ]
+        },
+        {
+          "id": "nasa-power",
+          "name": "NASA POWER",
+          "description": {
+            "en": "Atmospheric inputs for experimental surface-water temperature estimates. These are model estimates, not water measurements. Credit: NASA Langley Research Center POWER Project. Licence / terms: NASA POWER data-use and citation conditions.",
+            "ru": "Атмосферные входы для экспериментальной оценки температуры поверхностного слоя воды. Это расчёт, а не замер воды. Источник: NASA Langley Research Center POWER Project. Лицензия / условия: NASA POWER data-use and citation conditions.",
+            "uk": "Атмосферні входи для експериментальної оцінки температури поверхневого шару води. Це розрахунок, а не вимірювання води. Джерело: NASA Langley Research Center POWER Project. Ліцензія / умови: NASA POWER data-use and citation conditions.",
+            "de": "Atmosphärische Eingangsdaten für experimentelle Schätzungen der Oberflächenwassertemperatur. Dies sind Modellwerte, keine Wassermessungen. Quelle: NASA Langley Research Center POWER Project. Lizenz / Bedingungen: NASA POWER data-use and citation conditions."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "Referencing",
+              "url": "https://power.larc.nasa.gov/docs/referencing/"
+            },
+            {
+              "label": "Acknowledgements",
+              "url": "https://power.larc.nasa.gov/docs/acknowledgements/"
+            }
+          ]
+        },
+        {
+          "id": "syke-temperature",
+          "name": "SYKE historical water temperatures",
+          "description": {
+            "en": "Historical observations used to calibrate and evaluate temperature models; not current SYKE station readings. Licence / terms: CC BY 4.0.",
+            "ru": "Исторические наблюдения для калибровки и проверки температурных моделей; не текущие замеры станций SYKE. Лицензия / условия: CC BY 4.0.",
+            "uk": "Історичні спостереження для калібрування та перевірки температурних моделей; не поточні вимірювання станцій SYKE. Ліцензія / умови: CC BY 4.0.",
+            "de": "Historische Beobachtungen zur Kalibrierung und Prüfung von Temperaturmodellen; keine aktuellen SYKE-Stationsmessungen. Lizenz / Bedingungen: CC BY 4.0."
+          },
+          "status": {
+            "en": "Historical research or calibration; not a live measurement feed.",
+            "ru": "Исторические исследования или калибровка; не поток текущих измерений.",
+            "uk": "Історичні дослідження або калібрування; не потік поточних вимірювань.",
+            "de": "Historische Forschung oder Kalibrierung; kein Dienst für aktuelle Messwerte."
+          },
+          "links": [
+            {
+              "label": "SYKE use licence",
+              "url": "https://www.syke.fi/en/environmental-data/use-license-and-responsibilities"
+            },
+            {
+              "label": "Hydrology API",
+              "url": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.2/"
+            }
+          ]
+        },
+        {
+          "id": "usgs",
+          "name": "U.S. Geological Survey (USGS)",
+          "description": {
+            "en": "Historical water-temperature observations used in river-model research and evaluation. Credit: U.S. Geological Survey. Licence / terms: USGS-produced material generally U.S. public domain; third-party exceptions apply.",
+            "ru": "Исторические наблюдения температуры воды для исследования и проверки речной модели. Источник: U.S. Geological Survey. Лицензия / условия: USGS-produced material generally U.S. public domain; third-party exceptions apply.",
+            "uk": "Історичні спостереження температури води для дослідження та перевірки річкової моделі. Джерело: U.S. Geological Survey. Ліцензія / умови: USGS-produced material generally U.S. public domain; third-party exceptions apply.",
+            "de": "Historische Wassertemperaturbeobachtungen zur Erforschung und Prüfung des Flussmodells. Quelle: U.S. Geological Survey. Lizenz / Bedingungen: USGS-produced material generally U.S. public domain; third-party exceptions apply."
+          },
+          "status": {
+            "en": "Historical research or calibration; not a live measurement feed.",
+            "ru": "Исторические исследования или калибровка; не поток текущих измерений.",
+            "uk": "Історичні дослідження або калібрування; не потік поточних вимірювань.",
+            "de": "Historische Forschung oder Kalibrierung; kein Dienst für aktuelle Messwerte."
+          },
+          "links": [
+            {
+              "label": "Copyrights and credits",
+              "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maps-geography",
+      "title": {
+        "en": "Maps, places and routes",
+        "ru": "Карты, места и маршруты",
+        "uk": "Карти, місця й маршрути",
+        "de": "Karten, Orte und Routen"
+      },
+      "entries": [
+        {
+          "id": "openfreemap",
+          "name": "OpenFreeMap",
+          "description": {
+            "en": "Basemap hosting and styles used by the map. Map credits remain visible in the application. Licence / terms: MIT for project code; separate map-data and service terms.",
+            "ru": "Базовая карта и её стили. Подписи карты остаются видимыми в приложении. Лицензия / условия: MIT for project code; separate map-data and service terms.",
+            "uk": "Базова карта та її стилі. Підписи карти залишаються видимими в застосунку. Ліцензія / умови: MIT for project code; separate map-data and service terms.",
+            "de": "Basiskartendienst und Kartenstile. Kartenhinweise bleiben in der App sichtbar. Lizenz / Bedingungen: MIT for project code; separate map-data and service terms."
+          },
+          "status": {
+            "en": "External service; availability depends on the enabled feature.",
+            "ru": "Внешний сервис; доступность зависит от включённой функции.",
+            "uk": "Зовнішній сервіс; доступність залежить від увімкненої функції.",
+            "de": "Externer Dienst; Verfügbarkeit hängt von der aktivierten Funktion ab."
+          },
+          "links": [
+            {
+              "label": "Attribution and project licence",
+              "url": "https://openfreemap.org/"
+            },
+            {
+              "label": "Service terms",
+              "url": "https://openfreemap.org/tos/"
+            }
+          ]
+        },
+        {
+          "id": "openmaptiles",
+          "name": "OpenMapTiles",
+          "description": {
+            "en": "Map schema and cartography used by the basemap. Credit: OpenMapTiles. Licence / terms: BSD-3-Clause for code; CC BY 4.0 for cartographic design.",
+            "ru": "Схема и картография базовой карты. Источник: OpenMapTiles. Лицензия / условия: BSD-3-Clause for code; CC BY 4.0 for cartographic design.",
+            "uk": "Схема та картографія базової карти. Джерело: OpenMapTiles. Ліцензія / умови: BSD-3-Clause for code; CC BY 4.0 for cartographic design.",
+            "de": "Kartenschema und Kartografie der Basiskarte. Quelle: OpenMapTiles. Lizenz / Bedingungen: BSD-3-Clause for code; CC BY 4.0 for cartographic design."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "OpenMapTiles licence",
+              "url": "https://github.com/openmaptiles/openmaptiles/blob/master/LICENSE.md"
+            }
+          ]
+        },
+        {
+          "id": "openstreetmap",
+          "name": "OpenStreetMap",
+          "description": {
+            "en": "Basemap data and imported river surfaces or names. © OpenStreetMap contributors. Licence / terms: ODbL 1.0.",
+            "ru": "Данные базовой карты и импортированные речные поверхности или названия. © OpenStreetMap contributors. Лицензия / условия: ODbL 1.0.",
+            "uk": "Дані базової карти та імпортовані річкові поверхні або назви. © OpenStreetMap contributors. Ліцензія / умови: ODbL 1.0.",
+            "de": "Basiskartendaten sowie importierte Flussflächen oder Namen. © OpenStreetMap contributors. Lizenz / Bedingungen: ODbL 1.0."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "Copyright and licence",
+              "url": "https://www.openstreetmap.org/copyright"
+            },
+            {
+              "label": "ODbL 1.0",
+              "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+            }
+          ]
+        },
+        {
+          "id": "geoapify",
+          "name": "Geoapify",
+          "description": {
+            "en": "Place search, time zones and trip routing. Powered by Geoapify; underlying source terms also apply. Licence / terms: Geoapify Terms and source-data licences.",
+            "ru": "Поиск мест, часовые пояса и маршруты поездок. Powered by Geoapify; также действуют условия исходных данных. Лицензия / условия: Geoapify Terms and source-data licences.",
+            "uk": "Пошук місць, часові пояси й маршрути поїздок. Powered by Geoapify; також діють умови вихідних даних. Ліцензія / умови: Geoapify Terms and source-data licences.",
+            "de": "Ortssuche, Zeitzonen und Reiserouten. Powered by Geoapify; Bedingungen der zugrunde liegenden Daten gelten zusätzlich. Lizenz / Bedingungen: Geoapify Terms and source-data licences."
+          },
+          "status": {
+            "en": "External service; availability depends on the enabled feature.",
+            "ru": "Внешний сервис; доступность зависит от включённой функции.",
+            "uk": "Зовнішній сервіс; доступність залежить від увімкненої функції.",
+            "de": "Externer Dienst; Verfügbarkeit hängt von der aktivierten Funktion ab."
+          },
+          "links": [
+            {
+              "label": "Terms and conditions",
+              "url": "https://www.geoapify.com/terms-and-conditions/"
+            }
+          ]
+        },
+        {
+          "id": "google-routes",
+          "name": "Google Maps Platform — Routes API",
+          "description": {
+            "en": "Adapter for driving-time estimates; distinct from Geoapify trip routing. Availability depends on configuration. Licence / terms: Google Maps Platform Terms and Routes API policies.",
+            "ru": "Адаптер дорожных оценок времени; отдельно от маршрутов поездок Geoapify. Доступность зависит от настроек. Лицензия / условия: Google Maps Platform Terms and Routes API policies.",
+            "uk": "Адаптер дорожніх оцінок часу; окремо від маршрутів поїздок Geoapify. Доступність залежить від налаштувань. Ліцензія / умови: Google Maps Platform Terms and Routes API policies.",
+            "de": "Adapter für Fahrzeitschätzungen; getrennt von Geoapify-Reiserouten. Verfügbarkeit hängt von der Konfiguration ab. Lizenz / Bedingungen: Google Maps Platform Terms and Routes API policies."
+          },
+          "status": {
+            "en": "External service; availability depends on the enabled feature.",
+            "ru": "Внешний сервис; доступность зависит от включённой функции.",
+            "uk": "Зовнішній сервіс; доступність залежить від увімкненої функції.",
+            "de": "Externer Dienst; Verfügbarkeit hängt von der aktivierten Funktion ab."
+          },
+          "links": [
+            {
+              "label": "Routes API policies",
+              "url": "https://developers.google.com/maps/documentation/routes/policies"
+            },
+            {
+              "label": "Platform terms",
+              "url": "https://cloud.google.com/maps-platform/terms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waterbodies-depths",
+      "title": {
+        "en": "Waterbodies and depths",
+        "ru": "Водоёмы и глубины",
+        "uk": "Водойми й глибини",
+        "de": "Gewässer und Tiefen"
+      },
+      "entries": [
+        {
+          "id": "hydrolakes",
+          "name": "HydroLAKES v1.0",
+          "description": {
+            "en": "Waterbody outlines, areas and reported or modelled general depth information. Credit: Messager et al. (2016), HydroLAKES. Licence / terms: CC BY 4.0.",
+            "ru": "Контуры, площади и отчётные или модельные общие сведения о глубине. Источник: Messager et al. (2016), HydroLAKES. Лицензия / условия: CC BY 4.0.",
+            "uk": "Контури, площі й звітні або модельні загальні відомості про глибину. Джерело: Messager et al. (2016), HydroLAKES. Ліцензія / умови: CC BY 4.0.",
+            "de": "Gewässerumrisse, Flächen sowie gemeldete oder modellierte allgemeine Tiefenangaben. Quelle: Messager et al. (2016), HydroLAKES. Lizenz / Bedingungen: CC BY 4.0."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "HydroLAKES",
+              "url": "https://www.hydrosheds.org/products/hydrolakes"
+            },
+            {
+              "label": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ]
+        },
+        {
+          "id": "syke-depths",
+          "name": "SYKE measured depth data",
+          "description": {
+            "en": "Imported measured depth zones. Survey coverage varies; these data are not certified for navigation. Credit: Lähde: SYKE. Licence / terms: CC BY 4.0.",
+            "ru": "Импортированные измеренные зоны глубин. Покрытие съёмок различается; данные не предназначены для навигации. Атрибуция: Lähde: SYKE. Лицензия / условия: CC BY 4.0.",
+            "uk": "Імпортовані виміряні зони глибин. Покриття зйомок різниться; дані не призначені для навігації. Атрибуція: Lähde: SYKE. Ліцензія / умови: CC BY 4.0.",
+            "de": "Importierte gemessene Tiefenzonen. Vermessungsabdeckung variiert; nicht zur Navigation zertifiziert. Quellenangabe: Lähde: SYKE. Lizenz / Bedingungen: CC BY 4.0."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "SYKE use licence",
+              "url": "https://www.syke.fi/en/environmental-data/use-license-and-responsibilities"
+            },
+            {
+              "label": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ]
+        },
+        {
+          "id": "nve",
+          "name": "NVE Innsjødatabase",
+          "description": {
+            "en": "Imported depth observations, contours and survey metadata. Unverified observations may be withheld. Credit: Norges vassdrags- og energidirektorat (NVE). Licence / terms: NLOD 1.0 for the pinned imported dataset.",
+            "ru": "Импортированные промеры, изобаты и сведения о съёмках. Непроверенные наблюдения могут не показываться. Источник: Norges vassdrags- og energidirektorat (NVE). Лицензия / условия: NLOD 1.0 for the pinned imported dataset.",
+            "uk": "Імпортовані проміри, ізобати та відомості про зйомки. Неперевірені спостереження можуть не показуватися. Джерело: Norges vassdrags- og energidirektorat (NVE). Ліцензія / умови: NLOD 1.0 for the pinned imported dataset.",
+            "de": "Importierte Tiefenbeobachtungen, Konturen und Vermessungsmetadaten. Ungeprüfte Beobachtungen können zurückgehalten werden. Quelle: Norges vassdrags- og energidirektorat (NVE). Lizenz / Bedingungen: NLOD 1.0 for the pinned imported dataset."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "Dataset metadata",
+              "url": "https://kartkatalog.geonorge.no/metadata/innsjoedatabase/823b8639-9a49-41bf-8571-3608435eb149"
+            },
+            {
+              "label": "NLOD 1.0",
+              "url": "https://data.norge.no/nlod/en/1.0"
+            }
+          ]
+        },
+        {
+          "id": "globathy",
+          "name": "GLOBathy v1",
+          "description": {
+            "en": "Modelled bathymetry grids, not measured underwater features. Credit: Khazaei et al. (2022), GLOBathy. Licence / terms: CC0 1.0 for the selected primary figshare v1 deposit.",
+            "ru": "Модельные растры батиметрии, а не измеренные подводные формы. Источник: Khazaei et al. (2022), GLOBathy. Лицензия / условия: CC0 1.0 for the selected primary figshare v1 deposit.",
+            "uk": "Модельні растри батиметрії, а не виміряні підводні форми. Джерело: Khazaei et al. (2022), GLOBathy. Ліцензія / умови: CC0 1.0 for the selected primary figshare v1 deposit.",
+            "de": "Modellierte Bathymetrieraster, keine gemessenen Unterwasserstrukturen. Quelle: Khazaei et al. (2022), GLOBathy. Lizenz / Bedingungen: CC0 1.0 for the selected primary figshare v1 deposit."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "Pinned v1 deposit",
+              "url": "https://doi.org/10.6084/m9.figshare.13404635.v1"
+            },
+            {
+              "label": "CC0 1.0",
+              "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "species",
+      "title": {
+        "en": "Species and biological references",
+        "ru": "Виды и биологические справочники",
+        "uk": "Види й біологічні довідники",
+        "de": "Arten und biologische Referenzen"
+      },
+      "entries": [
+        {
+          "id": "catalogue-of-life",
+          "name": "Catalogue of Life",
+          "description": {
+            "en": "Taxonomy and names in the versioned species catalogue. Record-level source and release references are retained. Licence / terms: CC BY 4.0 for the imported slice; upstream record terms remain applicable.",
+            "ru": "Таксономия и названия в версионном справочнике видов. Источники записей и ссылки на выпуски сохранены. Лицензия / условия: CC BY 4.0 for the imported slice; upstream record terms remain applicable.",
+            "uk": "Таксономія й назви у версійному довіднику видів. Джерела записів та посилання на випуски збережено. Ліцензія / умови: CC BY 4.0 for the imported slice; upstream record terms remain applicable.",
+            "de": "Taxonomie und Namen im versionierten Artenkatalog. Quellen und Versionsverweise der Datensätze bleiben erhalten. Lizenz / Bedingungen: CC BY 4.0 for the imported slice; upstream record terms remain applicable."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "Metadata",
+              "url": "https://www.catalogueoflife.org/data/metadata"
+            },
+            {
+              "label": "Citation",
+              "url": "https://www.catalogueoflife.org/howto/cite"
+            },
+            {
+              "label": "CC BY 4.0",
+              "url": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          ]
+        },
+        {
+          "id": "fishbase",
+          "name": "FishBase v26.06",
+          "description": {
+            "en": "Names and biological, habitat and geographic references. Public terms restrict commercial reuse; additional rights require separate permission. This register does not grant reuse rights. Licence / terms: CC BY-NC 3.0 under the public FishBase terms.",
+            "ru": "Названия, биологические, экологические и географические сведения. Публичные условия ограничивают коммерческое использование; дополнительные права требуют отдельного разрешения. Этот реестр не предоставляет прав на повторное использование. Лицензия / условия: CC BY-NC 3.0 under the public FishBase terms.",
+            "uk": "Назви, біологічні, екологічні та географічні відомості. Публічні умови обмежують комерційне використання; додаткові права потребують окремого дозволу. Цей реєстр не надає прав на повторне використання. Ліцензія / умови: CC BY-NC 3.0 under the public FishBase terms.",
+            "de": "Namen sowie biologische, ökologische und geografische Referenzen. Öffentliche Bedingungen beschränken kommerzielle Nachnutzung; zusätzliche Rechte erfordern eine gesonderte Erlaubnis. Dieses Verzeichnis erteilt keine Nutzungsrechte. Lizenz / Bedingungen: CC BY-NC 3.0 under the public FishBase terms."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "FishBase API licence",
+              "url": "https://fishbaseapi.readme.io/reference/license"
+            },
+            {
+              "label": "CC BY-NC 3.0",
+              "url": "https://creativecommons.org/licenses/by-nc/3.0/"
+            }
+          ]
+        },
+        {
+          "id": "gbif",
+          "name": "GBIF and original occurrence publishers",
+          "description": {
+            "en": "Imported species-occurrence records retain their original dataset, publisher and per-record licence. Presence does not establish abundance. Licence / terms: CC0 or CC BY 4.0 per accepted record.",
+            "ru": "Импортированные наблюдения видов сохраняют исходный набор, издателя и лицензию записи. Наличие вида не подтверждает численность. Лицензия / условия: CC0 or CC BY 4.0 per accepted record.",
+            "uk": "Імпортовані спостереження видів зберігають вихідний набір, видавця та ліцензію запису. Наявність виду не підтверджує чисельність. Ліцензія / умови: CC0 or CC BY 4.0 per accepted record.",
+            "de": "Importierte Artvorkommen behalten Ursprungsdatensatz, Herausgeber und Datensatzlizenz. Ein Vorkommen belegt keine Häufigkeit. Lizenz / Bedingungen: CC0 or CC BY 4.0 per accepted record."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "GBIF data-user agreement",
+              "url": "https://www.gbif.org/terms/data-user"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "images",
+      "title": {
+        "en": "Photographs and satellite imagery",
+        "ru": "Фотографии и спутниковые изображения",
+        "uk": "Фотографії й супутникові зображення",
+        "de": "Fotos und Satellitenbilder"
+      },
+      "entries": [
+        {
+          "id": "wikimedia",
+          "name": "Wikimedia Commons / Wikidata",
+          "description": {
+            "en": "Waterbody photographs carry individual authors and licences; Wikidata may assist matching. The existing credit on each photo remains in place. Licence / terms: Per file: public domain, CC0, CC BY or CC BY-SA; exact version and author are file-specific.",
+            "ru": "У фотографий водоёмов свои авторы и лицензии; Wikidata может помогать сопоставлению. Существующая подпись на каждом фото сохраняется. Лицензия / условия: Per file: public domain, CC0, CC BY or CC BY-SA; exact version and author are file-specific.",
+            "uk": "Фотографії водойм мають власних авторів і ліцензії; Wikidata може допомагати зіставленню. Наявний підпис на кожному фото зберігається. Ліцензія / умови: Per file: public domain, CC0, CC BY or CC BY-SA; exact version and author are file-specific.",
+            "de": "Gewässerfotos haben individuelle Urheber und Lizenzen; Wikidata kann die Zuordnung unterstützen. Bestehende Quellenhinweise an jedem Foto bleiben erhalten. Lizenz / Bedingungen: Per file: public domain, CC0, CC BY or CC BY-SA; exact version and author are file-specific."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "Commons reuse rules",
+              "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia"
+            },
+            {
+              "label": "Wikidata CC0",
+              "url": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+            }
+          ]
+        },
+        {
+          "id": "copernicus",
+          "name": "Copernicus Sentinel-2",
+          "description": {
+            "en": "Processed satellite previews. Contains modified Copernicus Sentinel data; the acquisition year is retained with each image. Licence / terms: Copernicus Sentinel Data Legal Notice.",
+            "ru": "Обработанные спутниковые превью. Contains modified Copernicus Sentinel data; год съёмки сохраняется с изображением. Лицензия / условия: Copernicus Sentinel Data Legal Notice.",
+            "uk": "Оброблені супутникові прев’ю. Contains modified Copernicus Sentinel data; рік зйомки зберігається із зображенням. Ліцензія / умови: Copernicus Sentinel Data Legal Notice.",
+            "de": "Verarbeitete Satellitenvorschaubilder. Contains modified Copernicus Sentinel data; das Aufnahmejahr bleibt beim Bild erhalten. Lizenz / Bedingungen: Copernicus Sentinel Data Legal Notice."
+          },
+          "status": {
+            "en": "Data source; availability depends on coverage and imported records.",
+            "ru": "Источник данных; доступность зависит от покрытия и импортированных записей.",
+            "uk": "Джерело даних; доступність залежить від покриття та імпортованих записів.",
+            "de": "Datenquelle; Verfügbarkeit hängt von Abdeckung und importierten Datensätzen ab."
+          },
+          "links": [
+            {
+              "label": "Sentinel data legal notice",
+              "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "external-services",
+      "title": {
+        "en": "Accounts, diagnostics and AI services",
+        "ru": "Аккаунты, диагностика и ИИ-сервисы",
+        "uk": "Облікові записи, діагностика й ШІ-сервіси",
+        "de": "Konten, Diagnose und KI-Dienste"
+      },
+      "entries": [
+        {
+          "id": "google-sign-in",
+          "name": "Google Sign-In",
+          "description": {
+            "en": "Optional account authentication; API and branding terms are separate from SDK software licences. Licence / terms: Google APIs Terms and OAuth policies.",
+            "ru": "Необязательная аутентификация аккаунта; условия API и бренда отличаются от лицензий программных SDK. Лицензия / условия: Google APIs Terms and OAuth policies.",
+            "uk": "Необов’язкова автентифікація облікового запису; умови API та бренду відрізняються від ліцензій програмних SDK. Ліцензія / умови: Google APIs Terms and OAuth policies.",
+            "de": "Optionale Kontoanmeldung; API- und Markenbedingungen unterscheiden sich von SDK-Softwarelizenzen. Lizenz / Bedingungen: Google APIs Terms and OAuth policies."
+          },
+          "status": {
+            "en": "External service; availability depends on the enabled feature.",
+            "ru": "Внешний сервис; доступность зависит от включённой функции.",
+            "uk": "Зовнішній сервіс; доступність залежить від увімкненої функції.",
+            "de": "Externer Dienst; Verfügbarkeit hängt von der aktivierten Funktion ab."
+          },
+          "links": [
+            {
+              "label": "Google APIs Terms",
+              "url": "https://developers.google.com/terms"
+            },
+            {
+              "label": "OAuth policies",
+              "url": "https://developers.google.com/identity/protocols/oauth2/policies"
+            }
+          ]
+        },
+        {
+          "id": "sentry",
+          "name": "Sentry",
+          "description": {
+            "en": "Error monitoring with data-minimisation filters. SDK licences are separate from the hosted service terms. Licence / terms: Sentry service terms.",
+            "ru": "Мониторинг ошибок с фильтрами минимизации данных. Лицензии SDK отличаются от условий облачного сервиса. Лицензия / условия: Sentry service terms.",
+            "uk": "Моніторинг помилок із фільтрами мінімізації даних. Ліцензії SDK відрізняються від умов хмарного сервісу. Ліцензія / умови: Sentry service terms.",
+            "de": "Fehlerüberwachung mit Filtern zur Datenminimierung. SDK-Lizenzen sind von den Bedingungen des gehosteten Dienstes getrennt. Lizenz / Bedingungen: Sentry service terms."
+          },
+          "status": {
+            "en": "External service; availability depends on the enabled feature.",
+            "ru": "Внешний сервис; доступность зависит от включённой функции.",
+            "uk": "Зовнішній сервіс; доступність залежить від увімкненої функції.",
+            "de": "Externer Dienst; Verfügbarkeit hängt von der aktivierten Funktion ab."
+          },
+          "links": [
+            {
+              "label": "Terms",
+              "url": "https://sentry.io/terms/"
+            }
+          ]
+        },
+        {
+          "id": "openai",
+          "name": "OpenAI API",
+          "description": {
+            "en": "Integrated AI provider for interpretation of supplied facts and permitted images. Model registration does not enable generation. Licence / terms: OpenAI Services Agreement.",
+            "ru": "Подключаемый ИИ-поставщик для интерпретации переданных фактов и разрешённых изображений. Регистрация модели не включает генерацию. Лицензия / условия: OpenAI Services Agreement.",
+            "uk": "Підключуваний ШІ-постачальник для інтерпретації переданих фактів і дозволених зображень. Реєстрація моделі не вмикає генерацію. Ліцензія / умови: OpenAI Services Agreement.",
+            "de": "Integrierter KI-Anbieter zur Interpretation übergebener Fakten und zulässiger Bilder. Eine Modellregistrierung aktiviert keine Generierung. Lizenz / Bedingungen: OpenAI Services Agreement."
+          },
+          "status": {
+            "en": "API adapter integrated; listing a model does not activate AI calls.",
+            "ru": "API-адаптер реализован; регистрация модели не включает обращения к ИИ.",
+            "uk": "API-адаптер реалізовано; реєстрація моделі не вмикає звернення до ШІ.",
+            "de": "API-Adapter integriert; die Registrierung eines Modells aktiviert keine KI-Aufrufe."
+          },
+          "links": [
+            {
+              "label": "Services Agreement",
+              "url": "https://openai.com/policies/services-agreement/"
+            }
+          ]
+        },
+        {
+          "id": "anthropic",
+          "name": "Anthropic API",
+          "description": {
+            "en": "Integrated fallback AI provider. Provider activation, model selection and budgets are configured separately. Licence / terms: Anthropic Commercial Terms.",
+            "ru": "Подключаемый резервный ИИ-поставщик. Активация, выбор моделей и бюджеты настраиваются отдельно. Лицензия / условия: Anthropic Commercial Terms.",
+            "uk": "Підключуваний резервний ШІ-постачальник. Активація, вибір моделей і бюджети налаштовуються окремо. Ліцензія / умови: Anthropic Commercial Terms.",
+            "de": "Integrierter KI-Ersatzanbieter. Aktivierung, Modellauswahl und Budgets werden gesondert konfiguriert. Lizenz / Bedingungen: Anthropic Commercial Terms."
+          },
+          "status": {
+            "en": "API adapter integrated; listing a model does not activate AI calls.",
+            "ru": "API-адаптер реализован; регистрация модели не включает обращения к ИИ.",
+            "uk": "API-адаптер реалізовано; реєстрація моделі не вмикає звернення до ШІ.",
+            "de": "API-Adapter integriert; die Registrierung eines Modells aktiviert keine KI-Aufrufe."
+          },
+          "links": [
+            {
+              "label": "Commercial Terms",
+              "url": "https://www.anthropic.com/legal/commercial-terms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": {
+        "en": "Research and calculation references",
+        "ru": "Исследования и расчётные методы",
+        "uk": "Дослідження й розрахункові методи",
+        "de": "Forschung und Berechnungsgrundlagen"
+      },
+      "entries": [
+        {
+          "id": "research-register",
+          "name": "FishTactix research references",
+          "description": {
+            "en": "Experimental bite and temperature models use documented studies and historical datasets. Individual licences and citations remain in the public research registers; a research source is not a live data feed. Licence / terms: Per original dataset and publication; no blanket licence.",
+            "ru": "Экспериментальные модели клёва и температуры опираются на описанные исследования и исторические наборы. Лицензии и цитирования каждого набора сохранены в публичных исследовательских реестрах; исследовательский источник не является текущим потоком данных. Лицензия / условия: Per original dataset and publication; no blanket licence.",
+            "uk": "Експериментальні моделі кльову й температури спираються на описані дослідження та історичні набори. Ліцензії й цитування кожного набору збережено в публічних дослідницьких реєстрах; дослідницьке джерело не є поточним потоком даних. Ліцензія / умови: Per original dataset and publication; no blanket licence.",
+            "de": "Experimentelle Biss- und Temperaturmodelle nutzen dokumentierte Studien und historische Datensätze. Einzelne Lizenzen und Quellenangaben bleiben in öffentlichen Forschungsregistern erhalten; Forschungsquellen sind keine aktuellen Datenfeeds. Lizenz / Bedingungen: Per original dataset and publication; no blanket licence."
+          },
+          "status": {
+            "en": "Historical research or calibration; not a live measurement feed.",
+            "ru": "Исторические исследования или калибровка; не поток текущих измерений.",
+            "uk": "Історичні дослідження або калібрування; не потік поточних вимірювань.",
+            "de": "Historische Forschung oder Kalibrierung; kein Dienst für aktuelle Messwerte."
+          },
+          "links": [
+            {
+              "label": "Research audit",
+              "url": "https://github.com/karabilo214/fishing/blob/main/docs/SESSION_DATA_AUDIT.md"
+            },
+            {
+              "label": "Temperature references",
+              "url": "https://github.com/karabilo214/fishing/blob/main/docs/WATER_TEMPERATURE.md"
+            },
+            {
+              "label": "Source register",
+              "url": "https://github.com/karabilo214/fishing/blob/main/tools/bite_research/group_sources.json"
+            }
+          ]
+        },
+        {
+          "id": "astronomy-methods",
+          "name": "Local astronomy calculations",
+          "description": {
+            "en": "Sun and Moon calculations use NOAA solar equations and Meeus lunar approximations; these are local calculations, not an external observation service. Licence / terms: Method references; original publication rights apply.",
+            "ru": "Расчёты Солнца и Луны используют солнечные формулы NOAA и лунные приближения Meeus; это локальный расчёт, а не внешний сервис наблюдений. Лицензия / условия: Method references; original publication rights apply.",
+            "uk": "Розрахунки Сонця й Місяця використовують сонячні формули NOAA та місячні наближення Meeus; це локальний розрахунок, а не зовнішній сервіс спостережень. Ліцензія / умови: Method references; original publication rights apply.",
+            "de": "Sonnen- und Mondberechnungen verwenden NOAA-Sonnenformeln und Meeus-Mondnäherungen; lokale Berechnungen, kein externer Beobachtungsdienst. Lizenz / Bedingungen: Method references; original publication rights apply."
+          },
+          "status": {
+            "en": "Historical research or calibration; not a live measurement feed.",
+            "ru": "Исторические исследования или калибровка; не поток текущих измерений.",
+            "uk": "Історичні дослідження або калібрування; не потік поточних вимірювань.",
+            "de": "Historische Forschung oder Kalibrierung; kein Dienst für aktuelle Messwerte."
+          },
+          "links": [
+            {
+              "label": "NOAA calculation details",
+              "url": "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "software",
+      "title": {
+        "en": "Software components",
+        "ru": "Программные компоненты",
+        "uk": "Програмні компоненти",
+        "de": "Softwarekomponenten"
+      },
+      "entries": [
+        {
+          "id": "mobile-software",
+          "name": "Flutter and mobile packages",
+          "description": {
+            "en": "The application includes a Software licences screen generated from notices bundled with the installed build. It covers Flutter and registered third-party packages; versions depend on the build. Licence / terms: Per bundled package; Flutter BSD-3-Clause.",
+            "ru": "В приложении есть экран «Лицензии компонентов» с уведомлениями, включёнными в установленную сборку. Он содержит Flutter и зарегистрированные сторонние пакеты; версии зависят от сборки. Лицензия / условия: Per bundled package; Flutter BSD-3-Clause.",
+            "uk": "У застосунку є екран «Ліцензії компонентів» із повідомленнями, включеними до встановленої збірки. Він містить Flutter та зареєстровані сторонні пакети; версії залежать від збірки. Ліцензія / умови: Per bundled package; Flutter BSD-3-Clause.",
+            "de": "Die App enthält eine Ansicht für Softwarelizenzen aus den Hinweisen des installierten Builds. Sie umfasst Flutter und registrierte Drittanbieterpakete; Versionen hängen vom Build ab. Lizenz / Bedingungen: Per bundled package; Flutter BSD-3-Clause."
+          },
+          "status": {
+            "en": "Software licensing is separate from data and service terms.",
+            "ru": "Лицензии программных компонентов отличаются от условий данных и сервисов.",
+            "uk": "Ліцензії програмних компонентів відрізняються від умов даних і сервісів.",
+            "de": "Softwarelizenzen sind von Datenlizenzen und Dienstbedingungen getrennt."
+          },
+          "links": [
+            {
+              "label": "Flutter licence",
+              "url": "https://github.com/flutter/flutter/blob/master/LICENSE"
+            },
+            {
+              "label": "MapLibre Native licence",
+              "url": "https://github.com/maplibre/maplibre-native/blob/main/LICENSE.md"
+            },
+            {
+              "label": "Package inventory",
+              "url": "https://github.com/karabilo214/fishing/blob/main/mobile/pubspec.lock"
+            }
+          ]
+        },
+        {
+          "id": "server-software",
+          "name": "Server and administration software",
+          "description": {
+            "en": "The service uses Laravel, Vue, PostgreSQL, PostGIS and Redis. Component licences apply to their code, not to third-party data or hosted APIs. Licence / terms: Laravel MIT; Vue MIT; PostgreSQL License; PostGIS GPL; Redis version-specific licensing.",
+            "ru": "Сервис использует Laravel, Vue, PostgreSQL, PostGIS и Redis. Лицензии компонентов относятся к их коду, а не к сторонним данным или облачным API. Лицензия / условия: Laravel MIT; Vue MIT; PostgreSQL License; PostGIS GPL; Redis version-specific licensing.",
+            "uk": "Сервіс використовує Laravel, Vue, PostgreSQL, PostGIS і Redis. Ліцензії компонентів стосуються їхнього коду, а не сторонніх даних або хмарних API. Ліцензія / умови: Laravel MIT; Vue MIT; PostgreSQL License; PostGIS GPL; Redis version-specific licensing.",
+            "de": "Der Dienst verwendet Laravel, Vue, PostgreSQL, PostGIS und Redis. Komponentenlizenzen betreffen deren Code, nicht fremde Daten oder gehostete APIs. Lizenz / Bedingungen: Laravel MIT; Vue MIT; PostgreSQL License; PostGIS GPL; Redis version-specific licensing."
+          },
+          "status": {
+            "en": "Software licensing is separate from data and service terms.",
+            "ru": "Лицензии программных компонентов отличаются от условий данных и сервисов.",
+            "uk": "Ліцензії програмних компонентів відрізняються від умов даних і сервісів.",
+            "de": "Softwarelizenzen sind von Datenlizenzen und Dienstbedingungen getrennt."
+          },
+          "links": [
+            {
+              "label": "Laravel MIT",
+              "url": "https://github.com/laravel/framework/blob/13.x/LICENSE.md"
+            },
+            {
+              "label": "Vue MIT",
+              "url": "https://github.com/vuejs/core/blob/main/LICENSE"
+            },
+            {
+              "label": "PostgreSQL licence",
+              "url": "https://www.postgresql.org/about/licence/"
+            },
+            {
+              "label": "PostGIS licence",
+              "url": "https://github.com/postgis/postgis/blob/master/COPYING"
+            },
+            {
+              "label": "Redis licensing",
+              "url": "https://redis.io/legal/licenses/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1204,5 +1204,8 @@
       }
     }
   },
-  "fishingLocalOnly": "Stored on this device. Session sync is not available yet."
+  "fishingLocalOnly": "Stored on this device. Session sync is not available yet.",
+  "sourcesTitle": "Data sources and licences",
+  "sourcesWebsite": "Open website",
+  "softwareLicenses": "Software licences"
 }

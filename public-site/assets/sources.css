@@ -1,0 +1,8 @@
+.languages { position: static; display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 16px 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; max-height: none; }
+.languages a { min-height: 44px; display: inline-flex; align-items: center; font-size: 1rem; padding: 0 8px; }
+.languages a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
+.source-entry { padding: 4px 0 24px; border-bottom: 1px solid var(--border); scroll-margin-top: 24px; }
+.source-status { border-left: 3px solid var(--primary); padding-left: 16px; }
+.source-links { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; padding-left: 0; }
+.source-links li { margin: 0; padding: 0; }
+.source-links a { display: inline-flex; min-height: 44px; align-items: center; }
