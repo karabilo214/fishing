@@ -13,6 +13,7 @@ use stdClass;
 /** Positive field selection. Never recursively forward arbitrary input objects or user prose. */
 final readonly class InputDisclosure
 {
+    public const string PLACE_PHOTO_VERSION = 'ai-place-photo-disclosure/v1';
     public const string FISH_VISION_VERSION = 'ai-fish-recognition-disclosure/v1';
     public const string VISION_VERSION = 'ai-tackle-recognition-disclosure/v1';
     public const string VERSION = 'ai-disclosure/v2';
@@ -61,8 +62,15 @@ final readonly class InputDisclosure
             }
             return new Disclosure(json_encode($profile, JSON_THROW_ON_ERROR), [], new stdClass());
         }
+        $placePhoto = ($input->schema_version ?? null) === 'ai-place-photo-analysis-input/v1';
+        if ($placePhoto && (($input->task_type ?? null) !== 'PHOTO_ANALYSIS' || ($input->grid ?? null) !== 'frame-grid-3x3/v1' || !is_array($input->photos ?? null) || count($input->photos) !== 1 || !$input->photos[0] instanceof stdClass || !in_array($input->photos[0]->media_type ?? null, ['image/jpeg','image/webp'], true))) {
+            throw new AiDisclosureUnavailable();
+        }
+        if ($placePhoto && $input->tackle !== []) {
+            throw new AiDisclosureUnavailable();
+        }
         foreach (['relevant_history', 'constraints', 'photos'] as $field) {
-            if ($input->{$field} !== []) {
+            if ($input->{$field} !== [] && !($placePhoto && $field === 'photos')) {
                 // These modules need reviewed task-specific extraction / sanitized media before transport.
                 throw new AiDisclosureUnavailable();
             }
@@ -86,9 +94,15 @@ final readonly class InputDisclosure
             if (! in_array($base, self::SECTIONS, true) || ! $section instanceof stdClass) {
                 throw new AiDisclosureUnavailable();
             }
+            if ($placePhoto && !in_array($name, ['waterbody','depths'], true)) {
+                throw new AiDisclosureUnavailable();
+            }
             $data = null;
             if ($section->data !== null) {
                 $shape = self::DATA[$base] ?? null;
+                if ($placePhoto && $base === 'waterbody') {
+                    $shape = ['country_code' => 'country','kind' => '=lake,river,reservoir,regulated_lake,pond,canal,unknown','area_m2' => 'number'];
+                }
                 if ($shape === null) {
                     throw new AiDisclosureUnavailable();
                 }
@@ -122,7 +136,7 @@ final readonly class InputDisclosure
         if (AiTaskType::tryFrom($input->task_type) === AiTaskType::DailyRecommendation || $ranking) {
             $facts['period'] = $this->select($input->facts->period, ['start' => 'instant', 'end_exclusive' => 'instant']);
         }
-        $document = ['schema_version' => $ranking ? self::RANKING_VERSION : self::VERSION, 'task_type' => $input->task_type,
+        $document = ['schema_version' => $placePhoto ? self::PLACE_PHOTO_VERSION : ($ranking ? self::RANKING_VERSION : self::VERSION), 'task_type' => $input->task_type,
             'language' => $language, 'facts' => $facts];
         if ($ranking) {
             if (! is_array($input->candidates)) {
@@ -136,6 +150,10 @@ final readonly class InputDisclosure
                 }
                 $document['candidates'][] = ['id' => $candidate->id];
             }
+        }
+        if ($placePhoto) {
+            $document['photos'] = [['id' => 'photo_1','media_type' => $input->photos[0]->media_type]];
+            $document['grid'] = 'frame-grid-3x3/v1';
         }
         $tackleAliases = [];
         if (! is_array($input->tackle) || count($input->tackle) > 1000) {

@@ -111,7 +111,7 @@ final readonly class GenerationGateway implements AiGeneration
             'disclosure_version' => $vision ? $visionVersion : ($primary->inputContractVersion === 'ai-ranking-input/v1' ? InputDisclosure::RANKING_VERSION : InputDisclosure::VERSION),
             'attempt_timeout_seconds' => $policy->attemptTimeoutSeconds, 'total_timeout_seconds' => $policy->totalTimeoutSeconds,
             'candidates' => array_map(fn(AiTaskConfiguration $c): array => [
-                'adapter_revision' => $this->adapters->revision($c->provider),
+                'adapter_revision' => $this->adapters->configurationRevision($c),
                 'task_version' => $c->version, 'model_key' => $c->modelKey, 'provider' => $c->provider, 'remote_model' => $c->remoteModel,
                 'instruction_version' => $c->instructionVersion, 'instruction_sha256' => $c->instructionSha256,
                 'input_contract_version' => $c->inputContractVersion, 'output_contract_version' => $c->outputContractVersion,

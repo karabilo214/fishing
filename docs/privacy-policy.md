@@ -120,6 +120,14 @@ Catch details can be entered during or after a session. They may include a speci
 
 These fishing-session records currently remain on the device; starting, reopening or completing them does not upload them or call an external AI provider. Account-owned records are kept locally at sign-out or session expiry and become available again only after sign-in to that same account. Guest records are transferred only with your approval; declining transfer removes the guest records. If both the guest and account have an active session, you choose which to continue; the other is completed at transfer time and both records are kept. Retaining a local record does not provide a cloud backup. The current session feature does not contribute private records to shared fishing-pressure aggregates.
 
+### 2.10. Optional fishing-place photo analysis
+
+Taking a new place photograph can start or continue a local fishing session. Taking, saving or uploading that photograph does not itself request AI analysis. A new place-photo analysis is a separate explicit action for a verified account, subject to the enabled feature, available AI package allowance and server spending limits. Before submitting, the App explains the one-unit charge and the information sent. Reading a stored result does not start another paid analysis.
+
+For an analysis, the server prepares a private, metadata-cleaned copy with its longest edge at most 1024 pixels, as described in section 2.7. Visible people, surroundings and text can still contain personal information. The request includes the task, language, a description of the image's A1–C3 frame grid and, when available, limited waterbody and depth context. This context can include country, waterbody type and area, reported or modelled depth ranges/statuses, source references replaced by request-local aliases, and freshness information. It excludes account identifiers, persistent photo and waterbody identifiers, place names, coordinates, original source URLs, session history and tackle notes. The photograph is sent in the request without a public photo URL.
+
+The result separates visible observations from tentative assumptions. Frame cells do not establish coordinates, distances or depths, and the analysis does not confirm fish presence or lawful access. Requests and results are stored privately; opening an existing result does not reanalyse the photograph. Leaving an account clears the local analysis cache while keeping the separately retained local fishing-session records described in section 2.9. External AI calls remain disabled in the current configuration.
+
 ## 3. Guest Mode
 
 FishTactix provides functionality that can be used without creating an account.

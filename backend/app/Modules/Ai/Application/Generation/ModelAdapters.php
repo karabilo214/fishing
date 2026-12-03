@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Modules\Ai\Application\Generation;
 
 use App\Shared\Contracts\Ai\AiModelAdapter;
+use App\Shared\Contracts\Ai\AiTaskAdapterRevision;
+use App\Shared\Contracts\Ai\AiTaskConfiguration;
 use LogicException;
 
 final readonly class ModelAdapters
@@ -41,5 +43,10 @@ final readonly class ModelAdapters
     public function revision(string $provider): ?string
     {
         return ($this->adapters[$provider] ?? null)?->revision();
+    }
+    public function configurationRevision(AiTaskConfiguration $configuration): ?string
+    {
+        $adapter = $this->adapters[$configuration->provider] ?? null;
+        return $adapter instanceof AiTaskAdapterRevision ? $adapter->revisionFor($configuration) : $adapter?->revision();
     }
 }

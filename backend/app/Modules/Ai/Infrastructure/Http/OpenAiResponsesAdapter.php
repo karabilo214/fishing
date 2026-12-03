@@ -11,7 +11,7 @@ use App\Shared\Contracts\Ai\AiModelReplyStatus;
 use SensitiveParameter;
 use stdClass;
 
-final readonly class OpenAiResponsesAdapter implements \App\Shared\Contracts\Ai\AiVisionAdapter
+final readonly class OpenAiResponsesAdapter implements \App\Shared\Contracts\Ai\AiVisionAdapter, \App\Shared\Contracts\Ai\AiTaskAdapterRevision
 {
     public function __construct(private ProviderSettings $settings, private AiHttpTransport $http) {}
     public function provider(): string
@@ -21,6 +21,12 @@ final readonly class OpenAiResponsesAdapter implements \App\Shared\Contracts\Ai\
     public function revision(): string
     {
         return 'openai-responses/v2';
+    }
+    public function revisionFor(\App\Shared\Contracts\Ai\AiTaskConfiguration $configuration): string
+    {
+        return \App\Modules\Ai\Application\Generation\VisionContracts::disclosure($configuration)
+            === \App\Modules\Ai\Application\Privacy\InputDisclosure::PLACE_PHOTO_VERSION
+            ? 'openai-responses/v3-place-photo' : $this->revision();
     }
     public function available(): bool
     {

@@ -508,3 +508,14 @@ class FishingPlacePhotos extends Table {
     'FOREIGN KEY (owner_id, session_id) REFERENCES fishing_sessions (owner_id, id)',
   ];
 }
+
+/// Owner-scoped explicit place-photo analyses and validated cached results.
+@DataClassName('PhotoAnalysisRow')
+class PhotoAnalyses extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get id => text()();
+  TextColumn get payload => text()();
+  DateTimeColumn get updatedAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, id};
+}

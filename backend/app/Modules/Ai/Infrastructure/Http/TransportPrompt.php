@@ -30,11 +30,11 @@ final class TransportPrompt
         } catch (JsonException) {
             throw new AiCallFailure(allowFallback: false);
         }
-        if (! $input instanceof stdClass || ! in_array(($input->schema_version ?? null), [InputDisclosure::VERSION, InputDisclosure::RANKING_VERSION, InputDisclosure::VISION_VERSION, InputDisclosure::FISH_VISION_VERSION], true)
+        if (! $input instanceof stdClass || ! in_array(($input->schema_version ?? null), [InputDisclosure::VERSION, InputDisclosure::RANKING_VERSION, InputDisclosure::VISION_VERSION, InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true)
             || ($input->task_type ?? null) !== $call->configuration->task->value || ! $schema instanceof stdClass) {
             throw new AiCallFailure(allowFallback: false);
         }
-        if (in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION], true)) {
+        if (in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true)) {
             try {
                 $expected = \App\Modules\Ai\Application\Generation\VisionContracts::disclosure($call->configuration);
             } catch (\App\Shared\Contracts\Ai\AiUnavailable) {
@@ -45,6 +45,14 @@ final class TransportPrompt
                 throw new AiCallFailure(allowFallback: false);
             }
             $allowed = ['schema_version','task_type','language','photos'];
+            if ($input->schema_version === InputDisclosure::PLACE_PHOTO_VERSION) {
+                $allowed[] = 'grid';
+                $allowed[] = 'facts';
+                if (($input->grid ?? null) !== 'frame-grid-3x3/v1' || ! ($input->facts ?? null) instanceof stdClass) {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+                self::photoFacts($input->facts);
+            }
             if ($input->schema_version === InputDisclosure::FISH_VISION_VERSION) {
                 $allowed[] = 'reference';
                 if (!property_exists($input, 'reference')) {
@@ -83,7 +91,7 @@ final class TransportPrompt
             }
         }
         if ($call->images !== []) {
-            if (!in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION], true) || ! $call->configuration->acceptsImages) {
+            if (!in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true) || ! $call->configuration->acceptsImages) {
                 throw new AiCallFailure(allowFallback: false);
             }
             foreach ($call->images as $image) {
@@ -96,9 +104,77 @@ final class TransportPrompt
                     throw new AiCallFailure(allowFallback: false);
                 }
             }
-        } elseif (in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION], true)) {
+        } elseif (in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true)) {
             throw new AiCallFailure(allowFallback: false);
         }
         return $call->configuration->instruction . "\n\nReturn exactly one JSON object conforming to the following JSON Schema. Do not use Markdown fences.\n" . $call->outputSchema;
+    }
+    private static function photoFacts(stdClass $facts): void
+    {
+        $keys = array_keys(get_object_vars($facts));
+        sort($keys);
+        if ($keys !== ['collected_at', 'gaps', 'sections']
+            || ! is_string($facts->collected_at) || ! \Opis\JsonSchema\Formats\DateTimeFormats::dateTime($facts->collected_at)
+            || ! $facts->sections instanceof stdClass || ! is_array($facts->gaps)) {
+            throw new AiCallFailure(allowFallback: false);
+        }
+        foreach ($facts->gaps as $gap) {
+            if (! is_string($gap) || ! in_array($gap, ['waterbody', 'depths'], true)) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+        }
+        foreach (get_object_vars($facts->sections) as $name => $section) {
+            if (! in_array($name, ['waterbody', 'depths'], true) || ! $section instanceof stdClass) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            $keys = array_keys(get_object_vars($section));
+            sort($keys);
+            if ($keys !== ['data', 'expires_at', 'reason', 'sources', 'stale', 'status']
+                || ! in_array($section->status, ['available', 'partial', 'missing'], true) || ! is_bool($section->stale)
+                || ! in_array($section->reason, [null, 'data_unavailable', 'partial_data'], true)
+                || ! is_array($section->sources) || ! self::photoInstant($section->expires_at)) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            foreach ($section->sources as $source) {
+                if (! $source instanceof stdClass || ! is_string($source->id ?? null)
+                    || preg_match('/^source_[1-9][0-9]*$/D', $source->id) !== 1
+                    || array_diff(array_keys(get_object_vars($source)), ['id', 'expires_at']) !== []
+                    || (property_exists($source, 'expires_at') && ! self::photoInstant($source->expires_at))) {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+            }
+            if ($section->data === null) {
+                continue;
+            }
+            if (! $section->data instanceof stdClass) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            $allowed = $name === 'waterbody' ? ['country_code', 'kind', 'area_m2']
+                : ['mode', 'mean_depth_m', 'mean_depth_status', 'deepest_measured_class_m', 'spatial_zones_included'];
+            foreach (get_object_vars($section->data) as $key => $value) {
+                if (! in_array($key, $allowed, true)) {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+                if ($value === null) {
+                    continue;
+                }
+                $valid = match ($key) {
+                    'country_code' => is_string($value) && preg_match('/^[A-Z]{2}$/D', $value) === 1,
+                    'kind' => in_array($value, ['lake', 'river', 'reservoir', 'regulated_lake', 'pond', 'canal', 'unknown'], true),
+                    'mode' => in_array($value, ['A', 'B', 'C'], true),
+                    'mean_depth_status' => in_array($value, ['reported', 'modelled', 'unknown'], true),
+                    'spatial_zones_included' => is_bool($value),
+                    default => (is_int($value) || is_float($value)) && is_finite((float) $value),
+                };
+                if (! $valid) {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+            }
+        }
+    }
+
+    private static function photoInstant(mixed $value): bool
+    {
+        return $value === null || (is_string($value) && \Opis\JsonSchema\Formats\DateTimeFormats::dateTime($value));
     }
 }

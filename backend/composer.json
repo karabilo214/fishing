@@ -46,7 +46,7 @@
         "test": [
             "Composer\\Config::disableProcessTimeout",
             "@php artisan config:clear --ansi",
-            "@php artisan test --testsuite=Architecture",
+            "@php artisan test --compact --testsuite=Architecture",
             "@php artisan test --testsuite=Unit",
             "@php artisan test --testsuite=Feature",
             "@php artisan test --testsuite=Integration,Concurrency"

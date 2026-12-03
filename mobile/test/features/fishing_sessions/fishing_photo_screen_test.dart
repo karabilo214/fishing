@@ -329,10 +329,8 @@ void fishingPhotoWidgetTests() {
       find.byKey(const ValueKey('fishing-photo-frame')),
     );
     expect(frame.width / frame.height, closeTo(4 / 3, 0.001));
-    final analyze = tester.widget<OutlinedButton>(
-      find.byKey(const ValueKey('fishing-place-analyze')),
-    );
-    expect(analyze.onPressed, isNull);
+    expect(find.byKey(const ValueKey('fishing-place-analyze')), findsNothing);
+    expect(find.textContaining('Sign in and verify'), findsOneWidget);
 
     expect(tester.takeException(), isNull);
   });

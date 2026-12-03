@@ -28,7 +28,7 @@ final readonly class AnswerValidator implements AiAnswerValidation
         if (($configuration->inputContractVersion === 'ai-ranking-input/v1') !== ($configuration->outputContractVersion === 'ai-ranking-output/v1')) {
             throw new AiResponseRejected(AiRejectionReason::Structure);
         }
-        if (! in_array($configuration->outputContractVersion, ['ai-output/v2', 'ai-ranking-output/v1', 'ai-tackle-recognition-output/v1','ai-fish-recognition-output/v1'], true)) {
+        if (! in_array($configuration->outputContractVersion, ['ai-output/v2', 'ai-ranking-output/v1', 'ai-tackle-recognition-output/v1','ai-fish-recognition-output/v1','ai-place-photo-analysis-output/v1'], true)) {
             throw new AiResponseRejected(AiRejectionReason::Structure);
         }
         try {
@@ -49,6 +49,23 @@ final readonly class AnswerValidator implements AiAnswerValidation
         }
         $facts = new FactSnapshot($input->facts, $now);
         $this->references->check($context, $input, $output, $facts, $now, $zoneIds);
+        if ($configuration->outputContractVersion === 'ai-place-photo-analysis-output/v1') {
+            if ($configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::PhotoAnalysis
+                || $configuration->inputContractVersion !== 'ai-place-photo-analysis-input/v1' || $output->valid_until !== null
+                || ($output->status === 'unavailable' && ($output->recommendations !== [] || $output->findings !== []))
+                || ($output->status === 'ok' && $output->missing_data !== [])
+                || ($output->data_quality === 'complete' && $output->missing_data !== [])) {
+                throw new AiResponseRejected(AiRejectionReason::Facts);
+            }
+            $this->claims->check($output, $facts, $now, AiRegulationDecision::Unknown);
+            return new CheckedAiAnswer(
+                json_encode($output, JSON_THROW_ON_ERROR),
+                AiRegulationDecision::Unknown,
+                ['ai_interpretation_not_guaranteed', 'photo_grid_not_geographic', 'depths_not_inferred_from_photo', 'legality_unconfirmed'],
+                $now->format(DATE_ATOM),
+                hash('sha256', $inputJson),
+            );
+        }
         if ($configuration->outputContractVersion === 'ai-fish-recognition-output/v1') {
             if ($configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::FishRecognition || $configuration->inputContractVersion !== 'ai-fish-recognition-input/v1' || $output->valid_until !== null
                 || ($output->status === 'unavailable' && ($output->identification !== null || $output->alternatives !== [] || $output->length !== null || $output->weight !== null || $output->recommendations !== []))

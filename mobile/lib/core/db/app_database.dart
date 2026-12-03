@@ -46,6 +46,7 @@ part 'app_database.g.dart';
     FishingAutoCandidates,
     FishingCompletionEvidence,
     FishingPlacePhotos,
+    PhotoAnalyses,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -60,7 +61,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 21;
+  int get schemaVersion => 22;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -78,6 +79,7 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
       from8To9: (m, schema) => m.createTable(schema.waterbodyFishSnapshots),
+      from21To22: (m, schema) => m.createTable(schema.photoAnalyses),
       from20To21: (m, schema) async {
         await m.createTable(schema.fishingAutoPreferences);
         await m.createTable(schema.fishingAutoCandidates);

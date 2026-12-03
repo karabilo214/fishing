@@ -11,7 +11,7 @@ use App\Shared\Contracts\Ai\AiModelReplyStatus;
 use SensitiveParameter;
 use stdClass;
 
-final readonly class AnthropicMessagesAdapter implements \App\Shared\Contracts\Ai\AiVisionAdapter
+final readonly class AnthropicMessagesAdapter implements \App\Shared\Contracts\Ai\AiVisionAdapter, \App\Shared\Contracts\Ai\AiTaskAdapterRevision
 {
     public const string API_VERSION = '2026-10-21';
     public function __construct(private ProviderSettings $settings, private AiHttpTransport $http) {}
@@ -22,6 +22,12 @@ final readonly class AnthropicMessagesAdapter implements \App\Shared\Contracts\A
     public function revision(): string
     {
         return 'anthropic-messages/2026-10-21/v2';
+    }
+    public function revisionFor(\App\Shared\Contracts\Ai\AiTaskConfiguration $configuration): string
+    {
+        return \App\Modules\Ai\Application\Generation\VisionContracts::disclosure($configuration)
+            === \App\Modules\Ai\Application\Privacy\InputDisclosure::PLACE_PHOTO_VERSION
+            ? 'anthropic-messages/v3-place-photo' : $this->revision();
     }
     public function available(): bool
     {

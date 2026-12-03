@@ -14,6 +14,13 @@ final class VisionContracts
 {
     public static function disclosure(AiTaskConfiguration $configuration): ?string
     {
+        if ($configuration->inputContractVersion === 'ai-place-photo-analysis-input/v1' || $configuration->outputContractVersion === 'ai-place-photo-analysis-output/v1') {
+            if ($configuration->task !== AiTaskType::PhotoAnalysis || $configuration->inputContractVersion !== 'ai-place-photo-analysis-input/v1'
+                || $configuration->outputContractVersion !== 'ai-place-photo-analysis-output/v1') {
+                throw new AiUnavailable();
+            }
+            return InputDisclosure::PLACE_PHOTO_VERSION;
+        }
         foreach (['tackle' => AiTaskType::TackleRecognition,'fish' => AiTaskType::FishRecognition] as $kind => $task) {
             $input = 'ai-' . $kind . '-recognition-input/v1';
             $output = 'ai-' . $kind . '-recognition-output/v1';

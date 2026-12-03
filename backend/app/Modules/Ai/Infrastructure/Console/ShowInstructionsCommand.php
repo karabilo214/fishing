@@ -6,6 +6,7 @@ namespace App\Modules\Ai\Infrastructure\Console;
 
 use App\Modules\Ai\Application\Instructions\BundledInstructions;
 use App\Modules\Ai\Application\Instructions\FishInstructions;
+use App\Modules\Ai\Application\Instructions\PlacePhotoInstructions;
 use App\Modules\Ai\Application\Instructions\RankingInstructions;
 use App\Shared\Contracts\Ai\AiTaskType;
 use Illuminate\Console\Command;
@@ -14,10 +15,10 @@ use Throwable;
 
 final class ShowInstructionsCommand extends Command
 {
-    protected $signature = 'ai:instructions:show {task : Exact task type} {--fish : Use the typed fish recognition candidate only} {--ranking : Use the separate waterbody ranking candidate}';
+    protected $signature = 'ai:instructions:show {task : Exact task type} {--place-photo : Use the typed place photo analysis candidate only} {--fish : Use the typed fish recognition candidate only} {--ranking : Use the separate waterbody ranking candidate}';
     protected $description = 'Show the complete bundled candidate instruction without choosing a model or sending data';
 
-    public function handle(BundledInstructions $bundle, RankingInstructions $ranking, FishInstructions $fish): int
+    public function handle(BundledInstructions $bundle, RankingInstructions $ranking, FishInstructions $fish, PlacePhotoInstructions $placePhoto): int
     {
         $task = AiTaskType::tryFrom($this->argument('task'));
         if ($task === null) {
@@ -25,7 +26,7 @@ final class ShowInstructionsCommand extends Command
             return self::FAILURE;
         }
         try {
-            if ($this->option('fish') && $this->option('ranking')) {
+            if (count(array_filter([$this->option('fish'), $this->option('ranking'), $this->option('place-photo')])) > 1) {
                 throw new InvalidArgumentException('Choose one candidate profile.');
             }
             if ($this->option('fish') && $task !== AiTaskType::FishRecognition) {
@@ -34,6 +35,13 @@ final class ShowInstructionsCommand extends Command
             if ($this->option('ranking') && $task !== AiTaskType::WaterbodyAnalysis) {
                 $this->components->error('Waterbody analysis task required.');
                 return self::FAILURE;
+            }
+            if ($this->option('place-photo') && $task !== AiTaskType::PhotoAnalysis) {
+                throw new InvalidArgumentException('Photo analysis task required.');
+            }
+            if ($this->option('place-photo')) {
+                $this->line($placePhoto->read()->body);
+                return self::SUCCESS;
             }
             $this->line($this->option('fish') ? $fish->read()->body : ($this->option('ranking') ? $ranking->read()->body : $bundle->read($task)->body));
             return self::SUCCESS;

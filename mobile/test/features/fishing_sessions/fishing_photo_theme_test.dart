@@ -228,11 +228,10 @@ void fishingPhotoThemeWidgetTests() {
                   greaterThanOrEqualTo(4.5),
                 );
               }
-              final disabled = _textColor(
-                tester,
-                find.text(l.fishingPlaceAnalyze),
-              );
-              expect(disabled.a, lessThan(1));
+              final gate = find.text(l.photoAnalysisGate);
+              expect(_textColor(tester, gate), scheme.onSurface);
+              expect(find.text(l.recognitionSignIn), findsOneWidget);
+              expect(find.text(l.fishingPlaceAnalyze), findsNothing);
               final frame = tester.getSize(
                 find.byKey(const ValueKey('fishing-photo-frame')),
               );
@@ -243,6 +242,7 @@ void fishingPhotoThemeWidgetTests() {
           } finally {
             await tester.pumpWidget(const SizedBox());
             container.dispose();
+            await tester.pumpAndSettle();
             await db.close();
           }
         },

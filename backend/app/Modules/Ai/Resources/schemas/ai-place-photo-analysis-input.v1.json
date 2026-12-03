@@ -1,0 +1,402 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fishtactix.com/schemas/ai-place-photo-analysis-input/v1",
+  "title": "Place photo analysis input v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "ai-place-photo-analysis-input/v1"
+    },
+    "task_type": {
+      "const": "PHOTO_ANALYSIS"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 63,
+      "pattern": "^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$"
+    },
+    "facts": {
+      "$ref": "#/$defs/facts"
+    },
+    "relevant_history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/context_record"
+      },
+      "maxItems": 0
+    },
+    "tackle": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/context_record"
+      },
+      "maxItems": 0
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/context_record"
+      },
+      "maxItems": 0
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/photo"
+      },
+      "maxItems": 1,
+      "minItems": 1
+    },
+    "grid": {
+      "const": "frame-grid-3x3/v1"
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_type",
+    "language",
+    "facts",
+    "relevant_history",
+    "tackle",
+    "constraints",
+    "photos",
+    "grid"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "facts": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "enum": [
+            "ai-facts/v1",
+            "daily-recommendation-facts/v1"
+          ]
+        },
+        "collected_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(?:[zZ]|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "sections": {
+          "type": "object",
+          "minProperties": 0,
+          "maxProperties": 2,
+          "propertyNames": {
+            "enum": [
+              "waterbody",
+              "depths"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/fact_section"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "\\S"
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "waterbody_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "period": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(?:[zZ]|[+-][0-9]{2}:[0-9]{2})$"
+            },
+            "end_exclusive": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(?:[zZ]|[+-][0-9]{2}:[0-9]{2})$"
+            }
+          },
+          "required": [
+            "start",
+            "end_exclusive"
+          ],
+          "additionalProperties": false
+        },
+        "location_role": {
+          "const": "catalogue_waterbody_reference_not_angler_position"
+        }
+      },
+      "required": [
+        "schema",
+        "collected_at",
+        "sections",
+        "gaps"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schema": {
+                "const": "daily-recommendation-facts/v1"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "waterbody_id",
+              "date",
+              "timezone",
+              "period",
+              "location_role"
+            ]
+          }
+        }
+      ]
+    },
+    "fact_section": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "available",
+            "partial",
+            "missing"
+          ]
+        },
+        "data": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": true
+          },
+          "maxItems": 1000
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(?:[zZ]|[+-][0-9]{2}:[0-9]{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stale": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "data",
+        "sources",
+        "reason",
+        "expires_at",
+        "stale"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "missing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "null"
+              },
+              "sources": {
+                "maxItems": 0
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "expires_at": {
+                "type": "null"
+              },
+              "stale": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "available"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object"
+              },
+              "reason": {
+                "type": "null"
+              },
+              "sources": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "partial"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stale": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "expires_at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "(?:[zZ]|[+-][0-9]{2}:[0-9]{2})$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "context_record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "data": {
+          "type": "object"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "data",
+        "source_ids"
+      ],
+      "additionalProperties": false
+    },
+    "photo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "media_type": {
+          "enum": [
+            "image/jpeg",
+            "image/webp"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "media_type",
+        "sha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -11,6 +11,7 @@ import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/photo_analysis/presentation/photo_analysis_panel.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -194,16 +195,13 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
             if (busy) const LinearProgressIndicator(),
             const SizedBox(height: 16),
             if (bytes != null) ...[
-              OutlinedButton.icon(
-                key: const ValueKey('fishing-place-analyze'),
-                onPressed: null,
-                icon: const Icon(Icons.auto_awesome_outlined),
-                label: Text(l.fishingPlaceAnalyze),
-              ),
-              Text(
-                l.recServiceUnavailable,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall,
+              PhotoAnalysisPanel(
+                key: ValueKey(
+                  'photo-analysis-${access.sessionEpoch}:'
+                  '${photo!.id}:${photo.version}',
+                ),
+                photo: photo,
+                waterbodyId: waterbodyId,
               ),
               const SizedBox(height: 16),
             ],

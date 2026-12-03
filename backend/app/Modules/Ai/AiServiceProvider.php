@@ -45,6 +45,7 @@ final class AiServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         $this->app->bind(\App\Shared\Contracts\AiAdmin\AiAdministration::class, \App\Modules\Ai\Application\Admin\Administration::class);
+        $this->app->singleton(\App\Modules\Ai\Application\Instructions\PlacePhotoInstructions::class, fn(): \App\Modules\Ai\Application\Instructions\PlacePhotoInstructions => new \App\Modules\Ai\Application\Instructions\PlacePhotoInstructions($this->modulePath('Resources/instructions/v2/place_photo_analysis.txt')));
         $this->app->singleton(\App\Modules\Ai\Application\Instructions\FishInstructions::class, fn(): \App\Modules\Ai\Application\Instructions\FishInstructions => new \App\Modules\Ai\Application\Instructions\FishInstructions($this->modulePath('Resources/instructions/v2/fish_recognition.txt')));
         $this->app->singleton(RankingInstructions::class, fn(): RankingInstructions => new RankingInstructions($this->modulePath('Resources/instructions/ranking/v1/instruction.txt')));
         $this->app->singleton(BundledInstructions::class, fn(): BundledInstructions => new BundledInstructions($this->modulePath('Resources/instructions/v1')));
