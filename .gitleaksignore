@@ -14,3 +14,12 @@ a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/Tackle
 a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/TackleRecognitionTest.php:generic-api-key:156
 a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/TackleRecognitionTest.php:generic-api-key:165
 a8f11ecf98486327f3a4ee463af76bca3b7ae64d:backend/tests/Integration/Tackle/TackleRecognitionTest.php:generic-api-key:170
+
+# Reviewed synthetic public fish recognition Idempotency-Key fixtures, not credentials.
+cb42d1311bbff5c82469f82d75f4e44deef910b6:backend/tests/Integration/Species/FishRecognitionTest.php:generic-api-key:79
+cb42d1311bbff5c82469f82d75f4e44deef910b6:backend/tests/Integration/Species/FishRecognitionTest.php:generic-api-key:107
+cb42d1311bbff5c82469f82d75f4e44deef910b6:backend/tests/Integration/Species/FishRecognitionTest.php:generic-api-key:118
+cb42d1311bbff5c82469f82d75f4e44deef910b6:backend/tests/Integration/Species/FishRecognitionTest.php:generic-api-key:153
+cb42d1311bbff5c82469f82d75f4e44deef910b6:backend/tests/Integration/Species/FishRecognitionTest.php:generic-api-key:181
+cb42d1311bbff5c82469f82d75f4e44deef910b6:backend/tests/Integration/Species/FishRecognitionTest.php:generic-api-key:190
+cb42d1311bbff5c82469f82d75f4e44deef910b6:backend/tests/Integration/Species/FishRecognitionTest.php:generic-api-key:195
