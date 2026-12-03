@@ -59,24 +59,30 @@ final class SyncService
      */
     public function pull(string $userId, int $cursor, int $limit): array
     {
-        $changes = [];
+        // Entity readers may acquire owner/attachment locks in nested
+        // transactions. Retain them through every entity read: releasing a
+        // parent's lock early could let a writer insert its child after the
+        // parent read and advance this page's cursor past the missed parent.
+        return $this->db->transaction(function () use ($userId, $cursor, $limit): array {
+            $changes = [];
 
-        // Each entity returns at most limit + 1 rows; merging by sequence keeps a single global order.
-        foreach ($this->entities() as $entity) {
-            array_push($changes, ...$entity->changes($userId, $cursor, $limit + 1));
-        }
+            // Each entity returns at most limit + 1 rows; merging by sequence keeps a single global order.
+            foreach ($this->entities() as $entity) {
+                array_push($changes, ...$entity->changes($userId, $cursor, $limit + 1));
+            }
 
-        usort($changes, static fn(SyncChange $a, SyncChange $b): int => $a->seq <=> $b->seq);
+            usort($changes, static fn(SyncChange $a, SyncChange $b): int => $a->seq <=> $b->seq);
 
-        $hasMore = count($changes) > $limit;
-        $page = array_slice($changes, 0, $limit);
-        $last = end($page);
+            $hasMore = count($changes) > $limit;
+            $page = array_slice($changes, 0, $limit);
+            $last = end($page);
 
-        return [
-            'changes' => $page,
-            'cursor' => $last instanceof SyncChange ? $last->seq : $cursor,
-            'has_more' => $hasMore,
-        ];
+            return [
+                'changes' => $page,
+                'cursor' => $last instanceof SyncChange ? $last->seq : $cursor,
+                'has_more' => $hasMore,
+            ];
+        });
     }
 
     private function applyOnce(string $userId, SyncOperation $operation): SyncResult
