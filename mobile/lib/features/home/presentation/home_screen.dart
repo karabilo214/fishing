@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fishtactix/app/router.dart';
 import 'package:fishtactix/core/theme/app_colors.dart';
+import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
@@ -119,7 +120,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         : null;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
+      appBar: AppBar(
+        title: Theme(
+          data: AppTheme.light(),
+          child: Builder(
+            builder: (context) => DecoratedBox(
+              decoration: BoxDecoration(
+                color: Theme.of(context).scaffoldBackgroundColor,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                child: Image.asset(
+                  'assets/branding/fishtactix_logo_horizontal.png',
+                  height: 40,
+                  fit: BoxFit.contain,
+                  semanticLabel: l10n.appTitle,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
       body: RefreshIndicator(
         onRefresh: () async {
           await _controller.refresh(force: true);
@@ -151,6 +173,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               const SizedBox(height: 12),
             ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: RecommendationsSection(waterbodies: candidates),
+            ),
+            const SizedBox(height: 16),
             if (ranked.isNotEmpty) ...[
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -159,17 +186,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  comparison == null
-                      ? l10n.recRankingFallback
-                      : l10n.recRankingOrder(
-                          DateFormat.MMMEd(l10n.localeName).format(day),
-                        ),
-                  style: Theme.of(context).textTheme.bodySmall,
+              if (comparison != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    l10n.recRankingOrder(
+                      DateFormat.MMMEd(l10n.localeName).format(day),
+                    ),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                 ),
-              ),
               const SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -206,11 +232,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ? const Center(child: CircularProgressIndicator())
                     : _NoWaterbodies(onMap: () => context.go(AppRoutes.map)),
               ),
-            const SizedBox(height: 16),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: RecommendationsSection(waterbodies: candidates),
-            ),
             const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -408,38 +429,48 @@ class _WaterbodyCard extends ConsumerWidget {
             Positioned(
               top: 12,
               left: 12,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: offered
-                      ? theme.colorScheme.primary
-                      : const Color(0x99000000),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
+              right: 12,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: offered
+                        ? theme.colorScheme.primary
+                        : const Color(0x99000000),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        waterbody.favorite ? Icons.star : Icons.place_outlined,
-                        size: 16,
-                        color: offered
-                            ? theme.colorScheme.onPrimary
-                            : _onPicture,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        label,
-                        style: theme.textTheme.labelLarge?.copyWith(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          waterbody.favorite
+                              ? Icons.star
+                              : Icons.place_outlined,
+                          size: 16,
                           color: offered
                               ? theme.colorScheme.onPrimary
                               : _onPicture,
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: offered
+                                  ? theme.colorScheme.onPrimary
+                                  : _onPicture,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -456,7 +487,14 @@ class _WaterbodyCard extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        waterbody.name ?? l10n.mapUnnamedWaterbody,
+                        waterbody.name?.trim().isNotEmpty == true
+                            ? waterbody.name!
+                            : switch (waterbody.kind) {
+                                'river' => l10n.homeNearbyRiver,
+                                'lake' ||
+                                'regulated_lake' => l10n.homeNearbyLake,
+                                _ => l10n.homeNearbyWaterbody,
+                              },
                         style:
                             (offered
                                     ? theme.textTheme.headlineSmall

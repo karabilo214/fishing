@@ -1309,5 +1309,8 @@
   "fishingSummaryCatchCards": "Catch cards",
   "fishingSummaryOpenCatch": "Open catch card",
   "fishingSummaryNoCatchMarks": "No catch marks recorded. The actual catch remains unknown.",
-  "fishingSummaryInitialConditions": "The saved initial conditions are shown below."
+  "fishingSummaryInitialConditions": "The saved initial conditions are shown below.",
+  "homeNearbyLake": "Lake nearby",
+  "homeNearbyRiver": "River nearby",
+  "homeNearbyWaterbody": "Waterbody nearby"
 }

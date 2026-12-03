@@ -82,9 +82,6 @@ class HomeActivityIndex extends ConsumerWidget {
     );
     final l10n = AppLocalizations.of(context);
     final value = activity?.index;
-    final contextLabel = activity?.geographyScope == 'river_context'
-        ? l10n.activityRiverCandidate
-        : l10n.activityBasinCandidate;
     final name = activity == null || bundle == null
         ? ''
         : _displaySpecies(l10n, bundle, activity.species);
@@ -94,6 +91,8 @@ class HomeActivityIndex extends ConsumerWidget {
         ActivityGauge(
           index: value,
           size: compact ? 66 : 96,
+          showPercent: false,
+          continuousColor: true,
           color: color,
           textShadows: textShadows,
         ),
@@ -102,12 +101,27 @@ class HomeActivityIndex extends ConsumerWidget {
           Flexible(
             child: Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                activity!.regional ? '$name\n$contextLabel' : name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelSmall
-                    ?.copyWith(color: color, shadows: textShadows),
+              child: Row(
+                children: [
+                  FishIcon(size: compact ? 24 : 28, color: color),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          (compact
+                                  ? Theme.of(context).textTheme.titleSmall
+                                  : Theme.of(context).textTheme.titleMedium)
+                              ?.copyWith(
+                                color: color,
+                                shadows: textShadows,
+                                fontWeight: FontWeight.w600,
+                              ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

@@ -188,7 +188,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('$expected%'), findsOneWidget);
+      expect(find.text('$expected'), findsOneWidget);
     },
   );
   testWidgets('basin species are labelled separately from local evidence', (

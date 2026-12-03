@@ -377,6 +377,12 @@ void main() {
     expect(find.byType(Image), findsWidgets);
 
     // A card without a photo uses readable surface text in the light theme.
+    await tester.scrollUntilVisible(
+      find.text('Kyyvesi'),
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     final plainCard = find
         .ancestor(of: find.text('Kyyvesi'), matching: find.byType(Card))
         .first;
@@ -434,6 +440,11 @@ void main() {
     // sits below the activity index rather than covering the image header.
     final credit = find.text(
       'Photo: A. Kuvaaja, CC BY-SA 3.0, via Wikimedia Commons',
+    );
+    await tester.scrollUntilVisible(
+      credit,
+      -150,
+      scrollable: find.byType(Scrollable).first,
     );
     final creditTheme = Theme.of(tester.element(credit));
     final creditText = tester.widget<Text>(credit);
@@ -572,12 +583,17 @@ void main() {
     final hero = find.byKey(const ValueKey('offered-w-far'));
     expect(hero, findsOneWidget);
     expect(
-      find.descendant(of: hero, matching: find.text('85%')),
+      find.descendant(of: hero, matching: find.text('85')),
       findsOneWidget,
     );
     expect(
       find.descendant(of: find.byType(PageView), matching: hero),
       findsNothing,
+    );
+    await tester.scrollUntilVisible(
+      find.text('Other waterbodies'),
+      150,
+      scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Other waterbodies'), findsOneWidget);
     expect(find.text('Activity index'), findsNothing);
@@ -761,7 +777,7 @@ void main() {
   });
 
   appTest(
-    'fresh AI order overrides activity and expires back to the labelled index',
+    'fresh AI order overrides activity and expires without a technical caption',
     (tester) async {
       await signIn(verified: true);
       var now = DateTime.utc(2026, 12, 2, 12);
@@ -787,6 +803,11 @@ void main() {
         app(activity: {'w-near': 50, 'w-far': 85}, clock: () => now),
       );
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('offered-w-near')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.byKey(const ValueKey('offered-w-near')), findsOneWidget);
       expect(find.textContaining('AI order'), findsOneWidget);
       now = DateTime.utc(2026, 12, 2, 12, 0, 2);
@@ -795,7 +816,7 @@ void main() {
       expect(find.byKey(const ValueKey('offered-w-far')), findsOneWidget);
       expect(
         find.text('Order by current experimental activity index'),
-        findsOneWidget,
+        findsNothing,
       );
       expect(
         adapter.requests.where(

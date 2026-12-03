@@ -1031,5 +1031,8 @@
   "fishingSummaryCatchCards": "Картки улову",
   "fishingSummaryOpenCatch": "Відкрити картку улову",
   "fishingSummaryNoCatchMarks": "Позначок улову немає. Фактичний улов залишається невідомим.",
-  "fishingSummaryInitialConditions": "Збережені початкові умови наведено нижче."
+  "fishingSummaryInitialConditions": "Збережені початкові умови наведено нижче.",
+  "homeNearbyLake": "Озеро поруч",
+  "homeNearbyRiver": "Річка поруч",
+  "homeNearbyWaterbody": "Водойма поруч"
 }

@@ -1031,5 +1031,8 @@
   "fishingSummaryCatchCards": "Карточки улова",
   "fishingSummaryOpenCatch": "Открыть карточку улова",
   "fishingSummaryNoCatchMarks": "Отметок улова нет. Фактический улов остаётся неизвестным.",
-  "fishingSummaryInitialConditions": "Сохранённые исходные условия показаны ниже."
+  "fishingSummaryInitialConditions": "Сохранённые исходные условия показаны ниже.",
+  "homeNearbyLake": "Озеро рядом",
+  "homeNearbyRiver": "Река рядом",
+  "homeNearbyWaterbody": "Водоём рядом"
 }

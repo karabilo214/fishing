@@ -9,22 +9,39 @@ class ActivityGauge extends StatelessWidget {
     this.size = 148,
     this.color,
     this.textShadows,
+    this.showPercent = true,
+    this.continuousColor = false,
     super.key,
   });
   final double? index;
   final double size;
   final Color? color;
   final List<Shadow>? textShadows;
+  final bool showPercent;
+  final bool continuousColor;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final value = index;
-    final accent = (value ?? 0).round() > 50
+    final palette = theme.extension<AppColors>();
+    final accent = continuousColor
+        ? value == null
+              ? theme.colorScheme.outline
+              : Color.lerp(
+                  palette?.danger ?? theme.colorScheme.error,
+                  palette?.success ?? theme.colorScheme.primary,
+                  (value / 100).clamp(0.0, 1.0),
+                )!
+        : (value ?? 0).round() > 50
         ? (theme.extension<AppColors>()?.success ?? theme.colorScheme.primary)
         : theme.colorScheme.primary;
     final text = value == null
         ? '—'
+        : !showPercent
+        ? NumberFormat.decimalPattern(
+            Localizations.localeOf(context).toLanguageTag(),
+          ).format(value.round())
         : NumberFormat.percentPattern(
             Localizations.localeOf(context).toLanguageTag(),
           ).format(value.round() / 100);

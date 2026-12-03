@@ -5,6 +5,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/db/tables.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/core/theme/app_colors.dart';
+import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/recommendations/data/recommendation_clock.dart';
 import 'package:fishtactix/features/recommendations/data/recommendations_repository.dart';
@@ -462,6 +463,7 @@ class _DayCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: _Notice(
+                critical: answer.regulations == 'prohibited',
                 text: answer.regulations == 'prohibited'
                     ? l10n.recProhibited
                     : l10n.recLegalityUnknown,
@@ -568,30 +570,13 @@ class _DayCard extends StatelessWidget {
 }
 
 class _Notice extends StatelessWidget {
-  const new({required this.text});
+  const new({required this.text, this.critical = false});
   final String text;
+  final bool critical;
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: context.appColors.warning,
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.info_outline, color: context.appColors.onStatus),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              text,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: context.appColors.onStatus),
-            ),
-          ),
-        ],
-      ),
-    ),
+  Widget build(BuildContext context) => InformationNotice(
+    text: text,
+    accent: context.appColors.warning,
+    critical: critical,
   );
 }

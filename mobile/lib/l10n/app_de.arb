@@ -1031,5 +1031,8 @@
   "fishingSummaryCatchCards": "Fangkarten",
   "fishingSummaryOpenCatch": "Fangkarte öffnen",
   "fishingSummaryNoCatchMarks": "Keine Fangmarkierungen erfasst. Der tatsächliche Fang bleibt unbekannt.",
-  "fishingSummaryInitialConditions": "Die gespeicherten Anfangsbedingungen werden unten angezeigt."
+  "fishingSummaryInitialConditions": "Die gespeicherten Anfangsbedingungen werden unten angezeigt.",
+  "homeNearbyLake": "See in der Nähe",
+  "homeNearbyRiver": "Fluss in der Nähe",
+  "homeNearbyWaterbody": "Gewässer in der Nähe"
 }
