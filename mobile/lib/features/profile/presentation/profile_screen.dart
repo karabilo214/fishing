@@ -10,6 +10,7 @@ import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/core/theme/theme_mode_controller.dart';
 import 'package:fishtactix/features/auth/presentation/google_button.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_auto_settings.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_sync_conflicts.dart';
 import 'package:fishtactix/features/profile/data/profile_repository.dart';
 import 'package:fishtactix/features/profile/presentation/profile_labels.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -84,6 +85,7 @@ class _ProfileForm extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
+        const FishingSyncConflictNotice(),
         ListTile(
           leading: const Icon(Icons.badge_outlined),
           title: Text(l10n.publicIdLabel),

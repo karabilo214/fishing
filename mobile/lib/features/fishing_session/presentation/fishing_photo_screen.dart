@@ -8,6 +8,7 @@ import 'package:fishtactix/features/fishing_session/presentation/fishing_events_
 import 'package:fishtactix/features/fishing_session/presentation/fishing_photo_stage.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_screen.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_species_suggestions.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_sync_conflicts.dart';
 import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
@@ -196,6 +197,7 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
+            const FishingSyncConflictNotice(),
             FishingPhotoStage(
               photo: bytes == null
                   ? null

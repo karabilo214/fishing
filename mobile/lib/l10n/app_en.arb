@@ -1371,5 +1371,15 @@
   "photoAnalysisFrameNotice": "A1–C3 refer to this photo frame only. They are not coordinates, distances or measured depths.",
   "photoAnalysisObservations": "Visible observations",
   "photoAnalysisAssumptions": "AI assumptions",
-  "fishingAutoEvidenceUnavailable": "Automatic completion details are unavailable. The fishing record is preserved."
+  "fishingAutoEvidenceUnavailable": "Automatic completion details are unavailable. The fishing record is preserved.",
+  "fishingSyncConflictTitle": "Sync needs your choice",
+  "fishingSyncConflictBody": "Both versions are preserved. Choose which fishing session to continue, or review changes to a catch.",
+  "fishingSyncLocal": "On this device",
+  "fishingSyncCloud": "In the cloud",
+  "fishingSyncDeletionChoice": "Deletion or edited record",
+  "fishingSyncRecordChoice": "Review the record",
+  "fishingSyncSaveChoices": "Save choices",
+  "fishingSyncChoiceFailed": "Could not apply your choices. Both versions are preserved; reconnect and try again.",
+  "fishingSyncNoConflicts": "No unresolved changes.",
+  "fishingSyncCompletionConflict": "The finishing times differ. Both versions are preserved."
 }

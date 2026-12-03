@@ -42,12 +42,23 @@ class SyncCoordinator {
         unawaited(_background.cancel());
       }
     }, fireImmediately: true);
+    _changes = _ref
+        .read(appDatabaseProvider)
+        .customSelect(
+          'SELECT 1 AS fishing_sync_changed',
+          readsFrom: {_ref.read(appDatabaseProvider).fishingSyncRecords},
+        )
+        .watch()
+        .listen((_) {
+          if (_ref.read(sessionControllerProvider) is SignedIn) requestSync();
+        });
   }
 
   static const _debounce = Duration(seconds: 2);
 
   final Ref _ref;
   Timer? _timer;
+  StreamSubscription<Object?>? _changes;
 
   Future<void> syncNow() async {
     if (_ref.read(sessionControllerProvider) is! SignedIn) {
@@ -67,7 +78,10 @@ class SyncCoordinator {
     unawaited(_background.requestOnce());
   }
 
-  void dispose() => _timer?.cancel();
+  void dispose() {
+    _timer?.cancel();
+    unawaited(_changes?.cancel());
+  }
 }
 
 final syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {

@@ -30,6 +30,12 @@ final class ConfirmGuestData extends SessionState {
   final Account account;
 }
 
+/// Cloud and device both have active fishing: explicit selection is required.
+final class ConfirmFishingSession extends SessionState {
+  const new(this.account);
+  final Account account;
+}
+
 /// Signed in, but the email must be confirmed first (ADR-0004).
 final class AwaitingVerification extends SessionState {
   const new(this.account);

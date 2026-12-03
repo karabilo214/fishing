@@ -1090,5 +1090,15 @@
   "photoAnalysisFrameNotice": "A1–C3 — только участки этого кадра. Это не координаты, расстояния или измеренные глубины.",
   "photoAnalysisObservations": "Видимые наблюдения",
   "photoAnalysisAssumptions": "Предположения ИИ",
-  "fishingAutoEvidenceUnavailable": "Сведения об автозавершении недоступны. Запись рыбалки сохранена."
+  "fishingAutoEvidenceUnavailable": "Сведения об автозавершении недоступны. Запись рыбалки сохранена.",
+  "fishingSyncConflictTitle": "Синхронизация: нужен ваш выбор",
+  "fishingSyncConflictBody": "Обе версии сохранены. Выберите рыбалку для продолжения или согласуйте изменения улова.",
+  "fishingSyncLocal": "На этом устройстве",
+  "fishingSyncCloud": "В облаке",
+  "fishingSyncDeletionChoice": "Удаление или изменённая запись",
+  "fishingSyncRecordChoice": "Согласование записи",
+  "fishingSyncSaveChoices": "Сохранить выбор",
+  "fishingSyncChoiceFailed": "Не удалось применить выбор. Обе версии сохранены; проверьте связь и повторите.",
+  "fishingSyncNoConflicts": "Неразрешённых изменений нет.",
+  "fishingSyncCompletionConflict": "Время завершения различается. Обе версии сохранены."
 }

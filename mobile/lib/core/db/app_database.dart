@@ -47,6 +47,9 @@ part 'app_database.g.dart';
     FishingCompletionEvidence,
     FishingPlacePhotos,
     PhotoAnalyses,
+    FishingSyncRecords,
+    FishingSyncInbox,
+    FishingSyncOwners,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -61,7 +64,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 22;
+  int get schemaVersion => 23;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -79,6 +82,13 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
       from8To9: (m, schema) => m.createTable(schema.waterbodyFishSnapshots),
+      from22To23: (m, schema) async {
+        await m.createTable(schema.fishingSyncRecords);
+        await m.createTable(schema.fishingSyncInbox);
+        await m.createTable(schema.fishingSyncOwners);
+        await customStatement('DROP INDEX fishing_events_session_ordinal');
+        await m.createIndex(schema.fishingEventsSessionOrdinal);
+      },
       from21To22: (m, schema) => m.createTable(schema.photoAnalyses),
       from20To21: (m, schema) async {
         await m.createTable(schema.fishingAutoPreferences);
@@ -148,6 +158,9 @@ class AppDatabase extends _$AppDatabase {
         'species_taxa',
         'species_catalog_state',
         'tackle_category_catalogs',
+        'fishing_sync_records',
+        'fishing_sync_inbox',
+        'fishing_sync_owners',
         'fishing_sessions',
         'fishing_events',
         'catch_details',

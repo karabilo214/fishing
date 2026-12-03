@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Shared\Contracts\Sync;
 
+use SensitiveParameter;
+
 /**
  * One change pushed by a device (spec §24).
  *
@@ -21,6 +23,9 @@ final readonly class SyncOperation
         public string $id,
         public SyncAction $action,
         public ?int $baseVersion,
+        #[SensitiveParameter]
         public array $data,
+        #[SensitiveParameter]
+        public ?string $dataJson = null,
     ) {}
 }

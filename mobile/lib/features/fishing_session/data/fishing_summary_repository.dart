@@ -132,7 +132,11 @@ class FishingSummaryRepository {
                   (r) =>
                       r.ownerId.equals(owner) & r.sessionId.equals(sessionId),
                 )
-                ..orderBy([(r) => OrderingTerm.asc(r.localOrdinal)]))
+                ..orderBy([
+                  (r) => OrderingTerm.asc(r.occurredAt),
+                  (r) => OrderingTerm.asc(r.localOrdinal),
+                  (r) => OrderingTerm.asc(r.id),
+                ]))
               .get();
       final events = <FishingSessionEvent>[];
       for (final raw in eventRows) {

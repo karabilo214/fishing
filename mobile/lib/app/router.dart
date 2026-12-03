@@ -13,6 +13,7 @@ import 'package:fishtactix/features/auth/presentation/verify_email_screen.dart';
 import 'package:fishtactix/features/auth/presentation/welcome_screen.dart';
 import 'package:fishtactix/features/fish_recognition/presentation/fish_recognition_screen.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_photo_screen.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_sync_conflicts.dart';
 import 'package:fishtactix/features/home/presentation/home_screen.dart';
 import 'package:fishtactix/features/legal/presentation/sources_licenses_screen.dart';
 import 'package:fishtactix/features/map/presentation/map_screen.dart';
@@ -39,6 +40,7 @@ abstract final class AppRoutes {
   static const home = '/';
   static const map = '/map';
   static const fishing = '/fishing';
+  static const fishingConflicts = '/fishing-conflicts';
   static const tackle = '/tackle';
   static const more = '/more';
   static const profile = '/profile';
@@ -67,6 +69,7 @@ abstract final class AppRoutes {
     media,
     species,
     fishRecognition,
+    fishingConflicts,
   };
 
   /// Sign-in screens (reachable without an account).
@@ -101,6 +104,10 @@ String? redirectFor(
         SignedOut() =>
           AppRoutes.signedOut.contains(location) ? null : AppRoutes.welcome,
         Guest() => AppRoutes.guest.contains(location) ? null : AppRoutes.home,
+        ConfirmFishingSession() =>
+          location == AppRoutes.fishingConflicts
+              ? null
+              : AppRoutes.fishingConflicts,
         ConfirmGuestData() =>
           location == AppRoutes.guestData ? null : AppRoutes.guestData,
         AwaitingVerification() =>
@@ -133,6 +140,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       startupComplete: startupComplete.value,
     ),
     routes: [
+      GoRoute(
+        path: AppRoutes.fishingConflicts,
+        builder: (_, _) => const FishingSyncConflictsScreen(),
+      ),
       GoRoute(
         path: AppRoutes.fishRecognition,
         builder: (context, state) => const FishRecognitionScreen(),

@@ -16,6 +16,7 @@ use App\Providers\AppServiceProvider;
 use App\Shared\Infrastructure\SharedServiceProvider;
 
 return [
+    App\Modules\FishingSessions\FishingSessionsServiceProvider::class,
     App\Modules\PhotoAnalysis\PhotoAnalysisServiceProvider::class,
     AppServiceProvider::class,
     SharedServiceProvider::class,

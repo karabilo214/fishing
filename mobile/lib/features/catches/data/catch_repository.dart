@@ -6,6 +6,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/fish_recognition/data/fish_recognition_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/media/data/local_media_references.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
@@ -546,6 +547,8 @@ class CatchRepository {
               (r) => r.ownerId.equals(owner) & r.eventId.equals(eventId),
             ))
             .go();
+        await FishingSyncStore(db)
+            .event(owner, eventId, mutationAt: deletionTime);
         await _guard(owner, captured, generation);
         return CatchSaveResult(CatchSaveStatus.saved, details: deleted);
       });
@@ -569,6 +572,8 @@ class CatchRepository {
             updatedAt: detail.updatedAt,
           ),
         );
+    await FishingSyncStore(db)
+        .event(detail.ownerId, detail.eventId, mutationAt: detail.updatedAt);
   }
 
   Future<void> _links(FishingCatchDetails detail) async {

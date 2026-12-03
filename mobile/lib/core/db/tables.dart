@@ -353,7 +353,7 @@ class TackleCategoryCatalogs extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-/// Private local-only fishing records retained for the same owner after logout.
+/// Private fishing records retained for the same owner after logout.
 @TableIndex.sql(
   'CREATE UNIQUE INDEX fishing_sessions_one_active_owner '
   "ON fishing_sessions (owner_id) WHERE status = 'active'",
@@ -371,9 +371,9 @@ class FishingSessions extends Table {
   Set<Column<Object>> get primaryKey => {ownerId, id};
 }
 
-/// Private manual marks; not synced until the separate sessions API exists.
+/// Private marks; local order belongs to the originating device.
 @TableIndex.sql(
-  'CREATE UNIQUE INDEX fishing_events_session_ordinal '
+  'CREATE INDEX fishing_events_session_ordinal '
   'ON fishing_events (owner_id, session_id, local_ordinal)',
 )
 @DataClassName('FishingEventRow')
@@ -518,4 +518,45 @@ class PhotoAnalyses extends Table {
   DateTimeColumn get updatedAt => dateTime()();
   @override
   Set<Column<Object>> get primaryKey => {ownerId, id};
+}
+
+/// Owner-retained intent and baseline; the transient global outbox is rebuilt.
+@DataClassName('FishingSyncRecordRow')
+class FishingSyncRecords extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get entity => text()();
+  TextColumn get recordId => text()();
+  TextColumn get payload => text()();
+  TextColumn get baseline => text().nullable()();
+  IntColumn get serverVersion => integer().nullable()();
+  BoolColumn get dirty => boolean().withDefault(const Constant(true))();
+  TextColumn get opId => text().nullable()();
+  TextColumn get sentPayload => text().nullable()();
+  TextColumn get conflict => text().nullable()();
+  TextColumn get failureHistory => text().withDefault(const Constant('[]'))();
+  DateTimeColumn get updatedAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, entity, recordId};
+}
+
+/// Durable pull staging: child-before-parent never drops a private record.
+@DataClassName('FishingSyncInboxRow')
+class FishingSyncInbox extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get entity => text()();
+  TextColumn get recordId => text()();
+  IntColumn get serverVersion => integer()();
+  TextColumn get payload => text()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, entity, recordId};
+}
+
+@DataClassName('FishingSyncOwnerRow')
+class FishingSyncOwners extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get deviceId => text()();
+  BoolColumn get baselineLoaded =>
+      boolean().withDefault(const Constant(false))();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId};
 }

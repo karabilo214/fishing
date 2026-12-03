@@ -6,6 +6,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_snapshot_builder.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
@@ -343,6 +344,18 @@ class FishingSessionRepository with _FishingEventsRepository {
   }
 
   Future<void> _write(FishingSession value) async {
+    final original =
+        await (db.select(db.fishingSessions)..where(
+              (r) => r.ownerId.equals(value.ownerId) & r.id.equals(value.id),
+            ))
+            .getSingleOrNull();
+    final payload = value.toJson();
+    if (original != null) {
+      final immutable = jsonDecode(original.payload) as Map<String, Object?>;
+      for (final key in ['started_at', 'input', 'initial_snapshot']) {
+        payload[key] = immutable[key];
+      }
+    }
     await db
         .into(db.fishingSessions)
         .insertOnConflictUpdate(
@@ -350,12 +363,13 @@ class FishingSessionRepository with _FishingEventsRepository {
             ownerId: value.ownerId,
             id: value.id,
             status: value.status,
-            payload: jsonEncode(value.toJson()),
+            payload: jsonEncode(payload),
             version: value.version,
             startedAt: value.startedAt,
             endedAt: Value(value.endedAt),
           ),
         );
+    await FishingSyncStore(db).session(value.ownerId, value.id);
   }
 }
 

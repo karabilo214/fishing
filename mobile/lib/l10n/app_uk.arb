@@ -1090,5 +1090,15 @@
   "photoAnalysisFrameNotice": "A1–C3 — лише ділянки цього кадру. Це не координати, відстані чи виміряні глибини.",
   "photoAnalysisObservations": "Видимі спостереження",
   "photoAnalysisAssumptions": "Припущення ШІ",
-  "fishingAutoEvidenceUnavailable": "Відомості про автозавершення недоступні. Запис риболовлі збережено."
+  "fishingAutoEvidenceUnavailable": "Відомості про автозавершення недоступні. Запис риболовлі збережено.",
+  "fishingSyncConflictTitle": "Синхронізація: потрібен ваш вибір",
+  "fishingSyncConflictBody": "Обидві версії збережено. Виберіть риболовлю для продовження або узгодьте зміни улову.",
+  "fishingSyncLocal": "На цьому пристрої",
+  "fishingSyncCloud": "У хмарі",
+  "fishingSyncDeletionChoice": "Видалення чи змінений запис",
+  "fishingSyncRecordChoice": "Узгодження запису",
+  "fishingSyncSaveChoices": "Зберегти вибір",
+  "fishingSyncChoiceFailed": "Не вдалося застосувати вибір. Обидві версії збережено; перевірте зв’язок і повторіть.",
+  "fishingSyncNoConflicts": "Невирішених змін немає.",
+  "fishingSyncCompletionConflict": "Час завершення відрізняється. Обидві версії збережено."
 }

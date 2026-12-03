@@ -55,6 +55,7 @@ final class SharedServiceProvider extends ServiceProvider
         $this->app->singleton(OperationState::class, DatabaseOperationState::class);
         $this->app->alias(OperationService::class, Operations::class);
         $this->app->singleton(SyncService::class);
+        $this->app->bind(\App\Shared\Contracts\Media\MediaReferences::class, Media\TaggedMediaReferences::class);
         // Replaced by the Billing module (phase 9).
         $this->app->bindIf(SubscriptionHistory::class, NoSubscriptionHistory::class);
 

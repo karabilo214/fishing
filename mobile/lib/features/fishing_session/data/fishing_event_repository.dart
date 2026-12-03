@@ -61,7 +61,11 @@ mixin _FishingEventsRepository {
               ..where(
                 (r) => r.ownerId.equals(owner) & r.sessionId.equals(session),
               )
-              ..orderBy([(r) => OrderingTerm.asc(r.localOrdinal)]))
+              ..orderBy([
+                (r) => OrderingTerm.asc(r.occurredAt),
+                (r) => OrderingTerm.asc(r.localOrdinal),
+                (r) => OrderingTerm.asc(r.id),
+              ]))
             .get();
     final values = <FishingSessionEvent>[];
     for (final row in rows) {
@@ -241,7 +245,13 @@ mixin _FishingEventsRepository {
           type: type,
           occurredAt: occurred,
           recordedAt: recorded,
-          localOrdinal: (events.lastOrNull?.localOrdinal ?? 0) + 1,
+          localOrdinal:
+              events.fold(
+                0,
+                (highest, event) =>
+                    event.localOrdinal > highest ? event.localOrdinal : highest,
+              ) +
+              1,
           place: forCatchDetails && session.status == 'completed'
               ? FishingEventPlace(source: 'reported_unknown')
               : supplied ?? previous?.place ?? _initialPlace(session),
@@ -452,5 +462,7 @@ mixin _FishingEventsRepository {
             payload: jsonEncode(event.toJson()),
           ),
         );
+    await FishingSyncStore(db)
+        .event(event.ownerId, event.id, mutationAt: clock().toUtc());
   }
 }

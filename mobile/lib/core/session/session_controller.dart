@@ -12,6 +12,7 @@ import 'package:fishtactix/core/session/session_media_retention.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/features/auth/data/auth_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_guest_data.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_resolution.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -47,7 +48,8 @@ class SessionController extends Notifier<SessionState> {
 
   String? _owner(SessionState value) => switch (value) {
     SignedIn(:final account) ||
-    AwaitingVerification(:final account) => account.id,
+    AwaitingVerification(:final account) ||
+    ConfirmFishingSession(:final account) => account.id,
     Guest() || ConfirmGuestData() => guestUserId,
     _ => null,
   };
@@ -124,7 +126,7 @@ class SessionController extends Notifier<SessionState> {
     } on _GuestTransferCancelled {
       return;
     }
-    if (_current(epoch)) state = SignedIn(current.account);
+    if (_current(epoch)) await _finishFishingAuth(current.account, epoch);
   }
 
   /// Stores the new session after sign-in or registration.
@@ -317,7 +319,41 @@ class SessionController extends Notifier<SessionState> {
         );
     if (!_current(epoch)) return;
     final next = await _stateFor(account, epoch);
-    if (_current(epoch)) state = next;
+    if (!_current(epoch)) return;
+    if (next is SignedIn) {
+      await _finishFishingAuth(account, epoch);
+    } else {
+      state = next;
+    }
+  }
+
+  Future<void> _finishFishingAuth(Account account, int epoch) async {
+    if (!_current(epoch)) return;
+    if (ref.read(fishingCloudReconciliationEnabledProvider)) {
+      final reconcile = FishingSyncResolution(
+        _db,
+        ref.read(apiClientProvider),
+        isCurrent: () => _current(epoch),
+      );
+      try {
+        final conflict = await reconcile.reconcileActive(account.id);
+        if (!_current(epoch)) return;
+        if (conflict) {
+          state = ConfirmFishingSession(account);
+          return;
+        }
+      } on FishingResolutionCancelled {
+        return;
+      }
+    }
+    if (_current(epoch)) state = SignedIn(account);
+  }
+
+  Future<void> fishingSessionChosen() async {
+    final current = state;
+    if (current is! ConfirmFishingSession) return;
+    final epoch = _epoch;
+    await _finishFishingAuth(current.account, epoch);
   }
 
   Future<bool> _isGuest() async =>

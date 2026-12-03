@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
-
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/media/data/local_media_references.dart';
@@ -263,19 +263,23 @@ class FishingPlacePhotoRepository {
     }
   }
 
-  Future<void> _write(FishingPlacePhoto photo) => db
-      .into(db.fishingPlacePhotos)
-      .insertOnConflictUpdate(
-        FishingPlacePhotosCompanion.insert(
-          ownerId: photo.ownerId,
-          id: photo.id,
-          sessionId: photo.sessionId,
-          mediaId: photo.mediaId,
-          version: photo.version,
-          deleted: photo.deleted,
-          payload: jsonEncode(photo.toJson()),
-        ),
-      );
+  Future<void> _write(FishingPlacePhoto photo) async {
+    await db
+        .into(db.fishingPlacePhotos)
+        .insertOnConflictUpdate(
+          FishingPlacePhotosCompanion.insert(
+            ownerId: photo.ownerId,
+            id: photo.id,
+            sessionId: photo.sessionId,
+            mediaId: photo.mediaId,
+            version: photo.version,
+            deleted: photo.deleted,
+            payload: jsonEncode(photo.toJson()),
+          ),
+        );
+    await FishingSyncStore(db).photo(photo.ownerId, photo.id);
+  }
+
   Future<Uint8List?> readLocalImage(
     String owner,
     String photoId, {

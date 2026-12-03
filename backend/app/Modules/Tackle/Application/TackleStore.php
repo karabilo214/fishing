@@ -17,7 +17,7 @@ use stdClass;
 
 final readonly class TackleStore implements OwnedTackle
 {
-    public function __construct(private ConnectionInterface $db, private TackleRules $rules, private MediaAttachments $media) {}
+    public function __construct(private ConnectionInterface $db, private TackleRules $rules, private MediaAttachments $media, private \App\Shared\Contracts\Media\MediaReferences $references) {}
 
     /**
  * @param array<string,mixed> $input
@@ -165,11 +165,9 @@ final readonly class TackleStore implements OwnedTackle
         $this->media->lockOwned($owner, $selected);
         $safe = [];
         $shared = [];
+        $retained = $this->references->referenced($owner, $selected, 'tackle', $id);
         foreach ($selected as $photo) {
-            // Only the caller's own links may prove sharing; foreign and unknown UUIDs look identical.
-            $referenced = $this->db->table('tackle_photos')->join('user_tackle', 'user_tackle.id', '=', 'tackle_photos.tackle_id')
-                ->where('user_tackle.user_id', $owner)->where('media_id', $photo)->where('tackle_id', '!=', $id)->where('user_tackle.deleted', false)->exists();
-            if ($referenced) {
+            if (in_array($photo, $retained, true)) {
                 $shared[] = $photo;
             } else {
                 $safe[] = $photo;

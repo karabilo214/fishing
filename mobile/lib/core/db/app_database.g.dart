@@ -13890,6 +13890,1378 @@ class PhotoAnalysesCompanion extends UpdateCompanion<PhotoAnalysisRow> {
   }
 }
 
+class $FishingSyncRecordsTable extends FishingSyncRecords
+    with TableInfo<$FishingSyncRecordsTable, FishingSyncRecordRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishingSyncRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _baselineMeta = const VerificationMeta(
+    'baseline',
+  );
+  @override
+  late final GeneratedColumn<String> baseline = GeneratedColumn<String>(
+    'baseline',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _serverVersionMeta = const VerificationMeta(
+    'serverVersion',
+  );
+  @override
+  late final GeneratedColumn<int> serverVersion = GeneratedColumn<int>(
+    'server_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _dirtyMeta = const VerificationMeta('dirty');
+  @override
+  late final GeneratedColumn<bool> dirty = GeneratedColumn<bool>(
+    'dirty',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("dirty" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _opIdMeta = const VerificationMeta('opId');
+  @override
+  late final GeneratedColumn<String> opId = GeneratedColumn<String>(
+    'op_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sentPayloadMeta = const VerificationMeta(
+    'sentPayload',
+  );
+  @override
+  late final GeneratedColumn<String> sentPayload = GeneratedColumn<String>(
+    'sent_payload',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _conflictMeta = const VerificationMeta(
+    'conflict',
+  );
+  @override
+  late final GeneratedColumn<String> conflict = GeneratedColumn<String>(
+    'conflict',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _failureHistoryMeta = const VerificationMeta(
+    'failureHistory',
+  );
+  @override
+  late final GeneratedColumn<String> failureHistory = GeneratedColumn<String>(
+    'failure_history',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    entity,
+    recordId,
+    payload,
+    baseline,
+    serverVersion,
+    dirty,
+    opId,
+    sentPayload,
+    conflict,
+    failureHistory,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fishing_sync_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishingSyncRecordRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('baseline')) {
+      context.handle(
+        _baselineMeta,
+        baseline.isAcceptableOrUnknown(data['baseline']!, _baselineMeta),
+      );
+    }
+    if (data.containsKey('server_version')) {
+      context.handle(
+        _serverVersionMeta,
+        serverVersion.isAcceptableOrUnknown(
+          data['server_version']!,
+          _serverVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('dirty')) {
+      context.handle(
+        _dirtyMeta,
+        dirty.isAcceptableOrUnknown(data['dirty']!, _dirtyMeta),
+      );
+    }
+    if (data.containsKey('op_id')) {
+      context.handle(
+        _opIdMeta,
+        opId.isAcceptableOrUnknown(data['op_id']!, _opIdMeta),
+      );
+    }
+    if (data.containsKey('sent_payload')) {
+      context.handle(
+        _sentPayloadMeta,
+        sentPayload.isAcceptableOrUnknown(
+          data['sent_payload']!,
+          _sentPayloadMeta,
+        ),
+      );
+    }
+    if (data.containsKey('conflict')) {
+      context.handle(
+        _conflictMeta,
+        conflict.isAcceptableOrUnknown(data['conflict']!, _conflictMeta),
+      );
+    }
+    if (data.containsKey('failure_history')) {
+      context.handle(
+        _failureHistoryMeta,
+        failureHistory.isAcceptableOrUnknown(
+          data['failure_history']!,
+          _failureHistoryMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, entity, recordId};
+  @override
+  FishingSyncRecordRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishingSyncRecordRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      baseline: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}baseline'],
+      ),
+      serverVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}server_version'],
+      ),
+      dirty: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}dirty'],
+      )!,
+      opId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}op_id'],
+      ),
+      sentPayload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sent_payload'],
+      ),
+      conflict: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}conflict'],
+      ),
+      failureHistory: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}failure_history'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $FishingSyncRecordsTable createAlias(String alias) {
+    return $FishingSyncRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class FishingSyncRecordRow extends DataClass
+    implements Insertable<FishingSyncRecordRow> {
+  final String ownerId;
+  final String entity;
+  final String recordId;
+  final String payload;
+  final String? baseline;
+  final int? serverVersion;
+  final bool dirty;
+  final String? opId;
+  final String? sentPayload;
+  final String? conflict;
+  final String failureHistory;
+  final DateTime updatedAt;
+  const FishingSyncRecordRow({
+    required this.ownerId,
+    required this.entity,
+    required this.recordId,
+    required this.payload,
+    this.baseline,
+    this.serverVersion,
+    required this.dirty,
+    this.opId,
+    this.sentPayload,
+    this.conflict,
+    required this.failureHistory,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['entity'] = Variable<String>(entity);
+    map['record_id'] = Variable<String>(recordId);
+    map['payload'] = Variable<String>(payload);
+    if (!nullToAbsent || baseline != null) {
+      map['baseline'] = Variable<String>(baseline);
+    }
+    if (!nullToAbsent || serverVersion != null) {
+      map['server_version'] = Variable<int>(serverVersion);
+    }
+    map['dirty'] = Variable<bool>(dirty);
+    if (!nullToAbsent || opId != null) {
+      map['op_id'] = Variable<String>(opId);
+    }
+    if (!nullToAbsent || sentPayload != null) {
+      map['sent_payload'] = Variable<String>(sentPayload);
+    }
+    if (!nullToAbsent || conflict != null) {
+      map['conflict'] = Variable<String>(conflict);
+    }
+    map['failure_history'] = Variable<String>(failureHistory);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  FishingSyncRecordsCompanion toCompanion(bool nullToAbsent) {
+    return FishingSyncRecordsCompanion(
+      ownerId: Value(ownerId),
+      entity: Value(entity),
+      recordId: Value(recordId),
+      payload: Value(payload),
+      baseline: baseline == null && nullToAbsent
+          ? const Value.absent()
+          : Value(baseline),
+      serverVersion: serverVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverVersion),
+      dirty: Value(dirty),
+      opId: opId == null && nullToAbsent ? const Value.absent() : Value(opId),
+      sentPayload: sentPayload == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sentPayload),
+      conflict: conflict == null && nullToAbsent
+          ? const Value.absent()
+          : Value(conflict),
+      failureHistory: Value(failureHistory),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory FishingSyncRecordRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishingSyncRecordRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      entity: serializer.fromJson<String>(json['entity']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      payload: serializer.fromJson<String>(json['payload']),
+      baseline: serializer.fromJson<String?>(json['baseline']),
+      serverVersion: serializer.fromJson<int?>(json['serverVersion']),
+      dirty: serializer.fromJson<bool>(json['dirty']),
+      opId: serializer.fromJson<String?>(json['opId']),
+      sentPayload: serializer.fromJson<String?>(json['sentPayload']),
+      conflict: serializer.fromJson<String?>(json['conflict']),
+      failureHistory: serializer.fromJson<String>(json['failureHistory']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'entity': serializer.toJson<String>(entity),
+      'recordId': serializer.toJson<String>(recordId),
+      'payload': serializer.toJson<String>(payload),
+      'baseline': serializer.toJson<String?>(baseline),
+      'serverVersion': serializer.toJson<int?>(serverVersion),
+      'dirty': serializer.toJson<bool>(dirty),
+      'opId': serializer.toJson<String?>(opId),
+      'sentPayload': serializer.toJson<String?>(sentPayload),
+      'conflict': serializer.toJson<String?>(conflict),
+      'failureHistory': serializer.toJson<String>(failureHistory),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  FishingSyncRecordRow copyWith({
+    String? ownerId,
+    String? entity,
+    String? recordId,
+    String? payload,
+    Value<String?> baseline = const Value.absent(),
+    Value<int?> serverVersion = const Value.absent(),
+    bool? dirty,
+    Value<String?> opId = const Value.absent(),
+    Value<String?> sentPayload = const Value.absent(),
+    Value<String?> conflict = const Value.absent(),
+    String? failureHistory,
+    DateTime? updatedAt,
+  }) => FishingSyncRecordRow(
+    ownerId: ownerId ?? this.ownerId,
+    entity: entity ?? this.entity,
+    recordId: recordId ?? this.recordId,
+    payload: payload ?? this.payload,
+    baseline: baseline.present ? baseline.value : this.baseline,
+    serverVersion: serverVersion.present
+        ? serverVersion.value
+        : this.serverVersion,
+    dirty: dirty ?? this.dirty,
+    opId: opId.present ? opId.value : this.opId,
+    sentPayload: sentPayload.present ? sentPayload.value : this.sentPayload,
+    conflict: conflict.present ? conflict.value : this.conflict,
+    failureHistory: failureHistory ?? this.failureHistory,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  FishingSyncRecordRow copyWithCompanion(FishingSyncRecordsCompanion data) {
+    return FishingSyncRecordRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      baseline: data.baseline.present ? data.baseline.value : this.baseline,
+      serverVersion: data.serverVersion.present
+          ? data.serverVersion.value
+          : this.serverVersion,
+      dirty: data.dirty.present ? data.dirty.value : this.dirty,
+      opId: data.opId.present ? data.opId.value : this.opId,
+      sentPayload: data.sentPayload.present
+          ? data.sentPayload.value
+          : this.sentPayload,
+      conflict: data.conflict.present ? data.conflict.value : this.conflict,
+      failureHistory: data.failureHistory.present
+          ? data.failureHistory.value
+          : this.failureHistory,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingSyncRecordRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('entity: $entity, ')
+          ..write('recordId: $recordId, ')
+          ..write('payload: $payload, ')
+          ..write('baseline: $baseline, ')
+          ..write('serverVersion: $serverVersion, ')
+          ..write('dirty: $dirty, ')
+          ..write('opId: $opId, ')
+          ..write('sentPayload: $sentPayload, ')
+          ..write('conflict: $conflict, ')
+          ..write('failureHistory: $failureHistory, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    ownerId,
+    entity,
+    recordId,
+    payload,
+    baseline,
+    serverVersion,
+    dirty,
+    opId,
+    sentPayload,
+    conflict,
+    failureHistory,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishingSyncRecordRow &&
+          other.ownerId == this.ownerId &&
+          other.entity == this.entity &&
+          other.recordId == this.recordId &&
+          other.payload == this.payload &&
+          other.baseline == this.baseline &&
+          other.serverVersion == this.serverVersion &&
+          other.dirty == this.dirty &&
+          other.opId == this.opId &&
+          other.sentPayload == this.sentPayload &&
+          other.conflict == this.conflict &&
+          other.failureHistory == this.failureHistory &&
+          other.updatedAt == this.updatedAt);
+}
+
+class FishingSyncRecordsCompanion
+    extends UpdateCompanion<FishingSyncRecordRow> {
+  final Value<String> ownerId;
+  final Value<String> entity;
+  final Value<String> recordId;
+  final Value<String> payload;
+  final Value<String?> baseline;
+  final Value<int?> serverVersion;
+  final Value<bool> dirty;
+  final Value<String?> opId;
+  final Value<String?> sentPayload;
+  final Value<String?> conflict;
+  final Value<String> failureHistory;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const FishingSyncRecordsCompanion({
+    this.ownerId = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.baseline = const Value.absent(),
+    this.serverVersion = const Value.absent(),
+    this.dirty = const Value.absent(),
+    this.opId = const Value.absent(),
+    this.sentPayload = const Value.absent(),
+    this.conflict = const Value.absent(),
+    this.failureHistory = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishingSyncRecordsCompanion.insert({
+    required String ownerId,
+    required String entity,
+    required String recordId,
+    required String payload,
+    this.baseline = const Value.absent(),
+    this.serverVersion = const Value.absent(),
+    this.dirty = const Value.absent(),
+    this.opId = const Value.absent(),
+    this.sentPayload = const Value.absent(),
+    this.conflict = const Value.absent(),
+    this.failureHistory = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       entity = Value(entity),
+       recordId = Value(recordId),
+       payload = Value(payload),
+       updatedAt = Value(updatedAt);
+  static Insertable<FishingSyncRecordRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? entity,
+    Expression<String>? recordId,
+    Expression<String>? payload,
+    Expression<String>? baseline,
+    Expression<int>? serverVersion,
+    Expression<bool>? dirty,
+    Expression<String>? opId,
+    Expression<String>? sentPayload,
+    Expression<String>? conflict,
+    Expression<String>? failureHistory,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (entity != null) 'entity': entity,
+      if (recordId != null) 'record_id': recordId,
+      if (payload != null) 'payload': payload,
+      if (baseline != null) 'baseline': baseline,
+      if (serverVersion != null) 'server_version': serverVersion,
+      if (dirty != null) 'dirty': dirty,
+      if (opId != null) 'op_id': opId,
+      if (sentPayload != null) 'sent_payload': sentPayload,
+      if (conflict != null) 'conflict': conflict,
+      if (failureHistory != null) 'failure_history': failureHistory,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishingSyncRecordsCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? entity,
+    Value<String>? recordId,
+    Value<String>? payload,
+    Value<String?>? baseline,
+    Value<int?>? serverVersion,
+    Value<bool>? dirty,
+    Value<String?>? opId,
+    Value<String?>? sentPayload,
+    Value<String?>? conflict,
+    Value<String>? failureHistory,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return FishingSyncRecordsCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      entity: entity ?? this.entity,
+      recordId: recordId ?? this.recordId,
+      payload: payload ?? this.payload,
+      baseline: baseline ?? this.baseline,
+      serverVersion: serverVersion ?? this.serverVersion,
+      dirty: dirty ?? this.dirty,
+      opId: opId ?? this.opId,
+      sentPayload: sentPayload ?? this.sentPayload,
+      conflict: conflict ?? this.conflict,
+      failureHistory: failureHistory ?? this.failureHistory,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (baseline.present) {
+      map['baseline'] = Variable<String>(baseline.value);
+    }
+    if (serverVersion.present) {
+      map['server_version'] = Variable<int>(serverVersion.value);
+    }
+    if (dirty.present) {
+      map['dirty'] = Variable<bool>(dirty.value);
+    }
+    if (opId.present) {
+      map['op_id'] = Variable<String>(opId.value);
+    }
+    if (sentPayload.present) {
+      map['sent_payload'] = Variable<String>(sentPayload.value);
+    }
+    if (conflict.present) {
+      map['conflict'] = Variable<String>(conflict.value);
+    }
+    if (failureHistory.present) {
+      map['failure_history'] = Variable<String>(failureHistory.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingSyncRecordsCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('entity: $entity, ')
+          ..write('recordId: $recordId, ')
+          ..write('payload: $payload, ')
+          ..write('baseline: $baseline, ')
+          ..write('serverVersion: $serverVersion, ')
+          ..write('dirty: $dirty, ')
+          ..write('opId: $opId, ')
+          ..write('sentPayload: $sentPayload, ')
+          ..write('conflict: $conflict, ')
+          ..write('failureHistory: $failureHistory, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FishingSyncInboxTable extends FishingSyncInbox
+    with TableInfo<$FishingSyncInboxTable, FishingSyncInboxRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishingSyncInboxTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordIdMeta = const VerificationMeta(
+    'recordId',
+  );
+  @override
+  late final GeneratedColumn<String> recordId = GeneratedColumn<String>(
+    'record_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _serverVersionMeta = const VerificationMeta(
+    'serverVersion',
+  );
+  @override
+  late final GeneratedColumn<int> serverVersion = GeneratedColumn<int>(
+    'server_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    entity,
+    recordId,
+    serverVersion,
+    payload,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fishing_sync_inbox';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishingSyncInboxRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('record_id')) {
+      context.handle(
+        _recordIdMeta,
+        recordId.isAcceptableOrUnknown(data['record_id']!, _recordIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_recordIdMeta);
+    }
+    if (data.containsKey('server_version')) {
+      context.handle(
+        _serverVersionMeta,
+        serverVersion.isAcceptableOrUnknown(
+          data['server_version']!,
+          _serverVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_serverVersionMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, entity, recordId};
+  @override
+  FishingSyncInboxRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishingSyncInboxRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      recordId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}record_id'],
+      )!,
+      serverVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}server_version'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+    );
+  }
+
+  @override
+  $FishingSyncInboxTable createAlias(String alias) {
+    return $FishingSyncInboxTable(attachedDatabase, alias);
+  }
+}
+
+class FishingSyncInboxRow extends DataClass
+    implements Insertable<FishingSyncInboxRow> {
+  final String ownerId;
+  final String entity;
+  final String recordId;
+  final int serverVersion;
+  final String payload;
+  const FishingSyncInboxRow({
+    required this.ownerId,
+    required this.entity,
+    required this.recordId,
+    required this.serverVersion,
+    required this.payload,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['entity'] = Variable<String>(entity);
+    map['record_id'] = Variable<String>(recordId);
+    map['server_version'] = Variable<int>(serverVersion);
+    map['payload'] = Variable<String>(payload);
+    return map;
+  }
+
+  FishingSyncInboxCompanion toCompanion(bool nullToAbsent) {
+    return FishingSyncInboxCompanion(
+      ownerId: Value(ownerId),
+      entity: Value(entity),
+      recordId: Value(recordId),
+      serverVersion: Value(serverVersion),
+      payload: Value(payload),
+    );
+  }
+
+  factory FishingSyncInboxRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishingSyncInboxRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      entity: serializer.fromJson<String>(json['entity']),
+      recordId: serializer.fromJson<String>(json['recordId']),
+      serverVersion: serializer.fromJson<int>(json['serverVersion']),
+      payload: serializer.fromJson<String>(json['payload']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'entity': serializer.toJson<String>(entity),
+      'recordId': serializer.toJson<String>(recordId),
+      'serverVersion': serializer.toJson<int>(serverVersion),
+      'payload': serializer.toJson<String>(payload),
+    };
+  }
+
+  FishingSyncInboxRow copyWith({
+    String? ownerId,
+    String? entity,
+    String? recordId,
+    int? serverVersion,
+    String? payload,
+  }) => FishingSyncInboxRow(
+    ownerId: ownerId ?? this.ownerId,
+    entity: entity ?? this.entity,
+    recordId: recordId ?? this.recordId,
+    serverVersion: serverVersion ?? this.serverVersion,
+    payload: payload ?? this.payload,
+  );
+  FishingSyncInboxRow copyWithCompanion(FishingSyncInboxCompanion data) {
+    return FishingSyncInboxRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      recordId: data.recordId.present ? data.recordId.value : this.recordId,
+      serverVersion: data.serverVersion.present
+          ? data.serverVersion.value
+          : this.serverVersion,
+      payload: data.payload.present ? data.payload.value : this.payload,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingSyncInboxRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('entity: $entity, ')
+          ..write('recordId: $recordId, ')
+          ..write('serverVersion: $serverVersion, ')
+          ..write('payload: $payload')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(ownerId, entity, recordId, serverVersion, payload);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishingSyncInboxRow &&
+          other.ownerId == this.ownerId &&
+          other.entity == this.entity &&
+          other.recordId == this.recordId &&
+          other.serverVersion == this.serverVersion &&
+          other.payload == this.payload);
+}
+
+class FishingSyncInboxCompanion extends UpdateCompanion<FishingSyncInboxRow> {
+  final Value<String> ownerId;
+  final Value<String> entity;
+  final Value<String> recordId;
+  final Value<int> serverVersion;
+  final Value<String> payload;
+  final Value<int> rowid;
+  const FishingSyncInboxCompanion({
+    this.ownerId = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.recordId = const Value.absent(),
+    this.serverVersion = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishingSyncInboxCompanion.insert({
+    required String ownerId,
+    required String entity,
+    required String recordId,
+    required int serverVersion,
+    required String payload,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       entity = Value(entity),
+       recordId = Value(recordId),
+       serverVersion = Value(serverVersion),
+       payload = Value(payload);
+  static Insertable<FishingSyncInboxRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? entity,
+    Expression<String>? recordId,
+    Expression<int>? serverVersion,
+    Expression<String>? payload,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (entity != null) 'entity': entity,
+      if (recordId != null) 'record_id': recordId,
+      if (serverVersion != null) 'server_version': serverVersion,
+      if (payload != null) 'payload': payload,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishingSyncInboxCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? entity,
+    Value<String>? recordId,
+    Value<int>? serverVersion,
+    Value<String>? payload,
+    Value<int>? rowid,
+  }) {
+    return FishingSyncInboxCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      entity: entity ?? this.entity,
+      recordId: recordId ?? this.recordId,
+      serverVersion: serverVersion ?? this.serverVersion,
+      payload: payload ?? this.payload,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (recordId.present) {
+      map['record_id'] = Variable<String>(recordId.value);
+    }
+    if (serverVersion.present) {
+      map['server_version'] = Variable<int>(serverVersion.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingSyncInboxCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('entity: $entity, ')
+          ..write('recordId: $recordId, ')
+          ..write('serverVersion: $serverVersion, ')
+          ..write('payload: $payload, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FishingSyncOwnersTable extends FishingSyncOwners
+    with TableInfo<$FishingSyncOwnersTable, FishingSyncOwnerRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishingSyncOwnersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deviceIdMeta = const VerificationMeta(
+    'deviceId',
+  );
+  @override
+  late final GeneratedColumn<String> deviceId = GeneratedColumn<String>(
+    'device_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _baselineLoadedMeta = const VerificationMeta(
+    'baselineLoaded',
+  );
+  @override
+  late final GeneratedColumn<bool> baselineLoaded = GeneratedColumn<bool>(
+    'baseline_loaded',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("baseline_loaded" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [ownerId, deviceId, baselineLoaded];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fishing_sync_owners';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishingSyncOwnerRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('device_id')) {
+      context.handle(
+        _deviceIdMeta,
+        deviceId.isAcceptableOrUnknown(data['device_id']!, _deviceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deviceIdMeta);
+    }
+    if (data.containsKey('baseline_loaded')) {
+      context.handle(
+        _baselineLoadedMeta,
+        baselineLoaded.isAcceptableOrUnknown(
+          data['baseline_loaded']!,
+          _baselineLoadedMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId};
+  @override
+  FishingSyncOwnerRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishingSyncOwnerRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      deviceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}device_id'],
+      )!,
+      baselineLoaded: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}baseline_loaded'],
+      )!,
+    );
+  }
+
+  @override
+  $FishingSyncOwnersTable createAlias(String alias) {
+    return $FishingSyncOwnersTable(attachedDatabase, alias);
+  }
+}
+
+class FishingSyncOwnerRow extends DataClass
+    implements Insertable<FishingSyncOwnerRow> {
+  final String ownerId;
+  final String deviceId;
+  final bool baselineLoaded;
+  const FishingSyncOwnerRow({
+    required this.ownerId,
+    required this.deviceId,
+    required this.baselineLoaded,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['device_id'] = Variable<String>(deviceId);
+    map['baseline_loaded'] = Variable<bool>(baselineLoaded);
+    return map;
+  }
+
+  FishingSyncOwnersCompanion toCompanion(bool nullToAbsent) {
+    return FishingSyncOwnersCompanion(
+      ownerId: Value(ownerId),
+      deviceId: Value(deviceId),
+      baselineLoaded: Value(baselineLoaded),
+    );
+  }
+
+  factory FishingSyncOwnerRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishingSyncOwnerRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      deviceId: serializer.fromJson<String>(json['deviceId']),
+      baselineLoaded: serializer.fromJson<bool>(json['baselineLoaded']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'deviceId': serializer.toJson<String>(deviceId),
+      'baselineLoaded': serializer.toJson<bool>(baselineLoaded),
+    };
+  }
+
+  FishingSyncOwnerRow copyWith({
+    String? ownerId,
+    String? deviceId,
+    bool? baselineLoaded,
+  }) => FishingSyncOwnerRow(
+    ownerId: ownerId ?? this.ownerId,
+    deviceId: deviceId ?? this.deviceId,
+    baselineLoaded: baselineLoaded ?? this.baselineLoaded,
+  );
+  FishingSyncOwnerRow copyWithCompanion(FishingSyncOwnersCompanion data) {
+    return FishingSyncOwnerRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      deviceId: data.deviceId.present ? data.deviceId.value : this.deviceId,
+      baselineLoaded: data.baselineLoaded.present
+          ? data.baselineLoaded.value
+          : this.baselineLoaded,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingSyncOwnerRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('baselineLoaded: $baselineLoaded')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, deviceId, baselineLoaded);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishingSyncOwnerRow &&
+          other.ownerId == this.ownerId &&
+          other.deviceId == this.deviceId &&
+          other.baselineLoaded == this.baselineLoaded);
+}
+
+class FishingSyncOwnersCompanion extends UpdateCompanion<FishingSyncOwnerRow> {
+  final Value<String> ownerId;
+  final Value<String> deviceId;
+  final Value<bool> baselineLoaded;
+  final Value<int> rowid;
+  const FishingSyncOwnersCompanion({
+    this.ownerId = const Value.absent(),
+    this.deviceId = const Value.absent(),
+    this.baselineLoaded = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishingSyncOwnersCompanion.insert({
+    required String ownerId,
+    required String deviceId,
+    this.baselineLoaded = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       deviceId = Value(deviceId);
+  static Insertable<FishingSyncOwnerRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? deviceId,
+    Expression<bool>? baselineLoaded,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (deviceId != null) 'device_id': deviceId,
+      if (baselineLoaded != null) 'baseline_loaded': baselineLoaded,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishingSyncOwnersCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? deviceId,
+    Value<bool>? baselineLoaded,
+    Value<int>? rowid,
+  }) {
+    return FishingSyncOwnersCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      deviceId: deviceId ?? this.deviceId,
+      baselineLoaded: baselineLoaded ?? this.baselineLoaded,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (deviceId.present) {
+      map['device_id'] = Variable<String>(deviceId.value);
+    }
+    if (baselineLoaded.present) {
+      map['baseline_loaded'] = Variable<bool>(baselineLoaded.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingSyncOwnersCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('deviceId: $deviceId, ')
+          ..write('baselineLoaded: $baselineLoaded, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -13952,6 +15324,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $FishingPlacePhotosTable fishingPlacePhotos =
       $FishingPlacePhotosTable(this);
   late final $PhotoAnalysesTable photoAnalyses = $PhotoAnalysesTable(this);
+  late final $FishingSyncRecordsTable fishingSyncRecords =
+      $FishingSyncRecordsTable(this);
+  late final $FishingSyncInboxTable fishingSyncInbox = $FishingSyncInboxTable(
+    this,
+  );
+  late final $FishingSyncOwnersTable fishingSyncOwners =
+      $FishingSyncOwnersTable(this);
   late final Index speciesTaxaSearchOrder = Index(
     'species_taxa_search_order',
     'CREATE INDEX species_taxa_search_order ON species_taxa (snapshot_id, search_text, id)',
@@ -13962,7 +15341,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final Index fishingEventsSessionOrdinal = Index(
     'fishing_events_session_ordinal',
-    'CREATE UNIQUE INDEX fishing_events_session_ordinal ON fishing_events (owner_id, session_id, local_ordinal)',
+    'CREATE INDEX fishing_events_session_ordinal ON fishing_events (owner_id, session_id, local_ordinal)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -14003,6 +15382,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     fishingCompletionEvidence,
     fishingPlacePhotos,
     photoAnalyses,
+    fishingSyncRecords,
+    fishingSyncInbox,
+    fishingSyncOwners,
     speciesTaxaSearchOrder,
     fishingSessionsOneActiveOwner,
     fishingEventsSessionOrdinal,
@@ -22028,6 +23410,780 @@ typedef $$PhotoAnalysesTableProcessedTableManager =
       PhotoAnalysisRow,
       PrefetchHooks Function()
     >;
+typedef $$FishingSyncRecordsTableCreateCompanionBuilder =
+    FishingSyncRecordsCompanion Function({
+      required String ownerId,
+      required String entity,
+      required String recordId,
+      required String payload,
+      Value<String?> baseline,
+      Value<int?> serverVersion,
+      Value<bool> dirty,
+      Value<String?> opId,
+      Value<String?> sentPayload,
+      Value<String?> conflict,
+      Value<String> failureHistory,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$FishingSyncRecordsTableUpdateCompanionBuilder =
+    FishingSyncRecordsCompanion Function({
+      Value<String> ownerId,
+      Value<String> entity,
+      Value<String> recordId,
+      Value<String> payload,
+      Value<String?> baseline,
+      Value<int?> serverVersion,
+      Value<bool> dirty,
+      Value<String?> opId,
+      Value<String?> sentPayload,
+      Value<String?> conflict,
+      Value<String> failureHistory,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$FishingSyncRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $FishingSyncRecordsTable> {
+  $$FishingSyncRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get baseline => $composableBuilder(
+    column: $table.baseline,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get dirty => $composableBuilder(
+    column: $table.dirty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get opId => $composableBuilder(
+    column: $table.opId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sentPayload => $composableBuilder(
+    column: $table.sentPayload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get conflict => $composableBuilder(
+    column: $table.conflict,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get failureHistory => $composableBuilder(
+    column: $table.failureHistory,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishingSyncRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishingSyncRecordsTable> {
+  $$FishingSyncRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get baseline => $composableBuilder(
+    column: $table.baseline,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get dirty => $composableBuilder(
+    column: $table.dirty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get opId => $composableBuilder(
+    column: $table.opId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sentPayload => $composableBuilder(
+    column: $table.sentPayload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get conflict => $composableBuilder(
+    column: $table.conflict,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get failureHistory => $composableBuilder(
+    column: $table.failureHistory,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishingSyncRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishingSyncRecordsTable> {
+  $$FishingSyncRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<String> get baseline =>
+      $composableBuilder(column: $table.baseline, builder: (column) => column);
+
+  GeneratedColumn<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get dirty =>
+      $composableBuilder(column: $table.dirty, builder: (column) => column);
+
+  GeneratedColumn<String> get opId =>
+      $composableBuilder(column: $table.opId, builder: (column) => column);
+
+  GeneratedColumn<String> get sentPayload => $composableBuilder(
+    column: $table.sentPayload,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get conflict =>
+      $composableBuilder(column: $table.conflict, builder: (column) => column);
+
+  GeneratedColumn<String> get failureHistory => $composableBuilder(
+    column: $table.failureHistory,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$FishingSyncRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishingSyncRecordsTable,
+          FishingSyncRecordRow,
+          $$FishingSyncRecordsTableFilterComposer,
+          $$FishingSyncRecordsTableOrderingComposer,
+          $$FishingSyncRecordsTableAnnotationComposer,
+          $$FishingSyncRecordsTableCreateCompanionBuilder,
+          $$FishingSyncRecordsTableUpdateCompanionBuilder,
+          (
+            FishingSyncRecordRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FishingSyncRecordsTable,
+              FishingSyncRecordRow
+            >,
+          ),
+          FishingSyncRecordRow,
+          PrefetchHooks Function()
+        > {
+  $$FishingSyncRecordsTableTableManager(
+    _$AppDatabase db,
+    $FishingSyncRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishingSyncRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FishingSyncRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FishingSyncRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<String?> baseline = const Value.absent(),
+                Value<int?> serverVersion = const Value.absent(),
+                Value<bool> dirty = const Value.absent(),
+                Value<String?> opId = const Value.absent(),
+                Value<String?> sentPayload = const Value.absent(),
+                Value<String?> conflict = const Value.absent(),
+                Value<String> failureHistory = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishingSyncRecordsCompanion(
+                ownerId: ownerId,
+                entity: entity,
+                recordId: recordId,
+                payload: payload,
+                baseline: baseline,
+                serverVersion: serverVersion,
+                dirty: dirty,
+                opId: opId,
+                sentPayload: sentPayload,
+                conflict: conflict,
+                failureHistory: failureHistory,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String entity,
+                required String recordId,
+                required String payload,
+                Value<String?> baseline = const Value.absent(),
+                Value<int?> serverVersion = const Value.absent(),
+                Value<bool> dirty = const Value.absent(),
+                Value<String?> opId = const Value.absent(),
+                Value<String?> sentPayload = const Value.absent(),
+                Value<String?> conflict = const Value.absent(),
+                Value<String> failureHistory = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => FishingSyncRecordsCompanion.insert(
+                ownerId: ownerId,
+                entity: entity,
+                recordId: recordId,
+                payload: payload,
+                baseline: baseline,
+                serverVersion: serverVersion,
+                dirty: dirty,
+                opId: opId,
+                sentPayload: sentPayload,
+                conflict: conflict,
+                failureHistory: failureHistory,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FishingSyncRecordsTable, FishingSyncRecordRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishingSyncRecordsTable,
+                    FishingSyncRecordRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishingSyncRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishingSyncRecordsTable,
+      FishingSyncRecordRow,
+      $$FishingSyncRecordsTableFilterComposer,
+      $$FishingSyncRecordsTableOrderingComposer,
+      $$FishingSyncRecordsTableAnnotationComposer,
+      $$FishingSyncRecordsTableCreateCompanionBuilder,
+      $$FishingSyncRecordsTableUpdateCompanionBuilder,
+      (
+        FishingSyncRecordRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FishingSyncRecordsTable,
+          FishingSyncRecordRow
+        >,
+      ),
+      FishingSyncRecordRow,
+      PrefetchHooks Function()
+    >;
+typedef $$FishingSyncInboxTableCreateCompanionBuilder =
+    FishingSyncInboxCompanion Function({
+      required String ownerId,
+      required String entity,
+      required String recordId,
+      required int serverVersion,
+      required String payload,
+      Value<int> rowid,
+    });
+typedef $$FishingSyncInboxTableUpdateCompanionBuilder =
+    FishingSyncInboxCompanion Function({
+      Value<String> ownerId,
+      Value<String> entity,
+      Value<String> recordId,
+      Value<int> serverVersion,
+      Value<String> payload,
+      Value<int> rowid,
+    });
+
+class $$FishingSyncInboxTableFilterComposer
+    extends Composer<_$AppDatabase, $FishingSyncInboxTable> {
+  $$FishingSyncInboxTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishingSyncInboxTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishingSyncInboxTable> {
+  $$FishingSyncInboxTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordId => $composableBuilder(
+    column: $table.recordId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishingSyncInboxTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishingSyncInboxTable> {
+  $$FishingSyncInboxTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get recordId =>
+      $composableBuilder(column: $table.recordId, builder: (column) => column);
+
+  GeneratedColumn<int> get serverVersion => $composableBuilder(
+    column: $table.serverVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+}
+
+class $$FishingSyncInboxTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishingSyncInboxTable,
+          FishingSyncInboxRow,
+          $$FishingSyncInboxTableFilterComposer,
+          $$FishingSyncInboxTableOrderingComposer,
+          $$FishingSyncInboxTableAnnotationComposer,
+          $$FishingSyncInboxTableCreateCompanionBuilder,
+          $$FishingSyncInboxTableUpdateCompanionBuilder,
+          (
+            FishingSyncInboxRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FishingSyncInboxTable,
+              FishingSyncInboxRow
+            >,
+          ),
+          FishingSyncInboxRow,
+          PrefetchHooks Function()
+        > {
+  $$FishingSyncInboxTableTableManager(
+    _$AppDatabase db,
+    $FishingSyncInboxTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishingSyncInboxTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FishingSyncInboxTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FishingSyncInboxTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<String> recordId = const Value.absent(),
+                Value<int> serverVersion = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishingSyncInboxCompanion(
+                ownerId: ownerId,
+                entity: entity,
+                recordId: recordId,
+                serverVersion: serverVersion,
+                payload: payload,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String entity,
+                required String recordId,
+                required int serverVersion,
+                required String payload,
+                Value<int> rowid = const Value.absent(),
+              }) => FishingSyncInboxCompanion.insert(
+                ownerId: ownerId,
+                entity: entity,
+                recordId: recordId,
+                serverVersion: serverVersion,
+                payload: payload,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FishingSyncInboxTable, FishingSyncInboxRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishingSyncInboxTable,
+                    FishingSyncInboxRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishingSyncInboxTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishingSyncInboxTable,
+      FishingSyncInboxRow,
+      $$FishingSyncInboxTableFilterComposer,
+      $$FishingSyncInboxTableOrderingComposer,
+      $$FishingSyncInboxTableAnnotationComposer,
+      $$FishingSyncInboxTableCreateCompanionBuilder,
+      $$FishingSyncInboxTableUpdateCompanionBuilder,
+      (
+        FishingSyncInboxRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FishingSyncInboxTable,
+          FishingSyncInboxRow
+        >,
+      ),
+      FishingSyncInboxRow,
+      PrefetchHooks Function()
+    >;
+typedef $$FishingSyncOwnersTableCreateCompanionBuilder =
+    FishingSyncOwnersCompanion Function({
+      required String ownerId,
+      required String deviceId,
+      Value<bool> baselineLoaded,
+      Value<int> rowid,
+    });
+typedef $$FishingSyncOwnersTableUpdateCompanionBuilder =
+    FishingSyncOwnersCompanion Function({
+      Value<String> ownerId,
+      Value<String> deviceId,
+      Value<bool> baselineLoaded,
+      Value<int> rowid,
+    });
+
+class $$FishingSyncOwnersTableFilterComposer
+    extends Composer<_$AppDatabase, $FishingSyncOwnersTable> {
+  $$FishingSyncOwnersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get baselineLoaded => $composableBuilder(
+    column: $table.baselineLoaded,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishingSyncOwnersTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishingSyncOwnersTable> {
+  $$FishingSyncOwnersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deviceId => $composableBuilder(
+    column: $table.deviceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get baselineLoaded => $composableBuilder(
+    column: $table.baselineLoaded,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishingSyncOwnersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishingSyncOwnersTable> {
+  $$FishingSyncOwnersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get deviceId =>
+      $composableBuilder(column: $table.deviceId, builder: (column) => column);
+
+  GeneratedColumn<bool> get baselineLoaded => $composableBuilder(
+    column: $table.baselineLoaded,
+    builder: (column) => column,
+  );
+}
+
+class $$FishingSyncOwnersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishingSyncOwnersTable,
+          FishingSyncOwnerRow,
+          $$FishingSyncOwnersTableFilterComposer,
+          $$FishingSyncOwnersTableOrderingComposer,
+          $$FishingSyncOwnersTableAnnotationComposer,
+          $$FishingSyncOwnersTableCreateCompanionBuilder,
+          $$FishingSyncOwnersTableUpdateCompanionBuilder,
+          (
+            FishingSyncOwnerRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FishingSyncOwnersTable,
+              FishingSyncOwnerRow
+            >,
+          ),
+          FishingSyncOwnerRow,
+          PrefetchHooks Function()
+        > {
+  $$FishingSyncOwnersTableTableManager(
+    _$AppDatabase db,
+    $FishingSyncOwnersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishingSyncOwnersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FishingSyncOwnersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FishingSyncOwnersTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> deviceId = const Value.absent(),
+                Value<bool> baselineLoaded = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishingSyncOwnersCompanion(
+                ownerId: ownerId,
+                deviceId: deviceId,
+                baselineLoaded: baselineLoaded,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String deviceId,
+                Value<bool> baselineLoaded = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishingSyncOwnersCompanion.insert(
+                ownerId: ownerId,
+                deviceId: deviceId,
+                baselineLoaded: baselineLoaded,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FishingSyncOwnersTable, FishingSyncOwnerRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishingSyncOwnersTable,
+                    FishingSyncOwnerRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishingSyncOwnersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishingSyncOwnersTable,
+      FishingSyncOwnerRow,
+      $$FishingSyncOwnersTableFilterComposer,
+      $$FishingSyncOwnersTableOrderingComposer,
+      $$FishingSyncOwnersTableAnnotationComposer,
+      $$FishingSyncOwnersTableCreateCompanionBuilder,
+      $$FishingSyncOwnersTableUpdateCompanionBuilder,
+      (
+        FishingSyncOwnerRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FishingSyncOwnersTable,
+          FishingSyncOwnerRow
+        >,
+      ),
+      FishingSyncOwnerRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -22127,4 +24283,10 @@ class $AppDatabaseManager {
       $$FishingPlacePhotosTableTableManager(_db, _db.fishingPlacePhotos);
   $$PhotoAnalysesTableTableManager get photoAnalyses =>
       $$PhotoAnalysesTableTableManager(_db, _db.photoAnalyses);
+  $$FishingSyncRecordsTableTableManager get fishingSyncRecords =>
+      $$FishingSyncRecordsTableTableManager(_db, _db.fishingSyncRecords);
+  $$FishingSyncInboxTableTableManager get fishingSyncInbox =>
+      $$FishingSyncInboxTableTableManager(_db, _db.fishingSyncInbox);
+  $$FishingSyncOwnersTableTableManager get fishingSyncOwners =>
+      $$FishingSyncOwnersTableTableManager(_db, _db.fishingSyncOwners);
 }

@@ -598,13 +598,26 @@ void main() {
     expect(await repo.complete('guest', session), isNull);
     expect((await repo.watchActive('guest').first)!.id, session);
   });
-  test('SQLite rejects duplicate ordinals and orphan event parents', () async {
+  test('SQLite preserves device ordinals and rejects duplicate IDs and orphan parents', () async {
     await repo.recordBite('guest', session, eventId: eventId(1));
     final row = (await db.select(db.fishingEvents).get()).single;
+    await db
+        .into(db.fishingEvents)
+        .insert(
+          row
+              .toCompanion(true)
+              .copyWith(
+                id: Value(eventId(2)),
+                payload: Value(
+                  jsonEncode({
+                    ...jsonDecode(row.payload) as Map<String, Object?>,
+                    'id': eventId(2),
+                  }),
+                ),
+              ),
+        );
     await expectLater(
-      db
-          .into(db.fishingEvents)
-          .insert(row.toCompanion(true).copyWith(id: Value(eventId(2)))),
+      db.into(db.fishingEvents).insert(row.toCompanion(true)),
       throwsException,
     );
     await expectLater(
@@ -621,7 +634,7 @@ void main() {
           ),
       throwsException,
     );
-    expect(await db.select(db.fishingEvents).get(), hasLength(1));
+    expect(await db.select(db.fishingEvents).get(), hasLength(2));
   });
   test('mounted session and activity streams react to event insert fix and cancellation', () async {
     final sessionsReady = Completer<void>();

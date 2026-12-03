@@ -4,11 +4,12 @@ import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 
-/// No outbox until the separate session API/sync phase is implemented.
+/// Guest adoption preserves facts and creates owner-scoped sync intentions.
 class FishingSessionsGuestData implements GuestDataHandler {
   new(this.db, {DateTime Function()? clock}) : clock = clock ?? DateTime.now;
   final DateTime Function() clock;
@@ -135,6 +136,16 @@ class FishingSessionsGuestData implements GuestDataHandler {
         input: loser.input,
         initialSnapshot: loser.initialSnapshot,
       );
+      final original =
+          await (db.select(db.fishingSessions)..where(
+                (r) => r.ownerId.equals(loser.ownerId) & r.id.equals(loser.id),
+              ))
+              .getSingle();
+      final preserved = completed.toJson();
+      final source = jsonDecode(original.payload) as Map<String, Object?>;
+      for (final key in ['started_at', 'input', 'initial_snapshot']) {
+        preserved[key] = source[key];
+      }
       await (db.update(db.fishingSessions)..where(
             (r) => r.ownerId.equals(loser.ownerId) & r.id.equals(loser.id),
           ))
@@ -143,7 +154,7 @@ class FishingSessionsGuestData implements GuestDataHandler {
               status: const Value('completed'),
               endedAt: Value(ended),
               version: Value(completed.version),
-              payload: Value(jsonEncode(completed.toJson())),
+              payload: Value(jsonEncode(preserved)),
             ),
           );
     }
@@ -173,7 +184,13 @@ class FishingSessionsGuestData implements GuestDataHandler {
                 .copyWith(
                   ownerId: Value(userId),
                   version: Value(next.version),
-                  payload: Value(jsonEncode(next.toJson())),
+                  payload: Value(
+                    jsonEncode({
+                      ...jsonDecode(row.payload) as Map<String, Object?>,
+                      'owner_id': userId,
+                      'version': next.version,
+                    }),
+                  ),
                 ),
           );
     }
@@ -316,10 +333,20 @@ class FishingSessionsGuestData implements GuestDataHandler {
     if (!await _accountMatches(userId)) {
       throw const FishingTransferConflictException();
     }
+    await FishingSyncStore(db).transfer(userId);
     await discard();
   });
   @override
   Future<void> discard() => db.transaction(() async {
+    await (db.delete(
+      db.fishingSyncRecords,
+    )..where((r) => r.ownerId.equals(guestUserId))).go();
+    await (db.delete(
+      db.fishingSyncInbox,
+    )..where((r) => r.ownerId.equals(guestUserId))).go();
+    await (db.delete(
+      db.fishingSyncOwners,
+    )..where((r) => r.ownerId.equals(guestUserId))).go();
     await (db.delete(
       db.fishingPlacePhotos,
     )..where((r) => r.ownerId.equals(guestUserId))).go();

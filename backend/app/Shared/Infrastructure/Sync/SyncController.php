@@ -13,6 +13,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use stdClass;
 
 final readonly class SyncController
 {
@@ -32,7 +33,7 @@ final readonly class SyncController
     {
         /** @var array{operations: list<array{op_id: string, entity: string, id: string, action: string, base_version?: int|null, data?: array<string, mixed>}>} $validated */
         $validated = $request->validate([
-            'operations' => ['required', 'array', 'min:1', 'max:' . self::MAX_PUSH],
+            'operations' => ['required', 'array', 'list', 'min:1', 'max:' . self::MAX_PUSH],
             'operations.*.op_id' => ['required', 'uuid', 'distinct'],
             'operations.*.entity' => ['required', 'string', Rule::in($this->sync->entityNames())],
             'operations.*.id' => ['required', 'uuid'],
@@ -41,14 +42,20 @@ final readonly class SyncController
             'operations.*.data' => ['array'],
         ]);
 
-        $operations = array_map(static fn(array $op): SyncOperation => new SyncOperation(
+        // Keep container shape for private immutable snapshots. Associative
+        // request arrays alone cannot distinguish {} from [] or numeric maps.
+        $raw = json_decode($request->getContent(), false);
+        $rawOperations = $raw instanceof stdClass && is_array($raw->operations ?? null) ? $raw->operations : [];
+        $operations = array_map(static fn(array $op, int $index): SyncOperation => new SyncOperation(
             opId: strtolower($op['op_id']),
             entity: $op['entity'],
             id: strtolower($op['id']),
             action: SyncAction::from($op['action']),
             baseVersion: $op['base_version'] ?? null,
             data: $op['data'] ?? [],
-        ), $validated['operations']);
+            dataJson: isset($rawOperations[$index]) && $rawOperations[$index] instanceof stdClass && ($rawOperations[$index]->data ?? null) instanceof stdClass
+                ? json_encode($rawOperations[$index]->data, JSON_THROW_ON_ERROR) : null,
+        ), $validated['operations'], array_keys($validated['operations']));
 
         $results = $this->sync->push($this->userId($request), $operations);
 

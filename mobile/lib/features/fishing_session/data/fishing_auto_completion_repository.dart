@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_auto_completion.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
@@ -563,6 +564,11 @@ class FishingAutoCompletionRepository {
           input: session.input,
           initialSnapshot: session.initialSnapshot,
         );
+        final preserved = completed.toJson();
+        final original = jsonDecode(row.payload) as Map<String, Object?>;
+        for (final key in ['started_at', 'input', 'initial_snapshot']) {
+          preserved[key] = original[key];
+        }
         final completedRows =
             await (db.update(db.fishingSessions)..where(
                   (r) =>
@@ -576,7 +582,7 @@ class FishingAutoCompletionRepository {
                     version: Value(completed.version),
                     status: const Value('completed'),
                     endedAt: Value(detectedAt),
-                    payload: Value(jsonEncode(completed.toJson())),
+                    payload: Value(jsonEncode(preserved)),
                   ),
                 );
         if (completedRows != 1) throw const _AutoCancelled();
@@ -589,6 +595,7 @@ class FishingAutoCompletionRepository {
                 payload: jsonEncode(evidence.data),
               ),
             );
+        await FishingSyncStore(db).session(owner, sessionId);
         await (db.delete(db.fishingAutoCandidates)..where(
               (r) => r.ownerId.equals(owner) & r.sessionId.equals(sessionId),
             ))

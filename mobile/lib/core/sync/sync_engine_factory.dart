@@ -7,6 +7,9 @@ import 'package:fishtactix/core/sync/sync_api.dart';
 import 'package:fishtactix/core/sync/sync_engine.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
 import 'package:fishtactix/features/favorites/data/favorite_sync_handler.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_handler.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_wire.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
 import 'package:fishtactix/features/profile/data/profile_sync_handler.dart';
 import 'package:fishtactix/features/tackle/data/tackle_sync_handler.dart';
@@ -27,6 +30,48 @@ SyncEngine buildSyncEngine(
   api: SyncApi(client),
   queue: SyncQueue(db),
   handlers: [
+    for (final entity in fishingSyncEntities)
+      FishingSyncHandler(
+        db,
+        entity,
+        unavailablePhotos: (owner, ids) async {
+          final repository = media ?? mediaFactory?.call();
+          if (repository == null) return {};
+          final captured = repository.context();
+          if (captured.ownerId != owner || !captured.cloudAllowed) return {};
+          final unavailable = <String>{};
+          for (final id in ids) {
+            if ((await repository.read(owner, id))?.remoteDeleted == true) {
+              unavailable.add(id);
+            }
+          }
+          final now = repository.context();
+          return now.ownerId == owner &&
+                  now.sessionEpoch == captured.sessionEpoch &&
+                  now.cloudAllowed
+              ? unavailable
+              : {};
+        },
+        readyPhotos: (owner, ids) async {
+          final repository = media ?? mediaFactory?.call();
+          if (repository == null) return {};
+          final captured = repository.context();
+          if (captured.ownerId != owner || !captured.cloudAllowed) return {};
+          final ready = <String>{};
+          for (final id in ids) {
+            final asset = await repository.read(owner, id);
+            if (asset?.remote != null && asset?.remoteDeleted != true) {
+              ready.add(id);
+            }
+          }
+          final now = repository.context();
+          return now.ownerId == owner &&
+                  now.cloudAllowed &&
+                  now.sessionEpoch == captured.sessionEpoch
+              ? ready
+              : {};
+        },
+      ),
     ProfileSyncHandler(db),
     PreferencesSyncHandler(db),
     FavoriteSyncHandler(db),
@@ -52,7 +97,8 @@ SyncEngine buildSyncEngine(
       },
     ),
   ],
-  hasBaseline: () => hasAccountBaseline(db),
+  hasBaseline: () async =>
+      await hasAccountBaseline(db) && await FishingSyncStore(db).hasBaseline(),
 );
 
 /// Every account has a profile and display units on the server; a signed-in

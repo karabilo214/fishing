@@ -1090,5 +1090,15 @@
   "photoAnalysisFrameNotice": "A1–C3 bezeichnen nur Teile dieses Bildes. Sie sind keine Koordinaten, Entfernungen oder gemessenen Tiefen.",
   "photoAnalysisObservations": "Sichtbare Beobachtungen",
   "photoAnalysisAssumptions": "KI-Annahmen",
-  "fishingAutoEvidenceUnavailable": "Angaben zum automatischen Abschluss sind nicht verfügbar. Der Angeleintrag bleibt erhalten."
+  "fishingAutoEvidenceUnavailable": "Angaben zum automatischen Abschluss sind nicht verfügbar. Der Angeleintrag bleibt erhalten.",
+  "fishingSyncConflictTitle": "Synchronisierung: Auswahl nötig",
+  "fishingSyncConflictBody": "Beide Versionen bleiben erhalten. Wähle die Angelsitzung oder gleiche Änderungen am Fang ab.",
+  "fishingSyncLocal": "Auf diesem Gerät",
+  "fishingSyncCloud": "In der Cloud",
+  "fishingSyncDeletionChoice": "Löschen oder bearbeiteter Eintrag",
+  "fishingSyncRecordChoice": "Eintrag abgleichen",
+  "fishingSyncSaveChoices": "Auswahl speichern",
+  "fishingSyncChoiceFailed": "Die Auswahl konnte nicht angewendet werden. Beide Versionen bleiben erhalten. Verbindung prüfen und erneut versuchen.",
+  "fishingSyncNoConflicts": "Keine offenen Änderungen.",
+  "fishingSyncCompletionConflict": "Die Endzeiten unterscheiden sich. Beide Versionen bleiben erhalten."
 }

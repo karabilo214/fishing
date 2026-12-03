@@ -52,7 +52,8 @@ final List<Override> mediaSessionOverrides = [
     }
     final owner = switch (session) {
       SignedIn(:final account) ||
-      AwaitingVerification(:final account) => account.id,
+      AwaitingVerification(:final account) ||
+      ConfirmFishingSession(:final account) => account.id,
       Guest() || ConfirmGuestData() => guestUserId,
       _ => null,
     };

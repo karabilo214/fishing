@@ -4,13 +4,20 @@ declare(strict_types=1);
 
 namespace App\Shared\Infrastructure\Sync;
 
+use App\Shared\Contracts\Sync\PreservesJsonInput;
 use App\Shared\Contracts\Sync\SyncChange;
 use App\Shared\Contracts\Sync\SyncEntity;
 use App\Shared\Contracts\Sync\SyncOperation;
 use App\Shared\Contracts\Sync\SyncResult;
+use App\Shared\Exceptions\ApiException;
+use App\Shared\Exceptions\ErrorCode;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\ConnectionInterface;
+use Illuminate\Support\Facades\Crypt;
+use stdClass;
+use Throwable;
+use UnexpectedValueException;
 
 final class SyncService
 {
@@ -81,13 +88,25 @@ final class SyncService
             ->value('result');
 
         if (is_string($stored)) {
-            /** @var array<string, mixed> $decoded */
-            $decoded = json_decode($stored, true, flags: JSON_THROW_ON_ERROR);
-
-            return SyncResult::fromArray($decoded);
+            return $this->replay($userId, $operation->opId, $stored);
         }
 
         $entity = $this->entities()[$operation->entity] ?? null;
+        if ($entity instanceof PreservesJsonInput && $operation->dataJson !== null) {
+            /** @var array<string,mixed> $original */
+            $original = json_decode($operation->dataJson, true, 512, JSON_THROW_ON_ERROR);
+            // This opt-in does not bypass entity validation. It prevents HTTP
+            // convenience middleware from rewriting immutable source strings.
+            $operation = new SyncOperation(
+                $operation->opId,
+                $operation->entity,
+                $operation->id,
+                $operation->action,
+                $operation->baseVersion,
+                $original,
+                $operation->dataJson,
+            );
+        }
         $result = $entity !== null
             ? $entity->apply($userId, $operation)
             : SyncResult::rejected('sync_unknown_entity');
@@ -97,11 +116,55 @@ final class SyncService
             'op_id' => $operation->opId,
             'entity' => $operation->entity,
             'record_id' => $operation->id,
-            'result' => json_encode($result->toArray(), JSON_THROW_ON_ERROR),
+            // The replay journal contains the same private history as the owning
+            // module. Keep only an encrypted, account/operation-bound copy.
+            'result' => json_encode([
+                'storage_version' => 'encrypted-sync-result/v1',
+                'ciphertext' => Crypt::encryptString(json_encode([
+                    'user_id' => $userId,
+                    'op_id' => $operation->opId,
+                    'result' => $result->toArray(),
+                ], JSON_THROW_ON_ERROR)),
+            ], JSON_THROW_ON_ERROR),
             'created_at' => CarbonImmutable::now(),
         ]);
 
         return $result;
+    }
+
+    private function replay(string $userId, string $opId, string $stored): SyncResult
+    {
+        try {
+            $decoded = json_decode($stored, false, flags: JSON_THROW_ON_ERROR);
+            if (! $decoded instanceof stdClass) {
+                throw new UnexpectedValueException();
+            }
+            if (property_exists($decoded, 'storage_version')) {
+                if ($decoded->storage_version !== 'encrypted-sync-result/v1' || ! is_string($decoded->ciphertext ?? null)) {
+                    throw new UnexpectedValueException();
+                }
+                $payload = json_decode(Crypt::decryptString($decoded->ciphertext), false, flags: JSON_THROW_ON_ERROR);
+                if (! $payload instanceof stdClass || ($payload->user_id ?? null) !== $userId || ($payload->op_id ?? null) !== $opId || ! ($payload->result ?? null) instanceof stdClass) {
+                    throw new UnexpectedValueException();
+                }
+                $decoded = $payload->result;
+            }
+            /** @var array<string,mixed> $result */
+            $result = (array) $decoded;
+            // Cast only the protocol envelope, preserving nested JSON objects
+            // such as an empty provider-facts map through a replay.
+            if (($result['record'] ?? null) instanceof stdClass) {
+                $result['record'] = (array) $result['record'];
+            }
+            if (($result['errors'] ?? null) instanceof stdClass) {
+                $result['errors'] = (array) $result['errors'];
+            }
+            return SyncResult::fromArray($result);
+        } catch (Throwable) {
+            // A damaged journal cannot authorise a second application. Do not
+            // attach decoding errors or their private inputs to error reports.
+            throw ApiException::of(ErrorCode::ServiceUnavailable);
+        }
     }
 
     /**

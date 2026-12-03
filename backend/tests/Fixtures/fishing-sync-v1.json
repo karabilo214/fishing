@@ -1,0 +1,252 @@
+{
+  "schema_version": "fishing-sync-contract-fixture/v1",
+  "owner_id": "10000000-0000-4000-8000-000000000001",
+  "session_id": "20000000-0000-4000-8000-000000000001",
+  "event_id": "30000000-0000-4000-8000-000000000001",
+  "session": {
+    "session": {
+      "schema_version": "fishing-session/v1",
+      "id": "20000000-0000-4000-8000-000000000001",
+      "owner_id": "10000000-0000-4000-8000-000000000001",
+      "version": 4,
+      "started_at": "2026-12-03T10:00:00.000Z",
+      "ended_at": null,
+      "input": {
+        "place_name": "Synthetic offline fishing place",
+        "place_context": null,
+        "point": null,
+        "waterbody_id": null,
+        "section": null,
+        "target_species": null,
+        "method": null,
+        "timezone": null,
+        "language": "en"
+      },
+      "initial_snapshot": {
+        "schema_version": "fishing-initial-conditions/v1",
+        "captured_at": "2026-12-03T10:00:00.000Z",
+        "sections": {
+          "weather": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          },
+          "pressure": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          },
+          "moon": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          },
+          "hydrology": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          },
+          "depths": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          },
+          "recommendation": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          }
+        }
+      }
+    },
+    "completion_evidence": null
+  },
+  "event": {
+    "event": {
+      "schema_version": "fishing-session-event/v1",
+      "id": "30000000-0000-4000-8000-000000000001",
+      "owner_id": "10000000-0000-4000-8000-000000000001",
+      "session_id": "20000000-0000-4000-8000-000000000001",
+      "version": 3,
+      "type": "catch",
+      "occurred_at": "2026-12-03T10:05:00.000Z",
+      "recorded_at": "2026-12-03T10:05:00.000Z",
+      "time_source": "device_clock",
+      "local_ordinal": 1,
+      "place": {
+        "source": "initial_context",
+        "point": null
+      },
+      "location_event_id": null,
+      "point_snapshot": null,
+      "point_received_at": null,
+      "request_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "deleted": false,
+      "origin": "quick_mark",
+      "late_entry": false
+    },
+    "catch_details": {
+      "schema_version": "local-catch-details/v1",
+      "owner_id": "10000000-0000-4000-8000-000000000001",
+      "session_id": "20000000-0000-4000-8000-000000000001",
+      "event_id": "30000000-0000-4000-8000-000000000001",
+      "version": 7,
+      "input": {
+        "species": null,
+        "quantity": null,
+        "outcomes": null,
+        "group_total_weight_kg": null,
+        "individuals": [],
+        "caught_at": null,
+        "photo_ids": [],
+        "tackle_ids": [],
+        "notes": "Synthetic private catch; unknown quantity stays unknown."
+      },
+      "created_at": "2026-12-03T10:05:00.000Z",
+      "updated_at": "2026-12-03T10:06:00.000Z",
+      "deleted": false,
+      "ai_snapshot": null,
+      "tackle_snapshots": [],
+      "photo_bindings": [],
+      "initial_save_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "photo_ids": [],
+    "mutation_recorded_at": "2026-12-03T10:06:00.000Z",
+    "origin_device_id": "40000000-0000-4000-8000-000000000001"
+  },
+  "empty_object_session": {
+    "session": {
+      "schema_version": "fishing-session/v1",
+      "id": "20000000-0000-4000-8000-000000000001",
+      "owner_id": "10000000-0000-4000-8000-000000000001",
+      "version": 4,
+      "started_at": "2026-12-03T10:00:00.000Z",
+      "ended_at": null,
+      "input": {
+        "place_name": "Synthetic offline fishing place",
+        "place_context": null,
+        "point": null,
+        "waterbody_id": null,
+        "section": null,
+        "target_species": null,
+        "method": null,
+        "timezone": null,
+        "language": "en"
+      },
+      "initial_snapshot": {
+        "schema_version": "fishing-initial-conditions/v1",
+        "captured_at": "2026-12-03T10:00:00.000Z",
+        "sections": {
+          "weather": {
+            "status": "cached",
+            "data": {},
+            "cached_at": "2026-12-03T10:00:00.000Z",
+            "scope": {},
+            "reason": null
+          },
+          "pressure": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          },
+          "moon": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          },
+          "hydrology": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          },
+          "depths": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          },
+          "recommendation": {
+            "status": "no_data",
+            "data": null,
+            "cached_at": null,
+            "scope": null,
+            "reason": "not_cached"
+          }
+        }
+      }
+    },
+    "completion_evidence": null
+  },
+  "deleted_event": {
+    "event": {
+      "schema_version": "fishing-session-event/v1",
+      "id": "30000000-0000-4000-8000-000000000001",
+      "owner_id": "10000000-0000-4000-8000-000000000001",
+      "session_id": "20000000-0000-4000-8000-000000000001",
+      "version": 4,
+      "type": "catch",
+      "occurred_at": "2026-12-03T10:05:00.000Z",
+      "recorded_at": "2026-12-03T10:05:00.000Z",
+      "time_source": "device_clock",
+      "local_ordinal": 1,
+      "place": {
+        "source": "initial_context",
+        "point": null
+      },
+      "location_event_id": null,
+      "point_snapshot": null,
+      "point_received_at": null,
+      "request_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "deleted": true,
+      "origin": "quick_mark",
+      "late_entry": false
+    },
+    "catch_details": {
+      "schema_version": "local-catch-details/v1",
+      "owner_id": "10000000-0000-4000-8000-000000000001",
+      "session_id": "20000000-0000-4000-8000-000000000001",
+      "event_id": "30000000-0000-4000-8000-000000000001",
+      "version": 8,
+      "input": {
+        "species": null,
+        "quantity": null,
+        "outcomes": null,
+        "group_total_weight_kg": null,
+        "individuals": [],
+        "caught_at": null,
+        "photo_ids": [],
+        "tackle_ids": [],
+        "notes": "Synthetic private catch; unknown quantity stays unknown."
+      },
+      "created_at": "2026-12-03T10:05:00.000Z",
+      "updated_at": "2026-12-03T10:07:00.000Z",
+      "deleted": true,
+      "ai_snapshot": null,
+      "tackle_snapshots": [],
+      "photo_bindings": [],
+      "initial_save_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "photo_ids": [],
+    "mutation_recorded_at": "2026-12-03T10:07:00.000Z",
+    "origin_device_id": "40000000-0000-4000-8000-000000000001"
+  }
+}

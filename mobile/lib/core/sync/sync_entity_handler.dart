@@ -31,3 +31,12 @@ abstract interface class SyncEntityHandler {
 abstract interface class SyncPushPrerequisite {
   Future<bool> canPush(OutboxData operation);
 }
+
+/// Materialises retained owner intents before selecting the transient outbox.
+abstract interface class SyncPreparation {
+  Future<void> preparePush();
+}
+
+abstract interface class SyncPullObserver {
+  Future<void> pullCompleted();
+}

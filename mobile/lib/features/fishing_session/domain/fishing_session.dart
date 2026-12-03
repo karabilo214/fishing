@@ -48,6 +48,7 @@ class FishingStartInput {
     this.language,
     String? placePhotoId,
     bool photoContext = false,
+    this.placeContextProjected = false,
   }) : photoContext = photoContext || placePhotoId != null,
        point = _point(point),
        section = _point(section) {
@@ -93,6 +94,7 @@ class FishingStartInput {
     final species = data['target_species'];
     final target = species == null ? null : _object(species);
     return FishingStartInput(
+      placeContextProjected: data.containsKey('place_context'),
       photoContext: switch (data['place_context']) {
         null => false,
         'photo' => true,
@@ -115,6 +117,7 @@ class FishingStartInput {
     );
   }
   final bool photoContext;
+  final bool placeContextProjected;
   final String? placeName;
   final String? waterbodyId;
   final String? method;
@@ -143,7 +146,8 @@ class FishingStartInput {
             'precision': 'grid_0.01_degree',
           };
     return {
-      if (photoContext) 'place_context': 'photo',
+      if (photoContext || placeContextProjected)
+        'place_context': photoContext ? 'photo' : null,
       'place_name': placeName,
       'point': point(this.point),
       'waterbody_id': waterbodyId,

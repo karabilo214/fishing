@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:fishtactix/core/sync/background_sync.dart';
+import 'package:fishtactix/core/sync/sync_providers.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -67,7 +68,13 @@ class MediaCoordinator {
       ]);
       if (value == _fingerprint) return;
       _fingerprint = value;
-      if (intents.isEmpty) return;
+      if (intents.isEmpty) {
+        // Only existing, explicitly authorised jobs can make references ready.
+        if (jobs.values.any((job) => job['state'] == 'synced')) {
+          ref.read(syncCoordinatorProvider).requestSync();
+        }
+        return;
+      }
       unawaited(ref.read(backgroundSyncProvider).requestOnce());
       unawaited(resume());
     });

@@ -45,6 +45,7 @@ class SyncEngine {
   final bool Function()? sessionIsCurrent;
   String? _sessionToken;
   String? _accountId;
+  String? _generation;
   static const _runKey = 'sync_active_run';
 
   Future<bool> _beginSession() => _db.transaction(() async {
@@ -60,6 +61,11 @@ class SyncEngine {
     if (row == null) return false;
     final account = jsonDecode(row.value) as Map<String, Object?>;
     _accountId = account['id'] as String?;
+    _generation =
+        (await (_db.select(_db.syncState)
+                  ..where((r) => r.key.equals('session_generation')))
+                .getSingleOrNull())
+            ?.value;
     if (_accountId == null) return false;
     _sessionToken = const Uuid().v4();
     await _db
@@ -73,9 +79,16 @@ class SyncEngine {
   Future<void> _ensureSession() async {
     if (!guardSession) return;
     if (sessionIsCurrent?.call() == false) throw const _SyncSessionChanged();
-    final rows = await (_db.select(
-      _db.syncState,
-    )..where((r) => r.key.isIn(['account', _runKey, 'session_ending']))).get();
+    final rows =
+        await (_db.select(_db.syncState)..where(
+              (r) => r.key.isIn([
+                'account',
+                _runKey,
+                'session_ending',
+                'session_generation',
+              ]),
+            ))
+            .get();
     final values = {for (final row in rows) row.key: row.value};
     String? currentAccount;
     try {
@@ -88,7 +101,8 @@ class SyncEngine {
     }
     if (values.containsKey('session_ending') ||
         currentAccount != _accountId ||
-        values[_runKey] != _sessionToken) {
+        values[_runKey] != _sessionToken ||
+        values['session_generation'] != _generation) {
       throw const _SyncSessionChanged();
     }
   }
@@ -168,6 +182,15 @@ class SyncEngine {
   }
 
   Future<List<OutboxData>> _readyBatch() async {
+    for (final handler in _handlers.values) {
+      if (handler case final SyncPreparation preparation) {
+        await _db.transaction(() async {
+          await _ensureSession();
+          await preparation.preparePush();
+          await _ensureSession();
+        });
+      }
+    }
     final ready = <OutboxData>[];
     int? after;
     while (ready.length < SyncApi.maxPush) {
@@ -191,7 +214,11 @@ class SyncEngine {
 
   Future<(int, int, int)> _push(List<OutboxData> batch) async {
     await _ensureSession();
-    await _queue.markProcessing(batch);
+    await _db.transaction(() async {
+      await _ensureSession();
+      await _queue.markProcessing(batch);
+      await _ensureSession();
+    });
 
     final List<PushResult> results;
     try {
@@ -200,7 +227,11 @@ class SyncEngine {
       await _ensureSession();
     } on AppFailure catch (e) {
       await _ensureSession();
-      await _queue.scheduleRetry(batch, e.toString());
+      await _db.transaction(() async {
+        await _ensureSession();
+        await _queue.scheduleRetry(batch, e.toString());
+        await _ensureSession();
+      });
       rethrow;
     }
 
@@ -214,7 +245,11 @@ class SyncEngine {
       final handler = _handlers[op.entity];
 
       if (result == null || handler == null) {
-        await _queue.scheduleRetry([op], 'missing result');
+        await _db.transaction(() async {
+          await _ensureSession();
+          await _queue.scheduleRetry([op], 'missing result');
+          await _ensureSession();
+        });
         continue;
       }
 
@@ -223,7 +258,9 @@ class SyncEngine {
           await _db.transaction(() async {
             await _ensureSession();
             await handler.onApplied(op, result.version!, result.record!);
+            await _ensureSession();
             await _queue.remove(op);
+            await _ensureSession();
           });
           applied++;
         case PushStatus.conflict:
@@ -234,7 +271,9 @@ class SyncEngine {
               result.version!,
               result.record!,
             );
+            await _ensureSession();
             await _queue.remove(op);
+            await _ensureSession();
             if (rebased != null && rebased.isNotEmpty) {
               await _queue.enqueueUpsert(
                 entity: op.entity,
@@ -243,11 +282,16 @@ class SyncEngine {
                 data: rebased,
               );
             }
+            await _ensureSession();
           });
           conflicts++;
         case PushStatus.rejected:
           await _ensureSession();
-          await _queue.markFailed(op, result.code ?? 'rejected');
+          await _db.transaction(() async {
+            await _ensureSession();
+            await _queue.markFailed(op, result.code ?? 'rejected');
+            await _ensureSession();
+          });
           failed++;
       }
     }
@@ -286,6 +330,15 @@ class SyncEngine {
       cursor = page.cursor;
 
       if (!page.hasMore) {
+        await _db.transaction(() async {
+          await _ensureSession();
+          for (final handler in _handlers.values) {
+            if (handler case final SyncPullObserver observer) {
+              await observer.pullCompleted();
+            }
+          }
+          await _ensureSession();
+        });
         return pulled;
       }
     }
