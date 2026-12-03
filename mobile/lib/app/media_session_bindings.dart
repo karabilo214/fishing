@@ -12,6 +12,7 @@ import 'package:fishtactix/core/session/session_media_retention.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/core/sync/media_coordinator.dart';
 import 'package:fishtactix/core/sync/sync_providers.dart';
+import 'package:fishtactix/features/fish_recognition/data/fish_recognition_repository.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/tackle/data/tackle_guest_data.dart';
@@ -30,6 +31,7 @@ final List<Override> mediaSessionOverrides = [
   ),
   mediaCoordinatorEnabledProvider.overrideWithValue(true),
   tackleRecognitionRecoveryEnabledProvider.overrideWithValue(true),
+  fishRecognitionRecoveryEnabledProvider.overrideWithValue(true),
   guestDataHandlersProvider.overrideWith(
     (ref) => [
       ...buildGuestDataHandlers(ref.watch(appDatabaseProvider)),

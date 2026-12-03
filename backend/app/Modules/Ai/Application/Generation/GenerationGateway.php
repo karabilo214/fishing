@@ -31,6 +31,7 @@ use App\Shared\Contracts\Ai\AiUnavailable;
 use App\Shared\Contracts\Operations\OperationContext;
 use Carbon\CarbonImmutable;
 use Closure;
+use SensitiveParameter;
 use stdClass;
 use Throwable;
 
@@ -53,11 +54,12 @@ final readonly class GenerationGateway implements AiGeneration
         private InputDisclosure $disclosure,
         ?Closure $clock = null,
         private ?\App\Shared\Contracts\Media\PrivateAiPhotos $photos = null,
+        private ?\App\Shared\Contracts\Species\SpeciesCatalogue $species = null,
     ) {
         $this->clock = $clock ?? static fn(): float => (float) hrtime(true) / 1e9;
     }
 
-    public function generate(AiTaskType $task, OperationContext $context, string $inputJson, array $zoneIds = []): AiGenerationResult
+    public function generate(AiTaskType $task, OperationContext $context, #[SensitiveParameter] string $inputJson, array $zoneIds = []): AiGenerationResult
     {
         return $this->journal->run(
             $context,
@@ -66,7 +68,7 @@ final readonly class GenerationGateway implements AiGeneration
             fn(RequestSession $request): AiGenerationResult => $this->perform($task, $context, $inputJson, $zoneIds, $request),
             function (stdClass $cached) use ($task, $context, $inputJson, $zoneIds): AiGenerationResult {
                 $configuration = $this->registry->resolve($task, ValidationValues::text($cached->task_version));
-                if ($configuration->inputContractVersion === 'ai-tackle-recognition-input/v1') {
+                if (VisionContracts::disclosure($configuration) !== null) {
                     $this->images($context, $inputJson);
                 }
                 $checked = $this->validation->validate($configuration, $context, $inputJson, ValidationValues::text($cached->answer), $zoneIds);
@@ -99,16 +101,14 @@ final readonly class GenerationGateway implements AiGeneration
         }
         $rankingInput = $primary->inputContractVersion === 'ai-ranking-input/v1';
         $rankingOutput = $primary->outputContractVersion === 'ai-ranking-output/v1';
-        $vision = $primary->inputContractVersion === 'ai-tackle-recognition-input/v1';
-        if ($vision !== ($primary->outputContractVersion === 'ai-tackle-recognition-output/v1') || ($vision && $task !== AiTaskType::TackleRecognition)) {
-            throw new AiUnavailable();
-        }
+        $visionVersion = VisionContracts::disclosure($primary);
+        $vision = $visionVersion !== null;
         if ($rankingInput !== $rankingOutput || ($rankingInput && $task !== AiTaskType::WaterbodyAnalysis)
             || (! $rankingInput && ! $vision && $primary->outputContractVersion !== 'ai-output/v2')) {
             throw new AiUnavailable();
         }
         $this->journal->plan($request, [
-            'disclosure_version' => $vision ? InputDisclosure::VISION_VERSION : ($primary->inputContractVersion === 'ai-ranking-input/v1' ? InputDisclosure::RANKING_VERSION : InputDisclosure::VERSION),
+            'disclosure_version' => $vision ? $visionVersion : ($primary->inputContractVersion === 'ai-ranking-input/v1' ? InputDisclosure::RANKING_VERSION : InputDisclosure::VERSION),
             'attempt_timeout_seconds' => $policy->attemptTimeoutSeconds, 'total_timeout_seconds' => $policy->totalTimeoutSeconds,
             'candidates' => array_map(fn(AiTaskConfiguration $c): array => [
                 'adapter_revision' => $this->adapters->revision($c->provider),
@@ -228,8 +228,18 @@ final readonly class GenerationGateway implements AiGeneration
         if (! $input instanceof stdClass || ! is_array($input->photos ?? null)) {
             throw new AiUnavailable();
         }
+        if (($input->schema_version ?? null) === 'ai-fish-recognition-input/v1') {
+            $version = $context->payload['catalogue_version'] ?? null;
+            if (!is_string($version) || $this->species === null) {
+                throw new AiUnavailable();
+            }
+            $this->species->findScientificName('', $version);
+        }
         $photo = $input->photos[0] ?? null;
         if (! $photo instanceof stdClass || ! is_string($photo->id ?? null) || ! is_string($photo->sha256 ?? null) || $this->photos === null) {
+            throw new AiUnavailable();
+        }
+        if (($context->payload['media_id'] ?? null) !== $photo->id || ($context->payload['source_sha256'] ?? null) !== $photo->sha256) {
             throw new AiUnavailable();
         }
         $projection = $this->photos->project($context->userId, $photo->id, $photo->sha256);

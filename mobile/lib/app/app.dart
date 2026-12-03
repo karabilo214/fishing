@@ -8,6 +8,7 @@ import 'package:fishtactix/core/sync/sync_providers.dart';
 import 'package:fishtactix/core/sync/tackle_media_coordinator.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/core/theme/theme_mode_controller.dart';
+import 'package:fishtactix/features/fish_recognition/data/fish_recognition_repository.dart';
 import 'package:fishtactix/features/tackle/data/tackle_recognition_repository.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,6 +34,7 @@ class _FishTactixAppState extends ConsumerState<FishTactixApp> {
         unawaited(ref.read(mediaCoordinatorProvider).resume());
         unawaited(ref.read(tackleMediaCoordinatorProvider).resume());
         unawaited(ref.read(tackleRecognitionCoordinatorProvider).resume());
+        unawaited(ref.read(fishRecognitionCoordinatorProvider).resume());
       },
     );
   }
@@ -50,7 +52,8 @@ class _FishTactixAppState extends ConsumerState<FishTactixApp> {
       ..watch(syncCoordinatorProvider)
       ..watch(mediaCoordinatorProvider)
       ..watch(tackleMediaCoordinatorProvider)
-      ..watch(tackleRecognitionCoordinatorProvider);
+      ..watch(tackleRecognitionCoordinatorProvider)
+      ..watch(fishRecognitionCoordinatorProvider);
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

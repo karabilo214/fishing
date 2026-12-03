@@ -11,6 +11,7 @@ import 'package:fishtactix/features/auth/presentation/register_screen.dart';
 import 'package:fishtactix/features/auth/presentation/reset_password_screen.dart';
 import 'package:fishtactix/features/auth/presentation/verify_email_screen.dart';
 import 'package:fishtactix/features/auth/presentation/welcome_screen.dart';
+import 'package:fishtactix/features/fish_recognition/presentation/fish_recognition_screen.dart';
 import 'package:fishtactix/features/home/presentation/home_screen.dart';
 import 'package:fishtactix/features/map/presentation/map_screen.dart';
 import 'package:fishtactix/features/media/presentation/media_screen.dart';
@@ -45,6 +46,7 @@ abstract final class AppRoutes {
   static const trips = '/trips';
   static const media = '/photos';
   static const species = '/species';
+  static const fishRecognition = '/fish-recognition';
 
   /// The app itself: the navigation tabs and the screens opened from them.
   static const Set<String> app = {
@@ -60,6 +62,7 @@ abstract final class AppRoutes {
     trips,
     media,
     species,
+    fishRecognition,
   };
 
   /// Sign-in screens (reachable without an account).
@@ -126,6 +129,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       startupComplete: startupComplete.value,
     ),
     routes: [
+      GoRoute(
+        path: AppRoutes.fishRecognition,
+        builder: (context, state) => const FishRecognitionScreen(),
+      ),
       GoRoute(
         path: AppRoutes.species,
         builder: (context, state) => const SpeciesScreen(),

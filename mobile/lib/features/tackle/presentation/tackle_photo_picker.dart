@@ -14,8 +14,14 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TacklePhotoPicker extends ConsumerStatefulWidget {
-  const new({required this.selected, this.singleSelection = false, super.key});
+  const new({
+    required this.selected,
+    this.singleSelection = false,
+    this.purpose = MediaPurpose.tackle,
+    super.key,
+  });
   final bool singleSelection;
+  final MediaPurpose purpose;
   final List<String> selected;
   @override
   ConsumerState<TacklePhotoPicker> createState() => _TacklePhotoPickerState();
@@ -93,7 +99,7 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
                                       final id = await ref
                                           .read(mediaRepositoryProvider)
                                           .pickForAttachment(
-                                            MediaPurpose.tackle,
+                                            widget.purpose,
                                             source,
                                           );
                                       if (id != null &&

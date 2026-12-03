@@ -30,6 +30,11 @@ class MoreScreen extends StatelessWidget {
           ),
           item(Icons.route_outlined, l10n.tripTitle, AppRoutes.trips),
           item(Icons.set_meal_outlined, l10n.speciesTitle, AppRoutes.species),
+          item(
+            Icons.photo_camera_outlined,
+            l10n.fishRecognitionTitle,
+            AppRoutes.fishRecognition,
+          ),
           item(Icons.person_outline, l10n.profileTitle, AppRoutes.profile),
           item(
             Icons.emoji_events_outlined,

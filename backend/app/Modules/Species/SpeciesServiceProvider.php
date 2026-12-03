@@ -13,6 +13,7 @@ final class SpeciesServiceProvider extends ModuleServiceProvider
 {
     public function register(): void
     {
+        $this->app->tag([Application\Recognition\RecognitionHandler::class], \App\Shared\Contracts\Operations\OperationHandler::TAG);
         $this->app->bind(\App\Shared\Contracts\Species\SpeciesCatalogue::class, Application\CatalogueReader::class);
     }
     public function boot(): void

@@ -16,18 +16,19 @@ use App\Shared\Contracts\Ai\AiTaskConfiguration;
 use App\Shared\Contracts\Ai\CheckedAiAnswer;
 use App\Shared\Contracts\Operations\OperationContext;
 use Carbon\CarbonImmutable;
+use SensitiveParameter;
 use stdClass;
 
 final readonly class AnswerValidator implements AiAnswerValidation
 {
     public function __construct(private AiJsonContracts $contracts, private ReferenceChecks $references, private FactClaims $claims, private AiRegulationVerifier $rules) {}
 
-    public function validate(AiTaskConfiguration $configuration, OperationContext $context, string $inputJson, string $outputJson, array $zoneIds = []): CheckedAiAnswer
+    public function validate(AiTaskConfiguration $configuration, OperationContext $context, #[SensitiveParameter] string $inputJson, #[SensitiveParameter] string $outputJson, array $zoneIds = []): CheckedAiAnswer
     {
         if (($configuration->inputContractVersion === 'ai-ranking-input/v1') !== ($configuration->outputContractVersion === 'ai-ranking-output/v1')) {
             throw new AiResponseRejected(AiRejectionReason::Structure);
         }
-        if (! in_array($configuration->outputContractVersion, ['ai-output/v2', 'ai-ranking-output/v1', 'ai-tackle-recognition-output/v1'], true)) {
+        if (! in_array($configuration->outputContractVersion, ['ai-output/v2', 'ai-ranking-output/v1', 'ai-tackle-recognition-output/v1','ai-fish-recognition-output/v1'], true)) {
             throw new AiResponseRejected(AiRejectionReason::Structure);
         }
         try {
@@ -48,6 +49,28 @@ final readonly class AnswerValidator implements AiAnswerValidation
         }
         $facts = new FactSnapshot($input->facts, $now);
         $this->references->check($context, $input, $output, $facts, $now, $zoneIds);
+        if ($configuration->outputContractVersion === 'ai-fish-recognition-output/v1') {
+            if ($configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::FishRecognition || $configuration->inputContractVersion !== 'ai-fish-recognition-input/v1' || $output->valid_until !== null
+                || ($output->status === 'unavailable' && ($output->identification !== null || $output->alternatives !== [] || $output->length !== null || $output->weight !== null || $output->recommendations !== []))
+                || ($output->status === 'ok' && $output->missing_data !== []) || ($output->data_quality === 'complete' && $output->missing_data !== [])) {
+                throw new AiResponseRejected(AiRejectionReason::Facts);
+            }
+            foreach (['length' => 'm','weight' => 'kg'] as $field => $unit) {
+                $range = $output->{$field};
+                if ($range === null) {
+                    continue;
+                }
+                if (!$range instanceof stdClass) {
+                    throw new AiResponseRejected(AiRejectionReason::Structure);
+                }
+                $lower = $range->{'lower_' . $unit};
+                $upper = $range->{'upper_' . $unit};
+                if ((!is_float($lower) && !is_int($lower)) || (!is_float($upper) && !is_int($upper)) || !is_finite((float) $lower) || !is_finite((float) $upper) || $lower < 0 || $upper <= $lower) {
+                    throw new AiResponseRejected(AiRejectionReason::Facts);
+                }
+            }
+            return new CheckedAiAnswer(json_encode($output, JSON_THROW_ON_ERROR), AiRegulationDecision::Unknown, ['ai_interpretation_not_guaranteed','recognition_requires_confirmation','fish_measurements_unverified','legality_unconfirmed'], $now->format(DATE_ATOM), hash('sha256', $inputJson));
+        }
         if ($configuration->outputContractVersion === 'ai-tackle-recognition-output/v1') {
             if ($configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::TackleRecognition || $configuration->inputContractVersion !== 'ai-tackle-recognition-input/v1'
                 || $output->valid_until !== null || ($output->status === 'unavailable' && ($output->proposed_fields !== null || $output->recommendations !== []))

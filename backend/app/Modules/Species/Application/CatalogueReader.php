@@ -53,6 +53,16 @@ final readonly class CatalogueReader implements SpeciesCatalogue
         $taxa = array_map(fn(stdClass $row): TaxonMetadata => $this->taxon($row, $version), $rows);
         return ['data' => $taxa,'version' => $version,'count' => (int) $release->count,'next_after' => $more ? ($taxa[array_key_last($taxa) ?? 0]->id ?? null) : null];
     }
+    public function currentVersion(): string
+    {
+        return $this->release()->version;
+    }
+    public function findScientificName(string $scientificName, string $version): ?TaxonMetadata
+    {
+        $this->release($version);
+        $row = $this->db->table('species_catalogue_entries')->where('version', $version)->where('scientific_name', $scientificName)->first();
+        return $row === null ? null : $this->taxon($row, $version);
+    }
     public function find(string $id, ?string $version = null): ?TaxonMetadata
     {
         $release = $this->release($version);

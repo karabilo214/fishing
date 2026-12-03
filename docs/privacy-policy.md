@@ -104,6 +104,12 @@ For this action, our server prepares a separate copy of the selected photograph 
 
 The provider returns tentative identification and field suggestions. The App stores the request and result privately and lets you review, edit and apply suggested fields before saving an inventory entry. Recognition does not automatically create or modify tackle records. Recognition may be inaccurate and cannot establish a product's authenticity or exact specifications from appearance alone. External AI providers remain disabled in the current configuration; this section describes the separately supported flow when enabled.
 
+### 2.8. Optional fish photo recognition
+
+Fish photo recognition is a separate explicit action for a verified account, using one selected photograph of one fish. Before a new analysis, the App explains the one-unit AI package charge and the data sent. Reading an existing result is free of a new analysis charge. The server prepares the same private, metadata-cleaned copy with its longest edge at most 1024 pixels described in section 2.7; the app-managed original is not sent. If you provide a reference object description and its known length, these are included with the image, task and language. Descriptions and visible image content may contain personal information; neither is made anonymous merely by removing metadata.
+
+The result contains tentative species identification, alternatives and approximate length or weight ranges when the image supports them. A known-size reference does not guarantee a reliable measurement. The App stores the request and result privately; you review and correct them before explicitly confirming a local result. Your entered actual measurements are kept separate from AI estimates and are not included in this image-analysis request. Confirmation does not automatically create a catch or fishing session. Species suggestions do not establish the legality of a catch. External AI calls remain disabled in the current configuration.
+
 ## 3. Guest Mode
 
 FishTactix provides functionality that can be used without creating an account.

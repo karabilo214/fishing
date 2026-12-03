@@ -7,11 +7,13 @@ namespace App\Modules\Ai\Application\Privacy;
 use App\Shared\Contracts\Ai\AiDisclosureUnavailable;
 use App\Shared\Contracts\Ai\AiTaskType;
 use Opis\JsonSchema\Formats\DateTimeFormats;
+use SensitiveParameter;
 use stdClass;
 
 /** Positive field selection. Never recursively forward arbitrary input objects or user prose. */
 final readonly class InputDisclosure
 {
+    public const string FISH_VISION_VERSION = 'ai-fish-recognition-disclosure/v1';
     public const string VISION_VERSION = 'ai-tackle-recognition-disclosure/v1';
     public const string VERSION = 'ai-disclosure/v2';
     public const string RANKING_VERSION = 'ai-ranking-disclosure/v2';
@@ -42,17 +44,22 @@ final readonly class InputDisclosure
     private const array SECTIONS = ['waterbody', 'depths', 'species', 'weather', 'astronomy', 'weather_alerts', 'profile', 'tackle', 'history',
         'regulations', 'accessibility', 'hydrology', 'population', 'fishing_pressure', 'route'];
 
-    public function prepare(stdClass $input): Disclosure
+    public function prepare(#[SensitiveParameter] stdClass $input): Disclosure
     {
-        if (($input->schema_version ?? null) === 'ai-tackle-recognition-input/v1') {
-            if (($input->task_type ?? null) !== 'TACKLE_RECOGNITION' || ! in_array($input->language ?? null, ['en', 'de', 'ru', 'uk'], true) || ! is_array($input->photos) || count($input->photos) !== 1) {
+        if (in_array(($input->schema_version ?? null), ['ai-tackle-recognition-input/v1','ai-fish-recognition-input/v1'], true)) {
+            if (($input->task_type ?? null) !== ($input->schema_version === 'ai-fish-recognition-input/v1' ? 'FISH_RECOGNITION' : 'TACKLE_RECOGNITION') || ! in_array($input->language ?? null, ['en', 'de', 'ru', 'uk'], true) || ! is_array($input->photos) || count($input->photos) !== 1) {
                 throw new AiDisclosureUnavailable();
             }
             $photo = $input->photos[0];
             if (! $photo instanceof stdClass || ! in_array($photo->media_type ?? null, ['image/jpeg', 'image/webp'], true)) {
                 throw new AiDisclosureUnavailable();
             }
-            return new Disclosure(json_encode(['schema_version' => self::VISION_VERSION, 'task_type' => 'TACKLE_RECOGNITION', 'language' => $input->language, 'photos' => [['id' => 'photo_1', 'media_type' => $photo->media_type]]], JSON_THROW_ON_ERROR), [], new stdClass());
+            $profile = ['schema_version' => $input->schema_version === 'ai-fish-recognition-input/v1' ? self::FISH_VISION_VERSION : self::VISION_VERSION, 'task_type' => $input->task_type, 'language' => $input->language, 'photos' => [['id' => 'photo_1', 'media_type' => $photo->media_type]]];
+            if ($input->schema_version === 'ai-fish-recognition-input/v1') {
+                $profile['reference'] = $input->reference;
+                return new Disclosure(json_encode($profile, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), [], new stdClass());
+            }
+            return new Disclosure(json_encode($profile, JSON_THROW_ON_ERROR), [], new stdClass());
         }
         foreach (['relevant_history', 'constraints', 'photos'] as $field) {
             if ($input->{$field} !== []) {

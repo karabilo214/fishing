@@ -30,16 +30,49 @@ final class TransportPrompt
         } catch (JsonException) {
             throw new AiCallFailure(allowFallback: false);
         }
-        if (! $input instanceof stdClass || ! in_array(($input->schema_version ?? null), [InputDisclosure::VERSION, InputDisclosure::RANKING_VERSION, InputDisclosure::VISION_VERSION], true)
+        if (! $input instanceof stdClass || ! in_array(($input->schema_version ?? null), [InputDisclosure::VERSION, InputDisclosure::RANKING_VERSION, InputDisclosure::VISION_VERSION, InputDisclosure::FISH_VISION_VERSION], true)
             || ($input->task_type ?? null) !== $call->configuration->task->value || ! $schema instanceof stdClass) {
             throw new AiCallFailure(allowFallback: false);
         }
-        if ($input->schema_version === InputDisclosure::VISION_VERSION) {
-            if ($call->configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::TackleRecognition || $call->configuration->inputContractVersion !== 'ai-tackle-recognition-input/v1' || $call->configuration->outputContractVersion !== 'ai-tackle-recognition-output/v1'
+        if (in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION], true)) {
+            try {
+                $expected = \App\Modules\Ai\Application\Generation\VisionContracts::disclosure($call->configuration);
+            } catch (\App\Shared\Contracts\Ai\AiUnavailable) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            if ($expected !== $input->schema_version
                 || ! is_array($input->photos ?? null) || count($input->photos) !== 1 || count($call->images) !== 1) {
                 throw new AiCallFailure(allowFallback: false);
             }
-            $descriptor = $input->photos[0];
+            $allowed = ['schema_version','task_type','language','photos'];
+            if ($input->schema_version === InputDisclosure::FISH_VISION_VERSION) {
+                $allowed[] = 'reference';
+                if (!property_exists($input, 'reference')) {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+                $reference = $input->reference;
+                if ($reference !== null) {
+                    if (!$reference instanceof stdClass) {
+                        throw new AiCallFailure(allowFallback: false);
+                    }
+                    $referenceKeys = array_keys(get_object_vars($reference));
+                    sort($referenceKeys);
+                    if ($referenceKeys !== ['description','length_m'] || !is_string($reference->description) || trim($reference->description) === '' || mb_strlen($reference->description) > 255 || (!is_int($reference->length_m) && !is_float($reference->length_m)) || !is_finite((float) $reference->length_m) || $reference->length_m <= 0) {
+                        throw new AiCallFailure(allowFallback: false);
+                    }
+                }
+            }
+            $inputKeys = array_keys(get_object_vars($input));
+            sort($inputKeys);
+            sort($allowed);
+            if ($inputKeys !== $allowed || !in_array($input->language ?? null, ['en','de','ru','uk'], true)) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            $photos = $input->photos;
+            if (!is_array($photos)) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            $descriptor = $photos[0];
             if (! $descriptor instanceof stdClass || ($descriptor->id ?? null) !== 'photo_1' || ($descriptor->media_type ?? null) !== $call->images[0]->projection->mime) {
                 throw new AiCallFailure(allowFallback: false);
             }
@@ -50,7 +83,7 @@ final class TransportPrompt
             }
         }
         if ($call->images !== []) {
-            if ($input->schema_version !== InputDisclosure::VISION_VERSION || ! $call->configuration->acceptsImages) {
+            if (!in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION], true) || ! $call->configuration->acceptsImages) {
                 throw new AiCallFailure(allowFallback: false);
             }
             foreach ($call->images as $image) {
@@ -63,7 +96,7 @@ final class TransportPrompt
                     throw new AiCallFailure(allowFallback: false);
                 }
             }
-        } elseif ($input->schema_version === InputDisclosure::VISION_VERSION) {
+        } elseif (in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION], true)) {
             throw new AiCallFailure(allowFallback: false);
         }
         return $call->configuration->instruction . "\n\nReturn exactly one JSON object conforming to the following JSON Schema. Do not use Markdown fences.\n" . $call->outputSchema;

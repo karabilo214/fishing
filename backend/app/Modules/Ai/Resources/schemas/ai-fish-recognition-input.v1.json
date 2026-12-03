@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fishtactix.com/schemas/ai-fish-recognition-input/v1",
+  "title": "Fish recognition input v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "ai-fish-recognition-input/v1"
+    },
+    "task_type": {
+      "const": "FISH_RECOGNITION"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 63,
+      "pattern": "^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$"
+    },
+    "facts": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "ai-facts/v1"
+        },
+        "collected_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sections": {
+          "type": "object",
+          "maxProperties": 0
+        },
+        "gaps": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "schema",
+        "collected_at",
+        "sections",
+        "gaps"
+      ],
+      "additionalProperties": false
+    },
+    "relevant_history": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "tackle": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "constraints": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "media_type": {
+            "enum": [
+              "image/jpeg",
+              "image/webp"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "media_type",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 1,
+      "minItems": 1
+    },
+    "reference": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255,
+              "pattern": "\\S"
+            },
+            "length_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "description",
+            "length_m"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_type",
+    "language",
+    "facts",
+    "relevant_history",
+    "tackle",
+    "constraints",
+    "photos",
+    "reference"
+  ],
+  "additionalProperties": false
+}

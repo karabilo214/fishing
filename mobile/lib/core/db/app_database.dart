@@ -31,6 +31,8 @@ part 'app_database.g.dart';
     TackleItems,
     TackleMediaIntents,
     TackleRecognitions,
+    FishRecognitions,
+    FishRecognitionReviews,
     SpeciesCatalogSnapshots,
     SpeciesTaxa,
     SpeciesCatalogState,
@@ -48,7 +50,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 15;
+  int get schemaVersion => 16;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -66,6 +68,10 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
       from8To9: (m, schema) => m.createTable(schema.waterbodyFishSnapshots),
+      from15To16: (m, schema) async {
+        await m.createTable(schema.fishRecognitions);
+        await m.createTable(schema.fishRecognitionReviews);
+      },
       from14To15: (m, schema) async {
         await m.createTable(schema.speciesCatalogSnapshots);
         await m.createTable(schema.speciesTaxa);

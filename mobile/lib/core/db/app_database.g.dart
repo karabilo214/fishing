@@ -8119,6 +8119,634 @@ class TackleRecognitionsCompanion
   }
 }
 
+class $FishRecognitionsTable extends FishRecognitions
+    with TableInfo<$FishRecognitionsTable, FishRecognitionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishRecognitionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [ownerId, id, payload, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fish_recognitions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishRecognitionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, id};
+  @override
+  FishRecognitionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishRecognitionRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $FishRecognitionsTable createAlias(String alias) {
+    return $FishRecognitionsTable(attachedDatabase, alias);
+  }
+}
+
+class FishRecognitionRow extends DataClass
+    implements Insertable<FishRecognitionRow> {
+  final String ownerId;
+  final String id;
+  final String payload;
+  final DateTime updatedAt;
+  const FishRecognitionRow({
+    required this.ownerId,
+    required this.id,
+    required this.payload,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['id'] = Variable<String>(id);
+    map['payload'] = Variable<String>(payload);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  FishRecognitionsCompanion toCompanion(bool nullToAbsent) {
+    return FishRecognitionsCompanion(
+      ownerId: Value(ownerId),
+      id: Value(id),
+      payload: Value(payload),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory FishRecognitionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishRecognitionRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      id: serializer.fromJson<String>(json['id']),
+      payload: serializer.fromJson<String>(json['payload']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'id': serializer.toJson<String>(id),
+      'payload': serializer.toJson<String>(payload),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  FishRecognitionRow copyWith({
+    String? ownerId,
+    String? id,
+    String? payload,
+    DateTime? updatedAt,
+  }) => FishRecognitionRow(
+    ownerId: ownerId ?? this.ownerId,
+    id: id ?? this.id,
+    payload: payload ?? this.payload,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  FishRecognitionRow copyWithCompanion(FishRecognitionsCompanion data) {
+    return FishRecognitionRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      id: data.id.present ? data.id.value : this.id,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishRecognitionRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, id, payload, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishRecognitionRow &&
+          other.ownerId == this.ownerId &&
+          other.id == this.id &&
+          other.payload == this.payload &&
+          other.updatedAt == this.updatedAt);
+}
+
+class FishRecognitionsCompanion extends UpdateCompanion<FishRecognitionRow> {
+  final Value<String> ownerId;
+  final Value<String> id;
+  final Value<String> payload;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const FishRecognitionsCompanion({
+    this.ownerId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishRecognitionsCompanion.insert({
+    required String ownerId,
+    required String id,
+    required String payload,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       id = Value(id),
+       payload = Value(payload),
+       updatedAt = Value(updatedAt);
+  static Insertable<FishRecognitionRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? id,
+    Expression<String>? payload,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (id != null) 'id': id,
+      if (payload != null) 'payload': payload,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishRecognitionsCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? id,
+    Value<String>? payload,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return FishRecognitionsCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      id: id ?? this.id,
+      payload: payload ?? this.payload,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishRecognitionsCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FishRecognitionReviewsTable extends FishRecognitionReviews
+    with TableInfo<$FishRecognitionReviewsTable, FishRecognitionReviewRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishRecognitionReviewsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [ownerId, id, payload, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fish_recognition_reviews';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishRecognitionReviewRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, id};
+  @override
+  FishRecognitionReviewRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishRecognitionReviewRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $FishRecognitionReviewsTable createAlias(String alias) {
+    return $FishRecognitionReviewsTable(attachedDatabase, alias);
+  }
+}
+
+class FishRecognitionReviewRow extends DataClass
+    implements Insertable<FishRecognitionReviewRow> {
+  final String ownerId;
+  final String id;
+  final String payload;
+  final DateTime updatedAt;
+  const FishRecognitionReviewRow({
+    required this.ownerId,
+    required this.id,
+    required this.payload,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['id'] = Variable<String>(id);
+    map['payload'] = Variable<String>(payload);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  FishRecognitionReviewsCompanion toCompanion(bool nullToAbsent) {
+    return FishRecognitionReviewsCompanion(
+      ownerId: Value(ownerId),
+      id: Value(id),
+      payload: Value(payload),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory FishRecognitionReviewRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishRecognitionReviewRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      id: serializer.fromJson<String>(json['id']),
+      payload: serializer.fromJson<String>(json['payload']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'id': serializer.toJson<String>(id),
+      'payload': serializer.toJson<String>(payload),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  FishRecognitionReviewRow copyWith({
+    String? ownerId,
+    String? id,
+    String? payload,
+    DateTime? updatedAt,
+  }) => FishRecognitionReviewRow(
+    ownerId: ownerId ?? this.ownerId,
+    id: id ?? this.id,
+    payload: payload ?? this.payload,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  FishRecognitionReviewRow copyWithCompanion(
+    FishRecognitionReviewsCompanion data,
+  ) {
+    return FishRecognitionReviewRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      id: data.id.present ? data.id.value : this.id,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishRecognitionReviewRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, id, payload, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishRecognitionReviewRow &&
+          other.ownerId == this.ownerId &&
+          other.id == this.id &&
+          other.payload == this.payload &&
+          other.updatedAt == this.updatedAt);
+}
+
+class FishRecognitionReviewsCompanion
+    extends UpdateCompanion<FishRecognitionReviewRow> {
+  final Value<String> ownerId;
+  final Value<String> id;
+  final Value<String> payload;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const FishRecognitionReviewsCompanion({
+    this.ownerId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishRecognitionReviewsCompanion.insert({
+    required String ownerId,
+    required String id,
+    required String payload,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       id = Value(id),
+       payload = Value(payload),
+       updatedAt = Value(updatedAt);
+  static Insertable<FishRecognitionReviewRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? id,
+    Expression<String>? payload,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (id != null) 'id': id,
+      if (payload != null) 'payload': payload,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishRecognitionReviewsCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? id,
+    Value<String>? payload,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return FishRecognitionReviewsCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      id: id ?? this.id,
+      payload: payload ?? this.payload,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishRecognitionReviewsCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('payload: $payload, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $SpeciesCatalogSnapshotsTable extends SpeciesCatalogSnapshots
     with TableInfo<$SpeciesCatalogSnapshotsTable, SpeciesCatalogSnapshotRow> {
   @override
@@ -9041,6 +9669,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $TackleMediaIntentsTable(this);
   late final $TackleRecognitionsTable tackleRecognitions =
       $TackleRecognitionsTable(this);
+  late final $FishRecognitionsTable fishRecognitions = $FishRecognitionsTable(
+    this,
+  );
+  late final $FishRecognitionReviewsTable fishRecognitionReviews =
+      $FishRecognitionReviewsTable(this);
   late final $SpeciesCatalogSnapshotsTable speciesCatalogSnapshots =
       $SpeciesCatalogSnapshotsTable(this);
   late final $SpeciesTaxaTable speciesTaxa = $SpeciesTaxaTable(this);
@@ -9073,6 +9706,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     tackleItems,
     tackleMediaIntents,
     tackleRecognitions,
+    fishRecognitions,
+    fishRecognitionReviews,
     speciesCatalogSnapshots,
     speciesTaxa,
     speciesCatalogState,
@@ -13573,6 +14208,420 @@ typedef $$TackleRecognitionsTableProcessedTableManager =
       TackleRecognitionRow,
       PrefetchHooks Function()
     >;
+typedef $$FishRecognitionsTableCreateCompanionBuilder =
+    FishRecognitionsCompanion Function({
+      required String ownerId,
+      required String id,
+      required String payload,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$FishRecognitionsTableUpdateCompanionBuilder =
+    FishRecognitionsCompanion Function({
+      Value<String> ownerId,
+      Value<String> id,
+      Value<String> payload,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$FishRecognitionsTableFilterComposer
+    extends Composer<_$AppDatabase, $FishRecognitionsTable> {
+  $$FishRecognitionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishRecognitionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishRecognitionsTable> {
+  $$FishRecognitionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishRecognitionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishRecognitionsTable> {
+  $$FishRecognitionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$FishRecognitionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishRecognitionsTable,
+          FishRecognitionRow,
+          $$FishRecognitionsTableFilterComposer,
+          $$FishRecognitionsTableOrderingComposer,
+          $$FishRecognitionsTableAnnotationComposer,
+          $$FishRecognitionsTableCreateCompanionBuilder,
+          $$FishRecognitionsTableUpdateCompanionBuilder,
+          (
+            FishRecognitionRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FishRecognitionsTable,
+              FishRecognitionRow
+            >,
+          ),
+          FishRecognitionRow,
+          PrefetchHooks Function()
+        > {
+  $$FishRecognitionsTableTableManager(
+    _$AppDatabase db,
+    $FishRecognitionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishRecognitionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FishRecognitionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FishRecognitionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishRecognitionsCompanion(
+                ownerId: ownerId,
+                id: id,
+                payload: payload,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String id,
+                required String payload,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => FishRecognitionsCompanion.insert(
+                ownerId: ownerId,
+                id: id,
+                payload: payload,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FishRecognitionsTable, FishRecognitionRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishRecognitionsTable,
+                    FishRecognitionRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishRecognitionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishRecognitionsTable,
+      FishRecognitionRow,
+      $$FishRecognitionsTableFilterComposer,
+      $$FishRecognitionsTableOrderingComposer,
+      $$FishRecognitionsTableAnnotationComposer,
+      $$FishRecognitionsTableCreateCompanionBuilder,
+      $$FishRecognitionsTableUpdateCompanionBuilder,
+      (
+        FishRecognitionRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FishRecognitionsTable,
+          FishRecognitionRow
+        >,
+      ),
+      FishRecognitionRow,
+      PrefetchHooks Function()
+    >;
+typedef $$FishRecognitionReviewsTableCreateCompanionBuilder =
+    FishRecognitionReviewsCompanion Function({
+      required String ownerId,
+      required String id,
+      required String payload,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$FishRecognitionReviewsTableUpdateCompanionBuilder =
+    FishRecognitionReviewsCompanion Function({
+      Value<String> ownerId,
+      Value<String> id,
+      Value<String> payload,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$FishRecognitionReviewsTableFilterComposer
+    extends Composer<_$AppDatabase, $FishRecognitionReviewsTable> {
+  $$FishRecognitionReviewsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishRecognitionReviewsTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishRecognitionReviewsTable> {
+  $$FishRecognitionReviewsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishRecognitionReviewsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishRecognitionReviewsTable> {
+  $$FishRecognitionReviewsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$FishRecognitionReviewsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishRecognitionReviewsTable,
+          FishRecognitionReviewRow,
+          $$FishRecognitionReviewsTableFilterComposer,
+          $$FishRecognitionReviewsTableOrderingComposer,
+          $$FishRecognitionReviewsTableAnnotationComposer,
+          $$FishRecognitionReviewsTableCreateCompanionBuilder,
+          $$FishRecognitionReviewsTableUpdateCompanionBuilder,
+          (
+            FishRecognitionReviewRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FishRecognitionReviewsTable,
+              FishRecognitionReviewRow
+            >,
+          ),
+          FishRecognitionReviewRow,
+          PrefetchHooks Function()
+        > {
+  $$FishRecognitionReviewsTableTableManager(
+    _$AppDatabase db,
+    $FishRecognitionReviewsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishRecognitionReviewsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$FishRecognitionReviewsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$FishRecognitionReviewsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishRecognitionReviewsCompanion(
+                ownerId: ownerId,
+                id: id,
+                payload: payload,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String id,
+                required String payload,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => FishRecognitionReviewsCompanion.insert(
+                ownerId: ownerId,
+                id: id,
+                payload: payload,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $FishRecognitionReviewsTable,
+                    FishRecognitionReviewRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishRecognitionReviewsTable,
+                    FishRecognitionReviewRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishRecognitionReviewsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishRecognitionReviewsTable,
+      FishRecognitionReviewRow,
+      $$FishRecognitionReviewsTableFilterComposer,
+      $$FishRecognitionReviewsTableOrderingComposer,
+      $$FishRecognitionReviewsTableAnnotationComposer,
+      $$FishRecognitionReviewsTableCreateCompanionBuilder,
+      $$FishRecognitionReviewsTableUpdateCompanionBuilder,
+      (
+        FishRecognitionReviewRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FishRecognitionReviewsTable,
+          FishRecognitionReviewRow
+        >,
+      ),
+      FishRecognitionReviewRow,
+      PrefetchHooks Function()
+    >;
 typedef $$SpeciesCatalogSnapshotsTableCreateCompanionBuilder =
     SpeciesCatalogSnapshotsCompanion Function({
       required String id,
@@ -14221,6 +15270,13 @@ class $AppDatabaseManager {
       $$TackleMediaIntentsTableTableManager(_db, _db.tackleMediaIntents);
   $$TackleRecognitionsTableTableManager get tackleRecognitions =>
       $$TackleRecognitionsTableTableManager(_db, _db.tackleRecognitions);
+  $$FishRecognitionsTableTableManager get fishRecognitions =>
+      $$FishRecognitionsTableTableManager(_db, _db.fishRecognitions);
+  $$FishRecognitionReviewsTableTableManager get fishRecognitionReviews =>
+      $$FishRecognitionReviewsTableTableManager(
+        _db,
+        _db.fishRecognitionReviews,
+      );
   $$SpeciesCatalogSnapshotsTableTableManager get speciesCatalogSnapshots =>
       $$SpeciesCatalogSnapshotsTableTableManager(
         _db,

@@ -321,3 +321,23 @@ class SpeciesCatalogState extends Table {
   @override
   Set<Column<Object>> get primaryKey => {key};
 }
+
+@DataClassName('FishRecognitionRow')
+class FishRecognitions extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get id => text()();
+  TextColumn get payload => text()();
+  DateTimeColumn get updatedAt => dateTime()();
+  @override
+  Set<Column> get primaryKey => {ownerId, id};
+}
+
+@DataClassName('FishRecognitionReviewRow')
+class FishRecognitionReviews extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get id => text()();
+  TextColumn get payload => text()();
+  DateTimeColumn get updatedAt => dateTime()();
+  @override
+  Set<Column> get primaryKey => {ownerId, id};
+}

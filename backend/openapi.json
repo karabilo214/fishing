@@ -401,6 +401,92 @@
                 }
             }
         },
+        "/fish/recognize": {
+            "post": {
+                "operationId": "species.fishRecognition",
+                "tags": [
+                    "FishRecognition"
+                ],
+                "parameters": [
+                    {
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": true,
+                        "description": "Required stable key for the same photo, language and normalized reference.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "X-Account-Scope",
+                        "in": "header",
+                        "description": "Optional SHA-256 of expected account UUID.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RecognizeFishRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "`OperationResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OperationResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/weather/forecast/window": {
             "get": {
                 "operationId": "weather.forecastWindow",
@@ -6026,6 +6112,41 @@
                     "ends_at"
                 ],
                 "title": "QuotaBalanceResource"
+            },
+            "RecognizeFishRequest": {
+                "type": "object",
+                "properties": {
+                    "media_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "language": {
+                        "type": "string",
+                        "enum": [
+                            "en",
+                            "de",
+                            "ru",
+                            "uk"
+                        ]
+                    },
+                    "reference": {
+                        "type": "object",
+                        "properties": {
+                            "description": {
+                                "type": "string",
+                                "maxLength": 255
+                            },
+                            "length_m": {
+                                "type": "number"
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "media_id",
+                    "language"
+                ],
+                "title": "RecognizeFishRequest"
             },
             "RecognizeTackleRequest": {
                 "type": "object",

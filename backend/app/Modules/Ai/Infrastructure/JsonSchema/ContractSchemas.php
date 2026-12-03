@@ -13,6 +13,8 @@ use stdClass;
 final readonly class ContractSchemas
 {
     private const array SCHEMAS = [
+        'ai-fish-recognition-output/v1' => ['output', 'ai-fish-recognition-output.v1.json', '049203002726d834bee46e356ab3347b40dc2e27bb6b661ae655745501f96ef5'],
+        'ai-fish-recognition-input/v1' => ['input', 'ai-fish-recognition-input.v1.json', 'c76efa940d07303dc8e21be6b9ab664420b4f3b153f83e889c0a5ab0369e7486'],
         'ai-tackle-recognition-input/v1' => ['input', 'ai-tackle-recognition-input.v1.json', 'b3486da79e0ecc936c22f3197101640d5c16dfc05e6c4f174c743da26f5f968b'],
         'ai-tackle-recognition-output/v1' => ['output', 'ai-tackle-recognition-output.v1.json', '2b7ad8430698fdddac17d9bfe89c4dc65dfab3159f987dca248a7c7272e01069'],
         'ai-ranking-input/v1' => ['input', 'ai-ranking-input.v1.json', '33e8b8ec9bf73220caf19fe96fa967723501f96e03f4aad43c7a350b4673f5e8'],
@@ -41,6 +43,9 @@ final readonly class ContractSchemas
 
     public function read(AiTaskType $task, AiContractDirection $direction, string $version): string
     {
+        if (str_starts_with($version, 'ai-fish-recognition-') && $task !== AiTaskType::FishRecognition) {
+            throw new AiConfigurationUnavailable();
+        }
         if (str_starts_with($version, 'ai-tackle-recognition-') && $task !== AiTaskType::TackleRecognition) {
             throw new AiConfigurationUnavailable();
         }

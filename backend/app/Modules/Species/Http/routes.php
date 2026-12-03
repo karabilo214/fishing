@@ -10,3 +10,5 @@ Route::middleware(['throttle:species-catalog', App\Modules\Species\Http\Middlewa
     Route::get('species', [SpeciesController::class,'index']);
     Route::get('species/{species}', [SpeciesController::class,'show'])->whereUuid('species');
 });
+
+Route::post('fish/recognize', App\Modules\Species\Http\Controllers\FishRecognitionController::class)->middleware(['auth:sanctum','account.active','throttle:api']);
