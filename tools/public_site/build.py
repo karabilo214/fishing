@@ -66,3 +66,7 @@ render('docs/terms-of-use.md', 'terms.html', 'Terms of Use',
 for language in LANGUAGES:
     suffix = "" if language == "en" else "-" + language
     (ROOT / "public-site" / f"sources{suffix}.html").write_text(render_sources(ROOT, language))
+
+for language in LANGUAGES:
+    suffix = "" if language == "en" else "-" + language
+    (ROOT / "public-site" / f"software-licences{suffix}.html").write_text(render_sources(ROOT, language, software=True))

@@ -1,0 +1,90 @@
+{
+  "updated_at": "2026-12-03",
+  "introduction": {
+    "en": "Software component licence references. Mobile package notices are available in the separate Software licences screen of the installed application.",
+    "ru": "Лицензии программных компонентов. Уведомления мобильных пакетов доступны на отдельном экране «Лицензии компонентов» установленного приложения.",
+    "uk": "Ліцензії програмних компонентів. Повідомлення мобільних пакетів доступні на окремому екрані «Ліцензії компонентів» установленого застосунку.",
+    "de": "Softwarelizenzen. Hinweise zu mobilen Paketen sind in der separaten Lizenzansicht der installierten App verfügbar."
+  },
+  "sections": [
+    {
+      "id": "software",
+      "title": {
+        "en": "Software components",
+        "ru": "Программные компоненты",
+        "uk": "Програмні компоненти",
+        "de": "Softwarekomponenten"
+      },
+      "entries": [
+        {
+          "id": "mobile-software",
+          "name": "Flutter and mobile packages",
+          "description": {
+            "en": "The application includes a Software licences screen generated from notices bundled with the installed build. It covers Flutter and registered third-party packages; versions depend on the build. Licence / terms: Per bundled package; Flutter BSD-3-Clause.",
+            "ru": "В приложении есть экран «Лицензии компонентов» с уведомлениями, включёнными в установленную сборку. Он содержит Flutter и зарегистрированные сторонние пакеты; версии зависят от сборки. Лицензия / условия: Per bundled package; Flutter BSD-3-Clause.",
+            "uk": "У застосунку є екран «Ліцензії компонентів» із повідомленнями, включеними до встановленої збірки. Він містить Flutter та зареєстровані сторонні пакети; версії залежать від збірки. Ліцензія / умови: Per bundled package; Flutter BSD-3-Clause.",
+            "de": "Die App enthält eine Ansicht für Softwarelizenzen aus den Hinweisen des installierten Builds. Sie umfasst Flutter und registrierte Drittanbieterpakete; Versionen hängen vom Build ab. Lizenz / Bedingungen: Per bundled package; Flutter BSD-3-Clause."
+          },
+          "status": {
+            "en": "Software licensing is separate from data and service terms.",
+            "ru": "Лицензии программных компонентов отличаются от условий данных и сервисов.",
+            "uk": "Ліцензії програмних компонентів відрізняються від умов даних і сервісів.",
+            "de": "Softwarelizenzen sind von Datenlizenzen und Dienstbedingungen getrennt."
+          },
+          "links": [
+            {
+              "label": "Flutter licence",
+              "url": "https://github.com/flutter/flutter/blob/master/LICENSE"
+            },
+            {
+              "label": "MapLibre Native licence",
+              "url": "https://github.com/maplibre/maplibre-native/blob/main/LICENSE.md"
+            },
+            {
+              "label": "Package inventory",
+              "url": "https://github.com/karabilo214/fishing/blob/main/mobile/pubspec.lock"
+            }
+          ]
+        },
+        {
+          "id": "server-software",
+          "name": "Server and administration software",
+          "description": {
+            "en": "The service uses Laravel, Vue, PostgreSQL, PostGIS and Redis. Component licences apply to their code, not to third-party data or hosted APIs. Licence / terms: Laravel MIT; Vue MIT; PostgreSQL License; PostGIS GPL; Redis version-specific licensing.",
+            "ru": "Сервис использует Laravel, Vue, PostgreSQL, PostGIS и Redis. Лицензии компонентов относятся к их коду, а не к сторонним данным или облачным API. Лицензия / условия: Laravel MIT; Vue MIT; PostgreSQL License; PostGIS GPL; Redis version-specific licensing.",
+            "uk": "Сервіс використовує Laravel, Vue, PostgreSQL, PostGIS і Redis. Ліцензії компонентів стосуються їхнього коду, а не сторонніх даних або хмарних API. Ліцензія / умови: Laravel MIT; Vue MIT; PostgreSQL License; PostGIS GPL; Redis version-specific licensing.",
+            "de": "Der Dienst verwendet Laravel, Vue, PostgreSQL, PostGIS und Redis. Komponentenlizenzen betreffen deren Code, nicht fremde Daten oder gehostete APIs. Lizenz / Bedingungen: Laravel MIT; Vue MIT; PostgreSQL License; PostGIS GPL; Redis version-specific licensing."
+          },
+          "status": {
+            "en": "Software licensing is separate from data and service terms.",
+            "ru": "Лицензии программных компонентов отличаются от условий данных и сервисов.",
+            "uk": "Ліцензії програмних компонентів відрізняються від умов даних і сервісів.",
+            "de": "Softwarelizenzen sind von Datenlizenzen und Dienstbedingungen getrennt."
+          },
+          "links": [
+            {
+              "label": "Laravel MIT",
+              "url": "https://github.com/laravel/framework/blob/13.x/LICENSE.md"
+            },
+            {
+              "label": "Vue MIT",
+              "url": "https://github.com/vuejs/core/blob/main/LICENSE"
+            },
+            {
+              "label": "PostgreSQL licence",
+              "url": "https://www.postgresql.org/about/licence/"
+            },
+            {
+              "label": "PostGIS licence",
+              "url": "https://github.com/postgis/postgis/blob/master/COPYING"
+            },
+            {
+              "label": "Redis licensing",
+              "url": "https://redis.io/legal/licenses/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

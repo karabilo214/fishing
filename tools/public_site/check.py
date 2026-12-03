@@ -35,9 +35,10 @@ assert 'it does not purchase or guarantee a fishing result.' in terms
 assert 'Nothing in these terms excludes or limits mandatory consumer rights' in terms
 assert '<script' not in terms and '<form' not in terms and '[confirmed' not in terms
 source_register = json.loads((ROOT / 'mobile/assets/legal/data_sources.json').read_text())
-assert len(source_register['sections']) == 8
+assert len(source_register['sections']) == 5
 source_entries = [entry for section in source_register['sections'] for entry in section['entries']]
 assert len({entry['id'] for entry in source_entries}) == len(source_entries)
+assert not {'openfreemap', 'server-software', 'globathy', 'astronomy-methods', 'mobile-software', 'openai', 'sentry', 'google-sign-in', 'usgs', 'research-register', 'anthropic'} & {entry['id'] for entry in source_entries}
 for language in LANGUAGES:
     suffix = '' if language == 'en' else '-' + language
     document = (ROOT / 'public-site' / f'sources{suffix}.html').read_text()
@@ -49,6 +50,12 @@ for language in LANGUAGES:
         assert f'id="{entry["id"]}"' in document
     for anchor in re.findall(r'href="#([^"]+)"', document):
         assert f'id="{anchor}"' in document
+
+for language in LANGUAGES:
+    suffix = '' if language == 'en' else '-' + language
+    document = (ROOT / 'public-site' / f'software-licences{suffix}.html').read_text()
+    assert document == render_sources(ROOT, language, software=True)
+    assert 'id="mobile-software"' in document and 'id="server-software"' in document
 
 for anchor in re.findall(r'href="#([^"]+)"', page):
     assert f'id="{anchor}"' in page, anchor
@@ -106,6 +113,13 @@ with tempfile.TemporaryDirectory(prefix='fishtactix-public-check-') as folder:
             assert "default-src 'none'" in source_headers['Content-Security-Policy']
             code, redirect, _ = get('/sources' + suffix + '/')
             assert code == 301 and redirect['Location'] == '/sources' + suffix
+        for language in LANGUAGES:
+            suffix = '' if language == 'en' else '/' + language
+            status, headers, body = get('/software-licences' + suffix)
+            assert status == 200 and body.decode() == render_sources(ROOT, language, software=True)
+            assert 'Set-Cookie' not in headers
+            code, redirect, _ = get('/software-licences' + suffix + '/')
+            assert code == 301 and redirect['Location'] == '/software-licences' + suffix
         for asset in ['privacy.css', 'sources.css', 'fishtactix-logo.png', 'favicon.png']:
             assert get('/assets/' + asset)[0] == 200
         for path in ['/', '/privacy.html', '/terms.html', '/sources.html', '/sources-ru.html', '/sources/fr', '/api/v1/me', '/assets/absent.png']:

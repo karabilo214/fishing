@@ -84,22 +84,20 @@ void main() {
     });
   }
 
-  testWidgets('ships all 27 source notices offline in all four languages', (
+  testWidgets('ships all 16 source notices offline in all four languages', (
     tester,
   ) async {
     final sources = await tester.runAsync(
       () => DataSourcesRepository(rootBundle).load(),
     );
     expect(sources, isNotNull);
-    expect(sources!.sections, hasLength(8));
+    expect(sources!.sections, hasLength(5));
     final entries = sources.sections.expand((section) => section.entries);
     expect(entries.map((entry) => entry.id).toSet(), {
       'met-norway',
       'fmi',
       'nasa-power',
       'syke-temperature',
-      'usgs',
-      'openfreemap',
       'openmaptiles',
       'openstreetmap',
       'geoapify',
@@ -107,20 +105,11 @@ void main() {
       'hydrolakes',
       'syke-depths',
       'nve',
-      'globathy',
       'catalogue-of-life',
       'fishbase',
       'gbif',
       'wikimedia',
       'copernicus',
-      'google-sign-in',
-      'sentry',
-      'openai',
-      'anthropic',
-      'research-register',
-      'astronomy-methods',
-      'mobile-software',
-      'server-software',
     });
     for (final language in ['en', 'ru', 'uk', 'de']) {
       final opened = <Uri>[];

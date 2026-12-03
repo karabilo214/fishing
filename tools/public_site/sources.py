@@ -18,17 +18,22 @@ LABELS = {
 }
 
 
-def render_sources(root: Path, language: str = 'en') -> str:
+def render_sources(root: Path, language: str = 'en', *, software: bool = False) -> str:
     if language not in LANGUAGES:
         raise ValueError('Unsupported language')
-    raw = (root / 'mobile/assets/legal/data_sources.json').read_bytes()
+    raw = (root / ('tools/public_site/software_licences.json' if software else 'mobile/assets/legal/data_sources.json')).read_bytes()
+    route = '/software-licences' if software else '/sources'
     data = json.loads(raw)
     escape = html.escape
     updated, contents_label, skip, language_label = LABELS[language]
-    title = TITLES[language]
-    url = 'https://fishtactix.com/sources' + ('' if language == 'en' else '/' + language)
+    software_titles = {'en': 'Software licences', 'ru': 'Лицензии компонентов', 'uk': 'Ліцензії компонентів', 'de': 'Softwarelizenzen'}
+    title = software_titles[language] if software else TITLES[language]
+    other_route = '/sources' if software else '/software-licences'
+    other_title = TITLES[language] if software else software_titles[language]
+    other_link = other_route + ('' if language == 'en' else '/' + language)
+    url = 'https://fishtactix.com' + route + ('' if language == 'en' else '/' + language)
     languages = ' '.join(
-        f'<a href="/sources{suffix}" lang="{code}" hreflang="{code}"'
+        f'<a href="{route}{suffix}" lang="{code}" hreflang="{code}"'
         + (' aria-current="page"' if code == language else '') + f'>{name}</a>'
         for code, name in LANGUAGES.items()
         for suffix in ['' if code == 'en' else '/' + code]
@@ -60,7 +65,7 @@ def render_sources(root: Path, language: str = 'en') -> str:
             )
         sections.append(f'<h2 id="{escape(section_id)}">{heading}</h2>' + '\n'.join(entries))
     alternates = '\n'.join(
-        f'<link rel="alternate" hreflang="{code}" href="https://fishtactix.com/sources{suffix}">'
+        f'<link rel="alternate" hreflang="{code}" href="https://fishtactix.com{route}{suffix}">'
         for code in LANGUAGES for suffix in ['' if code == 'en' else '/' + code]
     )
     return f'''<!doctype html>
@@ -82,7 +87,7 @@ def render_sources(root: Path, language: str = 'en') -> str:
 <a class="skip-link" href="#sources">{skip}</a>
 <header class="site-header"><div class="container"><a href="/sources" aria-label="FishTactix"><img src="/assets/fishtactix-logo.png" width="300" height="100" alt="FishTactix"></a><span>Fishing Assistant</span></div></header>
 <div class="hero"><div class="container"><p class="eyebrow">FishTactix</p><h1>{escape(title)}</h1><p>{escape(data['introduction'][language])}</p></div></div>
-<div class="container"><nav class="languages" aria-label="{language_label}">{languages}</nav></div>
+<div class="container"><nav class="languages" aria-label="{language_label}">{languages}<a href="{other_link}">{escape(other_title)}</a></nav></div>
 <main class="container layout">
 <nav aria-label="{contents_label}"><h2>{contents_label}</h2><ol>{''.join(contents)}</ol></nav>
 <article id="sources" tabindex="-1"><p>{updated}: <time datetime="{escape(data['updated_at'])}">{escape(data['updated_at'])}</time></p>{''.join(sections)}</article>
