@@ -333,6 +333,7 @@ class _WaterbodyCard extends ConsumerWidget {
     final bytes = image == null
         ? null
         : ref.watch(cachedImageProvider(image.url)).value;
+    final foreground = bytes == null ? theme.colorScheme.onSurface : _onPicture;
     final distance = waterbody.distanceM;
     final kind = switch (waterbody.kind) {
       'river' => l10n.waterbodyKindRiver,
@@ -388,17 +389,6 @@ class _WaterbodyCard extends ConsumerWidget {
                 rings: waterbody.outline,
                 axisOnly: waterbody.axisOnly,
               ),
-            // Darkens the lower part so the text reads over any picture.
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [0.35, 1],
-                  colors: [Color(0x00000000), Color(0xCC000000)],
-                ),
-              ),
-            ),
             Positioned(
               top: 12,
               left: 12,
@@ -439,62 +429,74 @@ class _WaterbodyCard extends ConsumerWidget {
               ),
             ),
             Positioned(
-              left: 16,
-              right: 16,
-              bottom: 12,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    waterbody.name ?? l10n.mapUnnamedWaterbody,
-                    style:
-                        (offered
-                                ? theme.textTheme.headlineSmall
-                                : theme.textTheme.titleMedium)
-                            ?.copyWith(color: _onPicture),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  if (facts.isNotEmpty)
-                    Text(
-                      facts,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: _onPicture,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: ColoredBox(
+                color: bytes == null
+                    ? theme.colorScheme.surface
+                    : const Color(0xB3000000),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        waterbody.name ?? l10n.mapUnnamedWaterbody,
+                        style:
+                            (offered
+                                    ? theme.textTheme.headlineSmall
+                                    : theme.textTheme.titleMedium)
+                                ?.copyWith(color: foreground),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  const SizedBox(height: 6),
-                  HomeActivityIndex(
-                    waterbodyId: waterbody.id,
-                    latitude: waterbody.latitude,
-                    longitude: waterbody.longitude,
-                    meanDepthM: waterbody.meanDepthM,
-                    color: _onPicture,
-                    compact: !offered,
-                  ),
-                ],
-              ),
-            ),
-            // The credit the picture's licence requires.
-            if (image != null && bytes != null)
-              Positioned(
-                top: offered ? 14 : 40,
-                right: 12,
-                left: offered ? 140 : 12,
-                child: Text(
-                  image.attribution,
-                  textAlign: TextAlign.end,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: _onPicture,
-                    shadows: const [
-                      Shadow(color: Color(0xCC000000), blurRadius: 3),
+                      if (facts.isNotEmpty)
+                        Text(
+                          facts,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: foreground,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      const SizedBox(height: 6),
+                      HomeActivityIndex(
+                        waterbodyId: waterbody.id,
+                        latitude: waterbody.latitude,
+                        longitude: waterbody.longitude,
+                        meanDepthM: waterbody.meanDepthM,
+                        color: foreground,
+                        compact: !offered,
+                      ),
+                      if (image != null && bytes != null) ...[
+                        const SizedBox(height: 4),
+                        // Keep the full licence credit accessible when clipped.
+                        Tooltip(
+                          message: image.attribution,
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: Text(
+                              image.attribution,
+                              textAlign: TextAlign.end,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                fontSize:
+                                    (theme.textTheme.labelSmall?.fontSize ??
+                                        11) /
+                                    2,
+                                color: foreground,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
               ),
+            ),
           ],
         ),
       ),

@@ -12,6 +12,7 @@ import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/session/account.dart';
 import 'package:fishtactix/core/sync/background_sync.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
+import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/profile/data/preferences_guest_data.dart';
 import 'package:fishtactix/features/recommendations/data/device_timezone.dart';
 import 'package:fishtactix/features/recommendations/data/recommendation_clock.dart';
@@ -180,6 +181,8 @@ void main() {
   appTest('home offers waterbodies and opens the full weather from a strip', (
     tester,
   ) async {
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     location
       ..state = LocationAccess.denied
       ..afterRequest = LocationAccess.granted
@@ -208,6 +211,7 @@ void main() {
         }),
       );
     await tester.pumpWidget(app());
+    await waitForStartupImage(tester);
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Start without an account'));
     await tester.tap(find.text('Start without an account'));
@@ -238,6 +242,59 @@ void main() {
       findsOneWidget,
     );
     expect(find.byType(Image), findsWidgets);
+
+    // A card without a photo uses readable surface text in the light theme.
+    final plainCard = find
+        .ancestor(of: find.text('Kyyvesi'), matching: find.byType(Card))
+        .first;
+    final plainTheme = Theme.of(tester.element(find.text('Kyyvesi')));
+    expect(plainTheme.brightness, Brightness.light);
+    final plainFacts = find.descendant(
+      of: plainCard,
+      matching: find.textContaining('Lake ·'),
+    );
+    expect(plainFacts, findsOneWidget);
+    expect(
+      tester.widget<Text>(find.text('Kyyvesi')).style?.color,
+      plainTheme.colorScheme.onSurface,
+    );
+    expect(
+      tester.widget<Text>(plainFacts).style?.color,
+      plainTheme.colorScheme.onSurface,
+    );
+    expect(
+      tester
+          .widget<HomeActivityIndex>(
+            find.descendant(
+              of: plainCard,
+              matching: find.byType(HomeActivityIndex),
+            ),
+          )
+          .color,
+      plainTheme.colorScheme.onSurface,
+    );
+
+    // The full photo credit remains available, while its small single line
+    // sits below the activity index rather than covering the image header.
+    final credit = find.text(
+      'Photo: A. Kuvaaja, CC BY-SA 3.0, via Wikimedia Commons',
+    );
+    final creditTheme = Theme.of(tester.element(credit));
+    final creditText = tester.widget<Text>(credit);
+    expect(creditText.maxLines, 1);
+    expect(
+      creditText.style?.fontSize,
+      creditTheme.textTheme.labelSmall!.fontSize! / 2,
+    );
+    final photoCard = find.byKey(const ValueKey('offered-w-near'));
+    final photoIndex = find.descendant(
+      of: photoCard,
+      matching: find.byType(HomeActivityIndex),
+    );
+    expect(
+      tester.getTopLeft(credit).dy,
+      greaterThanOrEqualTo(tester.getBottomLeft(photoIndex).dy),
+    );
     expect(find.text('Sleet'), findsNothing);
     final strip = find.textContaining('1.5\u00a0°C');
     await tester.scrollUntilVisible(
