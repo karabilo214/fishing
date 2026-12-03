@@ -390,3 +390,16 @@ it('rejects invented identifiers facts laws and unavailable suggestions in fish 
     expect(Operation::findOrFail($id)->status)->toBe(OperationStatus::Failed);
     expect(app(QuotaService::class)->balancesFor($this->owner->id)[0]->consumedUnits)->toBe(0);
 })->with(['id','law','facts','unavailable']);
+
+it('fails closed without transport when the durable reference fingerprint is not a string', function (): void {
+    $this->withHeader('Idempotency-Key', 'fish-ref-1');
+    $id = $this->postJson('/api/v1/fish/recognize', ['media_id' => $this->photo, 'language' => 'en'])->assertAccepted()->json('data.id');
+    $operation = Operation::findOrFail($id);
+    $payload = $operation->payload;
+    $payload['reference_hash'] = [];
+    DB::table('operations')->where('id', $id)->update(['payload' => json_encode($payload, JSON_THROW_ON_ERROR)]);
+    (new RunOperation($id))->handle(app(App\Shared\Infrastructure\Operations\OperationService::class));
+    expect($operation->refresh()->status)->toBe(OperationStatus::Failed);
+    expect(DB::table('ai_provider_calls')->count())->toBe(0)->and(DB::table('ai_budget_reservations')->count())->toBe(0);
+    Http::assertNothingSent();
+});

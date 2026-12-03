@@ -55,8 +55,13 @@ final readonly class RecognitionHandler implements QuotaResultAccounting, Confid
             throw new AiUnavailable();
         }
         $checked = $this->validation->validate($this->registry->resolve(AiTaskType::FishRecognition, $version), $context, $this->input($context), $answer);
-        return ['recognition' => json_decode($checked->json(), true, flags: JSON_THROW_ON_ERROR), 'task_version' => $version, 'checked_at' => $checked->checkedAt, 'warnings' => $checked->warnings,
-            'resolved_species' => $this->resolveSpecies($context, json_decode($checked->json(), true, flags: JSON_THROW_ON_ERROR)),'legality' => ['status' => 'unknown','reason' => 'rules_unavailable'],
+        $recognition = json_decode($checked->json(), true, flags: JSON_THROW_ON_ERROR);
+        if (!is_array($recognition)) {
+            throw new AiUnavailable();
+        }
+        /** @var array<string,mixed> $recognition Validated output is a JSON object. */
+        return ['recognition' => $recognition, 'task_version' => $version, 'checked_at' => $checked->checkedAt, 'warnings' => $checked->warnings,
+            'resolved_species' => $this->resolveSpecies($context, $recognition),'legality' => ['status' => 'unknown','reason' => 'rules_unavailable'],
             'quota_units' => 1, 'media_id' => $context->payload['media_id'], 'source_sha256' => $context->payload['source_sha256']];
     }
     public function consumesQuota(OperationContext $context, #[SensitiveParameter] array $result): bool
@@ -70,7 +75,10 @@ final readonly class RecognitionHandler implements QuotaResultAccounting, Confid
         }
         return $this->validateResult($context, ['task_version' => $result['task_version'] ?? null, 'answer' => json_encode($result['recognition'], JSON_THROW_ON_ERROR)]);
     }
-    /** @param array<string,mixed> $answer @return array<string,mixed> */
+    /**
+     * @param array<string,mixed> $answer
+     * @return array<string,mixed>
+     */
     private function resolveSpecies(OperationContext $context, #[SensitiveParameter] array $answer): array
     {
         $version = $context->payload['catalogue_version'] ?? null;
@@ -104,8 +112,12 @@ final readonly class RecognitionHandler implements QuotaResultAccounting, Confid
         if (!is_string($input)) {
             throw new AiUnavailable();
         }
+        $referenceHash = $context->payload['reference_hash'] ?? null;
+        if (!is_string($referenceHash)) {
+            throw new AiUnavailable();
+        }
         $decoded = json_decode($input, true, flags: JSON_THROW_ON_ERROR);
-        if (!is_array($decoded) || !array_key_exists('reference', $decoded) || !hash_equals((string) ($context->payload['reference_hash'] ?? ''), hash('sha256', json_encode($decoded['reference'], JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION)))) {
+        if (!is_array($decoded) || !array_key_exists('reference', $decoded) || !hash_equals($referenceHash, hash('sha256', json_encode($decoded['reference'], JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION)))) {
             throw new AiUnavailable();
         }
         return $input;
