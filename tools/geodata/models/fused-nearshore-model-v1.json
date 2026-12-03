@@ -1,0 +1,524 @@
+{
+ "algorithm_version": "fused-nearshore-1.0.0",
+ "built_at": "2026-12-03T00:00:00Z",
+ "composite": "all",
+ "depth_classes_m": [
+  [
+   0.0,
+   1.0
+  ],
+  [
+   1.0,
+   2.0
+  ],
+  [
+   2.0,
+   3.0
+  ],
+  [
+   3.0,
+   5.0
+  ],
+  [
+   5.0,
+   10.0
+  ],
+  [
+   10.0,
+   null
+  ]
+ ],
+ "format": "fused-nearshore-model-v1",
+ "groups": {
+  "all": {
+   "lolo_scores": {
+    "anchored/inverse": 6.851,
+    "anchored/regression": 7.7348,
+    "normalized/inverse": 7.9177,
+    "normalized/regression": 7.4873,
+    "raw/inverse": 5.2987,
+    "raw/regression": 3.9294
+   },
+   "normalized": {
+    "model": {
+     "a": -0.36598617762390395,
+     "b": 0.23384750644933316,
+     "limit_m": 5.5,
+     "limit_reached": true,
+     "m0": -2.862087305332034,
+     "m1": 1.2666404835789955,
+     "n_pixels": 48869,
+     "noise": 0.2096170794933259,
+     "r": 0.5441792584597539,
+     "saturation_psdb": 0.7105580283541026
+    },
+    "reason": null,
+    "sigmas": {
+     "inverse": [
+      1.3291658748116324,
+      2.2640895354489903,
+      3.9091463041005636,
+      5.2791265657559805,
+      3.2654891699936512,
+      3.2654891699936512
+     ],
+     "regression": [
+      1.448502527301962,
+      1.0346190231949266,
+      1.8276468242655528,
+      4.111269479927953,
+      3.7333036096126726,
+      3.7333036096126726
+     ]
+    }
+   },
+   "raw": {
+    "model": {
+     "a": 0.8993405004053986,
+     "b": 0.010141548014974779,
+     "limit_m": 8.0,
+     "limit_reached": true,
+     "m0": 11.668543617616642,
+     "m1": 16.3077619648333,
+     "n_pixels": 210437,
+     "noise": 0.05115438784360885,
+     "r": 0.441244882484813,
+     "saturation_psdb": 0.9293184966815881
+    },
+    "reason": null,
+    "sigmas": {
+     "inverse": [
+      1.8508656621488409,
+      6.999906648210299,
+      8.571897373455133,
+      2.7433813534936515,
+      2.7433813534936515,
+      2.7433813534936515
+     ],
+     "regression": [
+      1.010835460512781,
+      2.3792042723618434,
+      1.3499482999555854,
+      5.7711165054916,
+      2.7791167097588914,
+      2.7791167097588914
+     ]
+    }
+   },
+   "selected": {
+    "fit": "regression",
+    "reason": "leave_one_waterbody_out",
+    "variant": "raw"
+   },
+   "shore_anchor_depth_m": 1.5199999809265137,
+   "waterbodies": 25
+  },
+  "lake": {
+   "lolo_scores": {
+    "anchored/inverse": 7.043,
+    "anchored/regression": 7.8036,
+    "normalized/inverse": 8.4055,
+    "normalized/regression": 8.0424,
+    "raw/inverse": 9.7588,
+    "raw/regression": 7.5237
+   },
+   "normalized": {
+    "model": {
+     "a": -0.36108443712206795,
+     "b": 0.25214429623930296,
+     "limit_m": 5.25,
+     "limit_reached": true,
+     "m0": -2.676920440749564,
+     "m1": 1.1221614276459857,
+     "n_pixels": 36632,
+     "noise": 0.1848256540261268,
+     "r": 0.5406102732751328,
+     "saturation_psdb": 0.7778474641081458
+    },
+    "reason": null,
+    "sigmas": {
+     "inverse": [
+      1.2437913848924163,
+      1.8518740238302476,
+      2.8777942867276147,
+      5.105686047910432,
+      3.2174058181439054,
+      3.2174058181439054
+     ],
+     "regression": [
+      1.3343401413917542,
+      1.2047840906336102,
+      1.714038331634309,
+      5.324764772424586,
+      3.395599973863685,
+      3.395599973863685
+     ]
+    }
+   },
+   "raw": {
+    "model": {
+     "a": 0.9056863491168139,
+     "b": 0.008967141787305406,
+     "limit_m": 8.0,
+     "limit_reached": true,
+     "m0": 8.80331223385647,
+     "m1": 13.551037954010285,
+     "n_pixels": 135172,
+     "noise": 0.05119795417785644,
+     "r": 0.35511160584626356,
+     "saturation_psdb": 0.9262255292374006
+    },
+    "reason": null,
+    "sigmas": {
+     "inverse": [
+      4.26549756977624,
+      12.86396963164322,
+      11.905156684418374,
+      5.9304,
+      5.9304,
+      5.9304
+     ],
+     "regression": [
+      0.5903043837365218,
+      0.579539454297305,
+      1.4456498430566962,
+      7.176677404912957,
+      5.661943670509912,
+      5.661943670509912
+     ]
+    }
+   },
+   "selected": {
+    "fit": "inverse",
+    "reason": "leave_one_waterbody_out",
+    "variant": "anchored"
+   },
+   "shore_anchor_depth_m": 1.5,
+   "waterbodies": 21
+  },
+  "river": {
+   "lolo_scores": {
+    "anchored/inverse": null,
+    "anchored/regression": null,
+    "normalized/inverse": null,
+    "normalized/regression": null,
+    "raw/inverse": 1.8591,
+    "raw/regression": 0.7545
+   },
+   "normalized": {
+    "model": {
+     "a": -0.5871891898237699,
+     "b": 0.2228228388648622,
+     "limit_m": 5.0,
+     "limit_reached": true,
+     "m0": -3.160893778733721,
+     "m1": 1.7886438879487419,
+     "n_pixels": 8567,
+     "noise": 0.32350118538666695,
+     "r": 0.6272245541608996,
+     "saturation_psdb": 0.2034238191138743
+    },
+    "reason": null,
+    "sigmas": {
+     "inverse": [
+      1.0110038888726292,
+      2.3915600384929934,
+      3.6805226593607943,
+      4.106185152811056,
+      2.626778402622088,
+      2.626778402622088
+     ],
+     "regression": [
+      0.3239860871875943,
+      0.5164540793602331,
+      2.3580864068644902,
+      3.776746686916614,
+      3.2427966682098117,
+      3.2427966682098117
+     ]
+    }
+   },
+   "raw": {
+    "model": {
+     "a": 0.8773928084797441,
+     "b": 0.017940726017865637,
+     "limit_m": 10.25,
+     "limit_reached": true,
+     "m0": 15.459301239254595,
+     "m1": 19.86771564563655,
+     "n_pixels": 75245,
+     "noise": 0.037447429347038264,
+     "r": 0.598395312107282,
+     "saturation_psdb": 1.0238378208158285
+    },
+    "reason": null,
+    "sigmas": {
+     "inverse": [
+      0.8293655878805257,
+      0.9332316594676179,
+      1.914770749534889,
+      0.8255013107873672,
+      3.4427276413956145,
+      1.8624337604357377
+     ],
+     "regression": [
+      1.6101016501739809,
+      0.6822963664546405,
+      1.01634540656497,
+      0.9961393768383542,
+      1.4162552668576942,
+      1.4162552668576942
+     ]
+    }
+   },
+   "selected": {
+    "fit": "regression",
+    "reason": "leave_one_waterbody_out",
+    "variant": "raw"
+   },
+   "shore_anchor_depth_m": 1.6699999570846558,
+   "waterbodies": 4
+  }
+ },
+ "parameters": {
+  "anchor_deep_m": 300.0,
+  "anchor_min_contrast_sigma": 2.0,
+  "block_m": 200.0,
+  "depth_step_m": 0.25,
+  "folds": 5,
+  "gate_min_r": 0.5,
+  "gate_report_sigmas_m": [
+   0.25,
+   1.0
+  ],
+  "gate_sigma_m": 0.5,
+  "glint_swir_max": 0.03,
+  "lolo_max_pixels_per_lake": 20000,
+  "max_anchor_pixels": 5000,
+  "max_bbox_km": 60.0,
+  "max_cloud": 30.0,
+  "max_scenes_per_window": 4,
+  "max_truth_pixels": 200000,
+  "min_anchor_pixels": 30,
+  "min_calibration_pixels": 30,
+  "min_local_pixels": 30,
+  "min_scene_valid_share": 0.2,
+  "min_scenes": 2,
+  "min_signal_r": 0.3,
+  "mndwi_min": 0.0,
+  "ndwi_min": 0.0,
+  "pixel_m": 10.0,
+  "primary_ratio": "bg",
+  "saturation_k": 1.0,
+  "seasons": [
+   {
+    "end": "06-30",
+    "label": "spring",
+    "start": "05-01"
+   },
+   {
+    "end": "10-15",
+    "label": "autumn",
+    "start": "09-01"
+   }
+  ],
+  "seed": 0,
+  "shore_anchor_px": 2.0,
+  "shore_buffer_px": 1.0,
+  "shore_buffer_report_px": [
+   0.0,
+   1.0
+  ],
+  "strip_m": 150.0,
+  "strip_tiles_only": false,
+  "stumpf_n": 1000.0,
+  "tile_km": 10.0,
+  "years": [
+   2023,
+   2024,
+   2025
+  ]
+ },
+ "parameters_sha256": "571ec2e7f0044531d1224e4a5830508eff7065d6f2d09f0d3bef7509c66c5dc7",
+ "priors": {},
+ "ratio": "bg",
+ "training": {
+  "waterbodies": [
+   {
+    "group": "lake",
+    "lake_id": "at-dryad-neusiedl",
+    "licence": "CC0 1.0",
+    "npz_sha256": "e4992284c90859b241b0ed97ee2c6b7d41e8db481199ed2b1bdd815587cea728",
+    "source": "Dryad doi:10.5061/dryad.f7m0cfz0x, Neusiedl_2009_Bathymetry (sonar data by Tamas Kramer, interpolated raster)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "ch-swissbathy3d-aegerisee",
+    "licence": "swisstopo free geodata terms (commercial use allowed, source mandatory)",
+    "npz_sha256": "9e6d7f3361a2488d270886e9e2e694b4f376e42b0f3b0e31b533d7bb433bdc8d",
+    "source": "swisstopo swissBATHY3D (\u00a9 swisstopo) + BAFU Hydrodaten mean lake level"
+   },
+   {
+    "group": "lake",
+    "lake_id": "ch-swissbathy3d-baldeggersee",
+    "licence": "swisstopo free geodata terms (commercial use allowed, source mandatory)",
+    "npz_sha256": "e4a637cd2740587d8784c979683da620ecb5e31b8e28c7dfec1c0c91b84baa5e",
+    "source": "swisstopo swissBATHY3D (\u00a9 swisstopo) + BAFU Hydrodaten mean lake level"
+   },
+   {
+    "group": "lake",
+    "lake_id": "ch-swissbathy3d-brienzersee",
+    "licence": "swisstopo free geodata terms (commercial use allowed, source mandatory)",
+    "npz_sha256": "4e7c7389353c9c89c2519e890ded58145153be1f73cf97a8f5a9bbd120ab77f2",
+    "source": "swisstopo swissBATHY3D (\u00a9 swisstopo) + BAFU Hydrodaten mean lake level"
+   },
+   {
+    "group": "lake",
+    "lake_id": "ch-swissbathy3d-hallwilersee",
+    "licence": "swisstopo free geodata terms (commercial use allowed, source mandatory)",
+    "npz_sha256": "461174248ff080c1ee15fde1cfa9624c8e6158c7326701e0dd6f425e6e5c0728",
+    "source": "swisstopo swissBATHY3D (\u00a9 swisstopo) + BAFU Hydrodaten mean lake level"
+   },
+   {
+    "group": "lake",
+    "lake_id": "ch-swissbathy3d-lacdejoux",
+    "licence": "swisstopo free geodata terms (commercial use allowed, source mandatory)",
+    "npz_sha256": "4aabe9b30c23c13c4a131195047d85ae7b612daa264ab96541d9fba0a1ef24ce",
+    "source": "swisstopo swissBATHY3D (\u00a9 swisstopo) + BAFU Hydrodaten mean lake level"
+   },
+   {
+    "group": "lake",
+    "lake_id": "ch-swissbathy3d-sarnersee",
+    "licence": "swisstopo free geodata terms (commercial use allowed, source mandatory)",
+    "npz_sha256": "a6cc0c05ee3927288eb7c104e39dd4c6163deaafbe19a6777bf5d313fa43e6ed",
+    "source": "swisstopo swissBATHY3D (\u00a9 swisstopo) + BAFU Hydrodaten mean lake level"
+   },
+   {
+    "group": "lake",
+    "lake_id": "ch-swissbathy3d-sempachersee",
+    "licence": "swisstopo free geodata terms (commercial use allowed, source mandatory)",
+    "npz_sha256": "38c5792b7f22b31ba5e05ef4447c9ecb096875e00f2f962a8890fc9ff9df65ea",
+    "source": "swisstopo swissBATHY3D (\u00a9 swisstopo) + BAFU Hydrodaten mean lake level"
+   },
+   {
+    "group": "lake",
+    "lake_id": "de-mv-19000-krakower-obersee",
+    "licence": "CC BY 4.0 per LUNG M-V Kartendienste page; WFS capabilities state 'Lizenz CC BY-SA'",
+    "npz_sha256": "68532ae975b7df94560e22e806d46110d07be67113d4bd31c04f1d0f4ed26730",
+    "source": "LUNG M-V, Gew\u00e4ssernetz M-V: Standgew\u00e4sser: Tiefenfl\u00e4chen (sg_tf) and Seen (sg)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "de-mv-20001-kummerower-see",
+    "licence": "CC BY 4.0 per LUNG M-V Kartendienste page; WFS capabilities state 'Lizenz CC BY-SA'",
+    "npz_sha256": "78169b95e974c09f5ff9a4d0ad52a5997953d9500777bf91b348814b5c15cc94",
+    "source": "LUNG M-V, Gew\u00e4ssernetz M-V: Standgew\u00e4sser: Tiefenfl\u00e4chen (sg_tf) and Seen (sg)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "de-mv-20002-malchiner-see",
+    "licence": "CC BY 4.0 per LUNG M-V Kartendienste page; WFS capabilities state 'Lizenz CC BY-SA'",
+    "npz_sha256": "7f21d0f15e2eb0d1bfdc698ee17ae55aa54dc6414d51c11334c7cea7439ed332",
+    "source": "LUNG M-V, Gew\u00e4ssernetz M-V: Standgew\u00e4sser: Tiefenfl\u00e4chen (sg_tf) and Seen (sg)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "de-mv-24007-pinnower-see",
+    "licence": "CC BY 4.0 per LUNG M-V Kartendienste page; WFS capabilities state 'Lizenz CC BY-SA'",
+    "npz_sha256": "89a810c6d0929d48fe94dd8149920a177a478939515cee9a8be7baa9fe6cd281",
+    "source": "LUNG M-V, Gew\u00e4ssernetz M-V: Standgew\u00e4sser: Tiefenfl\u00e4chen (sg_tf) and Seen (sg)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "de-mv-26001-tollensesee",
+    "licence": "CC BY 4.0 per LUNG M-V Kartendienste page; WFS capabilities state 'Lizenz CC BY-SA'",
+    "npz_sha256": "72e1c7e7bbb49635ffa39492bc8e0e25d4ddedf91cb444d7edca1aa1560aec02",
+    "source": "LUNG M-V, Gew\u00e4ssernetz M-V: Standgew\u00e4sser: Tiefenfl\u00e4chen (sg_tf) and Seen (sg)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "de-mv-27006-breiter-luzin",
+    "licence": "CC BY 4.0 per LUNG M-V Kartendienste page; WFS capabilities state 'Lizenz CC BY-SA'",
+    "npz_sha256": "42090abef1ba4b88dc7c59e9aa7e4f5a46fd345b36cbcc059cb454a435dedd1c",
+    "source": "LUNG M-V, Gew\u00e4ssernetz M-V: Standgew\u00e4sser: Tiefenfl\u00e4chen (sg_tf) and Seen (sg)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "de-mv-27022-schmaler-luzin",
+    "licence": "CC BY 4.0 per LUNG M-V Kartendienste page; WFS capabilities state 'Lizenz CC BY-SA'",
+    "npz_sha256": "6ea65bab8ce36090ce2018d68d26fced7131587c3fb05b88ff56e92d42a8d041",
+    "source": "LUNG M-V, Gew\u00e4ssernetz M-V: Standgew\u00e4sser: Tiefenfl\u00e4chen (sg_tf) and Seen (sg)"
+   },
+   {
+    "group": "river",
+    "lake_id": "de-wsv-elbe-km0-20",
+    "licence": "GeoNutzV (attribution and modification notice); PEGELONLINE DL-DE Zero 2.0",
+    "npz_sha256": "3f34ba8d60f5646c0580e93f03267577d17b2359b8070395434528a6c64e6daa",
+    "source": "WSV DGM-W (Datenquelle: Wasserstra\u00dfen- und Schifffahrtsverwaltung des Bundes, ge\u00e4ndert) + PEGELONLINE MW"
+   },
+   {
+    "group": "river",
+    "lake_id": "de-wsv-oder-km580-600",
+    "licence": "GeoNutzV (attribution and modification notice); PEGELONLINE DL-DE Zero 2.0",
+    "npz_sha256": "9f53db6a9979d138730ba674bf267ada4e73cbd0c9e6cfac0efdab0133a9abb9",
+    "source": "WSV DGM-W (Datenquelle: Wasserstra\u00dfen- und Schifffahrtsverwaltung des Bundes, ge\u00e4ndert) + PEGELONLINE MW"
+   },
+   {
+    "group": "lake",
+    "lake_id": "ee-tlu-viljandi-jarv-2024",
+    "licence": "not stated by the publisher; product use confirmed by the customer 2026-12-03",
+    "npz_sha256": "f4b3d2c9f55be26b20d85fb5ad854431baf25d60b8380ef7229d23a57bb42d9e",
+    "source": "Tallinn University, Eesti j\u00e4rvede s\u00fcgavuskaardid (ArcGIS FeatureServer Arc_onl_2022_sygavusalad/15)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "fi-syke-14.972.1.001-kallavesi",
+    "licence": "CC BY 4.0",
+    "npz_sha256": "faecac2ed571c19a5515d48f2522d408567a7537b2b4dae034eaa19670ebab9c",
+    "source": "SYKE, J\u00e4rvien ja jokien syvyysaineisto: syvyysalueet (L\u00e4hde: SYKE)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "fi-syke-34.031.1.001-pyhajarvi",
+    "licence": "CC BY 4.0",
+    "npz_sha256": "6b4ed8929bb3eaae9c4bc77ed5815a3cc768b130a27dd0e200efee2d6004f6aa",
+    "source": "SYKE, J\u00e4rvien ja jokien syvyysaineisto: syvyysalueet (L\u00e4hde: SYKE)"
+   },
+   {
+    "group": "river",
+    "lake_id": "fi-syke-river-kokemaenjoki-pappilanhaka-porinlahti",
+    "licence": "CC BY 4.0",
+    "npz_sha256": "0caec0622ee0abb859201d66b01a986476d557041a58f6e010abdd30dd8bc6ad",
+    "source": "SYKE, J\u00e4rvien ja jokien syvyysaineisto: syvyysalueet (L\u00e4hde: SYKE)"
+   },
+   {
+    "group": "river",
+    "lake_id": "fi-syke-river-kymijoki-vuolenkoski-kaurakoski",
+    "licence": "CC BY 4.0",
+    "npz_sha256": "b2c5fa9a9c162f617aea04270df41f35645322fc0f3cff10a6b3890761059d92",
+    "source": "SYKE, J\u00e4rvien ja jokien syvyysaineisto: syvyysalueet (L\u00e4hde: SYKE)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "no-nve-1340-vurrusjoen",
+    "licence": "NLOD 1.0",
+    "npz_sha256": "5c7a23c0da6fc4fe40a0bd541ee3350e6bb3de818797cee6dd4934620030c77f",
+    "source": "NVE Innsj\u00f8database: dybdepunkter + dybdekoter (Norges vassdrags- og energidirektorat)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "no-nve-3-mosvatn",
+    "licence": "NLOD 1.0",
+    "npz_sha256": "4ca7bd4189ad81b19cd999a45300f48648092147bd97858e686f976bd338a503",
+    "source": "NVE Innsj\u00f8database: dybdepunkter + dybdekoter (Norges vassdrags- og energidirektorat)"
+   },
+   {
+    "group": "lake",
+    "lake_id": "no-nve-47875-ostadvatnet",
+    "licence": "NLOD 1.0",
+    "npz_sha256": "b68529358d04bf3b40e174219e837e22ca4a5f58d4cf099119b66ddc4446a1df",
+    "source": "NVE Innsj\u00f8database: dybdepunkter + dybdekoter (Norges vassdrags- og energidirektorat)"
+   }
+  ]
+ }
+}

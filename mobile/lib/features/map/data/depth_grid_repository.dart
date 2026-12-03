@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/features/map/domain/depth_grid.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
@@ -12,6 +13,11 @@ import 'package:path_provider/path_provider.dart';
 /// Grids are binary-heavy and per waterbody, so they live as files next to
 /// the database rather than in it; at most [savedLimit] are kept, the least
 /// recently used are dropped first.
+///
+/// Grids are computed on demand on the server: a `not_computed` answer queues
+/// the waterbody once per app session (this object lives for the session) and
+/// the caller sees `pending`. Only `available` grids are saved, so a saved
+/// grid is never replaced by a pending or not-yet-computed answer.
 class DepthGridRepository {
   new(this._api, {Future<Directory> Function()? directory})
     : _directory = directory ?? _defaultDirectory;
@@ -20,6 +26,9 @@ class DepthGridRepository {
   final Future<Directory> Function() _directory;
 
   static const savedLimit = 50;
+
+  /// Waterbodies queued during this app session; asked at most once each.
+  final Set<String> _requested = {};
 
   static Future<Directory> _defaultDirectory() async =>
       Directory('${(await getApplicationSupportDirectory()).path}/depth-grids');
@@ -52,8 +61,9 @@ class DepthGridRepository {
     }
   }
 
-  /// Downloads the grid and saves it. Throws the API client's failure when
-  /// offline; the caller keeps showing the saved grid then.
+  /// Downloads the grid, saving it when it is available, and queues the
+  /// computation of a grid that does not exist yet. Throws the API client's
+  /// failure when offline; the caller keeps showing the saved grid then.
   Future<DepthGrid?> refresh(String waterbodyId) async {
     final file = await _file(waterbodyId);
     if (file == null) {
@@ -62,12 +72,46 @@ class DepthGridRepository {
     final response = await _api.get('/waterbodies/$waterbodyId/depth-grid');
     final data = response['data']! as Map<String, Object?>;
     final grid = DepthGrid.fromJson(data);
-    await file.parent.create(recursive: true);
-    final tmp = File('${file.path}.tmp');
-    await tmp.writeAsString(jsonEncode(data), flush: true);
-    await tmp.rename(file.path);
-    await _trim(file.parent);
+    switch (grid.status) {
+      case DepthGrid.available:
+        await file.parent.create(recursive: true);
+        final tmp = File('${file.path}.tmp');
+        await tmp.writeAsString(jsonEncode(data), flush: true);
+        await tmp.rename(file.path);
+        await _trim(file.parent);
+      case DepthGrid.providerDisabled:
+        // The source may no longer be shown: the saved copy goes too.
+        if (file.existsSync()) await file.delete();
+      case DepthGrid.notComputed:
+        // Asked earlier in this session: the queue has it, so it is pending.
+        final status = await _request(waterbodyId) ?? DepthGrid.pending;
+        return DepthGrid(waterbodyId: waterbodyId, status: status, tiles: []);
+    }
     return grid;
+  }
+
+  /// Queues the grid of a waterbody the user cares about (e.g. a new
+  /// favourite). Fire-and-forget: offline or a refusal is ignored, the map
+  /// asks again when the waterbody is opened.
+  Future<void> requestQuietly(String waterbodyId) async {
+    if (!_safeId.hasMatch(waterbodyId)) return;
+    try {
+      await _request(waterbodyId);
+    } on AppFailure {
+      // Nothing to do: the request is repeated when the map needs the grid.
+    }
+  }
+
+  /// POSTs the request once per session; returns the server's status, or
+  /// null when it was already asked in this session.
+  Future<String?> _request(String waterbodyId) async {
+    if (_requested.contains(waterbodyId)) return null;
+    final response = await _api.post(
+      '/waterbodies/$waterbodyId/depth-grid/request',
+    );
+    _requested.add(waterbodyId);
+    final data = response['data'] as Map<String, Object?>?;
+    return data?['status'] as String? ?? DepthGrid.pending;
   }
 
   Future<void> _trim(Directory dir) async {

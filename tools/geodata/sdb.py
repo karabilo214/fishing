@@ -66,6 +66,7 @@ import json
 import math
 import re
 import sys
+import time
 import warnings
 from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
@@ -130,7 +131,15 @@ GDAL_ENV = {
     "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
     "GDAL_HTTP_MAX_RETRY": "4",
     "GDAL_HTTP_RETRY_DELAY": "2",
+    # Fewer, larger range requests and a block cache shared by reads of the same COG.
+    "GDAL_HTTP_MERGE_CONSECUTIVE_RANGES": "YES",
+    "GDAL_HTTP_MULTIPLEX": "YES",
+    "VSI_CACHE": "TRUE",
+    "VSI_CACHE_SIZE": "67108864",
+    "GDAL_INGESTED_BYTES_AT_OPEN": "65536",  # COG header in one request
 }
+BAND_READ_THREADS = 6  # parallel band reads of one scene (I/O bound)
+SCENE_READ_THREADS = 3  # scenes read at the same time
 
 
 @dataclass(frozen=True)
@@ -187,6 +196,9 @@ class Params:
     max_truth_pixels: int = 200_000  # truth pixels outside the strip, randomly thinned
     max_bbox_km: float = 60.0  # total extent cap; larger extents are processed in tiles
     tile_km: float = 10.0
+    # Read only grid tiles that contain nearshore strip pixels (the on-demand profile; the
+    # evaluation reads whole waterbodies so interior truth can calibrate).
+    strip_tiles_only: bool = False
     # Per-waterbody anchors for calibration without local depths (`lake_anchors`): pixels
     # farther than `anchor_deep_m` from any shore are taken as optically deep water (a
     # geometric rule, no depth data), pixels `shore_anchor_px` from the shore as the shallow
@@ -2426,7 +2438,25 @@ def search_scenes(client, bbox, params):
     return scenes
 
 
-def _read_warped(href, crs, transform, shape, resampling):
+READ_RETRIES = (2.0, 8.0)  # seconds before each retry of a failed remote read
+
+
+def _read_warped(href, crs, transform, shape, resampling, retries=READ_RETRIES):
+    """One band window warped to the lake grid. Network failures that GDAL does not retry
+    itself (DNS, dropped connections) are retried after short pauses."""
+    from rasterio.errors import RasterioIOError
+
+    for pause in (*retries, None):
+        try:
+            return _read_warped_once(href, crs, transform, shape, resampling)
+        except RasterioIOError:
+            if pause is None:
+                raise
+            time.sleep(pause)
+    raise AssertionError("unreachable")
+
+
+def _read_warped_once(href, crs, transform, shape, resampling):
     import rasterio
     from rasterio.vrt import WarpedVRT
 
@@ -2448,24 +2478,34 @@ def _read_warped(href, crs, transform, shape, resampling):
 
 def read_scene(scene, crs, transform, shape):
     """Reflectance bands and SCL of one day on the lake grid; tiles fill each other's gaps.
-    Only the window of the grid is read from the cloud-optimised GeoTIFFs."""
+    Only the window of the grid is read from the cloud-optimised GeoTIFFs. Reads are
+    latency bound, so they run in parallel: first the SCL of every tile, then all bands of
+    the tiles that fill a gap."""
+    import rasterio
     from rasterio.enums import Resampling
+
+    def read(item, key):
+        resampling = Resampling.bilinear if key == "swir16" else Resampling.nearest
+        with rasterio.Env(**GDAL_ENV):  # GDAL options are per thread
+            return _read_warped(item.assets[key].href, crs, transform, shape, resampling)
 
     bands = {k: np.full(shape, np.nan, dtype=np.float32) for k in BANDS}
     scl = np.zeros(shape, dtype=np.uint8)
-    for item in scene.items:
-        tile_scl = _read_warped(item.assets["scl"].href, crs, transform, shape, Resampling.nearest)
-        gap = (scl == 0) & (tile_scl != 0)
-        if not gap.any():
-            continue
-        for key in BANDS:
+    with ThreadPoolExecutor(BAND_READ_THREADS) as pool:
+        tile_scls = list(pool.map(lambda it: read(it, "scl"), scene.items))
+        gaps = []
+        for item, tile_scl in zip(scene.items, tile_scls, strict=True):
+            gap = (scl == 0) & (tile_scl != 0)
+            scl[gap] = tile_scl[gap]
+            if gap.any():
+                gaps.append((item, gap))
+        jobs = [(item, gap, key) for item, gap in gaps for key in BANDS]
+        for (item, gap, key), dn in zip(
+            jobs, pool.map(lambda job: read(job[0], job[2]), jobs), strict=True
+        ):
             asset = item.assets[key]
-            resampling = Resampling.bilinear if key == "swir16" else Resampling.nearest
-            dn = _read_warped(asset.href, crs, transform, shape, resampling)
             scale, offset = asset_scaling(asset.extra_fields, item.properties)
-            refl = reflectance(dn, scale, offset)
-            bands[key][gap] = refl[gap]
-        scl[gap] = tile_scl[gap]
+            bands[key][gap] = reflectance(dn, scale, offset)[gap]
     return bands, scl
 
 
@@ -2614,28 +2654,34 @@ def scene_stacks(scenes, reader, flat, params, core=None):
     an all-NaN array, so windows of one waterbody can be joined scene by scene.
     """
     records, stacks = [], {k: [] for k in RATIOS}
-    for scene in scenes:
-        bands, scl = reader(scene)
-        sampled = {k: v.ravel()[flat] for k, v in bands.items()}
-        mask = water_mask(sampled, scl.ravel()[flat], params)
-        judged = mask if core is None or not core.any() else mask[core]
-        share = float(judged.mean()) if len(judged) else 0.0
-        used = share >= params.min_scene_valid_share
-        records.append(
-            {
-                "date": scene.date,
-                "season": scene.season,
-                "ids": scene.ids,
-                "tile_cloud_cover": _round(scene.cloud, 2),
-                "valid_share": _round(share),
-                "judged_pixels": int(len(judged)),
-                "used": used,
-            }
-        )
-        for key, ratio in scene_ratios(
-            sampled, mask if used else np.zeros_like(mask), params.stumpf_n
-        ).items():
-            stacks[key].append(ratio)
+    with ThreadPoolExecutor(SCENE_READ_THREADS) as pool:
+        loaded = pool.map(reader, scenes)  # in order; a few scenes in flight at a time
+        for scene, (bands, scl) in zip(scenes, loaded, strict=True):
+            records, stacks = _add_scene(scene, bands, scl, flat, params, core, records, stacks)
+    return records, stacks
+
+
+def _add_scene(scene, bands, scl, flat, params, core, records, stacks):
+    """Mask one scene's samples and append its record and Stumpf ratios (NaN if rejected)."""
+    sampled = {k: v.ravel()[flat] for k, v in bands.items()}
+    mask = water_mask(sampled, scl.ravel()[flat], params)
+    judged = mask if core is None or not core.any() else mask[core]
+    share = float(judged.mean()) if len(judged) else 0.0
+    used = share >= params.min_scene_valid_share
+    records.append(
+        {
+            "date": scene.date,
+            "season": scene.season,
+            "ids": scene.ids,
+            "tile_cloud_cover": _round(scene.cloud, 2),
+            "valid_share": _round(share),
+            "judged_pixels": int(len(judged)),
+            "used": used,
+        }
+    )
+    ratios = scene_ratios(sampled, mask if used else np.zeros_like(mask), params.stumpf_n)
+    for key, ratio in ratios.items():
+        stacks[key].append(ratio)
     return records, stacks
 
 
@@ -2786,6 +2832,8 @@ def prepare_waterbody(header, truth, params, scenes, icesat2, measured, model_pr
         )
         if not len(flat):
             continue  # no water in this tile
+        if params.strip_tiles_only and not part.in_strip.any():
+            continue  # interior water only: not needed for the nearshore grid
         part.rows = (part.rows + r0).astype(np.int32)
         part.cols = (part.cols + c0).astype(np.int32)
         parts.append(part)
@@ -3229,6 +3277,8 @@ def _params_from_args(args):
         block_m=args.block_m,
         folds=args.folds,
         max_bbox_km=args.max_bbox_km,
+        tile_km=args.tile_km,
+        strip_tiles_only=args.strip_tiles_only,
     )
 
 
@@ -3276,6 +3326,10 @@ def main(argv: Iterable[str] | None = None):
     run_p.add_argument("--block-m", type=float, default=defaults.block_m)
     run_p.add_argument("--folds", type=int, default=defaults.folds)
     run_p.add_argument("--max-bbox-km", type=float, default=defaults.max_bbox_km)
+    run_p.add_argument("--tile-km", type=float, default=defaults.tile_km)
+    run_p.add_argument(
+        "--strip-tiles-only", action="store_true", help="read only tiles touching the strip"
+    )
     sum_p = sub.add_parser("summarize", help="rebuild summary.json from finished lakes")
     sum_p.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)

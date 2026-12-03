@@ -49,6 +49,35 @@ services:
     mem_limit: 256m
     cpus: 0.5
 
+  # On-demand depth grids (docs/BATHYMETRY.md, "Расчёт по запросу"): downloads open
+  # Sentinel-2 imagery and computes one waterbody at a time. Tight limits and low priority:
+  # the host also serves Business Watchdog.
+  depth-worker:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/depth-worker.Dockerfile
+    # The pinned geodata wheels (rasterio, fiona) exist only for linux/amd64 here.
+    platform: linux/amd64
+    image: fishtactix/depth-worker:staging
+    # Only the database settings, not the whole application .env (least privilege).
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DEPTH_WORKER_CONCURRENCY: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [internal]
+    mem_limit: 1536m
+    cpus: 1.0
+    cpu_shares: 256
+    stop_grace_period: 60s
+    logging: *logging
+    restart: unless-stopped
+
   web:
     build:
       context: ../..

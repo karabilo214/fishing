@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
@@ -7,6 +9,7 @@ import 'package:fishtactix/core/sync/sync_providers.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
 import 'package:fishtactix/features/favorites/domain/favorite_waterbody.dart';
 import 'package:fishtactix/features/map/data/cached_waterbody_names.dart';
+import 'package:fishtactix/features/map/data/depth_grid_repository.dart';
 import 'package:fishtactix/features/map/domain/waterbody_names.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -22,12 +25,17 @@ class FavoritesRepository {
     this._queue,
     this._onChanged, {
     DateTime Function()? clock,
+    this._onAdded,
   }) : _clock = clock ?? DateTime.now;
 
   final AppDatabase _db;
   final SyncQueue _queue;
   final void Function() _onChanged;
   final DateTime Function() _clock;
+
+  /// Told about a new favourite after it is saved (e.g. to have its depth
+  /// grid computed); must not fail the save.
+  final void Function(String waterbodyId)? _onAdded;
 
   /// Newest first.
   Stream<List<FavoriteWaterbody>> watch(String ownerId) => _db
@@ -111,6 +119,9 @@ class FavoritesRepository {
     if (ownerId != guestUserId) {
       _onChanged();
     }
+    if (favorite) {
+      _onAdded?.call(waterbodyId);
+    }
   }
 
   static FavoriteWaterbody toFavorite(
@@ -131,6 +142,10 @@ final favoritesRepositoryProvider = Provider<FavoritesRepository>(
     ref.watch(appDatabaseProvider),
     ref.watch(syncQueueProvider),
     () => ref.read(syncCoordinatorProvider).requestSync(),
+    // A favourite will be opened at the water: have its depth grid computed
+    // now (fire-and-forget; offline it is simply asked again later).
+    onAdded: (id) =>
+        unawaited(ref.read(depthGridRepositoryProvider).requestQuietly(id)),
   ),
 );
 

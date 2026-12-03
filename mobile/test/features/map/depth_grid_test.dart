@@ -43,6 +43,10 @@ class _FakeApi implements ApiClient {
 
   Map<String, Object?>? answer;
   int calls = 0;
+  final List<String> posts = [];
+
+  /// Null makes POST fail like a lost network.
+  String? postStatus = 'pending';
 
   @override
   Future<Map<String, dynamic>> get(
@@ -59,8 +63,31 @@ class _FakeApi implements ApiClient {
   }
 
   @override
+  Future<Map<String, dynamic>> post(
+    String path, {
+    Object? data,
+    String? idempotencyKey,
+    String? accountId,
+  }) async {
+    final status = postStatus;
+    if (status == null) {
+      throw const NetworkFailure(timeout: false);
+    }
+    posts.add(path);
+    return {
+      'data': {'status': status},
+    };
+  }
+
+  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
+
+Map<String, Object?> statusJson(String status) => {
+  'waterbody_id': '11111111-1111-4111-8111-111111111111',
+  'status': status,
+  'tiles': <Object?>[],
+};
 
 void main() {
   test('decodes ranges, deeper-than and no-data cells', () {
@@ -133,6 +160,68 @@ void main() {
       await expectLater(repo.refresh(id), throwsA(isA<AppFailure>()));
       final offline = await repo.saved(id);
       expect(offline!.at(61.00195, 24.00105)!.minM, 0.5);
+    });
+
+    test('a grid not computed yet is requested once and is pending', () async {
+      final api = _FakeApi(statusJson('not_computed'));
+      final repo = DepthGridRepository(api, directory: () async => dir);
+      const id = '11111111-1111-4111-8111-111111111111';
+
+      final first = await repo.refresh(id);
+      expect(first!.isPending, isTrue);
+      expect(api.posts, ['/waterbodies/$id/depth-grid/request']);
+
+      final again = await repo.refresh(id);
+      expect(again!.isPending, isTrue, reason: 'queued in this session');
+      expect(api.posts, hasLength(1), reason: 'once per waterbody');
+      expect(await repo.saved(id), isNull, reason: 'nothing to keep yet');
+    });
+
+    test('a saved grid is not replaced by a pending answer', () async {
+      final api = _FakeApi(gridJson());
+      final repo = DepthGridRepository(api, directory: () async => dir);
+      const id = '11111111-1111-4111-8111-111111111111';
+      await repo.refresh(id);
+
+      api.answer = statusJson('pending');
+      expect((await repo.refresh(id))!.isPending, isTrue);
+      api.answer = statusJson('not_computed');
+      expect((await repo.refresh(id))!.isPending, isTrue);
+      expect((await repo.saved(id))!.hasCells, isTrue);
+    });
+
+    test(
+      'unavailable keeps nothing new; a disabled provider drops the copy',
+      () async {
+        final api = _FakeApi(gridJson());
+        final repo = DepthGridRepository(api, directory: () async => dir);
+        const id = '11111111-1111-4111-8111-111111111111';
+        await repo.refresh(id);
+
+        api.answer = statusJson('unavailable');
+        expect((await repo.refresh(id))!.hasCells, isFalse);
+        expect(api.posts, isEmpty);
+
+        api.answer = statusJson('provider_disabled');
+        await repo.refresh(id);
+        expect(await repo.saved(id), isNull);
+      },
+    );
+
+    test('a quiet request survives being offline and is retried', () async {
+      final api = _FakeApi(statusJson('not_computed'))..postStatus = null;
+      final repo = DepthGridRepository(api, directory: () async => dir);
+      const id = '11111111-1111-4111-8111-111111111111';
+
+      await repo.requestQuietly(id);
+      expect(api.posts, isEmpty);
+
+      api.postStatus = 'pending';
+      await repo.requestQuietly(id);
+      await repo.requestQuietly(id);
+      expect(api.posts, hasLength(1));
+      await repo.requestQuietly('../escape');
+      expect(api.posts, hasLength(1));
     });
 
     test('ignores ids that are not UUIDs', () async {

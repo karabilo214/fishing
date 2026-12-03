@@ -394,6 +394,7 @@ void main() {
       ForecastFacts? weather,
       bool? favorite,
       VoidCallback? onToggleFavorite,
+      bool depthGridPending = false,
     }) async {
       final l10n = await AppLocalizations.delegate.load(const Locale('en'));
       await tester.pumpWidget(
@@ -426,6 +427,7 @@ void main() {
                 weather: weather,
                 favorite: favorite,
                 onToggleFavorite: onToggleFavorite,
+                depthGridPending: depthGridPending,
                 onClose: () {},
               ),
             ),
@@ -433,6 +435,20 @@ void main() {
         ),
       );
     }
+
+    testWidgets('a depth grid being computed is a single quiet line', (
+      tester,
+    ) async {
+      await show(tester, WaterbodyDepths.fromJson(depthsJson()));
+      expect(find.byKey(const ValueKey('depth-grid-pending')), findsNothing);
+
+      await show(
+        tester,
+        WaterbodyDepths.fromJson(depthsJson()),
+        depthGridPending: true,
+      );
+      expect(find.text('Depths are being prepared…'), findsOneWidget);
+    });
 
     testWidgets(
       'water temperature is compact and never replaced with air temperature',

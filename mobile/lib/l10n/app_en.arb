@@ -1295,6 +1295,10 @@
   "fishingCatchApplyAi": "Attach this saved result",
   "fishingEventBait": "Changed bait",
   "fishingEventBaitNotice": "Bait change marked; the actual bait is unknown.",
+  "depthGridPreparing": "Depths are being prepared…",
+  "@depthGridPreparing": {
+    "description": "Status line on the waterbody card while the on-demand depth grid is computed on the server"
+  },
   "fishingSummaryTitle": "Session summary",
   "fishingSummaryCompleteness": "Recording completeness is unknown. Missing entries do not confirm zero bites or catch.",
   "fishingSummaryDurationNotice": "Elapsed time between the recorded start and end; this is not measured fishing effort.",

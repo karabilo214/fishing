@@ -14,6 +14,7 @@ import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/depth_grid.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/offline_area.dart';
+import 'package:fishtactix/features/map/presentation/depth_grid_poller.dart';
 import 'package:fishtactix/features/map/presentation/map_actions.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
 import 'package:fishtactix/features/map/presentation/offline_areas_sheet.dart';
@@ -108,6 +109,19 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   /// Waterbody whose depth grid is on the map; guards late network answers.
   String? _gridFor;
 
+  /// The selected waterbody's grid is being computed on the server.
+  bool _gridPending = false;
+
+  /// Re-checks a pending grid while its waterbody stays selected.
+  late final DepthGridPoller _gridPoller = DepthGridPoller(
+    check: (id) => ref.read(depthGridRepositoryProvider).refresh(id),
+    onGrid: (id, grid) {
+      if (!mounted || _gridFor != id) return;
+      setState(() => _gridPending = grid.isPending);
+      if (!grid.isPending) unawaited(_showGrid(grid));
+    },
+  );
+
   /// Shows the position dot only with the user's permission.
   bool _locationGranted = false;
 
@@ -119,6 +133,12 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   /// The waterbody the camera was last fitted to; refreshes do not move it.
   String? _framedId;
   RiverSection? _framedSection;
+
+  @override
+  void dispose() {
+    _gridPoller.stop();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -415,8 +435,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   /// Shows the fused nearshore depth grid (ADR-0062): the saved one at once,
   /// then a fresh copy when the network allows. Sources are not shown.
+  ///
+  /// A grid not computed yet is requested by the repository; while it is
+  /// pending the card says so and the map asks again every minute.
   Future<void> _loadGrid(String? waterbodyId) async {
     _gridFor = waterbodyId;
+    if (_gridPoller.watching != waterbodyId) {
+      _gridPoller.stop();
+      if (_gridPending && mounted) setState(() => _gridPending = false);
+    }
     final repo = ref.read(depthGridRepositoryProvider);
     if (waterbodyId == null) {
       await _showGrid(null);
@@ -427,7 +454,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     await _showGrid(saved);
     try {
       final fresh = await repo.refresh(waterbodyId);
-      if (_gridFor == waterbodyId) await _showGrid(fresh);
+      if (_gridFor != waterbodyId || !mounted) return;
+      final pending = fresh?.isPending ?? false;
+      setState(() => _gridPending = pending);
+      if (pending) {
+        // A saved grid, if any, stays on the map until the new one is ready.
+        _gridPoller.watch(waterbodyId);
+      } else {
+        await _showGrid(fresh);
+      }
     } on AppFailure {
       // Offline: the saved grid, if any, stays on the map.
     }
@@ -801,6 +836,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           ),
         );
       },
+      depthGridPending: _gridPending && _gridFor == local.summary.id,
       favorite: favorite,
       onToggleFavorite: owner == null || favorite == null
           ? null

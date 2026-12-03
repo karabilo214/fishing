@@ -360,7 +360,7 @@ def tlu_ee(lake, root):
         lake["name"],
         "EE",
         lake["source"],
-        "not stated by the publisher (research use only)",
+        "not stated by the publisher; product use confirmed by the customer 2026-12-03",
         lake.get("survey_date"),
         "not stated; class labels kept as published",
         union_polygon(polygons),

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Modules\Waterbody\Application\DepthGridImporter;
+use App\Modules\Waterbody\Application\DepthGridRequests;
 use App\Modules\Waterbody\Application\WaterbodyImporter;
 use App\Modules\Waterbody\Domain\WaterbodyId;
 use Illuminate\Support\Facades\DB;
@@ -66,9 +67,9 @@ it('imports a fused grid and serves depth ranges without per-cell sources', func
     expect(json_encode($response->json(), JSON_THROW_ON_ERROR))->not->toContain('provenance')->not->toContain('s2_local');
 });
 
-it('reports no data for a waterbody without a grid and 404 for an unknown one', function (): void {
+it('reports an uncomputed waterbody and 404 for an unknown one', function (): void {
     $this->getJson('/api/v1/waterbodies/' . WaterbodyId::for('hydrolakes-v10', '456') . '/depth-grid')
-        ->assertOk()->assertJsonPath('data.status', 'no_data')->assertJsonPath('data.tiles', []);
+        ->assertOk()->assertJsonPath('data.status', 'not_computed')->assertJsonPath('data.tiles', []);
     $this->getJson('/api/v1/waterbodies/00000000-0000-4000-8000-000000000000/depth-grid')->assertNotFound();
     $this->getJson('/api/v1/waterbodies/not-a-uuid/depth-grid')->assertNotFound();
 });
@@ -120,4 +121,71 @@ it('exports full geometries with source keys for the grid builder', function ():
     $row = json_decode($lines[0], true, 64, JSON_THROW_ON_ERROR);
     expect($row['source'])->toBe('hydrolakes-v10')->and($row['source_id'])->toBe('123')
         ->and($row['kind'])->toBe('lake')->and($row['geometry']['type'])->toBeIn(['Polygon', 'MultiPolygon']);
+});
+
+function computedResult(string $id = '123'): string
+{
+    return gridHeader(['id' => 'fused-nearshore-v1-' . str_replace('-', '', WaterbodyId::for('hydrolakes-v10', $id))]) . "\n" . gridTile($id) . "\n";
+}
+
+it('queues an uncomputed waterbody once and reports it as pending', function (): void {
+    $id = WaterbodyId::for('hydrolakes-v10', '123');
+    $this->getJson("/api/v1/waterbodies/{$id}/depth-grid")->assertOk()->assertJsonPath('data.status', 'not_computed');
+    $this->postJson("/api/v1/waterbodies/{$id}/depth-grid/request")->assertStatus(202)->assertJsonPath('data.status', 'pending');
+    $this->postJson("/api/v1/waterbodies/{$id}/depth-grid/request")->assertStatus(202)->assertJsonPath('data.status', 'pending');
+    expect(DB::table('depth_grid_requests')->count())->toBe(1)
+        ->and(DB::table('depth_grid_requests')->value('status'))->toBe('queued');
+    $this->getJson("/api/v1/waterbodies/{$id}/depth-grid")->assertOk()->assertJsonPath('data.status', 'pending');
+    $this->postJson('/api/v1/waterbodies/00000000-0000-4000-8000-000000000000/depth-grid/request')->assertNotFound();
+});
+
+it('imports what the worker computed and serves it', function (): void {
+    $id = WaterbodyId::for('hydrolakes-v10', '123');
+    app(DepthGridRequests::class)->request($id);
+    $result = computedResult();
+    DB::table('depth_grid_requests')->where('waterbody_id', $id)->update([
+        'status' => 'computed', 'result' => $result, 'result_sha256' => hash('sha256', $result), 'finished_at' => now(),
+    ]);
+    expect(app(DepthGridRequests::class)->importComputed())->toBe(['imported' => 1, 'failed' => 0]);
+    expect(DB::table('depth_grid_requests')->where('waterbody_id', $id)->first())
+        ->status->toBe('done')->result->toBeNull();
+    $this->getJson("/api/v1/waterbodies/{$id}/depth-grid")->assertOk()->assertJsonPath('data.status', 'available');
+    // A fresh grid is not recomputed on every request.
+    $this->postJson("/api/v1/waterbodies/{$id}/depth-grid/request")->assertStatus(202)->assertJsonPath('data.status', 'available');
+    expect(DB::table('depth_grid_requests')->value('status'))->toBe('done');
+});
+
+it('keeps an invalid worker result out of the product and retries later', function (): void {
+    $id = WaterbodyId::for('hydrolakes-v10', '123');
+    app(DepthGridRequests::class)->request($id);
+    $result = computedResult('456'); // a tile placed on another waterbody
+    DB::table('depth_grid_requests')->where('waterbody_id', $id)->update([
+        'status' => 'computed', 'result' => $result, 'result_sha256' => hash('sha256', $result), 'finished_at' => now(),
+    ]);
+    expect(app(DepthGridRequests::class)->importComputed())->toBe(['imported' => 0, 'failed' => 1]);
+    $row = DB::table('depth_grid_requests')->where('waterbody_id', $id)->first();
+    expect($row->status)->toBe('failed')->and($row->result)->toBeNull()->and($row->next_attempt_at)->not->toBeNull()
+        ->and(DB::table('waterbody_depth_grids')->count())->toBe(0);
+    // Before the retry time a new request does not requeue it.
+    $this->postJson("/api/v1/waterbodies/{$id}/depth-grid/request")->assertStatus(202)->assertJsonPath('data.status', 'pending');
+    expect(DB::table('depth_grid_requests')->value('status'))->toBe('failed');
+    DB::table('depth_grid_requests')->update(['next_attempt_at' => now()->subMinute()]);
+    $this->postJson("/api/v1/waterbodies/{$id}/depth-grid/request")->assertStatus(202);
+    expect(DB::table('depth_grid_requests')->value('status'))->toBe('queued');
+});
+
+it('reports unavailable when the worker found no depths, and recomputes only after a season', function (): void {
+    $id = WaterbodyId::for('hydrolakes-v10', '123');
+    DB::table('depth_grid_requests')->insert(['waterbody_id' => $id, 'status' => 'unavailable', 'requested_at' => now(), 'finished_at' => now()]);
+    $this->getJson("/api/v1/waterbodies/{$id}/depth-grid")->assertOk()->assertJsonPath('data.status', 'unavailable');
+    $this->postJson("/api/v1/waterbodies/{$id}/depth-grid/request")->assertStatus(202)->assertJsonPath('data.status', 'unavailable');
+    DB::table('depth_grid_requests')->update(['finished_at' => now()->subDays(DepthGridRequests::RECOMPUTE_AFTER_DAYS + 1)]);
+    $this->postJson("/api/v1/waterbodies/{$id}/depth-grid/request")->assertStatus(202)->assertJsonPath('data.status', 'pending');
+});
+
+it('does not start computations while the provider is disabled', function (): void {
+    DB::table('data_providers')->where('id', 'fused-nearshore-v1')->update(['enabled' => false]);
+    $this->postJson('/api/v1/waterbodies/' . WaterbodyId::for('hydrolakes-v10', '123') . '/depth-grid/request')
+        ->assertStatus(202)->assertJsonPath('data.status', 'provider_disabled');
+    expect(DB::table('depth_grid_requests')->count())->toBe(0);
 });

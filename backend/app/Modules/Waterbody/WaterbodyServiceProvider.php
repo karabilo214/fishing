@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Waterbody;
 
 use App\Modules\Waterbody\Application\Ai\WaterbodyObjectVerifier;
+use App\Modules\Waterbody\Application\DepthGridRequests;
 use App\Modules\Waterbody\Application\Facts\WaterbodyRecommendationFacts;
 use App\Modules\Waterbody\Application\Sync\FavoriteWaterbodySyncEntity;
 use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
@@ -30,6 +31,7 @@ use App\Shared\Contracts\Sync\SyncEntity;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use App\Shared\Infrastructure\Routing\GoogleRoutes;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Http\Request;
@@ -61,6 +63,12 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
 
         RateLimiter::for('waterbodies', static fn(Request $request): Limit => Limit::perMinute(60)->by('waterbodies:' . $request->ip()));
         RateLimiter::for('routes', static fn(Request $request): Limit => Limit::perMinute(10)->by('routes:' . $request->ip()));
+        // Each new waterbody starts a satellite computation on the server: a tight limit.
+        RateLimiter::for('depth-grid-requests', static fn(Request $request): Limit => Limit::perMinute(10)->by('depth-grid:' . $request->ip()));
+        $this->callAfterResolving(Schedule::class, static function (Schedule $schedule): void {
+            $schedule->call(static fn() => app(DepthGridRequests::class)->importComputed())
+                ->name('depth-grids-import-computed')->everyMinute()->withoutOverlapping()->onOneServer();
+        });
         if ($this->app->runningInConsole()) {
             $this->commands([
                 ImportFishDistributionCommand::class, ImportWaterbodiesCommand::class, ImportBathymetryCommand::class, ImportRasterBathymetryCommand::class, ImportNveBathymetryCommand::class, ImportWaterbodyNamesCommand::class,

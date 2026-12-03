@@ -470,6 +470,68 @@ class NoLocalDepthsTest(unittest.TestCase):
         self.assertGreater(out["points"]["mae_m"], within["mae_m"])
 
 
+class ReadSceneTest(unittest.TestCase):
+    def test_tiles_fill_gaps_and_bands_are_scaled(self):
+        import rasterio
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            transform = from_origin(500_000, 6_876_000, 10, 10)
+
+            def item(name, scl_value, dn, covered):
+                assets = {}
+                for key in (*sdb.BANDS, "scl"):
+                    path = tmp / f"{name}-{key}.tif"
+                    data = np.zeros((20, 20), dtype=np.uint16 if key != "scl" else np.uint8)
+                    data[:, covered] = scl_value if key == "scl" else dn
+                    profile = {
+                        "driver": "GTiff", "width": 20, "height": 20, "count": 1,
+                        "dtype": data.dtype.name, "crs": UTM, "transform": transform, "nodata": 0,
+                    }  # fmt: skip
+                    with rasterio.open(path, "w", **profile) as dst:
+                        dst.write(data, 1)
+                    fields = {"raster:bands": [{"scale": 0.0001, "offset": 0.0}]}
+                    assets[key] = SimpleNamespace(href=str(path), extra_fields=fields)
+                return SimpleNamespace(id=name, assets=assets, properties={})
+
+            west = item("west", 6, 400, slice(0, 12))
+            east = item("east", 4, 900, slice(8, 20))
+            scene = sdb.Scene("2024-05-01", "spring", [west, east], 1.0)
+            with rasterio.Env(**sdb.GDAL_ENV):
+                bands, scl = sdb.read_scene(scene, UTM, transform, (20, 20))
+        self.assertEqual(scl[0, 0], 6)
+        self.assertEqual(scl[0, 10], 6)  # the first tile keeps the overlap
+        self.assertEqual(scl[0, 19], 4)
+        self.assertAlmostEqual(float(bands["blue"][0, 0]), 0.04, places=6)
+        self.assertAlmostEqual(float(bands["green"][0, 19]), 0.09, places=6)
+
+
+class ReadRetryTest(unittest.TestCase):
+    def test_transient_read_errors_are_retried_then_raised(self):
+        from unittest import mock
+
+        from rasterio.errors import RasterioIOError
+
+        calls = []
+
+        def flaky(*args):
+            calls.append(1)
+            if len(calls) < 3:
+                raise RasterioIOError("CURL error: Could not resolve host")
+            return "data"
+
+        with (
+            mock.patch.object(sdb, "_read_warped_once", flaky),
+            mock.patch.object(sdb.time, "sleep"),
+        ):
+            self.assertEqual(sdb._read_warped("u", UTM, None, (1, 1), None), "data")
+            self.assertEqual(len(calls), 3)
+            calls.clear()
+            with self.assertRaises(RasterioIOError):
+                sdb._read_warped("u", UTM, None, (1, 1), None, retries=(0.0,))
+            self.assertEqual(len(calls), 2)
+
+
 class InputTest(unittest.TestCase):
     def test_season_parsing(self):
         self.assertEqual(

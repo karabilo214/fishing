@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Modules\Waterbody\Http\Controllers;
 
 use App\Modules\Waterbody\Application\BathymetryObservationQueries;
+use App\Modules\Waterbody\Application\DepthGrid;
 use App\Modules\Waterbody\Application\DepthGridQueries;
+use App\Modules\Waterbody\Application\DepthGridRequests;
 use App\Modules\Waterbody\Application\ModelDepthQueries;
 use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
 use App\Modules\Waterbody\Application\WaterbodyQueries;
@@ -15,15 +17,18 @@ use App\Modules\Waterbody\Http\Requests\ModelDepthRequest;
 use App\Modules\Waterbody\Http\Requests\NearbyRequest;
 use App\Modules\Waterbody\Http\Requests\RouteRequest;
 use App\Modules\Waterbody\Http\Resources\BathymetryObservationsResource;
+use App\Modules\Waterbody\Http\Resources\DepthGridRequestResource;
 use App\Modules\Waterbody\Http\Resources\DepthGridResource;
 use App\Modules\Waterbody\Http\Resources\ModelDepthResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyDepthsResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyRouteResource;
+use App\Shared\Contracts\Providers\ImportedDatasetAccess;
 use App\Shared\Exceptions\ApiException;
 use App\Shared\Exceptions\ErrorCode;
 use Illuminate\Container\Attributes\Storage;
 use Illuminate\Contracts\Filesystem\Filesystem;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
@@ -106,14 +111,37 @@ final readonly class WaterbodyController
      * measured maps and models, for the depth layer and on-device casting-square choice.
      * Sources are not given per cell. Available without an account.
      */
-    public function depthGrid(string $waterbody, DepthGridQueries $grids): DepthGridResource
+    public function depthGrid(string $waterbody, DepthGridQueries $grids, DepthGridRequests $requests): DepthGridResource
     {
         $grid = Str::isUuid($waterbody) ? $grids->grid($waterbody) : null;
         if ($grid === null) {
             throw ApiException::of(ErrorCode::NotFound);
         }
+        if ($grid->status === 'no_data') {
+            $state = $requests->state($waterbody);
+            $grid = new DepthGrid($waterbody, $state === 'done' ? 'unavailable' : $state);
+        }
 
         return new DepthGridResource($grid);
+    }
+
+    /**
+     * Queues the server-side computation of a waterbody's depth grid (idempotent).
+     * Only the waterbody id is needed; nobody's position is sent or stored.
+     */
+    public function requestDepthGrid(string $waterbody, DepthGridRequests $requests, ImportedDatasetAccess $access): JsonResponse
+    {
+        $status = match (true) {
+            ! Str::isUuid($waterbody) => null,
+            // A disabled provider must not start computations.
+            ! $access->allows('fused-nearshore-v1') => $requests->exists($waterbody) ? 'provider_disabled' : null,
+            default => $requests->request($waterbody),
+        };
+        if ($status === null) {
+            throw ApiException::of(ErrorCode::NotFound);
+        }
+
+        return (new DepthGridRequestResource($waterbody, $status))->response()->setStatusCode(202);
     }
 
     /** Published NVE points/contours with cursor pagination; quarantined surveys are withheld. */

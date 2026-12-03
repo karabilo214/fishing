@@ -9,3 +9,5 @@ pystac-client==0.8.6
 pillow==11.3.0
 # ICESat-2 ATL03 subsets (icesat2_atl03.py): netCDF-4/HDF5 responses.
 h5py==3.16.0
+# On-demand depth worker (depth_grid_worker.py): PostgreSQL queue.
+psycopg[binary]==3.2.3

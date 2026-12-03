@@ -128,12 +128,19 @@ class DepthGrid {
     ],
   );
 
+  static const available = 'available';
+  static const notComputed = 'not_computed';
+  static const pending = 'pending';
+  static const unavailable = 'unavailable';
+  static const providerDisabled = 'provider_disabled';
+
   static const noData = 65535;
   static const deeperThanCode = 65534;
 
   final String waterbodyId;
 
-  /// `available`, `no_data` or `provider_disabled`.
+  /// [available], [notComputed], [pending], [unavailable] or
+  /// [providerDisabled] (grids are computed on demand on the server).
   final String status;
   final List<DepthGridTile> tiles;
 
@@ -141,7 +148,10 @@ class DepthGrid {
   final String? attribution;
   final String? latestImageDate;
 
-  bool get hasCells => status == 'available' && tiles.isNotEmpty;
+  bool get hasCells => status == available && tiles.isNotEmpty;
+
+  /// Queued or being computed: worth asking again a little later.
+  bool get isPending => status == pending;
 
   /// The cell under a point, or null where there is no depth.
   DepthCell? at(double latitude, double longitude) {

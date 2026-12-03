@@ -26,7 +26,10 @@ final class DepthGridResource extends JsonResource
 
         return [
             'waterbody_id' => $g->waterbodyId,
-            /** available: tiles carry depths; no_data: nothing computed for this waterbody yet. */
+            /**
+             * available: tiles carry depths; not_computed: ask POST .../depth-grid/request;
+             * pending: queued or computing; unavailable: computed, no depths found; provider_disabled.
+             */
             'status' => $g->status,
             /** Depth data are never certified for navigation. */
             'not_for_navigation' => true,

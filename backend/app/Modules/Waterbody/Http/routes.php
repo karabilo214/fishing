@@ -17,5 +17,8 @@ Route::middleware('throttle:waterbodies')->group(function (): void {
     Route::get('waterbodies/{waterbody}/images/{kind}', [WaterbodyController::class, 'image'])->whereIn('kind', ['photo', 'satellite']);
 });
 
+// Starts a server-side satellite computation for one waterbody (docs/BATHYMETRY.md).
+Route::middleware('throttle:depth-grid-requests')->post('waterbodies/{waterbody}/depth-grid/request', [WaterbodyController::class, 'requestDepthGrid']);
+
 // A paid provider answers: a tighter limit, and the registry's daily quota on top.
 Route::middleware('throttle:routes')->get('waterbodies/{waterbody}/route', [WaterbodyController::class, 'route']);

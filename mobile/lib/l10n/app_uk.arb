@@ -1017,6 +1017,7 @@
   "fishingCatchApplyAi": "Прикріпити збережений результат",
   "fishingEventBait": "Змінив наживку",
   "fishingEventBaitNotice": "Зміну наживки позначено; сама наживка невідома.",
+  "depthGridPreparing": "Глибини готуються…",
   "fishingSummaryTitle": "Підсумок риболовлі",
   "fishingSummaryCompleteness": "Повнота записів невідома. Відсутність записів не підтверджує відсутності клювань або улову.",
   "fishingSummaryDurationNotice": "Час між записаними початком і завершенням; це не виміряне зусилля лову.",

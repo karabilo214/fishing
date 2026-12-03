@@ -1017,6 +1017,7 @@
   "fishingCatchApplyAi": "Dieses gespeicherte Ergebnis zuordnen",
   "fishingEventBait": "Köder gewechselt",
   "fishingEventBaitNotice": "Köderwechsel markiert; der tatsächliche Köder ist unbekannt.",
+  "depthGridPreparing": "Tiefen werden vorbereitet…",
   "fishingSummaryTitle": "Zusammenfassung des Angelns",
   "fishingSummaryCompleteness": "Die Vollständigkeit der Aufzeichnungen ist unbekannt. Fehlende Einträge belegen nicht, dass es keine Bisse oder Fänge gab.",
   "fishingSummaryDurationNotice": "Zeit zwischen aufgezeichnetem Beginn und Ende; kein gemessener Fischereiaufwand.",

@@ -662,7 +662,14 @@ def copernicus_credit(years):
 
 
 def dataset_header(
-    parameters_sha256, input_sha256, metas, prior_credits, built_at, options, params
+    parameters_sha256,
+    input_sha256,
+    metas,
+    prior_credits,
+    built_at,
+    options,
+    params,
+    dataset_id=DATASET_ID,
 ):
     years = {y for m in metas for y in m.get("years", [])}
     credits = []
@@ -681,7 +688,7 @@ def dataset_header(
                 credits.append(credit)
     return {
         "dataset": {
-            "id": DATASET_ID,
+            "id": dataset_id,
             "kind": "fused_depth_grid",
             "srid": 4326,
             "algorithm_version": ALGORITHM_VERSION,
@@ -697,6 +704,9 @@ def dataset_header(
                 "gate_min_r": params.gate_min_r,
                 "min_local_pixels": params.min_local_pixels,
                 "shore_buffer_px": params.shore_buffer_px,
+                "years": list(params.years),
+                "max_scenes_per_window": params.max_scenes_per_window,
+                "strip_tiles_only": params.strip_tiles_only,
             }
             | options.to_dict(),
         }
@@ -728,6 +738,74 @@ def match_inputs(paths):
     return out
 
 
+def export_parameters_sha256(params, options, model_sha256, model_priors):
+    """Identity of the export settings: algorithm, parameters, options, model and priors."""
+    return canonical_sha256(
+        {
+            "algorithm_version": ALGORITHM_VERSION,
+            "params": params.to_dict(),
+            "options": options.to_dict(),
+            "model_sha256": model_sha256,
+            "model_priors": sorted((model_priors or {}).keys()),
+        }
+    )
+
+
+# Faster settings for computing one waterbody when a user opens it: the two latest years
+# and at most 3 clearest days per season window; grid tiles without nearshore strip pixels
+# are not read. Small tiles were tried and were slower: every tile re-opens each image, and
+# the reads are latency bound, so tiles stay at 10 km.
+ON_DEMAND_PROFILE = {
+    "years": (2024, 2025),
+    "max_scenes_per_window": 3,
+    "strip_tiles_only": True,
+}
+
+
+def apply_profile(params, profile):
+    if profile in (None, "full"):
+        return params
+    if profile != "on-demand":
+        raise ValueError(f"unknown profile {profile!r}")
+    return dataclasses.replace(params, **ON_DEMAND_PROFILE)
+
+
+def build_waterbody_ndjson(
+    feature,
+    model_file,
+    model_sha256,
+    params,
+    options,
+    inputs,
+    search,
+    reader_factory,
+    built_at,
+    dataset_id,
+    input_sha256,
+    prior_credits=None,
+):
+    """The complete fused-nearshore-v1 NDJSON text of one waterbody (on-demand build) and
+    its metadata; text is None when no tile has data."""
+    lines, meta = export_waterbody(
+        feature, model_file, params, options, inputs, search, reader_factory
+    )
+    if not lines:
+        return None, meta
+    header = dataset_header(
+        export_parameters_sha256(params, options, model_sha256, inputs.get("priors")),
+        input_sha256,
+        [meta],
+        prior_credits or {},
+        built_at,
+        options,
+        params,
+        dataset_id,
+    )
+    text = json.dumps(header, sort_keys=True, ensure_ascii=False) + "\n"
+    text += "".join(json.dumps(line, sort_keys=True) + "\n" for line in lines)
+    return text, meta
+
+
 def export(
     geometries,
     model_path,
@@ -749,14 +827,8 @@ def export(
         raise SystemExit(f"{model_path}: not a {MODEL_FORMAT} file")
     features = read_features(geometries)
     input_sha256 = sha256_file(geometries)
-    parameters_sha256 = canonical_sha256(
-        {
-            "algorithm_version": ALGORITHM_VERSION,
-            "params": params.to_dict(),
-            "options": options.to_dict(),
-            "model_sha256": sha256_file(model_path),
-            "model_priors": sorted((model_priors or {}).keys()),
-        }
+    parameters_sha256 = export_parameters_sha256(
+        params, options, sha256_file(model_path), model_priors
     )
     parts_dir = Path(str(out_path) + ".parts")
     parts_dir.mkdir(parents=True, exist_ok=True)
@@ -883,6 +955,9 @@ def main(argv=None):
         "--unknown-sigma-fraction", type=float, default=defaults.unknown_sigma_fraction
     )
     exp.add_argument("--resolution-m", type=float, default=defaults.resolution_m)
+    exp.add_argument(
+        "--profile", choices=("full", "on-demand"), default="full", help="imagery profile"
+    )
     args = parser.parse_args(argv)
 
     if args.command == "calibrate":
@@ -899,6 +974,7 @@ def main(argv=None):
         "gate_min_r": args.gate_min_r,
         "min_local_pixels": args.min_local_pixels,
     }
+    params = apply_profile(params, args.profile)
     params = dataclasses.replace(params, **{k: v for k, v in overrides.items() if v is not None})
     options = ExportOptions(
         fusion_mode=args.fusion_mode,

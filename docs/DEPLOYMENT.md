@@ -27,6 +27,7 @@ make help    # список команд
 | `postgres` | PostgreSQL 18 + PostGIS 3.7; базы `fishing` и `fishing_testing` | localhost:5432 |
 | `redis` | кеш, очереди, сессии | localhost:6379 |
 | `mailpit` | перехват почты | http://localhost:8025 |
+| `depth-worker` | расчёт сеток глубин по запросу (Python), запуск: `docker compose --profile depth up -d depth-worker` | — |
 | `admin` | админ-панель (Vite, Node 24), `/admin-api` проксируется на backend | http://localhost:5173 |
 
 Порты переопределяются переменными `APP_PORT`, `DB_PORT`, `REDIS_PORT`, `MAILPIT_UI_PORT`.
@@ -78,7 +79,8 @@ Git-хук `pre-commit` (ставится `make hooks`) проверяет фо�
 **Устройство.** Отдельный compose-проект `fishtactix-staging` (`infrastructure/staging/compose.yaml`):
 - **backend** — `app` (php-fpm), `queue` и `scheduler` на одном образе;
 - **web** — nginx: API по FastCGI и собранная админка;
-- **данные** — свои PostgreSQL + PostGIS и Redis.
+- **данные** — свои PostgreSQL + PostGIS и Redis;
+- **depth-worker** — расчёт сеток прибрежных глубин по запросу (ADR-0062, `docs/BATHYMETRY.md`): одна задача за раз, 1 CPU / 1,5 ГБ, пониженный приоритет CPU; получает только параметры базы данных, исходящие запросы — к открытым снимкам Sentinel-2 (AWS). Разрешение заказчика на работу на общем сервере — 03.12.2026.
 
 У каждого контейнера есть лимиты памяти и CPU, логи ротируются (3 × 10 МБ). Наружу смотрит только `web`: через внешнюю сеть `fishtactix-edge` к нему обращается общий Caddy, который выпускает TLS-сертификаты. Чужие имена хостов nginx отбрасывает.
 

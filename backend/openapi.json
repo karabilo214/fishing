@@ -4160,6 +4160,65 @@
                 }
             }
         },
+        "/waterbodies/{waterbody}/depth-grid/request": {
+            "post": {
+                "operationId": "waterbody.requestDepthGrid",
+                "summary": "Queues the server-side computation of a waterbody's depth grid (idempotent).\nOnly the waterbody id is needed; nobody's position is sent or stored",
+                "tags": [
+                    "Waterbody"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "202": {
+                        "description": "`DepthGridRequestResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/DepthGridRequestResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/waterbodies/{waterbody}/route": {
             "get": {
                 "operationId": "waterbody.route",
@@ -5284,6 +5343,34 @@
                 ],
                 "title": "DailyRecommendationRequest"
             },
+            "DepthGridRequestResource": {
+                "type": "object",
+                "properties": {
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "pending: queued or computing; available: already computed; unavailable: computed recently, no depths; busy: queue full, try later; provider_disabled.",
+                        "enum": [
+                            "provider_disabled",
+                            "pending",
+                            "busy",
+                            "available",
+                            "unavailable",
+                            null
+                        ]
+                    }
+                },
+                "required": [
+                    "waterbody_id",
+                    "status"
+                ],
+                "title": "DepthGridRequestResource"
+            },
             "DepthGridResource": {
                 "type": "object",
                 "properties": {
@@ -5292,10 +5379,13 @@
                     },
                     "status": {
                         "type": "string",
-                        "description": "available: tiles carry depths; no_data: nothing computed for this waterbody yet.",
+                        "description": "available: tiles carry depths; not_computed: ask POST .../depth-grid/request;\npending: queued or computing; unavailable: computed, no depths found; provider_disabled.",
                         "enum": [
                             "available",
                             "no_data",
+                            "not_computed",
+                            "pending",
+                            "unavailable",
                             "provider_disabled"
                         ]
                     },

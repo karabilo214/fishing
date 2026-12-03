@@ -57,6 +57,19 @@ void main() {
     expect(syncRequests, 0);
   });
 
+  test('a new favourite asks for its depth grid, a removal does not', () async {
+    final added = <String>[];
+    final hooked = FavoritesRepository(
+      db,
+      SyncQueue(db),
+      () {},
+      onAdded: added.add,
+    );
+    await hooked.setFavorite(guestUserId, waterbodyId: lake, favorite: true);
+    await hooked.setFavorite(guestUserId, waterbodyId: lake, favorite: false);
+    expect(added, [lake]);
+  });
+
   test('an account queues the final state for sync', () async {
     await repo.setFavorite(userId, waterbodyId: lake, favorite: true);
     expect(await repo.watchIsFavorite(userId, lake).first, isTrue);
