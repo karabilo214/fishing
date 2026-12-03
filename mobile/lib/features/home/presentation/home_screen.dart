@@ -325,6 +325,13 @@ class _WaterbodyCard extends ConsumerWidget {
   /// Text on the picture stays readable over any photo.
   static const _onPicture = Color(0xFFFFFFFF);
 
+  static List<Shadow> _outline(Color color, {double width = 1}) => [
+    for (final dx in [-1, 0, 1])
+      for (final dy in [-1, 0, 1])
+        if (dx != 0 || dy != 0)
+          Shadow(color: color, offset: Offset(dx * width, dy * width)),
+  ];
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -334,6 +341,9 @@ class _WaterbodyCard extends ConsumerWidget {
         ? null
         : ref.watch(cachedImageProvider(image.url)).value;
     final foreground = bytes == null ? theme.colorScheme.onSurface : _onPicture;
+    final outlineColor = bytes == null && theme.brightness == Brightness.light
+        ? theme.colorScheme.surface
+        : const Color(0xFF000000);
     final distance = waterbody.distanceM;
     final kind = switch (waterbody.kind) {
       'river' => l10n.waterbodyKindRiver,
@@ -432,10 +442,8 @@ class _WaterbodyCard extends ConsumerWidget {
               left: 0,
               right: 0,
               bottom: 0,
-              child: ColoredBox(
-                color: bytes == null
-                    ? theme.colorScheme.surface
-                    : const Color(0xB3000000),
+              child: DefaultTextStyle.merge(
+                style: TextStyle(shadows: _outline(outlineColor)),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
                   child: Column(
@@ -447,7 +455,10 @@ class _WaterbodyCard extends ConsumerWidget {
                             (offered
                                     ? theme.textTheme.headlineSmall
                                     : theme.textTheme.titleMedium)
-                                ?.copyWith(color: foreground),
+                                ?.copyWith(
+                                  color: foreground,
+                                  shadows: _outline(outlineColor),
+                                ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -456,6 +467,7 @@ class _WaterbodyCard extends ConsumerWidget {
                           facts,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: foreground,
+                            shadows: _outline(outlineColor),
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -467,6 +479,7 @@ class _WaterbodyCard extends ConsumerWidget {
                         longitude: waterbody.longitude,
                         meanDepthM: waterbody.meanDepthM,
                         color: foreground,
+                        textShadows: _outline(outlineColor),
                         compact: !offered,
                       ),
                       if (image != null && bytes != null) ...[
@@ -487,6 +500,7 @@ class _WaterbodyCard extends ConsumerWidget {
                                         11) /
                                     2,
                                 color: foreground,
+                                shadows: _outline(outlineColor, width: 0.5),
                               ),
                             ),
                           ),

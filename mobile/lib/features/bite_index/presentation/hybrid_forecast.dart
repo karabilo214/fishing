@@ -58,6 +58,7 @@ class HomeActivityIndex extends ConsumerWidget {
     this.longitude,
     this.meanDepthM,
     this.color,
+    this.textShadows,
     this.compact = false,
     super.key,
   });
@@ -66,6 +67,7 @@ class HomeActivityIndex extends ConsumerWidget {
   final double? longitude;
   final double? meanDepthM;
   final Color? color;
+  final List<Shadow>? textShadows;
   final bool compact;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -89,7 +91,12 @@ class HomeActivityIndex extends ConsumerWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        ActivityGauge(index: value, size: compact ? 66 : 96, color: color),
+        ActivityGauge(
+          index: value,
+          size: compact ? 66 : 96,
+          color: color,
+          textShadows: textShadows,
+        ),
         if (name.isNotEmpty) ...[
           const SizedBox(width: 10),
           Flexible(
@@ -100,7 +107,7 @@ class HomeActivityIndex extends ConsumerWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelSmall
-                    ?.copyWith(color: color),
+                    ?.copyWith(color: color, shadows: textShadows),
               ),
             ),
           ),

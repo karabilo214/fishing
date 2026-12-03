@@ -247,6 +247,29 @@ void main() {
     final plainCard = find
         .ancestor(of: find.text('Kyyvesi'), matching: find.byType(Card))
         .first;
+    expect(
+      tester
+          .widgetList<ColoredBox>(
+            find.ancestor(
+              of: find.text('Kyyvesi'),
+              matching: find.byType(ColoredBox),
+            ),
+          )
+          .every((box) => box.color.a == 0),
+      isTrue,
+    );
+    final outline = tester
+        .widget<RichText>(
+          find.descendant(
+            of: find.text('Kyyvesi'),
+            matching: find.byType(RichText),
+          ),
+        )
+        .text
+        .style
+        ?.shadows;
+    expect(outline, isNotEmpty);
+    expect(outline!.every((shadow) => shadow.blurRadius == 0), isTrue);
     final plainTheme = Theme.of(tester.element(find.text('Kyyvesi')));
     expect(plainTheme.brightness, Brightness.light);
     final plainFacts = find.descendant(
@@ -285,6 +308,17 @@ void main() {
     expect(
       creditText.style?.fontSize,
       creditTheme.textTheme.labelSmall!.fontSize! / 2,
+    );
+    final photoTitle = tester.widget<RichText>(
+      find.descendant(
+        of: find.text('Pyhäjärvi'),
+        matching: find.byType(RichText),
+      ),
+    );
+    expect(photoTitle.text.style?.shadows, isNotEmpty);
+    expect(
+      photoTitle.text.style!.shadows!.every((shadow) => shadow.blurRadius == 0),
+      isTrue,
     );
     final photoCard = find.byKey(const ValueKey('offered-w-near'));
     final photoIndex = find.descendant(

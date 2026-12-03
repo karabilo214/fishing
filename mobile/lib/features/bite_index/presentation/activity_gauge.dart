@@ -4,10 +4,17 @@ import 'package:material_ui/material_ui.dart';
 
 /// Activity on the approved UI kit's circular scale, without outcome promises.
 class ActivityGauge extends StatelessWidget {
-  const new({required this.index, this.size = 148, this.color, super.key});
+  const new({
+    required this.index,
+    this.size = 148,
+    this.color,
+    this.textShadows,
+    super.key,
+  });
   final double? index;
   final double size;
   final Color? color;
+  final List<Shadow>? textShadows;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +48,7 @@ class ActivityGauge extends StatelessWidget {
             text,
             style: theme.textTheme.headlineLarge?.copyWith(
               color: color ?? theme.colorScheme.onSurface,
+              shadows: textShadows,
               fontWeight: FontWeight.w700,
               fontSize: size * .28,
             ),
