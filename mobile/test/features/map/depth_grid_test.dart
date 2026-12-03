@@ -1,0 +1,147 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/core/network/app_failure.dart';
+import 'package:fishtactix/features/map/data/depth_grid_repository.dart';
+import 'package:fishtactix/features/map/domain/depth_grid.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+String u16(List<int> values) {
+  final data = ByteData(values.length * 2);
+  for (var i = 0; i < values.length; i++) {
+    data.setUint16(i * 2, values[i], Endian.little);
+  }
+  return base64Encode(zlib.encode(data.buffer.asUint8List()));
+}
+
+/// The same 3×2 tile the backend test serves (row-major from north-west).
+Map<String, Object?> gridJson({String status = 'available'}) => {
+  'waterbody_id': '11111111-1111-4111-8111-111111111111',
+  'status': status,
+  'not_for_navigation': true,
+  'attribution': 'Contains modified Copernicus Sentinel data 2024',
+  'latest_image_date': '2024-09-20',
+  'tiles': [
+    {
+      'origin_lon': 24.001,
+      'origin_lat': 61.002,
+      'cell_lon': 0.0001,
+      'cell_lat': 0.0001,
+      'width': 3,
+      'height': 2,
+      'depth_min_cm': u16([50, 100, 400, 65535, 200, 0]),
+      'depth_max_cm': u16([100, 150, 65534, 65535, 300, 50]),
+      'quality': base64Encode(zlib.encode([80, 70, 60, 0, 50, 90])),
+    },
+  ],
+};
+
+class _FakeApi implements ApiClient {
+  new(this.answer);
+
+  Map<String, Object?>? answer;
+  int calls = 0;
+
+  @override
+  Future<Map<String, dynamic>> get(
+    String path, {
+    Map<String, Object?>? query,
+    String? accountId,
+  }) async {
+    calls++;
+    final data = answer;
+    if (data == null) {
+      throw const NetworkFailure(timeout: false);
+    }
+    return {'data': data};
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+void main() {
+  test('decodes ranges, deeper-than and no-data cells', () {
+    final grid = DepthGrid.fromJson(gridJson());
+
+    final shallow = grid.at(61.00195, 24.00105)!;
+    expect(shallow.minM, 0.5);
+    expect(shallow.maxM, 1.0);
+    expect(shallow.quality, 80);
+
+    final deep = grid.at(61.00195, 24.00125)!;
+    expect(deep.deeperThan, isTrue);
+    expect(deep.minM, 4.0);
+
+    expect(grid.at(61.00185, 24.00105), isNull, reason: 'no data');
+    expect(grid.at(61.5, 24.5), isNull, reason: 'outside the grid');
+    expect(grid.hasCells, isTrue);
+  });
+
+  test('merges a row of one depth class into one rectangle', () {
+    final features =
+        DepthGrid.fromJson(gridJson()).toGeoJson()['features']!
+            as List<Object?>;
+
+    // Row 1: 0.5–1 m (class 0), 1–1.5 m (class 1), deeper than 4 m (class 3);
+    // row 2: no data, 2–3 m (class 2), 0–0.5 m (class 0).
+    expect(features, hasLength(5));
+    final props = [
+      for (final f in features.cast<Map<String, Object?>>())
+        f['properties']! as Map<String, Object?>,
+    ];
+    expect(props.map((p) => p['depth_min_m']), [0.0, 1.0, 3.0, 2.0, 0.0]);
+    expect(props[2]['deeper_than'], isTrue);
+  });
+
+  test('a waterbody without a grid has no cells', () {
+    final grid = DepthGrid.fromJson({
+      ...gridJson(status: 'no_data'),
+      'tiles': [],
+    });
+    expect(grid.hasCells, isFalse);
+    expect(grid.toGeoJson()['features'], isEmpty);
+  });
+
+  test('rejects a tile whose arrays do not match its size', () {
+    final json = gridJson();
+    ((json['tiles']! as List<Object?>).first!
+        as Map<String, Object?>)['quality'] = base64Encode([
+      1,
+      2,
+    ]);
+    expect(() => DepthGrid.fromJson(json), throwsFormatException);
+  });
+
+  group('repository', () {
+    late Directory dir;
+
+    setUp(() => dir = Directory.systemTemp.createTempSync('depth-grids'));
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    test('keeps the downloaded grid for offline use', () async {
+      final api = _FakeApi(gridJson());
+      final repo = DepthGridRepository(api, directory: () async => dir);
+      const id = '11111111-1111-4111-8111-111111111111';
+
+      expect(await repo.saved(id), isNull);
+      expect((await repo.refresh(id))!.hasCells, isTrue);
+
+      api.answer = null;
+      await expectLater(repo.refresh(id), throwsA(isA<AppFailure>()));
+      final offline = await repo.saved(id);
+      expect(offline!.at(61.00195, 24.00105)!.minM, 0.5);
+    });
+
+    test('ignores ids that are not UUIDs', () async {
+      final repo = DepthGridRepository(
+        _FakeApi(gridJson()),
+        directory: () async => dir,
+      );
+      expect(await repo.refresh('../escape'), isNull);
+      expect(dir.listSync(), isEmpty);
+    });
+  });
+}

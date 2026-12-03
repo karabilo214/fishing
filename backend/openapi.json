@@ -4034,6 +4034,65 @@
                 }
             }
         },
+        "/waterbodies/{waterbody}/depth-grid": {
+            "get": {
+                "operationId": "waterbody.depthGrid",
+                "summary": "Fused nearshore depth grid (ADR-0062): depth ranges per ~10 m cell from satellites,\nmeasured maps and models, for the depth layer and on-device casting-square choice.\nSources are not given per cell. Available without an account",
+                "tags": [
+                    "Waterbody"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`DepthGridResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/DepthGridResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/waterbodies/{waterbody}/images/{kind}": {
             "get": {
                 "operationId": "waterbody.image",
@@ -5224,6 +5283,137 @@
                     "language"
                 ],
                 "title": "DailyRecommendationRequest"
+            },
+            "DepthGridResource": {
+                "type": "object",
+                "properties": {
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "available: tiles carry depths; no_data: nothing computed for this waterbody yet.",
+                        "enum": [
+                            "available",
+                            "no_data",
+                            "provider_disabled"
+                        ]
+                    },
+                    "not_for_navigation": {
+                        "type": "boolean",
+                        "description": "Depth data are never certified for navigation."
+                    },
+                    "attribution": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "One general credit line for all sources used; sources are not shown per cell."
+                    },
+                    "built_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "latest_image_date": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Newest satellite image used, YYYY-MM-DD."
+                    },
+                    "encoding": {
+                        "type": "object",
+                        "properties": {
+                            "order": {
+                                "type": "string",
+                                "description": "Cells are row-major from the north-west corner of each tile.",
+                                "const": "row_major_from_north_west"
+                            },
+                            "depth": {
+                                "type": "string",
+                                "description": "Depth bounds: base64 of zlib-compressed little-endian uint16 centimetres.",
+                                "const": "zlib_uint16le_cm_base64"
+                            },
+                            "no_data": {
+                                "type": "integer"
+                            },
+                            "deeper_than": {
+                                "type": "integer"
+                            },
+                            "quality": {
+                                "type": "string",
+                                "description": "Quality: base64 of zlib-compressed uint8 0\u2013100 for choosing a casting square; 0 = no data.",
+                                "const": "zlib_uint8_base64"
+                            }
+                        },
+                        "required": [
+                            "order",
+                            "depth",
+                            "no_data",
+                            "deeper_than",
+                            "quality"
+                        ]
+                    },
+                    "tiles": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "origin_lon": {
+                                    "type": "number"
+                                },
+                                "origin_lat": {
+                                    "type": "number"
+                                },
+                                "cell_lon": {
+                                    "type": "number"
+                                },
+                                "cell_lat": {
+                                    "type": "number"
+                                },
+                                "width": {
+                                    "type": "integer"
+                                },
+                                "height": {
+                                    "type": "integer"
+                                },
+                                "depth_min_cm": {
+                                    "type": "string"
+                                },
+                                "depth_max_cm": {
+                                    "type": "string"
+                                },
+                                "quality": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "origin_lon",
+                                "origin_lat",
+                                "cell_lon",
+                                "cell_lat",
+                                "width",
+                                "height",
+                                "depth_min_cm",
+                                "depth_max_cm",
+                                "quality"
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "waterbody_id",
+                    "status",
+                    "not_for_navigation",
+                    "attribution",
+                    "built_at",
+                    "latest_image_date",
+                    "encoding",
+                    "tiles"
+                ],
+                "title": "DepthGridResource"
             },
             "DeviceResource": {
                 "type": "object",

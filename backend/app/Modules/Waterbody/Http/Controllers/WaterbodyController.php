@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Waterbody\Http\Controllers;
 
 use App\Modules\Waterbody\Application\BathymetryObservationQueries;
+use App\Modules\Waterbody\Application\DepthGridQueries;
 use App\Modules\Waterbody\Application\ModelDepthQueries;
 use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
 use App\Modules\Waterbody\Application\WaterbodyQueries;
@@ -14,6 +15,7 @@ use App\Modules\Waterbody\Http\Requests\ModelDepthRequest;
 use App\Modules\Waterbody\Http\Requests\NearbyRequest;
 use App\Modules\Waterbody\Http\Requests\RouteRequest;
 use App\Modules\Waterbody\Http\Resources\BathymetryObservationsResource;
+use App\Modules\Waterbody\Http\Resources\DepthGridResource;
 use App\Modules\Waterbody\Http\Resources\ModelDepthResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyDepthsResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyResource;
@@ -97,6 +99,21 @@ final readonly class WaterbodyController
         }
 
         return new WaterbodyDepthsResource($depths);
+    }
+
+    /**
+     * Fused nearshore depth grid (ADR-0062): depth ranges per ~10 m cell from satellites,
+     * measured maps and models, for the depth layer and on-device casting-square choice.
+     * Sources are not given per cell. Available without an account.
+     */
+    public function depthGrid(string $waterbody, DepthGridQueries $grids): DepthGridResource
+    {
+        $grid = Str::isUuid($waterbody) ? $grids->grid($waterbody) : null;
+        if ($grid === null) {
+            throw ApiException::of(ErrorCode::NotFound);
+        }
+
+        return new DepthGridResource($grid);
     }
 
     /** Published NVE points/contours with cursor pagination; quarantined surveys are withheld. */

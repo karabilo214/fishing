@@ -11,7 +11,9 @@ use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
 use App\Modules\Waterbody\Application\WaterbodyInventory;
 use App\Modules\Waterbody\Application\WaterbodyRoutes;
 use App\Modules\Waterbody\Infrastructure\Console\ExportWaterbodyFramesCommand;
+use App\Modules\Waterbody\Infrastructure\Console\ExportWaterbodyGeometriesCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportBathymetryCommand;
+use App\Modules\Waterbody\Infrastructure\Console\ImportDepthGridCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportFishDistributionCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportNveBathymetryCommand;
 use App\Modules\Waterbody\Infrastructure\Console\ImportRasterBathymetryCommand;
@@ -63,6 +65,7 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
             $this->commands([
                 ImportFishDistributionCommand::class, ImportWaterbodiesCommand::class, ImportBathymetryCommand::class, ImportRasterBathymetryCommand::class, ImportNveBathymetryCommand::class, ImportWaterbodyNamesCommand::class,
                 ImportWaterbodyImagesCommand::class, ExportWaterbodyFramesCommand::class, MatchWaterbodyPointsCommand::class,
+                ImportDepthGridCommand::class, ExportWaterbodyGeometriesCommand::class,
             ]);
         }
     }

@@ -8,8 +8,10 @@ import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/favorites/domain/favorite_waterbody.dart';
 import 'package:fishtactix/features/favorites/presentation/favorites_sheet.dart';
+import 'package:fishtactix/features/map/data/depth_grid_repository.dart';
 import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/data/map_repository.dart';
+import 'package:fishtactix/features/map/domain/depth_grid.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/offline_area.dart';
 import 'package:fishtactix/features/map/presentation/map_actions.dart';
@@ -68,6 +70,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   static const _source = 'depth-zones';
   static const _fill = 'depth-zones-fill';
   static const _line = 'depth-zones-line';
+  static const _gridSource = 'depth-grid';
+  static const _gridFill = 'depth-grid-fill';
 
   /// Lighter is shallower; by the lower bound of each measured class.
   static const List<Object> _depthColor = [
@@ -100,6 +104,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   final Set<String> _travelCompleted = {};
 
   bool _locating = false;
+
+  /// Waterbody whose depth grid is on the map; guards late network answers.
+  String? _gridFor;
 
   /// Shows the position dot only with the user's permission.
   bool _locationGranted = false;
@@ -265,6 +272,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Future<void> _show(_Selection selection, {bool frame = true}) async {
     setState(() => _selection = selection);
     await _showZones(selection is _Found ? selection.facts.depths : null);
+    unawaited(
+      _loadGrid(selection is _Found ? selection.facts.summary.id : null),
+    );
     await _markSection(selection is _Found ? selection.facts : null);
     if (selection case _Found(:final facts)
         when frame &&
@@ -372,6 +382,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     _framedSection = null;
     setState(() => _selection = const _Nothing());
     await _showZones(null);
+    unawaited(_loadGrid(null));
     if (request == _request) await _markSection(null);
   }
 
@@ -399,6 +410,49 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       _source,
       _line,
       const LineLayerProperties(lineColor: '#0b3460', lineWidth: 0.6),
+    );
+  }
+
+  /// Shows the fused nearshore depth grid (ADR-0062): the saved one at once,
+  /// then a fresh copy when the network allows. Sources are not shown.
+  Future<void> _loadGrid(String? waterbodyId) async {
+    _gridFor = waterbodyId;
+    final repo = ref.read(depthGridRepositoryProvider);
+    if (waterbodyId == null) {
+      await _showGrid(null);
+      return;
+    }
+    final saved = await repo.saved(waterbodyId);
+    if (_gridFor != waterbodyId) return;
+    await _showGrid(saved);
+    try {
+      final fresh = await repo.refresh(waterbodyId);
+      if (_gridFor == waterbodyId) await _showGrid(fresh);
+    } on AppFailure {
+      // Offline: the saved grid, if any, stays on the map.
+    }
+  }
+
+  Future<void> _showGrid(DepthGrid? grid) async {
+    final controller = _controller;
+    if (controller == null || !_styleLoaded || !mounted) {
+      return;
+    }
+    final ids = await controller.getLayerIds();
+    if (ids.contains(_gridFill)) {
+      await controller.removeLayer(_gridFill);
+      await controller.removeSource(_gridSource);
+    }
+    if (grid == null || !grid.hasCells) {
+      return;
+    }
+    await controller.addGeoJsonSource(_gridSource, grid.toGeoJson());
+    // Below measured zone outlines, so a measured map stays readable on top.
+    await controller.addFillLayer(
+      _gridSource,
+      _gridFill,
+      const FillLayerProperties(fillColor: _depthColor, fillOpacity: 0.55),
+      belowLayerId: ids.contains(_fill) ? _fill : null,
     );
   }
 
@@ -614,6 +668,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     unawaited(
                       _showZones(
                         selection is _Found ? selection.facts.depths : null,
+                      ),
+                    );
+                    unawaited(
+                      _loadGrid(
+                        selection is _Found ? selection.facts.summary.id : null,
                       ),
                     );
                   },
