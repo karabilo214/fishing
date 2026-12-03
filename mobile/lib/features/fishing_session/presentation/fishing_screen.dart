@@ -3,6 +3,7 @@ import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart'
 import 'package:fishtactix/features/fishing_session/presentation/fishing_events_panel.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_format.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_snapshot_view.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_summary_panel.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_target_label.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
@@ -225,6 +226,11 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
               session.status == 'active' ? l.fishingActive : l.fishingCompleted,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
+            if (session.status == 'completed')
+              FishingSummaryPanel(
+                owner: session.ownerId,
+                sessionId: session.id,
+              ),
             FishingEventsPanel(key: ValueKey(session.id), session: session),
             Text(l.fishingEventInitialPlace),
             Text(
@@ -239,14 +245,6 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
             Text(l.fishingStarted(fishingDate(session.startedAt, l))),
             if (session.endedAt != null)
               Text(l.fishingEnded(fishingDate(session.endedAt!, l))),
-            if (session.durationSeconds case final int seconds)
-              Text(
-                l.fishingDuration(
-                  '${seconds ~/ 3600}',
-                  '${seconds % 3600 ~/ 60}',
-                  '${seconds % 60}',
-                ),
-              ),
             if (session.input.point == null && session.input.section == null)
               Text(l.fishingCoordinatesUnknown)
             else

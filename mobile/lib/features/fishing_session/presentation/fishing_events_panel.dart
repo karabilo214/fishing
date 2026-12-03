@@ -271,26 +271,28 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
           onPressed: busy ? null : editCatch,
           child: Text(l.fishingCatchAdd),
         ),
-        Text(
-          l.fishingEventBiteMarks(
-            activity == null ? l.noData : count.format(activity.biteMarks),
-          ),
-        ),
-        Text(
-          l.fishingEventCatchMarks(
-            activity == null ? l.noData : count.format(activity.catchMarks),
-          ),
-        ),
-        Text(l.fishingEventCountNotice),
-        if (canMark) Text(l.fishingEventMoveNotice),
-        if (activity != null) ...[
+        if (canMark) ...[
           Text(
-            l.fishingEventCurrentPlace,
-            style: Theme.of(context).textTheme.titleMedium,
+            l.fishingEventBiteMarks(
+              activity == null ? l.noData : count.format(activity.biteMarks),
+            ),
           ),
-          if (activity.currentPlace.source == 'initial_context')
-            Text(widget.session.input.placeName ?? l.fishingPlaceUnknown),
-          Text(pointLabel(activity.currentPlace, l)),
+          Text(
+            l.fishingEventCatchMarks(
+              activity == null ? l.noData : count.format(activity.catchMarks),
+            ),
+          ),
+          Text(l.fishingEventCountNotice),
+          if (canMark) Text(l.fishingEventMoveNotice),
+          if (activity != null) ...[
+            Text(
+              l.fishingEventCurrentPlace,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            if (activity.currentPlace.source == 'initial_context')
+              Text(widget.session.input.placeName ?? l.fishingPlaceUnknown),
+            Text(pointLabel(activity.currentPlace, l)),
+          ],
         ],
         ExpansionTile(
           key: const ValueKey('fishing-event-journal'),

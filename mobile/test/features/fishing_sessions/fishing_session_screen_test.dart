@@ -290,6 +290,7 @@ void fishingSessionWidgetTests() {
         find.widgetWithText(FilledButton, 'Finish locally').last,
       );
       await tester.pumpAndSettle();
+      expect(find.text('Session summary').hitTestable(), findsOneWidget);
       final completed = (await tester.runAsync(
         () => fixture.repository.watchById(guestUserId, first.id).first,
       ))!;
