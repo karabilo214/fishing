@@ -370,3 +370,29 @@ class FishingSessions extends Table {
   @override
   Set<Column<Object>> get primaryKey => {ownerId, id};
 }
+
+/// Private manual marks; not synced until the separate sessions API exists.
+@TableIndex.sql(
+  'CREATE UNIQUE INDEX fishing_events_session_ordinal '
+  'ON fishing_events (owner_id, session_id, local_ordinal)',
+)
+@DataClassName('FishingEventRow')
+class FishingEvents extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get id => text()();
+  TextColumn get sessionId => text()();
+  IntColumn get version => integer()();
+  IntColumn get localOrdinal => integer()();
+  TextColumn get type => text()();
+  BoolColumn get deleted => boolean()();
+  DateTimeColumn get occurredAt => dateTime()();
+  TextColumn get payload => text()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, id};
+  @override
+  List<String> get customConstraints => [
+    // Composite SQL must remain one constraint list entry.
+    // ignore: lines_longer_than_80_chars
+    'FOREIGN KEY (owner_id, session_id) REFERENCES fishing_sessions (owner_id, id)',
+  ];
+}

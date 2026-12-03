@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 
 /// No outbox until the separate session API/sync phase is implemented.
@@ -52,6 +53,23 @@ class FishingSessionsGuestData implements GuestDataHandler {
     return value;
   }
 
+  FishingSessionEvent _event(FishingEventRow row) {
+    final event = FishingSessionEvent.fromJson(
+      jsonDecode(row.payload) as Map<String, Object?>,
+    );
+    if (event.ownerId != row.ownerId ||
+        event.id != row.id ||
+        event.sessionId != row.sessionId ||
+        event.version != row.version ||
+        event.localOrdinal != row.localOrdinal ||
+        event.deleted != row.deleted ||
+        event.type.wire != row.type ||
+        event.occurredAt != row.occurredAt) {
+      throw const FishingTransferConflictException();
+    }
+    return event;
+  }
+
   Future<bool> _accountMatches(String id) async {
     if (id.isEmpty || id == guestUserId) return false;
     final rows = await (db.select(
@@ -88,6 +106,21 @@ class FishingSessionsGuestData implements GuestDataHandler {
           final ended = clock().toUtc();
           if (ended.isBefore(loser.startedAt)) {
             throw const FishingTransferConflictException();
+          }
+          final loserEvents =
+              await (db.select(db.fishingEvents)..where(
+                    (row) =>
+                        row.ownerId.equals(loser.ownerId) &
+                        row.sessionId.equals(loser.id),
+                  ))
+                  .get();
+          for (final row in loserEvents) {
+            final event = _event(row);
+            if (ended.isBefore(event.recordedAt) ||
+                (event.pointReceivedAt != null &&
+                    ended.isBefore(event.pointReceivedAt!))) {
+              throw const FishingTransferConflictException();
+            }
           }
           final completed = FishingSession(
             id: loser.id,
@@ -140,6 +173,24 @@ class FishingSessionsGuestData implements GuestDataHandler {
                     ),
               );
         }
+        final events = await (db.select(
+          db.fishingEvents,
+        )..where((r) => r.ownerId.equals(guestUserId))).get();
+        for (final row in events) {
+          final event = _event(row);
+          final next = event.revise(ownerId: userId);
+          await db
+              .into(db.fishingEvents)
+              .insert(
+                row
+                    .toCompanion(true)
+                    .copyWith(
+                      ownerId: Value(userId),
+                      version: Value(next.version),
+                      payload: Value(jsonEncode(next.toJson())),
+                    ),
+              );
+        }
         if (!await _accountMatches(userId)) {
           throw const FishingTransferConflictException();
         }
@@ -147,6 +198,9 @@ class FishingSessionsGuestData implements GuestDataHandler {
       });
   @override
   Future<void> discard() async {
+    await (db.delete(
+      db.fishingEvents,
+    )..where((r) => r.ownerId.equals(guestUserId))).go();
     await (db.delete(
       db.fishingSessions,
     )..where((r) => r.ownerId.equals(guestUserId))).go();

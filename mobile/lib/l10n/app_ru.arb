@@ -929,5 +929,49 @@
   "fishingLocalOnly": "Сохранено на этом устройстве. Синхронизация рыбалок пока недоступна.",
   "sourcesTitle": "Источники данных и лицензии",
   "sourcesWebsite": "Открыть на сайте",
-  "softwareLicenses": "Лицензии компонентов"
+  "softwareLicenses": "Лицензии компонентов",
+  "fishingEventBite": "Поклёвка",
+  "fishingEventCatch": "Улов (+1 поклёвка)",
+  "fishingEventMove": "Сменил точку",
+  "fishingEventBiteMarks": "Отметки поклёвок: {count}",
+  "@fishingEventBiteMarks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventCatchMarks": "Отметки улова: {count}",
+  "@fishingEventCatchMarks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventCountNotice": "Каждая отметка улова добавляет одну отметку поклёвки. Это отметки, а не количество рыб.",
+  "fishingEventSaved": "Отметка сохранена",
+  "fishingEventUndo": "Отменить",
+  "fishingEventUndoFailed": "Не удалось отменить отметку. Проверьте журнал и попробуйте снова.",
+  "fishingEventCancelled": "Отметка отменена",
+  "fishingEventJournal": "Журнал событий",
+  "fishingEventNoEvents": "Отметок пока нет.",
+  "fishingEventCurrentPlace": "Текущее сохранённое место",
+  "fishingEventInitialPlace": "Место в начале рыбалки",
+  "fishingEventUnknownPoint": "Координаты этой отметки неизвестны.",
+  "fishingEventPoint": "Приблизительная точка: {latitude}, {longitude}",
+  "@fishingEventPoint": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventMoveNotice": "Смена точки сохраняется сразу. Координаты необязательны; местоположение уточняется только при уже выданном разрешении.",
+  "fishingEventMore": "Показать ещё отметки",
+  "fishingEventPointReceived": "Местоположение получено: {date}",
+  "@fishingEventPointReceived": {"placeholders": {"date": {"type": "String"}}}
 }

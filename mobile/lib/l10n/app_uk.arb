@@ -929,5 +929,49 @@
   "fishingLocalOnly": "Збережено на цьому пристрої. Синхронізація риболовель поки недоступна.",
   "sourcesTitle": "Джерела даних і ліцензії",
   "sourcesWebsite": "Відкрити на сайті",
-  "softwareLicenses": "Ліцензії компонентів"
+  "softwareLicenses": "Ліцензії компонентів",
+  "fishingEventBite": "Клювання",
+  "fishingEventCatch": "Улов (+1 клювання)",
+  "fishingEventMove": "Змінив точку",
+  "fishingEventBiteMarks": "Позначки клювань: {count}",
+  "@fishingEventBiteMarks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventCatchMarks": "Позначки улову: {count}",
+  "@fishingEventCatchMarks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventCountNotice": "Кожна позначка улову додає одну позначку клювання. Це позначки, а не кількість риб.",
+  "fishingEventSaved": "Позначку збережено",
+  "fishingEventUndo": "Скасувати",
+  "fishingEventUndoFailed": "Не вдалося скасувати позначку. Перевірте журнал і спробуйте знову.",
+  "fishingEventCancelled": "Позначку скасовано",
+  "fishingEventJournal": "Журнал подій",
+  "fishingEventNoEvents": "Позначок поки немає.",
+  "fishingEventCurrentPlace": "Поточне збережене місце",
+  "fishingEventInitialPlace": "Місце на початку риболовлі",
+  "fishingEventUnknownPoint": "Координати цієї позначки невідомі.",
+  "fishingEventPoint": "Приблизна точка: {latitude}, {longitude}",
+  "@fishingEventPoint": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventMoveNotice": "Зміна точки зберігається одразу. Координати необов’язкові; місцеположення уточнюється лише за вже наданого дозволу.",
+  "fishingEventMore": "Показати ще позначки",
+  "fishingEventPointReceived": "Місцеположення отримано: {date}",
+  "@fishingEventPointReceived": {"placeholders": {"date": {"type": "String"}}}
 }

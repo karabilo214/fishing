@@ -1,5 +1,6 @@
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_events_panel.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_format.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_snapshot_view.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_target_label.dart';
@@ -24,6 +25,7 @@ class FishingScreen extends ConsumerStatefulWidget {
 class _FishingScreenState extends ConsumerState<FishingScreen> {
   late final MediaOwnerContext access = ref.read(mediaOwnerContextProvider);
   final form = GlobalKey<FormState>();
+  final scroll = ScrollController();
   late final TextEditingController place = TextEditingController(
     text: widget.initialInput?.placeName ?? '',
   );
@@ -39,6 +41,7 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
   @override
   void dispose() {
     place.dispose();
+    scroll.dispose();
     super.dispose();
   }
 
@@ -51,7 +54,19 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
   }
 
   Future<void> start() async {
-    if (busy || !current || !(form.currentState?.validate() ?? false)) return;
+    if (busy || !current) return;
+    if (place.text.trim().isEmpty &&
+        point == null &&
+        widget.initialInput?.waterbodyId == null) {
+      form.currentState?.validate();
+      if (scroll.hasClients) scroll.jumpTo(0);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context).fishingPlaceRequired),
+        ),
+      );
+      return;
+    }
     final owner = ref.read(fishingOwnerProvider);
     if (owner == null) return;
     setState(() => busy = true);
@@ -75,6 +90,9 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
           failed();
         } else {
           setState(() => selectedId = result.session.id);
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (current && scroll.hasClients) scroll.jumpTo(0);
+          });
         }
       }
     } on Object {
@@ -190,6 +208,7 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
       appBar: AppBar(title: Text(l.navFishing)),
       body: ListView(
         key: const ValueKey('fishing-list'),
+        controller: scroll,
         padding: const EdgeInsets.all(16),
         children: [
           if (activeValue != null && session?.id != activeValue.id)
@@ -206,6 +225,8 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
               session.status == 'active' ? l.fishingActive : l.fishingCompleted,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
+            FishingEventsPanel(key: ValueKey(session.id), session: session),
+            Text(l.fishingEventInitialPlace),
             Text(
               session.input.placeName ?? l.fishingPlaceUnknown,
               style: Theme.of(context).textTheme.titleLarge,

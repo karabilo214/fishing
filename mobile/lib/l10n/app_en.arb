@@ -1207,5 +1207,49 @@
   "fishingLocalOnly": "Stored on this device. Session sync is not available yet.",
   "sourcesTitle": "Data sources and licences",
   "sourcesWebsite": "Open website",
-  "softwareLicenses": "Software licences"
+  "softwareLicenses": "Software licences",
+  "fishingEventBite": "Bite",
+  "fishingEventCatch": "Catch (+1 bite)",
+  "fishingEventMove": "Changed spot",
+  "fishingEventBiteMarks": "Bite marks: {count}",
+  "@fishingEventBiteMarks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventCatchMarks": "Catch marks: {count}",
+  "@fishingEventCatchMarks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventCountNotice": "Each catch mark also adds one bite mark. These are marks, not the number of fish.",
+  "fishingEventSaved": "Mark saved",
+  "fishingEventUndo": "Undo",
+  "fishingEventUndoFailed": "Could not cancel this mark. Check the journal and try again.",
+  "fishingEventCancelled": "Mark cancelled",
+  "fishingEventJournal": "Event journal",
+  "fishingEventNoEvents": "No marks recorded yet.",
+  "fishingEventCurrentPlace": "Current recorded place",
+  "fishingEventInitialPlace": "Place at session start",
+  "fishingEventUnknownPoint": "Coordinates unknown for this mark.",
+  "fishingEventPoint": "Approximate point: {latitude}, {longitude}",
+  "@fishingEventPoint": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventMoveNotice": "A spot change is saved immediately. Coordinates are optional; only already permitted device location may be added.",
+  "fishingEventMore": "Show more marks",
+  "fishingEventPointReceived": "Location received: {date}",
+  "@fishingEventPointReceived": {"placeholders": {"date": {"type": "String"}}}
 }

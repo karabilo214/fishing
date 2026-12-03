@@ -1,0 +1,304 @@
+import 'dart:async';
+
+import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
+import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/weather/data/location_service.dart';
+import 'package:fishtactix/l10n/generated/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
+
+class FishingEventsPanel extends ConsumerStatefulWidget {
+  const new({required this.session, super.key});
+  final FishingSession session;
+  @override
+  ConsumerState<FishingEventsPanel> createState() => _FishingEventsState();
+}
+
+class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
+  late final MediaOwnerContext access = ref.read(mediaOwnerContextProvider);
+  bool busy = false;
+  int visibleMarks = 20;
+  FishingSessionRepository? repository;
+  final pendingFixes = <String, FishingSessionEvent>{};
+  @override
+  void dispose() {
+    for (final event in pendingFixes.values) {
+      repository?.cancelPointFix(event.ownerId, event.sessionId, event.id);
+    }
+    super.dispose();
+  }
+
+  FishingSessionKey get scope =>
+      (owner: widget.session.ownerId, id: widget.session.id);
+  bool get current =>
+      mounted &&
+      ref.read(fishingOwnerProvider) == access.ownerId &&
+      ref.read(mediaOwnerContextProvider).sessionEpoch == access.sessionEpoch;
+  void notice(String message) {
+    if (!mounted || !current) return;
+    showNotice(SnackBar(content: Text(message)));
+  }
+
+  void showNotice(SnackBar bar) {
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..removeCurrentSnackBar()
+      ..showSnackBar(bar);
+  }
+
+  Future<void> mark(FishingEventType type) async {
+    if (busy || !current || widget.session.status != 'active') return;
+    final l = AppLocalizations.of(context);
+    final owner = widget.session.ownerId;
+    final id = widget.session.id;
+    final eventId = const Uuid().v4();
+    setState(() => busy = true);
+    try {
+      final repo = ref.read(fishingSessionRepositoryProvider);
+      repository = repo;
+      final event = await switch (type) {
+        FishingEventType.bite => repo.recordBite(owner, id, eventId: eventId),
+        FishingEventType.catchMark => repo.recordCatch(
+          owner,
+          id,
+          eventId: eventId,
+        ),
+        FishingEventType.pointChange => repo.changePoint(
+          owner,
+          id,
+          eventId: eventId,
+          point: null,
+        ),
+      };
+      if (!mounted || !current) return;
+      if (event == null) {
+        notice(l.fishingSaveFailed);
+        return;
+      }
+      showNotice(
+        SnackBar(
+          content: Text(l.fishingEventSaved),
+          action: SnackBarAction(
+            label: l.fishingEventUndo,
+            onPressed: () => unawaited(cancel(event.id)),
+          ),
+        ),
+      );
+      if (type == FishingEventType.pointChange) unawaited(tryPointFix(event));
+    } on Object {
+      notice(l.fishingSaveFailed);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> tryPointFix(FishingSessionEvent event) async {
+    final repo = repository;
+    if (repo == null) return;
+    pendingFixes[event.id] = event;
+    try {
+      if (!current) return;
+      final service = ref.read(locationServiceProvider);
+      final permission = await service.access();
+      if (!current || permission != LocationAccess.granted) return;
+      final point = await service.current();
+      if (!current || point == null) return;
+      await repo.attachPointFix(
+        event.ownerId,
+        event.sessionId,
+        event.id,
+        baseVersion: event.version,
+        point: point,
+        receivedAt: repo.clock().toUtc(),
+      );
+    } on Object {
+      /* The durable mark keeps its unknown coordinates. */
+    } finally {
+      pendingFixes.remove(event.id);
+      repo.cancelPointFix(event.ownerId, event.sessionId, event.id);
+    }
+  }
+
+  Future<void> cancel(String eventId) async {
+    if (busy || !current || widget.session.status != 'active') return;
+    final l = AppLocalizations.of(context);
+    setState(() => busy = true);
+    try {
+      final repo = ref.read(fishingSessionRepositoryProvider);
+      final activity = await repo.watchActivity(scope.owner, scope.id).first;
+      if (!current) return;
+      final event = activity?.events.where((e) => e.id == eventId).firstOrNull;
+      if (event == null) return;
+      if (event.deleted) {
+        notice(l.fishingEventCancelled);
+        return;
+      }
+      final saved = await repo.cancelEvent(
+        scope.owner,
+        scope.id,
+        eventId,
+        baseVersion: event.version,
+      );
+      if (current) {
+        notice(saved ? l.fishingEventCancelled : l.fishingEventUndoFailed);
+      }
+    } on Object {
+      notice(l.fishingEventUndoFailed);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    ref.watch(mediaOwnerContextProvider);
+    if (!current) return const SizedBox.shrink();
+    final saved = ref.watch(fishingSessionActivityProvider(scope));
+    final activity = saved.value;
+    final events = [...?activity?.events]
+      ..sort((a, b) => b.localOrdinal.compareTo(a.localOrdinal));
+    final canMark = widget.session.status == 'active';
+    final count = NumberFormat.decimalPattern(l.localeName);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (canMark)
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              FilledButton(
+                key: const ValueKey('fishing-event-bite'),
+                onPressed: busy ? null : () => mark(FishingEventType.bite),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.touch_app_outlined),
+                    const SizedBox(width: 8),
+                    Flexible(child: Text(l.fishingEventBite)),
+                  ],
+                ),
+              ),
+              FilledButton(
+                key: const ValueKey('fishing-event-catch'),
+                onPressed: busy ? null : () => mark(FishingEventType.catchMark),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.phishing),
+                    const SizedBox(width: 8),
+                    Flexible(child: Text(l.fishingEventCatch)),
+                  ],
+                ),
+              ),
+              OutlinedButton(
+                key: const ValueKey('fishing-event-move'),
+                onPressed: busy
+                    ? null
+                    : () => mark(FishingEventType.pointChange),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.place_outlined),
+                    const SizedBox(width: 8),
+                    Flexible(child: Text(l.fishingEventMove)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        Text(
+          l.fishingEventBiteMarks(
+            activity == null ? l.noData : count.format(activity.biteMarks),
+          ),
+        ),
+        Text(
+          l.fishingEventCatchMarks(
+            activity == null ? l.noData : count.format(activity.catchMarks),
+          ),
+        ),
+        Text(l.fishingEventCountNotice),
+        if (canMark) Text(l.fishingEventMoveNotice),
+        if (activity != null) ...[
+          Text(
+            l.fishingEventCurrentPlace,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          if (activity.currentPlace.source == 'initial_context')
+            Text(widget.session.input.placeName ?? l.fishingPlaceUnknown),
+          Text(pointLabel(activity.currentPlace, l)),
+        ],
+        ExpansionTile(
+          key: const ValueKey('fishing-event-journal'),
+          title: Text(l.fishingEventJournal),
+          children: [
+            if (saved.hasError) Text(l.fishingSaveFailed),
+            if (activity != null && events.isEmpty)
+              Text(l.fishingEventNoEvents),
+            for (final event in events.take(visibleMarks))
+              ListTile(
+                key: ValueKey('fishing-event-row-${event.id}'),
+                title: Text(
+                  eventLabel(event.type, l),
+                  style: TextStyle(
+                    decoration: event.deleted
+                        ? TextDecoration.lineThrough
+                        : null,
+                  ),
+                ),
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(eventDate(event.occurredAt, l)),
+                    Text(pointLabel(event.place, l)),
+                    if (event.pointReceivedAt case final DateTime time)
+                      Text(l.fishingEventPointReceived(eventDate(time, l))),
+                    if (event.deleted) Text(l.fishingEventCancelled),
+                  ],
+                ),
+                trailing: canMark && !event.deleted
+                    ? IconButton(
+                        tooltip: l.fishingEventUndo,
+                        onPressed: busy ? null : () => cancel(event.id),
+                        icon: const Icon(Icons.undo),
+                      )
+                    : null,
+              ),
+            if (events.length > visibleMarks)
+              TextButton(
+                onPressed: () => setState(() => visibleMarks += 20),
+                child: Text(l.fishingEventMore),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+      ],
+    );
+  }
+}
+
+String pointLabel(FishingEventPlace place, AppLocalizations l) {
+  final point = place.point;
+  return point == null
+      ? l.fishingEventUnknownPoint
+      : l.fishingEventPoint(
+          point.latitude.toStringAsFixed(2),
+          point.longitude.toStringAsFixed(2),
+        );
+}
+
+String eventLabel(FishingEventType type, AppLocalizations l) => switch (type) {
+  FishingEventType.bite => l.fishingEventBite,
+  FishingEventType.catchMark => l.fishingEventCatch,
+  FishingEventType.pointChange => l.fishingEventMove,
+};
+String eventDate(DateTime date, AppLocalizations l) {
+  final value = DateFormat.yMd(l.localeName).add_Hms().format(date.toUtc());
+  return '$value UTC';
+}

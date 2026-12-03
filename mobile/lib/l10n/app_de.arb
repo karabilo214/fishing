@@ -929,5 +929,49 @@
   "fishingLocalOnly": "Auf diesem Gerät gespeichert. Die Synchronisierung von Angelsitzungen ist noch nicht verfügbar.",
   "sourcesTitle": "Datenquellen und Lizenzen",
   "sourcesWebsite": "Website öffnen",
-  "softwareLicenses": "Softwarelizenzen"
+  "softwareLicenses": "Softwarelizenzen",
+  "fishingEventBite": "Biss",
+  "fishingEventCatch": "Fang (+1 Biss)",
+  "fishingEventMove": "Angelplatz gewechselt",
+  "fishingEventBiteMarks": "Bissmarkierungen: {count}",
+  "@fishingEventBiteMarks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventCatchMarks": "Fangmarkierungen: {count}",
+  "@fishingEventCatchMarks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventCountNotice": "Jede Fangmarkierung zählt auch als eine Bissmarkierung. Dies sind Markierungen, keine Anzahl gefangener Fische.",
+  "fishingEventSaved": "Markierung gespeichert",
+  "fishingEventUndo": "Rückgängig",
+  "fishingEventUndoFailed": "Die Markierung konnte nicht zurückgenommen werden. Prüfen Sie das Protokoll und versuchen Sie es erneut.",
+  "fishingEventCancelled": "Markierung zurückgenommen",
+  "fishingEventJournal": "Ereignisprotokoll",
+  "fishingEventNoEvents": "Noch keine Markierungen vorhanden.",
+  "fishingEventCurrentPlace": "Aktuell gespeicherter Ort",
+  "fishingEventInitialPlace": "Ort zu Beginn der Angelsitzung",
+  "fishingEventUnknownPoint": "Koordinaten für diese Markierung unbekannt.",
+  "fishingEventPoint": "Ungefährer Punkt: {latitude}, {longitude}",
+  "@fishingEventPoint": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEventMoveNotice": "Ein Platzwechsel wird sofort gespeichert. Koordinaten sind optional; nur ein bereits erlaubter Gerätestandort wird gegebenenfalls ergänzt.",
+  "fishingEventMore": "Weitere Markierungen anzeigen",
+  "fishingEventPointReceived": "Standort empfangen: {date}",
+  "@fishingEventPointReceived": {"placeholders": {"date": {"type": "String"}}}
 }

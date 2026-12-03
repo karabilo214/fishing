@@ -10369,6 +10369,574 @@ class FishingSessionsCompanion extends UpdateCompanion<FishingSessionRow> {
   }
 }
 
+class $FishingEventsTable extends FishingEvents
+    with TableInfo<$FishingEventsTable, FishingEventRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishingEventsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<String> sessionId = GeneratedColumn<String>(
+    'session_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localOrdinalMeta = const VerificationMeta(
+    'localOrdinal',
+  );
+  @override
+  late final GeneratedColumn<int> localOrdinal = GeneratedColumn<int>(
+    'local_ordinal',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _occurredAtMeta = const VerificationMeta(
+    'occurredAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> occurredAt = GeneratedColumn<DateTime>(
+    'occurred_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    id,
+    sessionId,
+    version,
+    localOrdinal,
+    type,
+    deleted,
+    occurredAt,
+    payload,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fishing_events';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishingEventRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sessionIdMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    if (data.containsKey('local_ordinal')) {
+      context.handle(
+        _localOrdinalMeta,
+        localOrdinal.isAcceptableOrUnknown(
+          data['local_ordinal']!,
+          _localOrdinalMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_localOrdinalMeta);
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deletedMeta);
+    }
+    if (data.containsKey('occurred_at')) {
+      context.handle(
+        _occurredAtMeta,
+        occurredAt.isAcceptableOrUnknown(data['occurred_at']!, _occurredAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_occurredAtMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, id};
+  @override
+  FishingEventRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishingEventRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_id'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      localOrdinal: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_ordinal'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      occurredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}occurred_at'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+    );
+  }
+
+  @override
+  $FishingEventsTable createAlias(String alias) {
+    return $FishingEventsTable(attachedDatabase, alias);
+  }
+}
+
+class FishingEventRow extends DataClass implements Insertable<FishingEventRow> {
+  final String ownerId;
+  final String id;
+  final String sessionId;
+  final int version;
+  final int localOrdinal;
+  final String type;
+  final bool deleted;
+  final DateTime occurredAt;
+  final String payload;
+  const FishingEventRow({
+    required this.ownerId,
+    required this.id,
+    required this.sessionId,
+    required this.version,
+    required this.localOrdinal,
+    required this.type,
+    required this.deleted,
+    required this.occurredAt,
+    required this.payload,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['id'] = Variable<String>(id);
+    map['session_id'] = Variable<String>(sessionId);
+    map['version'] = Variable<int>(version);
+    map['local_ordinal'] = Variable<int>(localOrdinal);
+    map['type'] = Variable<String>(type);
+    map['deleted'] = Variable<bool>(deleted);
+    map['occurred_at'] = Variable<DateTime>(occurredAt);
+    map['payload'] = Variable<String>(payload);
+    return map;
+  }
+
+  FishingEventsCompanion toCompanion(bool nullToAbsent) {
+    return FishingEventsCompanion(
+      ownerId: Value(ownerId),
+      id: Value(id),
+      sessionId: Value(sessionId),
+      version: Value(version),
+      localOrdinal: Value(localOrdinal),
+      type: Value(type),
+      deleted: Value(deleted),
+      occurredAt: Value(occurredAt),
+      payload: Value(payload),
+    );
+  }
+
+  factory FishingEventRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishingEventRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      id: serializer.fromJson<String>(json['id']),
+      sessionId: serializer.fromJson<String>(json['sessionId']),
+      version: serializer.fromJson<int>(json['version']),
+      localOrdinal: serializer.fromJson<int>(json['localOrdinal']),
+      type: serializer.fromJson<String>(json['type']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      occurredAt: serializer.fromJson<DateTime>(json['occurredAt']),
+      payload: serializer.fromJson<String>(json['payload']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'id': serializer.toJson<String>(id),
+      'sessionId': serializer.toJson<String>(sessionId),
+      'version': serializer.toJson<int>(version),
+      'localOrdinal': serializer.toJson<int>(localOrdinal),
+      'type': serializer.toJson<String>(type),
+      'deleted': serializer.toJson<bool>(deleted),
+      'occurredAt': serializer.toJson<DateTime>(occurredAt),
+      'payload': serializer.toJson<String>(payload),
+    };
+  }
+
+  FishingEventRow copyWith({
+    String? ownerId,
+    String? id,
+    String? sessionId,
+    int? version,
+    int? localOrdinal,
+    String? type,
+    bool? deleted,
+    DateTime? occurredAt,
+    String? payload,
+  }) => FishingEventRow(
+    ownerId: ownerId ?? this.ownerId,
+    id: id ?? this.id,
+    sessionId: sessionId ?? this.sessionId,
+    version: version ?? this.version,
+    localOrdinal: localOrdinal ?? this.localOrdinal,
+    type: type ?? this.type,
+    deleted: deleted ?? this.deleted,
+    occurredAt: occurredAt ?? this.occurredAt,
+    payload: payload ?? this.payload,
+  );
+  FishingEventRow copyWithCompanion(FishingEventsCompanion data) {
+    return FishingEventRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      id: data.id.present ? data.id.value : this.id,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      version: data.version.present ? data.version.value : this.version,
+      localOrdinal: data.localOrdinal.present
+          ? data.localOrdinal.value
+          : this.localOrdinal,
+      type: data.type.present ? data.type.value : this.type,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      occurredAt: data.occurredAt.present
+          ? data.occurredAt.value
+          : this.occurredAt,
+      payload: data.payload.present ? data.payload.value : this.payload,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingEventRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('version: $version, ')
+          ..write('localOrdinal: $localOrdinal, ')
+          ..write('type: $type, ')
+          ..write('deleted: $deleted, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('payload: $payload')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    ownerId,
+    id,
+    sessionId,
+    version,
+    localOrdinal,
+    type,
+    deleted,
+    occurredAt,
+    payload,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishingEventRow &&
+          other.ownerId == this.ownerId &&
+          other.id == this.id &&
+          other.sessionId == this.sessionId &&
+          other.version == this.version &&
+          other.localOrdinal == this.localOrdinal &&
+          other.type == this.type &&
+          other.deleted == this.deleted &&
+          other.occurredAt == this.occurredAt &&
+          other.payload == this.payload);
+}
+
+class FishingEventsCompanion extends UpdateCompanion<FishingEventRow> {
+  final Value<String> ownerId;
+  final Value<String> id;
+  final Value<String> sessionId;
+  final Value<int> version;
+  final Value<int> localOrdinal;
+  final Value<String> type;
+  final Value<bool> deleted;
+  final Value<DateTime> occurredAt;
+  final Value<String> payload;
+  final Value<int> rowid;
+  const FishingEventsCompanion({
+    this.ownerId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.version = const Value.absent(),
+    this.localOrdinal = const Value.absent(),
+    this.type = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.occurredAt = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishingEventsCompanion.insert({
+    required String ownerId,
+    required String id,
+    required String sessionId,
+    required int version,
+    required int localOrdinal,
+    required String type,
+    required bool deleted,
+    required DateTime occurredAt,
+    required String payload,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       id = Value(id),
+       sessionId = Value(sessionId),
+       version = Value(version),
+       localOrdinal = Value(localOrdinal),
+       type = Value(type),
+       deleted = Value(deleted),
+       occurredAt = Value(occurredAt),
+       payload = Value(payload);
+  static Insertable<FishingEventRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? id,
+    Expression<String>? sessionId,
+    Expression<int>? version,
+    Expression<int>? localOrdinal,
+    Expression<String>? type,
+    Expression<bool>? deleted,
+    Expression<DateTime>? occurredAt,
+    Expression<String>? payload,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (id != null) 'id': id,
+      if (sessionId != null) 'session_id': sessionId,
+      if (version != null) 'version': version,
+      if (localOrdinal != null) 'local_ordinal': localOrdinal,
+      if (type != null) 'type': type,
+      if (deleted != null) 'deleted': deleted,
+      if (occurredAt != null) 'occurred_at': occurredAt,
+      if (payload != null) 'payload': payload,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishingEventsCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? id,
+    Value<String>? sessionId,
+    Value<int>? version,
+    Value<int>? localOrdinal,
+    Value<String>? type,
+    Value<bool>? deleted,
+    Value<DateTime>? occurredAt,
+    Value<String>? payload,
+    Value<int>? rowid,
+  }) {
+    return FishingEventsCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      id: id ?? this.id,
+      sessionId: sessionId ?? this.sessionId,
+      version: version ?? this.version,
+      localOrdinal: localOrdinal ?? this.localOrdinal,
+      type: type ?? this.type,
+      deleted: deleted ?? this.deleted,
+      occurredAt: occurredAt ?? this.occurredAt,
+      payload: payload ?? this.payload,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<String>(sessionId.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (localOrdinal.present) {
+      map['local_ordinal'] = Variable<int>(localOrdinal.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (occurredAt.present) {
+      map['occurred_at'] = Variable<DateTime>(occurredAt.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingEventsCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('version: $version, ')
+          ..write('localOrdinal: $localOrdinal, ')
+          ..write('type: $type, ')
+          ..write('deleted: $deleted, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('payload: $payload, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -10415,6 +10983,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $FishingSessionsTable fishingSessions = $FishingSessionsTable(
     this,
   );
+  late final $FishingEventsTable fishingEvents = $FishingEventsTable(this);
   late final Index speciesTaxaSearchOrder = Index(
     'species_taxa_search_order',
     'CREATE INDEX species_taxa_search_order ON species_taxa (snapshot_id, search_text, id)',
@@ -10422,6 +10991,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final Index fishingSessionsOneActiveOwner = Index(
     'fishing_sessions_one_active_owner',
     'CREATE UNIQUE INDEX fishing_sessions_one_active_owner ON fishing_sessions (owner_id) WHERE status = \'active\'',
+  );
+  late final Index fishingEventsSessionOrdinal = Index(
+    'fishing_events_session_ordinal',
+    'CREATE UNIQUE INDEX fishing_events_session_ordinal ON fishing_events (owner_id, session_id, local_ordinal)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -10453,8 +11026,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     speciesCatalogState,
     tackleCategoryCatalogs,
     fishingSessions,
+    fishingEvents,
     speciesTaxaSearchOrder,
     fishingSessionsOneActiveOwner,
+    fishingEventsSessionOrdinal,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -16407,6 +16982,295 @@ typedef $$FishingSessionsTableProcessedTableManager =
       FishingSessionRow,
       PrefetchHooks Function()
     >;
+typedef $$FishingEventsTableCreateCompanionBuilder =
+    FishingEventsCompanion Function({
+      required String ownerId,
+      required String id,
+      required String sessionId,
+      required int version,
+      required int localOrdinal,
+      required String type,
+      required bool deleted,
+      required DateTime occurredAt,
+      required String payload,
+      Value<int> rowid,
+    });
+typedef $$FishingEventsTableUpdateCompanionBuilder =
+    FishingEventsCompanion Function({
+      Value<String> ownerId,
+      Value<String> id,
+      Value<String> sessionId,
+      Value<int> version,
+      Value<int> localOrdinal,
+      Value<String> type,
+      Value<bool> deleted,
+      Value<DateTime> occurredAt,
+      Value<String> payload,
+      Value<int> rowid,
+    });
+
+class $$FishingEventsTableFilterComposer
+    extends Composer<_$AppDatabase, $FishingEventsTable> {
+  $$FishingEventsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localOrdinal => $composableBuilder(
+    column: $table.localOrdinal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishingEventsTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishingEventsTable> {
+  $$FishingEventsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localOrdinal => $composableBuilder(
+    column: $table.localOrdinal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishingEventsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishingEventsTable> {
+  $$FishingEventsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get sessionId =>
+      $composableBuilder(column: $table.sessionId, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<int> get localOrdinal => $composableBuilder(
+    column: $table.localOrdinal,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+}
+
+class $$FishingEventsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishingEventsTable,
+          FishingEventRow,
+          $$FishingEventsTableFilterComposer,
+          $$FishingEventsTableOrderingComposer,
+          $$FishingEventsTableAnnotationComposer,
+          $$FishingEventsTableCreateCompanionBuilder,
+          $$FishingEventsTableUpdateCompanionBuilder,
+          (
+            FishingEventRow,
+            BaseReferences<_$AppDatabase, $FishingEventsTable, FishingEventRow>,
+          ),
+          FishingEventRow,
+          PrefetchHooks Function()
+        > {
+  $$FishingEventsTableTableManager(_$AppDatabase db, $FishingEventsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishingEventsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FishingEventsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FishingEventsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> sessionId = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<int> localOrdinal = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<DateTime> occurredAt = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishingEventsCompanion(
+                ownerId: ownerId,
+                id: id,
+                sessionId: sessionId,
+                version: version,
+                localOrdinal: localOrdinal,
+                type: type,
+                deleted: deleted,
+                occurredAt: occurredAt,
+                payload: payload,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String id,
+                required String sessionId,
+                required int version,
+                required int localOrdinal,
+                required String type,
+                required bool deleted,
+                required DateTime occurredAt,
+                required String payload,
+                Value<int> rowid = const Value.absent(),
+              }) => FishingEventsCompanion.insert(
+                ownerId: ownerId,
+                id: id,
+                sessionId: sessionId,
+                version: version,
+                localOrdinal: localOrdinal,
+                type: type,
+                deleted: deleted,
+                occurredAt: occurredAt,
+                payload: payload,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FishingEventsTable, FishingEventRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishingEventsTable,
+                    FishingEventRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishingEventsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishingEventsTable,
+      FishingEventRow,
+      $$FishingEventsTableFilterComposer,
+      $$FishingEventsTableOrderingComposer,
+      $$FishingEventsTableAnnotationComposer,
+      $$FishingEventsTableCreateCompanionBuilder,
+      $$FishingEventsTableUpdateCompanionBuilder,
+      (
+        FishingEventRow,
+        BaseReferences<_$AppDatabase, $FishingEventsTable, FishingEventRow>,
+      ),
+      FishingEventRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -16482,4 +17346,6 @@ class $AppDatabaseManager {
       );
   $$FishingSessionsTableTableManager get fishingSessions =>
       $$FishingSessionsTableTableManager(_db, _db.fishingSessions);
+  $$FishingEventsTableTableManager get fishingEvents =>
+      $$FishingEventsTableTableManager(_db, _db.fishingEvents);
 }

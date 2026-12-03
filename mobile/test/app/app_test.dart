@@ -198,6 +198,93 @@ void main() {
     expect(find.text('Weather'), findsOneWidget, reason: 'the weather strip');
   });
 
+  appTest('guest records offline event marks and reopens the same session', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app());
+    await waitForStartupImage(tester);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Start without an account'));
+    await tester.tap(find.text('Start without an account'));
+    await tester.pumpAndSettle();
+    final bar = find.byType(NavigationBar);
+    await tester.tap(find.descendant(of: bar, matching: find.text('Fishing')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('fishing-place')),
+      'Offline event fixture',
+    );
+    Future<void> action(String key) async {
+      final finder = find.byKey(ValueKey(key));
+      if (finder.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(
+          finder,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+      }
+      await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    await action('fishing-start');
+    final initial = (jsonDecode(
+      (await db.select(db.fishingSessions).get()).single.payload,
+    ) as Map)['initial_snapshot'];
+    await action('fishing-event-bite');
+    await action('fishing-event-catch');
+    await action('fishing-event-move');
+    final rows = await db.select(db.fishingEvents).get();
+    expect(rows, hasLength(3));
+    expect(rows.every((row) => row.ownerId == guestUserId), isTrue);
+    expect(rows.map((row) => row.type).toSet(), {
+      'bite',
+      'catch',
+      'point_change',
+    });
+    final session = (await db.select(db.fishingSessions).get()).single;
+    expect((jsonDecode(session.payload) as Map)['initial_snapshot'], initial);
+    await tester.tap(find.descendant(of: bar, matching: find.text('More')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: bar, matching: find.text('Fishing')));
+    await tester.pumpAndSettle();
+    for (
+      var attempt = 0;
+      attempt < 100 && find.text('Offline event fixture').evaluate().isEmpty;
+      attempt++
+    ) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump();
+    }
+    expect(find.text('Offline event fixture'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('Bite marks: 2'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const ValueKey('fishing-list')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.text('Bite marks: 2'), findsOneWidget);
+    expect(find.text('Catch marks: 1'), findsOneWidget);
+    expect((await db.select(db.fishingSessions).get()).single.id, session.id);
+    expect(location.requests, 0);
+    expect(
+      adapter.requests.where(
+        (request) =>
+            request.method == 'POST' &&
+            request.path.contains('recommendations'),
+      ),
+      isEmpty,
+    );
+  });
+
   appTest('home offers waterbodies and opens the full weather from a strip', (
     tester,
   ) async {

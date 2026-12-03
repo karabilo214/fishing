@@ -135,6 +135,7 @@ Future<ProviderContainer> mountFishing(
   Widget? child,
   double textScale = 1,
   SpeciesCatalogEntry? speciesEntry,
+  LocationService? location,
 }) async {
   final container = ProviderContainer(
     overrides: [
@@ -146,7 +147,7 @@ Future<ProviderContainer> mountFishing(
         (ref, id) => Stream.value(speciesEntry),
       ),
       fishingSessionRepositoryProvider.overrideWithValue(fixture.repository),
-      locationServiceProvider.overrideWithValue(OfflineLocation()),
+      locationServiceProvider.overrideWithValue(location ?? OfflineLocation()),
       displayUnitsProvider.overrideWithValue(const AsyncData(DisplayUnits())),
     ],
   );
@@ -183,12 +184,11 @@ Future<void> unmountFishing(
 }
 
 Future<void> tapFishing(WidgetTester tester, Finder finder) async {
-  if (finder.evaluate().isEmpty) {
-    await tester.scrollUntilVisible(
-      finder,
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
+  for (var attempt = 0; finder.evaluate().isEmpty && attempt < 50; attempt++) {
+    final state = tester.state<ScrollableState>(find.byType(Scrollable).first);
+    final position = state.position;
+    position.jumpTo((position.pixels + 200).clamp(0, position.maxScrollExtent));
+    await tester.pumpAndSettle();
   }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
@@ -392,6 +392,12 @@ void fishingSessionWidgetTests() {
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
     await tapFishing(tester, find.byKey(const ValueKey('fishing-start')));
+    expect(
+      await tester.runAsync(
+        () => fixture.repository.watchActive(guestUserId).first,
+      ),
+      isNotNull,
+    );
     expect(tester.takeException(), isNull);
     await unmountFishing(tester, container);
   });

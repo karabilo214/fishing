@@ -1,13 +1,18 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_snapshot_builder.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
+
+part 'fishing_event_repository.dart';
 
 final fishingOwnerProvider = Provider<String?>(
   (ref) => ref.watch(mediaOwnerContextProvider).ownerId,
@@ -48,19 +53,28 @@ final fishingSessionProvider = StreamProvider.autoDispose
           .watchById(key.owner, key.id);
     });
 
-class FishingSessionRepository {
+class FishingSessionRepository with _FishingEventsRepository {
   new(
     this.db, {
     required this.isOwner,
     required this.epoch,
     DateTime Function()? clock,
   }) : clock = clock ?? DateTime.now;
+  @override
   final AppDatabase db;
   final bool Function(String) isOwner;
+  @override
   final int Function() epoch;
+  @override
   final DateTime Function() clock;
+  @override
   bool _closed = false;
-  void dispose() => _closed = true;
+  void dispose() {
+    _closed = true;
+    _pendingPointFixes.clear();
+  }
+
+  @override
   Future<bool> _authorised(String owner) async {
     if (_closed || !isOwner(owner)) return false;
     final rows =
@@ -82,11 +96,13 @@ class FishingSessionRepository {
     }
   }
 
+  @override
   Future<String?> _generation() async =>
       await (db.select(db.syncState)
             ..where((r) => r.key.equals('session_generation')))
           .map((r) => r.value)
           .getSingleOrNull();
+  @override
   FishingSession? _decode(FishingSessionRow row) {
     try {
       final value = FishingSession.fromJson(
@@ -108,7 +124,10 @@ class FishingSessionRepository {
   Stream<List<FishingSession>> watchAll(String owner) {
     final captured = epoch();
     return db
-        .customSelect('SELECT 1', readsFrom: {db.fishingSessions, db.syncState})
+        .customSelect(
+          'SELECT 1 AS fishing_sessions_changed',
+          readsFrom: {db.fishingSessions, db.syncState},
+        )
         .watch()
         .asyncMap((_) async {
           if (captured != epoch() || !await _authorised(owner)) {
@@ -209,7 +228,10 @@ class FishingSessionRepository {
         final old = _decode(row);
         if (old == null || old.endedAt != null) return old;
         final now = clock().toUtc();
-        if (now.isBefore(old.startedAt)) return null;
+        if (now.isBefore(old.startedAt) ||
+            !await _canCompleteAfterEvents(owner, id, now)) {
+          return null;
+        }
         final next = FishingSession(
           id: old.id,
           ownerId: owner,
@@ -225,6 +247,7 @@ class FishingSessionRepository {
           return null;
         }
         await _write(next);
+        _cancelSessionFixes(owner, id);
         if (captured != epoch() ||
             generation != await _generation() ||
             !await _authorised(owner)) {
@@ -257,3 +280,13 @@ class FishingSessionRepository {
 class _FishingWriteCancelled implements Exception {
   const new();
 }
+
+// The family uses the existing owner/session key and a typed local activity.
+// ignore: specify_nonobvious_property_types
+final fishingSessionActivityProvider = StreamProvider.autoDispose
+    .family<FishingSessionActivity?, FishingSessionKey>((ref, key) {
+      ref.watch(mediaOwnerContextProvider);
+      return ref
+          .watch(fishingSessionRepositoryProvider)
+          .watchActivity(key.owner, key.id);
+    });
