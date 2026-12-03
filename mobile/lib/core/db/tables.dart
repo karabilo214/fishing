@@ -341,3 +341,14 @@ class FishRecognitionReviews extends Table {
   @override
   Set<Column> get primaryKey => {ownerId, id};
 }
+
+/// Public published category labels; independent of private inventory and
+/// sessions.
+@DataClassName('TackleCategoryCatalogRow')
+class TackleCategoryCatalogs extends Table {
+  TextColumn get key => text()();
+  TextColumn get payload => text()();
+  DateTimeColumn get fetchedAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}

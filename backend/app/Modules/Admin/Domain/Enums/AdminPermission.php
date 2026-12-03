@@ -9,6 +9,8 @@ namespace App\Modules\Admin\Domain\Enums;
  */
 enum AdminPermission: string
 {
+    case CataloguesView = 'catalogues.view';
+    case CataloguesManage = 'catalogues.manage';
     case UsersView = 'users.view';
     case UsersBlock = 'users.block';
     case FeaturesManage = 'features.manage';

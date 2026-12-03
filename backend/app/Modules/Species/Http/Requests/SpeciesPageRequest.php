@@ -16,6 +16,6 @@ final class SpeciesPageRequest extends FormRequest
      * @return array<string,list<string>> */
     public function rules(): array
     {
-        return ['version' => ['required','regex:/^[a-f0-9]{64}$/D'],'after' => ['sometimes','uuid','lowercase']];
+        return ['schema_version' => ['sometimes','in:v1,v2'],'version' => ['required','regex:/^[a-f0-9]{64}$/D'],'after' => ['sometimes','uuid','lowercase']];
     }
 }

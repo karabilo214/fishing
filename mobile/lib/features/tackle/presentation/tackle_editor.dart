@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/tackle/data/tackle_category_repository.dart';
 import 'package:fishtactix/features/tackle/data/tackle_recognition_repository.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
@@ -409,10 +410,22 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
             initialValue: category,
             decoration: InputDecoration(labelText: l.tackleCategory),
             items: [
-              for (final value in TackleCategory.values)
+              for (final value
+                  in ref
+                          .watch(tackleCategoryCatalogProvider)
+                          .asData
+                          ?.value
+                          ?.ordered ??
+                      TackleCategory.values)
                 DropdownMenuItem(
                   value: value,
-                  child: Text(tackleCategoryLabel(l, value)),
+                  child: Text(
+                    tackleCategoryLabel(
+                      l,
+                      value,
+                      ref.watch(tackleCategoryCatalogProvider).asData?.value,
+                    ),
+                  ),
                 ),
             ],
             onChanged: busy

@@ -217,6 +217,95 @@
                 }
             }
         },
+        "/tackle/category-catalog": {
+            "get": {
+                "operationId": "tackle.categoryCatalogue",
+                "tags": [
+                    "CategoryCatalogue"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "schema_version": {
+                                                    "type": "string",
+                                                    "const": "tackle-catalog/v2"
+                                                },
+                                                "version": {},
+                                                "published_at": {},
+                                                "categories": {},
+                                                "fields": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "key": {
+                                                                "type": "string"
+                                                            },
+                                                            "type": {
+                                                                "type": "string"
+                                                            },
+                                                            "required": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "unit": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "key",
+                                                            "type",
+                                                            "required"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "schema_version",
+                                                "version",
+                                                "published_at",
+                                                "categories",
+                                                "fields"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/auth/devices": {
             "get": {
                 "operationId": "device.index",
@@ -1784,20 +1873,57 @@
                 "tags": [
                     "Species"
                 ],
+                "parameters": [
+                    {
+                        "name": "schema_version",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "v1",
+                                "v2"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "version",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{64}$"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "`CatalogueResource`",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "$ref": "#/components/schemas/CatalogueResource"
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "data": {
+                                                    "$ref": "#/components/schemas/CatalogueResource"
+                                                }
+                                            },
+                                            "required": [
+                                                "data"
+                                            ]
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "data": {
+                                                    "type": "object",
+                                                    "additionalProperties": {}
+                                                }
+                                            },
+                                            "required": [
+                                                "data"
+                                            ]
                                         }
-                                    },
-                                    "required": [
-                                        "data"
                                     ]
                                 }
                             }
@@ -1812,6 +1938,9 @@
                                 }
                             }
                         }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
                     },
                     "default": {
                         "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
@@ -1834,6 +1963,17 @@
                     "Species"
                 ],
                 "parameters": [
+                    {
+                        "name": "schema_version",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "v1",
+                                "v2"
+                            ]
+                        }
+                    },
                     {
                         "name": "version",
                         "in": "query",
@@ -1858,44 +1998,88 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "type": "array",
-                                            "items": {
-                                                "$ref": "#/components/schemas/TaxonResource"
-                                            }
-                                        },
-                                        "meta": {
+                                    "anyOf": [
+                                        {
                                             "type": "object",
                                             "properties": {
-                                                "version": {
-                                                    "type": "string"
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/TaxonResource"
+                                                    }
                                                 },
-                                                "content_sha256": {
-                                                    "type": "string"
-                                                },
-                                                "count": {
-                                                    "type": "integer"
-                                                },
-                                                "next_after": {
-                                                    "type": [
-                                                        "string",
-                                                        "null"
+                                                "meta": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "version": {
+                                                            "type": "string"
+                                                        },
+                                                        "content_sha256": {
+                                                            "type": "string"
+                                                        },
+                                                        "count": {
+                                                            "type": "integer"
+                                                        },
+                                                        "next_after": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "version",
+                                                        "content_sha256",
+                                                        "count",
+                                                        "next_after"
                                                     ]
                                                 }
                                             },
                                             "required": [
-                                                "version",
-                                                "content_sha256",
-                                                "count",
-                                                "next_after"
+                                                "data",
+                                                "meta"
+                                            ]
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "additionalProperties": {}
+                                                    }
+                                                },
+                                                "meta": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "version": {
+                                                            "type": "string"
+                                                        },
+                                                        "content_sha256": {
+                                                            "type": "string"
+                                                        },
+                                                        "count": {},
+                                                        "next_after": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "version",
+                                                        "content_sha256",
+                                                        "count",
+                                                        "next_after"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "data",
+                                                "meta"
                                             ]
                                         }
-                                    },
-                                    "required": [
-                                        "data",
-                                        "meta"
                                     ]
                                 }
                             }
@@ -1943,6 +2127,17 @@
                         }
                     },
                     {
+                        "name": "schema_version",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "v1",
+                                "v2"
+                            ]
+                        }
+                    },
+                    {
                         "name": "version",
                         "in": "query",
                         "schema": {
@@ -1957,30 +2152,61 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "data": {
-                                            "$ref": "#/components/schemas/TaxonResource"
-                                        },
-                                        "meta": {
+                                    "anyOf": [
+                                        {
                                             "type": "object",
                                             "properties": {
-                                                "version": {
-                                                    "type": "string"
+                                                "data": {
+                                                    "$ref": "#/components/schemas/TaxonResource"
                                                 },
-                                                "content_sha256": {
-                                                    "type": "string"
+                                                "meta": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "version": {
+                                                            "type": "string"
+                                                        },
+                                                        "content_sha256": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "version",
+                                                        "content_sha256"
+                                                    ]
                                                 }
                                             },
                                             "required": [
-                                                "version",
-                                                "content_sha256"
+                                                "data",
+                                                "meta"
+                                            ]
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "data": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "additionalProperties": {}
+                                                },
+                                                "meta": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "version": {},
+                                                        "content_sha256": {}
+                                                    },
+                                                    "required": [
+                                                        "version",
+                                                        "content_sha256"
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "data",
+                                                "meta"
                                             ]
                                         }
-                                    },
-                                    "required": [
-                                        "data",
-                                        "meta"
                                     ]
                                 }
                             }

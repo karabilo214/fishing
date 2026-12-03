@@ -803,5 +803,8 @@
   "fishRecognitionReviewChanged": "Prüfen Sie Messungen und Quelle: Ergebnis oder Foto könnten geändert worden sein. Nichts wurde bestätigt.",
   "fishRecognitionConfirmed": "Prüfung lokal bestätigt",
   "fishRecognitionGate": "Melden Sie sich mit einem bestätigten Konto an, um einen Fisch zu erkennen. Der Artenkatalog bleibt offline verfügbar.",
-  "fishRecognitionUnavailable": "Fischerkennung ist nicht verfügbar. Sie können eine Art manuell auswählen."
+  "fishRecognitionUnavailable": "Fischerkennung ist nicht verfügbar. Sie können eine Art manuell auswählen.",
+  "speciesEditorialNames": "Redaktionelle Namen von FishTactix",
+  "speciesEditorialNotes": "Redaktionelle Erläuterung von FishTactix",
+  "speciesEditorialSource": "Redaktionelle Version"
 }

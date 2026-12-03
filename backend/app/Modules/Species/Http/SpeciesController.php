@@ -17,19 +17,29 @@ final readonly class SpeciesController
 {
     public function __construct(private CatalogueReader $catalogue) {}
     /** Current public taxonomy/name-alias release. No presence, legality or measurement assertions. */
-    public function catalog(): CatalogueResource
+    public function catalog(SpeciesVersionRequest $request): CatalogueResource|\Illuminate\Http\JsonResponse
     {
+        if ($request->string('schema_version')->toString() === 'v2') {
+            return new \Illuminate\Http\JsonResponse(['data' => $this->catalogue->curatedMetadata($request->has('version') ? $request->string('version')->toString() : null)]);
+        }
         return new CatalogueResource($this->catalogue->release());
     }
     /** A full snapshot page pinned to an immutable version; at most 500 records, UUID ascending. */
-    public function index(SpeciesPageRequest $request): AnonymousResourceCollection
+    public function index(SpeciesPageRequest $request): AnonymousResourceCollection|\Illuminate\Http\JsonResponse
     {
+        if ($request->string('schema_version')->toString() === 'v2') {
+            return new \Illuminate\Http\JsonResponse($this->catalogue->curatedPage($request->string('version')->toString(), $request->has('after') ? $request->string('after')->toString() : null));
+        }
         $page = $this->catalogue->page($request->string('version')->toString(), $request->has('after') ? $request->string('after')->toString() : null);
         return TaxonResource::collection($page['data'])->additional(['meta' => ['version' => $page['version'],'content_sha256' => $page['version'],'count' => $page['count'],'next_after' => $page['next_after']]]);
     }
-    public function show(SpeciesVersionRequest $request, string $species): TaxonResource
+    public function show(SpeciesVersionRequest $request, string $species): TaxonResource|\Illuminate\Http\JsonResponse
     {
-        $taxon = $this->catalogue->find($species, $request->has('version') ? $request->string('version')->toString() : null);
+        if ($request->string('schema_version')->toString() === 'v2') {
+            return new \Illuminate\Http\JsonResponse($this->catalogue->curatedTaxon($species, $request->has('version') ? $request->string('version')->toString() : null));
+        }
+        $this->catalogue->release($request->has('version') ? $request->string('version')->toString() : null);
+        $taxon = $this->catalogue->find($species, $request->has('version') ? $request->string('version')->toString() : $this->catalogue->release()->version);
         if ($taxon === null) {
             throw ApiException::of(ErrorCode::NotFound);
         }

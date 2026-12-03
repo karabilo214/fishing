@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vue-router'
 
-import type { Admin, AdminPermission } from '@/api/types'
+import type { Admin, AdminPermission, AdminRole } from '@/api/types'
 import { useAuthStore } from '@/stores/auth'
 
 declare module 'vue-router' {
@@ -10,6 +10,7 @@ declare module 'vue-router' {
     /** Permission required to open the screen. */
     permission?: AdminPermission
     superAdmin?: boolean
+    roles?: AdminRole[]
   }
 }
 
@@ -22,6 +23,9 @@ export function redirectFor(to: RouteLocationNormalized, admin: Admin | null): s
     return `/login?redirect=${encodeURIComponent(to.fullPath)}`
   }
   if (to.meta.superAdmin && !admin.roles.includes('super_admin')) {
+    return '/'
+  }
+  if (to.meta.roles && !to.meta.roles.some((role) => admin.roles.includes(role))) {
     return '/'
   }
   if (to.meta.permission && !admin.permissions.includes(to.meta.permission)) {
@@ -92,6 +96,12 @@ const router = createRouter({
           name: 'ai',
           component: () => import('@/views/AiView.vue'),
           meta: { superAdmin: true },
+        },
+        {
+          path: 'catalogues',
+          name: 'catalogues',
+          component: () => import('@/views/CataloguesView.vue'),
+          meta: { permission: 'catalogues.view', roles: ['super_admin', 'data_manager'] },
         },
         { path: 'account', name: 'account', component: () => import('@/views/AccountView.vue') },
       ],

@@ -19,6 +19,10 @@ const items = computed(() =>
       { to: '/admins', label: t('nav.admins'), permission: 'admins.manage' },
       { to: '/providers', label: t('nav.providers'), permission: 'data.view' },
       { to: '/data', label: t('nav.data'), permission: 'data.view' },
+      ...(auth.can('catalogues.view') &&
+      auth.admin?.roles.some((r) => r === 'super_admin' || r === 'data_manager')
+        ? [{ to: '/catalogues', label: t('catalogues.title') }]
+        : []),
       ...(auth.admin?.roles.includes('super_admin') ? [{ to: '/ai', label: t('ai.title') }] : []),
       { to: '/audit', label: t('nav.audit'), permission: 'audit.view' },
       { to: '/account', label: t('nav.account') },

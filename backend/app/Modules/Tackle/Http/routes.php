@@ -6,6 +6,7 @@ use App\Modules\Tackle\Http\Controllers\TackleController;
 use App\Modules\Tackle\Http\Middleware\PrivateTackleResponses;
 use Illuminate\Support\Facades\Route;
 
+Route::get('tackle/category-catalog', App\Modules\Tackle\Http\Controllers\CategoryCatalogueController::class)->middleware('throttle:api');
 Route::get('tackle/categories', [TackleController::class, 'categories'])->middleware('throttle:api');
 Route::middleware(['auth:sanctum', 'account.active', PrivateTackleResponses::class, 'throttle:api'])->group(function (): void {
     Route::post('tackle/recognize', App\Modules\Tackle\Http\Controllers\TackleRecognitionController::class);

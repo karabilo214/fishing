@@ -165,8 +165,15 @@ class SpeciesCatalogMetadata {
       'page_limit',
       'canonical_bytes',
       'canonical_gzip_bytes',
+      if (data['schema_version'] == 'species-catalog/v2') 'source_version',
     ]);
-    if (data['schema_version'] != 'species-catalog/v1' ||
+    if (!const [
+          'species-catalog/v1',
+          'species-catalog/v2',
+        ].contains(data['schema_version']) ||
+        data['schema_version'] == 'species-catalog/v2' &&
+            (data['source_version'] is! String ||
+                !_sha.hasMatch(data['source_version']! as String)) ||
         data['digest_algorithm'] != 'sha256-canonical-json-lines/v1' ||
         data['scope'] != 'taxonomy_name_aliases_only' ||
         data['version'] is! String ||
@@ -189,6 +196,7 @@ class SpeciesCatalogMetadata {
   }
   final Map<String, Object?> data;
   String get version => data['version']! as String;
+  bool get isV2 => data['schema_version'] == 'species-catalog/v2';
   int get count => data['count']! as int;
   DateTime get publishedAt => DateTime.parse(data['published_at']! as String);
 }
@@ -204,7 +212,11 @@ class SpeciesTaxon {
       'extinction_status',
       'source_conflicts',
       'source_records',
+      if (data.containsKey('editorial')) 'editorial',
     ]);
+    if (data.containsKey('editorial')) {
+      _editorial(speciesObject(data['editorial']));
+    }
     if (data['id'] is! String || !_uuid.hasMatch(data['id']! as String)) {
       _invalid();
     }
@@ -258,12 +270,60 @@ class SpeciesTaxon {
   String get searchText => [
     scientificName,
     ...aliases.map((value) => value['name']! as String),
+    for (final lang in const ['en', 'de', 'ru', 'uk']) ...?editorialNames(lang),
   ].join('\n').toLowerCase();
-  List<String> names(String language) => aliases
-      .where((value) => value['language'] == language)
-      .map((value) => value['name']! as String)
-      .toSet()
-      .toList();
+  List<String>? editorialNames(String language) {
+    final editorial = data['editorial'];
+    if (editorial == null) return null;
+    final names = speciesObject(speciesObject(editorial)['names'])[language];
+    return names == null ? null : List<String>.from(names as List);
+  }
+
+  String? note(String language) => data['editorial'] == null
+      ? null
+      : speciesObject(speciesObject(data['editorial'])['notes'])[language]
+            as String?;
+  List<String> names(String language) =>
+      editorialNames(language) ??
+      aliases
+          .where((value) => value['language'] == language)
+          .map((value) => value['name']! as String)
+          .toSet()
+          .toList();
+}
+
+void _editorial(Map<String, Object?> value) {
+  _keys(value, ['names', 'notes', 'provenance']);
+  for (final key in ['names', 'notes']) {
+    final map = speciesObject(value[key]);
+    _keys(map, ['en', 'de', 'ru', 'uk']);
+    for (final item in map.values) {
+      if (item == null) continue;
+      if (key == 'notes') {
+        _text(item);
+      } else {
+        _list(item).forEach(_text);
+      }
+    }
+  }
+  if (value['provenance'] == null &&
+      [
+        'names',
+        'notes',
+      ].any((key) => speciesObject(value[key]).values.any((v) => v != null))) {
+    _invalid();
+  }
+  if (value['provenance'] != null) {
+    final provenance = speciesObject(value['provenance']);
+    _keys(provenance, ['kind', 'revision', 'published_at']);
+    if (provenance['kind'] != 'fishtactix_editorial' ||
+        provenance['revision'] is! String ||
+        !_uuid.hasMatch(provenance['revision']! as String) ||
+        DateTime.tryParse(provenance['published_at'] as String? ?? '')?.isUtc !=
+            true) {
+      _invalid();
+    }
+  }
 }
 
 class SpeciesSelection {

@@ -16,6 +16,6 @@ final class SpeciesVersionRequest extends FormRequest
      * @return array<string,list<string>> */
     public function rules(): array
     {
-        return ['version' => ['sometimes','regex:/^[a-f0-9]{64}$/D']];
+        return ['schema_version' => ['sometimes','in:v1,v2'],'version' => ['sometimes','regex:/^[a-f0-9]{64}$/D']];
     }
 }

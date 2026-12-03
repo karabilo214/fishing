@@ -803,5 +803,8 @@
   "fishRecognitionReviewChanged": "Перевірте вимірювання та джерело: результат або фото могли змінитися. Підтвердження не збережено.",
   "fishRecognitionConfirmed": "Перевірку підтверджено локально",
   "fishRecognitionGate": "Увійдіть і підтвердьте акаунт для розпізнавання риби. Довідник видів доступний офлайн.",
-  "fishRecognitionUnavailable": "Розпізнавання риби недоступне. Вид можна вибрати вручну."
+  "fishRecognitionUnavailable": "Розпізнавання риби недоступне. Вид можна вибрати вручну.",
+  "speciesEditorialNames": "Редакційні назви FishTactix",
+  "speciesEditorialNotes": "Редакційне пояснення FishTactix",
+  "speciesEditorialSource": "Редакційна версія"
 }

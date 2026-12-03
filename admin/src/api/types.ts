@@ -13,6 +13,8 @@ export type AdminPermission =
   | 'ai.manage'
   | 'ai.budget.manage'
   | 'ai.usage.view'
+  | 'catalogues.view'
+  | 'catalogues.manage'
 
 export const ADMIN_ROLES: AdminRole[] = [
   'super_admin',

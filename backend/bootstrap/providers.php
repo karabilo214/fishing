@@ -23,6 +23,7 @@ return [
 
     App\Modules\Tackle\TackleServiceProvider::class,
     App\Modules\Species\SpeciesServiceProvider::class,
+    App\Modules\Catalogues\CataloguesServiceProvider::class,
 
     // Modules
     AuthServiceProvider::class,

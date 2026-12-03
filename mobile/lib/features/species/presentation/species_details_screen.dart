@@ -28,6 +28,8 @@ class SpeciesDetailsScreen extends ConsumerWidget {
                 return Center(child: Text(l.speciesUnavailable));
               }
               final taxon = entry.taxon;
+              final language = l.localeName.split(RegExp('[-_]')).first;
+              final editorialNames = taxon.editorialNames(language);
               final classification = speciesObject(
                 taxon.data['classification'],
               );
@@ -54,6 +56,31 @@ class SpeciesDetailsScreen extends ConsumerWidget {
                       .isEmpty)
                     Text(l.speciesNoLocalName),
                   Text(l.speciesScopeNotice),
+                  if (taxon.data['editorial'] != null &&
+                      speciesObject(taxon.data['editorial'])['provenance'] !=
+                          null) ...[
+                    if (editorialNames != null) ...[
+                      Text(
+                        l.speciesEditorialNames,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      Text(
+                        editorialNames.isEmpty
+                            ? l.speciesNoLocalName
+                            : editorialNames.join(' / '),
+                      ),
+                    ],
+                    if (taxon.note(l.localeName.split(RegExp('[-_]')).first) !=
+                        null) ...[
+                      Text(l.speciesEditorialNotes),
+                      Text(
+                        taxon.note(l.localeName.split(RegExp('[-_]')).first)!,
+                      ),
+                    ],
+                    Text(
+                      '${l.speciesEditorialSource}: ${speciesObject(speciesObject(taxon.data['editorial'])['provenance'])['revision']}',
+                    ),
+                  ],
                   if ((taxon.data['source_conflicts']! as List).isNotEmpty)
                     Text(l.speciesConflict),
                   Text(

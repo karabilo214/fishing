@@ -8,7 +8,7 @@ use App\Modules\Tackle\Domain\Catalogue;
 use Illuminate\Database\ConnectionInterface;
 use stdClass;
 
-final readonly class TackleCatalogue
+final readonly class TackleCatalogue implements \App\Shared\Contracts\CatalogueAdmin\TackleCatalogueSource
 {
     public function __construct(private ConnectionInterface $db) {}
 

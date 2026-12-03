@@ -1,7 +1,13 @@
+import 'package:fishtactix/features/tackle/domain/tackle_category_catalog.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 
-String tackleCategoryLabel(AppLocalizations l, TackleCategory category) =>
+String tackleCategoryLabel(
+  AppLocalizations l,
+  TackleCategory category, [
+  TackleCategoryCatalog? catalog,
+]) =>
+    catalog?.label(category, l.localeName) ??
     switch (category) {
       TackleCategory.rods => l.tackleRods,
       TackleCategory.reels => l.tackleReels,

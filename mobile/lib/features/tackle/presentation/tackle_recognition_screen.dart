@@ -1,5 +1,3 @@
-// Localized consent and summaries retain formatter line layout.
-// ignore_for_file: lines_longer_than_80_chars
 import 'dart:async';
 import 'dart:io';
 
@@ -8,6 +6,7 @@ import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/tackle/data/tackle_category_repository.dart';
 import 'package:fishtactix/features/tackle/data/tackle_recognition_repository.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_recognition.dart';
@@ -20,6 +19,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+
+// Localized consent and summaries retain formatter line layout.
+// ignore_for_file: lines_longer_than_80_chars
 
 class TackleRecognitionScreen extends ConsumerStatefulWidget {
   const new({
@@ -349,6 +351,10 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
                                 TackleCategory.values.byName(
                                   fields[key]! as String,
                                 ),
+                                ref
+                                    .watch(tackleCategoryCatalogProvider)
+                                    .asData
+                                    ?.value,
                               ),
                               'length_m' => formatter.length(
                                 (fields[key]! as num).toDouble(),

@@ -21,6 +21,27 @@ Route::prefix('auth')->group(function (): void {
 });
 
 Route::middleware('admin.auth')->group(function (): void {
+    Route::prefix('catalogues')->middleware(App\Modules\Admin\Http\Middleware\NoStoreAiResponses::class)->group(function (): void {
+        Route::middleware('admin.can:catalogues.view')->group(function (): void {
+            Route::get('metadata', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'metadata']);
+            Route::get('species', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'species']);
+            Route::get('species/{species}', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'speciesDetail'])->whereUuid('species');
+            Route::get('drafts', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'drafts']);
+            Route::get('drafts/{draft}', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'draft'])->whereUuid('draft');
+            Route::get('tackle-categories', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'categories']);
+            Route::get('measurement-models', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'models']);
+            Route::get('measurement-models/{model}/versions', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'modelVersions'])->whereUuid('model');
+        });
+        Route::middleware('admin.can:catalogues.manage')->group(function (): void {
+            Route::post('species/{species}/drafts', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'createSpecies'])->whereUuid('species')->name('admin.catalogues.species.create');
+            Route::post('tackle-categories/drafts', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'createCategories']);
+            Route::post('measurement-models/drafts', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'createModel']);
+            Route::post('measurement-models/{model}/drafts', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'reviseModel'])->whereUuid('model');
+            Route::patch('drafts/{draft}', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'update'])->whereUuid('draft');
+            Route::post('drafts/{draft}/publish', [App\Modules\Admin\Http\Controllers\CatalogueController::class,'publish'])->whereUuid('draft')->name('admin.catalogues.publish');
+        });
+    });
+
     Route::prefix('ai')->middleware(App\Modules\Admin\Http\Middleware\NoStoreAiResponses::class)->group(function (): void {
         Route::middleware('admin.can:ai.view')->group(function (): void {
             Route::get('metadata', [App\Modules\Admin\Http\Controllers\AiController::class, 'metadata']);

@@ -1,7 +1,10 @@
+import 'dart:async';
+
 // Long localized summaries retain formatter layout.
 // ignore_for_file: lines_longer_than_80_chars
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/features/tackle/data/tackle_category_repository.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_editor.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_labels.dart';
@@ -17,6 +20,16 @@ class TackleScreen extends ConsumerStatefulWidget {
 }
 
 class _TackleScreenState extends ConsumerState<TackleScreen> {
+  @override
+  void initState() {
+    super.initState();
+    unawaited(
+      Future<void>.microtask(() async {
+        if (mounted) await ref.read(tackleCategoryRepositoryProvider).refresh();
+      }),
+    );
+  }
+
   bool archived = false;
   String query = '';
   void open(String owner, [String? id]) => Navigator.of(context).push<void>(
@@ -98,7 +111,7 @@ class _TackleScreenState extends ConsumerState<TackleScreen> {
                             child: ListTile(
                               title: Text(item.name),
                               subtitle: Text(
-                                '${tackleCategoryLabel(l, item.category)} · ${l.tackleQuantity}: ${item.quantity}'
+                                '${tackleCategoryLabel(l, item.category, ref.watch(tackleCategoryCatalogProvider).asData?.value)} · ${l.tackleQuantity}: ${item.quantity}'
                                 '\n${item.archived
                                     ? l.tackleArchived
                                     : item.available

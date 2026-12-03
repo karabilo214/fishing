@@ -201,6 +201,20 @@ SELECT t.payload FROM species_taxa t
     return response.data!;
   }
 
+  Future<Map<String, Object?>> _metadata(CancelToken token) async {
+    try {
+      return await _get(
+        '/species/catalog',
+        token,
+        query: {'schema_version': 'v2'},
+      );
+    } on DioException catch (error) {
+      // Fallback is only for an absent/unsupported V2 release, never network or invalid data.
+      if (!const [404, 422, 503].contains(error.response?.statusCode)) rethrow;
+      return await _get('/species/catalog', token);
+    }
+  }
+
   Future<void> _cleanupInactive() async {
     final pointer = await (db.select(
       db.speciesCatalogState,
@@ -267,7 +281,7 @@ SELECT t.payload FROM species_taxa t
       await _state({'phase': 'downloading', 'received': 0});
       await _cleanupInactive();
       final metadata = SpeciesCatalogMetadata(
-        speciesObject((await _get('/species/catalog', token))['data']),
+        speciesObject((await _metadata(token))['data']),
       );
       final snapshot = const Uuid().v4();
       await db
@@ -289,7 +303,11 @@ SELECT t.payload FROM species_taxa t
         final page = await _get(
           '/species',
           token,
-          query: {'version': metadata.version, 'after': ?cursor},
+          query: {
+            'version': metadata.version,
+            'after': ?cursor,
+            if (metadata.isV2) 'schema_version': 'v2',
+          },
         );
         final meta = speciesObject(page['meta']);
         if (meta['version'] != metadata.version ||
@@ -311,6 +329,9 @@ SELECT t.payload FROM species_taxa t
         };
         for (final value in values) {
           final taxon = SpeciesTaxon(speciesObject(value));
+          if (taxon.data.containsKey('editorial') != metadata.isV2) {
+            throw const FormatException('Species schema mismatch.');
+          }
           if (lastId != null && taxon.id.compareTo(lastId) <= 0) {
             throw const FormatException('Species order is invalid.');
           }
