@@ -4,12 +4,15 @@ import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_session_entry.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_selection_distance.dart';
 import 'package:fishtactix/features/recommendations/presentation/recommendations_section.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -74,6 +77,22 @@ class WaterbodyDetailsScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: FishingSessionEntry(
+                            initialInput: FishingStartInput(
+                              placeName: facts.summary.name,
+                              waterbodyId: waterbodyId,
+                              point: facts.weatherLocation,
+                              section: section == null
+                                  ? null
+                                  : GridPoint.rounded(
+                                      section!.latitude,
+                                      section!.longitude,
+                                    ),
+                            ),
+                          ),
+                        ),
                         WaterbodyCard(
                           summary: facts.summary,
                           depths: facts.depths,

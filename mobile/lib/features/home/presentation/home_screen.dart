@@ -7,6 +7,7 @@ import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_session_entry.dart';
 import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/home/presentation/waterbody_silhouette.dart';
@@ -128,6 +129,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.symmetric(vertical: 16),
           children: [
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: FishingSessionEntry(),
+            ),
+            const SizedBox(height: 12),
             if (access != null && access != LocationAccess.granted) ...[
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

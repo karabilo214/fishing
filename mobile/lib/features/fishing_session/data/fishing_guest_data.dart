@@ -1,0 +1,166 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
+import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/session/guest_data.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
+
+/// No outbox until the separate session API/sync phase is implemented.
+class FishingSessionsGuestData implements GuestDataHandler {
+  new(this.db, {DateTime Function()? clock}) : clock = clock ?? DateTime.now;
+  final DateTime Function() clock;
+  final AppDatabase db;
+  @override
+  Future<void> prepare() async {}
+  @override
+  Future<bool> hasData() async =>
+      await (db.select(db.fishingSessions)
+            ..where((r) => r.ownerId.equals(guestUserId))
+            ..limit(1))
+          .getSingleOrNull() !=
+      null;
+  Future<FishingTransferConflict?> transferConflict(String accountId) async {
+    if (!await _accountMatches(accountId)) return null;
+    final guest =
+        await (db.select(db.fishingSessions)..where(
+              (r) => r.ownerId.equals(guestUserId) & r.status.equals('active'),
+            ))
+            .getSingleOrNull();
+    final account =
+        await (db.select(db.fishingSessions)..where(
+              (r) => r.ownerId.equals(accountId) & r.status.equals('active'),
+            ))
+            .getSingleOrNull();
+    if (guest == null || account == null || !await _accountMatches(accountId)) {
+      return null;
+    }
+    return FishingTransferConflict(_session(guest), _session(account));
+  }
+
+  FishingSession _session(FishingSessionRow row) {
+    final value = FishingSession.fromJson(
+      jsonDecode(row.payload) as Map<String, Object?>,
+    );
+    if (value.id != row.id ||
+        value.ownerId != row.ownerId ||
+        value.status != row.status ||
+        value.version != row.version ||
+        value.startedAt != row.startedAt ||
+        value.endedAt != row.endedAt) {
+      throw const FishingTransferConflictException();
+    }
+    return value;
+  }
+
+  Future<bool> _accountMatches(String id) async {
+    if (id.isEmpty || id == guestUserId) return false;
+    final rows = await (db.select(
+      db.syncState,
+    )..where((r) => r.key.isIn(['account', 'session_ending']))).get();
+    final values = {for (final row in rows) row.key: row.value};
+    if (values['session_ending'] != null) return false;
+    try {
+      final account = jsonDecode(values['account'] ?? 'null');
+      return account is Map<String, Object?> && account['id'] == id;
+    } on FormatException {
+      return false;
+    }
+  }
+
+  @override
+  Future<void> transferTo(String userId, {String? keepActiveSessionId}) =>
+      db.transaction(() async {
+        if (!await _accountMatches(userId)) {
+          throw const FishingTransferConflictException();
+        }
+        final conflict = await transferConflict(userId);
+        if (conflict == null && keepActiveSessionId != null) {
+          throw const FishingTransferConflictException();
+        }
+        if (conflict != null) {
+          if (keepActiveSessionId != conflict.guest.id &&
+              keepActiveSessionId != conflict.account.id) {
+            throw const FishingTransferConflictException();
+          }
+          final loser = keepActiveSessionId == conflict.guest.id
+              ? conflict.account
+              : conflict.guest;
+          final ended = clock().toUtc();
+          if (ended.isBefore(loser.startedAt)) {
+            throw const FishingTransferConflictException();
+          }
+          final completed = FishingSession(
+            id: loser.id,
+            ownerId: loser.ownerId,
+            version: loser.version + 1,
+            startedAt: loser.startedAt,
+            endedAt: ended,
+            input: loser.input,
+            initialSnapshot: loser.initialSnapshot,
+          );
+          await (db.update(db.fishingSessions)..where(
+                (r) => r.ownerId.equals(loser.ownerId) & r.id.equals(loser.id),
+              ))
+              .write(
+                FishingSessionsCompanion(
+                  status: const Value('completed'),
+                  endedAt: Value(ended),
+                  version: Value(completed.version),
+                  payload: Value(jsonEncode(completed.toJson())),
+                ),
+              );
+        }
+
+        final rows = await (db.select(
+          db.fishingSessions,
+        )..where((r) => r.ownerId.equals(guestUserId))).get();
+        for (final row in rows) {
+          final old = _session(row);
+          if (old.ownerId != guestUserId || old.id != row.id) {
+            throw const FormatException('Invalid guest fishing record.');
+          }
+          final next = FishingSession(
+            id: old.id,
+            ownerId: userId,
+            version: old.version + 1,
+            startedAt: old.startedAt,
+            endedAt: old.endedAt,
+            input: old.input,
+            initialSnapshot: old.initialSnapshot,
+          );
+          await db
+              .into(db.fishingSessions)
+              .insert(
+                row
+                    .toCompanion(true)
+                    .copyWith(
+                      ownerId: Value(userId),
+                      version: Value(next.version),
+                      payload: Value(jsonEncode(next.toJson())),
+                    ),
+              );
+        }
+        if (!await _accountMatches(userId)) {
+          throw const FishingTransferConflictException();
+        }
+        await discard();
+      });
+  @override
+  Future<void> discard() async {
+    await (db.delete(
+      db.fishingSessions,
+    )..where((r) => r.ownerId.equals(guestUserId))).go();
+  }
+}
+
+class FishingTransferConflict {
+  const new(this.guest, this.account);
+  final FishingSession guest;
+  final FishingSession account;
+}
+
+class FishingTransferConflictException implements Exception {
+  const new();
+  @override
+  String toString() => 'Fishing session transfer needs confirmation.';
+}

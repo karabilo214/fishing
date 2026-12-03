@@ -37,6 +37,7 @@ part 'app_database.g.dart';
     SpeciesTaxa,
     SpeciesCatalogState,
     TackleCategoryCatalogs,
+    FishingSessions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -51,7 +52,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 17;
+  int get schemaVersion => 18;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -69,6 +70,10 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
       from8To9: (m, schema) => m.createTable(schema.waterbodyFishSnapshots),
+      from17To18: (m, schema) async {
+        await m.createTable(schema.fishingSessions);
+        await m.createIndex(schema.fishingSessionsOneActiveOwner);
+      },
       from16To17: (m, schema) => m.createTable(schema.tackleCategoryCatalogs),
       from15To16: (m, schema) async {
         await m.createTable(schema.fishRecognitions);
@@ -109,7 +114,8 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
-  /// Removes private local data; the public species catalog survives sign-out.
+  /// Clears transient private data. Public catalogues and owner-isolated local
+  /// fishing records survive logout/expiry; guest discard is explicit.
   Future<void> clearAll() => transaction(() async {
     for (final table in allTables) {
       if ({
@@ -117,6 +123,7 @@ class AppDatabase extends _$AppDatabase {
         'species_taxa',
         'species_catalog_state',
         'tackle_category_catalogs',
+        'fishing_sessions',
       }.contains(table.actualTableName)) {
         continue;
       }

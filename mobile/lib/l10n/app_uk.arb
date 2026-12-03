@@ -806,5 +806,125 @@
   "fishRecognitionUnavailable": "Розпізнавання риби недоступне. Вид можна вибрати вручну.",
   "speciesEditorialNames": "Редакційні назви FishTactix",
   "speciesEditorialNotes": "Редакційне пояснення FishTactix",
-  "speciesEditorialSource": "Редакційна версія"
+  "speciesEditorialSource": "Редакційна версія",
+  "fishingStart": "Почати риболовлю",
+  "fishingResume": "Продовжити риболовлю",
+  "fishingNew": "Нова риболовля",
+  "fishingActive": "Риболовля триває",
+  "fishingCompleted": "Риболовлю завершено",
+  "fishingPlace": "Назва місця",
+  "fishingPlaceRequired": "Укажіть назву місця або місцеположення.",
+  "fishingPlaceUnknown": "Назва місця невідома",
+  "fishingWaterbodyUnknown": "Водойма невідома",
+  "fishingWaterbodyLinked": "Вибрану водойму збережено",
+  "fishingCoordinatesUnknown": "Координати невідомі; для початку достатньо назви місця.",
+  "fishingApproximatePoint": "Збережена точка приблизна (сітка 0,01°, близько 1 км).",
+  "fishingUseLocation": "Використати приблизне місцеположення пристрою",
+  "fishingRemoveLocation": "Прибрати необов’язкове місцеположення",
+  "fishingLocationUnavailable": "Місцеположення недоступне. Можна почати з назви місця.",
+  "fishingTarget": "Цільовий вид",
+  "fishingChooseTarget": "Вибрати цільовий вид (необов’язково)",
+  "fishingClearTarget": "Прибрати цільовий вид",
+  "fishingMethod": "Спосіб ловлі (необов’язково)",
+  "fishingOptional": "Не вибрано",
+  "fishingOfflineNotice": "Початок зберігає приватний локальний запис і доступні відомості з кешу. Новий ШІ-запит не виконується. Відсутні факти залишаються невідомими.",
+  "fishingSaveFailed": "Не вдалося зберегти риболовлю. Введені дані залишилися у формі; спробуйте ще раз.",
+  "fishingComplete": "Завершити локально",
+  "fishingCompleteTitle": "Завершити цю риболовлю?",
+  "fishingCompleteBody": "Зберегти час завершення та тривалість? Запис і початкові умови залишаться в історії.",
+  "fishingStarted": "Початок: {date}",
+  "@fishingStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEnded": "Завершення: {date}",
+  "@fishingEnded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingDuration": "Тривалість: {hours} год {minutes} хв {seconds} с",
+  "@fishingDuration": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingRecordUnavailable": "Цей локальний запис риболовлі недоступний.",
+  "fishingBack": "Назад до риболовлі",
+  "fishingHistory": "Збережені риболовлі",
+  "fishingNoHistory": "Збережених риболовель поки немає.",
+  "fishingSnapshotTitle": "Умови на початку",
+  "fishingSnapshotNotice": "Це збережений знімок початку риболовлі. Перегляд не оновлює факти й не підтверджує чинні правила ловлі.",
+  "fishingCaptured": "Знімок збережено: {date}",
+  "@fishingCaptured": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingCached": "Збережені відомості джерела",
+  "fishingCachedAt": "Отримано: {date}",
+  "@fishingCachedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingAgeAtStart": "Вік на момент початку: {minutes} хв",
+  "@fishingAgeAtStart": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingCacheTimeUnknown": "Час отримання джерела невідомий",
+  "fishingHydrology": "Гідрологія",
+  "fishingDepths": "Глибини",
+  "fishingRecommendation": "Початкова рекомендація",
+  "fishingNoMatchingCache": "На початку не було відповідних локальних даних.",
+  "fishingScopeUnknown": "Місце або контекст невідомі; відомості з іншого місця не підставляються.",
+  "fishingForecastNotice": "Це прогноз, а не вимірювання на місці ловлі.",
+  "fishingSavedRecommendationNotice": "Збережена інтерпретація ШІ на момент початку; новий аналіз не запитується.",
+  "fishingGridPoint": "Точка сітки умов: {latitude}, {longitude} (приблизно)",
+  "@fishingGridPoint": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingTransferTitle": "Яку риболовлю продовжити?",
+  "fishingTransferBody": "Обидва записи збережуться. Іншу риболовлю буде завершено зараз.",
+  "fishingTransferGuest": "Гостьова риболовля",
+  "fishingTransferAccount": "Риболовля акаунта",
+  "fishingTransferCancel": "Скасувати",
+  "fishingTransferFailed": "Не вдалося перенести риболовлі. Перевірте активні сесії та спробуйте ще раз.",
+  "fishingSourceDate": "Календарна дата джерела: {date}",
+  "@fishingSourceDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingLocalOnly": "Збережено на цьому пристрої. Синхронізація риболовель поки недоступна."
 }

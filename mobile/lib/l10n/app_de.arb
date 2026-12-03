@@ -806,5 +806,125 @@
   "fishRecognitionUnavailable": "Fischerkennung ist nicht verfügbar. Sie können eine Art manuell auswählen.",
   "speciesEditorialNames": "Redaktionelle Namen von FishTactix",
   "speciesEditorialNotes": "Redaktionelle Erläuterung von FishTactix",
-  "speciesEditorialSource": "Redaktionelle Version"
+  "speciesEditorialSource": "Redaktionelle Version",
+  "fishingStart": "Angeln starten",
+  "fishingResume": "Angeln fortsetzen",
+  "fishingNew": "Neue Angelsitzung",
+  "fishingActive": "Angeln läuft",
+  "fishingCompleted": "Angeln beendet",
+  "fishingPlace": "Ortsname",
+  "fishingPlaceRequired": "Geben Sie einen Ortsnamen ein oder wählen Sie einen Standort.",
+  "fishingPlaceUnknown": "Ortsname unbekannt",
+  "fishingWaterbodyUnknown": "Gewässer unbekannt",
+  "fishingWaterbodyLinked": "Ausgewähltes Gewässer gespeichert",
+  "fishingCoordinatesUnknown": "Koordinaten unbekannt; ein Ortsname genügt zum Starten.",
+  "fishingApproximatePoint": "Der gespeicherte Punkt ist ungefähr (0,01°-Raster, etwa 1 km).",
+  "fishingUseLocation": "Ungefähren Gerätestandort verwenden",
+  "fishingRemoveLocation": "Optionalen Standort entfernen",
+  "fishingLocationUnavailable": "Standort nicht verfügbar. Sie können mit einem Ortsnamen starten.",
+  "fishingTarget": "Zielfischart",
+  "fishingChooseTarget": "Zielfischart wählen (optional)",
+  "fishingClearTarget": "Zielfischart entfernen",
+  "fishingMethod": "Angelmethode (optional)",
+  "fishingOptional": "Nicht ausgewählt",
+  "fishingOfflineNotice": "Beim Start werden ein privater lokaler Datensatz und verfügbare zwischengespeicherte Bedingungen gesichert. Es wird keine neue KI-Anfrage gesendet. Fehlende Fakten bleiben unbekannt.",
+  "fishingSaveFailed": "Die Angelsitzung konnte nicht gespeichert werden. Ihre Eingaben bleiben erhalten; versuchen Sie es erneut.",
+  "fishingComplete": "Lokal beenden",
+  "fishingCompleteTitle": "Diese Angelsitzung beenden?",
+  "fishingCompleteBody": "Endzeit und Dauer speichern? Datensatz und Anfangsbedingungen bleiben in Ihrem Verlauf erhalten.",
+  "fishingStarted": "Beginn: {date}",
+  "@fishingStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEnded": "Ende: {date}",
+  "@fishingEnded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingDuration": "Dauer: {hours} Std. {minutes} Min. {seconds} Sek.",
+  "@fishingDuration": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingRecordUnavailable": "Diese lokale Angelsitzung ist nicht verfügbar.",
+  "fishingBack": "Zurück zum Angeln",
+  "fishingHistory": "Gespeicherte Angelsitzungen",
+  "fishingNoHistory": "Noch keine gespeicherten Angelsitzungen.",
+  "fishingSnapshotTitle": "Anfangsbedingungen",
+  "fishingSnapshotNotice": "Dies ist der gespeicherte Stand vom Beginn. Das Ansehen aktualisiert keine Fakten und bestätigt keine aktuellen Angelregeln.",
+  "fishingCaptured": "Gespeichert: {date}",
+  "@fishingCaptured": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingCached": "Gespeicherte Quelldaten",
+  "fishingCachedAt": "Abgerufen: {date}",
+  "@fishingCachedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingAgeAtStart": "Alter zu Beginn: {minutes} Min.",
+  "@fishingAgeAtStart": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingCacheTimeUnknown": "Abrufzeit der Quelle unbekannt",
+  "fishingHydrology": "Hydrologie",
+  "fishingDepths": "Tiefen",
+  "fishingRecommendation": "Anfängliche Empfehlung",
+  "fishingNoMatchingCache": "Zu Beginn waren keine passenden lokalen Daten verfügbar.",
+  "fishingScopeUnknown": "Ort oder Kontext unbekannt; zwischengespeicherte Fakten anderer Orte werden nicht eingesetzt.",
+  "fishingForecastNotice": "Prognosedaten, keine Messung am Angelplatz.",
+  "fishingSavedRecommendationNotice": "Gespeicherte KI-Interpretation vom Beginn; es wird keine neue Analyse angefordert.",
+  "fishingGridPoint": "Rasterpunkt der Bedingungen: {latitude}, {longitude} (ungefähr)",
+  "@fishingGridPoint": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingTransferTitle": "Welche Angelsitzung möchten Sie fortsetzen?",
+  "fishingTransferBody": "Beide Datensätze bleiben erhalten. Die andere Angelsitzung wird jetzt beendet.",
+  "fishingTransferGuest": "Gastsitzung",
+  "fishingTransferAccount": "Kontositzung",
+  "fishingTransferCancel": "Abbrechen",
+  "fishingTransferFailed": "Angelsitzungen konnten nicht übertragen werden. Prüfen Sie die aktiven Sitzungen und versuchen Sie es erneut.",
+  "fishingSourceDate": "Kalenderdatum der Quelle: {date}",
+  "@fishingSourceDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingLocalOnly": "Auf diesem Gerät gespeichert. Die Synchronisierung von Angelsitzungen ist noch nicht verfügbar."
 }

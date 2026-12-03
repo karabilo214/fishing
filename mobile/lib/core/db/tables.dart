@@ -352,3 +352,21 @@ class TackleCategoryCatalogs extends Table {
   @override
   Set<Column<Object>> get primaryKey => {key};
 }
+
+/// Private local-only fishing records retained for the same owner after logout.
+@TableIndex.sql(
+  'CREATE UNIQUE INDEX fishing_sessions_one_active_owner '
+  "ON fishing_sessions (owner_id) WHERE status = 'active'",
+)
+@DataClassName('FishingSessionRow')
+class FishingSessions extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get id => text()();
+  TextColumn get status => text()();
+  TextColumn get payload => text()();
+  IntColumn get version => integer()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime().nullable()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, id};
+}

@@ -806,5 +806,125 @@
   "fishRecognitionUnavailable": "Распознавание рыбы недоступно. Вид можно выбрать вручную.",
   "speciesEditorialNames": "Редакционные названия FishTactix",
   "speciesEditorialNotes": "Редакционное пояснение FishTactix",
-  "speciesEditorialSource": "Редакционная версия"
+  "speciesEditorialSource": "Редакционная версия",
+  "fishingStart": "Начать рыбалку",
+  "fishingResume": "Продолжить рыбалку",
+  "fishingNew": "Новая рыбалка",
+  "fishingActive": "Рыбалка идёт",
+  "fishingCompleted": "Рыбалка завершена",
+  "fishingPlace": "Название места",
+  "fishingPlaceRequired": "Укажите название места или местоположение.",
+  "fishingPlaceUnknown": "Название места неизвестно",
+  "fishingWaterbodyUnknown": "Водоём неизвестен",
+  "fishingWaterbodyLinked": "Выбранный водоём сохранён",
+  "fishingCoordinatesUnknown": "Координаты неизвестны; для старта достаточно названия места.",
+  "fishingApproximatePoint": "Сохранённая точка приблизительная (сетка 0,01°, около 1 км).",
+  "fishingUseLocation": "Использовать примерное местоположение устройства",
+  "fishingRemoveLocation": "Убрать необязательное местоположение",
+  "fishingLocationUnavailable": "Местоположение недоступно. Можно начать с названия места.",
+  "fishingTarget": "Целевой вид",
+  "fishingChooseTarget": "Выбрать целевой вид (необязательно)",
+  "fishingClearTarget": "Убрать целевой вид",
+  "fishingMethod": "Способ ловли (необязательно)",
+  "fishingOptional": "Не выбрано",
+  "fishingOfflineNotice": "Старт сохраняет приватную локальную запись и доступные сведения из кеша. Новый ИИ-запрос не выполняется. Отсутствующие факты остаются неизвестными.",
+  "fishingSaveFailed": "Не удалось сохранить рыбалку. Введённые данные остались в форме; попробуйте ещё раз.",
+  "fishingComplete": "Завершить локально",
+  "fishingCompleteTitle": "Завершить эту рыбалку?",
+  "fishingCompleteBody": "Сохранить время окончания и длительность? Запись и исходные условия останутся в истории.",
+  "fishingStarted": "Начало: {date}",
+  "@fishingStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEnded": "Завершение: {date}",
+  "@fishingEnded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingDuration": "Длительность: {hours} ч {minutes} мин {seconds} с",
+  "@fishingDuration": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingRecordUnavailable": "Эта локальная запись рыбалки недоступна.",
+  "fishingBack": "Назад к рыбалке",
+  "fishingHistory": "Сохранённые рыбалки",
+  "fishingNoHistory": "Сохранённых рыбалок пока нет.",
+  "fishingSnapshotTitle": "Условия в начале",
+  "fishingSnapshotNotice": "Это сохранённый снимок начала рыбалки. Просмотр не обновляет факты и не подтверждает действующие правила ловли.",
+  "fishingCaptured": "Снимок сохранён: {date}",
+  "@fishingCaptured": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingCached": "Сохранённые сведения источника",
+  "fishingCachedAt": "Получено: {date}",
+  "@fishingCachedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingAgeAtStart": "Возраст на момент начала: {minutes} мин",
+  "@fishingAgeAtStart": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingCacheTimeUnknown": "Время получения источника неизвестно",
+  "fishingHydrology": "Гидрология",
+  "fishingDepths": "Глубины",
+  "fishingRecommendation": "Исходная рекомендация",
+  "fishingNoMatchingCache": "В начале не было подходящих локальных данных.",
+  "fishingScopeUnknown": "Место или контекст неизвестны; сведения из другого места не подставляются.",
+  "fishingForecastNotice": "Это прогноз, а не измерение на месте ловли.",
+  "fishingSavedRecommendationNotice": "Сохранённая интерпретация ИИ на момент начала; новый анализ не запрашивается.",
+  "fishingGridPoint": "Точка сетки условий: {latitude}, {longitude} (приблизительно)",
+  "@fishingGridPoint": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingTransferTitle": "Какую рыбалку продолжить?",
+  "fishingTransferBody": "Обе записи сохранятся. Другая рыбалка будет завершена сейчас.",
+  "fishingTransferGuest": "Гостевая рыбалка",
+  "fishingTransferAccount": "Рыбалка аккаунта",
+  "fishingTransferCancel": "Отмена",
+  "fishingTransferFailed": "Не удалось перенести рыбалки. Проверьте активные сессии и попробуйте ещё раз.",
+  "fishingSourceDate": "Календарная дата источника: {date}",
+  "@fishingSourceDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingLocalOnly": "Сохранено на этом устройстве. Синхронизация рыбалок пока недоступна."
 }

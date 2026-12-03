@@ -10,9 +10,15 @@ import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/session/account.dart';
+import 'package:fishtactix/core/session/guest_data.dart';
+import 'package:fishtactix/core/session/session_controller.dart';
+import 'package:fishtactix/core/session/session_epoch.dart';
+import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/core/sync/background_sync.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
+import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/profile/data/preferences_guest_data.dart';
 import 'package:fishtactix/features/recommendations/data/device_timezone.dart';
 import 'package:fishtactix/features/recommendations/data/recommendation_clock.dart';
@@ -91,6 +97,17 @@ void main() {
             ),
           ),
           appDatabaseProvider.overrideWithValue(db),
+          mediaOwnerContextProvider.overrideWith(
+            (ref) => MediaOwnerContext(
+              ownerId: switch (ref.watch(sessionControllerProvider)) {
+                Guest() => guestUserId,
+                SignedIn(:final account) => account.id,
+                _ => null,
+              },
+              sessionEpoch: ref.watch(sessionEpochProvider).value,
+              cloudAllowed: false,
+            ),
+          ),
           tokenStoreProvider.overrideWithValue(tokens),
           backgroundSyncProvider.overrideWithValue(_NoBackgroundSync()),
           locationServiceProvider.overrideWithValue(location),
@@ -137,6 +154,7 @@ void main() {
 
   appTest('a guest moves between the main sections', (tester) async {
     await tester.pumpWidget(app());
+    await waitForStartupImage(tester);
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Start without an account'));
     await tester.tap(find.text('Start without an account'));
@@ -150,13 +168,10 @@ void main() {
       );
     }
 
-    // The map itself is a native view; the fishing section is a placeholder.
+    // The fishing section opens its offline start form without an account.
     await tester.tap(find.descendant(of: bar, matching: find.text('Fishing')));
     await tester.pumpAndSettle();
-    expect(
-      find.text('This section is coming in a future update.'),
-      findsOneWidget,
-    );
+    expect(find.text('New fishing session'), findsOneWidget);
 
     await tester.tap(find.descendant(of: bar, matching: find.text('More')));
     await tester.pumpAndSettle();
@@ -175,6 +190,11 @@ void main() {
     await tester.tap(find.descendant(of: bar, matching: find.text('Home')));
     await tester.pumpAndSettle();
     expect(find.text('Weather for your place'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Weather'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Weather'), findsOneWidget, reason: 'the weather strip');
   });
 
@@ -341,6 +361,9 @@ void main() {
     // A warning is in effect: badge with "!".
     expect(find.byIcon(Icons.priority_high), findsOneWidget);
 
+    await tester.pumpAndSettle();
+    await Scrollable.ensureVisible(tester.element(strip), alignment: 0.5);
+    await tester.pumpAndSettle();
     await tester.tap(strip);
     await tester.pumpAndSettle();
     expect(find.text('Weather'), findsOneWidget);
@@ -730,9 +753,12 @@ class _NoBackgroundSync implements BackgroundSync {
 /// does that on a zero-length timer).
 void appTest(String description, WidgetTesterCallback body) =>
     testWidgets(description, (tester) async {
-      await body(tester);
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(milliseconds: 1));
+      try {
+        await body(tester);
+      } finally {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(milliseconds: 1));
+      }
     });
 
 class _UtcTimezone extends DeviceTimezone {

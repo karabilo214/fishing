@@ -1084,5 +1084,125 @@
   "fishRecognitionUnavailable": "Fish recognition is unavailable. You can choose a species manually.",
   "speciesEditorialNames": "FishTactix editorial names",
   "speciesEditorialNotes": "FishTactix editorial explanation",
-  "speciesEditorialSource": "Editorial revision"
+  "speciesEditorialSource": "Editorial revision",
+  "fishingStart": "Start fishing",
+  "fishingResume": "Continue fishing",
+  "fishingNew": "New fishing session",
+  "fishingActive": "Fishing in progress",
+  "fishingCompleted": "Fishing completed",
+  "fishingPlace": "Place name",
+  "fishingPlaceRequired": "Enter a place name or select a location.",
+  "fishingPlaceUnknown": "Place name unknown",
+  "fishingWaterbodyUnknown": "Waterbody unknown",
+  "fishingWaterbodyLinked": "Selected waterbody recorded",
+  "fishingCoordinatesUnknown": "Coordinates unknown; a place name is enough to start.",
+  "fishingApproximatePoint": "The recorded point is approximate (0.01° grid, about 1 km).",
+  "fishingUseLocation": "Use approximate device location",
+  "fishingRemoveLocation": "Remove optional location",
+  "fishingLocationUnavailable": "Location is unavailable. You can start with a place name.",
+  "fishingTarget": "Target species",
+  "fishingChooseTarget": "Choose target species (optional)",
+  "fishingClearTarget": "Clear target species",
+  "fishingMethod": "Fishing method (optional)",
+  "fishingOptional": "Not selected",
+  "fishingOfflineNotice": "Starting saves a private local record and available cached conditions. It does not make a new AI request. Missing facts stay unknown.",
+  "fishingSaveFailed": "Could not save the fishing session. Your input remains available; try again.",
+  "fishingComplete": "Finish locally",
+  "fishingCompleteTitle": "Finish this fishing session?",
+  "fishingCompleteBody": "Save the end time and duration? The record and initial conditions will remain in your history.",
+  "fishingStarted": "Started: {date}",
+  "@fishingStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingEnded": "Ended: {date}",
+  "@fishingEnded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingDuration": "Duration: {hours} h {minutes} min {seconds} s",
+  "@fishingDuration": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingRecordUnavailable": "This local fishing session is unavailable.",
+  "fishingBack": "Back to fishing",
+  "fishingHistory": "Saved fishing sessions",
+  "fishingNoHistory": "No saved sessions yet.",
+  "fishingSnapshotTitle": "Initial conditions",
+  "fishingSnapshotNotice": "This is the saved snapshot from the start. Viewing it does not refresh facts or confirm current fishing rules.",
+  "fishingCaptured": "Captured: {date}",
+  "@fishingCaptured": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingCached": "Saved source data",
+  "fishingCachedAt": "Received: {date}",
+  "@fishingCachedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingAgeAtStart": "Age at session start: {minutes} min",
+  "@fishingAgeAtStart": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingCacheTimeUnknown": "Source retrieval time unknown",
+  "fishingHydrology": "Hydrology",
+  "fishingDepths": "Depths",
+  "fishingRecommendation": "Initial recommendation",
+  "fishingNoMatchingCache": "No matching local data was available at the start.",
+  "fishingScopeUnknown": "The location or context is unknown; unrelated cached facts are not substituted.",
+  "fishingForecastNotice": "Forecast data, not a measurement at your fishing spot.",
+  "fishingSavedRecommendationNotice": "Saved AI interpretation from the start; no new analysis is requested.",
+  "fishingGridPoint": "Condition grid point: {latitude}, {longitude} (approximate)",
+  "@fishingGridPoint": {
+    "placeholders": {
+      "latitude": {
+        "type": "String"
+      },
+      "longitude": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingTransferTitle": "Choose the fishing session to continue",
+  "fishingTransferBody": "Both records will be kept. The other session will be completed now.",
+  "fishingTransferGuest": "Guest session",
+  "fishingTransferAccount": "Account session",
+  "fishingTransferCancel": "Cancel",
+  "fishingTransferFailed": "Could not transfer fishing sessions. Review the active sessions and try again.",
+  "fishingSourceDate": "Source calendar date: {date}",
+  "@fishingSourceDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fishingLocalOnly": "Stored on this device. Session sync is not available yet."
 }

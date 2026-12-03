@@ -11,6 +11,7 @@ import 'package:fishtactix/core/session/session_epoch.dart';
 import 'package:fishtactix/core/session/session_media_retention.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/features/auth/data/auth_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_guest_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -71,23 +72,58 @@ class SessionController extends Notifier<SessionState> {
     if (_current(epoch)) state = const Guest();
   }
 
+  /// Reads only the pending account's conflict, without moving any records.
+  Future<FishingTransferConflict?> guestFishingTransferConflict() async {
+    final current = state;
+    if (current is! ConfirmGuestData) return null;
+    final epoch = _epoch;
+    final handlers = _guestData.whereType<FishingSessionsGuestData>();
+    if (handlers.isEmpty) return null;
+    final conflict = await handlers.first.transferConflict(current.account.id);
+    return _current(epoch) && state is ConfirmGuestData ? conflict : null;
+  }
+
   /// The answer to "move the data from this phone into the account?".
   /// Without consent the guest data is deleted (clean slate).
-  Future<void> resolveGuestData({required bool transfer}) async {
+  Future<void> resolveGuestData({
+    required bool transfer,
+    String? keepActiveFishingSessionId,
+  }) async {
     final current = state;
     if (current is! ConfirmGuestData) {
       return;
     }
     final epoch = _epoch;
     final userId = current.account.id;
-    await _db.transaction(() async {
-      for (final handler in _guestData) {
-        if (!_current(epoch)) return;
-        await (transfer ? handler.transferTo(userId) : handler.discard());
-      }
-    });
-    if (!_current(epoch)) return;
-    await _leaveGuestMode(epoch);
+    try {
+      await _db.transaction(() async {
+        for (final handler in _guestData) {
+          if (!_current(epoch)) throw const _GuestTransferCancelled();
+          if (transfer && handler is FishingSessionsGuestData) {
+            await handler.transferTo(
+              userId,
+              keepActiveSessionId: keepActiveFishingSessionId,
+            );
+          } else {
+            await (transfer ? handler.transferTo(userId) : handler.discard());
+          }
+          if (!_current(epoch)) throw const _GuestTransferCancelled();
+        }
+        if (transfer) {
+          for (final handler in _guestData) {
+            if (!_current(epoch)) throw const _GuestTransferCancelled();
+            await handler.discard();
+            if (!_current(epoch)) throw const _GuestTransferCancelled();
+          }
+        }
+        await (_db.delete(
+          _db.syncState,
+        )..where((row) => row.key.equals(_guestKey))).go();
+        if (!_current(epoch)) throw const _GuestTransferCancelled();
+      });
+    } on _GuestTransferCancelled {
+      return;
+    }
     if (_current(epoch)) state = SignedIn(current.account);
   }
 
@@ -336,3 +372,8 @@ class SessionController extends Notifier<SessionState> {
 
 final sessionControllerProvider =
     NotifierProvider<SessionController, SessionState>(SessionController.new);
+
+/// A context switch must roll back every write in the guest merge.
+class _GuestTransferCancelled implements Exception {
+  const new();
+}

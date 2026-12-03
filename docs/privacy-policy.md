@@ -110,6 +110,12 @@ Fish photo recognition is a separate explicit action for a verified account, usi
 
 The result contains tentative species identification, alternatives and approximate length or weight ranges when the image supports them. A known-size reference does not guarantee a reliable measurement. The App stores the request and result privately; you review and correct them before explicitly confirming a local result. Your entered actual measurements are kept separate from AI estimates and are not included in this image-analysis request. Confirmation does not automatically create a catch or fishing session. Species suggestions do not establish the legality of a catch. External AI calls remain disabled in the current configuration.
 
+### 2.9. Local fishing sessions
+
+Starting a fishing session stores its identifier, start time, place name, any selected waterbody and approximate point, optional target species and method, and a copy of available cached environmental information and an existing recommendation. Missing information remains unknown. You can start with a manually entered place name without granting location access. Completing the session records its end time and duration; it does not by itself establish catch counts or request an AI summary.
+
+These fishing-session records currently remain on the device; starting, reopening or completing them does not upload them or call an external AI provider. Account-owned records are kept locally at sign-out or session expiry and become available again only after sign-in to that same account. Guest records are transferred only with your approval; declining transfer removes the guest records. If both the guest and account have an active session, you choose which to continue; the other is completed at transfer time and both records are kept. Retaining a local record does not provide a cloud backup. The current session feature does not contribute private records to shared fishing-pressure aggregates.
+
 ## 3. Guest Mode
 
 FishTactix provides functionality that can be used without creating an account.
