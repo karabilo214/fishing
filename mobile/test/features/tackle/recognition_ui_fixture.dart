@@ -56,9 +56,21 @@ Future<void> runRecognitionUi(
   await tester.pumpAndSettle();
   await tester.tap(find.byType(CheckboxListTile).first);
   await tester.pumpAndSettle();
+  await tester.scrollUntilVisible(
+    find.text('Confirm'),
+    300,
+    scrollable: find.byType(Scrollable).last,
+  );
+  await tester.pumpAndSettle();
   await tester.tap(find.text('Confirm'));
   await tester.pumpAndSettle();
   expect(fixture.postedKeys, isEmpty);
+  await tester.scrollUntilVisible(
+    find.byKey(const ValueKey('recognition-start')),
+    300,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('recognition-start')));
   await tester.pumpAndSettle();
   expect(

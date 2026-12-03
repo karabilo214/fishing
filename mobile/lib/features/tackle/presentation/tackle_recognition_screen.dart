@@ -12,6 +12,7 @@ import 'package:fishtactix/features/tackle/data/tackle_recognition_repository.da
 import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_recognition.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_editor.dart';
+import 'package:fishtactix/features/tackle/presentation/tackle_info_notice.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_labels.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_photo_picker.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -127,7 +128,7 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text(l.recognitionGate),
+            TackleInfoNotice(l.recognitionGate),
             FilledButton(
               onPressed: () => context.go('/login'),
               child: Text(l.recognitionSignIn),
@@ -166,8 +167,7 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
         key: const ValueKey('recognition-list'),
         padding: const EdgeInsets.all(16),
         children: [
-          Text(l.recognitionOnePhoto),
-          Text(l.recognitionCost),
+          TackleInfoNotice('${l.recognitionOnePhoto}\n\n${l.recognitionCost}'),
           OutlinedButton(
             key: const ValueKey('recognition-choose-photo'),
             onPressed: busy
@@ -193,6 +193,7 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
                   },
             child: Text(l.recognitionChoose),
           ),
+          const SizedBox(height: 12),
           if (asset?.thumbnail != null)
             FutureBuilder<File>(
               future: ref
@@ -208,7 +209,7 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
                     ),
             ),
           if (mediaId != null && !ready) ...[
-            Text(l.recognitionUploadFirst),
+            TackleInfoNotice(l.recognitionUploadFirst),
             if (asset != null && !asset.remoteDeleted)
               FilledButton(
                 onPressed: busy
@@ -221,6 +222,7 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
                 child: Text(l.mediaUpload),
               ),
           ],
+          const SizedBox(height: 12),
           if (saved == null || !saved.pending)
             FilledButton(
               key: const ValueKey('recognition-start'),
@@ -276,13 +278,14 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
                 _ => l.recognitionUnavailable,
               }),
             if (answer != null) ...[
+              const SizedBox(height: 16),
               Text(l.recognitionSaved),
               Text(
                 DateFormat.yMd(l.localeName)
                     .add_Hm()
                     .format(answer.checkedAt.toLocal()),
               ),
-              Text(l.recognitionReviewNotice),
+              TackleInfoNotice(l.recognitionReviewNotice),
               for (final advice in answer.advice)
                 ListTile(
                   title: Text(advice.title),
@@ -369,6 +372,7 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
                         ? (value) => setState(() => attach = value ?? false)
                         : null,
                   ),
+                const SizedBox(height: 16),
                 FilledButton(
                   key: const ValueKey('recognition-apply'),
                   onPressed: !sourceCurrent || selected.isEmpty
@@ -398,6 +402,7 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
               ],
             ],
           ],
+          const SizedBox(height: 16),
           if (records.isNotEmpty)
             ExpansionTile(
               title: Text(l.recognitionSaved),

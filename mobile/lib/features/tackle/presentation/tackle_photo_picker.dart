@@ -7,6 +7,7 @@ import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/media/domain/media_models.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
+import 'package:fishtactix/features/tackle/presentation/tackle_info_notice.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -79,8 +80,9 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
                   data: (assets) => ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
-                      Text(l.tacklePhotoPreviewNotice),
-                      Wrap(
+                      TackleInfoNotice(l.tacklePhotoPreviewNotice),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         spacing: 12,
                         children: [
                           for (final source in ImageSource.values)
@@ -118,6 +120,7 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
                             ),
                         ],
                       ),
+                      const SizedBox(height: 16),
                       for (final asset in assets.where(
                         (asset) =>
                             !asset.remoteDeleted &&
@@ -240,6 +243,8 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
                                     !asset.remoteDeleted &&
                                     jobs?[asset.id] == null)
                                   Wrap(
+                                    spacing: 12,
+                                    runSpacing: 12,
                                     children: [
                                       for (final mode
                                           in MediaQualityMode.values)
@@ -296,6 +301,7 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
                                   }),
                           ),
                         ),
+                      const SizedBox(height: 16),
                       FilledButton(
                         onPressed: busy
                             ? null

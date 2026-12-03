@@ -8,6 +8,7 @@ import 'package:fishtactix/features/tackle/data/tackle_recognition_repository.da
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_recognition.dart';
+import 'package:fishtactix/features/tackle/presentation/tackle_info_notice.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_labels.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_photo_picker.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_recognition_screen.dart';
@@ -351,6 +352,10 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
               child: Text(l.tackleCancel),
             ),
             FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.error,
+                foregroundColor: Theme.of(context).colorScheme.onError,
+              ),
               onPressed: () => Navigator.pop(context, true),
               child: Text(l.tackleDelete),
             ),
@@ -443,6 +448,7 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
                     edited('available');
                   }),
           ),
+          const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: busy
                 ? null
@@ -465,6 +471,7 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
             icon: const Icon(Icons.image_search),
             label: Text(l.tackleRecognize),
           ),
+          const SizedBox(height: 12),
           OutlinedButton.icon(
             onPressed: busy
                 ? null
@@ -485,7 +492,7 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
             icon: const Icon(Icons.photo_library),
             label: Text('${l.tacklePhotos}: ${photos.length}'),
           ),
-          Text(
+          TackleInfoNotice(
             widget.ownerId == guestUserId
                 ? l.tackleLocalNotice
                 : l.tackleSyncNotice,
@@ -519,7 +526,11 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
                 initial!.archived ? l.tackleRestore : l.tackleArchive,
               ),
             ),
+            const SizedBox(height: 12),
             TextButton(
+              style: TextButton.styleFrom(
+                foregroundColor: Theme.of(context).colorScheme.error,
+              ),
               onPressed: busy ? null : () => run(remove),
               child: Text(l.tackleDelete),
             ),

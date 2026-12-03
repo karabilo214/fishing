@@ -219,6 +219,7 @@ class _UnitsSection extends ConsumerWidget {
             title: title,
             options: options,
             value: _unitValue(prefs, kind),
+            stacked: kind == 'speed' || kind == 'pressure',
             onChanged: (value) => repo.updateUnit(prefs.userId, kind, value),
           ),
       ],
@@ -349,31 +350,43 @@ class _UnitRow extends StatelessWidget {
     required this.options,
     required this.value,
     required this.onChanged,
+    this.stacked = false,
   });
 
   final String title;
   final Map<String, String> options;
   final String value;
   final ValueChanged<String> onChanged;
+  final bool stacked;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 6),
-    child: Row(
-      children: [
-        Expanded(child: Text(title)),
-        SegmentedButton<String>(
-          showSelectedIcon: false,
-          segments: [
-            for (final MapEntry(:key, :value) in options.entries)
-              ButtonSegment(value: key, label: Text(value)),
-          ],
-          selected: {value},
-          onSelectionChanged: (selection) => onChanged(selection.single),
-        ),
+  Widget build(BuildContext context) {
+    final control = SegmentedButton<String>(
+      expandedInsets: stacked ? EdgeInsets.zero : null,
+      showSelectedIcon: false,
+      segments: [
+        for (final MapEntry(:key, :value) in options.entries)
+          ButtonSegment(value: key, label: Text(value)),
       ],
-    ),
-  );
+      selected: {value},
+      onSelectionChanged: (selection) => onChanged(selection.single),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [Text(title), const SizedBox(height: 8), control],
+            )
+          : Row(
+              children: [
+                Expanded(child: Text(title)),
+                control,
+              ],
+            ),
+    );
+  }
 }
 
 class _NicknameField extends StatefulWidget {
