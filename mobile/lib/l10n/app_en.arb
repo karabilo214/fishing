@@ -1320,15 +1320,47 @@
   "fishingSummaryOpenCatch": "Open catch card",
   "fishingSummaryNoCatchMarks": "No catch marks recorded. The actual catch remains unknown.",
   "fishingSummaryInitialConditions": "The saved initial conditions are shown below.",
-  "homeNearbyLake": "Lake nearby",
-  "homeNearbyRiver": "River nearby",
-  "homeNearbyWaterbody": "Waterbody nearby",
+  "fishingAutoTitle": "Automatic finish",
+  "fishingAutoSettingBody": "While the app is open, finish after 30 minutes of continuously observed distance from the original waterbody. Missing location or a reliable boundary never ends a session. This option is stored on this device. A gap of 60 seconds without a fresh valid position resets the observation period.",
+  "fishingAutoOff": "Automatic finish is off. Finish the session manually.",
+  "fishingAutoChecking": "Checking fresh location while the app is open.",
+  "fishingAutoInside": "No confirmed departure from the original waterbody.",
+  "fishingAutoWaiting": "Distance observed. A fresh, uninterrupted 30-minute observation is required before finishing.",
+  "fishingAutoGpsUnavailable": "Fresh location is unavailable; the countdown has been reset. Manual finish remains available.",
+  "fishingAutoBoundaryUnavailable": "A reliable boundary of the original waterbody is unavailable. Finish manually.",
+  "fishingAutoUnavailable": "Automatic finish is unavailable. Manual finish remains available.",
+  "fishingAutoPaused": "Observation is paused; the countdown has been reset.",
+  "fishingAutoRetry": "Check again",
+  "fishingAutoCompleted": "Finished automatically after the confirmed observation period.",
+  "fishingAutoEvidenceTitle": "Automatic completion record",
+  "fishingAutoCandidateLabel": "First observed departure (approximate)",
+  "fishingAutoDetectedLabel": "Completion confirmed",
+  "fishingAutoDistanceLabel": "Distance from mapped boundary",
+  "fishingAutoAccuracyLabel": "Reported position accuracy",
+  "fishingAutoContourNotice": "The source contour is not a measurement of the current shoreline. No completion decision uses a lake centre or a tile edge.",
+  "fishingAutoRadii": "Boundary distances: lakes and reservoirs {lake}; rivers {river}; seas and oceans {sea}.",
+  "@fishingAutoRadii": {
+    "placeholders": {
+      "lake": {
+        "type": "String"
+      },
+      "river": {
+        "type": "String"
+      },
+      "sea": {
+        "type": "String"
+      }
+    }
+  },
   "fishingPlaceTitle": "Your fishing spot",
   "fishingPlaceCapture": "Take a place photo",
   "fishingStageGrid": "Grid",
   "fishingStageGridNotice": "A1–C3 are parts of the photo, not distances.",
   "fishingPlaceAnalyze": "Analyse this place · 1 unit",
   "fishingPlacePhotoUnavailable": "Place photo is unavailable on this device.",
+  "homeNearbyLake": "Lake nearby",
+  "homeNearbyRiver": "River nearby",
+  "homeNearbyWaterbody": "Waterbody nearby",
   "fishingFinishShort": "Finish",
   "fishingSuggestedTitle": "Possible species",
   "fishingSuggestedRegional": "From the regional forecast",
@@ -1338,5 +1370,6 @@
   "photoAnalysisDisclosure": "Your private prepared photo (up to 1024 pixels on its longest side) and available waterbody and depth facts are sent to the configured AI provider. Coordinates and your fishing history are not included. Visible observations and assumptions are kept separate.",
   "photoAnalysisFrameNotice": "A1–C3 refer to this photo frame only. They are not coordinates, distances or measured depths.",
   "photoAnalysisObservations": "Visible observations",
-  "photoAnalysisAssumptions": "AI assumptions"
+  "photoAnalysisAssumptions": "AI assumptions",
+  "fishingAutoEvidenceUnavailable": "Automatic completion details are unavailable. The fishing record is preserved."
 }

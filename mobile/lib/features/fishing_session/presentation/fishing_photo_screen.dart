@@ -1,4 +1,5 @@
 import 'package:fishtactix/app/router.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_auto_coordinator.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_place_photo_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
@@ -31,6 +32,7 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
   late final MediaOwnerContext access = ref.read(mediaOwnerContextProvider);
   bool busy = false;
   bool grid = true;
+  String? _autoNoticeSessionId;
 
   bool get current =>
       mounted &&
@@ -72,13 +74,16 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
     );
   }
 
-  Future<void> more() async {
+  Future<void> more({String? completedSessionId}) async {
     if (!current || busy) return;
     clearNotice();
     await Navigator.of(context, rootNavigator: true).push<void>(
       MaterialPageRoute(
-        builder: (_) =>
-            FishingScreen(initialInput: widget.initialInput, detailsMode: true),
+        builder: (_) => FishingScreen(
+          initialInput: widget.initialInput,
+          initialSessionId: completedSessionId,
+          detailsMode: true,
+        ),
       ),
     );
   }
@@ -105,6 +110,30 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
       );
     }
     final owner = access.ownerId!;
+    ref.listen(fishingAutoUiProvider, (_, next) {
+      final state = next.value;
+      final id = state?.sessionId;
+      if (!current ||
+          state?.owner != owner ||
+          state?.phase != 'completed' ||
+          id == null ||
+          id == _autoNoticeSessionId) {
+        return;
+      }
+      _autoNoticeSessionId = id;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!current) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l.fishingAutoCompleted),
+            action: SnackBarAction(
+              label: l.fishingSummaryTitle,
+              onPressed: () => more(completedSessionId: id),
+            ),
+          ),
+        );
+      });
+    });
     final active = ref.watch(activeFishingSessionProvider(owner));
     final session = active.value;
     final photos = session == null

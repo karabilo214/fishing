@@ -9,6 +9,7 @@ import 'package:fishtactix/core/sync/tackle_media_coordinator.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/core/theme/theme_mode_controller.dart';
 import 'package:fishtactix/features/fish_recognition/data/fish_recognition_repository.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_auto_lifecycle.dart';
 import 'package:fishtactix/features/tackle/data/tackle_recognition_repository.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -55,25 +56,27 @@ class _FishTactixAppState extends ConsumerState<FishTactixApp> {
       ..watch(tackleRecognitionCoordinatorProvider)
       ..watch(fishRecognitionCoordinatorProvider);
 
-    return MaterialApp.router(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
-      highContrastTheme: AppTheme.highContrastLight(),
-      highContrastDarkTheme: AppTheme.highContrastDark(),
-      themeMode: ref.watch(themeModeControllerProvider),
-      locale: ref.watch(localeControllerProvider),
-      // Flutter 3.50 moved Material into the material_ui package: its own
-      // delegates are required (the generated list still references the
-      // framework ones, which material_ui's MaterialApp does not look up).
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
-      supportedLocales: AppLocalizations.supportedLocales,
-      scaffoldMessengerKey: rootMessengerKey,
-      routerConfig: ref.watch(routerProvider),
-      debugShowCheckedModeBanner: false,
+    return FishingAutoLifecycle(
+      child: MaterialApp.router(
+        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+        theme: AppTheme.light(),
+        darkTheme: AppTheme.dark(),
+        highContrastTheme: AppTheme.highContrastLight(),
+        highContrastDarkTheme: AppTheme.highContrastDark(),
+        themeMode: ref.watch(themeModeControllerProvider),
+        locale: ref.watch(localeControllerProvider),
+        // Flutter 3.50 moved Material into the material_ui package: its own
+        // delegates are required (the generated list still references the
+        // framework ones, which material_ui's MaterialApp does not look up).
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        scaffoldMessengerKey: rootMessengerKey,
+        routerConfig: ref.watch(routerProvider),
+        debugShowCheckedModeBanner: false,
+      ),
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_auto_completion.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_summary.dart';
@@ -93,6 +94,7 @@ class FishingSummaryRepository {
             db.fishingSessions,
             db.fishingEvents,
             db.catchDetails,
+            db.fishingCompletionEvidence,
             db.syncState,
           },
         )
@@ -185,8 +187,34 @@ class FishingSummaryRepository {
         }
         if (!detail.deleted) details[detail.eventId] = detail;
       }
+      final completionRow =
+          await (db.select(db.fishingCompletionEvidence)..where(
+                (r) => r.ownerId.equals(owner) & r.sessionId.equals(sessionId),
+              ))
+              .getSingleOrNull();
+      FishingAutoCompletionEvidence? completion;
+      var completionEvidenceUnavailable = false;
+      if (completionRow != null) {
+        try {
+          final parsed = FishingAutoCompletionEvidence(
+            catchObject(jsonDecode(completionRow.payload)),
+          );
+          if (parsed.ownerId != owner ||
+              parsed.sessionId != sessionId ||
+              parsed.detectedAt != session.endedAt) {
+            completionEvidenceUnavailable = true;
+          } else {
+            completion = parsed;
+          }
+        } on Object {
+          // Optional derived evidence must not erase valid factual history.
+          completionEvidenceUnavailable = true;
+        }
+      }
       if (!await _allowed(owner, captured, generation)) return null;
       return FishingSessionSummary(
+        completionEvidence: completion,
+        completionEvidenceUnavailable: completionEvidenceUnavailable,
         session: session,
         events: events,
         details: details,

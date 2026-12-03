@@ -31,6 +31,8 @@
         </include>
     </source>
     <php>
+        <!-- Whole-monolith architecture analysis caches ASTs; runtime app limits are unchanged. -->
+        <ini name="memory_limit" value="1G"/>
         <!-- Tests always run against a real PostgreSQL + PostGIS database (spec §33), never SQLite. -->
         <env name="APP_ENV" value="testing" force="true"/>
         <!-- Private provider configuration must never select test transports. -->

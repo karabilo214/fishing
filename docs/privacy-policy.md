@@ -128,6 +128,14 @@ For an analysis, the server prepares a private, metadata-cleaned copy with its l
 
 The result separates visible observations from tentative assumptions. Frame cells do not establish coordinates, distances or depths, and the analysis does not confirm fish presence or lawful access. Requests and results are stored privately; opening an existing result does not reanalyse the photograph. Leaving an account clears the local analysis cache while keeping the separately retained local fishing-session records described in section 2.9. External AI calls remain disabled in the current configuration.
 
+### 2.11. Foreground automatic fishing completion
+
+The device-local automatic-finish setting is enabled by default and can be disabled in settings. While the App is open in the foreground and an active fishing session has a supported, reliably identified original waterbody contour, the App can observe already-permitted fresh device positions. It compares distance from that mapped contour with the reported position uncertainty. The departure distances are 1 km for lakes and reservoirs, 2 km for rivers and 5 km for seas or oceans; a missing or unsupported complete contour leaves manual completion available.
+
+Automatic completion requires 30 minutes of continuously observed departure. Moving the App out of the foreground, returning near the waterbody, losing location access or reaching a gap of 60 seconds without a fresh valid position resets the observation period. This feature does not request background location permission, start a location foreground service or use last-known positions to fill gaps. It does not collect a route history or send these sensor positions to the server.
+
+The first observed departure time is stored separately as an approximate departure, while the session end time is the later confirmation time. The private local completion record stores distance, reported uncertainty, observation/confirmation times and the mapped contour's source and revision, rather than the sensor coordinates. Missing bite or catch records still do not establish zero fishing results. Automatically completed sessions and their recorded facts remain available in local history under the same account and guest-transfer rules as section 2.9.
+
 ## 3. Guest Mode
 
 FishTactix provides functionality that can be used without creating an account.

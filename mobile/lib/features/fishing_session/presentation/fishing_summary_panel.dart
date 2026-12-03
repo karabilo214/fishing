@@ -8,6 +8,7 @@ import 'package:fishtactix/features/catches/presentation/catch_ai_picker.dart';
 import 'package:fishtactix/features/catches/presentation/catch_detail_editor.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_summary_repository.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_summary.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_auto_status.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_format.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_target_label.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
@@ -91,6 +92,10 @@ class _SummaryState extends ConsumerState<FishingSummaryPanel> {
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         Text(l.fishingSummaryCompleteness),
+        if (summary.completionEvidenceUnavailable)
+          Text(l.fishingAutoEvidenceUnavailable),
+        if (summary.completionEvidence case final evidence?)
+          FishingAutoEvidencePanel(evidence: evidence),
         if (summary.durationSeconds case final int seconds)
           Text(
             l.fishingDuration(

@@ -1039,15 +1039,47 @@
   "fishingSummaryOpenCatch": "Fangkarte öffnen",
   "fishingSummaryNoCatchMarks": "Keine Fangmarkierungen erfasst. Der tatsächliche Fang bleibt unbekannt.",
   "fishingSummaryInitialConditions": "Die gespeicherten Anfangsbedingungen werden unten angezeigt.",
-  "homeNearbyLake": "See in der Nähe",
-  "homeNearbyRiver": "Fluss in der Nähe",
-  "homeNearbyWaterbody": "Gewässer in der Nähe",
+  "fishingAutoTitle": "Automatischer Abschluss",
+  "fishingAutoSettingBody": "Bei geöffneter App nach 30 Minuten durchgehend beobachteten Abstands vom ursprünglichen Gewässer abschließen. Ohne Position oder verlässliche Grenze wird nicht abgeschlossen. Diese Option gilt auf diesem Gerät. Nach 60 Sekunden ohne neue verlässliche Position beginnt die Beobachtungszeit erneut.",
+  "fishingAutoOff": "Automatischer Abschluss ist aus. Beenden Sie das Angeln manuell.",
+  "fishingAutoChecking": "Aktuelle Position wird bei geöffneter App geprüft.",
+  "fishingAutoInside": "Keine bestätigte Entfernung vom ursprünglichen Gewässer.",
+  "fishingAutoWaiting": "Abstand erkannt. Vor dem Abschluss sind 30 Minuten durchgehende Beobachtung mit aktuellen Positionen erforderlich.",
+  "fishingAutoGpsUnavailable": "Aktuelle Position nicht verfügbar; die Wartezeit wurde zurückgesetzt. Manueller Abschluss bleibt möglich.",
+  "fishingAutoBoundaryUnavailable": "Keine verlässliche Grenze des ursprünglichen Gewässers verfügbar. Bitte manuell abschließen.",
+  "fishingAutoUnavailable": "Automatischer Abschluss nicht verfügbar. Manueller Abschluss bleibt möglich.",
+  "fishingAutoPaused": "Beobachtung pausiert; die Wartezeit wurde zurückgesetzt.",
+  "fishingAutoRetry": "Erneut prüfen",
+  "fishingAutoCompleted": "Nach dem bestätigten Beobachtungszeitraum automatisch abgeschlossen.",
+  "fishingAutoEvidenceTitle": "Aufzeichnung des automatischen Abschlusses",
+  "fishingAutoCandidateLabel": "Erstmals beobachtete Entfernung (ungefähr)",
+  "fishingAutoDetectedLabel": "Abschluss bestätigt",
+  "fishingAutoDistanceLabel": "Abstand von der kartierten Grenze",
+  "fishingAutoAccuracyLabel": "Gemeldete Positionsgenauigkeit",
+  "fishingAutoContourNotice": "Die Quellkontur ist keine Messung der aktuellen Uferlinie. Für den Abschluss werden weder Seezentrum noch Kachelrand verwendet.",
+  "fishingAutoRadii": "Abstände von der Grenze: Seen und Stauseen {lake}; Flüsse {river}; Meere und Ozeane {sea}.",
+  "@fishingAutoRadii": {
+    "placeholders": {
+      "lake": {
+        "type": "String"
+      },
+      "river": {
+        "type": "String"
+      },
+      "sea": {
+        "type": "String"
+      }
+    }
+  },
   "fishingPlaceTitle": "Dein Angelplatz",
   "fishingPlaceCapture": "Angelplatz fotografieren",
   "fishingStageGrid": "Raster",
   "fishingStageGridNotice": "A1–C3 sind Bildbereiche, keine Entfernungen.",
   "fishingPlaceAnalyze": "Angelplatz analysieren · 1 Einheit",
   "fishingPlacePhotoUnavailable": "Das Platzfoto ist auf diesem Gerät nicht verfügbar.",
+  "homeNearbyLake": "See in der Nähe",
+  "homeNearbyRiver": "Fluss in der Nähe",
+  "homeNearbyWaterbody": "Gewässer in der Nähe",
   "fishingFinishShort": "Beenden",
   "fishingSuggestedTitle": "Mögliche Fischarten",
   "fishingSuggestedRegional": "Aus der regionalen Prognose",
@@ -1057,5 +1089,6 @@
   "photoAnalysisDisclosure": "Dein vorbereitetes privates Foto (höchstens 1024 Pixel an der längsten Seite) und verfügbare Gewässer- und Tiefenangaben werden an den konfigurierten KI-Anbieter gesendet. Koordinaten und dein Angelverlauf werden nicht übermittelt. Sichtbare Beobachtungen und Annahmen werden getrennt angezeigt.",
   "photoAnalysisFrameNotice": "A1–C3 bezeichnen nur Teile dieses Bildes. Sie sind keine Koordinaten, Entfernungen oder gemessenen Tiefen.",
   "photoAnalysisObservations": "Sichtbare Beobachtungen",
-  "photoAnalysisAssumptions": "KI-Annahmen"
+  "photoAnalysisAssumptions": "KI-Annahmen",
+  "fishingAutoEvidenceUnavailable": "Angaben zum automatischen Abschluss sind nicht verfügbar. Der Angeleintrag bleibt erhalten."
 }

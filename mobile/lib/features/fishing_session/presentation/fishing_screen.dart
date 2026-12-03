@@ -1,5 +1,7 @@
+import 'package:fishtactix/features/fishing_session/data/fishing_auto_coordinator.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_auto_status.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_events_panel.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_format.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_snapshot_view.dart';
@@ -17,8 +19,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FishingScreen extends ConsumerStatefulWidget {
-  const new({this.initialInput, this.detailsMode = false, super.key});
+  const new({
+    this.initialInput,
+    this.initialSessionId,
+    this.detailsMode = false,
+    super.key,
+  });
   final FishingStartInput? initialInput;
+  final String? initialSessionId;
   final bool detailsMode;
   @override
   ConsumerState<FishingScreen> createState() => _FishingScreenState();
@@ -34,7 +42,7 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
   late GridPoint? point = widget.initialInput?.point;
   late SpeciesSelection? target = widget.initialInput?.targetSpecies;
   late String? method = widget.initialInput?.method;
-  String? selectedId;
+  late String? selectedId = widget.initialSessionId;
   bool busy = false;
   bool get current =>
       mounted &&
@@ -191,6 +199,19 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    ref.listen(fishingAutoUiProvider, (_, next) {
+      final completed = next.value;
+      if (!current ||
+          completed?.phase != 'completed' ||
+          completed?.owner != access.ownerId ||
+          completed?.sessionId == null) {
+        return;
+      }
+      setState(() => selectedId = completed!.sessionId);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (current && scroll.hasClients) scroll.jumpTo(0);
+      });
+    });
     final owner = ref.watch(fishingOwnerProvider);
     ref.watch(mediaOwnerContextProvider);
     if (owner == null || !current) {
@@ -235,6 +256,11 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
               session.status == 'active' ? l.fishingActive : l.fishingCompleted,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
+            if (session.status == 'active')
+              FishingAutoStatusPanel(
+                owner: session.ownerId,
+                sessionId: session.id,
+              ),
             if (session.status == 'completed')
               FishingSummaryPanel(
                 owner: session.ownerId,

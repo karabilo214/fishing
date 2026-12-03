@@ -1,4 +1,5 @@
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_auto_completion.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 
@@ -61,6 +62,8 @@ class FishingSessionSummary {
     required this.session,
     required List<FishingSessionEvent> events,
     required Map<String, FishingCatchDetails> details,
+    this.completionEvidence,
+    this.completionEvidenceUnavailable = false,
   }) : events = List.unmodifiable(events.where((event) => !event.deleted)),
        records = List.unmodifiable([
          for (final event in events)
@@ -88,6 +91,8 @@ class FishingSessionSummary {
     }
   }
   final FishingSession session;
+  final FishingAutoCompletionEvidence? completionEvidence;
+  final bool completionEvidenceUnavailable;
   final List<FishingSessionEvent> events;
   final List<FishingCatchSummaryRecord> records;
   int get sessionVersion => session.version;

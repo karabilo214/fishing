@@ -66,6 +66,8 @@ final class WaterbodyResource extends JsonResource
             ],
             'distance_m' => $w->distanceM,
             'geometry' => $w->geometry,
+            /** Separate source receipt for local auto-completion; a drawing outline is not sufficient. */
+            'auto_completion_boundary' => $w->autoCompletionBoundary === null ? null : new WaterbodyAutoBoundaryResource($w->autoCompletionBoundary),
             'source' => ['id' => $w->source, 'record' => $w->sourceId],
         ];
     }

@@ -9,6 +9,7 @@ import 'package:fishtactix/core/session/session_sign_out.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/core/theme/theme_mode_controller.dart';
 import 'package:fishtactix/features/auth/presentation/google_button.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_auto_settings.dart';
 import 'package:fishtactix/features/profile/data/profile_repository.dart';
 import 'package:fishtactix/features/profile/presentation/profile_labels.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -32,8 +33,8 @@ final StreamProvider<Preference?> _guestPreferencesProvider =
           ref.watch(profileRepositoryProvider).watchPreferences(guestUserId),
     );
 
-/// Profile and settings. Every change is saved locally at once and synced
-/// in the background, so it works without a connection. A guest sees the
+/// Profile fields sync in the background; device settings stay local.
+/// Both work without a connection. A guest sees the
 /// local settings and an invitation to sign in.
 class ProfileScreen extends ConsumerWidget {
   const new({super.key});
@@ -137,6 +138,7 @@ class _ProfileForm extends ConsumerWidget {
         ),
         if (view.preferences case final Preference prefs)
           _UnitsSection(prefs: prefs),
+        const FishingAutoSettingsTile(),
         const _LanguageSection(),
         const _ThemeSection(),
         const SizedBox(height: 32),
@@ -192,6 +194,7 @@ class _GuestProfile extends ConsumerWidget {
           ),
         ),
         if (prefs != null) _UnitsSection(prefs: prefs),
+        const FishingAutoSettingsTile(),
         const _LanguageSection(),
         const _ThemeSection(),
       ],

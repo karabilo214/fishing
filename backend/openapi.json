@@ -9349,6 +9349,84 @@
                 ],
                 "title": "VerifyEmailRequest"
             },
+            "WaterbodyAutoBoundaryResource": {
+                "type": "object",
+                "properties": {
+                    "schema_version": {
+                        "type": "string",
+                        "const": "waterbody-auto-boundary/v1"
+                    },
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "reason": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "source": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "record": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "record"
+                        ]
+                    },
+                    "basis": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "geometry_json": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Exact UTF-8 GeoJSON bytes; no map simplification. Hash this string before decoding."
+                    },
+                    "geometry_sha256": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "revision": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "SHA-256 of JSON [waterbody_id, kind, source.id, source.record, geometry_sha256]."
+                    }
+                },
+                "required": [
+                    "schema_version",
+                    "waterbody_id",
+                    "status",
+                    "reason",
+                    "kind",
+                    "source",
+                    "basis",
+                    "geometry_json",
+                    "geometry_sha256",
+                    "revision"
+                ],
+                "title": "WaterbodyAutoBoundaryResource"
+            },
             "WaterbodyDepthsResource": {
                 "type": "object",
                 "properties": {
@@ -10062,6 +10140,17 @@
                         ],
                         "additionalProperties": {}
                     },
+                    "auto_completion_boundary": {
+                        "anyOf": [
+                            {
+                                "description": "Separate source receipt for local auto-completion; a drawing outline is not sufficient.",
+                                "$ref": "#/components/schemas/WaterbodyAutoBoundaryResource"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ]
+                    },
                     "source": {
                         "type": "object",
                         "properties": {
@@ -10096,6 +10185,7 @@
                     "image",
                     "distance_m",
                     "geometry",
+                    "auto_completion_boundary",
                     "source"
                 ],
                 "title": "WaterbodyResource"

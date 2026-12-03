@@ -20,6 +20,7 @@ import 'waterbody_names_test.dart' show namedWaterbody;
 
 Map<String, Object?> namedDetails({bool legacy = false, bool empty = false}) =>
     {
+      'auto_completion_boundary': null,
       ...namedWaterbody(),
       if (empty) 'names': <String, Object?>{},
       if (empty) 'name_sources': <String, Object?>{},
@@ -178,6 +179,29 @@ void main() {
       restoredSessions.dispose();
     },
   );
+
+  test('legacy boundary refreshes once; unavailable does not loop', () async {
+    final repo = MapRepository(db, api, clock: () => now);
+    final legacy = namedDetails(empty: true)
+      ..remove('auto_completion_boundary');
+    serve(legacy);
+    await repo.fetchAt(50, 20);
+    expect((await repo.watchWaterbody(id).first)!.isStale(now), isTrue);
+    serve({
+      ...namedDetails(empty: true),
+      'auto_completion_boundary': {'status': 'unavailable'},
+    });
+    for (var open = 0; open < 2; open++) {
+      final saved = (await repo.watchWaterbody(id).first)!;
+      if (saved.isStale(now)) await repo.fetchAt(50, 20);
+    }
+    expect((await repo.watchWaterbody(id).first)!.isStale(now), isFalse);
+    expect(
+      http.requests.where((r) => r.path == '/waterbodies/$id'),
+      hasLength(2),
+    );
+    repo.dispose();
+  });
 
   test('fresh v1 nearby upgrades once; v2 empty names does not loop', () async {
     await db

@@ -1039,15 +1039,47 @@
   "fishingSummaryOpenCatch": "Відкрити картку улову",
   "fishingSummaryNoCatchMarks": "Позначок улову немає. Фактичний улов залишається невідомим.",
   "fishingSummaryInitialConditions": "Збережені початкові умови наведено нижче.",
-  "homeNearbyLake": "Озеро поруч",
-  "homeNearbyRiver": "Річка поруч",
-  "homeNearbyWaterbody": "Водойма поруч",
+  "fishingAutoTitle": "Автозавершення",
+  "fishingAutoSettingBody": "Поки застосунок відкрито, завершувати після 30 хвилин безперервно спостережуваного віддалення від початкової водойми. Без позиції або достовірної межі риболовля не завершиться. Налаштування зберігається на цьому пристрої. Якщо 60 секунд немає нового достовірного виміру, відлік починається знову.",
+  "fishingAutoOff": "Автозавершення вимкнено. Завершіть риболовлю вручну.",
+  "fishingAutoChecking": "Перевіряємо свіжу позицію, поки застосунок відкрито.",
+  "fishingAutoInside": "Підтвердженого віддалення від початкової водойми немає.",
+  "fishingAutoWaiting": "Віддалення помічено. До завершення потрібні 30 хвилин безперервного спостереження зі свіжою позицією.",
+  "fishingAutoGpsUnavailable": "Свіжа позиція недоступна; відлік скинуто. Можна завершити вручну.",
+  "fishingAutoBoundaryUnavailable": "Достовірна межа початкової водойми недоступна. Завершіть вручну.",
+  "fishingAutoUnavailable": "Автозавершення недоступне. Можна завершити вручну.",
+  "fishingAutoPaused": "Спостереження призупинено; відлік скинуто.",
+  "fishingAutoRetry": "Перевірити ще раз",
+  "fishingAutoCompleted": "Завершено автоматично після підтвердженого періоду спостереження.",
+  "fishingAutoEvidenceTitle": "Запис автозавершення",
+  "fishingAutoCandidateLabel": "Перше виявлення віддалення (приблизно)",
+  "fishingAutoDetectedLabel": "Завершення підтверджено",
+  "fishingAutoDistanceLabel": "Відстань від межі на карті",
+  "fishingAutoAccuracyLabel": "Заявлена похибка позиції",
+  "fishingAutoContourNotice": "Початковий контур не є вимірюванням поточного берега. Рішення не приймається за центром озера або краєм тайла.",
+  "fishingAutoRadii": "Відстані від межі: озера та водосховища {lake}; річки {river}; моря й океани {sea}.",
+  "@fishingAutoRadii": {
+    "placeholders": {
+      "lake": {
+        "type": "String"
+      },
+      "river": {
+        "type": "String"
+      },
+      "sea": {
+        "type": "String"
+      }
+    }
+  },
   "fishingPlaceTitle": "Ваше місце риболовлі",
   "fishingPlaceCapture": "Сфотографувати місце",
   "fishingStageGrid": "Сітка",
   "fishingStageGridNotice": "A1–C3 — ділянки фото, а не відстані.",
   "fishingPlaceAnalyze": "Аналіз місця · 1 одиниця",
   "fishingPlacePhotoUnavailable": "Фото місця недоступне на цьому пристрої.",
+  "homeNearbyLake": "Озеро поруч",
+  "homeNearbyRiver": "Річка поруч",
+  "homeNearbyWaterbody": "Водойма поруч",
   "fishingFinishShort": "Завершити",
   "fishingSuggestedTitle": "Можливі види",
   "fishingSuggestedRegional": "За регіональним прогнозом",
@@ -1057,5 +1089,6 @@
   "photoAnalysisDisclosure": "Приватне підготовлене фото (до 1024 пікселів за довгою стороною) і доступні відомості про водойму та глибини передаються налаштованому постачальнику ШІ. Координати та історія риболовлі не передаються. Видимі спостереження та припущення показуються окремо.",
   "photoAnalysisFrameNotice": "A1–C3 — лише ділянки цього кадру. Це не координати, відстані чи виміряні глибини.",
   "photoAnalysisObservations": "Видимі спостереження",
-  "photoAnalysisAssumptions": "Припущення ШІ"
+  "photoAnalysisAssumptions": "Припущення ШІ",
+  "fishingAutoEvidenceUnavailable": "Відомості про автозавершення недоступні. Запис риболовлі збережено."
 }

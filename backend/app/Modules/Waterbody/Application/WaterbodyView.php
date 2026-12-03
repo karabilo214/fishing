@@ -37,6 +37,7 @@ final readonly class WaterbodyView
         public ?array $outlinePreview = null,
         public ?WaterbodyImage $image = null,
         public array $localizedNames = [],
+        public ?WaterbodyAutoBoundary $autoCompletionBoundary = null,
     ) {}
 
     public static function fromRow(stdClass $row): self
@@ -72,6 +73,15 @@ final readonly class WaterbodyView
             self::json($row->outline_preview ?? null),
             WaterbodyImage::fromRow($row),
             $localized,
+            property_exists($row, 'auto_boundary_geometry_json')
+                ? WaterbodyAutoBoundary::fromStoredContour(
+                    self::string($row->id),
+                    self::string($row->kind),
+                    self::string($row->source),
+                    self::string($row->source_id),
+                    self::optionalString($row->auto_boundary_geometry_json),
+                )
+                : null,
         );
     }
 

@@ -172,6 +172,7 @@ class WaterbodyDetails {
     this.sourceRecord,
     this.nameSource,
     this.countryCode,
+    this.autoCompletionBoundaryProjected = false,
   });
 
   factory fromJson(Map<String, Object?> json) {
@@ -181,6 +182,9 @@ class WaterbodyDetails {
       sourceRecord:
           (json['source'] as Map<String, Object?>?)?['record'] as String?,
       nameSource: json['name_source'] as String?,
+      autoCompletionBoundaryProjected: json.containsKey(
+        'auto_completion_boundary',
+      ),
       countryCode: json['country_code'] as String?,
       kind: switch (json['kind']) {
         'reservoir' => WaterbodyKind.reservoir,
@@ -199,6 +203,7 @@ class WaterbodyDetails {
   final String? sourceRecord;
   final String? nameSource;
   final String? countryCode;
+  final bool autoCompletionBoundaryProjected;
   final WaterbodyKind kind;
   final double? areaM2;
 
@@ -263,6 +268,7 @@ class WaterbodyFacts {
   bool isStale(DateTime now) =>
       details == null ||
       !summary.names.projected ||
+      !details!.autoCompletionBoundaryProjected ||
       now.difference(fetchedAt) >= refreshAfter;
 
   bool weatherIsStale(DateTime now) {

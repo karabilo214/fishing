@@ -80,7 +80,11 @@ final readonly class WaterbodyQueries
     public function find(string $id, float $simplifyTolerance = 0.0001): ?WaterbodyView
     {
         $row = $this->db->selectOne(
-            'SELECT ' . self::COLUMNS . ', ST_AsGeoJSON(ST_Multi(ST_SimplifyPreserveTopology(shape.geom, ?)), 6) AS geometry, ' . self::OUTLINE_PREVIEW . '
+            'SELECT ' . self::COLUMNS . ', ST_AsGeoJSON(ST_Multi(ST_SimplifyPreserveTopology(shape.geom, ?)), 6) AS geometry,
+                CASE WHEN w.source = \'hydrolakes-v10\' AND w.kind IN (\'lake\', \'reservoir\', \'regulated_lake\')
+                    AND w.geom IS NOT NULL AND NOT ST_IsEmpty(w.geom) AND ST_IsValid(w.geom)
+                    AND ST_Covers(ST_MakeEnvelope(-180, -90, 180, 90, 4326), w.geom)
+                    THEN ST_AsGeoJSON(w.geom, 9, 0) END AS auto_boundary_geometry_json, ' . self::OUTLINE_PREVIEW . '
              FROM waterbodies w CROSS JOIN LATERAL (SELECT COALESCE(w.geom,w.river_centerline) AS geom) shape ' . self::NAMES . ' ' . self::IMAGES . ' WHERE w.id = ?',
             [$simplifyTolerance, $id],
         );

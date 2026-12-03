@@ -69,6 +69,30 @@ void main() {
     await sessions.complete('guest', session);
   }
 
+  test(
+    'invalid completion evidence does not hide factual completed history',
+    () async {
+      await sessions.recordCatch('guest', session, eventId: key(77));
+      await complete();
+      await db
+          .into(db.fishingCompletionEvidence)
+          .insert(
+            FishingCompletionEvidenceCompanion.insert(
+              ownerId: 'guest',
+              sessionId: session,
+              payload: '{"invalid":true}',
+            ),
+          );
+      final summary = await summaries.read('guest', session);
+      expect(summary, isNotNull);
+      expect(summary!.catchMarks, 1);
+      expect(summary.biteMarks, 1);
+      expect(summary.durationSeconds, 3600);
+      expect(summary.completionEvidence, isNull);
+      expect(summary.completionEvidenceUnavailable, isTrue);
+      expect(summary.completeness, FishingSummaryCompleteness.unknown);
+    },
+  );
   test('active has no summary; empty completed has unknown completeness not verified zero fish', () async {
     expect(await summaries.read('guest', session), isNull);
     await complete();

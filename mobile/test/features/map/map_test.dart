@@ -110,6 +110,7 @@ void main() {
             'name': name,
             'names': <String, Object?>{},
             'name_sources': <String, Object?>{},
+            'auto_completion_boundary': null,
             'kind': 'reservoir',
             'area_m2': 1234567.0,
             'centroid': {'latitude': 62.0051, 'longitude': 27.0049},
