@@ -339,11 +339,15 @@ void fishingSessionWidgetTests() {
       ),
     );
     await tapFishing(tester, find.byKey(const ValueKey('fishing-entry')));
+    await tapFishing(tester, find.byKey(const ValueKey('fishing-place-more')));
     await tapFishing(tester, find.byKey(const ValueKey('fishing-start')));
     Navigator.of(tester.element(find.byType(FishingScreen))).pop();
     await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     expect(find.text('Continue fishing'), findsOneWidget);
     await tapFishing(tester, find.byKey(const ValueKey('fishing-entry')));
+    await tapFishing(tester, find.byKey(const ValueKey('fishing-place-more')));
     expect(find.byKey(const ValueKey('fishing-start')), findsNothing);
     expect(find.text('Entry shore'), findsWidgets);
     final rows = await tester.runAsync(

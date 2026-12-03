@@ -1,0 +1,267 @@
+import 'package:fishtactix/app/router.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_place_photo_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_events_panel.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_photo_stage.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_screen.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_species_suggestions.dart';
+import 'package:fishtactix/features/map/data/map_facts_providers.dart';
+import 'package:fishtactix/features/map/presentation/map_focus.dart';
+import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
+import 'package:fishtactix/l10n/generated/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// The short on-water flow. The detailed session editor remains on More.
+class FishingPhotoScreen extends ConsumerStatefulWidget {
+  const new({this.initialInput, super.key});
+  final FishingStartInput? initialInput;
+
+  @override
+  ConsumerState<FishingPhotoScreen> createState() => _FishingPhotoScreenState();
+}
+
+class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
+  late final MediaOwnerContext access = ref.read(mediaOwnerContextProvider);
+  bool busy = false;
+  bool grid = true;
+
+  bool get current =>
+      mounted &&
+      access.ownerId != null &&
+      ref.read(mediaOwnerContextProvider).ownerId == access.ownerId &&
+      ref.read(mediaOwnerContextProvider).sessionEpoch == access.sessionEpoch;
+
+  void clearNotice() {
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..removeCurrentSnackBar();
+  }
+
+  Future<void> capture() async {
+    if (!current || busy) return;
+    clearNotice();
+    setState(() => busy = true);
+    try {
+      final result = await ref
+          .read(fishingPlacePhotoRepositoryProvider)
+          .captureAndStart(access.ownerId!, input: widget.initialInput);
+      if (!current || result.status == FishingPlacePhotoStatus.cancelled) {
+        return;
+      }
+      if (result.status != FishingPlacePhotoStatus.captured) {
+        failed();
+      }
+    } on Object {
+      if (current) failed();
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  void failed() {
+    if (!current) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).fishingSaveFailed)),
+    );
+  }
+
+  Future<void> more() async {
+    if (!current || busy) return;
+    clearNotice();
+    await Navigator.of(context, rootNavigator: true).push<void>(
+      MaterialPageRoute(
+        builder: (_) =>
+            FishingScreen(initialInput: widget.initialInput, detailsMode: true),
+      ),
+    );
+  }
+
+  void depths(GridPoint? point) {
+    if (!current || busy) return;
+    if (point == null) return;
+    clearNotice();
+    ref.read(mapFocusProvider.notifier).request = MapFocus(
+      point.latitude,
+      point.longitude,
+    );
+    context.go(AppRoutes.map);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    ref.watch(mediaOwnerContextProvider);
+    if (!current) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l.navFishing)),
+        body: Center(child: Text(l.noData)),
+      );
+    }
+    final owner = access.ownerId!;
+    final active = ref.watch(activeFishingSessionProvider(owner));
+    final session = active.value;
+    final photos = session == null
+        ? const <FishingPlacePhoto>[]
+        : ref
+                  .watch(
+                    fishingPlacePhotosProvider((owner: owner, id: session.id)),
+                  )
+                  .value ??
+              const <FishingPlacePhoto>[];
+    final photo = photos.firstOrNull;
+    final verifiedBytes = photo == null
+        ? null
+        : ref
+              .watch(
+                fishingPlaceImageProvider((
+                  owner: owner,
+                  photoId: photo.id,
+                  thumbnail: false,
+                )),
+              )
+              .asData
+              ?.value;
+    final assets = photo == null
+        ? null
+        : ref.watch(mediaAssetsProvider(owner)).asData?.value;
+    final variant = assets
+        ?.where((value) => value.id == photo?.mediaId && value.ownerId == owner)
+        .firstOrNull
+        ?.processed;
+    // The image and frame grid share the persisted dimensions. Do not draw
+    // a guessed square while the independently watched manifest is loading.
+    final bytes = variant == null ? null : verifiedBytes;
+    final aspect = variant == null ? 1.0 : variant.width / variant.height;
+    final waterbodyId =
+        session?.input.waterbodyId ?? widget.initialInput?.waterbodyId;
+    final details = waterbodyId == null
+        ? null
+        : ref
+              .watch(waterbodyFactsProvider((id: waterbodyId, section: null)))
+              .asData
+              ?.value
+              ?.details;
+    // The catalogue point centres the map only; it never becomes a fishing
+    // location or a location event.
+    final cataloguePoint = details == null
+        ? null
+        : GridPoint(details.centroidLatitude, details.centroidLongitude);
+    final point =
+        session?.input.section ??
+        session?.input.point ??
+        widget.initialInput?.section ??
+        widget.initialInput?.point ??
+        cataloguePoint;
+
+    return Theme(
+      data: _fishingPhotoTheme(Theme.of(context)),
+      child: Scaffold(
+        appBar: AppBar(title: Text(l.navFishing)),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          children: [
+            FishingPhotoStage(
+              photo: bytes == null
+                  ? null
+                  : Image.memory(
+                      bytes,
+                      key: ValueKey('${access.sessionEpoch}:${photo!.id}'),
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) =>
+                          Center(child: Text(l.fishingPlacePhotoUnavailable)),
+                    ),
+              hasPhoto: bytes != null,
+              photoAspectRatio: aspect,
+              showGrid: grid,
+              title: photo == null
+                  ? l.fishingPlaceTitle
+                  : l.fishingPlacePhotoUnavailable,
+              captureLabel: l.fishingPlaceCapture,
+              gridLabel: l.fishingStageGrid,
+              depthLabel: l.fishingDepths,
+              moreLabel: l.navMore,
+              onCapture: busy || active.isLoading ? null : capture,
+              onGrid: busy ? null : () => setState(() => grid = !grid),
+              onDepth: point == null || busy ? null : () => depths(point),
+              onMore: busy ? null : more,
+            ),
+            if (busy) const LinearProgressIndicator(),
+            const SizedBox(height: 16),
+            if (bytes != null) ...[
+              OutlinedButton.icon(
+                key: const ValueKey('fishing-place-analyze'),
+                onPressed: null,
+                icon: const Icon(Icons.auto_awesome_outlined),
+                label: Text(l.fishingPlaceAnalyze),
+              ),
+              Text(
+                l.recServiceUnavailable,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 16),
+            ],
+            if (session != null) ...[
+              FishingEventsPanel(
+                key: ValueKey(session.id),
+                session: session,
+                compact: true,
+              ),
+              const SizedBox(height: 16),
+              FishingSpeciesSuggestionsPanel(
+                key: ValueKey('fishing-suggestions-${session.id}'),
+                owner: owner,
+                sessionId: session.id,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+ThemeData _fishingPhotoTheme(ThemeData base) {
+  final colors = base.colorScheme;
+  final foreground = WidgetStateProperty.resolveWith<Color?>(
+    (states) => colors.onSurface.withValues(
+      alpha: states.contains(WidgetState.disabled) ? .38 : 1,
+    ),
+  );
+  ButtonStyle labels(ButtonStyle? style) => (style ?? const ButtonStyle())
+      .copyWith(foregroundColor: foreground, iconColor: foreground);
+  final fill = colors.brightness == Brightness.dark
+      ? Color.alphaBlend(colors.primary.withValues(alpha: .18), colors.surface)
+      : colors.primary;
+  return base.copyWith(
+    textTheme: base.textTheme.apply(
+      bodyColor: colors.onSurface,
+      displayColor: colors.onSurface,
+    ),
+    iconTheme: base.iconTheme.copyWith(color: colors.onSurface),
+    filledButtonTheme: FilledButtonThemeData(
+      style: labels(base.filledButtonTheme.style).copyWith(
+        backgroundColor: WidgetStateProperty.resolveWith<Color?>(
+          (states) => states.contains(WidgetState.disabled)
+              ? colors.onSurface.withValues(alpha: .12)
+              : fill,
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: labels(base.outlinedButtonTheme.style),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: labels(base.textButtonTheme.style),
+    ),
+    iconButtonTheme: IconButtonThemeData(
+      style: labels(base.iconButtonTheme.style),
+    ),
+  );
+}

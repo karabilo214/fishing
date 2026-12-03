@@ -171,7 +171,7 @@ void main() {
     // The fishing section opens its offline start form without an account.
     await tester.tap(find.descendant(of: bar, matching: find.text('Fishing')));
     await tester.pumpAndSettle();
-    expect(find.text('New fishing session'), findsOneWidget);
+    expect(find.byKey(const ValueKey('fishing-place-camera')), findsOneWidget);
 
     await tester.tap(find.descendant(of: bar, matching: find.text('More')));
     await tester.pumpAndSettle();
@@ -209,6 +209,14 @@ void main() {
     await tester.pumpAndSettle();
     final bar = find.byType(NavigationBar);
     await tester.tap(find.descendant(of: bar, matching: find.text('Fishing')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('fishing-place-camera')), findsOneWidget);
+    expect(find.byKey(const ValueKey('fishing-place')), findsNothing);
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('fishing-place-more')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('fishing-place-more')));
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const ValueKey('fishing-place')),
@@ -251,9 +259,17 @@ void main() {
     });
     final session = (await db.select(db.fishingSessions).get()).single;
     expect((jsonDecode(session.payload) as Map)['initial_snapshot'], initial);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.tap(find.descendant(of: bar, matching: find.text('More')));
     await tester.pumpAndSettle();
     await tester.tap(find.descendant(of: bar, matching: find.text('Fishing')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('fishing-place-more')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('fishing-place-more')));
     await tester.pumpAndSettle();
     tester
         .state<ScrollableState>(find.byType(Scrollable).first)

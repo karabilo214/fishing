@@ -3,7 +3,6 @@
 import 'package:fishtactix/features/species/data/species_repository.dart';
 import 'package:fishtactix/features/species/domain/species_catalog.dart';
 import 'package:fishtactix/features/species/presentation/species_details_screen.dart';
-import 'package:fishtactix/features/species/presentation/species_source_link.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -82,42 +81,6 @@ class _SpeciesScreenState extends ConsumerState<SpeciesScreen> {
                               : l.speciesRefresh,
                         ),
                       ),
-                      if (metadata != null)
-                        ExpansionTile(
-                          title: Text(l.speciesSources),
-                          children: [
-                            for (final raw
-                                in metadata.data['sources']! as List<Object?>)
-                              Builder(
-                                builder: (context) {
-                                  final source = speciesObject(raw);
-                                  return Padding(
-                                    padding: const EdgeInsets.all(8),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          '${source['provider']} · ${source['provider_version']}',
-                                        ),
-                                        if (source['attribution'] != null)
-                                          Text(
-                                            source['attribution']! as String,
-                                          ),
-                                        Text(
-                                          '${l.speciesLicense}: ${source['license'] ?? l.noData} · ${source['rights']}',
-                                        ),
-                                        SpeciesSourceLink(
-                                          url: source['rights_url']! as String,
-                                          label: l.speciesRightsLink,
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              ),
-                          ],
-                        ),
                       TextField(
                         key: const ValueKey('species-search'),
                         decoration: InputDecoration(

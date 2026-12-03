@@ -94,3 +94,20 @@ class RiverSurfaceTests(unittest.TestCase):
                 feature = json.loads(stream.readline())
             self.assertEqual(feature["properties"]["source_id"], "w123")
             self.assertEqual(feature["geometry"]["type"], "MultiPolygon")
+
+
+class LocalizedRiverNamesTest(unittest.TestCase):
+    def test_direct_source_aliases_keep_record_and_rights(self):
+        from shapely.geometry import LineString
+        from tools.geodata.osm_rivers import centre_line_record
+
+        item = centre_line_record(
+            "w100",
+            "Original river",
+            LineString([(24, 60), (24.01, 60.01)]),
+            "FI",
+            names={"ru": "Исходное имя реки"},
+        )
+        self.assertEqual(item["properties"]["source_id"], "w100")
+        self.assertEqual(item["properties"]["names"], {"ru": "Исходное имя реки"})
+        self.assertEqual(item["properties"]["name_provenance"]["licence"], "ODbL 1.0")

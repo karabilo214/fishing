@@ -2,6 +2,7 @@
 library;
 
 import 'package:fishtactix/features/map/domain/outline.dart';
+import 'package:fishtactix/features/map/domain/waterbody_names.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 
 /// A MapLibre style with its required attribution and offline limits.
@@ -61,11 +62,17 @@ class Basemap {
 
 /// The nearest waterbody to a tapped point.
 class WaterbodySummary {
-  const new({required this.id, required this.name, required this.distanceM});
+  const new({
+    required this.id,
+    required this.name,
+    required this.distanceM,
+    this.names = const WaterbodyNames(),
+  });
 
   factory fromJson(Map<String, Object?> json) => WaterbodySummary(
     id: json['id']! as String,
     name: json['name'] as String?,
+    names: WaterbodyNames.fromJson(json),
     distanceM: (json['distance_m'] as num?)?.toDouble(),
   );
 
@@ -73,6 +80,9 @@ class WaterbodySummary {
 
   /// Many waterbodies have no name in the source.
   final String? name;
+  final WaterbodyNames names;
+
+  String? localizedName(String locale) => names.resolve(name, locale);
   final double? distanceM;
 }
 
@@ -251,7 +261,9 @@ class WaterbodyFacts {
 
   /// Copies saved before the card had details are refreshed at once.
   bool isStale(DateTime now) =>
-      details == null || now.difference(fetchedAt) >= refreshAfter;
+      details == null ||
+      !summary.names.projected ||
+      now.difference(fetchedAt) >= refreshAfter;
 
   bool weatherIsStale(DateTime now) {
     final at = weatherFetchedAt;

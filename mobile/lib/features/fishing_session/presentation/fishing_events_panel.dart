@@ -16,8 +16,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 class FishingEventsPanel extends ConsumerStatefulWidget {
-  const new({required this.session, super.key});
+  const new({required this.session, this.compact = false, super.key});
   final FishingSession session;
+  final bool compact;
   @override
   ConsumerState<FishingEventsPanel> createState() => _FishingEventsState();
 }
@@ -190,6 +191,44 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
     }
   }
 
+  Future<void> complete() async {
+    if (busy || !current || widget.session.status != 'active') return;
+    final l = AppLocalizations.of(context);
+    setState(() => busy = true);
+    clearNotice();
+    try {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(l.fishingCompleteTitle),
+          content: Text(l.fishingCompleteBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, false),
+              child: Text(l.tackleCancel),
+            ),
+            TextButton(
+              key: const ValueKey('fishing-complete-confirm'),
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(l.fishingFinishShort),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !current) return;
+      final result = await ref
+          .read(fishingSessionRepositoryProvider)
+          .complete(scope.owner, scope.id);
+      if (current) {
+        notice(result == null ? l.fishingSaveFailed : l.fishingCompleted);
+      }
+    } on Object {
+      if (current) notice(l.fishingSaveFailed);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   Future<void> cancel(String eventId) async {
     if (busy || !current || widget.session.status != 'active') return;
     final l = AppLocalizations.of(context);
@@ -231,6 +270,64 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
       ..sort((a, b) => b.localOrdinal.compareTo(a.localOrdinal));
     final canMark = widget.session.status == 'active';
     final count = NumberFormat.decimalPattern(l.localeName);
+    if (widget.compact) {
+      if (!canMark) return const SizedBox.shrink();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
+        children: [
+          FilledButton.icon(
+            key: const ValueKey('fishing-event-catch'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(72),
+              textStyle: Theme.of(context).textTheme.titleLarge,
+            ),
+            onPressed: busy ? null : () => mark(FishingEventType.catchMark),
+            icon: const Icon(Icons.phishing, size: 28),
+            label: Text(l.fishingEventCatch),
+          ),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    key: const ValueKey('fishing-event-bite'),
+                    onPressed: busy ? null : () => mark(FishingEventType.bite),
+                    child: Text(
+                      l.fishingEventBite,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton(
+                    key: const ValueKey('fishing-event-bait'),
+                    onPressed: busy
+                        ? null
+                        : () => mark(FishingEventType.baitChange),
+                    child: Text(
+                      l.fishingEventBait,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              key: const ValueKey('fishing-complete'),
+              onPressed: busy ? null : complete,
+              icon: const Icon(Icons.flag_outlined),
+              label: Text(l.fishingFinishShort),
+            ),
+          ),
+        ],
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

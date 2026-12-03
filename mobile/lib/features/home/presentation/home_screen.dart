@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:fishtactix/app/router.dart';
 import 'package:fishtactix/core/theme/app_colors.dart';
-import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
@@ -121,24 +120,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Theme(
-          data: AppTheme.light(),
-          child: Builder(
-            builder: (context) => DecoratedBox(
-              decoration: BoxDecoration(
-                color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                child: Image.asset(
-                  'assets/branding/fishtactix_logo_horizontal.png',
-                  height: 40,
-                  fit: BoxFit.contain,
-                  semanticLabel: l10n.appTitle,
-                ),
-              ),
-            ),
+        title: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          child: Image.asset(
+            'assets/branding/fishtactix_logo_horizontal.png',
+            height: 40,
+            fit: BoxFit.contain,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Theme.of(context).colorScheme.onSurface
+                : null,
+            semanticLabel: l10n.appTitle,
           ),
         ),
       ),
@@ -382,7 +373,9 @@ class _WaterbodyCard extends ConsumerWidget {
     final area = waterbody.areaM2;
     final facts = [
       ?kind,
-      if (area != null) format.area(area),
+      if (area != null &&
+          (waterbody.kind != 'river' || format.area(area) != format.area(0)))
+        format.area(area),
       if (offered && distance != null && distance < 1000) l10n.waterbodyNearYou,
       if (offered && distance != null && distance >= 1000)
         l10n.waterbodyDistanceFromYou(
@@ -487,8 +480,8 @@ class _WaterbodyCard extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        waterbody.name?.trim().isNotEmpty == true
-                            ? waterbody.name!
+                        waterbody.localizedName(l10n.localeName) != null
+                            ? waterbody.localizedName(l10n.localeName)!
                             : switch (waterbody.kind) {
                                 'river' => l10n.homeNearbyRiver,
                                 'lake' ||

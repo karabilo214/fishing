@@ -48,6 +48,13 @@ String _displaySpecies(
       : translated;
 }
 
+/// Uses the same local/source name selection as the existing forecast UI.
+String activitySpeciesLabel(
+  AppLocalizations l10n,
+  HybridBundle bundle,
+  String name,
+) => _displaySpecies(l10n, bundle, name);
+
 String _value(double? value) => value == null ? '—' : value.toStringAsFixed(1);
 
 /// A species-specific preview on home; no undocumented aggregate over species.
@@ -365,14 +372,6 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             child: Column(
               children: [
                 ActivityGauge(index: best?.$2.index),
-                if (best != null &&
-                    best.$2.extrapolationFactor < 1 &&
-                    best.$2.thermalScope == 'surface_only')
-                  Text(
-                    l10n.activitySurfaceLayerNote,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodySmall,
-                  ),
                 if (best?.$2.assessedDepthM case final double depth)
                   Text(
                     l10n.activityDepthLayer(

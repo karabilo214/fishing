@@ -52,3 +52,34 @@ class OsmNamesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LocalizedNamesTest(unittest.TestCase):
+    def test_four_source_languages_and_original_are_preserved(self):
+        import json
+        from pathlib import Path
+
+        item = record(
+            "r100",
+            {
+                "name": "Original OSM",
+                "name:ru": "Тестовое озеро",
+                "name:uk": "Тестове озеро",
+                "name:en": "Test Lake",
+                "name:de": "Testsee",
+            },
+            Polygon([(26, 58), (26.01, 58), (26.01, 58.01), (26, 58.01), (26, 58)]),
+        )
+        fixture = (
+            Path(__file__).resolve().parents[3]
+            / "backend/tests/Fixtures/waterbody-localized-names.json"
+        )
+        self.assertEqual(item, json.loads(fixture.read_text()))
+        self.assertNotIn("names", record("r1", {"name": "Original"}, LAKE))
+
+    def test_language_only_source_is_not_relabelled_as_original(self):
+        tags = {"natural": "water", "name:ru": "Исходное имя"}
+        self.assertTrue(is_standing_water(tags))
+        item = record("r1", tags, LAKE)
+        self.assertIsNone(item["name"])
+        self.assertEqual(item["names"], {"ru": "Исходное имя"})

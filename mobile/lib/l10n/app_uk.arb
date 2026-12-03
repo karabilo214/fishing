@@ -973,7 +973,13 @@
   "fishingEventMoveNotice": "Зміна точки зберігається одразу. Координати необов’язкові; місцеположення уточнюється лише за вже наданого дозволу.",
   "fishingEventMore": "Показати ще позначки",
   "fishingEventPointReceived": "Місцеположення отримано: {date}",
-  "@fishingEventPointReceived": {"placeholders": {"date": {"type": "String"}}},
+  "@fishingEventPointReceived": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "fishingCatchTitle": "Деталі улову",
   "fishingCatchAdd": "Додати улов",
   "fishingCatchPhotoOffer": "Сфотографувати улов?",
@@ -1034,5 +1040,16 @@
   "fishingSummaryInitialConditions": "Збережені початкові умови наведено нижче.",
   "homeNearbyLake": "Озеро поруч",
   "homeNearbyRiver": "Річка поруч",
-  "homeNearbyWaterbody": "Водойма поруч"
+  "homeNearbyWaterbody": "Водойма поруч",
+  "fishingPlaceTitle": "Ваше місце риболовлі",
+  "fishingPlaceCapture": "Сфотографувати місце",
+  "fishingStageGrid": "Сітка",
+  "fishingStageGridNotice": "A1–C3 — ділянки фото, а не відстані.",
+  "fishingPlaceAnalyze": "Аналіз місця · 1 одиниця",
+  "fishingPlacePhotoUnavailable": "Фото місця недоступне на цьому пристрої.",
+  "fishingFinishShort": "Завершити",
+  "fishingSuggestedTitle": "Можливі види",
+  "fishingSuggestedRegional": "За регіональним прогнозом",
+  "fishingSuggestedChooseWaterbody": "Виберіть водойму для прогнозу",
+  "fishingSuggestedUnavailable": "Локального прогнозу поки немає."
 }

@@ -7,8 +7,10 @@ import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_snapshot_builder.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/media/data/media_repository.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -157,7 +159,62 @@ class FishingSessionRepository with _FishingEventsRepository {
   Future<FishingStartResult?> startOrResume(
     String owner,
     FishingStartInput input,
+  ) => _startOrResume(owner, input);
+  Future<FishingStartResult?> startOrResumeWithPlacePhoto(
+    String owner,
+    FishingStartInput input, {
+    required CameraMediaReceipt receipt,
+    required MediaRepository media,
+    required Future<void> Function(FishingSession session) writePhoto,
+  }) => _startOrResume(
+    owner,
+    input,
+    photoReceipt: receipt,
+    photoMedia: media,
+    writePhoto: writePhoto,
+  );
+  Future<bool> _photoLinked(
+    FishingSession session,
+    CameraMediaReceipt receipt,
   ) async {
+    final rows =
+        await (db.select(db.fishingPlacePhotos)..where(
+              (r) =>
+                  r.ownerId.equals(session.ownerId) &
+                  r.sessionId.equals(session.id) &
+                  r.mediaId.equals(receipt.mediaId) &
+                  r.deleted.equals(false),
+            ))
+            .get();
+    for (final row in rows) {
+      try {
+        final photo = FishingPlacePhoto.fromJson(
+          catchObject(jsonDecode(row.payload)),
+        );
+        if (photo.ownerId == row.ownerId &&
+            photo.id == row.id &&
+            photo.version == row.version &&
+            photo.sessionId == session.id &&
+            photo.mediaId == receipt.mediaId &&
+            photo.localProcessedSha256 == receipt.localProcessedSha256 &&
+            !photo.deleted &&
+            photo.source == 'camera') {
+          return true;
+        }
+      } on Object {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  Future<FishingStartResult?> _startOrResume(
+    String owner,
+    FishingStartInput input, {
+    CameraMediaReceipt? photoReceipt,
+    MediaRepository? photoMedia,
+    Future<void> Function(FishingSession session)? writePhoto,
+  }) async {
     if (_closed) return null;
     final captured = epoch();
     final generation = await _generation();
@@ -174,12 +231,35 @@ class FishingSessionRepository with _FishingEventsRepository {
                   (r) => r.ownerId.equals(owner) & r.status.equals('active'),
                 ))
                 .getSingleOrNull();
+        Future<void> attach(FishingSession session) async {
+          if (photoReceipt == null) return;
+          if (photoMedia == null ||
+              writePhoto == null ||
+              !await photoMedia.cameraReceiptCurrent(owner, photoReceipt)) {
+            throw const _FishingWriteCancelled();
+          }
+          await writePhoto(session);
+          if (!await _photoLinked(session, photoReceipt) ||
+              !await photoMedia.cameraReceiptCurrent(owner, photoReceipt) ||
+              captured != epoch() ||
+              generation != await _generation() ||
+              !await _authorised(owner)) {
+            throw const _FishingWriteCancelled();
+          }
+        }
+
         if (old != null) {
           final value = _decode(old);
-          return value == null
-              ? null
-              : FishingStartResult(session: value, created: false);
+          if (value == null) return null;
+          await attach(value);
+          if (captured != epoch() ||
+              generation != await _generation() ||
+              !await _authorised(owner)) {
+            throw const _FishingWriteCancelled();
+          }
+          return FishingStartResult(session: value, created: false);
         }
+        if (input.photoContext && photoReceipt == null) return null;
         final now = clock().toUtc();
         final snapshot = await FishingSnapshotBuilder(db)
             .capture(owner, input, now);
@@ -197,6 +277,7 @@ class FishingSessionRepository with _FishingEventsRepository {
           initialSnapshot: snapshot,
         );
         await _write(session);
+        await attach(session);
         if (captured != epoch() ||
             generation != await _generation() ||
             !await _authorised(owner)) {

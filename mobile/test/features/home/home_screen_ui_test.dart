@@ -168,6 +168,44 @@ void main() {
     expect(colours.toSet(), hasLength(4));
   });
 
+  testWidgets('logo has no light theme plate on a dark app bar', (
+    tester,
+  ) async {
+    final container = await mount(tester, dark: true);
+    try {
+      final brand = find.byWidgetPredicate(
+        (widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName ==
+                'assets/branding/fishtactix_logo_horizontal.png',
+      );
+      expect(brand, findsOneWidget);
+      expect(Theme.of(tester.element(brand)).brightness, Brightness.dark);
+      final image = tester.widget<Image>(brand);
+      final scheme = Theme.of(tester.element(brand)).colorScheme;
+      expect(image.color, scheme.onSurface);
+      expect(image.height, 40);
+      final foreground = image.color!.computeLuminance();
+      final background = scheme.surface.computeLuminance();
+      expect((foreground + 0.05) / (background + 0.05), greaterThan(4.5));
+      expect(
+        tester
+            .widgetList<DecoratedBox>(
+              find.ancestor(of: brand, matching: find.byType(DecoratedBox)),
+            )
+            .where(
+              (box) =>
+                  box.decoration is BoxDecoration &&
+                  (box.decoration as BoxDecoration).color == Colors.white,
+            ),
+        isEmpty,
+      );
+    } finally {
+      await unmount(tester, container);
+    }
+  });
+
   final labels = <String, List<String>>{
     'en': ['Lake nearby', 'River nearby', 'Waterbody nearby'],
     'ru': ['Озеро рядом', 'Река рядом', 'Водоём рядом'],

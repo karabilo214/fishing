@@ -10,6 +10,7 @@ import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/outline.dart';
+import 'package:fishtactix/features/map/domain/waterbody_names.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -177,7 +178,12 @@ class MapRepository {
         : null;
     final saved = await _row(summary.id);
     final facts = WaterbodyFacts(
-      summary: summary,
+      summary: WaterbodySummary(
+        id: summary.id,
+        name: cardData['name'] as String? ?? summary.name,
+        distanceM: summary.distanceM,
+        names: WaterbodyNames.fromJson(cardData),
+      ),
       depths: WaterbodyDepths.fromJson(
         depthsData['data']! as Map<String, Object?>,
       ),
@@ -545,7 +551,16 @@ class MapRepository {
   }
 
   static WaterbodyFacts _facts(WaterbodyCardRow row) => WaterbodyFacts(
-    summary: WaterbodySummary(id: row.id, name: row.name, distanceM: null),
+    summary: WaterbodySummary(
+      id: row.id,
+      name: row.name,
+      distanceM: null,
+      names: row.details == null
+          ? const WaterbodyNames()
+          : WaterbodyNames.fromJson(
+              jsonDecode(row.details!) as Map<String, Object?>,
+            ),
+    ),
     depths: WaterbodyDepths.fromJson(
       jsonDecode(row.depths) as Map<String, Object?>,
     ),

@@ -274,6 +274,12 @@ class TackleRepository {
                 )
                 .get())
           row.read<String>('media_id'),
+        for (final row
+            in await (db.select(db.fishingPlacePhotos)..where(
+                  (r) => r.ownerId.equals(owner) & r.deleted.equals(false),
+                ))
+                .get())
+          row.mediaId,
       };
       final candidates = deletePhotos
           ? (item?.photoIds ?? <String>[])

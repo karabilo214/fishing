@@ -38,7 +38,10 @@ class FavoritesSheet extends ConsumerWidget {
                       ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(Icons.star, color: Colors.amber.shade700),
-                        title: Text(f.name ?? l10n.mapUnnamedWaterbody),
+                        title: Text(
+                          f.localizedName(l10n.localeName) ??
+                              l10n.mapUnnamedWaterbody,
+                        ),
                         subtitle: Text(
                           l10n.favoriteAdded(
                             DateFormat.yMMMd(locale)

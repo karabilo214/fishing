@@ -265,7 +265,8 @@ class _RecommendationsSectionState
                   DropdownMenuItem(
                     value: w.id,
                     child: Text(
-                      w.name ?? l10n.mapUnnamedWaterbody,
+                      w.localizedName(l10n.localeName) ??
+                          l10n.mapUnnamedWaterbody,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

@@ -91,7 +91,13 @@ void main() {
         '/waterbodies/nearby',
         (_) => json(200, {
           'data': [
-            {'id': id, 'name': name, 'distance_m': 0},
+            {
+              'id': id,
+              'name': name,
+              'distance_m': 0,
+              'names': <String, Object?>{},
+              'name_sources': <String, Object?>{},
+            },
           ],
         }),
       )
@@ -102,6 +108,8 @@ void main() {
           'data': {
             'id': id,
             'name': name,
+            'names': <String, Object?>{},
+            'name_sources': <String, Object?>{},
             'kind': 'reservoir',
             'area_m2': 1234567.0,
             'centroid': {'latitude': 62.0051, 'longitude': 27.0049},
@@ -434,14 +442,14 @@ void main() {
           WaterbodyDepths.fromJson(depthsJson()),
           weather: ForecastFacts.fromJson(forecastData()),
         );
-        expect(find.text('t = —'), findsOneWidget);
+        expect(find.text('—'), findsOneWidget);
         expect(find.byType(TextField), findsNothing);
         await show(
           tester,
           WaterbodyDepths.fromJson(depthsJson()),
           waterTemperatureK: 282.65,
         );
-        expect(find.text('t = 9.5 °C'), findsOneWidget);
+        expect(find.text('9.5 °C'), findsOneWidget);
         expect(find.byIcon(Icons.water_drop_outlined), findsOneWidget);
       },
     );

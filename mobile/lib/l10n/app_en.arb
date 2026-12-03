@@ -1251,7 +1251,13 @@
   "fishingEventMoveNotice": "A spot change is saved immediately. Coordinates are optional; only already permitted device location may be added.",
   "fishingEventMore": "Show more marks",
   "fishingEventPointReceived": "Location received: {date}",
-  "@fishingEventPointReceived": {"placeholders": {"date": {"type": "String"}}},
+  "@fishingEventPointReceived": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "fishingCatchTitle": "Catch details",
   "fishingCatchAdd": "Add catch",
   "fishingCatchPhotoOffer": "Take a photo of your catch?",
@@ -1312,5 +1318,16 @@
   "fishingSummaryInitialConditions": "The saved initial conditions are shown below.",
   "homeNearbyLake": "Lake nearby",
   "homeNearbyRiver": "River nearby",
-  "homeNearbyWaterbody": "Waterbody nearby"
+  "homeNearbyWaterbody": "Waterbody nearby",
+  "fishingPlaceTitle": "Your fishing spot",
+  "fishingPlaceCapture": "Take a place photo",
+  "fishingStageGrid": "Grid",
+  "fishingStageGridNotice": "A1–C3 are parts of the photo, not distances.",
+  "fishingPlaceAnalyze": "Analyse this place · 1 unit",
+  "fishingPlacePhotoUnavailable": "Place photo is unavailable on this device.",
+  "fishingFinishShort": "Finish",
+  "fishingSuggestedTitle": "Possible species",
+  "fishingSuggestedRegional": "From the regional forecast",
+  "fishingSuggestedChooseWaterbody": "Select a waterbody for a forecast",
+  "fishingSuggestedUnavailable": "No local forecast is available yet."
 }

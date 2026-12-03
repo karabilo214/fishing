@@ -444,3 +444,67 @@ class MediaDeletionGuards extends Table {
   @override
   Set<Column<Object>> get primaryKey => {ownerId, mediaId};
 }
+
+/// Owner-local setting, retained on logout; absence means enabled.
+@DataClassName('FishingAutoPreferenceRow')
+class FishingAutoPreferences extends Table {
+  TextColumn get ownerId => text()();
+  BoolColumn get enabled => boolean()();
+  IntColumn get version => integer()();
+  DateTimeColumn get updatedAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId};
+}
+
+/// Only distance/accuracy/time/source receipts, never sensor coordinates.
+@DataClassName('FishingAutoCandidateRow')
+class FishingAutoCandidates extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get sessionId => text()();
+  IntColumn get version => integer()();
+  TextColumn get payload => text()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, sessionId};
+  @override
+  List<String> get customConstraints => [
+    // Composite foreign key is a single SQL constraint.
+    // ignore: lines_longer_than_80_chars
+    'FOREIGN KEY (owner_id, session_id) REFERENCES fishing_sessions (owner_id, id)',
+  ];
+}
+
+/// Immutable completion receipt; legacy/manual completions have no receipt.
+@DataClassName('FishingCompletionEvidenceRow')
+class FishingCompletionEvidence extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get sessionId => text()();
+  TextColumn get payload => text()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, sessionId};
+  @override
+  List<String> get customConstraints => [
+    // Composite foreign key is a single SQL constraint.
+    // ignore: lines_longer_than_80_chars
+    'FOREIGN KEY (owner_id, session_id) REFERENCES fishing_sessions (owner_id, id)',
+  ];
+}
+
+/// Authoritative private place-photo links, independent of the immutable start.
+@DataClassName('FishingPlacePhotoRow')
+class FishingPlacePhotos extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get id => text()();
+  TextColumn get sessionId => text()();
+  TextColumn get mediaId => text()();
+  IntColumn get version => integer()();
+  BoolColumn get deleted => boolean()();
+  TextColumn get payload => text()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, id};
+  @override
+  List<String> get customConstraints => [
+    // Composite foreign key is a single SQL constraint.
+    // ignore: lines_longer_than_80_chars
+    'FOREIGN KEY (owner_id, session_id) REFERENCES fishing_sessions (owner_id, id)',
+  ];
+}

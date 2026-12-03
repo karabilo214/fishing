@@ -5,6 +5,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 
 /// No outbox until the separate session API/sync phase is implemented.
@@ -87,166 +88,250 @@ class FishingSessionsGuestData implements GuestDataHandler {
   }
 
   @override
-  Future<void> transferTo(String userId, {String? keepActiveSessionId}) =>
-      db.transaction(() async {
-        if (!await _accountMatches(userId)) {
-          throw const FishingTransferConflictException();
-        }
-        final conflict = await transferConflict(userId);
-        if (conflict == null && keepActiveSessionId != null) {
-          throw const FishingTransferConflictException();
-        }
-        if (conflict != null) {
-          if (keepActiveSessionId != conflict.guest.id &&
-              keepActiveSessionId != conflict.account.id) {
-            throw const FishingTransferConflictException();
-          }
-          final loser = keepActiveSessionId == conflict.guest.id
-              ? conflict.account
-              : conflict.guest;
-          final ended = clock().toUtc();
-          if (ended.isBefore(loser.startedAt)) {
-            throw const FishingTransferConflictException();
-          }
-          final loserEvents =
-              await (db.select(db.fishingEvents)..where(
-                    (row) =>
-                        row.ownerId.equals(loser.ownerId) &
-                        row.sessionId.equals(loser.id),
-                  ))
-                  .get();
-          for (final row in loserEvents) {
-            final event = _event(row);
-            if (ended.isBefore(event.recordedAt) ||
-                (event.pointReceivedAt != null &&
-                    ended.isBefore(event.pointReceivedAt!))) {
-              throw const FishingTransferConflictException();
-            }
-          }
-          final completed = FishingSession(
-            id: loser.id,
-            ownerId: loser.ownerId,
-            version: loser.version + 1,
-            startedAt: loser.startedAt,
-            endedAt: ended,
-            input: loser.input,
-            initialSnapshot: loser.initialSnapshot,
-          );
-          await (db.update(db.fishingSessions)..where(
-                (r) => r.ownerId.equals(loser.ownerId) & r.id.equals(loser.id),
+  Future<void> transferTo(
+    String userId, {
+    String? keepActiveSessionId,
+  }) => db.transaction(() async {
+    if (!await _accountMatches(userId)) {
+      throw const FishingTransferConflictException();
+    }
+    final conflict = await transferConflict(userId);
+    if (conflict == null && keepActiveSessionId != null) {
+      throw const FishingTransferConflictException();
+    }
+    if (conflict != null) {
+      if (keepActiveSessionId != conflict.guest.id &&
+          keepActiveSessionId != conflict.account.id) {
+        throw const FishingTransferConflictException();
+      }
+      final loser = keepActiveSessionId == conflict.guest.id
+          ? conflict.account
+          : conflict.guest;
+      final ended = clock().toUtc();
+      if (ended.isBefore(loser.startedAt)) {
+        throw const FishingTransferConflictException();
+      }
+      final loserEvents =
+          await (db.select(db.fishingEvents)..where(
+                (row) =>
+                    row.ownerId.equals(loser.ownerId) &
+                    row.sessionId.equals(loser.id),
               ))
-              .write(
-                FishingSessionsCompanion(
-                  status: const Value('completed'),
-                  endedAt: Value(ended),
-                  version: Value(completed.version),
-                  payload: Value(jsonEncode(completed.toJson())),
-                ),
-              );
-        }
-
-        final rows = await (db.select(
-          db.fishingSessions,
-        )..where((r) => r.ownerId.equals(guestUserId))).get();
-        for (final row in rows) {
-          final old = _session(row);
-          if (old.ownerId != guestUserId || old.id != row.id) {
-            throw const FormatException('Invalid guest fishing record.');
-          }
-          final next = FishingSession(
-            id: old.id,
-            ownerId: userId,
-            version: old.version + 1,
-            startedAt: old.startedAt,
-            endedAt: old.endedAt,
-            input: old.input,
-            initialSnapshot: old.initialSnapshot,
-          );
-          await db
-              .into(db.fishingSessions)
-              .insert(
-                row
-                    .toCompanion(true)
-                    .copyWith(
-                      ownerId: Value(userId),
-                      version: Value(next.version),
-                      payload: Value(jsonEncode(next.toJson())),
-                    ),
-              );
-        }
-        final events = await (db.select(
-          db.fishingEvents,
-        )..where((r) => r.ownerId.equals(guestUserId))).get();
-        for (final row in events) {
-          final event = _event(row);
-          final next = event.revise(ownerId: userId);
-          await db
-              .into(db.fishingEvents)
-              .insert(
-                row
-                    .toCompanion(true)
-                    .copyWith(
-                      ownerId: Value(userId),
-                      version: Value(next.version),
-                      payload: Value(jsonEncode(next.toJson())),
-                    ),
-              );
-        }
-        final details = await (db.select(
-          db.catchDetails,
-        )..where((r) => r.ownerId.equals(guestUserId))).get();
-        for (final row in details) {
-          final old = FishingCatchDetails.fromJson(
-            catchObject(jsonDecode(row.payload)),
-          );
-          if (old.ownerId != row.ownerId ||
-              old.eventId != row.eventId ||
-              old.sessionId != row.sessionId ||
-              old.version != row.version ||
-              old.deleted != row.deleted ||
-              old.createdAt != row.createdAt ||
-              old.updatedAt != row.updatedAt) {
-            throw const FishingTransferConflictException();
-          }
-          final data = old.toJson()
-            ..['owner_id'] = userId
-            ..['version'] = old.version + 1;
-          final next = FishingCatchDetails.fromJson(data);
-          await db
-              .into(db.catchDetails)
-              .insert(
-                row
-                    .toCompanion(true)
-                    .copyWith(
-                      ownerId: Value(userId),
-                      version: Value(next.version),
-                      payload: Value(jsonEncode(next.toJson())),
-                    ),
-              );
-        }
-        final links = await (db.select(
-          db.catchPhotoLinks,
-        )..where((r) => r.ownerId.equals(guestUserId))).get();
-        for (final row in links) {
-          await db
-              .into(db.catchPhotoLinks)
-              .insert(row.toCompanion(true).copyWith(ownerId: Value(userId)));
-        }
-        final gates = await (db.select(
-          db.mediaDeletionGuards,
-        )..where((r) => r.ownerId.equals(guestUserId))).get();
-        for (final row in gates) {
-          await db
-              .into(db.mediaDeletionGuards)
-              .insert(row.toCompanion(true).copyWith(ownerId: Value(userId)));
-        }
-        if (!await _accountMatches(userId)) {
+              .get();
+      for (final row in loserEvents) {
+        final event = _event(row);
+        if (ended.isBefore(event.recordedAt) ||
+            (event.pointReceivedAt != null &&
+                ended.isBefore(event.pointReceivedAt!))) {
           throw const FishingTransferConflictException();
         }
-        await discard();
-      });
+      }
+      final completed = FishingSession(
+        id: loser.id,
+        ownerId: loser.ownerId,
+        version: loser.version + 1,
+        startedAt: loser.startedAt,
+        endedAt: ended,
+        input: loser.input,
+        initialSnapshot: loser.initialSnapshot,
+      );
+      await (db.update(db.fishingSessions)..where(
+            (r) => r.ownerId.equals(loser.ownerId) & r.id.equals(loser.id),
+          ))
+          .write(
+            FishingSessionsCompanion(
+              status: const Value('completed'),
+              endedAt: Value(ended),
+              version: Value(completed.version),
+              payload: Value(jsonEncode(completed.toJson())),
+            ),
+          );
+    }
+
+    final rows = await (db.select(
+      db.fishingSessions,
+    )..where((r) => r.ownerId.equals(guestUserId))).get();
+    for (final row in rows) {
+      final old = _session(row);
+      if (old.ownerId != guestUserId || old.id != row.id) {
+        throw const FormatException('Invalid guest fishing record.');
+      }
+      final next = FishingSession(
+        id: old.id,
+        ownerId: userId,
+        version: old.version + 1,
+        startedAt: old.startedAt,
+        endedAt: old.endedAt,
+        input: old.input,
+        initialSnapshot: old.initialSnapshot,
+      );
+      await db
+          .into(db.fishingSessions)
+          .insert(
+            row
+                .toCompanion(true)
+                .copyWith(
+                  ownerId: Value(userId),
+                  version: Value(next.version),
+                  payload: Value(jsonEncode(next.toJson())),
+                ),
+          );
+    }
+    final events = await (db.select(
+      db.fishingEvents,
+    )..where((r) => r.ownerId.equals(guestUserId))).get();
+    for (final row in events) {
+      final event = _event(row);
+      final next = event.revise(ownerId: userId);
+      await db
+          .into(db.fishingEvents)
+          .insert(
+            row
+                .toCompanion(true)
+                .copyWith(
+                  ownerId: Value(userId),
+                  version: Value(next.version),
+                  payload: Value(jsonEncode(next.toJson())),
+                ),
+          );
+    }
+    final details = await (db.select(
+      db.catchDetails,
+    )..where((r) => r.ownerId.equals(guestUserId))).get();
+    for (final row in details) {
+      final old = FishingCatchDetails.fromJson(
+        catchObject(jsonDecode(row.payload)),
+      );
+      if (old.ownerId != row.ownerId ||
+          old.eventId != row.eventId ||
+          old.sessionId != row.sessionId ||
+          old.version != row.version ||
+          old.deleted != row.deleted ||
+          old.createdAt != row.createdAt ||
+          old.updatedAt != row.updatedAt) {
+        throw const FishingTransferConflictException();
+      }
+      final data = old.toJson()
+        ..['owner_id'] = userId
+        ..['version'] = old.version + 1;
+      final next = FishingCatchDetails.fromJson(data);
+      await db
+          .into(db.catchDetails)
+          .insert(
+            row
+                .toCompanion(true)
+                .copyWith(
+                  ownerId: Value(userId),
+                  version: Value(next.version),
+                  payload: Value(jsonEncode(next.toJson())),
+                ),
+          );
+    }
+    final placePhotos = await (db.select(
+      db.fishingPlacePhotos,
+    )..where((r) => r.ownerId.equals(guestUserId))).get();
+    for (final row in placePhotos) {
+      final photo = FishingPlacePhoto.fromJson(
+        catchObject(jsonDecode(row.payload)),
+      );
+      if (photo.ownerId != guestUserId ||
+          photo.id != row.id ||
+          photo.mediaId != row.mediaId ||
+          photo.sessionId != row.sessionId ||
+          photo.version != row.version ||
+          photo.deleted != row.deleted) {
+        throw const FishingTransferConflictException();
+      }
+      final value = photo.toJson()
+        ..['owner_id'] = userId
+        ..['version'] = photo.version + 1;
+      await db
+          .into(db.fishingPlacePhotos)
+          .insert(
+            row
+                .toCompanion(true)
+                .copyWith(
+                  ownerId: Value(userId),
+                  version: Value(photo.version + 1),
+                  payload: Value(jsonEncode(value)),
+                ),
+          );
+    }
+    final completions = await (db.select(
+      db.fishingCompletionEvidence,
+    )..where((r) => r.ownerId.equals(guestUserId))).get();
+    for (final row in completions) {
+      final payload = catchObject(jsonDecode(row.payload));
+      if (payload['owner_id'] != guestUserId ||
+          payload['session_id'] != row.sessionId) {
+        throw const FishingTransferConflictException();
+      }
+      payload['owner_id'] = userId;
+      await db
+          .into(db.fishingCompletionEvidence)
+          .insert(
+            row
+                .toCompanion(true)
+                .copyWith(
+                  ownerId: Value(userId),
+                  payload: Value(jsonEncode(payload)),
+                ),
+          );
+    }
+    final pref = await (db.select(
+      db.fishingAutoPreferences,
+    )..where((r) => r.ownerId.equals(guestUserId))).getSingleOrNull();
+    final accountPref = await (db.select(
+      db.fishingAutoPreferences,
+    )..where((r) => r.ownerId.equals(userId))).getSingleOrNull();
+    if (pref != null && accountPref == null) {
+      await db
+          .into(db.fishingAutoPreferences)
+          .insert(
+            pref
+                .toCompanion(true)
+                .copyWith(
+                  ownerId: Value(userId),
+                  version: Value(pref.version + 1),
+                ),
+          );
+    }
+    // Foreground receipts never transfer/resume observation across identity.
+    final links = await (db.select(
+      db.catchPhotoLinks,
+    )..where((r) => r.ownerId.equals(guestUserId))).get();
+    for (final row in links) {
+      await db
+          .into(db.catchPhotoLinks)
+          .insert(row.toCompanion(true).copyWith(ownerId: Value(userId)));
+    }
+    final gates = await (db.select(
+      db.mediaDeletionGuards,
+    )..where((r) => r.ownerId.equals(guestUserId))).get();
+    for (final row in gates) {
+      await db
+          .into(db.mediaDeletionGuards)
+          .insert(row.toCompanion(true).copyWith(ownerId: Value(userId)));
+    }
+    if (!await _accountMatches(userId)) {
+      throw const FishingTransferConflictException();
+    }
+    await discard();
+  });
   @override
   Future<void> discard() => db.transaction(() async {
+    await (db.delete(
+      db.fishingPlacePhotos,
+    )..where((r) => r.ownerId.equals(guestUserId))).go();
+    await (db.delete(
+      db.fishingAutoCandidates,
+    )..where((r) => r.ownerId.equals(guestUserId))).go();
+    await (db.delete(
+      db.fishingCompletionEvidence,
+    )..where((r) => r.ownerId.equals(guestUserId))).go();
+    await (db.delete(
+      db.fishingAutoPreferences,
+    )..where((r) => r.ownerId.equals(guestUserId))).go();
     await (db.delete(
       db.catchPhotoLinks,
     )..where((r) => r.ownerId.equals(guestUserId))).go();

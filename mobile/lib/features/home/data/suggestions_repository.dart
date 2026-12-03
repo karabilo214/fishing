@@ -6,6 +6,8 @@ import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
+import 'package:fishtactix/features/map/data/cached_waterbody_names.dart';
+import 'package:fishtactix/features/map/domain/waterbody_names.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -36,7 +38,8 @@ class SuggestionsRepository {
     if (!force &&
         row != null &&
         GridPoint(row.latitude, row.longitude) == point &&
-        now.difference(row.fetchedAt) < refreshAfter) {
+        now.difference(row.fetchedAt) < refreshAfter &&
+        _namesProjected(row.payload)) {
       return;
     }
     final response = await _api.get(
@@ -56,6 +59,10 @@ class SuggestionsRepository {
             // Outlines are not needed for the list and can be large.
             {...item}..remove('geometry'),
     ];
+    // Validate the additive names/provenance before replacing the offline copy.
+    for (final item in items) {
+      SuggestedWaterbody.fromJson(item);
+    }
     await _db
         .into(_db.weatherSnapshots)
         .insertOnConflictUpdate(
@@ -68,6 +75,20 @@ class SuggestionsRepository {
           ),
         );
     await _cacheImages(items, now);
+  }
+
+  static bool _namesProjected(String payload) {
+    try {
+      final json = jsonDecode(payload) as Map<String, Object?>;
+      final items = json['items']! as List<Object?>;
+      return items.every(
+        (item) =>
+            item is Map<String, Object?> &&
+            WaterbodyNames.fromJson(item).projected,
+      );
+    } on Object {
+      return false;
+    }
   }
 
   /// Keeps the pictures of the current list on the phone (best effort: a
@@ -117,8 +138,12 @@ class SuggestionsRepository {
   /// Favourites of [ownerId] first, then the nearest waterbodies.
   Stream<List<SuggestedWaterbody>> watch(String? ownerId) => _db
       .customSelect(
-        'SELECT 1',
-        readsFrom: {_db.weatherSnapshots, _db.favoriteWaterbodies},
+        'SELECT 1 AS suggested_waterbody_names_changed',
+        readsFrom: {
+          _db.weatherSnapshots,
+          _db.favoriteWaterbodies,
+          _db.waterbodyCards,
+        },
       )
       .watch()
       .asyncMap((_) => _load(ownerId));
@@ -143,6 +168,8 @@ class SuggestionsRepository {
         : await (_db.select(
             _db.favoriteWaterbodies,
           )..where((f) => f.userId.equals(ownerId))).get();
+    final names = await CachedWaterbodyNames(_db)
+        .read(favorites.map((favorite) => favorite.waterbodyId));
     return suggest(
       nearby: nearby,
       favorites: [
@@ -150,6 +177,7 @@ class SuggestionsRepository {
           SuggestedWaterbody(
             id: f.waterbodyId,
             name: f.name,
+            names: names[f.waterbodyId] ?? const WaterbodyNames(),
             kind: null,
             areaM2: null,
             latitude: f.latitude,

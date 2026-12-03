@@ -149,6 +149,7 @@ class WaterbodyDetailsScreen extends ConsumerWidget {
       SuggestedWaterbody(
         id: facts.summary.id,
         name: facts.summary.name,
+        names: facts.summary.names,
         kind: switch (facts.details?.kind) {
           WaterbodyKind.lake => 'lake',
           WaterbodyKind.river => 'river',

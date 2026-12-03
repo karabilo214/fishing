@@ -17,8 +17,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FishingScreen extends ConsumerStatefulWidget {
-  const new({this.initialInput, super.key});
+  const new({this.initialInput, this.detailsMode = false, super.key});
   final FishingStartInput? initialInput;
+  final bool detailsMode;
   @override
   ConsumerState<FishingScreen> createState() => _FishingScreenState();
 }
@@ -194,7 +195,9 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
     ref.watch(mediaOwnerContextProvider);
     if (owner == null || !current) {
       return Scaffold(
-        appBar: AppBar(title: Text(l.navFishing)),
+        appBar: AppBar(
+          title: Text(widget.detailsMode ? l.navMore : l.navFishing),
+        ),
         body: Center(child: Text(l.noData)),
       );
     }
@@ -206,12 +209,18 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
     final session = selected.value;
     final activeValue = active.value;
     return Scaffold(
-      appBar: AppBar(title: Text(l.navFishing)),
+      appBar: AppBar(
+        title: Text(widget.detailsMode ? l.navMore : l.navFishing),
+      ),
       body: ListView(
         key: const ValueKey('fishing-list'),
         controller: scroll,
         padding: const EdgeInsets.all(16),
         children: [
+          if (widget.detailsMode) ...[
+            Text(l.fishingStageGridNotice),
+            const SizedBox(height: 16),
+          ],
           if (activeValue != null && session?.id != activeValue.id)
             FilledButton(
               onPressed: busy

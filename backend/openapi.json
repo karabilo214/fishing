@@ -9536,6 +9536,156 @@
                         ],
                         "description": "Where the name comes from: the outline source, or a dataset that fills a missing one (e.g. SYKE)."
                     },
+                    "names": {
+                        "type": "object",
+                        "properties": {
+                            "en": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "de": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "ru": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            },
+                            "uk": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "en",
+                            "de",
+                            "ru",
+                            "uk"
+                        ]
+                    },
+                    "name_sources": {
+                        "type": "object",
+                        "properties": {
+                            "en": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string"
+                                    },
+                                    "record": {
+                                        "type": "string"
+                                    },
+                                    "licence": {
+                                        "type": "string"
+                                    },
+                                    "attribution": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "id",
+                                    "record",
+                                    "licence",
+                                    "attribution"
+                                ]
+                            },
+                            "de": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string"
+                                    },
+                                    "record": {
+                                        "type": "string"
+                                    },
+                                    "licence": {
+                                        "type": "string"
+                                    },
+                                    "attribution": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "id",
+                                    "record",
+                                    "licence",
+                                    "attribution"
+                                ]
+                            },
+                            "ru": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string"
+                                    },
+                                    "record": {
+                                        "type": "string"
+                                    },
+                                    "licence": {
+                                        "type": "string"
+                                    },
+                                    "attribution": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "id",
+                                    "record",
+                                    "licence",
+                                    "attribution"
+                                ]
+                            },
+                            "uk": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "properties": {
+                                    "id": {
+                                        "type": "string"
+                                    },
+                                    "record": {
+                                        "type": "string"
+                                    },
+                                    "licence": {
+                                        "type": "string"
+                                    },
+                                    "attribution": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "id",
+                                    "record",
+                                    "licence",
+                                    "attribution"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "en",
+                            "de",
+                            "ru",
+                            "uk"
+                        ]
+                    },
                     "kind": {
                         "type": "string"
                     },
@@ -9726,6 +9876,8 @@
                     "id",
                     "name",
                     "name_source",
+                    "names",
+                    "name_sources",
                     "kind",
                     "country_code",
                     "area_m2",

@@ -1,0 +1,432 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:drift/native.dart';
+import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/theme/app_theme.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_place_photo_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_photo_screen.dart';
+import 'package:fishtactix/features/map/data/map_facts_providers.dart';
+import 'package:fishtactix/features/map/domain/map_models.dart';
+import 'package:fishtactix/features/map/presentation/map_focus.dart';
+import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/media/data/media_repository.dart';
+import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/media/domain/media_models.dart';
+import 'package:fishtactix/l10n/generated/app_localizations.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../media/media_fixture.dart';
+
+class _CaptureRepository extends FishingPlacePhotoRepository {
+  new(super.db, {required super.sessions})
+    : super(
+        media: () => throw StateError('No media access in this fixture.'),
+        isOwner: (_) => true,
+        epoch: () => 1,
+        validatePhoto: (_, _) async => null,
+      );
+
+  late Future<FishingPlaceCaptureResult> Function() capture;
+  int calls = 0;
+
+  @override
+  Future<FishingPlaceCaptureResult> captureAndStart(
+    String owner, {
+    Future<CameraMediaReceipt?> Function()? capture,
+    FishingStartInput? input,
+  }) {
+    calls++;
+    return this.capture();
+  }
+}
+
+void main() => fishingPhotoWidgetTests();
+
+void fishingPhotoWidgetTests() {
+  late AppDatabase db;
+  late FishingSessionRepository sessions;
+  late _CaptureRepository photos;
+  late ProviderContainer container;
+  var access = const MediaOwnerContext(
+    ownerId: 'guest',
+    cloudAllowed: false,
+    sessionEpoch: 1,
+  );
+
+  setUp(() async {
+    db = AppDatabase(NativeDatabase.memory());
+    access = const MediaOwnerContext(
+      ownerId: 'guest',
+      cloudAllowed: false,
+      sessionEpoch: 1,
+    );
+    await db
+        .into(db.syncState)
+        .insert(SyncStateCompanion.insert(key: 'guest_mode', value: '1'));
+    sessions = FishingSessionRepository(
+      db,
+      isOwner: (owner) => owner == access.ownerId,
+      epoch: () => access.sessionEpoch,
+    );
+    photos = _CaptureRepository(db, sessions: sessions);
+    container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+        mediaOwnerContextProvider.overrideWith((_) => access),
+        fishingOwnerProvider.overrideWith((ref) {
+          return ref.watch(mediaOwnerContextProvider).ownerId;
+        }),
+        fishingSessionRepositoryProvider.overrideWithValue(sessions),
+        fishingPlacePhotoRepositoryProvider.overrideWithValue(photos),
+      ],
+    );
+  });
+  tearDown(() async {
+    container.dispose();
+    photos.dispose();
+    sessions.dispose();
+    await db.close();
+  });
+
+  Future<void> mount(WidgetTester tester) async {
+    if (const String.fromEnvironment('PHOTO_UI_PREVIEW').isNotEmpty) {
+      tester.view.physicalSize = const Size(400, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.runAsync(() async {
+        for (final entry in {
+          'Roboto': 'Roboto-Regular.ttf',
+          'MaterialIcons': 'MaterialIcons-Regular.otf',
+        }.entries) {
+          final loader = FontLoader(entry.key)
+            ..addFont(
+              File(
+                '../flutter/bin/cache/artifacts/material_fonts/${entry.value}',
+              ).readAsBytes().then((bytes) => bytes.buffer.asByteData()),
+            );
+          await loader.load();
+        }
+      });
+    }
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: const RepaintBoundary(
+            key: ValueKey('synthetic-preview'),
+            child: FishingPhotoScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('camera cancellation leaves guest without a session or marks', (
+    tester,
+  ) async {
+    photos.capture = () async =>
+        const FishingPlaceCaptureResult(FishingPlacePhotoStatus.cancelled);
+    await mount(tester);
+    await tester.tap(find.byKey(const ValueKey('fishing-place-camera')));
+    await tester.pumpAndSettle();
+    expect(photos.calls, 1);
+    expect(await db.select(db.fishingSessions).get(), isEmpty);
+    expect(await db.select(db.fishingEvents).get(), isEmpty);
+    expect(find.byKey(const ValueKey('fishing-event-catch')), findsNothing);
+    expect(find.byKey(const ValueKey('fishing-place')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('completed capture reveals active actions without a form', (
+    tester,
+  ) async {
+    photos.capture = () async {
+      final result = await sessions.startOrResume(
+        'guest',
+        FishingStartInput(placeName: 'Synthetic place'),
+      );
+      return FishingPlaceCaptureResult(
+        FishingPlacePhotoStatus.captured,
+        session: result!.session,
+        sessionCreated: result.created,
+      );
+    };
+    await mount(tester);
+    await tester.tap(find.byKey(const ValueKey('fishing-place-camera')));
+    await tester.pumpAndSettle();
+    expect(await db.select(db.fishingSessions).get(), hasLength(1));
+    expect(find.byKey(const ValueKey('fishing-event-catch')), findsOneWidget);
+    expect(find.byKey(const ValueKey('fishing-event-move')), findsNothing);
+    const previewPath = String.fromEnvironment('PHOTO_UI_PREVIEW');
+    if (previewPath.isNotEmpty) {
+      final boundary = tester.renderObject<RenderRepaintBoundary>(
+        find.byKey(const ValueKey('synthetic-preview')),
+      );
+      await tester.runAsync(() async {
+        final image = await boundary.toImage();
+        final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+        await File(previewPath).writeAsBytes(bytes!.buffer.asUint8List());
+        image.dispose();
+      });
+    }
+
+    expect(find.byKey(const ValueKey('fishing-place')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('finish is compact, follows bait and requires confirmation', (
+    tester,
+  ) async {
+    final started = await sessions.startOrResume(
+      'guest',
+      FishingStartInput(placeName: 'Synthetic finish place'),
+    );
+    await mount(tester);
+    final finish = find.byKey(const ValueKey('fishing-complete'));
+    await tester.ensureVisible(finish);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(finish).dy,
+      greaterThan(
+        tester
+            .getBottomLeft(find.byKey(const ValueKey('fishing-event-bait')))
+            .dy,
+      ),
+    );
+    await tester.tap(finish);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+    await tester.pumpAndSettle();
+    expect(
+      (await sessions.watchActive('guest').first)?.id,
+      started!.session.id,
+    );
+    await tester.tap(finish);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('fishing-complete-confirm')));
+    await tester.pumpAndSettle();
+    final saved = await sessions.watchById('guest', started.session.id).first;
+    expect(saved?.status, 'completed');
+    expect(saved?.endedAt, isNotNull);
+    expect(await db.select(db.fishingSessions).get(), hasLength(1));
+    expect(await db.select(db.fishingEvents).get(), isEmpty);
+    expect(find.byKey(const ValueKey('fishing-event-catch')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('old confirmation cannot finish after the owner epoch changes', (
+    tester,
+  ) async {
+    final started = await sessions.startOrResume(
+      'guest',
+      FishingStartInput(placeName: 'Synthetic finish privacy'),
+    );
+    await mount(tester);
+    final finish = find.byKey(const ValueKey('fishing-complete'));
+    await tester.ensureVisible(finish);
+    await tester.pumpAndSettle();
+    await tester.tap(finish);
+    await tester.pumpAndSettle();
+    access = const MediaOwnerContext(
+      ownerId: 'guest',
+      cloudAllowed: false,
+      sessionEpoch: 2,
+    );
+    container.invalidate(mediaOwnerContextProvider);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('fishing-complete-confirm')));
+    await tester.pumpAndSettle();
+    final row = (await db.select(db.fishingSessions).get()).single;
+    expect(row.id, started!.session.id);
+    expect(row.status, 'active');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('photo grid waits for its verified image dimensions', (
+    tester,
+  ) async {
+    final result = await sessions.startOrResume(
+      'guest',
+      FishingStartInput(placeName: 'Synthetic place'),
+    );
+    final photo = FishingPlacePhoto(
+      ownerId: 'guest',
+      id: '10000000-0000-4000-8000-000000000001',
+      sessionId: result!.session.id,
+      mediaId: '10000000-0000-4000-8000-000000000002',
+      version: 1,
+      localProcessedSha256: 'a' * 64,
+      linkedAt: DateTime.utc(2026, 12, 3),
+      source: 'camera',
+    );
+    final manifests = StreamController<List<MediaAsset>>();
+    addTearDown(() => unawaited(manifests.close()));
+    manifests.add([]);
+    container.dispose();
+    container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+        mediaOwnerContextProvider.overrideWith((_) => access),
+        fishingOwnerProvider.overrideWith((ref) {
+          return ref.watch(mediaOwnerContextProvider).ownerId;
+        }),
+        fishingSessionRepositoryProvider.overrideWithValue(sessions),
+        fishingPlacePhotoRepositoryProvider.overrideWithValue(photos),
+        fishingPlacePhotosProvider.overrideWith((ref, key) {
+          return Stream.value([photo]);
+        }),
+        fishingPlaceImageProvider.overrideWith((ref, key) async {
+          return cleanPhotoFixture();
+        }),
+        mediaAssetsProvider.overrideWith((ref, owner) => manifests.stream),
+      ],
+    );
+    await mount(tester);
+    expect(find.text('A1'), findsNothing);
+    expect(find.byKey(const ValueKey('fishing-photo-frame')), findsNothing);
+    manifests.add([
+      MediaAsset(
+        id: photo.mediaId,
+        ownerId: 'guest',
+        purpose: MediaPurpose.waterbody,
+        state: MediaAssetState.ready,
+        createdAt: photo.linkedAt,
+        originalPath: null,
+        keepOriginal: false,
+        processed: MediaFileManifest(
+          path: 'synthetic/processed.jpg',
+          mime: 'image/jpeg',
+          width: 8,
+          height: 6,
+          bytes: cleanPhotoFixture().length,
+          sha256: photo.localProcessedSha256,
+          targetMet: true,
+        ),
+      ),
+    ]);
+    await tester.pumpAndSettle();
+    expect(find.text('A1'), findsOneWidget);
+    final frame = tester.getSize(
+      find.byKey(const ValueKey('fishing-photo-frame')),
+    );
+    expect(frame.width / frame.height, closeTo(4 / 3, 0.001));
+    final analyze = tester.widget<OutlinedButton>(
+      find.byKey(const ValueKey('fishing-place-analyze')),
+    );
+    expect(analyze.onPressed, isNull);
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('depths opens existing map at cached body without GPS', (
+    tester,
+  ) async {
+    const bodyId = '10000000-0000-4000-8000-000000000010';
+    final input = FishingStartInput(waterbodyId: bodyId);
+    final facts = WaterbodyFacts(
+      summary: const WaterbodySummary(id: bodyId, name: null, distanceM: null),
+      depths: WaterbodyDepths.fromJson({
+        'mode': 'none',
+        'zones': {'type': 'FeatureCollection', 'features': <Object?>[]},
+      }),
+      fetchedAt: DateTime.utc(2026, 12, 3),
+      details: const WaterbodyDetails(
+        kind: WaterbodyKind.lake,
+        areaM2: null,
+        centroidLatitude: 50,
+        centroidLongitude: 20,
+      ),
+    );
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => FishingPhotoScreen(initialInput: input),
+        ),
+        GoRoute(
+          path: '/map',
+          builder: (_, _) =>
+              const Scaffold(body: Text('Existing depth map fixture')),
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: ProviderScope(
+          overrides: [
+            waterbodyFactsProvider.overrideWith(
+              (ref, key) => Stream.value(facts),
+            ),
+          ],
+          child: MaterialApp.router(
+            routerConfig: router,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final button = find.byKey(const ValueKey('fishing-place-depths'));
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text('Existing depth map fixture'), findsOneWidget);
+    final focus = ProviderScope.containerOf(
+      tester.element(find.text('Existing depth map fixture')),
+    ).read(mapFocusProvider);
+    expect(focus?.latitude, 50);
+    expect(focus?.longitude, 20);
+    expect(input.point, isNull);
+    expect(await db.select(db.fishingSessions).get(), isEmpty);
+  });
+
+  testWidgets('owner epoch change hides old capture and ignores completion', (
+    tester,
+  ) async {
+    final pending = Completer<FishingPlaceCaptureResult>();
+    photos.capture = () => pending.future;
+    await mount(tester);
+    await tester.tap(find.byKey(const ValueKey('fishing-place-camera')));
+    await tester.pump();
+    access = const MediaOwnerContext(
+      ownerId: null,
+      cloudAllowed: false,
+      sessionEpoch: 2,
+    );
+    container.invalidate(mediaOwnerContextProvider);
+    await tester.pump();
+    expect(find.byKey(const ValueKey('fishing-place-camera')), findsNothing);
+    pending.complete(
+      const FishingPlaceCaptureResult(FishingPlacePhotoStatus.unavailable),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(SnackBar), findsNothing);
+    expect(await db.select(db.fishingSessions).get(), isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+}

@@ -29,6 +29,10 @@ final class WaterbodyResource extends JsonResource
             'name' => $w->name,
             /** Where the name comes from: the outline source, or a dataset that fills a missing one (e.g. SYKE). */
             'name_source' => $w->nameSource,
+            /** @var array{en:string|null,de:string|null,ru:string|null,uk:string|null} */
+            'names' => array_combine(['en','de','ru','uk'], array_map(static fn(string $language): ?string => is_string($w->localizedNames[$language]['name'] ?? null) ? $w->localizedNames[$language]['name'] : null, ['en','de','ru','uk'])),
+            /** @var array{en:array{id:string,record:string,licence:string,attribution:string}|null,de:array{id:string,record:string,licence:string,attribution:string}|null,ru:array{id:string,record:string,licence:string,attribution:string}|null,uk:array{id:string,record:string,licence:string,attribution:string}|null} */
+            'name_sources' => array_combine(['en','de','ru','uk'], array_map(static fn(string $language): ?array => is_array($w->localizedNames[$language]['source'] ?? null) ? $w->localizedNames[$language]['source'] : null, ['en','de','ru','uk'])),
             'kind' => $w->kind,
             'country_code' => $w->countryCode,
             'area_m2' => $w->areaM2,

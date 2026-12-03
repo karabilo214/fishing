@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 from tools.geodata.hydrolakes import sha256_file
-from tools.geodata.osm_names import approx_area_m2
+from tools.geodata.osm_names import approx_area_m2, localized_names
 
 SOURCE = "osm-rivers"
 ATTRIBUTION = "© OpenStreetMap contributors, ODbL 1.0"
@@ -45,6 +45,8 @@ def record(osm_id, tags, polygon, country_code):
             "source_id": osm_id,
             "kind": "river",
             "name": tags.get("name", "").strip()[:255] or None,
+            "names": localized_names(tags),
+            "name_provenance": {"licence": "ODbL 1.0", "attribution": ATTRIBUTION},
             "country_code": country_code,
             "area_m2": round(area, 2),
             "depth_avg_m": None,
@@ -55,7 +57,7 @@ def record(osm_id, tags, polygon, country_code):
     }
 
 
-def centre_line_record(identifier, name, line, country, group=None):
+def centre_line_record(identifier, name, line, country, group=None, names=None):
     """Retain an original river axis without manufacturing a bank or width."""
     from shapely.geometry import mapping
 
@@ -67,6 +69,8 @@ def centre_line_record(identifier, name, line, country, group=None):
             "source_id": identifier,
             "kind": "river",
             "name": name,
+            "names": names or {},
+            "name_provenance": {"licence": "ODbL 1.0", "attribution": ATTRIBUTION},
             "country_code": country,
             "area_m2": None,
             "depth_avg_m": None,
@@ -121,6 +125,7 @@ def export(pbf: Path, output: Path, country_code: str, expected_sha256: str):
     )
     factory = osmium.geom.WKBFactory()
     centre_lines = []
+    direct_names = {}
     relations = {}
     features = []
     counts = {
@@ -146,7 +151,9 @@ def export(pbf: Path, output: Path, country_code: str, expected_sha256: str):
                 try:
                     line = shapely.from_wkb(factory.create_linestring(obj))
                     if line.is_valid and line.length > 0:
-                        centre_lines.append((line, "w" + str(obj.id), tags.get("name")))
+                        identifier = "w" + str(obj.id)
+                        direct_names[identifier] = localized_names(tags)
+                        centre_lines.append((line, identifier, tags.get("name")))
                     else:
                         counts["invalid"] += 1
                 except RuntimeError:
@@ -208,7 +215,14 @@ def export(pbf: Path, output: Path, country_code: str, expected_sha256: str):
             covered = [features[int(i)][1] for i in surface_tree.query(line)]
             if covered and shapely.union_all(covered).covers(line):
                 continue
-            item = centre_line_record(identifier, name, line, country_code, groups.get(identifier))
+            item = centre_line_record(
+                identifier,
+                name,
+                line,
+                country_code,
+                groups.get(identifier),
+                direct_names.get(identifier),
+            )
             stream.write(json.dumps(item, ensure_ascii=False, separators=(",", ":")) + "\n")
             counts["centre_line_sections"] += 1
             counts["imported"] += 1

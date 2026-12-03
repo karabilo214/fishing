@@ -973,7 +973,13 @@
   "fishingEventMoveNotice": "Ein Platzwechsel wird sofort gespeichert. Koordinaten sind optional; nur ein bereits erlaubter Gerätestandort wird gegebenenfalls ergänzt.",
   "fishingEventMore": "Weitere Markierungen anzeigen",
   "fishingEventPointReceived": "Standort empfangen: {date}",
-  "@fishingEventPointReceived": {"placeholders": {"date": {"type": "String"}}},
+  "@fishingEventPointReceived": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "fishingCatchTitle": "Fangdetails",
   "fishingCatchAdd": "Fang hinzufügen",
   "fishingCatchPhotoOffer": "Den Fang fotografieren?",
@@ -1034,5 +1040,16 @@
   "fishingSummaryInitialConditions": "Die gespeicherten Anfangsbedingungen werden unten angezeigt.",
   "homeNearbyLake": "See in der Nähe",
   "homeNearbyRiver": "Fluss in der Nähe",
-  "homeNearbyWaterbody": "Gewässer in der Nähe"
+  "homeNearbyWaterbody": "Gewässer in der Nähe",
+  "fishingPlaceTitle": "Dein Angelplatz",
+  "fishingPlaceCapture": "Angelplatz fotografieren",
+  "fishingStageGrid": "Raster",
+  "fishingStageGridNotice": "A1–C3 sind Bildbereiche, keine Entfernungen.",
+  "fishingPlaceAnalyze": "Angelplatz analysieren · 1 Einheit",
+  "fishingPlacePhotoUnavailable": "Das Platzfoto ist auf diesem Gerät nicht verfügbar.",
+  "fishingFinishShort": "Beenden",
+  "fishingSuggestedTitle": "Mögliche Fischarten",
+  "fishingSuggestedRegional": "Aus der regionalen Prognose",
+  "fishingSuggestedChooseWaterbody": "Gewässer für die Prognose wählen",
+  "fishingSuggestedUnavailable": "Noch keine lokale Prognose verfügbar."
 }

@@ -30,14 +30,15 @@ final readonly class OsmNamesImporter
      * @param iterable<int, string> $lines
      * @return array{dataset: string, names: int, waterbodies: int}
      */
-    public function import(iterable $lines, string $fileSha256, int $batchSize = 1000): array
+    public function import(iterable $lines, string $fileSha256, int $batchSize = 1000, bool $aliasesOnly = false): array
     {
-        return $this->db->transaction(function () use ($lines, $fileSha256, $batchSize): array {
+        return $this->db->transaction(function () use ($lines, $fileSha256, $batchSize, $aliasesOnly): array {
             // Inside an outer transaction (savepoint) ON COMMIT has not dropped an earlier one yet.
             $this->db->statement('DROP TABLE IF EXISTS pg_temp.osm_names_import');
             $this->db->statement('CREATE TEMP TABLE osm_names_import (osm_id varchar(32), name varchar(100), point geometry(Point, 4326),
-                area_m2 double precision) ON COMMIT DROP');
+                area_m2 double precision, localized_names jsonb NOT NULL) ON COMMIT DROP');
             $dataset = null;
+            $direct = false;
             $batch = [];
             $names = 0;
             foreach ($lines as $number => $line) {
@@ -46,10 +47,15 @@ final readonly class OsmNamesImporter
                 }
                 $decoded = self::decode($line, $number + 1);
                 if ($dataset === null) {
+                    $header = $decoded['dataset'] ?? null;
+                    $direct = is_array($header) && ($header['kind'] ?? null) === 'waterbody_source_aliases';
+                    if ($direct && ! $aliasesOnly) {
+                        throw new InvalidArgumentException('Source-record aliases require --aliases-only.');
+                    }
                     $dataset = $this->dataset($decoded, $fileSha256);
                     continue;
                 }
-                $batch[] = self::row($decoded, $number + 1);
+                $batch[] = self::row($decoded, $number + 1, $direct);
                 if (count($batch) >= $batchSize) {
                     $names += $this->flush($batch);
                     $batch = [];
@@ -61,17 +67,31 @@ final readonly class OsmNamesImporter
             if ($batch !== []) {
                 $names += $this->flush($batch);
             }
-            $this->db->delete('DELETE FROM waterbody_names WHERE dataset_id = ?', [$dataset]);
-            $this->db->statement(
-                'INSERT INTO waterbody_names (waterbody_id, dataset_id, name, priority, source_ref)
+            $this->db->delete('DELETE FROM waterbody_localized_names WHERE dataset_id = ?', [$dataset]);
+            if (! $aliasesOnly) {
+                $this->db->delete('DELETE FROM waterbody_names WHERE dataset_id = ?', [$dataset]);
+                $this->db->statement(
+                    'INSERT INTO waterbody_names (waterbody_id, dataset_id, name, priority, source_ref)
                  SELECT DISTINCT ON (w.id) w.id, ?, o.name, ?, o.osm_id
                  FROM osm_names_import o
                  JOIN waterbodies w ON ST_Intersects(w.geom, o.point)
-                 WHERE o.area_m2 BETWEEN w.area_m2 / ? AND w.area_m2 * ?
+                 WHERE o.name IS NOT NULL AND o.area_m2 BETWEEN w.area_m2 / ? AND w.area_m2 * ?
                  ORDER BY w.id, abs(ln(o.area_m2 / w.area_m2)), o.osm_id',
-                [$dataset, self::PRIORITY, self::MAX_AREA_RATIO, self::MAX_AREA_RATIO],
+                    [$dataset, self::PRIORITY, self::MAX_AREA_RATIO, self::MAX_AREA_RATIO],
+                );
+            }
+            $this->db->statement(
+                'INSERT INTO waterbody_localized_names (waterbody_id,dataset_id,language,name,priority,source_ref,licence,attribution)
+                 SELECT DISTINCT ON (w.id,a.key) w.id,?,a.key,a.value,?,o.osm_id,d.licence,d.attribution
+                 FROM osm_names_import o JOIN waterbodies w ON ' . ($direct ? "w.source='osm-rivers' AND w.source_id=o.osm_id" : "ST_Intersects(w.geom,o.point) AND w.kind IN ('lake','reservoir','regulated_lake')") . '
+                 JOIN name_datasets d ON d.id=? CROSS JOIN LATERAL jsonb_each_text(o.localized_names) a
+                 WHERE ' . ($direct ? '? = ?' : 'o.area_m2 BETWEEN w.area_m2 / ? AND w.area_m2 * ?') . '
+                 ORDER BY w.id,a.key,abs(ln(o.area_m2/w.area_m2)),o.osm_id',
+                [$dataset,self::PRIORITY,$dataset,self::MAX_AREA_RATIO,self::MAX_AREA_RATIO],
             );
-            $linked = $this->db->selectOne('SELECT count(*) AS n FROM waterbody_names WHERE dataset_id = ?', [$dataset]);
+            $linked = $this->db->selectOne($aliasesOnly
+                ? 'SELECT count(DISTINCT waterbody_id) AS n FROM waterbody_localized_names WHERE dataset_id = ?'
+                : 'SELECT count(*) AS n FROM waterbody_names WHERE dataset_id = ?', [$dataset]);
 
             return [
                 'dataset' => $dataset,
@@ -108,7 +128,7 @@ final readonly class OsmNamesImporter
         if (! is_string($id) || preg_match('/^osm-[a-z0-9-]{2,60}$/D', $id) !== 1) {
             throw new InvalidArgumentException('OSM dataset id required.');
         }
-        if (($d['kind'] ?? null) !== 'waterbody_names' || ($d['licence'] ?? null) !== 'ODbL 1.0') {
+        if (! in_array($d['kind'] ?? null, ['waterbody_names', 'waterbody_source_aliases'], true) || ($d['licence'] ?? null) !== 'ODbL 1.0') {
             throw new InvalidArgumentException('ODbL waterbody names required.');
         }
         $input = $d['input_sha256'] ?? null;
@@ -138,30 +158,31 @@ final readonly class OsmNamesImporter
 
     /**
      * @param array<string, mixed> $item
-     * @return list<string|float>
+     * @return list<string|float|null>
      */
-    private static function row(array $item, int $number): array
+    private static function row(array $item, int $number, bool $direct): array
     {
         $id = $item['osm_id'] ?? null;
         $name = $item['name'] ?? null;
-        $lat = $item['latitude'] ?? null;
-        $lon = $item['longitude'] ?? null;
-        $area = $item['area_m2'] ?? null;
-        if (! is_string($id) || preg_match('/^[wr]\d{1,15}$/D', $id) !== 1 || ! is_string($name) || trim($name) === ''
+        $lat = $direct ? 0 : ($item['latitude'] ?? null);
+        $lon = $direct ? 0 : ($item['longitude'] ?? null);
+        $area = $direct ? 1 : ($item['area_m2'] ?? null);
+        $localized = LocalizedWaterbodyNames::read($item['names'] ?? null, $item['name_en'] ?? null);
+        if (! is_string($id) || preg_match('/^[wr]\d{1,15}$/D', $id) !== 1 || ($name !== null && (!is_string($name) || trim($name) === '')) || ($name === null && $localized === []) || ($direct && ($item['source'] ?? null) !== 'osm-rivers')
             || ! is_numeric($lat) || abs((float) $lat) > 90 || ! is_numeric($lon) || abs((float) $lon) > 180
             || ! is_numeric($area) || (float) $area <= 0) {
             throw new InvalidArgumentException("Line {$number}: OSM id, name, point and area required.");
         }
 
-        return [$id, mb_substr(trim($name), 0, 100), (float) $lon, (float) $lat, (float) $area];
+        return [$id, $name === null ? null : mb_substr(trim($name), 0, 100), (float) $lon, (float) $lat, (float) $area, json_encode((object) $localized, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE)];
     }
 
-    /** @param list<list<string|float>> $rows */
+    /** @param list<list<string|float|null>> $rows */
     private function flush(array $rows): int
     {
-        $values = implode(',', array_fill(0, count($rows), '(?, ?, ST_SetSRID(ST_MakePoint(?, ?), 4326), ?)'));
+        $values = implode(',', array_fill(0, count($rows), '(?, ?, ST_SetSRID(ST_MakePoint(?, ?), 4326), ?, ?::jsonb)'));
         $this->db->statement(
-            "INSERT INTO osm_names_import (osm_id, name, point, area_m2) VALUES {$values}",
+            "INSERT INTO osm_names_import (osm_id, name, point, area_m2, localized_names) VALUES {$values}",
             array_merge(...$rows),
         );
 

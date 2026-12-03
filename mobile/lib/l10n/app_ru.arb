@@ -973,7 +973,13 @@
   "fishingEventMoveNotice": "Смена точки сохраняется сразу. Координаты необязательны; местоположение уточняется только при уже выданном разрешении.",
   "fishingEventMore": "Показать ещё отметки",
   "fishingEventPointReceived": "Местоположение получено: {date}",
-  "@fishingEventPointReceived": {"placeholders": {"date": {"type": "String"}}},
+  "@fishingEventPointReceived": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "fishingCatchTitle": "Детали улова",
   "fishingCatchAdd": "Добавить улов",
   "fishingCatchPhotoOffer": "Сфотографировать улов?",
@@ -1034,5 +1040,16 @@
   "fishingSummaryInitialConditions": "Сохранённые исходные условия показаны ниже.",
   "homeNearbyLake": "Озеро рядом",
   "homeNearbyRiver": "Река рядом",
-  "homeNearbyWaterbody": "Водоём рядом"
+  "homeNearbyWaterbody": "Водоём рядом",
+  "fishingPlaceTitle": "Ваше место рыбалки",
+  "fishingPlaceCapture": "Сфотографировать место",
+  "fishingStageGrid": "Сетка",
+  "fishingStageGridNotice": "A1–C3 — участки фото, а не расстояния.",
+  "fishingPlaceAnalyze": "Анализ места · 1 единица",
+  "fishingPlacePhotoUnavailable": "Фото места недоступно на этом устройстве.",
+  "fishingFinishShort": "Завершить",
+  "fishingSuggestedTitle": "Возможные виды",
+  "fishingSuggestedRegional": "По региональному прогнозу",
+  "fishingSuggestedChooseWaterbody": "Выберите водоём для прогноза",
+  "fishingSuggestedUnavailable": "Локального прогноза пока нет."
 }

@@ -12,6 +12,7 @@ final readonly class WaterbodyView
 {
     /**
      * @param array<string, mixed>|null $geometry
+     * @param array<string,array{name:string,source:array{id:string,record:string,licence:string,attribution:string}}> $localizedNames
      * @param array<string, mixed>|null $outlinePreview
      */
     public function __construct(
@@ -35,6 +36,7 @@ final readonly class WaterbodyView
         public ?array $geometry,
         public ?array $outlinePreview = null,
         public ?WaterbodyImage $image = null,
+        public array $localizedNames = [],
     ) {}
 
     public static function fromRow(stdClass $row): self
@@ -46,6 +48,8 @@ final readonly class WaterbodyView
             $geometry = is_array($decoded) ? $decoded : null;
         }
 
+        /** @var array<string,array{name:string,source:array{id:string,record:string,licence:string,attribution:string}}> $localized */
+        $localized = self::json($row->localized_names ?? null) ?? [];
         return new self(
             self::string($row->id),
             self::string($row->source),
@@ -67,6 +71,7 @@ final readonly class WaterbodyView
             $geometry,
             self::json($row->outline_preview ?? null),
             WaterbodyImage::fromRow($row),
+            $localized,
         );
     }
 

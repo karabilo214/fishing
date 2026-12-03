@@ -12,7 +12,7 @@ import 'package:fishtactix/features/auth/presentation/reset_password_screen.dart
 import 'package:fishtactix/features/auth/presentation/verify_email_screen.dart';
 import 'package:fishtactix/features/auth/presentation/welcome_screen.dart';
 import 'package:fishtactix/features/fish_recognition/presentation/fish_recognition_screen.dart';
-import 'package:fishtactix/features/fishing_session/presentation/fishing_screen.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_photo_screen.dart';
 import 'package:fishtactix/features/home/presentation/home_screen.dart';
 import 'package:fishtactix/features/legal/presentation/sources_licenses_screen.dart';
 import 'package:fishtactix/features/map/presentation/map_screen.dart';
@@ -187,7 +187,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           _branch(AppRoutes.home, (_) => const HomeScreen()),
           _branch(AppRoutes.map, (_) => const MapScreen()),
-          _branch(AppRoutes.fishing, (_) => const FishingScreen()),
+          _branch(AppRoutes.fishing, (_) => const FishingPhotoScreen()),
           _branch(AppRoutes.tackle, (_) => const TackleScreen()),
           _branch(AppRoutes.more, (_) => const MoreScreen()),
         ],

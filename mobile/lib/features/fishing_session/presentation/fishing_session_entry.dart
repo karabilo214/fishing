@@ -1,6 +1,6 @@
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
-import 'package:fishtactix/features/fishing_session/presentation/fishing_screen.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_photo_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +27,7 @@ class FishingSessionEntry extends ConsumerWidget {
         Navigator.push<void>(
           context,
           MaterialPageRoute(
-            builder: (_) => FishingScreen(initialInput: initialInput),
+            builder: (_) => FishingPhotoScreen(initialInput: initialInput),
           ),
         );
       },

@@ -8,6 +8,7 @@ use App\Modules\Waterbody\Domain\WaterbodyId;
 use Illuminate\Database\ConnectionInterface;
 use InvalidArgumentException;
 use JsonException;
+use LogicException;
 
 /**
  * Imports newline-delimited GeoJSON features prepared by `tools/geodata` (e.g. HydroLAKES).
@@ -85,20 +86,45 @@ final readonly class WaterbodyImporter
             throw new InvalidArgumentException("Line {$number}: ISO country code expected.");
         }
 
+        $localized = LocalizedWaterbodyNames::read($p['names'] ?? null);
+        $rights = $p['name_provenance'] ?? null;
+        if ($localized !== [] && (!is_array($rights) || !is_string($rights['licence'] ?? null) || trim($rights['licence']) === '' || mb_strlen($rights['licence']) > 64 || !is_string($rights['attribution'] ?? null) || trim($rights['attribution']) === '' || mb_strlen($rights['attribution']) > 255)) {
+            throw new InvalidArgumentException('Localized names require source rights.');
+        }
         return [
             WaterbodyId::for($source, $sourceId), $source, $sourceId,
             self::text($p['name'] ?? null, 255), $country, self::text($p['country_name'] ?? null, 64), $kind,
             $area === null ? null : (float) $area, self::number($p['shore_length_m'] ?? null), self::number($p['volume_m3'] ?? null),
             self::text($p['volume_status'] ?? null, 16), self::number($p['depth_avg_m'] ?? null), self::text($p['depth_avg_status'] ?? null, 16),
             self::number($p['elevation_m'] ?? null), json_encode($feature['geometry'], JSON_THROW_ON_ERROR), self::text($p['river_group'] ?? null, 64),
+            json_encode(['names' => $localized,'licence' => $localized === [] ? null : $rights['licence'],'attribution' => $localized === [] ? null : $rights['attribution']], JSON_THROW_ON_ERROR),
         ];
     }
 
     /** @param list<list<string|float|null>> $rows */
     private function flush(array $rows): int
     {
-        $values = implode(',', array_fill(0, count($rows), '(?,?,?,?,?,?,?,?,?,?,?,?,?,?, ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(?),4326)),?)'));
-        $this->db->statement(<<<SQL
+        return $this->db->transaction(function () use ($rows): int {
+            $localized = [];
+            $groups = [];
+            foreach ($rows as &$row) {
+                $encoded = array_pop($row);
+                $id = $row[0];
+                $source = $row[1];
+                $record = $row[2];
+                if (!is_string($encoded) || !is_string($id) || !is_string($source) || !is_string($record)) {
+                    throw new LogicException('Invalid import row.');
+                }
+                /** @var array{names:array<string,string>,licence:?string,attribution:?string} $translation */
+                $translation = json_decode($encoded, true, flags: JSON_THROW_ON_ERROR);
+                $groups[$source][] = $id;
+                foreach ($translation['names'] as $language => $name) {
+                    $localized[] = ['waterbody_id' => $id,'dataset_id' => $source,'language' => $language,'name' => $name,'priority' => 0,'source_ref' => $record,'licence' => $translation['licence'],'attribution' => $translation['attribution']];
+                }
+            }
+            unset($row);
+            $values = implode(',', array_fill(0, count($rows), '(?,?,?,?,?,?,?,?,?,?,?,?,?,?, ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(?),4326)),?)'));
+            $this->db->statement(<<<SQL
             INSERT INTO waterbodies (id, source, source_id, name, country_code, country_name, kind, area_m2,
                 shore_length_m, volume_m3, volume_status, depth_avg_m, depth_avg_status, elevation_m,
                 geom, river_centerline, river_group, centroid, created_at, updated_at)
@@ -119,7 +145,14 @@ final readonly class WaterbodyImporter
                 centroid = EXCLUDED.centroid, updated_at = now()
             SQL, array_merge(...$rows));
 
-        return count($rows);
+            foreach ($groups as $source => $ids) {
+                $this->db->table('waterbody_localized_names')->where('dataset_id', $source)->whereIn('waterbody_id', $ids)->delete();
+            }
+            foreach (array_chunk($localized, 1000) as $batch) {
+                $this->db->table('waterbody_localized_names')->insert($batch);
+            }
+            return count($rows);
+        });
     }
 
     private static function text(mixed $value, int $max): ?string

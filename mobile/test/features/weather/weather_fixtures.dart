@@ -115,6 +115,8 @@ Map<String, Object?> nearbyData() => {
     {
       'id': 'w-far',
       'name': 'Kyyvesi',
+      'names': <String, Object?>{},
+      'name_sources': <String, Object?>{},
       'kind': 'lake',
       'area_m2': 128000000,
       'centroid': {'latitude': 61.9, 'longitude': 27.1},
@@ -142,6 +144,8 @@ Map<String, Object?> nearbyData() => {
     {
       'id': 'w-near',
       'name': 'Pyhäjärvi',
+      'names': <String, Object?>{},
+      'name_sources': <String, Object?>{},
       'kind': 'lake',
       'area_m2': 4500000,
       'centroid': {'latitude': 61.01, 'longitude': 24.02},

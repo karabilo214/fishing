@@ -12190,6 +12190,1395 @@ class MediaDeletionGuardsCompanion
   }
 }
 
+class $FishingAutoPreferencesTable extends FishingAutoPreferences
+    with TableInfo<$FishingAutoPreferencesTable, FishingAutoPreferenceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishingAutoPreferencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [ownerId, enabled, version, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fishing_auto_preferences';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishingAutoPreferenceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_enabledMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId};
+  @override
+  FishingAutoPreferenceRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishingAutoPreferenceRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      enabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}enabled'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $FishingAutoPreferencesTable createAlias(String alias) {
+    return $FishingAutoPreferencesTable(attachedDatabase, alias);
+  }
+}
+
+class FishingAutoPreferenceRow extends DataClass
+    implements Insertable<FishingAutoPreferenceRow> {
+  final String ownerId;
+  final bool enabled;
+  final int version;
+  final DateTime updatedAt;
+  const FishingAutoPreferenceRow({
+    required this.ownerId,
+    required this.enabled,
+    required this.version,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['enabled'] = Variable<bool>(enabled);
+    map['version'] = Variable<int>(version);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  FishingAutoPreferencesCompanion toCompanion(bool nullToAbsent) {
+    return FishingAutoPreferencesCompanion(
+      ownerId: Value(ownerId),
+      enabled: Value(enabled),
+      version: Value(version),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory FishingAutoPreferenceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishingAutoPreferenceRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+      version: serializer.fromJson<int>(json['version']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'enabled': serializer.toJson<bool>(enabled),
+      'version': serializer.toJson<int>(version),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  FishingAutoPreferenceRow copyWith({
+    String? ownerId,
+    bool? enabled,
+    int? version,
+    DateTime? updatedAt,
+  }) => FishingAutoPreferenceRow(
+    ownerId: ownerId ?? this.ownerId,
+    enabled: enabled ?? this.enabled,
+    version: version ?? this.version,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  FishingAutoPreferenceRow copyWithCompanion(
+    FishingAutoPreferencesCompanion data,
+  ) {
+    return FishingAutoPreferenceRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      version: data.version.present ? data.version.value : this.version,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingAutoPreferenceRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('enabled: $enabled, ')
+          ..write('version: $version, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, enabled, version, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishingAutoPreferenceRow &&
+          other.ownerId == this.ownerId &&
+          other.enabled == this.enabled &&
+          other.version == this.version &&
+          other.updatedAt == this.updatedAt);
+}
+
+class FishingAutoPreferencesCompanion
+    extends UpdateCompanion<FishingAutoPreferenceRow> {
+  final Value<String> ownerId;
+  final Value<bool> enabled;
+  final Value<int> version;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const FishingAutoPreferencesCompanion({
+    this.ownerId = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.version = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishingAutoPreferencesCompanion.insert({
+    required String ownerId,
+    required bool enabled,
+    required int version,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       enabled = Value(enabled),
+       version = Value(version),
+       updatedAt = Value(updatedAt);
+  static Insertable<FishingAutoPreferenceRow> custom({
+    Expression<String>? ownerId,
+    Expression<bool>? enabled,
+    Expression<int>? version,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (enabled != null) 'enabled': enabled,
+      if (version != null) 'version': version,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishingAutoPreferencesCompanion copyWith({
+    Value<String>? ownerId,
+    Value<bool>? enabled,
+    Value<int>? version,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return FishingAutoPreferencesCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      enabled: enabled ?? this.enabled,
+      version: version ?? this.version,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingAutoPreferencesCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('enabled: $enabled, ')
+          ..write('version: $version, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FishingAutoCandidatesTable extends FishingAutoCandidates
+    with TableInfo<$FishingAutoCandidatesTable, FishingAutoCandidateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishingAutoCandidatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<String> sessionId = GeneratedColumn<String>(
+    'session_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [ownerId, sessionId, version, payload];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fishing_auto_candidates';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishingAutoCandidateRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sessionIdMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, sessionId};
+  @override
+  FishingAutoCandidateRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishingAutoCandidateRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_id'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+    );
+  }
+
+  @override
+  $FishingAutoCandidatesTable createAlias(String alias) {
+    return $FishingAutoCandidatesTable(attachedDatabase, alias);
+  }
+}
+
+class FishingAutoCandidateRow extends DataClass
+    implements Insertable<FishingAutoCandidateRow> {
+  final String ownerId;
+  final String sessionId;
+  final int version;
+  final String payload;
+  const FishingAutoCandidateRow({
+    required this.ownerId,
+    required this.sessionId,
+    required this.version,
+    required this.payload,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['session_id'] = Variable<String>(sessionId);
+    map['version'] = Variable<int>(version);
+    map['payload'] = Variable<String>(payload);
+    return map;
+  }
+
+  FishingAutoCandidatesCompanion toCompanion(bool nullToAbsent) {
+    return FishingAutoCandidatesCompanion(
+      ownerId: Value(ownerId),
+      sessionId: Value(sessionId),
+      version: Value(version),
+      payload: Value(payload),
+    );
+  }
+
+  factory FishingAutoCandidateRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishingAutoCandidateRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      sessionId: serializer.fromJson<String>(json['sessionId']),
+      version: serializer.fromJson<int>(json['version']),
+      payload: serializer.fromJson<String>(json['payload']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'sessionId': serializer.toJson<String>(sessionId),
+      'version': serializer.toJson<int>(version),
+      'payload': serializer.toJson<String>(payload),
+    };
+  }
+
+  FishingAutoCandidateRow copyWith({
+    String? ownerId,
+    String? sessionId,
+    int? version,
+    String? payload,
+  }) => FishingAutoCandidateRow(
+    ownerId: ownerId ?? this.ownerId,
+    sessionId: sessionId ?? this.sessionId,
+    version: version ?? this.version,
+    payload: payload ?? this.payload,
+  );
+  FishingAutoCandidateRow copyWithCompanion(
+    FishingAutoCandidatesCompanion data,
+  ) {
+    return FishingAutoCandidateRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      version: data.version.present ? data.version.value : this.version,
+      payload: data.payload.present ? data.payload.value : this.payload,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingAutoCandidateRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('version: $version, ')
+          ..write('payload: $payload')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, sessionId, version, payload);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishingAutoCandidateRow &&
+          other.ownerId == this.ownerId &&
+          other.sessionId == this.sessionId &&
+          other.version == this.version &&
+          other.payload == this.payload);
+}
+
+class FishingAutoCandidatesCompanion
+    extends UpdateCompanion<FishingAutoCandidateRow> {
+  final Value<String> ownerId;
+  final Value<String> sessionId;
+  final Value<int> version;
+  final Value<String> payload;
+  final Value<int> rowid;
+  const FishingAutoCandidatesCompanion({
+    this.ownerId = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.version = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishingAutoCandidatesCompanion.insert({
+    required String ownerId,
+    required String sessionId,
+    required int version,
+    required String payload,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       sessionId = Value(sessionId),
+       version = Value(version),
+       payload = Value(payload);
+  static Insertable<FishingAutoCandidateRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? sessionId,
+    Expression<int>? version,
+    Expression<String>? payload,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (sessionId != null) 'session_id': sessionId,
+      if (version != null) 'version': version,
+      if (payload != null) 'payload': payload,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishingAutoCandidatesCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? sessionId,
+    Value<int>? version,
+    Value<String>? payload,
+    Value<int>? rowid,
+  }) {
+    return FishingAutoCandidatesCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      sessionId: sessionId ?? this.sessionId,
+      version: version ?? this.version,
+      payload: payload ?? this.payload,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<String>(sessionId.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingAutoCandidatesCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('version: $version, ')
+          ..write('payload: $payload, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FishingCompletionEvidenceTable extends FishingCompletionEvidence
+    with
+        TableInfo<
+          $FishingCompletionEvidenceTable,
+          FishingCompletionEvidenceRow
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishingCompletionEvidenceTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<String> sessionId = GeneratedColumn<String>(
+    'session_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [ownerId, sessionId, payload];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fishing_completion_evidence';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishingCompletionEvidenceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sessionIdMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, sessionId};
+  @override
+  FishingCompletionEvidenceRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishingCompletionEvidenceRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+    );
+  }
+
+  @override
+  $FishingCompletionEvidenceTable createAlias(String alias) {
+    return $FishingCompletionEvidenceTable(attachedDatabase, alias);
+  }
+}
+
+class FishingCompletionEvidenceRow extends DataClass
+    implements Insertable<FishingCompletionEvidenceRow> {
+  final String ownerId;
+  final String sessionId;
+  final String payload;
+  const FishingCompletionEvidenceRow({
+    required this.ownerId,
+    required this.sessionId,
+    required this.payload,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['session_id'] = Variable<String>(sessionId);
+    map['payload'] = Variable<String>(payload);
+    return map;
+  }
+
+  FishingCompletionEvidenceCompanion toCompanion(bool nullToAbsent) {
+    return FishingCompletionEvidenceCompanion(
+      ownerId: Value(ownerId),
+      sessionId: Value(sessionId),
+      payload: Value(payload),
+    );
+  }
+
+  factory FishingCompletionEvidenceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishingCompletionEvidenceRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      sessionId: serializer.fromJson<String>(json['sessionId']),
+      payload: serializer.fromJson<String>(json['payload']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'sessionId': serializer.toJson<String>(sessionId),
+      'payload': serializer.toJson<String>(payload),
+    };
+  }
+
+  FishingCompletionEvidenceRow copyWith({
+    String? ownerId,
+    String? sessionId,
+    String? payload,
+  }) => FishingCompletionEvidenceRow(
+    ownerId: ownerId ?? this.ownerId,
+    sessionId: sessionId ?? this.sessionId,
+    payload: payload ?? this.payload,
+  );
+  FishingCompletionEvidenceRow copyWithCompanion(
+    FishingCompletionEvidenceCompanion data,
+  ) {
+    return FishingCompletionEvidenceRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      payload: data.payload.present ? data.payload.value : this.payload,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingCompletionEvidenceRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('payload: $payload')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, sessionId, payload);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishingCompletionEvidenceRow &&
+          other.ownerId == this.ownerId &&
+          other.sessionId == this.sessionId &&
+          other.payload == this.payload);
+}
+
+class FishingCompletionEvidenceCompanion
+    extends UpdateCompanion<FishingCompletionEvidenceRow> {
+  final Value<String> ownerId;
+  final Value<String> sessionId;
+  final Value<String> payload;
+  final Value<int> rowid;
+  const FishingCompletionEvidenceCompanion({
+    this.ownerId = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishingCompletionEvidenceCompanion.insert({
+    required String ownerId,
+    required String sessionId,
+    required String payload,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       sessionId = Value(sessionId),
+       payload = Value(payload);
+  static Insertable<FishingCompletionEvidenceRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? sessionId,
+    Expression<String>? payload,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (sessionId != null) 'session_id': sessionId,
+      if (payload != null) 'payload': payload,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishingCompletionEvidenceCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? sessionId,
+    Value<String>? payload,
+    Value<int>? rowid,
+  }) {
+    return FishingCompletionEvidenceCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      sessionId: sessionId ?? this.sessionId,
+      payload: payload ?? this.payload,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<String>(sessionId.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingCompletionEvidenceCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('payload: $payload, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FishingPlacePhotosTable extends FishingPlacePhotos
+    with TableInfo<$FishingPlacePhotosTable, FishingPlacePhotoRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishingPlacePhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sessionIdMeta = const VerificationMeta(
+    'sessionId',
+  );
+  @override
+  late final GeneratedColumn<String> sessionId = GeneratedColumn<String>(
+    'session_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mediaIdMeta = const VerificationMeta(
+    'mediaId',
+  );
+  @override
+  late final GeneratedColumn<String> mediaId = GeneratedColumn<String>(
+    'media_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    id,
+    sessionId,
+    mediaId,
+    version,
+    deleted,
+    payload,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fishing_place_photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishingPlacePhotoRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('session_id')) {
+      context.handle(
+        _sessionIdMeta,
+        sessionId.isAcceptableOrUnknown(data['session_id']!, _sessionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sessionIdMeta);
+    }
+    if (data.containsKey('media_id')) {
+      context.handle(
+        _mediaIdMeta,
+        mediaId.isAcceptableOrUnknown(data['media_id']!, _mediaIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaIdMeta);
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_versionMeta);
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_deletedMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, id};
+  @override
+  FishingPlacePhotoRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishingPlacePhotoRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_id'],
+      )!,
+      mediaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_id'],
+      )!,
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+    );
+  }
+
+  @override
+  $FishingPlacePhotosTable createAlias(String alias) {
+    return $FishingPlacePhotosTable(attachedDatabase, alias);
+  }
+}
+
+class FishingPlacePhotoRow extends DataClass
+    implements Insertable<FishingPlacePhotoRow> {
+  final String ownerId;
+  final String id;
+  final String sessionId;
+  final String mediaId;
+  final int version;
+  final bool deleted;
+  final String payload;
+  const FishingPlacePhotoRow({
+    required this.ownerId,
+    required this.id,
+    required this.sessionId,
+    required this.mediaId,
+    required this.version,
+    required this.deleted,
+    required this.payload,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['id'] = Variable<String>(id);
+    map['session_id'] = Variable<String>(sessionId);
+    map['media_id'] = Variable<String>(mediaId);
+    map['version'] = Variable<int>(version);
+    map['deleted'] = Variable<bool>(deleted);
+    map['payload'] = Variable<String>(payload);
+    return map;
+  }
+
+  FishingPlacePhotosCompanion toCompanion(bool nullToAbsent) {
+    return FishingPlacePhotosCompanion(
+      ownerId: Value(ownerId),
+      id: Value(id),
+      sessionId: Value(sessionId),
+      mediaId: Value(mediaId),
+      version: Value(version),
+      deleted: Value(deleted),
+      payload: Value(payload),
+    );
+  }
+
+  factory FishingPlacePhotoRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishingPlacePhotoRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      id: serializer.fromJson<String>(json['id']),
+      sessionId: serializer.fromJson<String>(json['sessionId']),
+      mediaId: serializer.fromJson<String>(json['mediaId']),
+      version: serializer.fromJson<int>(json['version']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      payload: serializer.fromJson<String>(json['payload']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'id': serializer.toJson<String>(id),
+      'sessionId': serializer.toJson<String>(sessionId),
+      'mediaId': serializer.toJson<String>(mediaId),
+      'version': serializer.toJson<int>(version),
+      'deleted': serializer.toJson<bool>(deleted),
+      'payload': serializer.toJson<String>(payload),
+    };
+  }
+
+  FishingPlacePhotoRow copyWith({
+    String? ownerId,
+    String? id,
+    String? sessionId,
+    String? mediaId,
+    int? version,
+    bool? deleted,
+    String? payload,
+  }) => FishingPlacePhotoRow(
+    ownerId: ownerId ?? this.ownerId,
+    id: id ?? this.id,
+    sessionId: sessionId ?? this.sessionId,
+    mediaId: mediaId ?? this.mediaId,
+    version: version ?? this.version,
+    deleted: deleted ?? this.deleted,
+    payload: payload ?? this.payload,
+  );
+  FishingPlacePhotoRow copyWithCompanion(FishingPlacePhotosCompanion data) {
+    return FishingPlacePhotoRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      id: data.id.present ? data.id.value : this.id,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      mediaId: data.mediaId.present ? data.mediaId.value : this.mediaId,
+      version: data.version.present ? data.version.value : this.version,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      payload: data.payload.present ? data.payload.value : this.payload,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingPlacePhotoRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('mediaId: $mediaId, ')
+          ..write('version: $version, ')
+          ..write('deleted: $deleted, ')
+          ..write('payload: $payload')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(ownerId, id, sessionId, mediaId, version, deleted, payload);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishingPlacePhotoRow &&
+          other.ownerId == this.ownerId &&
+          other.id == this.id &&
+          other.sessionId == this.sessionId &&
+          other.mediaId == this.mediaId &&
+          other.version == this.version &&
+          other.deleted == this.deleted &&
+          other.payload == this.payload);
+}
+
+class FishingPlacePhotosCompanion
+    extends UpdateCompanion<FishingPlacePhotoRow> {
+  final Value<String> ownerId;
+  final Value<String> id;
+  final Value<String> sessionId;
+  final Value<String> mediaId;
+  final Value<int> version;
+  final Value<bool> deleted;
+  final Value<String> payload;
+  final Value<int> rowid;
+  const FishingPlacePhotosCompanion({
+    this.ownerId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.mediaId = const Value.absent(),
+    this.version = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishingPlacePhotosCompanion.insert({
+    required String ownerId,
+    required String id,
+    required String sessionId,
+    required String mediaId,
+    required int version,
+    required bool deleted,
+    required String payload,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       id = Value(id),
+       sessionId = Value(sessionId),
+       mediaId = Value(mediaId),
+       version = Value(version),
+       deleted = Value(deleted),
+       payload = Value(payload);
+  static Insertable<FishingPlacePhotoRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? id,
+    Expression<String>? sessionId,
+    Expression<String>? mediaId,
+    Expression<int>? version,
+    Expression<bool>? deleted,
+    Expression<String>? payload,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (id != null) 'id': id,
+      if (sessionId != null) 'session_id': sessionId,
+      if (mediaId != null) 'media_id': mediaId,
+      if (version != null) 'version': version,
+      if (deleted != null) 'deleted': deleted,
+      if (payload != null) 'payload': payload,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishingPlacePhotosCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? id,
+    Value<String>? sessionId,
+    Value<String>? mediaId,
+    Value<int>? version,
+    Value<bool>? deleted,
+    Value<String>? payload,
+    Value<int>? rowid,
+  }) {
+    return FishingPlacePhotosCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      id: id ?? this.id,
+      sessionId: sessionId ?? this.sessionId,
+      mediaId: mediaId ?? this.mediaId,
+      version: version ?? this.version,
+      deleted: deleted ?? this.deleted,
+      payload: payload ?? this.payload,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<String>(sessionId.value);
+    }
+    if (mediaId.present) {
+      map['media_id'] = Variable<String>(mediaId.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingPlacePhotosCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('mediaId: $mediaId, ')
+          ..write('version: $version, ')
+          ..write('deleted: $deleted, ')
+          ..write('payload: $payload, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -12243,6 +13632,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $MediaDeletionGuardsTable mediaDeletionGuards =
       $MediaDeletionGuardsTable(this);
+  late final $FishingAutoPreferencesTable fishingAutoPreferences =
+      $FishingAutoPreferencesTable(this);
+  late final $FishingAutoCandidatesTable fishingAutoCandidates =
+      $FishingAutoCandidatesTable(this);
+  late final $FishingCompletionEvidenceTable fishingCompletionEvidence =
+      $FishingCompletionEvidenceTable(this);
+  late final $FishingPlacePhotosTable fishingPlacePhotos =
+      $FishingPlacePhotosTable(this);
   late final Index speciesTaxaSearchOrder = Index(
     'species_taxa_search_order',
     'CREATE INDEX species_taxa_search_order ON species_taxa (snapshot_id, search_text, id)',
@@ -12289,6 +13686,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     catchDetails,
     catchPhotoLinks,
     mediaDeletionGuards,
+    fishingAutoPreferences,
+    fishingAutoCandidates,
+    fishingCompletionEvidence,
+    fishingPlacePhotos,
     speciesTaxaSearchOrder,
     fishingSessionsOneActiveOwner,
     fishingEventsSessionOrdinal,
@@ -19241,6 +20642,885 @@ typedef $$MediaDeletionGuardsTableProcessedTableManager =
       MediaDeletionGuardRow,
       PrefetchHooks Function()
     >;
+typedef $$FishingAutoPreferencesTableCreateCompanionBuilder =
+    FishingAutoPreferencesCompanion Function({
+      required String ownerId,
+      required bool enabled,
+      required int version,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$FishingAutoPreferencesTableUpdateCompanionBuilder =
+    FishingAutoPreferencesCompanion Function({
+      Value<String> ownerId,
+      Value<bool> enabled,
+      Value<int> version,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$FishingAutoPreferencesTableFilterComposer
+    extends Composer<_$AppDatabase, $FishingAutoPreferencesTable> {
+  $$FishingAutoPreferencesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishingAutoPreferencesTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishingAutoPreferencesTable> {
+  $$FishingAutoPreferencesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishingAutoPreferencesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishingAutoPreferencesTable> {
+  $$FishingAutoPreferencesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$FishingAutoPreferencesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishingAutoPreferencesTable,
+          FishingAutoPreferenceRow,
+          $$FishingAutoPreferencesTableFilterComposer,
+          $$FishingAutoPreferencesTableOrderingComposer,
+          $$FishingAutoPreferencesTableAnnotationComposer,
+          $$FishingAutoPreferencesTableCreateCompanionBuilder,
+          $$FishingAutoPreferencesTableUpdateCompanionBuilder,
+          (
+            FishingAutoPreferenceRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FishingAutoPreferencesTable,
+              FishingAutoPreferenceRow
+            >,
+          ),
+          FishingAutoPreferenceRow,
+          PrefetchHooks Function()
+        > {
+  $$FishingAutoPreferencesTableTableManager(
+    _$AppDatabase db,
+    $FishingAutoPreferencesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishingAutoPreferencesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$FishingAutoPreferencesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$FishingAutoPreferencesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishingAutoPreferencesCompanion(
+                ownerId: ownerId,
+                enabled: enabled,
+                version: version,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required bool enabled,
+                required int version,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => FishingAutoPreferencesCompanion.insert(
+                ownerId: ownerId,
+                enabled: enabled,
+                version: version,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $FishingAutoPreferencesTable,
+                    FishingAutoPreferenceRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishingAutoPreferencesTable,
+                    FishingAutoPreferenceRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishingAutoPreferencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishingAutoPreferencesTable,
+      FishingAutoPreferenceRow,
+      $$FishingAutoPreferencesTableFilterComposer,
+      $$FishingAutoPreferencesTableOrderingComposer,
+      $$FishingAutoPreferencesTableAnnotationComposer,
+      $$FishingAutoPreferencesTableCreateCompanionBuilder,
+      $$FishingAutoPreferencesTableUpdateCompanionBuilder,
+      (
+        FishingAutoPreferenceRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FishingAutoPreferencesTable,
+          FishingAutoPreferenceRow
+        >,
+      ),
+      FishingAutoPreferenceRow,
+      PrefetchHooks Function()
+    >;
+typedef $$FishingAutoCandidatesTableCreateCompanionBuilder =
+    FishingAutoCandidatesCompanion Function({
+      required String ownerId,
+      required String sessionId,
+      required int version,
+      required String payload,
+      Value<int> rowid,
+    });
+typedef $$FishingAutoCandidatesTableUpdateCompanionBuilder =
+    FishingAutoCandidatesCompanion Function({
+      Value<String> ownerId,
+      Value<String> sessionId,
+      Value<int> version,
+      Value<String> payload,
+      Value<int> rowid,
+    });
+
+class $$FishingAutoCandidatesTableFilterComposer
+    extends Composer<_$AppDatabase, $FishingAutoCandidatesTable> {
+  $$FishingAutoCandidatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishingAutoCandidatesTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishingAutoCandidatesTable> {
+  $$FishingAutoCandidatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishingAutoCandidatesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishingAutoCandidatesTable> {
+  $$FishingAutoCandidatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get sessionId =>
+      $composableBuilder(column: $table.sessionId, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+}
+
+class $$FishingAutoCandidatesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishingAutoCandidatesTable,
+          FishingAutoCandidateRow,
+          $$FishingAutoCandidatesTableFilterComposer,
+          $$FishingAutoCandidatesTableOrderingComposer,
+          $$FishingAutoCandidatesTableAnnotationComposer,
+          $$FishingAutoCandidatesTableCreateCompanionBuilder,
+          $$FishingAutoCandidatesTableUpdateCompanionBuilder,
+          (
+            FishingAutoCandidateRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FishingAutoCandidatesTable,
+              FishingAutoCandidateRow
+            >,
+          ),
+          FishingAutoCandidateRow,
+          PrefetchHooks Function()
+        > {
+  $$FishingAutoCandidatesTableTableManager(
+    _$AppDatabase db,
+    $FishingAutoCandidatesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishingAutoCandidatesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$FishingAutoCandidatesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$FishingAutoCandidatesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> sessionId = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishingAutoCandidatesCompanion(
+                ownerId: ownerId,
+                sessionId: sessionId,
+                version: version,
+                payload: payload,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String sessionId,
+                required int version,
+                required String payload,
+                Value<int> rowid = const Value.absent(),
+              }) => FishingAutoCandidatesCompanion.insert(
+                ownerId: ownerId,
+                sessionId: sessionId,
+                version: version,
+                payload: payload,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $FishingAutoCandidatesTable,
+                    FishingAutoCandidateRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishingAutoCandidatesTable,
+                    FishingAutoCandidateRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishingAutoCandidatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishingAutoCandidatesTable,
+      FishingAutoCandidateRow,
+      $$FishingAutoCandidatesTableFilterComposer,
+      $$FishingAutoCandidatesTableOrderingComposer,
+      $$FishingAutoCandidatesTableAnnotationComposer,
+      $$FishingAutoCandidatesTableCreateCompanionBuilder,
+      $$FishingAutoCandidatesTableUpdateCompanionBuilder,
+      (
+        FishingAutoCandidateRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FishingAutoCandidatesTable,
+          FishingAutoCandidateRow
+        >,
+      ),
+      FishingAutoCandidateRow,
+      PrefetchHooks Function()
+    >;
+typedef $$FishingCompletionEvidenceTableCreateCompanionBuilder =
+    FishingCompletionEvidenceCompanion Function({
+      required String ownerId,
+      required String sessionId,
+      required String payload,
+      Value<int> rowid,
+    });
+typedef $$FishingCompletionEvidenceTableUpdateCompanionBuilder =
+    FishingCompletionEvidenceCompanion Function({
+      Value<String> ownerId,
+      Value<String> sessionId,
+      Value<String> payload,
+      Value<int> rowid,
+    });
+
+class $$FishingCompletionEvidenceTableFilterComposer
+    extends Composer<_$AppDatabase, $FishingCompletionEvidenceTable> {
+  $$FishingCompletionEvidenceTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishingCompletionEvidenceTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishingCompletionEvidenceTable> {
+  $$FishingCompletionEvidenceTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishingCompletionEvidenceTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishingCompletionEvidenceTable> {
+  $$FishingCompletionEvidenceTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get sessionId =>
+      $composableBuilder(column: $table.sessionId, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+}
+
+class $$FishingCompletionEvidenceTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishingCompletionEvidenceTable,
+          FishingCompletionEvidenceRow,
+          $$FishingCompletionEvidenceTableFilterComposer,
+          $$FishingCompletionEvidenceTableOrderingComposer,
+          $$FishingCompletionEvidenceTableAnnotationComposer,
+          $$FishingCompletionEvidenceTableCreateCompanionBuilder,
+          $$FishingCompletionEvidenceTableUpdateCompanionBuilder,
+          (
+            FishingCompletionEvidenceRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FishingCompletionEvidenceTable,
+              FishingCompletionEvidenceRow
+            >,
+          ),
+          FishingCompletionEvidenceRow,
+          PrefetchHooks Function()
+        > {
+  $$FishingCompletionEvidenceTableTableManager(
+    _$AppDatabase db,
+    $FishingCompletionEvidenceTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishingCompletionEvidenceTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$FishingCompletionEvidenceTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$FishingCompletionEvidenceTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> sessionId = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishingCompletionEvidenceCompanion(
+                ownerId: ownerId,
+                sessionId: sessionId,
+                payload: payload,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String sessionId,
+                required String payload,
+                Value<int> rowid = const Value.absent(),
+              }) => FishingCompletionEvidenceCompanion.insert(
+                ownerId: ownerId,
+                sessionId: sessionId,
+                payload: payload,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $FishingCompletionEvidenceTable,
+                    FishingCompletionEvidenceRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishingCompletionEvidenceTable,
+                    FishingCompletionEvidenceRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishingCompletionEvidenceTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishingCompletionEvidenceTable,
+      FishingCompletionEvidenceRow,
+      $$FishingCompletionEvidenceTableFilterComposer,
+      $$FishingCompletionEvidenceTableOrderingComposer,
+      $$FishingCompletionEvidenceTableAnnotationComposer,
+      $$FishingCompletionEvidenceTableCreateCompanionBuilder,
+      $$FishingCompletionEvidenceTableUpdateCompanionBuilder,
+      (
+        FishingCompletionEvidenceRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FishingCompletionEvidenceTable,
+          FishingCompletionEvidenceRow
+        >,
+      ),
+      FishingCompletionEvidenceRow,
+      PrefetchHooks Function()
+    >;
+typedef $$FishingPlacePhotosTableCreateCompanionBuilder =
+    FishingPlacePhotosCompanion Function({
+      required String ownerId,
+      required String id,
+      required String sessionId,
+      required String mediaId,
+      required int version,
+      required bool deleted,
+      required String payload,
+      Value<int> rowid,
+    });
+typedef $$FishingPlacePhotosTableUpdateCompanionBuilder =
+    FishingPlacePhotosCompanion Function({
+      Value<String> ownerId,
+      Value<String> id,
+      Value<String> sessionId,
+      Value<String> mediaId,
+      Value<int> version,
+      Value<bool> deleted,
+      Value<String> payload,
+      Value<int> rowid,
+    });
+
+class $$FishingPlacePhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $FishingPlacePhotosTable> {
+  $$FishingPlacePhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mediaId => $composableBuilder(
+    column: $table.mediaId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishingPlacePhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishingPlacePhotosTable> {
+  $$FishingPlacePhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sessionId => $composableBuilder(
+    column: $table.sessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mediaId => $composableBuilder(
+    column: $table.mediaId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishingPlacePhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishingPlacePhotosTable> {
+  $$FishingPlacePhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get sessionId =>
+      $composableBuilder(column: $table.sessionId, builder: (column) => column);
+
+  GeneratedColumn<String> get mediaId =>
+      $composableBuilder(column: $table.mediaId, builder: (column) => column);
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+}
+
+class $$FishingPlacePhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishingPlacePhotosTable,
+          FishingPlacePhotoRow,
+          $$FishingPlacePhotosTableFilterComposer,
+          $$FishingPlacePhotosTableOrderingComposer,
+          $$FishingPlacePhotosTableAnnotationComposer,
+          $$FishingPlacePhotosTableCreateCompanionBuilder,
+          $$FishingPlacePhotosTableUpdateCompanionBuilder,
+          (
+            FishingPlacePhotoRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FishingPlacePhotosTable,
+              FishingPlacePhotoRow
+            >,
+          ),
+          FishingPlacePhotoRow,
+          PrefetchHooks Function()
+        > {
+  $$FishingPlacePhotosTableTableManager(
+    _$AppDatabase db,
+    $FishingPlacePhotosTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishingPlacePhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FishingPlacePhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FishingPlacePhotosTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> sessionId = const Value.absent(),
+                Value<String> mediaId = const Value.absent(),
+                Value<int> version = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishingPlacePhotosCompanion(
+                ownerId: ownerId,
+                id: id,
+                sessionId: sessionId,
+                mediaId: mediaId,
+                version: version,
+                deleted: deleted,
+                payload: payload,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String id,
+                required String sessionId,
+                required String mediaId,
+                required int version,
+                required bool deleted,
+                required String payload,
+                Value<int> rowid = const Value.absent(),
+              }) => FishingPlacePhotosCompanion.insert(
+                ownerId: ownerId,
+                id: id,
+                sessionId: sessionId,
+                mediaId: mediaId,
+                version: version,
+                deleted: deleted,
+                payload: payload,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FishingPlacePhotosTable, FishingPlacePhotoRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishingPlacePhotosTable,
+                    FishingPlacePhotoRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishingPlacePhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishingPlacePhotosTable,
+      FishingPlacePhotoRow,
+      $$FishingPlacePhotosTableFilterComposer,
+      $$FishingPlacePhotosTableOrderingComposer,
+      $$FishingPlacePhotosTableAnnotationComposer,
+      $$FishingPlacePhotosTableCreateCompanionBuilder,
+      $$FishingPlacePhotosTableUpdateCompanionBuilder,
+      (
+        FishingPlacePhotoRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FishingPlacePhotosTable,
+          FishingPlacePhotoRow
+        >,
+      ),
+      FishingPlacePhotoRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -19324,4 +21604,18 @@ class $AppDatabaseManager {
       $$CatchPhotoLinksTableTableManager(_db, _db.catchPhotoLinks);
   $$MediaDeletionGuardsTableTableManager get mediaDeletionGuards =>
       $$MediaDeletionGuardsTableTableManager(_db, _db.mediaDeletionGuards);
+  $$FishingAutoPreferencesTableTableManager get fishingAutoPreferences =>
+      $$FishingAutoPreferencesTableTableManager(
+        _db,
+        _db.fishingAutoPreferences,
+      );
+  $$FishingAutoCandidatesTableTableManager get fishingAutoCandidates =>
+      $$FishingAutoCandidatesTableTableManager(_db, _db.fishingAutoCandidates);
+  $$FishingCompletionEvidenceTableTableManager get fishingCompletionEvidence =>
+      $$FishingCompletionEvidenceTableTableManager(
+        _db,
+        _db.fishingCompletionEvidence,
+      );
+  $$FishingPlacePhotosTableTableManager get fishingPlacePhotos =>
+      $$FishingPlacePhotosTableTableManager(_db, _db.fishingPlacePhotos);
 }

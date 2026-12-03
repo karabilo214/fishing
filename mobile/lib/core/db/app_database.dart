@@ -42,6 +42,10 @@ part 'app_database.g.dart';
     CatchDetails,
     CatchPhotoLinks,
     MediaDeletionGuards,
+    FishingAutoPreferences,
+    FishingAutoCandidates,
+    FishingCompletionEvidence,
+    FishingPlacePhotos,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -56,7 +60,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 20;
+  int get schemaVersion => 21;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -74,6 +78,12 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
       from8To9: (m, schema) => m.createTable(schema.waterbodyFishSnapshots),
+      from20To21: (m, schema) async {
+        await m.createTable(schema.fishingAutoPreferences);
+        await m.createTable(schema.fishingAutoCandidates);
+        await m.createTable(schema.fishingCompletionEvidence);
+        await m.createTable(schema.fishingPlacePhotos);
+      },
       from19To20: (m, schema) async {
         await m.createTable(schema.catchDetails);
         await m.createTable(schema.catchPhotoLinks);
@@ -141,6 +151,10 @@ class AppDatabase extends _$AppDatabase {
         'catch_details',
         'catch_photo_links',
         'media_deletion_guards',
+        'fishing_auto_preferences',
+        'fishing_auto_candidates',
+        'fishing_completion_evidence',
+        'fishing_place_photos',
       }.contains(table.actualTableName)) {
         continue;
       }

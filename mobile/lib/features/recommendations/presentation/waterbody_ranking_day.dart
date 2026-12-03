@@ -162,7 +162,7 @@ class _WaterbodyRankingDayState extends ConsumerState<WaterbodyRankingDay> {
     final names = {
       for (final waterbody in widget.waterbodies)
         waterbody.id:
-            waterbody.name ??
+            waterbody.localizedName(l10n.localeName) ??
             (waterbody.distanceM == null
                 ? l10n.mapUnnamedWaterbody
                 : '${l10n.mapUnnamedWaterbody} · '

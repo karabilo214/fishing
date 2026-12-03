@@ -37,7 +37,7 @@ EARTH_M_PER_DEG = 111_320.0
 
 def is_standing_water(tags):
     """True for named lakes, ponds and reservoirs; rivers, canals and lagoons are skipped."""
-    if not tags.get("name"):
+    if not tags.get("name") and not localized_names(tags):
         return False
     if tags.get("natural") == "water":
         water = tags.get("water")
@@ -51,6 +51,15 @@ def approx_area_m2(polygon):
     return polygon.area * EARTH_M_PER_DEG * EARTH_M_PER_DEG * math.cos(math.radians(lat))
 
 
+def localized_names(tags):
+    """Only explicit source language tags, never inferred translation/transliteration."""
+    return {
+        language: tags["name:" + language].strip()
+        for language in ("en", "de", "ru", "uk")
+        if tags.get("name:" + language, "").strip()
+    }
+
+
 def record(osm_id, tags, polygon):
     """One output line, or None when the polygon is too small to be a waterbody."""
     if polygon.is_empty:
@@ -61,13 +70,16 @@ def record(osm_id, tags, polygon):
     point = polygon.representative_point()
     item = {
         "osm_id": osm_id,
-        "name": tags["name"].strip()[:100],
+        "name": tags.get("name", "").strip()[:100] or None,
         "latitude": round(point.y, 6),
         "longitude": round(point.x, 6),
         "area_m2": round(area),
     }
-    if tags.get("name:en"):
-        item["name_en"] = tags["name:en"].strip()[:100]
+    names = localized_names(tags)
+    if names:
+        item["names"] = names
+    if "en" in names:
+        item["name_en"] = names["en"]
     return item
 
 

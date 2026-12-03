@@ -211,7 +211,7 @@ void main() {
   );
 
   for (final river in [false, true]) {
-    testWidgets('card labels the surface and range, river=$river', (
+    testWidgets('card keeps the temperature concise, river=$river', (
       tester,
     ) async {
       final now = DateTime.utc(2025, 7, 1, 12);
@@ -289,16 +289,17 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byTooltip('Surface water temperature'), findsOneWidget);
-      expect(find.textContaining('(estimate)'), findsOneWidget);
+      expect(find.text('≈ 17\u00a0°C'), findsOneWidget);
+      expect(find.textContaining('(estimate)'), findsNothing);
       expect(
         find.textContaining('accuracy for this waterbody is unverified'),
-        findsOneWidget,
+        findsNothing,
       );
       expect(
         find.textContaining(
           river ? 'NASA POWER · USGS · SYKE' : 'NASA POWER · SYKE',
         ),
-        findsOneWidget,
+        findsNothing,
       );
       expect(tester.takeException(), isNull);
     });

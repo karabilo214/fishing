@@ -18,6 +18,22 @@ import 'package:fishtactix/features/media/domain/media_models.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
 
+/// Issued only by the camera import path, never by gallery UUID selection.
+final class CameraMediaReceipt {
+  new _(
+    this.ownerId,
+    this.mediaId,
+    this.localProcessedSha256,
+    this._generation,
+    this._epoch,
+  );
+  final String ownerId;
+  final String mediaId;
+  final String localProcessedSha256;
+  final int _generation;
+  final int _epoch;
+}
+
 class MediaRepository implements MediaLifecycle {
   new({
     required this.vault,
@@ -37,6 +53,7 @@ class MediaRepository implements MediaLifecycle {
   final ImagePicker picker;
   final Future<bool> Function()? canUpload;
   final MediaDeletionGuard? deletionGuard;
+  final Set<CameraMediaReceipt> _cameraReceipts = {};
   int _generation = 0;
   bool _uploading = false;
   bool _wakePending = false;
@@ -71,6 +88,7 @@ class MediaRepository implements MediaLifecycle {
 
   @override
   void invalidateSession() {
+    _cameraReceipts.clear();
     _generation++;
     _cancel?.cancel('media_session_changed');
     for (final token in _networkOperations.toList()) {
@@ -238,6 +256,55 @@ class MediaRepository implements MediaLifecycle {
     if (chosen == null || !_valid(owner, generation, epoch)) return null;
     return await _readTrusted(owner, id) == null ? null : id;
   }
+
+  Future<CameraMediaReceipt?> captureWaterbodyPhoto() async {
+    final owner = context().ownerId;
+    if (owner == null) return null;
+    final generation = _generation;
+    final epoch = context().sessionEpoch;
+    final id = await pickForAttachment(
+      MediaPurpose.waterbody,
+      ImageSource.camera,
+    );
+    if (id == null || !_valid(owner, generation, epoch)) return null;
+    final asset = await read(owner, id);
+    if (!_valid(owner, generation, epoch)) return null;
+    if (asset?.state != MediaAssetState.ready ||
+        asset?.processed == null ||
+        asset?.purpose != MediaPurpose.waterbody) {
+      throw const FormatException('Camera photo is unavailable.');
+    }
+    final receipt = CameraMediaReceipt._(
+      owner,
+      id,
+      asset!.processed!.sha256,
+      generation,
+      epoch,
+    );
+    _cameraReceipts.add(receipt);
+    return receipt;
+  }
+
+  Future<bool> cameraReceiptCurrent(
+    String owner,
+    CameraMediaReceipt receipt,
+  ) async {
+    if (!_cameraReceipts.contains(receipt) ||
+        receipt.ownerId != owner ||
+        !_valid(owner, receipt._generation, receipt._epoch)) {
+      return false;
+    }
+    final asset = await read(owner, receipt.mediaId);
+    return _cameraReceipts.contains(receipt) &&
+        _valid(owner, receipt._generation, receipt._epoch) &&
+        asset?.state == MediaAssetState.ready &&
+        asset?.purpose == MediaPurpose.waterbody &&
+        asset?.remoteDeleted == false &&
+        asset?.processed?.sha256 == receipt.localProcessedSha256;
+  }
+
+  void consumeCameraReceipt(CameraMediaReceipt receipt) =>
+      _cameraReceipts.remove(receipt);
 
   Future<void> recoverPicker() async {
     final row = await (vault.select(

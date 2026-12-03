@@ -99,8 +99,7 @@ class WaterbodyCard extends ConsumerWidget {
         ? '—'
         : waterTemperatureK != null
         ? format.temperature(waterTemperatureK)
-        : '≈ ${format.temperature(estimatedTemperatureK)} '
-              '(${l10n.depthEstimate})';
+        : '≈ ${format.temperature(estimatedTemperatureK)}';
 
     return Card(
       margin: const EdgeInsets.all(12),
@@ -114,7 +113,8 @@ class WaterbodyCard extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Text(
-                    summary.name ?? l10n.mapUnnamedWaterbody,
+                    summary.localizedName(l10n.localeName) ??
+                        l10n.mapUnnamedWaterbody,
                     style: theme.textTheme.titleLarge,
                   ),
                 ),
@@ -129,6 +129,20 @@ class WaterbodyCard extends ConsumerWidget {
                     ),
                     onPressed: onToggleFavorite,
                   ),
+                if (onOpenDetails != null)
+                  Semantics(
+                    key: const ValueKey('open-waterbody-details'),
+                    label: l10n.waterbodyOpenDetails,
+                    button: true,
+                    enabled: true,
+                    onTap: onOpenDetails,
+                    excludeSemantics: true,
+                    child: IconButton(
+                      tooltip: l10n.waterbodyOpenDetails,
+                      onPressed: onOpenDetails,
+                      icon: const Icon(Icons.open_in_full),
+                    ),
+                  ),
                 if (!expanded)
                   IconButton(
                     tooltip: MaterialLocalizations.of(context)
@@ -138,16 +152,6 @@ class WaterbodyCard extends ConsumerWidget {
                   ),
               ],
             ),
-            if (onOpenDetails != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: OutlinedButton.icon(
-                  key: const ValueKey('open-waterbody-details'),
-                  onPressed: onOpenDetails,
-                  icon: const Icon(Icons.open_in_full),
-                  label: Text(l10n.waterbodyOpenDetails),
-                ),
-              ),
             if (saved != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
@@ -236,7 +240,7 @@ class WaterbodyCard extends ConsumerWidget {
                     showLabel: expanded,
                     icon: Icons.water_drop_outlined,
                     label: l10n.surfaceWaterTemperature,
-                    value: 't = $waterTemperature',
+                    value: waterTemperature,
                   ),
                   if (mean != null)
                     _WaterbodyFact(
@@ -347,14 +351,6 @@ class WaterbodyCard extends ConsumerWidget {
               waterTemperatureK: waterTemperatureK,
               weather: weather,
             ),
-            if (waterTemperatureK == null && estimatedTemperatureK != null)
-              Text(
-                '${l10n.surfaceTemperatureEstimateNote}\n'
-                '${format.temperature(estimate!.lowerK)} – '
-                '${format.temperature(estimate.upperK)}\n'
-                '${estimate.date} · ${estimate.sourceCredits}',
-                style: theme.textTheme.bodySmall,
-              ),
             const SizedBox(height: 4),
             if (details?.source == 'osm-rivers') ...[
               const SizedBox(height: 8),

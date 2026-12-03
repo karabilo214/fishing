@@ -46,14 +46,23 @@ class FishingStartInput {
     this.method,
     this.timezone,
     this.language,
-  }) : point = _point(point),
+    String? placePhotoId,
+    bool photoContext = false,
+  }) : photoContext = photoContext || placePhotoId != null,
+       point = _point(point),
        section = _point(section) {
     for (final text in [placeName, method, timezone, language]) {
       if (text != null && (text.trim().isEmpty || text.length > 500)) {
         throw const FormatException('Invalid fishing context.');
       }
     }
-    if (placeName == null && this.point == null && waterbodyId == null) {
+    if (placePhotoId != null && !_uuid.hasMatch(placePhotoId)) {
+      throw const FormatException('Invalid place photo identity.');
+    }
+    if (placeName == null &&
+        this.point == null &&
+        waterbodyId == null &&
+        !this.photoContext) {
       throw const FormatException('A fishing place is required.');
     }
     if (waterbodyId != null && !_uuid.hasMatch(waterbodyId!)) {
@@ -84,6 +93,11 @@ class FishingStartInput {
     final species = data['target_species'];
     final target = species == null ? null : _object(species);
     return FishingStartInput(
+      photoContext: switch (data['place_context']) {
+        null => false,
+        'photo' => true,
+        _ => throw const FormatException('Invalid place context.'),
+      },
       placeName: data['place_name'] as String?,
       waterbodyId: data['waterbody_id'] as String?,
       method: data['method'] as String?,
@@ -100,6 +114,7 @@ class FishingStartInput {
             ),
     );
   }
+  final bool photoContext;
   final String? placeName;
   final String? waterbodyId;
   final String? method;
@@ -128,6 +143,7 @@ class FishingStartInput {
             'precision': 'grid_0.01_degree',
           };
     return {
+      if (photoContext) 'place_context': 'photo',
       'place_name': placeName,
       'point': point(this.point),
       'waterbody_id': waterbodyId,

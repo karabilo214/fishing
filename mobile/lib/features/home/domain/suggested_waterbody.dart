@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:fishtactix/features/map/domain/waterbody_names.dart';
+
 /// A picture of a waterbody from an open source, with the credit its
 /// licence requires (shown on the picture).
 class WaterbodyImage {
@@ -71,6 +73,7 @@ class SuggestedWaterbody {
     this.meanDepthM,
     this.source,
     this.axisOnly = false,
+    this.names = const WaterbodyNames(),
   });
 
   /// `GET /waterbodies/nearby` item as stored locally.
@@ -79,6 +82,7 @@ class SuggestedWaterbody {
     return SuggestedWaterbody(
       id: json['id']! as String,
       name: json['name'] as String?,
+      names: WaterbodyNames.fromJson(json),
       kind: json['kind'] as String?,
       source: (json['source'] as Map<String, Object?>?)?['id'] as String?,
       axisOnly: [
@@ -100,6 +104,9 @@ class SuggestedWaterbody {
 
   final String id;
   final String? name;
+  final WaterbodyNames names;
+
+  String? localizedName(String locale) => names.resolve(name, locale);
 
   /// Source kind, including river; null for a favourite not loaded yet.
   final String? kind;
@@ -138,6 +145,9 @@ List<SuggestedWaterbody> suggest({
       SuggestedWaterbody(
         id: f.id,
         name: f.name ?? byId[f.id]?.name,
+        names: byId[f.id]?.names.projected == true
+            ? byId[f.id]!.names
+            : f.names,
         kind: byId[f.id]?.kind,
         source: byId[f.id]?.source ?? f.source,
         axisOnly: byId[f.id]?.axisOnly ?? f.axisOnly,

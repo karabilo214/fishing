@@ -6,6 +6,8 @@ import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/core/sync/sync_providers.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
 import 'package:fishtactix/features/favorites/domain/favorite_waterbody.dart';
+import 'package:fishtactix/features/map/data/cached_waterbody_names.dart';
+import 'package:fishtactix/features/map/domain/waterbody_names.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
@@ -28,12 +30,29 @@ class FavoritesRepository {
   final DateTime Function() _clock;
 
   /// Newest first.
-  Stream<List<FavoriteWaterbody>> watch(String ownerId) =>
-      (_db.select(_db.favoriteWaterbodies)
-            ..where((f) => f.userId.equals(ownerId))
-            ..orderBy([(f) => OrderingTerm.desc(f.addedAt)]))
-          .watch()
-          .map((rows) => [for (final r in rows) toFavorite(r)]);
+  Stream<List<FavoriteWaterbody>> watch(String ownerId) => _db
+      .customSelect(
+        'SELECT 1 AS favourite_waterbody_names_changed',
+        readsFrom: {
+          _db.favoriteWaterbodies,
+          _db.waterbodyCards,
+          _db.weatherSnapshots,
+        },
+      )
+      .watch()
+      .asyncMap((_) async {
+        final rows =
+            await (_db.select(_db.favoriteWaterbodies)
+                  ..where((f) => f.userId.equals(ownerId))
+                  ..orderBy([(f) => OrderingTerm.desc(f.addedAt)]))
+                .get();
+        final names = await CachedWaterbodyNames(_db)
+            .read(rows.map((row) => row.waterbodyId));
+        return [
+          for (final row in rows)
+            toFavorite(row, names: names[row.waterbodyId]),
+        ];
+      });
 
   Stream<bool> watchIsFavorite(String ownerId, String waterbodyId) =>
       (_db.selectOnly(_db.favoriteWaterbodies)
@@ -94,14 +113,17 @@ class FavoritesRepository {
     }
   }
 
-  static FavoriteWaterbody toFavorite(FavoriteWaterbodyRow r) =>
-      FavoriteWaterbody(
-        waterbodyId: r.waterbodyId,
-        name: r.name,
-        latitude: r.latitude,
-        longitude: r.longitude,
-        addedAt: r.addedAt,
-      );
+  static FavoriteWaterbody toFavorite(
+    FavoriteWaterbodyRow r, {
+    WaterbodyNames? names,
+  }) => FavoriteWaterbody(
+    waterbodyId: r.waterbodyId,
+    name: r.name,
+    names: names ?? const WaterbodyNames(),
+    latitude: r.latitude,
+    longitude: r.longitude,
+    addedAt: r.addedAt,
+  );
 }
 
 final favoritesRepositoryProvider = Provider<FavoritesRepository>(

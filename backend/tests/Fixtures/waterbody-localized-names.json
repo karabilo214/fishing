@@ -1,0 +1,14 @@
+{
+  "osm_id": "r100",
+  "name": "Original OSM",
+  "latitude": 58.005,
+  "longitude": 26.005,
+  "area_m2": 656592,
+  "names": {
+    "en": "Test Lake",
+    "de": "Testsee",
+    "ru": "Тестовое озеро",
+    "uk": "Тестове озеро"
+  },
+  "name_en": "Test Lake"
+}

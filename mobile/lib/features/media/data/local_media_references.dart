@@ -47,6 +47,10 @@ class LocalMediaReferences implements MediaDeletionGuard {
         )
         .get();
     used.addAll(catches.map((row) => row.read<String>('media_id')));
+    final places = await (db.select(
+      db.fishingPlacePhotos,
+    )..where((r) => r.ownerId.equals(owner) & r.deleted.equals(false))).get();
+    used.addAll(places.map((row) => row.mediaId));
     return used;
   }
 

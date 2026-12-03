@@ -189,7 +189,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Full waterbody details'));
+      await tester.tap(find.byKey(const ValueKey('open-waterbody-details')));
       await tester.pumpAndSettle();
       for (
         var attempt = 0;

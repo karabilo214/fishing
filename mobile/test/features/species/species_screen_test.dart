@@ -107,11 +107,12 @@ void main() {
     await clean(tester);
   });
   testWidgets(
-    'saved catalog searches all source variants offline and opens provenance',
+    'saved catalog searches local variants offline without source panels',
     (tester) async {
       await tester.runAsync(repo.download);
       await pump(tester);
       final before = requests;
+      expect(find.text('Источники и происхождение'), findsNothing);
       expect(find.text('Рыба-пример / Второе имя'), findsOneWidget);
       await tester.enterText(
         find.byKey(const ValueKey('species-search')),
@@ -126,12 +127,14 @@ void main() {
         find.textContaining('Научное название: Perca exemplaris'),
         findsOneWidget,
       );
-      await tester.scrollUntilVisible(
-        find.text('Открыть запись источника'),
-        300,
-        scrollable: find.byType(Scrollable).first,
+      await tester.fling(
+        find.byType(Scrollable).first,
+        const Offset(0, -1200),
+        2000,
       );
-      expect(find.text('Открыть запись источника'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(find.text('Источники и происхождение'), findsNothing);
+      expect(find.text('Открыть запись источника'), findsNothing);
       expect(requests, before);
       expect(tester.takeException(), isNull);
       await clean(tester);

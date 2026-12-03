@@ -12,6 +12,11 @@ use UnexpectedValueException;
 /** Read side for waterbody search. Distances are geodesic metres to the shoreline. */
 final readonly class WaterbodyQueries
 {
+    private const string LOCALIZED_NAMES = <<<'SQL'
+        , COALESCE((SELECT jsonb_object_agg(t.language,jsonb_build_object('name',t.name,'source',jsonb_build_object('id',t.dataset_id,'record',t.source_ref,'licence',t.licence,'attribution',t.attribution)))
+          FROM (SELECT DISTINCT ON (a.language) a.* FROM waterbody_localized_names a WHERE a.waterbody_id=w.id ORDER BY a.language,a.priority,a.dataset_id,a.source_ref) t),'{}'::jsonb)::text AS localized_names
+        SQL;
+
     /** The outline source's own name wins; another source only fills a missing one. */
     private const string COLUMNS = 'w.id, w.source, w.source_id, COALESCE(w.name, n.name) AS name,
         CASE WHEN w.name IS NOT NULL THEN w.source ELSE n.dataset_id END AS name_source, w.country_code, w.kind, w.area_m2,
@@ -19,7 +24,7 @@ final readonly class WaterbodyQueries
         ST_Y(w.centroid) AS centroid_lat, ST_X(w.centroid) AS centroid_lon,
         img.kind AS image_kind, img.sha256 AS image_sha256, img.width AS image_width, img.height AS image_height,
         img.source AS image_source, img.author AS image_author, img.licence AS image_licence,
-        img.licence_url AS image_licence_url, img.attribution AS image_attribution, img.captured_on AS image_captured_on';
+        img.licence_url AS image_licence_url, img.attribution AS image_attribution, img.captured_on AS image_captured_on' . self::LOCALIZED_NAMES;
 
     /** The picture shown for a waterbody: a real photo before a satellite view. */
     public const string IMAGES = "LEFT JOIN LATERAL (SELECT i.* FROM waterbody_images i WHERE i.waterbody_id = w.id
