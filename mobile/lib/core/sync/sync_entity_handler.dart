@@ -40,3 +40,13 @@ abstract interface class SyncPreparation {
 abstract interface class SyncPullObserver {
   Future<void> pullCompleted();
 }
+
+/// Selected handlers retain/reconcile remote parents while local intent exists.
+abstract interface class SyncUnsentPullObserver {
+  Future<bool> observesUnsentPull(SyncChange change);
+}
+
+/// Retains fixed API rejection codes outside the transient outbox.
+abstract interface class SyncRejectionObserver {
+  Future<void> onRejected(OutboxData operation, String code);
+}

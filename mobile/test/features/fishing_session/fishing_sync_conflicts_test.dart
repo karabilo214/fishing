@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/db/tables.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/session/account.dart';
 import 'package:fishtactix/core/session/session_controller.dart';
@@ -154,7 +155,11 @@ void fishingSyncConflictTests({
     container.dispose();
     await db.close();
   });
-  Future<void> show(WidgetTester tester, {bool large = false}) async {
+  Future<void> show(
+    WidgetTester tester, {
+    bool large = false,
+    bool notice = false,
+  }) async {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
@@ -169,7 +174,9 @@ void fishingSyncConflictTests({
                 .copyWith(textScaler: TextScaler.linear(large ? 2 : 1)),
             child: child!,
           ),
-          home: const FishingSyncConflictsScreen(),
+          home: notice
+              ? const Scaffold(body: FishingSyncConflictNotice())
+              : const FishingSyncConflictsScreen(),
         ),
       ),
     );
@@ -292,8 +299,62 @@ void fishingSyncConflictTests({
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('successful delivery shows retained rejection history '
+      'without a current failure', (tester) async {
+    await db.customStatement(
+      'UPDATE fishing_sync_records SET conflict = NULL, dirty = 0, '
+      'op_id = NULL, failure_history = ?',
+      [
+        jsonEncode([
+          {'op_id': 'old', 'data': value('event'), 'code': 'validation_failed'},
+        ]),
+      ],
+    );
+    await show(tester);
+    expect(find.textContaining('not accepted for delivery'), findsNothing);
+    expect(find.text('validation_failed'), findsOneWidget);
+    await show(tester, notice: true);
+    expect(find.byIcon(Icons.info_outline), findsOneWidget);
+    expect(find.byIcon(Icons.sync_problem), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+  });
+
   testWidgets(
-    'completion variants show both times without an unsupported local override',
+    'failed child stays visible with the API code and retained local data',
+    (tester) async {
+      await db.customStatement(
+        'UPDATE fishing_sync_records SET conflict = NULL, op_id = ?',
+        ['synthetic-failed'],
+      );
+      await db
+          .into(db.outbox)
+          .insert(
+            OutboxCompanion.insert(
+              opId: 'synthetic-failed',
+              entity: fishingEventEntity,
+              recordId: fixture['event_id']! as String,
+              action: 'upsert',
+              data: jsonEncode(value('event')),
+              status: OutboxStatus.failed,
+              lastError: const Value('validation_failed'),
+              createdAt: DateTime.utc(2026),
+              updatedAt: DateTime.utc(2026),
+            ),
+          );
+      await show(tester);
+      expect(find.textContaining('not accepted for delivery'), findsOneWidget);
+      expect(find.text('validation_failed'), findsOneWidget);
+      expect(await db.select(db.fishingEvents).get(), hasLength(1));
+      expect(find.byType(DropdownButtonFormField<bool>), findsNothing);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+    },
+  );
+
+  testWidgets(
+    'accepted server completion shows preserved times without time choices',
     (tester) async {
       final local = value('session');
       final cloud = value('session');
@@ -308,24 +369,51 @@ void fishingSyncConflictTests({
               entity: fishingSessionEntity,
               recordId: fixture['session_id']! as String,
               payload: jsonEncode(local),
+              dirty: const Value(false),
               updatedAt: DateTime.utc(2026),
-              conflict: Value(
-                jsonEncode({
-                  'local': local,
-                  'remote': cloud,
-                  'baseline': value('session'),
-                  'server_version': 2,
-                  'fields': ['record'],
-                }),
+              failureHistory: Value(
+                jsonEncode([
+                  {
+                    'code': 'first_server_completion',
+                    'local': local,
+                    'remote': cloud,
+                    'baseline': value('session'),
+                    'server_version': 2,
+                    'fields': ['record'],
+                  },
+                ]),
               ),
             ),
           );
+      await db
+          .into(db.fishingSyncRecords)
+          .insert(
+            FishingSyncRecordsCompanion.insert(
+              ownerId: _owner,
+              entity: fishingEventEntity,
+              recordId: fixture['event_id']! as String,
+              payload: jsonEncode(value('event')),
+              updatedAt: DateTime.utc(2026),
+            ),
+          );
       await show(tester);
+      expect(
+        find.textContaining('first finishing time accepted by the server'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Not synchronised yet.'), findsOneWidget);
+      expect(find.byIcon(Icons.sync_problem), findsNothing);
+      expect(find.text('Choose which changes to keep.'), findsNothing);
       expect(find.textContaining('11:00'), findsOneWidget);
       expect(find.textContaining('11:30'), findsOneWidget);
       expect(find.byType(DropdownButtonFormField<bool>), findsNothing);
       expect(find.widgetWithText(FilledButton, 'Save choices'), findsNothing);
       expect(tester.takeException(), isNull);
+      await show(tester, notice: true);
+      expect(find.byIcon(Icons.info_outline), findsOneWidget);
+      expect(find.byIcon(Icons.sync_problem), findsNothing);
+      expect(find.text('Sync needs your choice'), findsNothing);
+      expect(find.textContaining('Finishing time reconciled.'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();
     },

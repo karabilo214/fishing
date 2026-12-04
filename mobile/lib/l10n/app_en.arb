@@ -1381,5 +1381,11 @@
   "fishingSyncSaveChoices": "Save choices",
   "fishingSyncChoiceFailed": "Could not apply your choices. Both versions are preserved; reconnect and try again.",
   "fishingSyncNoConflicts": "No unresolved changes.",
-  "fishingSyncCompletionConflict": "The finishing times differ. Both versions are preserved."
+  "fishingSyncCompletionConflict": "The finishing times differ. Both versions are preserved.",
+  "fishingSyncFirstCompletion": "The first finishing time accepted by the server is used. Your local version is preserved.",
+  "fishingSyncDeliveryFailed": "This record was not accepted for delivery. Its local data is preserved.",
+  "fishingSyncHistoryTitle": "Fishing synchronisation",
+  "fishingSyncCompletionResolved": "Finishing time reconciled. Your local version is preserved.",
+  "fishingSyncHistoryPreserved": "Local history is preserved.",
+  "fishingSyncNotDelivered": "Not synchronised yet. Local records are preserved."
 }

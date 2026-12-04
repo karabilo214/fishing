@@ -1100,5 +1100,11 @@
   "fishingSyncSaveChoices": "Зберегти вибір",
   "fishingSyncChoiceFailed": "Не вдалося застосувати вибір. Обидві версії збережено; перевірте зв’язок і повторіть.",
   "fishingSyncNoConflicts": "Невирішених змін немає.",
-  "fishingSyncCompletionConflict": "Час завершення відрізняється. Обидві версії збережено."
+  "fishingSyncCompletionConflict": "Час завершення відрізняється. Обидві версії збережено.",
+  "fishingSyncFirstCompletion": "Використовується перший час завершення, прийнятий сервером. Локальний варіант збережено.",
+  "fishingSyncDeliveryFailed": "Запис не прийнято під час надсилання. Його локальні дані збережено.",
+  "fishingSyncHistoryTitle": "Синхронізація риболовель",
+  "fishingSyncCompletionResolved": "Час завершення узгоджено. Локальний варіант збережено.",
+  "fishingSyncHistoryPreserved": "Локальну історію збережено.",
+  "fishingSyncNotDelivered": "Ще не синхронізовано. Локальні записи збережено."
 }

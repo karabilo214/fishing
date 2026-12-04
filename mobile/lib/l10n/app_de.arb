@@ -1100,5 +1100,11 @@
   "fishingSyncSaveChoices": "Auswahl speichern",
   "fishingSyncChoiceFailed": "Die Auswahl konnte nicht angewendet werden. Beide Versionen bleiben erhalten. Verbindung prüfen und erneut versuchen.",
   "fishingSyncNoConflicts": "Keine offenen Änderungen.",
-  "fishingSyncCompletionConflict": "Die Endzeiten unterscheiden sich. Beide Versionen bleiben erhalten."
+  "fishingSyncCompletionConflict": "Die Endzeiten unterscheiden sich. Beide Versionen bleiben erhalten.",
+  "fishingSyncFirstCompletion": "Es gilt die zuerst vom Server angenommene Endzeit. Die lokale Version bleibt erhalten.",
+  "fishingSyncDeliveryFailed": "Dieser Eintrag wurde bei der Übertragung nicht angenommen. Die lokalen Daten bleiben erhalten.",
+  "fishingSyncHistoryTitle": "Synchronisierung der Angeltouren",
+  "fishingSyncCompletionResolved": "Endzeit abgeglichen. Die lokale Version bleibt erhalten.",
+  "fishingSyncHistoryPreserved": "Der lokale Verlauf bleibt erhalten.",
+  "fishingSyncNotDelivered": "Noch nicht synchronisiert. Die lokalen Einträge bleiben erhalten."
 }

@@ -1100,5 +1100,11 @@
   "fishingSyncSaveChoices": "Сохранить выбор",
   "fishingSyncChoiceFailed": "Не удалось применить выбор. Обе версии сохранены; проверьте связь и повторите.",
   "fishingSyncNoConflicts": "Неразрешённых изменений нет.",
-  "fishingSyncCompletionConflict": "Время завершения различается. Обе версии сохранены."
+  "fishingSyncCompletionConflict": "Время завершения различается. Обе версии сохранены.",
+  "fishingSyncFirstCompletion": "Используется первое время завершения, принятое сервером. Локальный вариант сохранён.",
+  "fishingSyncDeliveryFailed": "Запись не принята при отправке. Её локальные данные сохранены.",
+  "fishingSyncHistoryTitle": "Синхронизация рыбалок",
+  "fishingSyncCompletionResolved": "Время завершения согласовано. Локальный вариант сохранён.",
+  "fishingSyncHistoryPreserved": "Локальная история сохранена.",
+  "fishingSyncNotDelivered": "Ещё не синхронизировано. Локальные записи сохранены."
 }

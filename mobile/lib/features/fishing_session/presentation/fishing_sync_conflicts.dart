@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart' hide Column;
 import 'package:fishtactix/app/router.dart';
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/db/tables.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/session/session_controller.dart';
 import 'package:fishtactix/core/session/session_state.dart';
@@ -30,9 +31,16 @@ typedef FishingConflictKey = ({String owner, int epoch});
 final fishingSyncConflictsProvider = StreamProvider.autoDispose
     .family<List<FishingSyncRecordRow>, FishingConflictKey>((ref, key) {
       final db = ref.watch(appDatabaseProvider);
-      return (db.select(
-            db.fishingSyncRecords,
-          )..where((r) => r.ownerId.equals(key.owner) & r.conflict.isNotNull()))
+      final failed = db.selectOnly(db.outbox)
+        ..addColumns([db.outbox.opId])
+        ..where(db.outbox.status.equalsValue(OutboxStatus.failed));
+      return (db.select(db.fishingSyncRecords)..where(
+            (r) =>
+                r.ownerId.equals(key.owner) &
+                (r.conflict.isNotNull() |
+                    r.failureHistory.equals('[]').not() |
+                    r.opId.isInQuery(failed)),
+          ))
           .watch()
           .map((rows) {
             if (!ref.mounted) return <FishingSyncRecordRow>[];
@@ -40,9 +48,37 @@ final fishingSyncConflictsProvider = StreamProvider.autoDispose
             return current.ownerId == key.owner &&
                     current.sessionEpoch == key.epoch
                 ? rows
+                      .where(
+                        (row) =>
+                            row.conflict != null ||
+                            row.opId != null ||
+                            (jsonDecode(row.failureHistory) as List).any(
+                              (entry) =>
+                                  entry is Map &&
+                                  (entry['code'] == 'first_server_completion' ||
+                                      (entry['data'] != null &&
+                                          entry['op_id'] != null)),
+                            ),
+                      )
+                      .toList()
                 : <FishingSyncRecordRow>[];
           });
     });
+
+bool _hasFishingSyncIssue(FishingSyncRecordRow row) =>
+    row.conflict != null || row.dirty;
+String _fishingSyncBody(List<FishingSyncRecordRow> rows, AppLocalizations l) {
+  if (rows.any((row) => row.conflict != null)) return l.fishingSyncConflictBody;
+  if (rows.any(_hasFishingSyncIssue)) return l.fishingSyncNotDelivered;
+  final reconciled = rows.any(
+    (row) => (jsonDecode(row.failureHistory) as List).any(
+      (entry) => entry is Map && entry['code'] == 'first_server_completion',
+    ),
+  );
+  return reconciled
+      ? l.fishingSyncCompletionResolved
+      : l.fishingSyncHistoryPreserved;
+}
 
 class FishingSyncConflictNotice extends ConsumerWidget {
   const new({super.key});
@@ -61,12 +97,17 @@ class FishingSyncConflictNotice extends ConsumerWidget {
         .value;
     if (rows == null || rows.isEmpty) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
+    final hasIssue = rows.any(_hasFishingSyncIssue);
     return Card(
       child: ListTile(
         key: const ValueKey('fishing-sync-conflict-notice'),
-        leading: const Icon(Icons.sync_problem),
-        title: Text(l.fishingSyncConflictTitle),
-        subtitle: Text(l.fishingSyncConflictBody),
+        leading: Icon(hasIssue ? Icons.sync_problem : Icons.info_outline),
+        title: Text(
+          rows.any((row) => row.conflict != null)
+              ? l.fishingSyncConflictTitle
+              : l.fishingSyncHistoryTitle,
+        ),
+        subtitle: Text(_fishingSyncBody(rows, l)),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push(AppRoutes.fishingConflicts),
       ),
@@ -155,7 +196,7 @@ class _ConflictsState extends ConsumerState<FishingSyncConflictsScreen> {
         ref.watch(sessionControllerProvider) is ConfirmFishingSession;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.fishingSyncConflictTitle),
+        title: Text(l.fishingSyncHistoryTitle),
         automaticallyImplyLeading: !pending,
       ),
       body: rows.when(
@@ -164,7 +205,7 @@ class _ConflictsState extends ConsumerState<FishingSyncConflictsScreen> {
         data: (records) => ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text(l.fishingSyncConflictBody),
+            Text(_fishingSyncBody(records, l)),
             if (failed)
               Text(
                 l.fishingSyncChoiceFailed,
@@ -396,6 +437,113 @@ class _ConflictCardState extends ConsumerState<_ConflictCard> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    if (widget.row.conflict == null) {
+      final history = (jsonDecode(widget.row.failureHistory) as List)
+          .cast<Map<String, Object?>>();
+      final completions = history.where(
+        (entry) => entry['code'] == 'first_server_completion',
+      );
+      final db = ref.watch(appDatabaseProvider);
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (completions.isNotEmpty) ...[
+                Text(l.fishingSyncFirstCompletion),
+                Text(l.fishingSyncLocal),
+                preview('record', fishingObject(completions.last['local']), l),
+                Text(l.fishingSyncCloud),
+                preview('record', fishingObject(completions.last['remote']), l),
+              ],
+              if (completions.isNotEmpty)
+                StreamBuilder<List<FishingSyncRecordRow>>(
+                  stream:
+                      (db.select(db.fishingSyncRecords)..where(
+                            (r) =>
+                                r.ownerId.equals(widget.row.ownerId) &
+                                r.entity.isNotValue(fishingSessionEntity) &
+                                r.dirty.equals(true),
+                          ))
+                          .watch(),
+                  builder: (context, snapshot) {
+                    final children = (snapshot.data ?? <FishingSyncRecordRow>[])
+                        .where((row) {
+                          final wire = fishingObject(jsonDecode(row.payload));
+                          return fishingObject(
+                                wire[row.entity == fishingEventEntity
+                                    ? 'event'
+                                    : 'photo'],
+                              )['session_id'] ==
+                              widget.row.recordId;
+                        });
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (children.isNotEmpty)
+                          Text(l.fishingSyncNotDelivered),
+                        for (final child in children)
+                          preview(
+                            'record',
+                            fishingObject(jsonDecode(child.payload)),
+                            l,
+                          ),
+                      ],
+                    );
+                  },
+                ),
+              if (completions.isEmpty)
+                preview(
+                  'record',
+                  fishingObject(jsonDecode(widget.row.payload)),
+                  l,
+                ),
+              StreamBuilder<OutboxData?>(
+                stream:
+                    (db.select(db.outbox)..where(
+                          (r) =>
+                              r.opId.equals(widget.row.opId ?? '') &
+                              r.status.equalsValue(OutboxStatus.failed),
+                        ))
+                        .watchSingleOrNull(),
+                builder: (context, snapshot) {
+                  final code = snapshot.data?.lastError;
+                  final savedCodes = history
+                      .where(
+                        (entry) =>
+                            entry['data'] != null && entry['op_id'] != null,
+                      )
+                      .map((entry) => entry['code'])
+                      .whereType<String>();
+                  final codes = {...savedCodes, ?code}.where(
+                    (code) => const {
+                      'validation_failed',
+                      'not_found',
+                      'forbidden',
+                      'rejected',
+                      'session_delete_not_supported',
+                      'media_checksum_mismatch',
+                      'media_storage_quota_exceeded',
+                    }.contains(code),
+                  );
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (snapshot.data != null)
+                        Text(l.fishingSyncDeliveryFailed)
+                      else if (savedCodes.isNotEmpty)
+                        Text(l.fishingSyncHistoryPreserved),
+                      for (final code in codes) Text(code),
+                    ],
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     final conflict = fishingObject(jsonDecode(widget.row.conflict!));
     if (conflict['active_conflict'] == true) {
       final remote = fishingObject(conflict['active']);

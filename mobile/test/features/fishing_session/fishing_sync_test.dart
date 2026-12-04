@@ -2,12 +2,14 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart';
 import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/sync/sync_models.dart';
 import 'package:fishtactix/features/catches/data/catch_repository.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_summary_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_handler.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_wire.dart';
@@ -47,6 +49,310 @@ void fishingSyncTests({Map<String, Object?> Function()? fixtureLoader}) {
     await account(owner);
   });
   tearDown(() => db.close());
+
+  Map<String, Object?> evidence(String end, String run) {
+    final sha = 'a' * 64;
+    return {
+      'schema_version': 'fishing-auto-completion/v1',
+      'origin': 'auto_distance',
+      'owner_id': owner,
+      'session_id': sessionId,
+      'version': 1,
+      'run_id': run,
+      'waterbody_id': sessionId,
+      'kind': 'lake',
+      'basis': 'mapped_source_contour',
+      'candidate_at': '2026-12-03T10:00:00.000Z',
+      'observed_at': end,
+      'received_at': end,
+      'detected_at': end,
+      'revision': sha256
+          .convert(
+            utf8.encode(
+              jsonEncode([
+                sessionId,
+                'lake',
+                'hydrolakes-v10',
+                'synthetic',
+                sha,
+              ]),
+            ),
+          )
+          .toString(),
+      'geometry_sha256': sha,
+      'source_id': 'hydrolakes-v10',
+      'source_record': 'synthetic',
+      'distance_m': 1200,
+      'accuracy_m': 10,
+      'threshold_m': 1000,
+      'waiting_seconds': 1800,
+    };
+  }
+
+  for (final automatic in [false, true]) {
+    test('canonical ${automatic ? 'automatic' : 'manual'} replaces receipt '
+        'and retains later children', () async {
+      final local = value('session');
+      fishingObject(local['session'])['ended_at'] = '2026-12-03T13:00:00.000Z';
+      local['completion_evidence'] = evidence(
+        '2026-12-03T13:00:00.000Z',
+        eventId,
+      );
+      final remote = value('session');
+      fishingObject(remote['session'])['ended_at'] = '2026-12-03T12:00:00.000Z';
+      if (automatic) {
+        remote['completion_evidence'] = evidence(
+          '2026-12-03T12:00:00.000Z',
+          sessionId,
+        );
+      }
+      await installFishingWire(
+        db,
+        owner,
+        fishingSessionEntity,
+        sessionId,
+        local,
+      );
+      final child = value('event');
+      fishingObject(child['event'])['occurred_at'] = '2026-12-03T12:30:00.000Z';
+      fishingObject(child['event'])['recorded_at'] = '2026-12-03T12:30:00.000Z';
+      await installFishingWire(db, owner, fishingEventEntity, eventId, child);
+      final store = FishingSyncStore(db);
+      await store.session(owner, sessionId);
+      await store.event(owner, eventId);
+      final childBefore =
+          (await db.select(db.fishingEvents).get()).single.payload;
+      final handler = FishingSyncHandler(db, fishingSessionEntity);
+      await handler.preparePush();
+      await handler.onConflict(
+        (await db.select(db.outbox).get()).single,
+        2,
+        remote,
+      );
+      final current = await db.select(db.fishingCompletionEvidence).get();
+      expect(
+        current.map((r) => jsonDecode(r.payload)),
+        automatic ? [remote['completion_evidence']] : isEmpty,
+      );
+      final journal = (await store.read(
+        owner,
+        fishingSessionEntity,
+        sessionId,
+      ))!;
+      expect(
+        (jsonDecode(journal.failureHistory) as List<Object?>)
+            .map(fishingObject)
+            .single['completion_evidence'],
+        local['completion_evidence'],
+      );
+      expect(
+        (await db.select(db.fishingEvents).get()).single.payload,
+        childBefore,
+      );
+      expect(
+        (await store.read(owner, fishingEventEntity, eventId))!.dirty,
+        isTrue,
+      );
+      final summaries = FishingSummaryRepository(
+        db,
+        isOwner: (o) => o == owner,
+        epoch: () => 1,
+      );
+      final summary = (await summaries.read(owner, sessionId))!;
+      expect(summary.catchMarks, 1);
+      expect(summary.durationSeconds, 7200);
+      expect(
+        summary.records.single.event.occurredAt,
+        DateTime.utc(2026, 12, 3, 12, 30),
+      );
+      summaries.dispose();
+    });
+  }
+  test('legacy stale receipt is archived before canonical manual completion '
+      'clears it', () async {
+    final manual = value('session');
+    fishingObject(manual['session'])['ended_at'] = '2026-12-03T12:00:00.000Z';
+    await installFishingWire(
+      db,
+      owner,
+      fishingSessionEntity,
+      sessionId,
+      manual,
+    );
+    final store = FishingSyncStore(db);
+    await store.session(owner, sessionId);
+    final oldReceipt = evidence('2026-12-03T13:00:00.000Z', eventId);
+    await db
+        .into(db.fishingCompletionEvidence)
+        .insert(
+          FishingCompletionEvidenceCompanion.insert(
+            ownerId: owner,
+            sessionId: sessionId,
+            payload: jsonEncode(oldReceipt),
+          ),
+        );
+    final handler = FishingSyncHandler(db, fishingSessionEntity);
+    await handler.preparePush();
+    await handler.onConflict(
+      (await db.select(db.outbox).get()).single,
+      2,
+      manual,
+    );
+    final row = (await store.read(owner, fishingSessionEntity, sessionId))!;
+    expect(
+      (jsonDecode(row.failureHistory) as List<Object?>)
+          .map(fishingObject)
+          .single['completion_evidence'],
+      oldReceipt,
+    );
+    expect(await db.select(db.fishingCompletionEvidence).get(), isEmpty);
+  });
+
+  test(
+    'same UUID with different initial facts stays a retained conflict',
+    () async {
+      final local = value('session');
+      fishingObject(local['session'])['ended_at'] = '2026-12-03T11:00:00.000Z';
+      final remote = value('session');
+      fishingObject(remote['session'])['ended_at'] = '2026-12-03T12:00:00.000Z';
+      fishingObject(fishingObject(remote['session'])['input'])['place_name'] =
+          'Different origin';
+      await installFishingWire(
+        db,
+        owner,
+        fishingSessionEntity,
+        sessionId,
+        local,
+      );
+      final store = FishingSyncStore(db);
+      await store.session(owner, sessionId);
+      final handler = FishingSyncHandler(db, fishingSessionEntity);
+      await handler.preparePush();
+      await handler.onConflict(
+        (await db.select(db.outbox).get()).single,
+        2,
+        remote,
+      );
+      expect(
+        (await store.read(owner, fishingSessionEntity, sessionId))!.conflict,
+        isNotNull,
+      );
+      expect(
+        (await db.select(db.fishingSessions).get()).single.endedAt,
+        DateTime.utc(2026, 12, 3, 11),
+      );
+    },
+  );
+
+  test('stored completion conflict resolves during preparation '
+      'without another API page', () async {
+    final local = value('session');
+    fishingObject(local['session'])['ended_at'] = '2026-12-03T11:00:00.000Z';
+    final remote = value('session');
+    fishingObject(remote['session'])['ended_at'] = '2026-12-03T12:00:00.000Z';
+    await installFishingWire(db, owner, fishingSessionEntity, sessionId, local);
+    final store = FishingSyncStore(db);
+    await store.session(owner, sessionId);
+    await db.customStatement('UPDATE fishing_sync_records SET conflict = ?', [
+      jsonEncode({
+        'local': local,
+        'remote': remote,
+        'baseline': value('session'),
+        'server_version': 2,
+        'fields': ['record'],
+      }),
+    ]);
+    await db
+        .into(db.syncState)
+        .insert(SyncStateCompanion.insert(key: 'pull_cursor', value: '99'));
+    await FishingSyncHandler(db, fishingSessionEntity).preparePush();
+    final row = (await store.read(owner, fishingSessionEntity, sessionId))!;
+    expect(row.conflict, isNull);
+    expect(row.dirty, isFalse);
+    expect(row.serverVersion, 2);
+    expect(
+      (jsonDecode(row.failureHistory) as List<Object?>)
+          .map(fishingObject)
+          .single['previous_conflict'],
+      isNotNull,
+    );
+    expect(await db.select(db.outbox).get(), isEmpty);
+    expect(await db.select(db.fishingSyncInbox).get(), isEmpty);
+  });
+
+  for (final pull in [false, true]) {
+    test('first accepted server completion wins ${pull ? 'pull' : 'push'} '
+        'even with later clock', () async {
+      final local = value('session');
+      fishingObject(local['session'])['ended_at'] = '2026-12-03T11:00:00.000Z';
+      final remote = value('session');
+      fishingObject(remote['session'])['ended_at'] = '2026-12-03T12:00:00.000Z';
+      await installFishingWire(
+        db,
+        owner,
+        fishingSessionEntity,
+        sessionId,
+        local,
+      );
+      await installFishingWire(
+        db,
+        owner,
+        fishingEventEntity,
+        eventId,
+        value('event'),
+      );
+      final store = FishingSyncStore(db);
+      await store.session(owner, sessionId);
+      final handler = FishingSyncHandler(db, fishingSessionEntity);
+      await handler.preparePush();
+      final op = (await db.select(db.outbox).get()).single;
+      if (pull) {
+        await handler.applyRemote(
+          SyncChange(
+            entity: fishingSessionEntity,
+            id: sessionId,
+            version: 2,
+            deleted: false,
+            data: remote,
+          ),
+        );
+      } else {
+        await handler.onConflict(op, 2, remote);
+      }
+      final row = (await store.read(owner, fishingSessionEntity, sessionId))!;
+      expect(row.dirty, isFalse);
+      expect(row.conflict, isNull);
+      expect(row.serverVersion, 2);
+      final archive = (jsonDecode(row.failureHistory) as List).single as Map;
+      expect(archive['code'], 'first_server_completion');
+      expect(archive['local'], local);
+      expect(archive['remote'], remote);
+      expect(archive.containsKey('baseline'), isTrue);
+      expect(
+        (await db.select(db.fishingSessions).get()).single.endedAt,
+        DateTime.utc(2026, 12, 3, 12),
+      );
+      expect((await db.select(db.fishingEvents).get()).single.id, eventId);
+      // Late acknowledgement and old inbox entries cannot reopen the session.
+      await handler.onApplied(op, 1, value('session'));
+      await store.stageRemote(
+        owner,
+        SyncChange(
+          entity: fishingSessionEntity,
+          id: sessionId,
+          version: 1,
+          deleted: false,
+          data: value('session'),
+        ),
+      );
+      await drainFishingInbox(db, owner);
+      expect(
+        (await db.select(db.fishingSessions).get()).single.status,
+        'completed',
+      );
+      expect(await db.select(db.fishingSyncInbox).get(), isEmpty);
+    });
+  }
 
   test('shared PHP/Dart fixture keeps unknown fields and client revisions', () {
     for (final (entity, key, id) in [

@@ -15,7 +15,9 @@ class FishingSyncHandler
         SyncEntityHandler,
         SyncPushPrerequisite,
         SyncPreparation,
-        SyncPullObserver {
+        SyncPullObserver,
+        SyncUnsentPullObserver,
+        SyncRejectionObserver {
   const new(this.db, this.entity, {this.readyPhotos, this.unavailablePhotos});
   final AppDatabase db;
   @override
@@ -27,10 +29,88 @@ class FishingSyncHandler
   FishingSyncStore get store => FishingSyncStore(db);
 
   @override
+  Future<bool> observesUnsentPull(SyncChange change) async {
+    if (entity != fishingSessionEntity) return false;
+    final owner = await store.accountOwner();
+    if (owner == null) return false;
+    final local = await store.read(owner, entity, change.id);
+    return local != null &&
+        fishingObject(
+              fishingObject(jsonDecode(local.payload))['session'],
+            )['ended_at'] !=
+            null &&
+        change.data?['session'] is Map<String, Object?> &&
+        fishingObject(change.data!['session'])['ended_at'] != null;
+  }
+
+  @override
+  Future<void> onRejected(OutboxData operation, String code) =>
+      db.transaction(() async {
+        final owner = await store.accountOwner();
+        if (owner == null) return;
+        final row = await store.read(owner, entity, operation.recordId);
+        if (row == null || row.opId != operation.opId) return;
+        final history = jsonDecode(row.failureHistory) as List<Object?>;
+        if (history.any(
+          (entry) =>
+              entry is Map &&
+              entry['op_id'] == operation.opId &&
+              entry['code'] == code,
+        )) {
+          return;
+        }
+        history.add({
+          'op_id': operation.opId,
+          'data': jsonDecode(operation.data),
+          'code': code,
+        });
+        await (db.update(db.fishingSyncRecords)..where(
+              (r) =>
+                  r.ownerId.equals(owner) &
+                  r.entity.equals(entity) &
+                  r.recordId.equals(row.recordId),
+            ))
+            .write(
+              FishingSyncRecordsCompanion(
+                failureHistory: Value(jsonEncode(history)),
+              ),
+            );
+      });
+
+  @override
   Future<void> preparePush() => db.transaction(() async {
     final owner = await store.accountOwner();
     if (owner == null) return;
     await store.bootstrap(owner);
+    if (entity == fishingSessionEntity) {
+      final pending =
+          await (db.select(db.fishingSyncRecords)..where(
+                (r) =>
+                    r.ownerId.equals(owner) &
+                    r.entity.equals(entity) &
+                    r.conflict.isNotNull(),
+              ))
+              .get();
+      for (final row in pending) {
+        final conflict = fishingObject(jsonDecode(row.conflict!));
+        if (conflict['active_conflict'] != true &&
+            conflict['remote'] != null &&
+            conflict['server_version'] is int) {
+          await acceptFirstFishingCompletion(
+            db,
+            row,
+            conflict['server_version']! as int,
+            validateFishingWire(
+              owner,
+              entity,
+              row.recordId,
+              fishingObject(conflict['remote']),
+            ),
+          );
+        }
+      }
+    }
+
     if (entity == fishingEventEntity && readyPhotos != null) {
       final events =
           await (db.select(db.fishingSyncRecords)..where(
@@ -85,12 +165,19 @@ class FishingSyncHandler
             fishingJsonEqual(jsonDecode(oldOp.data), jsonDecode(row.payload))) {
           continue;
         }
-        final failures = (jsonDecode(row.failureHistory) as List<Object?>)
-          ..add({
+        final failures = jsonDecode(row.failureHistory) as List<Object?>;
+        if (!failures.any(
+          (entry) =>
+              entry is Map &&
+              entry['op_id'] == oldOp.opId &&
+              entry['code'] == oldOp.lastError,
+        )) {
+          failures.add({
             'op_id': oldOp.opId,
             'data': jsonDecode(oldOp.data),
             'code': oldOp.lastError,
           });
+        }
         await (db.update(db.fishingSyncRecords)..where(
               (r) =>
                   r.ownerId.equals(owner) &
@@ -237,6 +324,7 @@ class FishingSyncHandler
       throw const FormatException('Invalid fishing server version.');
     }
     final record = validateFishingWire(owner, entity, op.recordId, rawRecord);
+    if (await acceptFirstFishingCompletion(db, row, version, record)) return;
     final submitted = fishingObject(jsonDecode(row.sentPayload!));
     final local = fishingObject(jsonDecode(row.payload));
     // Attachment readiness is transport metadata, not a new user edit.
@@ -358,6 +446,9 @@ class FishingSyncHandler
       throw const FormatException('Invalid fishing server version.');
     }
     final local = fishingObject(jsonDecode(row.payload));
+    if (await acceptFirstFishingCompletion(db, row, version, record)) {
+      return null;
+    }
     final merged = entity == fishingEventEntity && row.baseline != null
         ? mergeFishingCatch(
             fishingObject(jsonDecode(row.baseline!)),
@@ -448,6 +539,141 @@ class FishingSyncHandler
   }
 }
 
+/// Only completion differs: an immutable identity collision stays unresolved.
+bool sameFishingCompletionHistory(
+  Map<String, Object?> left,
+  Map<String, Object?> right,
+) {
+  Map<String, Object?> history(Map<String, Object?> wire) {
+    final session = fishingObject(jsonDecode(jsonEncode(wire['session'])))
+      ..remove('version')
+      ..remove('ended_at');
+    session['started_at'] = DateTime.parse(session['started_at']! as String)
+        .toUtc()
+        .toIso8601String();
+    fishingObject(session['input']).putIfAbsent('place_context', () => null);
+    final snapshot = fishingObject(session['initial_snapshot']);
+    snapshot['captured_at'] = DateTime.parse(snapshot['captured_at']! as String)
+        .toUtc()
+        .toIso8601String();
+    for (final raw in fishingObject(snapshot['sections']).values) {
+      final section = fishingObject(raw);
+      if (section['cached_at'] != null) {
+        section['cached_at'] = DateTime.parse(section['cached_at']! as String)
+            .toUtc()
+            .toIso8601String();
+      }
+    }
+    return session;
+  }
+
+  return fishingJsonEqual(history(left), history(right));
+}
+
+/// Retain the entire alternative before replacing the canonical time/receipt.
+Future<bool> acceptFirstFishingCompletion(
+  AppDatabase db,
+  FishingSyncRecordRow row,
+  int version,
+  Map<String, Object?> remote,
+) => db.transaction(() async {
+  if (row.entity != fishingSessionEntity ||
+      version < 1 ||
+      (row.serverVersion != null && row.serverVersion! >= version)) {
+    return false;
+  }
+  final local = fishingObject(jsonDecode(row.payload));
+  if (fishingObject(local['session'])['ended_at'] == null ||
+      fishingObject(remote['session'])['ended_at'] == null ||
+      !sameFishingCompletionHistory(local, remote)) {
+    return false;
+  }
+  final receipt =
+      await (db.select(db.fishingCompletionEvidence)..where(
+            (r) =>
+                r.ownerId.equals(row.ownerId) &
+                r.sessionId.equals(row.recordId),
+          ))
+          .getSingleOrNull();
+  if (DateTime.parse(fishingObject(local['session'])['ended_at']! as String) ==
+          DateTime.parse(
+            fishingObject(remote['session'])['ended_at']! as String,
+          ) &&
+      fishingJsonEqual(
+        local['completion_evidence'],
+        remote['completion_evidence'],
+      ) &&
+      fishingJsonEqual(
+        receipt == null ? null : jsonDecode(receipt.payload),
+        remote['completion_evidence'],
+      )) {
+    return false;
+  }
+  final history = (jsonDecode(row.failureHistory) as List<Object?>)
+    ..add({
+      'code': 'first_server_completion',
+      'local': local,
+      'remote': remote,
+      'baseline': row.baseline == null ? null : jsonDecode(row.baseline!),
+      'completion_evidence': receipt == null
+          ? null
+          : jsonDecode(receipt.payload),
+      'previous_conflict': row.conflict == null
+          ? null
+          : jsonDecode(row.conflict!),
+      'sent_payload': row.sentPayload == null
+          ? null
+          : jsonDecode(row.sentPayload!),
+      'op_id': row.opId,
+      'server_version': version,
+    });
+  await installFishingWire(
+    db,
+    row.ownerId,
+    row.entity,
+    row.recordId,
+    remote,
+    serverVersion: version,
+  );
+  final installed = await installedFishingWire(
+    db,
+    row.ownerId,
+    row.entity,
+    row.recordId,
+    remote,
+  );
+  await (db.update(db.fishingSyncRecords)..where(
+        (r) =>
+            r.ownerId.equals(row.ownerId) &
+            r.entity.equals(row.entity) &
+            r.recordId.equals(row.recordId),
+      ))
+      .write(
+        FishingSyncRecordsCompanion(
+          payload: Value(jsonEncode(installed)),
+          baseline: Value(jsonEncode(remote)),
+          serverVersion: Value(version),
+          dirty: const Value(false),
+          conflict: const Value(null),
+          opId: const Value(null),
+          sentPayload: const Value(null),
+          failureHistory: Value(jsonEncode(history)),
+        ),
+      );
+  if (row.opId != null) {
+    await (db.delete(db.outbox)..where((r) => r.opId.equals(row.opId!))).go();
+  }
+  await (db.delete(db.fishingSyncInbox)..where(
+        (r) =>
+            r.ownerId.equals(row.ownerId) &
+            r.entity.equals(row.entity) &
+            r.recordId.equals(row.recordId) &
+            r.serverVersion.isSmallerOrEqualValue(version),
+      ))
+      .go();
+  return true;
+});
+
 Future<void> drainFishingInbox(AppDatabase db, String owner) async {
   final store = FishingSyncStore(db);
   var progress = true;
@@ -459,6 +685,16 @@ Future<void> drainFishingInbox(AppDatabase db, String owner) async {
     for (final row in rows) {
       final data = fishingObject(jsonDecode(row.payload));
       final local = await store.read(owner, row.entity, row.recordId);
+      if (local != null &&
+          await acceptFirstFishingCompletion(
+            db,
+            local,
+            row.serverVersion,
+            data,
+          )) {
+        progress = true;
+        continue;
+      }
       if (local?.dirty == true || local?.conflict != null) continue;
       if (local?.serverVersion != null &&
           local!.serverVersion! >= row.serverVersion) {
@@ -579,6 +815,9 @@ Future<bool> installFishingWire(
           ),
         );
     final evidence = data['completion_evidence'];
+    await (db.delete(
+      db.fishingCompletionEvidence,
+    )..where((r) => r.ownerId.equals(owner) & r.sessionId.equals(id))).go();
     if (evidence != null) {
       await db
           .into(db.fishingCompletionEvidence)

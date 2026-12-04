@@ -52,7 +52,8 @@ class _SignIn extends SessionController {
   SessionState build() => const SignedOut();
 }
 
-class _GuardHandler extends Fake implements SyncEntityHandler, SyncPreparation {
+class _GuardHandler extends Fake
+    implements SyncEntityHandler, SyncPreparation, SyncRejectionObserver {
   new(this.db, this.phase, this.invalidate);
   final AppDatabase db;
   final String phase;
@@ -73,6 +74,9 @@ class _GuardHandler extends Fake implements SyncEntityHandler, SyncPreparation {
   }
 
   @override
+  Future<void> onRejected(OutboxData operation, String code) => write();
+
+  @override
   Future<void> preparePush() async {
     if (phase == 'prepare') await write();
   }
@@ -91,6 +95,21 @@ class _GuardHandler extends Fake implements SyncEntityHandler, SyncPreparation {
   ) async {
     await write();
     return {'value': 2};
+  }
+}
+
+class _CompletionGuard extends FishingSyncHandler {
+  const new(super.db, super.entity, this.invalidate);
+  final void Function() invalidate;
+  @override
+  Future<Map<String, Object?>?> onConflict(
+    OutboxData op,
+    int version,
+    Map<String, Object?> record,
+  ) async {
+    final result = await super.onConflict(op, version, record);
+    invalidate();
+    return result;
   }
 }
 
@@ -365,7 +384,154 @@ void fishingSyncResolutionTests({
       expect((await db.select(db.fishingEvents).get()).single.deleted, isFalse);
     },
   );
-  for (final phase in ['prepare', 'applied', 'conflict']) {
+  test('engine delivers canonical pull despite a pending '
+      'session operation', () async {
+    final local = value('session');
+    fishingObject(local['session'])['ended_at'] = '2026-12-03T11:00:00.000Z';
+    final remote = value('session');
+    fishingObject(remote['session'])['ended_at'] = '2026-12-03T12:00:00.000Z';
+    await installFishingWire(db, owner, fishingSessionEntity, id, local);
+    final store = FishingSyncStore(db);
+    await store.session(owner, id);
+    // Missing push result schedules a retry; the canonical pull must still run.
+    api.send = (_, _) async => {
+      'data': {'results': <Object?>[]},
+    };
+    api.fetch = (_) async => {
+      'data': {
+        'changes': [
+          {
+            'entity': fishingSessionEntity,
+            'id': id,
+            'version': 2,
+            'deleted': false,
+            'data': remote,
+          },
+        ],
+        'cursor': '10',
+        'has_more': false,
+      },
+    };
+    final report = await SyncEngine(
+      db: db,
+      api: SyncApi(api),
+      queue: SyncQueue(db),
+      handlers: [FishingSyncHandler(db, fishingSessionEntity)],
+      guardSession: true,
+    ).sync();
+    expect(report.pulled, 1);
+    final row = (await store.read(owner, fishingSessionEntity, id))!;
+    expect(row.dirty, isFalse);
+    expect(row.serverVersion, 2);
+    expect(await db.select(db.outbox).get(), isEmpty);
+  });
+
+  test('API rejection code survives clearing transient outbox', () async {
+    await installFishingWire(
+      db,
+      owner,
+      fishingSessionEntity,
+      id,
+      value('session'),
+    );
+    final store = FishingSyncStore(db);
+    await store.session(owner, id);
+    api.send = (_, raw) async {
+      final op = fishingObject(
+        (fishingObject(raw)['operations']! as List).single,
+      );
+      return {
+        'data': {
+          'results': [
+            {
+              'op_id': op['op_id'],
+              'status': 'rejected',
+              'code': 'session_immutable',
+            },
+          ],
+        },
+      };
+    };
+    api.fetch = (_) async => {
+      'data': {'changes': <Object?>[], 'cursor': '10', 'has_more': false},
+    };
+    final report = await SyncEngine(
+      db: db,
+      api: SyncApi(api),
+      queue: SyncQueue(db),
+      handlers: [FishingSyncHandler(db, fishingSessionEntity)],
+      guardSession: true,
+    ).sync();
+    expect(report.failed, 1);
+    await db.clearAll();
+    final row = (await store.read(owner, fishingSessionEntity, id))!;
+    expect(
+      (jsonDecode(row.failureHistory) as List<Object?>)
+          .map(fishingObject)
+          .single['code'],
+      'session_immutable',
+    );
+    expect(
+      (jsonDecode(row.failureHistory) as List<Object?>)
+          .map(fishingObject)
+          .single['data'],
+      isNotNull,
+    );
+    expect(await db.select(db.fishingSessions).get(), hasLength(1));
+  });
+
+  test(
+    'epoch change after canonical completion rolls back archive time and queue',
+    () async {
+      final local = value('session');
+      fishingObject(local['session'])['ended_at'] = '2026-12-03T11:00:00.000Z';
+      final remote = value('session');
+      fishingObject(remote['session'])['ended_at'] = '2026-12-03T12:00:00.000Z';
+      await installFishingWire(db, owner, fishingSessionEntity, id, local);
+      final store = FishingSyncStore(db);
+      await store.session(owner, id);
+      var current = true;
+      api.send = (_, raw) async {
+        final op = fishingObject(
+          (fishingObject(raw)['operations']! as List).single,
+        );
+        return {
+          'data': {
+            'results': [
+              {
+                'op_id': op['op_id'],
+                'status': 'conflict',
+                'version': 2,
+                'record': remote,
+              },
+            ],
+          },
+        };
+      };
+      final report = await SyncEngine(
+        db: db,
+        api: SyncApi(api),
+        queue: SyncQueue(db),
+        handlers: [
+          _CompletionGuard(db, fishingSessionEntity, () => current = false),
+        ],
+        guardSession: true,
+        sessionIsCurrent: () => current,
+      ).sync();
+      expect(report.pushed, 0);
+      final row = (await store.read(owner, fishingSessionEntity, id))!;
+      expect(row.failureHistory, '[]');
+      expect(row.dirty, isTrue);
+      expect(row.serverVersion, isNull);
+      expect(
+        (await db.select(db.fishingSessions).get()).single.endedAt,
+        DateTime.utc(2026, 12, 3, 11),
+      );
+      expect(await db.select(db.outbox).get(), hasLength(1));
+    },
+  );
+
+  for (final phase in ['prepare', 'applied', 'conflict', 'rejected']) {
     test(
       'session change during $phase rolls back journal and outbox mutation',
       () async {

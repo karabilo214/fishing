@@ -289,7 +289,11 @@ class SyncEngine {
           await _ensureSession();
           await _db.transaction(() async {
             await _ensureSession();
-            await _queue.markFailed(op, result.code ?? 'rejected');
+            final code = result.code ?? 'rejected';
+            await _queue.markFailed(op, code);
+            if (handler is SyncRejectionObserver) {
+              await (handler as SyncRejectionObserver).onRejected(op, code);
+            }
             await _ensureSession();
           });
           failed++;
@@ -316,7 +320,10 @@ class SyncEngine {
         for (final change in page.changes) {
           final handler = _handlers[change.entity];
           if (handler == null ||
-              await _queue.hasUnsent(change.entity, change.id)) {
+              (await _queue.hasUnsent(change.entity, change.id) &&
+                  !(handler is SyncUnsentPullObserver &&
+                      await (handler as SyncUnsentPullObserver)
+                          .observesUnsentPull(change)))) {
             continue;
           }
           await handler.applyRemote(change);
