@@ -1,6 +1,6 @@
 # ADR-0076: обратная связь по конкретной рекомендации
 
-Дата: 04.12.2026. Статус: реализовано; локальные проверки и debug APK пройдены; CI ожидается.
+Дата: 04.12.2026. Статус: реализовано и проверено; CI и staging пройдены.
 
 ## Решение заказчика
 
@@ -61,3 +61,20 @@ push, явное разрешение конфликта, отказ серве�
 по-прежнему отложена в рамках 3.1.9.
 
 Локальный debug APK собран с кодом 0: `mobile/build/app/outputs/flutter-apk/app-debug.apk`. Установка и запуск приложения не выполнялись.
+
+
+## Выкладка
+
+Коммит реализации — `1c1c7b9`. [Backend](https://github.com/karabilo214/fishing/actions/runs/47322958108),
+[Security](https://github.com/karabilo214/fishing/actions/runs/47322958010) и
+[Public site](https://github.com/karabilo214/fishing/actions/runs/47322957953) прошли;
+[Mobile](https://github.com/karabilo214/fishing/actions/runs/47322958001) прошёл, включая debug APK. Release AAB не запускался.
+Обе автоматические выкладки staging —
+[47323009738](https://github.com/karabilo214/fishing/actions/runs/47323009738) и
+[47324151739](https://github.com/karabilo214/fishing/actions/runs/47324151739) — успешны.
+
+Только чтением проверены release `fishtactix-backend@1c1c7b96c425`, новая
+миграция и таблица. `/up` отвечает 200, анонимный `/sync/pull` — 401;
+опубликованная `/privacy` совпадает с локальной по SHA-256. Флаги
+`recommendation.generation_enabled` и `photo_analysis.enabled` выключены.
+Ручных изменений на сервере не выполнялось.
