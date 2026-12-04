@@ -1,3 +1,6 @@
+import 'package:fishtactix/features/recommendations/domain/recommendation_feedback.dart'
+    show feedbackIds;
+
 class PlacePhotoFinding {
   const new({
     required this.kind,
@@ -19,6 +22,7 @@ class PlacePhotoAnswer {
     required this.warnings,
     required this.checkedAt,
     required this.status,
+    this.feedbackTargets = const [],
   });
   factory fromJson(
     Map<String, Object?> result, {
@@ -162,9 +166,11 @@ class PlacePhotoAnswer {
       warnings: strings(result['warnings'], maxLength: 4096, maxItems: 100),
       checkedAt: checked,
       status: raw['status']! as String,
+      feedbackTargets: feedbackIds(result, advice.length),
     );
   }
 
+  final List<String?> feedbackTargets;
   final List<PlacePhotoFinding> findings;
   final List<({String title, String reason, List<String> warnings})> advice;
   final List<String> missing;

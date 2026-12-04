@@ -12,6 +12,7 @@ import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_wire.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
 import 'package:fishtactix/features/profile/data/profile_sync_handler.dart';
+import 'package:fishtactix/features/recommendations/data/recommendation_feedback_sync_handler.dart';
 import 'package:fishtactix/features/tackle/data/tackle_sync_handler.dart';
 import 'package:fishtactix/features/trips/data/trip_sync_handler.dart';
 
@@ -72,6 +73,7 @@ SyncEngine buildSyncEngine(
               : {};
         },
       ),
+    RecommendationFeedbackSyncHandler(db),
     ProfileSyncHandler(db),
     PreferencesSyncHandler(db),
     FavoriteSyncHandler(db),

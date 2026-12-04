@@ -1392,5 +1392,8 @@
   "fishingSyncHistoryPreserved": "Local history is preserved.",
   "fishingSyncNotDelivered": "Not synchronised yet. Local records are preserved.",
   "fishingDelete": "Delete fishing session",
-  "fishingDeleteNotice": "The session will no longer appear in saved sessions. Its history is retained with a deletion flag."
+  "fishingDeleteNotice": "The session will no longer appear in saved sessions. Its history is retained with a deletion flag.",
+  "feedbackHelped": "Helped",
+  "feedbackNotHelped": "Did not help",
+  "feedbackNotTried": "Not tried"
 }

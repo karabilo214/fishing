@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:fishtactix/features/map/domain/map_models.dart';
+import 'package:fishtactix/features/recommendations/domain/recommendation_feedback.dart'
+    show feedbackIds;
 import 'package:flutter/foundation.dart' show immutable;
 
 abstract interface class RecommendationContext {
@@ -76,7 +78,9 @@ class RecommendationAdvice {
     required this.reason,
     required this.warnings,
     required this.confidence,
+    this.feedbackId,
   });
+  final String? feedbackId;
   final String title;
   final String reason;
   final List<String> warnings;
@@ -112,6 +116,7 @@ class RecommendationAnswer implements RecommendationResult {
     }
     final items = raw['recommendations'];
     if (items is! List<Object?> || items.length > 100) _invalid();
+    final ids = feedbackIds(json, items.length);
     final advice = <RecommendationAdvice>[];
     for (final item in items) {
       if (item is! Map<String, Object?>) _invalid();
@@ -125,6 +130,7 @@ class RecommendationAnswer implements RecommendationResult {
       }
       advice.add(
         RecommendationAdvice(
+          feedbackId: ids[advice.length],
           title: _text(item['title']),
           reason: _text(item['reason']),
           warnings: _strings(item['warnings']),

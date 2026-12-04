@@ -1111,5 +1111,8 @@
   "fishingSyncHistoryPreserved": "Der lokale Verlauf bleibt erhalten.",
   "fishingSyncNotDelivered": "Noch nicht synchronisiert. Die lokalen Einträge bleiben erhalten.",
   "fishingDelete": "Angelsitzung löschen",
-  "fishingDeleteNotice": "Die Sitzung wird nicht mehr in den gespeicherten Sitzungen angezeigt. Ihr Verlauf bleibt mit einer Löschmarkierung in der Datenbank."
+  "fishingDeleteNotice": "Die Sitzung wird nicht mehr in den gespeicherten Sitzungen angezeigt. Ihr Verlauf bleibt mit einer Löschmarkierung in der Datenbank.",
+  "feedbackHelped": "Hat geholfen",
+  "feedbackNotHelped": "Hat nicht geholfen",
+  "feedbackNotTried": "Nicht ausprobiert"
 }

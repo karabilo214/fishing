@@ -28,6 +28,7 @@ final readonly class PhotoAnalysisHandler implements QuotaResultAccounting, Conf
     public const string OUTPUT_CONTRACT = 'ai-place-photo-analysis-output/v1';
 
     public function __construct(
+        private \App\Shared\Contracts\Recommendation\RecommendationFeedbackTargets $feedback,
         private AiGeneration $generation,
         private AiTaskRegistry $registry,
         private AiAnswerValidation $validation,
@@ -80,6 +81,7 @@ final readonly class PhotoAnalysisHandler implements QuotaResultAccounting, Conf
         $checked = $this->validation->validate($configuration, $context, $this->input($context), $answer);
 
         return [
+            'feedback_ids' => $this->feedback->register($context->userId, $checked, $version),
             'analysis' => json_decode($checked->json(), true, flags: JSON_THROW_ON_ERROR),
             'task_version' => $version,
             'checked_at' => $checked->checkedAt,

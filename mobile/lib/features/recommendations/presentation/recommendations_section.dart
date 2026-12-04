@@ -13,6 +13,7 @@ import 'package:fishtactix/features/recommendations/data/recommendations_reposit
 import 'package:fishtactix/features/recommendations/domain/recommendation.dart';
 import 'package:fishtactix/features/recommendations/domain/waterbody_ranking.dart';
 import 'package:fishtactix/features/recommendations/presentation/recommendation_calendar.dart';
+import 'package:fishtactix/features/recommendations/presentation/recommendation_feedback_control.dart';
 import 'package:fishtactix/features/recommendations/presentation/recommendation_labels.dart';
 import 'package:fishtactix/features/recommendations/presentation/waterbody_ranking_day.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -401,6 +402,7 @@ class _RecommendationsSectionState
                           compact: scopes.length > 1,
                         ),
                       _DayCard(
+                        owner: owner,
                         day: days[i],
                         saved: answers[i],
                         request: requests[i],
@@ -424,6 +426,7 @@ class _RecommendationsSectionState
 
 class _DayCard extends StatelessWidget {
   const new({
+    required this.owner,
     required this.day,
     required this.saved,
     required this.request,
@@ -433,6 +436,7 @@ class _DayCard extends StatelessWidget {
     required this.busy,
     required this.onRequest,
   });
+  final String owner;
   final DateTime day;
   final SavedRecommendation<RecommendationAnswer>? saved;
   final RecommendationRequestRow? request;
@@ -495,6 +499,8 @@ class _DayCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(advice.reason),
+                  if (advice.feedbackId case final String id)
+                    RecommendationFeedbackControl(owner: owner, id: id),
                   for (final warning in advice.warnings) Text(warning),
                   if (advice.confidence != null)
                     Text(

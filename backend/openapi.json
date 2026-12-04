@@ -3118,6 +3118,12 @@
                                                 "null"
                                             ],
                                             "properties": {
+                                                "feedback_ids": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "string"
+                                                    }
+                                                },
                                                 "cache_valid_until": {
                                                     "type": [
                                                         "string",
@@ -3150,6 +3156,7 @@
                                                 }
                                             },
                                             "required": [
+                                                "feedback_ids",
                                                 "cache_valid_until",
                                                 "recommendation",
                                                 "task_version",
@@ -3918,6 +3925,7 @@
                                                         "tackle",
                                                         "profile",
                                                         "preferences",
+                                                        "recommendation_feedback",
                                                         "favorite_waterbody",
                                                         "trip_draft"
                                                     ]

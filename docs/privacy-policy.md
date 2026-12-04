@@ -138,6 +138,10 @@ Automatic completion requires 30 minutes of continuously observed departure. Mov
 
 The first observed departure time is stored separately as an approximate departure, while the session end time is the later confirmation time. The private local completion record stores distance, reported uncertainty, observation/confirmation times and the mapped contour's source and revision, rather than the sensor coordinates. Missing bite or catch records still do not establish zero fishing results. Automatically completed sessions and their recorded facts remain available in local history under the same account and guest-transfer rules as section 2.9.
 
+### 2.12. Recommendation feedback
+
+You may optionally mark an individual recommendation as helped, did not help or not tried, and change that response. We keep the response privately with your account and the specific verified advice. The advice text is encrypted on our server. Your choice is saved on the device for offline use and synchronised with your account. Leaving the account retains owner-isolated feedback and unsent choices on that device; another account cannot access them. If devices supply different answers, both choices are retained locally until you choose which answer to synchronise. Feedback does not automatically follow from a catch, start an AI request, consume an AI unit or disclose the response to an external AI provider.
+
 ## 3. Guest Mode
 
 FishTactix provides functionality that can be used without creating an account.

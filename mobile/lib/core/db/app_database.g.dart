@@ -3,6 +3,434 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
+class $RecommendationFeedbackTable extends RecommendationFeedback
+    with TableInfo<$RecommendationFeedbackTable, RecommendationFeedbackRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RecommendationFeedbackTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _responseMeta = const VerificationMeta(
+    'response',
+  );
+  @override
+  late final GeneratedColumn<String> response = GeneratedColumn<String>(
+    'response',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pendingResponseMeta = const VerificationMeta(
+    'pendingResponse',
+  );
+  @override
+  late final GeneratedColumn<String> pendingResponse = GeneratedColumn<String>(
+    'pending_response',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _versionMeta = const VerificationMeta(
+    'version',
+  );
+  @override
+  late final GeneratedColumn<int> version = GeneratedColumn<int>(
+    'version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _conflictMeta = const VerificationMeta(
+    'conflict',
+  );
+  @override
+  late final GeneratedColumn<bool> conflict = GeneratedColumn<bool>(
+    'conflict',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("conflict" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    ownerId,
+    id,
+    response,
+    pendingResponse,
+    version,
+    conflict,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'recommendation_feedback';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RecommendationFeedbackRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('response')) {
+      context.handle(
+        _responseMeta,
+        response.isAcceptableOrUnknown(data['response']!, _responseMeta),
+      );
+    }
+    if (data.containsKey('pending_response')) {
+      context.handle(
+        _pendingResponseMeta,
+        pendingResponse.isAcceptableOrUnknown(
+          data['pending_response']!,
+          _pendingResponseMeta,
+        ),
+      );
+    }
+    if (data.containsKey('version')) {
+      context.handle(
+        _versionMeta,
+        version.isAcceptableOrUnknown(data['version']!, _versionMeta),
+      );
+    }
+    if (data.containsKey('conflict')) {
+      context.handle(
+        _conflictMeta,
+        conflict.isAcceptableOrUnknown(data['conflict']!, _conflictMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, id};
+  @override
+  RecommendationFeedbackRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RecommendationFeedbackRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      response: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}response'],
+      ),
+      pendingResponse: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pending_response'],
+      ),
+      version: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}version'],
+      ),
+      conflict: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}conflict'],
+      )!,
+    );
+  }
+
+  @override
+  $RecommendationFeedbackTable createAlias(String alias) {
+    return $RecommendationFeedbackTable(attachedDatabase, alias);
+  }
+}
+
+class RecommendationFeedbackRow extends DataClass
+    implements Insertable<RecommendationFeedbackRow> {
+  final String ownerId;
+  final String id;
+  final String? response;
+  final String? pendingResponse;
+  final int? version;
+  final bool conflict;
+  const RecommendationFeedbackRow({
+    required this.ownerId,
+    required this.id,
+    this.response,
+    this.pendingResponse,
+    this.version,
+    required this.conflict,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || response != null) {
+      map['response'] = Variable<String>(response);
+    }
+    if (!nullToAbsent || pendingResponse != null) {
+      map['pending_response'] = Variable<String>(pendingResponse);
+    }
+    if (!nullToAbsent || version != null) {
+      map['version'] = Variable<int>(version);
+    }
+    map['conflict'] = Variable<bool>(conflict);
+    return map;
+  }
+
+  RecommendationFeedbackCompanion toCompanion(bool nullToAbsent) {
+    return RecommendationFeedbackCompanion(
+      ownerId: Value(ownerId),
+      id: Value(id),
+      response: response == null && nullToAbsent
+          ? const Value.absent()
+          : Value(response),
+      pendingResponse: pendingResponse == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pendingResponse),
+      version: version == null && nullToAbsent
+          ? const Value.absent()
+          : Value(version),
+      conflict: Value(conflict),
+    );
+  }
+
+  factory RecommendationFeedbackRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RecommendationFeedbackRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      id: serializer.fromJson<String>(json['id']),
+      response: serializer.fromJson<String?>(json['response']),
+      pendingResponse: serializer.fromJson<String?>(json['pendingResponse']),
+      version: serializer.fromJson<int?>(json['version']),
+      conflict: serializer.fromJson<bool>(json['conflict']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'id': serializer.toJson<String>(id),
+      'response': serializer.toJson<String?>(response),
+      'pendingResponse': serializer.toJson<String?>(pendingResponse),
+      'version': serializer.toJson<int?>(version),
+      'conflict': serializer.toJson<bool>(conflict),
+    };
+  }
+
+  RecommendationFeedbackRow copyWith({
+    String? ownerId,
+    String? id,
+    Value<String?> response = const Value.absent(),
+    Value<String?> pendingResponse = const Value.absent(),
+    Value<int?> version = const Value.absent(),
+    bool? conflict,
+  }) => RecommendationFeedbackRow(
+    ownerId: ownerId ?? this.ownerId,
+    id: id ?? this.id,
+    response: response.present ? response.value : this.response,
+    pendingResponse: pendingResponse.present
+        ? pendingResponse.value
+        : this.pendingResponse,
+    version: version.present ? version.value : this.version,
+    conflict: conflict ?? this.conflict,
+  );
+  RecommendationFeedbackRow copyWithCompanion(
+    RecommendationFeedbackCompanion data,
+  ) {
+    return RecommendationFeedbackRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      id: data.id.present ? data.id.value : this.id,
+      response: data.response.present ? data.response.value : this.response,
+      pendingResponse: data.pendingResponse.present
+          ? data.pendingResponse.value
+          : this.pendingResponse,
+      version: data.version.present ? data.version.value : this.version,
+      conflict: data.conflict.present ? data.conflict.value : this.conflict,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecommendationFeedbackRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('response: $response, ')
+          ..write('pendingResponse: $pendingResponse, ')
+          ..write('version: $version, ')
+          ..write('conflict: $conflict')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(ownerId, id, response, pendingResponse, version, conflict);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RecommendationFeedbackRow &&
+          other.ownerId == this.ownerId &&
+          other.id == this.id &&
+          other.response == this.response &&
+          other.pendingResponse == this.pendingResponse &&
+          other.version == this.version &&
+          other.conflict == this.conflict);
+}
+
+class RecommendationFeedbackCompanion
+    extends UpdateCompanion<RecommendationFeedbackRow> {
+  final Value<String> ownerId;
+  final Value<String> id;
+  final Value<String?> response;
+  final Value<String?> pendingResponse;
+  final Value<int?> version;
+  final Value<bool> conflict;
+  final Value<int> rowid;
+  const RecommendationFeedbackCompanion({
+    this.ownerId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.response = const Value.absent(),
+    this.pendingResponse = const Value.absent(),
+    this.version = const Value.absent(),
+    this.conflict = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RecommendationFeedbackCompanion.insert({
+    required String ownerId,
+    required String id,
+    this.response = const Value.absent(),
+    this.pendingResponse = const Value.absent(),
+    this.version = const Value.absent(),
+    this.conflict = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       id = Value(id);
+  static Insertable<RecommendationFeedbackRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? id,
+    Expression<String>? response,
+    Expression<String>? pendingResponse,
+    Expression<int>? version,
+    Expression<bool>? conflict,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (id != null) 'id': id,
+      if (response != null) 'response': response,
+      if (pendingResponse != null) 'pending_response': pendingResponse,
+      if (version != null) 'version': version,
+      if (conflict != null) 'conflict': conflict,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RecommendationFeedbackCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? id,
+    Value<String?>? response,
+    Value<String?>? pendingResponse,
+    Value<int?>? version,
+    Value<bool>? conflict,
+    Value<int>? rowid,
+  }) {
+    return RecommendationFeedbackCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      id: id ?? this.id,
+      response: response ?? this.response,
+      pendingResponse: pendingResponse ?? this.pendingResponse,
+      version: version ?? this.version,
+      conflict: conflict ?? this.conflict,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (response.present) {
+      map['response'] = Variable<String>(response.value);
+    }
+    if (pendingResponse.present) {
+      map['pending_response'] = Variable<String>(pendingResponse.value);
+    }
+    if (version.present) {
+      map['version'] = Variable<int>(version.value);
+    }
+    if (conflict.present) {
+      map['conflict'] = Variable<bool>(conflict.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RecommendationFeedbackCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('id: $id, ')
+          ..write('response: $response, ')
+          ..write('pendingResponse: $pendingResponse, ')
+          ..write('version: $version, ')
+          ..write('conflict: $conflict, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $SyncStateTable extends SyncState
     with TableInfo<$SyncStateTable, SyncStateData> {
   @override
@@ -15265,6 +15693,8 @@ class FishingSyncOwnersCompanion extends UpdateCompanion<FishingSyncOwnerRow> {
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $RecommendationFeedbackTable recommendationFeedback =
+      $RecommendationFeedbackTable(this);
   late final $SyncStateTable syncState = $SyncStateTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final $ProfilesTable profiles = $ProfilesTable(this);
@@ -15348,6 +15778,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
+    recommendationFeedback,
     syncState,
     outbox,
     profiles,
@@ -15394,6 +15825,258 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       const DriftDatabaseOptions(storeDateTimeAsText: true);
 }
 
+typedef $$RecommendationFeedbackTableCreateCompanionBuilder =
+    RecommendationFeedbackCompanion Function({
+      required String ownerId,
+      required String id,
+      Value<String?> response,
+      Value<String?> pendingResponse,
+      Value<int?> version,
+      Value<bool> conflict,
+      Value<int> rowid,
+    });
+typedef $$RecommendationFeedbackTableUpdateCompanionBuilder =
+    RecommendationFeedbackCompanion Function({
+      Value<String> ownerId,
+      Value<String> id,
+      Value<String?> response,
+      Value<String?> pendingResponse,
+      Value<int?> version,
+      Value<bool> conflict,
+      Value<int> rowid,
+    });
+
+class $$RecommendationFeedbackTableFilterComposer
+    extends Composer<_$AppDatabase, $RecommendationFeedbackTable> {
+  $$RecommendationFeedbackTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get response => $composableBuilder(
+    column: $table.response,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pendingResponse => $composableBuilder(
+    column: $table.pendingResponse,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get conflict => $composableBuilder(
+    column: $table.conflict,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RecommendationFeedbackTableOrderingComposer
+    extends Composer<_$AppDatabase, $RecommendationFeedbackTable> {
+  $$RecommendationFeedbackTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get response => $composableBuilder(
+    column: $table.response,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pendingResponse => $composableBuilder(
+    column: $table.pendingResponse,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get version => $composableBuilder(
+    column: $table.version,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get conflict => $composableBuilder(
+    column: $table.conflict,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RecommendationFeedbackTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RecommendationFeedbackTable> {
+  $$RecommendationFeedbackTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get response =>
+      $composableBuilder(column: $table.response, builder: (column) => column);
+
+  GeneratedColumn<String> get pendingResponse => $composableBuilder(
+    column: $table.pendingResponse,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get version =>
+      $composableBuilder(column: $table.version, builder: (column) => column);
+
+  GeneratedColumn<bool> get conflict =>
+      $composableBuilder(column: $table.conflict, builder: (column) => column);
+}
+
+class $$RecommendationFeedbackTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RecommendationFeedbackTable,
+          RecommendationFeedbackRow,
+          $$RecommendationFeedbackTableFilterComposer,
+          $$RecommendationFeedbackTableOrderingComposer,
+          $$RecommendationFeedbackTableAnnotationComposer,
+          $$RecommendationFeedbackTableCreateCompanionBuilder,
+          $$RecommendationFeedbackTableUpdateCompanionBuilder,
+          (
+            RecommendationFeedbackRow,
+            BaseReferences<
+              _$AppDatabase,
+              $RecommendationFeedbackTable,
+              RecommendationFeedbackRow
+            >,
+          ),
+          RecommendationFeedbackRow,
+          PrefetchHooks Function()
+        > {
+  $$RecommendationFeedbackTableTableManager(
+    _$AppDatabase db,
+    $RecommendationFeedbackTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RecommendationFeedbackTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$RecommendationFeedbackTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$RecommendationFeedbackTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String?> response = const Value.absent(),
+                Value<String?> pendingResponse = const Value.absent(),
+                Value<int?> version = const Value.absent(),
+                Value<bool> conflict = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecommendationFeedbackCompanion(
+                ownerId: ownerId,
+                id: id,
+                response: response,
+                pendingResponse: pendingResponse,
+                version: version,
+                conflict: conflict,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String id,
+                Value<String?> response = const Value.absent(),
+                Value<String?> pendingResponse = const Value.absent(),
+                Value<int?> version = const Value.absent(),
+                Value<bool> conflict = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RecommendationFeedbackCompanion.insert(
+                ownerId: ownerId,
+                id: id,
+                response: response,
+                pendingResponse: pendingResponse,
+                version: version,
+                conflict: conflict,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $RecommendationFeedbackTable,
+                    RecommendationFeedbackRow
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RecommendationFeedbackTable,
+                    RecommendationFeedbackRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RecommendationFeedbackTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RecommendationFeedbackTable,
+      RecommendationFeedbackRow,
+      $$RecommendationFeedbackTableFilterComposer,
+      $$RecommendationFeedbackTableOrderingComposer,
+      $$RecommendationFeedbackTableAnnotationComposer,
+      $$RecommendationFeedbackTableCreateCompanionBuilder,
+      $$RecommendationFeedbackTableUpdateCompanionBuilder,
+      (
+        RecommendationFeedbackRow,
+        BaseReferences<
+          _$AppDatabase,
+          $RecommendationFeedbackTable,
+          RecommendationFeedbackRow
+        >,
+      ),
+      RecommendationFeedbackRow,
+      PrefetchHooks Function()
+    >;
 typedef $$SyncStateTableCreateCompanionBuilder = SyncStateCompanion Function({
   required String key,
   required String value,
@@ -24188,6 +24871,11 @@ typedef $$FishingSyncOwnersTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
+  $$RecommendationFeedbackTableTableManager get recommendationFeedback =>
+      $$RecommendationFeedbackTableTableManager(
+        _db,
+        _db.recommendationFeedback,
+      );
   $$SyncStateTableTableManager get syncState =>
       $$SyncStateTableTableManager(_db, _db.syncState);
   $$OutboxTableTableManager get outbox =>

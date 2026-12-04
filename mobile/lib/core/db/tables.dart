@@ -560,3 +560,17 @@ class FishingSyncOwners extends Table {
   @override
   Set<Column<Object>> get primaryKey => {ownerId};
 }
+
+/// Owner-scoped feedback, including retained offline intent and CAS conflicts.
+@DataClassName('RecommendationFeedbackRow')
+class RecommendationFeedback extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get id => text()();
+  TextColumn get response => text().nullable()();
+  TextColumn get pendingResponse => text().nullable()();
+  IntColumn get version => integer().nullable()();
+  BoolColumn get conflict => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, id};
+}

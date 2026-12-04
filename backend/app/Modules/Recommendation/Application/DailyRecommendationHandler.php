@@ -28,6 +28,7 @@ final readonly class DailyRecommendationHandler implements QuotaResultAccounting
     public const string TYPE = 'ai.daily_recommendation';
 
     public function __construct(
+        private DailyRecommendationDelivery $delivery,
         private DailyRecommendationCache $cache,
         private AiGeneration $generation,
         private AiTaskPlan $plan,
@@ -96,7 +97,7 @@ final readonly class DailyRecommendationHandler implements QuotaResultAccounting
             $stored->input_json,
             $result['answer'],
         );
-        return [...DailyRecommendationDelivery::result($checked, $result['task_version'], $result['cached'], $stored->input_json), 'quota_units' => $stored->generated ? 1 : 0];
+        return [...$this->delivery->result($context->userId, $checked, $result['task_version'], $result['cached'], $stored->input_json), 'quota_units' => $stored->generated ? 1 : 0];
     }
 
     public function consumesQuota(OperationContext $context, array $result): bool

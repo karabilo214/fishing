@@ -6,6 +6,7 @@ import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/photo_analysis/data/photo_analysis_repository.dart';
 import 'package:fishtactix/features/photo_analysis/domain/photo_analysis.dart';
+import 'package:fishtactix/features/recommendations/presentation/recommendation_feedback_control.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -275,12 +276,24 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
                   subtitle: Text(findingText(finding)),
                 ),
             ],
-          for (final advice in answer.advice)
+          for (var i = 0; i < answer.advice.length; i++) ...[
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(advice.title),
-              subtitle: Text([advice.reason, ...advice.warnings].join('\n')),
+              title: Text(answer.advice[i].title),
+              subtitle: Text(
+                [
+                  answer.advice[i].reason,
+                  ...answer.advice[i].warnings,
+                ].join('\n'),
+              ),
             ),
+            if (i < answer.feedbackTargets.length &&
+                answer.feedbackTargets[i] != null)
+              RecommendationFeedbackControl(
+                owner: owner,
+                id: answer.feedbackTargets[i]!,
+              ),
+          ],
           if (answer.missing.isNotEmpty) Text(l.recRankingMissing),
         ],
       ],
