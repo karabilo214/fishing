@@ -574,3 +574,15 @@ class RecommendationFeedback extends Table {
   @override
   Set<Column<Object>> get primaryKey => {ownerId, id};
 }
+
+/// Public relief envelopes, isolated by waterbody, dataset and complete survey.
+class ReliefSnapshotCaches extends Table {
+  TextColumn get waterbodyId => text()();
+  TextColumn get datasetId => text()();
+  TextColumn get scopeKey => text().withDefault(const Constant('waterbody'))();
+  TextColumn get payload => text()();
+  TextColumn get payloadSha256 => text()();
+  DateTimeColumn get checkedAt => dateTime()();
+  @override
+  Set<Column<Object>> get primaryKey => {waterbodyId, datasetId, scopeKey};
+}

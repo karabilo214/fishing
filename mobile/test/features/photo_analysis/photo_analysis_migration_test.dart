@@ -9,7 +9,7 @@ import '../../drift/app_database/generated/schema_v21.dart' as v21;
 
 void main() {
   test(
-    'v21 to22 preserves place photos sessions and recognition history',
+    'v21 to current preserves photos sessions and recognition history',
     () async {
       final verifier = SchemaVerifier(GeneratedHelper());
       final schema = await verifier.schemaAt(21);
@@ -24,7 +24,7 @@ void main() {
         "INSERT INTO fish_recognitions(owner_id,id,payload,updated_at) VALUES ('account','recognition','private-recognition','2026-12-03T10:00:00Z')",
       );
       final db = AppDatabase(schema.newConnection());
-      await verifier.migrateAndValidate(db, 22);
+      await verifier.migrateAndValidate(db, db.schemaVersion);
       expect(
         (await db.select(db.fishingSessions).get()).single.payload,
         'private-session',

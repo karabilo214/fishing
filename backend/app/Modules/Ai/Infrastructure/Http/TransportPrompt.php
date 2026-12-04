@@ -30,7 +30,7 @@ final class TransportPrompt
         } catch (JsonException) {
             throw new AiCallFailure(allowFallback: false);
         }
-        if (! $input instanceof stdClass || ! in_array(($input->schema_version ?? null), [InputDisclosure::VERSION, InputDisclosure::RANKING_VERSION, InputDisclosure::VISION_VERSION, InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true)
+        if (! $input instanceof stdClass || ! in_array(($input->schema_version ?? null), [InputDisclosure::NO_BITE_VERSION, InputDisclosure::HISTORY_VERSION, InputDisclosure::VERSION, InputDisclosure::RANKING_VERSION, InputDisclosure::VISION_VERSION, InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true)
             || ($input->task_type ?? null) !== $call->configuration->task->value || ! $schema instanceof stdClass) {
             throw new AiCallFailure(allowFallback: false);
         }
@@ -107,7 +107,36 @@ final class TransportPrompt
         } elseif (in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true)) {
             throw new AiCallFailure(allowFallback: false);
         }
-        return $call->configuration->instruction . "\n\nReturn exactly one JSON object conforming to the following JSON Schema. Do not use Markdown fences.\n" . $call->outputSchema;
+        if (($call->configuration->inputContractVersion === \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION) !== ($input->schema_version === InputDisclosure::HISTORY_VERSION)) {
+            throw new AiCallFailure(allowFallback: false);
+        }
+        if (($call->configuration->inputContractVersion === \App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::INPUT) !== ($input->schema_version === InputDisclosure::NO_BITE_VERSION)) {
+            throw new AiCallFailure(allowFallback: false);
+        }
+        $noBiteInstruction = '';
+        if ($input->schema_version === InputDisclosure::NO_BITE_VERSION) {
+            if ($call->configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::NoBiteAnalysis) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            $noBiteInstruction = "\nSuggest alternatives on the same waterbody using only known facts and available tackle. "
+                . 'Counts describe registered marks, not verified real bites or catches. Missing marks do not prove no fish were caught. '
+                . 'Which tactics were applied is unknown; never claim a previous suggestion was tried or failed. '
+                . 'Do not invent positions, depths, casting distances, legal permission or local species. If context is missing, state that limitation. '
+                . 'Do not blindly repeat a tactic known from registered context without a reason based on changed conditions.';
+        }
+        $historyInstruction = '';
+        if ($input->schema_version === InputDisclosure::HISTORY_VERSION) {
+            if ($call->configuration->inputContractVersion !== \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION
+                || $call->configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::DailyRecommendation) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            $historyInstruction = "\nUse the compact personal history to adapt advice, including negative experience. "
+                . 'negative_experience means no catch photo was recorded; it does not prove zero catch or that any advice was tried. '
+                . 'has_catch_photo does not prove the tactic caused success. Keep recorded quantities and unknowns unchanged. '
+                . 'Saved conditions are historical forecasts, not measurements. Missing context is unknown. '
+                . 'Avoid blindly repeating negatively associated tactics; do not claim causation or guaranteed success.';
+        }
+        return $call->configuration->instruction . $historyInstruction . $noBiteInstruction . "\n\nReturn exactly one JSON object conforming to the following JSON Schema. Do not use Markdown fences.\n" . $call->outputSchema;
     }
     private static function photoFacts(stdClass $facts): void
     {

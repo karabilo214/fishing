@@ -220,7 +220,7 @@ void waterbodyDetailsTests() {
         tester.getSize(find.byKey(const ValueKey('fishing-entry'))).width,
         greaterThan(280),
       );
-      expect(find.byIcon(Icons.water_drop_outlined), findsNothing);
+      expect(find.byIcon(Icons.water_drop_outlined), findsOneWidget);
       expect(find.byIcon(Icons.thermostat_outlined), findsNothing);
       expect(find.text('Weather data from MET Norway'), findsNothing);
       expect(find.byType(RecommendationsSection), findsOneWidget);

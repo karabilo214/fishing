@@ -39,6 +39,7 @@ it('does not clip winter or overheated river predictions into invented observati
             $weather[$target->modify('-' . $day . ' days')->format('Y-m-d')] = [$air, $air - 2, $air + 2, 0.7, 3.0, 101325.0];
         }
         $prediction = $model->predict($weather, $target, 61, $profile);
-        expect($prediction->temperatureK)->toBeNull()->and($prediction->reason)->toBe('outside_open_water_domain');
+        expect($prediction->temperatureK)->toBeNull()->and($prediction->reason)->toBe('outside_open_water_domain')
+            ->and($prediction->freezingPossible)->toBe($air < 273.15);
     }
 });

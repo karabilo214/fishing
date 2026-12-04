@@ -1,0 +1,640 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fishtactix:ai-daily-history-input:v1",
+  "title": "FishTactix personalized daily AI input v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "ai-daily-history-input/v1"
+    },
+    "task_type": {
+      "const": "DAILY_RECOMMENDATION"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 63,
+      "pattern": "^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$"
+    },
+    "facts": {
+      "$ref": "#/$defs/facts"
+    },
+    "relevant_history": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "data": {
+            "$ref": "#/$defs/history_data"
+          },
+          "source_ids": {
+            "const": [
+              "user_supplied_fishing_history"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "data",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tackle": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/context_record"
+      },
+      "maxItems": 1000
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/context_record"
+      },
+      "maxItems": 1000
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/photo"
+      },
+      "maxItems": 20
+    }
+  },
+  "required": [
+    "schema_version",
+    "task_type",
+    "language",
+    "facts",
+    "relevant_history",
+    "tackle",
+    "constraints",
+    "photos"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "facts": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "daily-recommendation-facts/v1"
+        },
+        "collected_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "(?:[zZ]|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "sections": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 64,
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/fact_section"
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "\\S"
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "waterbody_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "period": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(?:[zZ]|[+-][0-9]{2}:[0-9]{2})$"
+            },
+            "end_exclusive": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(?:[zZ]|[+-][0-9]{2}:[0-9]{2})$"
+            }
+          },
+          "required": [
+            "start",
+            "end_exclusive"
+          ],
+          "additionalProperties": false
+        },
+        "location_role": {
+          "enum": [
+            "selected_fishing_point",
+            "catalogue_waterbody_reference_not_angler_position"
+          ]
+        },
+        "selected_point": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "longitude": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            }
+          },
+          "required": [
+            "latitude",
+            "longitude"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "collected_at",
+        "sections",
+        "gaps"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schema": {
+                "const": "daily-recommendation-facts/v1"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "waterbody_id",
+              "date",
+              "timezone",
+              "period",
+              "location_role"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "location_role": {
+                "const": "selected_fishing_point"
+              }
+            },
+            "required": [
+              "location_role"
+            ]
+          },
+          "then": {
+            "required": [
+              "selected_point"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "selected_point"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "fact_section": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "available",
+            "partial",
+            "missing"
+          ]
+        },
+        "data": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "additionalProperties": true
+          },
+          "maxItems": 1000
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "(?:[zZ]|[+-][0-9]{2}:[0-9]{2})$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stale": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "data",
+        "sources",
+        "reason",
+        "expires_at",
+        "stale"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "missing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "null"
+              },
+              "sources": {
+                "maxItems": 0
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              },
+              "expires_at": {
+                "type": "null"
+              },
+              "stale": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "available"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object"
+              },
+              "reason": {
+                "type": "null"
+              },
+              "sources": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "partial"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stale": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "expires_at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "(?:[zZ]|[+-][0-9]{2}:[0-9]{2})$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "context_record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "data": {
+          "type": "object"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "data",
+        "source_ids"
+      ],
+      "additionalProperties": false
+    },
+    "photo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "media_type": {
+          "enum": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "media_type",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "history_data": {
+      "type": "object",
+      "properties": {
+        "projection_version": {
+          "const": "personal-history/v1"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ended_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "same_waterbody": {
+          "type": "boolean"
+        },
+        "local_month": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local_start_minute": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "condition_kind": {
+          "const": "saved_forecast"
+        },
+        "conditions": {
+          "type": "object",
+          "properties": {
+            "air_temperature_k": {
+              "type": "number"
+            },
+            "sea_level_pressure_pa": {
+              "type": "number"
+            },
+            "wind_speed_m_s": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        },
+        "method": {
+          "enum": [
+            null,
+            "spinning",
+            "float",
+            "feeder",
+            "fly",
+            "carp",
+            "trolling",
+            "ice",
+            "sea"
+          ]
+        },
+        "tackle_categories": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "rods",
+              "reels",
+              "lines",
+              "lures",
+              "hooks",
+              "rigs",
+              "other"
+            ]
+          },
+          "maxItems": 7,
+          "uniqueItems": true
+        },
+        "catch_marks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "known_quantity_sum": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknown_quantity_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "has_catch_photo": {
+          "type": "boolean"
+        },
+        "negative_experience": {
+          "type": "boolean"
+        },
+        "outcome_basis": {
+          "const": "catch_photo_presence_not_verified_catch_total"
+        },
+        "caught_species": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][a-z]{1,40} [a-z]{1,40}$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "target_species": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Z][a-z]{1,40} [a-z]{1,40}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "projection_version",
+        "revision",
+        "started_at",
+        "ended_at",
+        "duration_seconds",
+        "same_waterbody",
+        "local_month",
+        "local_start_minute",
+        "condition_kind",
+        "conditions",
+        "method",
+        "tackle_categories",
+        "catch_marks",
+        "known_quantity_sum",
+        "unknown_quantity_count",
+        "has_catch_photo",
+        "negative_experience",
+        "outcome_basis",
+        "caught_species",
+        "target_species"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "DAILY_RECOMMENDATION"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "facts": {
+            "properties": {
+              "schema": {
+                "const": "daily-recommendation-facts/v1"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

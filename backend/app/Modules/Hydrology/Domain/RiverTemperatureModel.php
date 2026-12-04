@@ -30,7 +30,7 @@ final readonly class RiverTemperatureModel
         }
         return is_finite($value) && $value >= 0 && $value <= 40
             ? new SurfaceTemperaturePrediction($value + 273.15, null)
-            : new SurfaceTemperaturePrediction(null, 'outside_open_water_domain');
+            : new SurfaceTemperaturePrediction(null, 'outside_open_water_domain', is_finite($value) && $value < 0);
     }
 
     /** @param array<string, list<float>> $weather

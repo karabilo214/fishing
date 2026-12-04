@@ -13,6 +13,7 @@ part 'app_database.g.dart';
 /// migration tests (AC-015: updates keep the history).
 @DriftDatabase(
   tables: [
+    ReliefSnapshotCaches,
     RecommendationFeedback,
     SyncState,
     Outbox,
@@ -65,7 +66,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 24;
+  int get schemaVersion => 26;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -83,6 +84,13 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
       from8To9: (m, schema) => m.createTable(schema.waterbodyFishSnapshots),
+      from25To26: (m, schema) => m.alterTable(
+        TableMigration(
+          schema.reliefSnapshotCaches,
+          newColumns: [schema.reliefSnapshotCaches.scopeKey],
+        ),
+      ),
+      from24To25: (m, schema) => m.createTable(schema.reliefSnapshotCaches),
       from23To24: (m, schema) => m.createTable(schema.recommendationFeedback),
       from22To23: (m, schema) async {
         await m.createTable(schema.fishingSyncRecords);
@@ -155,6 +163,13 @@ class AppDatabase extends _$AppDatabase {
   /// fishing records survive logout/expiry; guest discard is explicit.
   Future<void> clearAll() => transaction(() async {
     for (final table in allTables) {
+      if (table.actualTableName == 'sync_state') {
+        // Consent intent survives logout until this owner can send it.
+        await (delete(
+          syncState,
+        )..where((r) => r.key.like('pressure-consent-intent/v1/%').not())).go();
+        continue;
+      }
       if ({
         'species_catalog_snapshots',
         'species_taxa',

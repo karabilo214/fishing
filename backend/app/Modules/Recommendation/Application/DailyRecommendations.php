@@ -30,6 +30,7 @@ final readonly class DailyRecommendations
         private Operations $operations,
         private Repository $config,
         private \App\Shared\Contracts\Tackle\OwnedTackle $tackle,
+        private \App\Shared\Contracts\FishingHistory\PersonalHistory $history,
     ) {}
 
     /** @param array{waterbody_id: string, date: string, timezone: string, language: string, selected_point?: array{latitude: float, longitude: float}} $scope
@@ -42,7 +43,7 @@ final readonly class DailyRecommendations
         } catch (AiUnavailable|AiConfigurationUnavailable) {
             return null;
         }
-        return $this->cached($userId, $this->input($userId, $scope), $configurations);
+        return $this->cached($userId, $this->input($userId, $scope, $configurations[0]->inputContractVersion), $configurations);
     }
 
     /** @param non-empty-list<\App\Shared\Contracts\Ai\AiTaskConfiguration> $configurations
@@ -69,7 +70,7 @@ final readonly class DailyRecommendations
             return $this->operations->start($userId, DailyRecommendationHandler::TYPE, $this->operationScope($scope), $requestKey);
         }
         $configurations = DailyRecommendationContract::configurations($this->plan->configurations(AiTaskType::DailyRecommendation), isset($scope['selected_point']));
-        $input = $this->input($userId, $scope);
+        $input = $this->input($userId, $scope, $configurations[0]->inputContractVersion);
         $cached = $this->cached($userId, $input, $configurations);
         if ($cached !== null) {
             return $cached;
@@ -88,21 +89,38 @@ final readonly class DailyRecommendations
     }
 
     /** @param array{waterbody_id: string, date: string, timezone: string, language: string, selected_point?: array{latitude: float, longitude: float}} $scope */
-    private function input(string $userId, array $scope): string
+    private function input(string $userId, array $scope, string $version): string
     {
-        /** @var array{sections:array<string,mixed>} $facts */
-        $facts = $this->facts->collect(new DailyFactsRequest(
+        $request = new DailyFactsRequest(
             $scope['waterbody_id'],
             $scope['date'],
             $scope['timezone'],
             CarbonImmutable::now('UTC')->toDateTimeImmutable(),
             $userId,
             isset($scope['selected_point']) ? new GeoPoint($scope['selected_point']['latitude'], $scope['selected_point']['longitude']) : null,
-        ));
+        );
+        /** @var array{sections:array<string,mixed>,gaps:list<string>} $facts */
+        $facts = $this->facts->collect($request);
         $inventory = $this->tackle->snapshot($userId);
         $facts['sections']['tackle'] = $inventory->facts()->toArray(CarbonImmutable::now('UTC')->toDateTimeImmutable());
-        return json_encode(['schema_version' => isset($scope['selected_point']) ? DailyRecommendationContract::SELECTED_POINT : 'ai-input/v1', 'task_type' => AiTaskType::DailyRecommendation->value, 'language' => $scope['language'], 'facts' => $facts,
-            'relevant_history' => [], 'tackle' => $inventory->contextRecords(), 'constraints' => [], 'photos' => []], JSON_THROW_ON_ERROR);
+        $history = [];
+        if ($version === \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION) {
+            $categories = [];
+            foreach ($inventory->items as $item) {
+                if (is_string($item['category'] ?? null)) {
+                    $categories[] = $item['category'];
+                }
+            }
+            $categories = array_values(array_unique($categories));
+            $history = $this->history->select($request, $facts, $categories);
+            $facts['sections']['history'] = \App\Shared\Contracts\Recommendation\FactSection::known(
+                ['selection_version' => 'personal-history/v1', 'selected_sessions_count' => count($history)],
+                [['id' => 'user_supplied_fishing_history']],
+            )->toArray($request->collectedAt);
+            $facts['gaps'] = array_values(array_diff($facts['gaps'], ['history']));
+        }
+        return json_encode(['schema_version' => $version, 'task_type' => AiTaskType::DailyRecommendation->value, 'language' => $scope['language'], 'facts' => $facts,
+            'relevant_history' => $history, 'tackle' => $inventory->contextRecords(), 'constraints' => [], 'photos' => []], JSON_THROW_ON_ERROR);
     }
 
     /**

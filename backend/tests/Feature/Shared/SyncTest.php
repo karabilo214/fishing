@@ -29,7 +29,8 @@ it('delivers the initial state on the first pull', function (): void {
 
     $changes = collect($response->json('data.changes'))->keyBy('entity');
 
-    expect($changes->keys()->sort()->values()->all())->toBe(['preferences', 'profile'])
+    expect($changes->keys()->sort()->values()->all())->toBe(['fishing_pressure_consent', 'preferences', 'profile'])
+        ->and($changes['fishing_pressure_consent']['data'])->toBe(['enabled' => false])
         ->and($changes['profile']['id'])->toBe($this->user->id)
         ->and($changes['profile']['version'])->toBe(1)
         ->and($changes['profile']['deleted'])->toBeFalse()
@@ -42,7 +43,10 @@ it('delivers the initial state on the first pull', function (): void {
 
 it('pages through changes in order', function (): void {
     $first = ($this->pull)(0, 1)->assertJsonCount(1, 'data.changes')->assertJsonPath('data.has_more', true);
-    $second = ($this->pull)($first->json('data.cursor'), 1)->assertJsonCount(1, 'data.changes')->assertJsonPath('data.has_more', false);
+    $second = ($this->pull)($first->json('data.cursor'), 1)->assertJsonCount(1, 'data.changes')->assertJsonPath('data.has_more', true);
+    $third = ($this->pull)($second->json('data.cursor'), 1)->assertJsonCount(1, 'data.changes')->assertJsonPath('data.has_more', false);
+    expect($third->json('data.changes.0.entity'))->not->toBe($second->json('data.changes.0.entity'))
+        ->and((int) $third->json('data.cursor'))->toBeGreaterThan((int) $second->json('data.cursor'));
 
     expect($second->json('data.changes.0.entity'))->not->toBe($first->json('data.changes.0.entity'))
         ->and((int) $second->json('data.cursor'))->toBeGreaterThan((int) $first->json('data.cursor'));

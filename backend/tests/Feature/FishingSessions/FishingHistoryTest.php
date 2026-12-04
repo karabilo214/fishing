@@ -83,7 +83,7 @@ it('never reveals or edits another owner through REST sync child or media identi
     $new['event']['id'] = (string) Str::uuid();
     $new['catch_details'] = null;
     expect($this->history->apply($other->id, 'fishing_event', $new['event']['id'], null, $new)->code)->toBe('not_found');
-    expect(array_values(array_filter(app(SyncService::class)->pull($other->id, 0, 200)['changes'], fn($change): bool => str_starts_with($change->entity, 'fishing_'))))->toBe([]);
+    expect(array_values(array_filter(app(SyncService::class)->pull($other->id, 0, 200)['changes'], fn($change): bool => in_array($change->entity, ['fishing_session', 'fishing_event', 'fishing_place_photo'], true))))->toBe([]);
 });
 
 it('returns a typed active conflict and resolves both histories atomically with explicit choice', function (): void {

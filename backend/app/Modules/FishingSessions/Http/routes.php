@@ -7,6 +7,7 @@ use App\Modules\FishingSessions\Http\Middleware\PrivateFishingResponses;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth:sanctum', 'account.active', PrivateFishingResponses::class, 'throttle:api'])->group(function (): void {
+    Route::post('sessions/{session}/no-bite', App\Modules\FishingSessions\Http\Controllers\NoBiteController::class)->whereUuid('session');
     Route::get('sessions', [FishingController::class, 'sessions']);
     Route::get('sessions/active', [FishingController::class, 'active']);
     Route::post('sessions/resolve-active', [FishingController::class, 'resolve']);

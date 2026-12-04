@@ -15,7 +15,7 @@ use stdClass;
 /** Necessary evidence checks only. Success is deliberately not a verified or publishable answer. */
 final readonly class ReferenceChecks
 {
-    public function __construct(private ObjectAccess $access) {}
+    public function __construct(private ObjectAccess $access, private ?\App\Shared\Contracts\FishingHistory\PersonalHistory $history = null, private ?\App\Shared\Contracts\FishingHistory\ActiveFishingAdvice $activeSessions = null) {}
 
     /**
      * Zone IDs are supplied by the trusted zone-fact builder, never by model output.
@@ -78,6 +78,36 @@ final readonly class ReferenceChecks
         }
         $tackle = $this->contextRecords($owner, AiObjectKind::Tackle, ValidationValues::objects($input->tackle), $waterbody, $facts);
         $this->contextRecords($owner, AiObjectKind::Session, ValidationValues::objects($input->relevant_history), $waterbody, $facts);
+        if ($input->schema_version === \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION) {
+            foreach (ValidationValues::objects($input->relevant_history) as $record) {
+                if ($record->source_ids !== ['user_supplied_fishing_history'] || !$record->data instanceof stdClass || $this->history === null) {
+                    throw new AiResponseRejected(AiRejectionReason::ObjectAccess);
+                }
+                /** @var array<string,mixed> $data */
+                $data = get_object_vars($record->data);
+                if (!$this->history->matches($owner, ValidationValues::text($record->id), $waterbody, $data)) {
+                    throw new AiResponseRejected(AiRejectionReason::ObjectAccess);
+                }
+            }
+        }
+        if ($input->schema_version === \App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::INPUT) {
+            $ref = $input->session_reference ?? null;
+            $inputFacts = $input->facts ?? null;
+            $sections = $inputFacts instanceof stdClass ? ($inputFacts->sections ?? null) : null;
+            $section = $sections instanceof stdClass ? ($sections->session ?? null) : null;
+            if (!$ref instanceof stdClass || !$section instanceof stdClass || !($section->data ?? null) instanceof stdClass
+                || !is_string($ref->id ?? null) || !is_string($ref->revision ?? null)
+                || $ref->id !== ($context->payload['session_id'] ?? null) || $ref->revision !== ($context->payload['source_revision'] ?? null)
+                || ($input->request_context_digest ?? null) !== ($context->payload['context_digest'] ?? null)
+                || $this->activeSessions === null) {
+                throw new AiResponseRejected(AiRejectionReason::Binding);
+            }
+            /** @var array<string,mixed> $sessionData */
+            $sessionData = get_object_vars($section->data);
+            if (!$this->activeSessions->matches($owner, $ref->id, $ref->revision, $facts->collectedAt, $sessionData)) {
+                throw new AiResponseRejected(AiRejectionReason::Freshness);
+            }
+        }
         $this->contextSources(ValidationValues::objects($input->constraints), $facts);
         foreach (ValidationValues::objects($input->photos) as $photo) {
             $this->access->check($owner, AiObjectKind::Photo, ValidationValues::text($photo->id), $waterbody, ValidationValues::text($photo->sha256));

@@ -370,3 +370,52 @@ it('never sends an old catalogue operation to a newly selected-point generation 
         ->and($this->primary->calls)->toBe([])->and($this->fallback->calls)->toBe([])
         ->and($this->quotas->reservation($this->owner->id, $id)->state)->toBe(QuotaState::Released);
 });
+
+it('generates a bounded personalized projection and rejects history changed during a call', function (bool $changeDuringCall): void {
+    $manifest = GatewayFixture::manifest(AiTaskType::DailyRecommendation);
+    foreach ($manifest['tasks'] as &$task) {
+        $task['version'] .= '-history';
+        $task['input_contract_version'] = App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION;
+    }
+    unset($task);
+    GatewayFixture::register($manifest);
+    config(['ai.routes.DAILY_RECOMMENDATION' => ['primary_version' => 'primary/v1-history', 'fallback_version' => 'fallback/v1-history', ...array_diff_key(GatewayFixture::policy(), ['primary_version' => true, 'fallback_version' => true])]]);
+    $wire = json_decode(file_get_contents(base_path('tests/Fixtures/fishing-sync-v1.json')), true, flags: JSON_THROW_ON_ERROR);
+    $session = $wire['session'];
+    $session['session']['owner_id'] = $this->owner->id;
+    $session['session']['input']['waterbody_id'] = $this->scope['waterbody_id'];
+    $session['session']['input']['timezone'] = 'Europe/Helsinki';
+    $session['session']['started_at'] = '2026-11-30T10:00:00Z';
+    $session['session']['initial_snapshot']['captured_at'] = '2026-11-30T10:00:00Z';
+    $session['session']['ended_at'] = '2026-11-30T11:00:00Z';
+    $history = app(App\Modules\FishingSessions\Application\FishingHistory::class);
+    expect($history->apply($this->owner->id, 'fishing_session', $wire['session_id'], null, $session)->code)->toBeNull();
+    $id = ($this->start)()->assertAccepted()->json('data.id');
+    $stored = json_decode(DailyRecommendationInput::query()->findOrFail($id)->input_json, true, flags: JSON_THROW_ON_ERROR);
+    expect($stored['relevant_history'])->toHaveCount(1)
+        ->and($stored['relevant_history'][0]['data']['negative_experience'])->toBeTrue();
+    if ($changeDuringCall) {
+        $reply = $this->reply;
+        $this->reply = function (AiModelCall $call) use ($reply, $history, $session, $wire): AiModelReply {
+            $session['deleted'] = true;
+            $history->apply($this->owner->id, 'fishing_session', $wire['session_id'], 1, $session);
+            return $reply($call);
+        };
+    }
+    $finished = ($this->run)($id);
+    if ($changeDuringCall) {
+        expect($finished->status)->toBe(OperationStatus::Failed)
+            ->and($this->primary->calls)->toHaveCount(1)->and($this->fallback->calls)->toHaveCount(0)
+            ->and($this->quotas->reservation($this->owner->id, $id)->state)->toBe(QuotaState::Released);
+        return;
+    }
+    expect($finished->status)->toBe(OperationStatus::Succeeded)->and($this->primary->calls)->toHaveCount(1);
+    $disclosed = $this->primary->calls[0]->inputJson;
+    expect($disclosed)->not->toContain($wire['session_id'], $this->owner->id, 'Synthetic offline fishing place')
+        ->and(json_decode($disclosed, true)['relevant_history'][0]['id'])->toBe('history_1');
+    $this->getJson($this->url, $this->headers)->assertOk()->assertJsonPath('data.cached', true);
+    $session['deleted'] = true;
+    expect($history->apply($this->owner->id, 'fishing_session', $wire['session_id'], 1, $session)->code)->toBeNull();
+    $this->getJson($this->url, $this->headers)->assertOk()->assertJsonPath('data', null);
+    expect($this->primary->calls)->toHaveCount(1);
+})->with([false, true]);

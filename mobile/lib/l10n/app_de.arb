@@ -1114,5 +1114,30 @@
   "fishingDeleteNotice": "Die Sitzung wird nicht mehr in den gespeicherten Sitzungen angezeigt. Ihr Verlauf bleibt mit einer Löschmarkierung in der Datenbank.",
   "feedbackHelped": "Hat geholfen",
   "feedbackNotHelped": "Hat nicht geholfen",
-  "feedbackNotTried": "Nicht ausprobiert"
+  "feedbackNotTried": "Nicht ausprobiert",
+  "noBiteTitle": "Keine Bisse",
+  "noBiteQuestion": "Möchtest du alternative Angeltipps?",
+  "noBiteAnalyze": "Alternativen finden",
+  "noBiteDisclosure": "Die KI erhält erfasste Ereignisse dieses Angelausflugs, bekannte Bedingungen und verfügbare Ausrüstung. Koordinaten, Notizen und Fotos werden nicht übermittelt. Fertige Ergebnisse können kostenlos gelesen werden.",
+  "pressureConsentTitle": "Zur gemeinsamen Bissbewertung beitragen",
+  "pressureConsentBody": "Fangaufzeichnungen für gemeinsame Berechnungen verwenden lassen. Deine Angeltouren, Punkte und Fotos bleiben privat. Du kannst dies jederzeit ausschalten.",
+  "pressureConsentPending": "Auf diesem Gerät gespeichert. Die Änderung wird nach der Synchronisierung wirksam.",
+  "pressureConsentConflict": "Die Teilnahme wurde auf einem anderen Gerät ausgeschaltet. Bestätige deine Wahl erneut, um sie einzuschalten.",
+  "reliefTitle": "Relief",
+  "reliefBoundary": "Tiefengrenzen",
+  "reliefDeeper": "Mögliche Vertiefungen",
+  "reliefShallower": "Mögliche Erhebungen",
+  "reliefPartial": "Unvollständige Abdeckung",
+  "reliefSurveyDate": "Vermessung: {date}",
+  "reliefScoped": "Einzelne Vermessungen",
+  "reliefDetails": "Reliefdaten",
+  "reliefRenderFailed": "Relief konnte nicht angezeigt werden",
+  "@reliefSurveyDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "waterIcePossible": "Eis möglich"
 }

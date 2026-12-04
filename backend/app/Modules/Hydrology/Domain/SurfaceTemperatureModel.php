@@ -29,6 +29,13 @@ final readonly class SurfaceTemperatureModel
     {
         $day = $target->modify('-30 days');
         $lastAvailable = $target->modify('-8 days')->format('Y-m-d');
+        // A cold limit must not hide missing inputs elsewhere in the required history.
+        for ($i = 1; $i <= self::HISTORY_DAYS; $i++) {
+            $key = min($target->modify('-' . $i . ' days')->format('Y-m-d'), $lastAvailable);
+            if (!isset($weather[$key])) {
+                return new SurfaceTemperaturePrediction(null, 'missing_forcing');
+            }
+        }
         $state = 283.15;
         $airState = 283.15;
         for ($i = 0; $i < self::HISTORY_DAYS; $i++) {
@@ -37,11 +44,11 @@ final readonly class SurfaceTemperatureModel
             if ($forcing === null) {
                 return new SurfaceTemperaturePrediction(null, 'missing_forcing');
             }
-            $next = $this->budget->advance($state, $forcing);
-            if ($next === null) {
-                return new SurfaceTemperaturePrediction(null, 'outside_open_water_domain');
+            $step = $this->budget->assessment($state, $forcing);
+            if ($step->temperatureK === null) {
+                return $step;
             }
-            $state = $next;
+            $state = $step->temperatureK;
             $airState += (1 - exp(-1 / $this->airMemoryDays)) * ($forcing->airTemperatureK - $airState);
             $day = $day->modify('+1 day');
         }
@@ -49,6 +56,6 @@ final readonly class SurfaceTemperatureModel
 
         return $corrected >= 273.15 && $corrected <= 313.15
             ? new SurfaceTemperaturePrediction($corrected, null)
-            : new SurfaceTemperaturePrediction(null, 'outside_open_water_domain');
+            : new SurfaceTemperaturePrediction(null, 'outside_open_water_domain', is_finite($corrected) && $corrected < 273.15);
     }
 }

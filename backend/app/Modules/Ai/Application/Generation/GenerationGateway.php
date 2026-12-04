@@ -108,7 +108,7 @@ final readonly class GenerationGateway implements AiGeneration
             throw new AiUnavailable();
         }
         $this->journal->plan($request, [
-            'disclosure_version' => $vision ? $visionVersion : ($primary->inputContractVersion === 'ai-ranking-input/v1' ? InputDisclosure::RANKING_VERSION : InputDisclosure::VERSION),
+            'disclosure_version' => $primary->inputContractVersion === \App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::INPUT ? InputDisclosure::NO_BITE_VERSION : ($vision ? $visionVersion : ($primary->inputContractVersion === \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION ? InputDisclosure::HISTORY_VERSION : ($primary->inputContractVersion === 'ai-ranking-input/v1' ? InputDisclosure::RANKING_VERSION : InputDisclosure::VERSION))),
             'attempt_timeout_seconds' => $policy->attemptTimeoutSeconds, 'total_timeout_seconds' => $policy->totalTimeoutSeconds,
             'candidates' => array_map(fn(AiTaskConfiguration $c): array => [
                 'adapter_revision' => $this->adapters->configurationRevision($c),

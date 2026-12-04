@@ -1395,5 +1395,30 @@
   "fishingDeleteNotice": "The session will no longer appear in saved sessions. Its history is retained with a deletion flag.",
   "feedbackHelped": "Helped",
   "feedbackNotHelped": "Did not help",
-  "feedbackNotTried": "Not tried"
+  "feedbackNotTried": "Not tried",
+  "noBiteTitle": "No bites",
+  "noBiteQuestion": "Would you like alternative fishing advice?",
+  "noBiteAnalyze": "Find alternatives",
+  "noBiteDisclosure": "AI receives registered events from this session, known conditions and available tackle. Coordinates, notes and photos are excluded. Reading a completed result is free.",
+  "pressureConsentTitle": "Contribute to the shared bite assessment",
+  "pressureConsentBody": "Allow catch records to be used in shared calculations. Your fishing trips, points and photos remain private. You can turn this off at any time.",
+  "pressureConsentPending": "Saved on this device. The change takes effect after syncing.",
+  "pressureConsentConflict": "Participation was turned off on another device. Confirm your choice again to enable it.",
+  "reliefTitle": "Relief",
+  "reliefBoundary": "Depth boundaries",
+  "reliefDeeper": "Possible depressions",
+  "reliefShallower": "Possible rises",
+  "reliefPartial": "Incomplete coverage",
+  "reliefSurveyDate": "Survey date: {date}",
+  "reliefScoped": "Separate surveys",
+  "reliefDetails": "Relief data",
+  "reliefRenderFailed": "Could not display relief",
+  "@reliefSurveyDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "waterIcePossible": "Ice possible"
 }

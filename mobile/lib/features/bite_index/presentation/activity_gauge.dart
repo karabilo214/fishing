@@ -8,6 +8,7 @@ class ActivityGauge extends StatelessWidget {
     required this.index,
     this.size = 148,
     this.color,
+    this.fontSize,
     this.textShadows,
     this.showPercent = true,
     this.continuousColor = false,
@@ -16,6 +17,7 @@ class ActivityGauge extends StatelessWidget {
   final double? index;
   final double size;
   final Color? color;
+  final double? fontSize;
   final List<Shadow>? textShadows;
   final bool showPercent;
   final bool continuousColor;
@@ -45,6 +47,20 @@ class ActivityGauge extends StatelessWidget {
         : NumberFormat.percentPattern(
             Localizations.localeOf(context).toLanguageTag(),
           ).format(value.round() / 100);
+    final stroke = size < 48
+        ? 5 * size / 48
+        : size < 100
+        ? 5.0
+        : 7.0;
+    final number = Text(
+      text,
+      style: theme.textTheme.headlineLarge?.copyWith(
+        color: color ?? theme.colorScheme.onSurface,
+        shadows: textShadows,
+        fontWeight: FontWeight.w700,
+        fontSize: fontSize ?? size * .28,
+      ),
+    );
     return SizedBox.square(
       dimension: size,
       child: Stack(
@@ -53,11 +69,7 @@ class ActivityGauge extends StatelessWidget {
           SizedBox.expand(
             child: CircularProgressIndicator(
               value: value == null ? 0 : value / 100,
-              strokeWidth: size < 48
-                  ? 5 * size / 48
-                  : size < 100
-                  ? 5
-                  : 7,
+              strokeWidth: stroke,
               strokeCap: StrokeCap.round,
               color: accent,
               backgroundColor:
@@ -65,15 +77,13 @@ class ActivityGauge extends StatelessWidget {
                   theme.colorScheme.outlineVariant,
             ),
           ),
-          Text(
-            text,
-            style: theme.textTheme.headlineLarge?.copyWith(
-              color: color ?? theme.colorScheme.onSurface,
-              shadows: textShadows,
-              fontWeight: FontWeight.w700,
-              fontSize: size * .28,
+          if (fontSize == null)
+            number
+          else
+            Padding(
+              padding: EdgeInsets.all(stroke + 2),
+              child: FittedBox(fit: BoxFit.scaleDown, child: number),
             ),
-          ),
         ],
       ),
     );

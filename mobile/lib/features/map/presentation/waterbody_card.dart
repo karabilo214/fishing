@@ -127,7 +127,12 @@ class WaterbodyCard extends ConsumerWidget {
               .value;
     final estimatedTemperatureK = estimate?.valueAt(now);
     final displayedTemperatureK = waterTemperatureK ?? estimatedTemperatureK;
-    final waterTemperature = displayedTemperatureK == null
+    final freezing = displayedTemperatureK != null
+        ? displayedTemperatureK < 273.15
+        : estimate?.freezingPossibleAt(now) == true;
+    final waterTemperature = freezing && displayedTemperatureK == null
+        ? l10n.waterIcePossible
+        : displayedTemperatureK == null
         ? '—'
         : waterTemperatureK != null
         ? format.temperature(waterTemperatureK)
@@ -304,7 +309,10 @@ class WaterbodyCard extends ConsumerWidget {
                         ),
                       _WaterbodyFact(
                         showLabel: expanded,
-                        icon: Icons.water_drop_outlined,
+                        icon: freezing
+                            ? Icons.ac_unit
+                            : Icons.water_drop_outlined,
+                        showWhenUnavailable: true,
                         label: l10n.surfaceWaterTemperature,
                         value: waterTemperature,
                       ),
@@ -565,16 +573,20 @@ class _WaterbodyFact extends StatelessWidget {
     required this.label,
     required this.value,
     this.showLabel = false,
+    this.showWhenUnavailable = false,
     this.direction,
   });
   final IconData icon;
   final String label;
   final String value;
   final bool showLabel;
+  final bool showWhenUnavailable;
   final double? direction;
   @override
   Widget build(BuildContext context) {
-    if (!hasDisplayValue(context, value)) return const SizedBox.shrink();
+    if (!showWhenUnavailable && !hasDisplayValue(context, value)) {
+      return const SizedBox.shrink();
+    }
     final theme = Theme.of(context);
     return Tooltip(
       message: label,

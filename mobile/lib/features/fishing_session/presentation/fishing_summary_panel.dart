@@ -15,6 +15,7 @@ import 'package:fishtactix/features/fishing_session/presentation/fishing_format.
 import 'package:fishtactix/features/fishing_session/presentation/fishing_target_label.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/no_bite/presentation/no_bite_panel.dart';
 import 'package:fishtactix/features/species/domain/species_catalog.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,6 +90,7 @@ class _SummaryState extends ConsumerState<FishingSummaryPanel> {
       key: const ValueKey('fishing-summary'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        NoBitePanel(session: summary.session),
         ExplanationLabel(
           label: l.fishingSummaryTitle,
           message:

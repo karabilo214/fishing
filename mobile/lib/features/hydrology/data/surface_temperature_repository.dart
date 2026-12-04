@@ -106,7 +106,8 @@ class SurfaceTemperatureRepository {
       SurfaceTemperature? saved;
       if (row != null) {
         saved = _decode(row.value);
-        if (saved.isCurrent(now) &&
+        if (!saved.needsFreezingMetadata &&
+            saved.isCurrent(now) &&
             now.difference(saved.fetchedAt) < const Duration(hours: 1)) {
           return;
         }

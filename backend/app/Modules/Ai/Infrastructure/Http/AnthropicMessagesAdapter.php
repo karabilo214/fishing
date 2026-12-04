@@ -25,6 +25,12 @@ final readonly class AnthropicMessagesAdapter implements \App\Shared\Contracts\A
     }
     public function revisionFor(\App\Shared\Contracts\Ai\AiTaskConfiguration $configuration): string
     {
+        if ($configuration->inputContractVersion === \App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::INPUT) {
+            return 'anthropic-messages/v4-no-bite';
+        }
+        if ($configuration->inputContractVersion === \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION) {
+            return 'anthropic-messages/v3-history';
+        }
         return \App\Modules\Ai\Application\Generation\VisionContracts::disclosure($configuration)
             === \App\Modules\Ai\Application\Privacy\InputDisclosure::PLACE_PHOTO_VERSION
             ? 'anthropic-messages/v3-place-photo' : $this->revision();

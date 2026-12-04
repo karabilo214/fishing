@@ -118,6 +118,7 @@ class WaterbodyDepths {
     required this.deepestMaxM,
     required this.attributions,
     required this.zones,
+    this.measuredSources = const {},
   });
 
   factory fromJson(Map<String, Object?> json) {
@@ -131,6 +132,11 @@ class WaterbodyDepths {
       meanDepthModelled: mean?['status'] == 'modelled',
       deepestMinM: (deepest?['min_m'] as num?)?.toDouble(),
       deepestMaxM: (deepest?['max_m'] as num?)?.toDouble(),
+      measuredSources: {
+        for (final d in datasets)
+          if (d['id'] case final String id)
+            id: d['title'] is String ? d['title']! as String : id,
+      },
       attributions: [
         for (final d in datasets)
           if (d['attribution'] case final String a) a,
@@ -149,6 +155,24 @@ class WaterbodyDepths {
   final double? deepestMinM;
   final double? deepestMaxM;
   final List<String> attributions;
+  final Map<String, String> measuredSources;
+
+  /// Declared datasets represented by measured zones.
+  Map<String, String> get reliefSources {
+    if (mode != DepthMode.measured) return const {};
+    final ids = <String>{};
+    for (final raw in zones['features'] as List<Object?>? ?? const []) {
+      if (raw is Map<String, Object?> &&
+          raw['properties'] is Map<String, Object?>) {
+        final properties = raw['properties']! as Map<String, Object?>;
+        if (properties['dataset'] case final String id) ids.add(id);
+      }
+    }
+    return {
+      for (final entry in measuredSources.entries)
+        if (ids.contains(entry.key)) entry.key: entry.value,
+    };
+  }
 
   /// GeoJSON FeatureCollection of measured zones; empty unless
   /// [DepthMode.measured].

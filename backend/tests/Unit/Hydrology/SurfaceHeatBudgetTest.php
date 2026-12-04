@@ -54,3 +54,18 @@ it('rejects invalid forcing and unsupported model profiles', function (): void {
         ->and(fn() => new SurfaceHeatBudget(0, 0.0013))->toThrow(InvalidArgumentException::class)
         ->and(fn() => SurfaceTemperatureProfile::fromJson('{"experimental":false}'))->toThrow(UnexpectedValueException::class);
 });
+
+
+it('does not infer possible freezing from an incomplete forcing history', function (): void {
+    $profile = thermalProfile();
+    $target = new DateTimeImmutable('2026-12-04');
+    $model = new SurfaceTemperatureModel(new SurfaceHeatBudget($profile->depthM, $profile->exchangeCoefficient), $profile->biasCorrectionK);
+    $weather = [];
+    for ($i = 8; $i <= 30; $i++) {
+        $weather[$target->modify('-' . $i . ' days')->format('Y-m-d')] = new ThermalForcing(248.15, 0.7, 3, 101325, 0, 200);
+    }
+    expect($model->predict($weather, $target)->freezingPossible)->toBeTrue();
+    unset($weather[$target->modify('-8 days')->format('Y-m-d')]);
+    $prediction = $model->predict($weather, $target);
+    expect($prediction->reason)->toBe('missing_forcing')->and($prediction->freezingPossible)->toBeFalse();
+});

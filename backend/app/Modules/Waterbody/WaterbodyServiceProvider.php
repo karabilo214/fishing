@@ -73,7 +73,7 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
             $this->commands([
                 ImportFishDistributionCommand::class, ImportWaterbodiesCommand::class, ImportBathymetryCommand::class, ImportRasterBathymetryCommand::class, ImportNveBathymetryCommand::class, ImportWaterbodyNamesCommand::class,
                 ImportWaterbodyImagesCommand::class, ExportWaterbodyFramesCommand::class, MatchWaterbodyPointsCommand::class,
-                ImportDepthGridCommand::class, ExportWaterbodyGeometriesCommand::class,
+                ImportDepthGridCommand::class, ExportWaterbodyGeometriesCommand::class, Infrastructure\Console\AnalyseMeasuredReliefCommand::class, Infrastructure\Console\ReliefSnapshotCommand::class, Infrastructure\Console\BuildReliefBatchCommand::class,
             ]);
         }
     }

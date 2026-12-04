@@ -155,7 +155,8 @@ class ActivitySpeciesRow extends StatelessWidget {
         const SizedBox(width: 12),
         ActivityGauge(
           index: index,
-          size: 24,
+          size: 36,
+          fontSize: 20,
           showPercent: false,
           continuousColor: true,
         ),

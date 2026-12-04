@@ -185,7 +185,7 @@ void fishingSuggestedSpeciesWidgetTests() {
         expect(
           gauges.every(
             (gauge) =>
-                !gauge.showPercent && gauge.continuousColor && gauge.size == 24,
+                !gauge.showPercent && gauge.continuousColor && gauge.size == 36,
           ),
           isTrue,
         );

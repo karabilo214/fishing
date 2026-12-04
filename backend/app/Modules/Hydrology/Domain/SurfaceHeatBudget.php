@@ -20,6 +20,12 @@ final readonly class SurfaceHeatBudget
     /** Null at freezing or outside the open-water domain; no invented ice temperature. */
     public function advance(float $temperatureK, ThermalForcing $forcing): ?float
     {
+        return $this->assessment($temperatureK, $forcing)->temperatureK;
+    }
+
+    /** Preserve the cold limit as a signal, never as an invented subzero water measurement. */
+    public function assessment(float $temperatureK, ThermalForcing $forcing): SurfaceTemperaturePrediction
+    {
         if (! is_finite($temperatureK) || $temperatureK < 273.15 || $temperatureK > 313.15) {
             throw new InvalidArgumentException('Invalid initial water temperature.');
         }
@@ -36,11 +42,11 @@ final readonly class SurfaceHeatBudget
                 + $exchange * 2450000 * ($airHumidity - $waterHumidity);
             $temperatureK += $flux * 300 / (4186000 * $this->depthM);
             if ($temperatureK < 273.15 || $temperatureK > 313.15) {
-                return null;
+                return new SurfaceTemperaturePrediction(null, 'outside_open_water_domain', $temperatureK < 273.15);
             }
         }
 
-        return $temperatureK;
+        return new SurfaceTemperaturePrediction($temperatureK, null);
     }
 
     private static function vapourPressure(float $temperatureK): float

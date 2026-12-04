@@ -19,15 +19,25 @@ final class DailyRecommendationContract
         if (! $decoded instanceof stdClass || ! is_string($decoded->schema_version ?? null)) {
             throw new AiUnavailable();
         }
-        return $decoded->schema_version === self::SELECTED_POINT;
+        return ($decoded->facts ?? null) instanceof stdClass && isset($decoded->facts->selected_point);
+    }
+
+    public static function version(string $input): string
+    {
+        $decoded = json_decode($input, flags: JSON_THROW_ON_ERROR);
+        if (!$decoded instanceof stdClass || !is_string($decoded->schema_version ?? null)) {
+            throw new AiUnavailable();
+        }
+        return $decoded->schema_version;
     }
 
     /** @param non-empty-list<AiTaskConfiguration> $configurations
      * @return non-empty-list<AiTaskConfiguration>
      */
-    public static function configurations(array $configurations, bool $selected): array
+    public static function configurations(array $configurations, bool $selected, ?string $requiredVersion = null): array
     {
-        $matching = array_values(array_filter($configurations, static fn(AiTaskConfiguration $configuration): bool => $configuration->inputContractVersion === ($selected ? self::SELECTED_POINT : 'ai-input/v1')));
+        $matching = array_values(array_filter($configurations, static fn(AiTaskConfiguration $configuration): bool => $configuration->inputContractVersion === ($requiredVersion ?? $configurations[0]->inputContractVersion)
+            && in_array($configuration->inputContractVersion, [$selected ? self::SELECTED_POINT : 'ai-input/v1', \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION], true)));
         if ($matching === [] || count($matching) !== count($configurations)) {
             throw new AiUnavailable();
         }

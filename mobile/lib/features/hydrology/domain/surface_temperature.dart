@@ -24,6 +24,14 @@ class SurfaceTemperature {
         (!value.isFinite || value < 273.15 || value > 313.15)) {
       throw const FormatException('Invalid water temperature estimate');
     }
+    final freezing = json.containsKey('freezing_possible')
+        ? json['freezing_possible']
+        : false;
+    if (freezing is! bool ||
+        freezing &&
+            (value != null || json['reason'] != 'outside_open_water_domain')) {
+      throw const FormatException('Invalid freezing assessment');
+    }
     final range = json['range_k'];
     if (value != null) {
       if (range is! Map<String, Object?> ||
@@ -67,6 +75,13 @@ class SurfaceTemperature {
   bool isCurrent(DateTime now) =>
       date == now.toUtc().toIso8601String().substring(0, 10) &&
       fetchedAt.toUtc().isBefore(now.toUtc().add(const Duration(minutes: 5)));
+
+  bool get needsFreezingMetadata =>
+      !json.containsKey('freezing_possible') &&
+      json['reason'] == 'outside_open_water_domain';
+
+  bool freezingPossibleAt(DateTime now) =>
+      isCurrent(now) && json['freezing_possible'] == true;
 
   double? valueAt(DateTime now) => isCurrent(now) ? temperatureK : null;
 

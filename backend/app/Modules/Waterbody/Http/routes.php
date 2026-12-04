@@ -12,6 +12,8 @@ Route::middleware('throttle:waterbodies')->group(function (): void {
     Route::get('waterbodies/{waterbody}', [WaterbodyController::class, 'show']);
     Route::get('waterbodies/{waterbody}/depth-observations', [WaterbodyController::class, 'depthObservations']);
     Route::get('waterbodies/{waterbody}/model-depth', [WaterbodyController::class, 'modelDepth']);
+    Route::get('waterbodies/{waterbody}/relief/{dataset}/pages', App\Modules\Waterbody\Http\Controllers\ReliefPageController::class);
+    Route::get('waterbodies/{waterbody}/relief/{dataset}', App\Modules\Waterbody\Http\Controllers\ReliefSnapshotController::class);
     Route::get('waterbodies/{waterbody}/depths', [WaterbodyController::class, 'depths']);
     Route::get('waterbodies/{waterbody}/depth-grid', [WaterbodyController::class, 'depthGrid']);
     Route::get('waterbodies/{waterbody}/images/{kind}', [WaterbodyController::class, 'image'])->whereIn('kind', ['photo', 'satellite']);

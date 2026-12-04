@@ -13,6 +13,8 @@ use stdClass;
 final readonly class ContractSchemas
 {
     private const array SCHEMAS = [
+        'ai-no-bite-input/v1' => ['input', 'ai-no-bite-input.v1.json', '476e950257c55c7a2aa4559844be2ad2fc683eff6a77404b93ee2e6f83bd5f0f'],
+        'ai-daily-history-input/v1' => ['input', 'ai-daily-history-input.v1.json', 'a9b80a5c7f542a5ef37c4946561687a38f45ee713b774f0c94b088d861d81f3f'],
         'ai-daily-point-input/v1' => ['input', 'ai-daily-point-input.v1.json', '774af332ffc2e555f2476d66cf831ab886f603a5dfb51cbb3836bb4136c571b3'],
         'ai-place-photo-analysis-output/v1' => ['output', 'ai-place-photo-analysis-output.v1.json', '4e260be712cdaef67789136f77e1aa225e194210c77f5a7fdc5e97e0f8c4c059'],
 
@@ -48,7 +50,10 @@ final readonly class ContractSchemas
 
     public function read(AiTaskType $task, AiContractDirection $direction, string $version): string
     {
-        if ($version === 'ai-daily-point-input/v1' && $task !== AiTaskType::DailyRecommendation) {
+        if ($version === 'ai-no-bite-input/v1' && $task !== AiTaskType::NoBiteAnalysis) {
+            throw new AiConfigurationUnavailable();
+        }
+        if (in_array($version, ['ai-daily-point-input/v1', 'ai-daily-history-input/v1'], true) && $task !== AiTaskType::DailyRecommendation) {
             throw new AiConfigurationUnavailable();
         }
         if (str_starts_with($version, 'ai-place-photo-analysis-') && $task !== AiTaskType::PhotoAnalysis) {

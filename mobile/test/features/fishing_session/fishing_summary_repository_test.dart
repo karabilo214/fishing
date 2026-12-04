@@ -70,6 +70,43 @@ void main() {
   }
 
   test(
+    'negative experience follows local catch photos and late corrections',
+    () async {
+      await complete();
+      expect(
+        (await summaries.read('guest', session))!.negativeExperience,
+        isTrue,
+      );
+      await catches.save(
+        'guest',
+        session,
+        key(81),
+        input: CatchDetailsInput(quantity: 3),
+        baseVersion: null,
+        createEvent: true,
+      );
+      final withoutPhoto = (await summaries.read('guest', session))!;
+      expect(withoutPhoto.negativeExperience, isTrue);
+      expect(withoutPhoto.knownQuantitySum, 3);
+      await catches.save(
+        'guest',
+        session,
+        key(81),
+        input: CatchDetailsInput(quantity: 3, photoIds: [key(82)]),
+        baseVersion: 1,
+      );
+      final withLocalPhoto = (await summaries.read('guest', session))!;
+      expect(withLocalPhoto.negativeExperience, isFalse);
+      expect(withLocalPhoto.knownQuantitySum, 3);
+      await catches.delete('guest', session, key(81), baseVersion: 2);
+      expect(
+        (await summaries.read('guest', session))!.negativeExperience,
+        isTrue,
+      );
+    },
+  );
+
+  test(
     'invalid completion evidence does not hide factual completed history',
     () async {
       await sessions.recordCatch('guest', session, eventId: key(77));

@@ -156,6 +156,11 @@ class FishingSessionSummary {
   ]);
   List<String> get photoIds =>
       List.unmodifiable({for (final row in records) ...row.photoIds});
+
+  /// Personalization proxy; never changes recorded catch or advice feedback.
+  /// Local catch links count even when the image has not been uploaded.
+  bool get negativeExperience => photoIds.isEmpty;
+
   List<Map<String, Object?>> get tackleSnapshots =>
       List.unmodifiable([for (final row in records) ...row.tackleSnapshots]);
 }

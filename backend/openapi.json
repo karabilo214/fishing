@@ -2646,6 +2646,100 @@
                 }
             }
         },
+        "/sessions/{session}/no-bite": {
+            "post": {
+                "operationId": "fishingSessions.noBite",
+                "tags": [
+                    "NoBite"
+                ],
+                "parameters": [
+                    {
+                        "name": "session",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "Idempotency-Key",
+                        "in": "header",
+                        "required": true,
+                        "description": "Stable explicit paid analysis intent; reuse to reconcile uncertain delivery.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "X-Account-Scope",
+                        "in": "header",
+                        "description": "SHA-256 of the expected account UUID.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NoBiteRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "`OperationResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/OperationResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/operations/{operation}": {
             "get": {
                 "operationId": "operation.show",
@@ -3429,6 +3523,176 @@
                 "security": []
             }
         },
+        "/waterbodies/{waterbody}/relief/{dataset}/pages": {
+            "get": {
+                "operationId": "waterbody.reliefPage",
+                "tags": [
+                    "ReliefPage"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "dataset",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "scope",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "revision",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "offset",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "default": "0"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "default": "100"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`ReliefPageResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ReliefPageResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/waterbodies/{waterbody}/relief/{dataset}": {
+            "get": {
+                "operationId": "waterbody.reliefSnapshot",
+                "summary": "Reads an existing measured-source snapshot. Available to guests; never starts calculation",
+                "tags": [
+                    "ReliefSnapshot"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "dataset",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "scope",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`ReliefSnapshotResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ReliefSnapshotResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/species/catalog": {
             "get": {
                 "operationId": "species.catalog",
@@ -3918,6 +4182,7 @@
                                                 "entity": {
                                                     "type": "string",
                                                     "enum": [
+                                                        "fishing_pressure_consent",
                                                         "fishing_session",
                                                         "fishing_event",
                                                         "fishing_place_photo",
@@ -7970,6 +8235,51 @@
                 ],
                 "title": "ModelDepthResource"
             },
+            "NoBiteRequest": {
+                "type": "object",
+                "properties": {
+                    "language": {
+                        "type": "string",
+                        "enum": [
+                            "en",
+                            "de",
+                            "ru",
+                            "uk"
+                        ]
+                    },
+                    "context": {
+                        "type": "object",
+                        "properties": {
+                            "waterbody_id": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "format": "uuid"
+                            },
+                            "selected_point": {
+                                "type": "object",
+                                "properties": {
+                                    "latitude": {
+                                        "type": "number",
+                                        "minimum": -90,
+                                        "maximum": 90
+                                    },
+                                    "longitude": {
+                                        "type": "number",
+                                        "minimum": -180,
+                                        "maximum": 180
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "required": [
+                    "language"
+                ],
+                "title": "NoBiteRequest"
+            },
             "OperationResource": {
                 "type": "object",
                 "properties": {
@@ -8393,6 +8703,216 @@
                 ],
                 "title": "RegisterRequest"
             },
+            "ReliefPageResource": {
+                "type": "object",
+                "properties": {
+                    "schema_version": {
+                        "type": "string",
+                        "const": "measured-relief-page/v1"
+                    },
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "dataset_id": {
+                        "type": "string"
+                    },
+                    "scope_key": {
+                        "type": "string"
+                    },
+                    "scope": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "additionalProperties": {}
+                    },
+                    "not_for_navigation": {
+                        "type": "boolean"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "current",
+                            "not_built",
+                            "stale",
+                            "provider_disabled",
+                            "unsupported_source",
+                            "unavailable",
+                            "delivery_too_large",
+                            "revision_changed"
+                        ]
+                    },
+                    "revision": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "built_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "offset": {
+                        "type": "integer"
+                    },
+                    "next_offset": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "total_features": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "manifest": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "additionalProperties": {}
+                    },
+                    "features": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    }
+                },
+                "required": [
+                    "schema_version",
+                    "waterbody_id",
+                    "dataset_id",
+                    "scope_key",
+                    "scope",
+                    "not_for_navigation",
+                    "status",
+                    "revision",
+                    "built_at",
+                    "offset",
+                    "next_offset",
+                    "total_features",
+                    "manifest",
+                    "features"
+                ],
+                "title": "ReliefPageResource"
+            },
+            "ReliefSnapshotResource": {
+                "type": "object",
+                "properties": {
+                    "schema_version": {
+                        "type": "string",
+                        "enum": [
+                            "measured-relief-snapshot/v1",
+                            "measured-relief-snapshot/v2"
+                        ]
+                    },
+                    "scope_key": {
+                        "type": "string"
+                    },
+                    "scope": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "additionalProperties": {}
+                    },
+                    "available_scopes": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "kind": {
+                                    "type": "string"
+                                },
+                                "lake_ref": {
+                                    "type": "string"
+                                },
+                                "survey_ref": {
+                                    "type": "string"
+                                },
+                                "zone_count": {
+                                    "type": "integer"
+                                },
+                                "within_zone_budget": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "required": [
+                                "key",
+                                "kind",
+                                "lake_ref",
+                                "survey_ref",
+                                "zone_count",
+                                "within_zone_budget"
+                            ]
+                        }
+                    },
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "dataset_id": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "current",
+                            "not_built",
+                            "stale",
+                            "provider_disabled",
+                            "unsupported_source",
+                            "unavailable",
+                            "delivery_too_large"
+                        ]
+                    },
+                    "built_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "revision": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "not_for_navigation": {
+                        "type": "boolean"
+                    },
+                    "artifact": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "The validated measured-relief-artifact/v2 or scoped v3, only when current.",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "schema_version",
+                    "scope_key",
+                    "scope",
+                    "available_scopes",
+                    "waterbody_id",
+                    "dataset_id",
+                    "status",
+                    "built_at",
+                    "revision",
+                    "not_for_navigation",
+                    "artifact"
+                ],
+                "title": "ReliefSnapshotResource"
+            },
             "ResetPasswordRequest": {
                 "type": "object",
                 "properties": {
@@ -8545,6 +9065,9 @@
                             "model_version": {
                                 "type": "string"
                             },
+                            "freezing_possible": {
+                                "type": "boolean"
+                            },
                             "temperature_k": {
                                 "type": [
                                     "number",
@@ -8694,6 +9217,7 @@
                             "method",
                             "experimental",
                             "model_version",
+                            "freezing_possible",
                             "temperature_k",
                             "reason",
                             "weather_last_date",
@@ -8731,6 +9255,9 @@
                             },
                             "model_version": {
                                 "type": "string"
+                            },
+                            "freezing_possible": {
+                                "type": "boolean"
                             },
                             "temperature_k": {
                                 "type": [
@@ -8933,6 +9460,7 @@
                             "experimental",
                             "model_kind",
                             "model_version",
+                            "freezing_possible",
                             "temperature_k",
                             "reason",
                             "weather_last_date",

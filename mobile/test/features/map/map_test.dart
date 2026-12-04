@@ -460,7 +460,8 @@ void main() {
           WaterbodyDepths.fromJson(depthsJson()),
           weather: ForecastFacts.fromJson(forecastData()),
         );
-        expect(find.text('—'), findsNothing);
+        expect(find.text('—'), findsOneWidget);
+        expect(find.byTooltip('Surface water temperature'), findsOneWidget);
         expect(find.byType(TextField), findsNothing);
         await show(
           tester,

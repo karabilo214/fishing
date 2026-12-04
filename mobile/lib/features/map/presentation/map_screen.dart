@@ -25,6 +25,9 @@ import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_details_screen.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_selection_distance.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/relief/domain/relief_map_view.dart';
+import 'package:fishtactix/features/relief/presentation/relief_map_control.dart';
+import 'package:fishtactix/features/relief/presentation/relief_map_layer.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
@@ -100,6 +103,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Basemap? _basemap;
   MapLibreMapController? _controller;
   bool _styleLoaded = false;
+  ReliefMapLayer? _reliefLayer;
+  int _reliefStyleEpoch = 0;
   Circle? _sectionMarker;
   int _markerGeneration = 0;
   _Selection _selection = const _Nothing();
@@ -143,6 +148,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   @override
   void dispose() {
     _gridPoller.stop();
+    _reliefLayer?.dispose();
     super.dispose();
   }
 
@@ -361,8 +367,21 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   }
 
   Future<void> _show(_Selection selection, {bool frame = true}) async {
+    final oldBody = _selection is _Found
+        ? (_selection as _Found).facts.summary.id
+        : null;
     setState(() => _selection = selection);
+    final newBody = selection is _Found ? selection.facts.summary.id : null;
+    if (oldBody != newBody ||
+        selection is! _Found ||
+        selection.facts.depths.reliefSources.isEmpty) {
+      unawaited(_renderRelief(null).catchError((Object error) {}));
+    }
     await _showZones(selection is _Found ? selection.facts.depths : null);
+    if (mounted) {
+      _reliefLayer?.invalidate();
+      setState(() => _reliefStyleEpoch++);
+    }
     unawaited(
       _loadGrid(selection is _Found ? selection.facts.summary.id : null),
     );
@@ -472,9 +491,40 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     _framedId = null;
     _framedSection = null;
     setState(() => _selection = const _Nothing());
+    await _renderRelief(null).catchError((Object error) {});
     await _showZones(null);
     unawaited(_loadGrid(null));
     if (request == _request) await _markSection(null);
+  }
+
+  Future<void> _renderRelief(ReliefMapView? view) async {
+    if (!mounted || !_styleLoaded) return;
+    if (view != null) {
+      final selection = _selection;
+      if (selection is! _Found ||
+          selection.facts.summary.id != view.body ||
+          !selection.facts.depths.reliefSources.containsKey(view.dataset)) {
+        return;
+      }
+    }
+    await _reliefLayer?.update(
+      view,
+      ReliefMapStyle.fromTheme(Theme.of(context)),
+    );
+  }
+
+  Future<void> _restoreMapStyle() async {
+    _styleLoaded = true;
+    _reliefLayer?.invalidate();
+    await _renderRelief(null).catchError((Object error) {});
+    final selection = _selection;
+    await _showZones(selection is _Found ? selection.facts.depths : null);
+    if (!mounted) return;
+    setState(() => _reliefStyleEpoch++);
+    unawaited(_markSection(selection is _Found ? selection.facts : null));
+    unawaited(
+      _loadGrid(selection is _Found ? selection.facts.summary.id : null),
+    );
   }
 
   Future<void> _showZones(WaterbodyDepths? depths) async {
@@ -747,7 +797,12 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     ),
                   },
                   onMapCreated: (controller) {
+                    _styleLoaded = false;
+                    _reliefLayer?.dispose();
                     _controller = controller;
+                    _reliefLayer = ReliefMapLayer(
+                      MapLibreReliefSurface(controller),
+                    );
                     final focus = _pendingFocus;
                     _pendingFocus = null;
                     // A waterbody found before the map existed is fitted now.
@@ -763,25 +818,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                   },
                   // The current zoom decides what an offline area includes.
                   trackCameraPosition: true,
-                  onStyleLoadedCallback: () {
-                    _styleLoaded = true;
-                    final selection = _selection;
-                    unawaited(
-                      _markSection(
-                        selection is _Found ? selection.facts : null,
-                      ),
-                    );
-                    unawaited(
-                      _showZones(
-                        selection is _Found ? selection.facts.depths : null,
-                      ),
-                    );
-                    unawaited(
-                      _loadGrid(
-                        selection is _Found ? selection.facts.summary.id : null,
-                      ),
-                    );
-                  },
+                  onStyleLoadedCallback: () => unawaited(_restoreMapStyle()),
                   onMapClick: (_, at) => unawaited(_select(at)),
                   attributionEnabled: false,
                   // The dot comes from the phone; nothing leaves the device.
@@ -789,6 +826,30 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                   rotateGesturesEnabled: false,
                   tiltGesturesEnabled: false,
                 ),
+                if (_selection case _Found(:final facts)
+                    when facts.depths.reliefSources.isNotEmpty)
+                  Positioned(
+                    top: 8,
+                    left: 8,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: (MediaQuery.sizeOf(context).width - 96).clamp(
+                          0,
+                          240,
+                        ),
+                        maxHeight: MediaQuery.sizeOf(context).height * 0.35,
+                      ),
+                      child: SingleChildScrollView(
+                        child: ReliefMapControl(
+                          key: ValueKey('relief/${facts.summary.id}'),
+                          body: facts.summary.id,
+                          sources: facts.depths.reliefSources,
+                          styleEpoch: _reliefStyleEpoch,
+                          onChanged: _renderRelief,
+                        ),
+                      ),
+                    ),
+                  ),
                 Positioned(
                   top: 16,
                   right: 16,

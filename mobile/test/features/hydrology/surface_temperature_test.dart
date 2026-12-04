@@ -502,4 +502,75 @@ void main() {
       );
     },
   );
+  test(
+    'upgrades a fresh legacy cold-limit cache to explicit freezing metadata',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final now = DateTime.utc(2025, 7, 1, 12);
+      final legacy = {
+        ...temperatureJson(value: null),
+        'reason': 'outside_open_water_domain',
+      };
+      await db
+          .into(db.syncState)
+          .insert(
+            SyncStateCompanion.insert(
+              key: 'surface-temperature/river',
+              value: jsonEncode({
+                'data': legacy,
+                'fetched_at': now.toIso8601String(),
+              }),
+            ),
+          );
+      await db
+          .into(db.weatherSnapshots)
+          .insert(
+            WeatherSnapshotsCompanion.insert(
+              kind: 'nearby_waterbodies',
+              latitude: 48,
+              longitude: 33,
+              payload: jsonEncode({
+                'items': [
+                  {
+                    'id': 'river',
+                    'kind': 'river',
+                    'centroid': {'latitude': 48, 'longitude': 33},
+                  },
+                ],
+              }),
+              fetchedAt: now,
+            ),
+          );
+      final adapter = FakeAdapter()
+        ..on(
+          'GET',
+          '/hydrology/water-temperature',
+          (_) => json(200, {
+            'data': {...legacy, 'freezing_possible': true},
+          }),
+        );
+      final repository = SurfaceTemperatureRepository(
+        db,
+        ApiClient(
+          Dio(BaseOptions(baseUrl: 'http://test/api/v1'))
+            ..httpClientAdapter = adapter,
+        ),
+        clock: () => now,
+      );
+      await repository.refresh('river');
+      expect(adapter.requests, hasLength(1));
+      final row = await (db.select(
+        db.syncState,
+      )..where((r) => r.key.equals('surface-temperature/river'))).getSingle();
+      final payload = jsonDecode(row.value) as Map<String, Object?>;
+      final saved = SurfaceTemperature.fromJson(
+        payload['data']! as Map<String, Object?>,
+        now,
+      );
+      expect(saved.freezingPossibleAt(now), true);
+      await repository.refresh('river');
+      expect(adapter.requests, hasLength(1));
+    },
+  );
 }

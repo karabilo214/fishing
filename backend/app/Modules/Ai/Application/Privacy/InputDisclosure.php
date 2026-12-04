@@ -13,6 +13,8 @@ use stdClass;
 /** Positive field selection. Never recursively forward arbitrary input objects or user prose. */
 final readonly class InputDisclosure
 {
+    public const string NO_BITE_VERSION = \App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::DISCLOSURE;
+    public const string HISTORY_VERSION = \App\Shared\Contracts\FishingHistory\PersonalHistory::DISCLOSURE_VERSION;
     public const string PLACE_PHOTO_VERSION = 'ai-place-photo-disclosure/v1';
     public const string FISH_VISION_VERSION = 'ai-fish-recognition-disclosure/v1';
     public const string VISION_VERSION = 'ai-tackle-recognition-disclosure/v1';
@@ -21,6 +23,8 @@ final readonly class InputDisclosure
 
     /** @var array<string, mixed> */
     private const array DATA = [
+        'session' => ['elapsed_seconds' => 'number', 'registered_bite_marks' => 'number', 'registered_catch_marks' => 'number', 'bait_change_marks' => 'number', 'point_change_marks' => 'number', 'method' => '=spinning,float,feeder,fly,carp,trolling,ice,sea', 'target_species' => 'species', 'recording_completeness' => '=unknown', 'applied_tactics_known' => 'bool'],
+        'history' => ['selection_version' => '=personal-history/v1', 'selected_sessions_count' => 'number'],
         'tackle' => ['available_items_count' => 'number', 'items' => ['*' => ['category' => '=rods,reels,lines,lures,hooks,rigs,other', 'quantity' => 'number', 'length_m' => 'number', 'weight_kg' => 'number']]],
         'waterbody' => ['country_code' => 'country', 'kind' => '=lake,river,reservoir,pond,canal', 'area_m2' => 'number'],
         'depths' => ['mode' => '=A,B,C', 'mean_depth_m' => 'number', 'mean_depth_status' => '=reported,modelled,unknown', 'deepest_measured_class_m' => 'number', 'spatial_zones_included' => 'bool'],
@@ -43,7 +47,7 @@ final readonly class InputDisclosure
 
     /** @var list<string> */
     private const array SECTIONS = ['waterbody', 'depths', 'species', 'weather', 'astronomy', 'weather_alerts', 'profile', 'tackle', 'history',
-        'regulations', 'accessibility', 'hydrology', 'population', 'fishing_pressure', 'route'];
+        'regulations', 'accessibility', 'hydrology', 'population', 'fishing_pressure', 'route', 'session'];
 
     public function prepare(#[SensitiveParameter] stdClass $input): Disclosure
     {
@@ -69,8 +73,10 @@ final readonly class InputDisclosure
         if ($placePhoto && $input->tackle !== []) {
             throw new AiDisclosureUnavailable();
         }
+        $noBite = ($input->schema_version ?? null) === \App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::INPUT;
+        $history = ($input->schema_version ?? null) === \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION;
         foreach (['relevant_history', 'constraints', 'photos'] as $field) {
-            if ($input->{$field} !== [] && !($placePhoto && $field === 'photos')) {
+            if ($input->{$field} !== [] && !($placePhoto && $field === 'photos') && !($history && $field === 'relevant_history')) {
                 // These modules need reviewed task-specific extraction / sanitized media before transport.
                 throw new AiDisclosureUnavailable();
             }
@@ -99,8 +105,14 @@ final readonly class InputDisclosure
             }
             $data = null;
             if ($section->data !== null) {
+                if ($base === 'session' && !$noBite) {
+                    throw new AiDisclosureUnavailable();
+                }
+                if ($base === 'history' && !$history) {
+                    throw new AiDisclosureUnavailable();
+                }
                 $shape = self::DATA[$base] ?? null;
-                if ($placePhoto && $base === 'waterbody') {
+                if (($placePhoto || $noBite) && $base === 'waterbody') {
                     $shape = ['country_code' => 'country','kind' => '=lake,river,reservoir,regulated_lake,pond,canal,unknown','area_m2' => 'number'];
                 }
                 if ($shape === null) {
@@ -133,13 +145,13 @@ final readonly class InputDisclosure
         }
         $facts = ['collected_at' => $this->select($input->facts->collected_at, 'instant'), 'sections' => $sections, 'gaps' => $input->facts->gaps];
         // The daily collector's period is needed; identifiers and coordinates stay private.
-        if (AiTaskType::tryFrom($input->task_type) === AiTaskType::DailyRecommendation || $ranking) {
+        if (AiTaskType::tryFrom($input->task_type) === AiTaskType::DailyRecommendation || $ranking || ($noBite && isset($input->facts->period))) {
             $facts['period'] = $this->select($input->facts->period, ['start' => 'instant', 'end_exclusive' => 'instant']);
             if (($input->facts->location_role ?? null) === 'selected_fishing_point') {
                 $facts['location_role'] = 'selected_fishing_point';
             }
         }
-        $document = ['schema_version' => $placePhoto ? self::PLACE_PHOTO_VERSION : ($ranking ? self::RANKING_VERSION : self::VERSION), 'task_type' => $input->task_type,
+        $document = ['schema_version' => $noBite ? self::NO_BITE_VERSION : ($placePhoto ? self::PLACE_PHOTO_VERSION : ($history ? self::HISTORY_VERSION : ($ranking ? self::RANKING_VERSION : self::VERSION))), 'task_type' => $input->task_type,
             'language' => $language, 'facts' => $facts];
         if ($ranking) {
             if (! is_array($input->candidates)) {
@@ -157,6 +169,9 @@ final readonly class InputDisclosure
         if ($placePhoto) {
             $document['photos'] = [['id' => 'photo_1','media_type' => $input->photos[0]->media_type]];
             $document['grid'] = 'frame-grid-3x3/v1';
+        }
+        if ($history) {
+            $document['relevant_history'] = $this->history($input->relevant_history);
         }
         $tackleAliases = [];
         if (! is_array($input->tackle) || count($input->tackle) > 1000) {
@@ -177,6 +192,43 @@ final readonly class InputDisclosure
             }
         }
         return new Disclosure(json_encode($document, JSON_THROW_ON_ERROR), $sources, $sections, $tackleAliases);
+    }
+
+    /** @return list<array<string,mixed>> */
+    private function history(mixed $records): array
+    {
+        if (!is_array($records) || !array_is_list($records) || count($records) > 8) {
+            throw new AiDisclosureUnavailable();
+        }
+        $result = [];
+        $ids = [];
+        foreach ($records as $record) {
+            if (!$record instanceof stdClass || !is_string($record->id ?? null)
+                || !\Illuminate\Support\Str::isUuid($record->id) || in_array($record->id, $ids, true)
+                || !($record->data ?? null) instanceof stdClass
+                || ($record->data->projection_version ?? null) !== 'personal-history/v1'
+                || !is_bool($record->data->negative_experience ?? null)
+                || !is_bool($record->data->has_catch_photo ?? null)
+                || $record->data->negative_experience === $record->data->has_catch_photo) {
+                throw new AiDisclosureUnavailable();
+            }
+            $ids[] = $record->id;
+            $data = $this->select($record->data, [
+                'projection_version' => '=personal-history/v1', 'started_at' => 'instant', 'ended_at' => 'instant',
+                'duration_seconds' => 'number', 'same_waterbody' => 'bool', 'local_month' => 'number', 'local_start_minute' => 'number',
+                'condition_kind' => '=saved_forecast', 'conditions' => ['air_temperature_k' => 'number', 'sea_level_pressure_pa' => 'number', 'wind_speed_m_s' => 'number'],
+                'target_species' => 'species', 'caught_species' => ['*' => 'species'], 'method' => '=spinning,float,feeder,fly,carp,trolling,ice,sea',
+                'tackle_categories' => ['*' => '=rods,reels,lines,lures,hooks,rigs,other'],
+                'catch_marks' => 'number', 'known_quantity_sum' => 'number', 'unknown_quantity_count' => 'number',
+                'has_catch_photo' => 'bool', 'negative_experience' => 'bool',
+                'outcome_basis' => '=catch_photo_presence_not_verified_catch_total',
+            ]);
+            $result[] = ['id' => 'history_' . count($ids), 'data' => $data];
+        }
+        if (strlen(json_encode($result, JSON_THROW_ON_ERROR)) > 32768) {
+            throw new AiDisclosureUnavailable();
+        }
+        return $result;
     }
 
     private function select(mixed $value, mixed $shape): mixed

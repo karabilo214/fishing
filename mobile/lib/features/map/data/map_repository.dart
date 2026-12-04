@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
@@ -11,6 +12,7 @@ import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/outline.dart';
 import 'package:fishtactix/features/map/domain/waterbody_names.dart';
+import 'package:fishtactix/features/relief/data/relief_repository.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,6 +23,7 @@ class MapRepository {
     this._api, {
     DateTime Function()? clock,
     bool Function(String)? isOwner,
+    this._refreshRelief,
   }) : _clock = clock ?? DateTime.now,
        _isOwner = isOwner ?? _anyOwner;
 
@@ -28,6 +31,7 @@ class MapRepository {
   final ApiClient _api;
   final DateTime Function() _clock;
   final bool Function(String) _isOwner;
+  final Future<void> Function(String, Map<String, Object?>)? _refreshRelief;
   bool _closed = false;
   int _sessionGeneration = 0;
 
@@ -196,8 +200,28 @@ class MapRepository {
     );
     if (geometry is Map<String, Object?>) {
       await _save(facts, geometry, depthsData['data'], cardData);
+      if (!_closed && _refreshRelief != null) {
+        unawaited(
+          _refreshReliefQuietly(
+            summary.id,
+            depthsData['data']! as Map<String, Object?>,
+          ),
+        );
+      }
     }
     return facts;
+  }
+
+  Future<void> _refreshReliefQuietly(
+    String body,
+    Map<String, Object?> depths,
+  ) async {
+    if (_closed) return;
+    try {
+      await _refreshRelief?.call(body, depths);
+    } on Object {
+      /* Optional public-source prefetch must not prevent opening the map. */
+    }
   }
 
   static String _sectionWeatherKey(GridPoint point) =>
@@ -588,6 +612,8 @@ final mapRepositoryProvider = Provider<MapRepository>((ref) {
     ref.watch(appDatabaseProvider),
     ref.watch(apiClientProvider),
     isOwner: (ownerId) => ref.read(favoritesOwnerProvider) == ownerId,
+    refreshRelief: (body, depths) =>
+        ref.read(reliefRepositoryProvider).refreshMeasuredSources(body, depths),
   );
   ref
     ..listen(favoritesOwnerProvider, (previous, next) {

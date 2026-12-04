@@ -27,7 +27,7 @@ final readonly class FishingHistory
 {
     public const array TABLES = ['fishing_session' => 'fishing_sessions', 'fishing_event' => 'fishing_session_events', 'fishing_place_photo' => 'fishing_place_photos'];
 
-    public function __construct(private ConnectionInterface $db, private Encrypter $encryption, private FishingRules $rules, private MediaAttachments $media) {}
+    public function __construct(private ConnectionInterface $db, private Encrypter $encryption, private FishingRules $rules, private MediaAttachments $media, private Pressure\PressureObservations $pressure) {}
 
     /** @param array<string,mixed> $data */
     public function apply(string $owner, string $entity, string $id, ?int $baseVersion, #[SensitiveParameter] array $data, SyncAction $action = SyncAction::Upsert, ?string $dataJson = null): SyncResult
@@ -452,6 +452,11 @@ final readonly class FishingHistory
             $this->db->table(self::TABLES[$entity])->insert(['id' => $id, 'user_id' => $owner, 'created_at' => now(), ...$values]);
         } else {
             $this->db->table(self::TABLES[$entity])->where('id', $id)->where('user_id', $owner)->update($values);
+        }
+        if ($entity !== 'fishing_place_photo') {
+            /** @var string $sessionId */
+            $sessionId = $entity === 'fishing_session' ? $id : $columns['session_id'];
+            $this->pressure->refresh($owner, $sessionId);
         }
     }
 

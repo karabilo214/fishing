@@ -3,6 +3,437 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
+class $ReliefSnapshotCachesTable extends ReliefSnapshotCaches
+    with TableInfo<$ReliefSnapshotCachesTable, ReliefSnapshotCache> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ReliefSnapshotCachesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _waterbodyIdMeta = const VerificationMeta(
+    'waterbodyId',
+  );
+  @override
+  late final GeneratedColumn<String> waterbodyId = GeneratedColumn<String>(
+    'waterbody_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _datasetIdMeta = const VerificationMeta(
+    'datasetId',
+  );
+  @override
+  late final GeneratedColumn<String> datasetId = GeneratedColumn<String>(
+    'dataset_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _scopeKeyMeta = const VerificationMeta(
+    'scopeKey',
+  );
+  @override
+  late final GeneratedColumn<String> scopeKey = GeneratedColumn<String>(
+    'scope_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('waterbody'),
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadSha256Meta = const VerificationMeta(
+    'payloadSha256',
+  );
+  @override
+  late final GeneratedColumn<String> payloadSha256 = GeneratedColumn<String>(
+    'payload_sha256',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _checkedAtMeta = const VerificationMeta(
+    'checkedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> checkedAt = GeneratedColumn<DateTime>(
+    'checked_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    waterbodyId,
+    datasetId,
+    scopeKey,
+    payload,
+    payloadSha256,
+    checkedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'relief_snapshot_caches';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReliefSnapshotCache> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('waterbody_id')) {
+      context.handle(
+        _waterbodyIdMeta,
+        waterbodyId.isAcceptableOrUnknown(
+          data['waterbody_id']!,
+          _waterbodyIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_waterbodyIdMeta);
+    }
+    if (data.containsKey('dataset_id')) {
+      context.handle(
+        _datasetIdMeta,
+        datasetId.isAcceptableOrUnknown(data['dataset_id']!, _datasetIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_datasetIdMeta);
+    }
+    if (data.containsKey('scope_key')) {
+      context.handle(
+        _scopeKeyMeta,
+        scopeKey.isAcceptableOrUnknown(data['scope_key']!, _scopeKeyMeta),
+      );
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    if (data.containsKey('payload_sha256')) {
+      context.handle(
+        _payloadSha256Meta,
+        payloadSha256.isAcceptableOrUnknown(
+          data['payload_sha256']!,
+          _payloadSha256Meta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadSha256Meta);
+    }
+    if (data.containsKey('checked_at')) {
+      context.handle(
+        _checkedAtMeta,
+        checkedAt.isAcceptableOrUnknown(data['checked_at']!, _checkedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_checkedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {waterbodyId, datasetId, scopeKey};
+  @override
+  ReliefSnapshotCache map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReliefSnapshotCache(
+      waterbodyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}waterbody_id'],
+      )!,
+      datasetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}dataset_id'],
+      )!,
+      scopeKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scope_key'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      payloadSha256: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_sha256'],
+      )!,
+      checkedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}checked_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ReliefSnapshotCachesTable createAlias(String alias) {
+    return $ReliefSnapshotCachesTable(attachedDatabase, alias);
+  }
+}
+
+class ReliefSnapshotCache extends DataClass
+    implements Insertable<ReliefSnapshotCache> {
+  final String waterbodyId;
+  final String datasetId;
+  final String scopeKey;
+  final String payload;
+  final String payloadSha256;
+  final DateTime checkedAt;
+  const ReliefSnapshotCache({
+    required this.waterbodyId,
+    required this.datasetId,
+    required this.scopeKey,
+    required this.payload,
+    required this.payloadSha256,
+    required this.checkedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['waterbody_id'] = Variable<String>(waterbodyId);
+    map['dataset_id'] = Variable<String>(datasetId);
+    map['scope_key'] = Variable<String>(scopeKey);
+    map['payload'] = Variable<String>(payload);
+    map['payload_sha256'] = Variable<String>(payloadSha256);
+    map['checked_at'] = Variable<DateTime>(checkedAt);
+    return map;
+  }
+
+  ReliefSnapshotCachesCompanion toCompanion(bool nullToAbsent) {
+    return ReliefSnapshotCachesCompanion(
+      waterbodyId: Value(waterbodyId),
+      datasetId: Value(datasetId),
+      scopeKey: Value(scopeKey),
+      payload: Value(payload),
+      payloadSha256: Value(payloadSha256),
+      checkedAt: Value(checkedAt),
+    );
+  }
+
+  factory ReliefSnapshotCache.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReliefSnapshotCache(
+      waterbodyId: serializer.fromJson<String>(json['waterbodyId']),
+      datasetId: serializer.fromJson<String>(json['datasetId']),
+      scopeKey: serializer.fromJson<String>(json['scopeKey']),
+      payload: serializer.fromJson<String>(json['payload']),
+      payloadSha256: serializer.fromJson<String>(json['payloadSha256']),
+      checkedAt: serializer.fromJson<DateTime>(json['checkedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'waterbodyId': serializer.toJson<String>(waterbodyId),
+      'datasetId': serializer.toJson<String>(datasetId),
+      'scopeKey': serializer.toJson<String>(scopeKey),
+      'payload': serializer.toJson<String>(payload),
+      'payloadSha256': serializer.toJson<String>(payloadSha256),
+      'checkedAt': serializer.toJson<DateTime>(checkedAt),
+    };
+  }
+
+  ReliefSnapshotCache copyWith({
+    String? waterbodyId,
+    String? datasetId,
+    String? scopeKey,
+    String? payload,
+    String? payloadSha256,
+    DateTime? checkedAt,
+  }) => ReliefSnapshotCache(
+    waterbodyId: waterbodyId ?? this.waterbodyId,
+    datasetId: datasetId ?? this.datasetId,
+    scopeKey: scopeKey ?? this.scopeKey,
+    payload: payload ?? this.payload,
+    payloadSha256: payloadSha256 ?? this.payloadSha256,
+    checkedAt: checkedAt ?? this.checkedAt,
+  );
+  ReliefSnapshotCache copyWithCompanion(ReliefSnapshotCachesCompanion data) {
+    return ReliefSnapshotCache(
+      waterbodyId: data.waterbodyId.present
+          ? data.waterbodyId.value
+          : this.waterbodyId,
+      datasetId: data.datasetId.present ? data.datasetId.value : this.datasetId,
+      scopeKey: data.scopeKey.present ? data.scopeKey.value : this.scopeKey,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      payloadSha256: data.payloadSha256.present
+          ? data.payloadSha256.value
+          : this.payloadSha256,
+      checkedAt: data.checkedAt.present ? data.checkedAt.value : this.checkedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReliefSnapshotCache(')
+          ..write('waterbodyId: $waterbodyId, ')
+          ..write('datasetId: $datasetId, ')
+          ..write('scopeKey: $scopeKey, ')
+          ..write('payload: $payload, ')
+          ..write('payloadSha256: $payloadSha256, ')
+          ..write('checkedAt: $checkedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    waterbodyId,
+    datasetId,
+    scopeKey,
+    payload,
+    payloadSha256,
+    checkedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReliefSnapshotCache &&
+          other.waterbodyId == this.waterbodyId &&
+          other.datasetId == this.datasetId &&
+          other.scopeKey == this.scopeKey &&
+          other.payload == this.payload &&
+          other.payloadSha256 == this.payloadSha256 &&
+          other.checkedAt == this.checkedAt);
+}
+
+class ReliefSnapshotCachesCompanion
+    extends UpdateCompanion<ReliefSnapshotCache> {
+  final Value<String> waterbodyId;
+  final Value<String> datasetId;
+  final Value<String> scopeKey;
+  final Value<String> payload;
+  final Value<String> payloadSha256;
+  final Value<DateTime> checkedAt;
+  final Value<int> rowid;
+  const ReliefSnapshotCachesCompanion({
+    this.waterbodyId = const Value.absent(),
+    this.datasetId = const Value.absent(),
+    this.scopeKey = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.payloadSha256 = const Value.absent(),
+    this.checkedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ReliefSnapshotCachesCompanion.insert({
+    required String waterbodyId,
+    required String datasetId,
+    this.scopeKey = const Value.absent(),
+    required String payload,
+    required String payloadSha256,
+    required DateTime checkedAt,
+    this.rowid = const Value.absent(),
+  }) : waterbodyId = Value(waterbodyId),
+       datasetId = Value(datasetId),
+       payload = Value(payload),
+       payloadSha256 = Value(payloadSha256),
+       checkedAt = Value(checkedAt);
+  static Insertable<ReliefSnapshotCache> custom({
+    Expression<String>? waterbodyId,
+    Expression<String>? datasetId,
+    Expression<String>? scopeKey,
+    Expression<String>? payload,
+    Expression<String>? payloadSha256,
+    Expression<DateTime>? checkedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (waterbodyId != null) 'waterbody_id': waterbodyId,
+      if (datasetId != null) 'dataset_id': datasetId,
+      if (scopeKey != null) 'scope_key': scopeKey,
+      if (payload != null) 'payload': payload,
+      if (payloadSha256 != null) 'payload_sha256': payloadSha256,
+      if (checkedAt != null) 'checked_at': checkedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ReliefSnapshotCachesCompanion copyWith({
+    Value<String>? waterbodyId,
+    Value<String>? datasetId,
+    Value<String>? scopeKey,
+    Value<String>? payload,
+    Value<String>? payloadSha256,
+    Value<DateTime>? checkedAt,
+    Value<int>? rowid,
+  }) {
+    return ReliefSnapshotCachesCompanion(
+      waterbodyId: waterbodyId ?? this.waterbodyId,
+      datasetId: datasetId ?? this.datasetId,
+      scopeKey: scopeKey ?? this.scopeKey,
+      payload: payload ?? this.payload,
+      payloadSha256: payloadSha256 ?? this.payloadSha256,
+      checkedAt: checkedAt ?? this.checkedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (waterbodyId.present) {
+      map['waterbody_id'] = Variable<String>(waterbodyId.value);
+    }
+    if (datasetId.present) {
+      map['dataset_id'] = Variable<String>(datasetId.value);
+    }
+    if (scopeKey.present) {
+      map['scope_key'] = Variable<String>(scopeKey.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (payloadSha256.present) {
+      map['payload_sha256'] = Variable<String>(payloadSha256.value);
+    }
+    if (checkedAt.present) {
+      map['checked_at'] = Variable<DateTime>(checkedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReliefSnapshotCachesCompanion(')
+          ..write('waterbodyId: $waterbodyId, ')
+          ..write('datasetId: $datasetId, ')
+          ..write('scopeKey: $scopeKey, ')
+          ..write('payload: $payload, ')
+          ..write('payloadSha256: $payloadSha256, ')
+          ..write('checkedAt: $checkedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $RecommendationFeedbackTable extends RecommendationFeedback
     with TableInfo<$RecommendationFeedbackTable, RecommendationFeedbackRow> {
   @override
@@ -15693,6 +16124,8 @@ class FishingSyncOwnersCompanion extends UpdateCompanion<FishingSyncOwnerRow> {
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $ReliefSnapshotCachesTable reliefSnapshotCaches =
+      $ReliefSnapshotCachesTable(this);
   late final $RecommendationFeedbackTable recommendationFeedback =
       $RecommendationFeedbackTable(this);
   late final $SyncStateTable syncState = $SyncStateTable(this);
@@ -15778,6 +16211,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
+    reliefSnapshotCaches,
     recommendationFeedback,
     syncState,
     outbox,
@@ -15825,6 +16259,256 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       const DriftDatabaseOptions(storeDateTimeAsText: true);
 }
 
+typedef $$ReliefSnapshotCachesTableCreateCompanionBuilder =
+    ReliefSnapshotCachesCompanion Function({
+      required String waterbodyId,
+      required String datasetId,
+      Value<String> scopeKey,
+      required String payload,
+      required String payloadSha256,
+      required DateTime checkedAt,
+      Value<int> rowid,
+    });
+typedef $$ReliefSnapshotCachesTableUpdateCompanionBuilder =
+    ReliefSnapshotCachesCompanion Function({
+      Value<String> waterbodyId,
+      Value<String> datasetId,
+      Value<String> scopeKey,
+      Value<String> payload,
+      Value<String> payloadSha256,
+      Value<DateTime> checkedAt,
+      Value<int> rowid,
+    });
+
+class $$ReliefSnapshotCachesTableFilterComposer
+    extends Composer<_$AppDatabase, $ReliefSnapshotCachesTable> {
+  $$ReliefSnapshotCachesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get datasetId => $composableBuilder(
+    column: $table.datasetId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scopeKey => $composableBuilder(
+    column: $table.scopeKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadSha256 => $composableBuilder(
+    column: $table.payloadSha256,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get checkedAt => $composableBuilder(
+    column: $table.checkedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ReliefSnapshotCachesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ReliefSnapshotCachesTable> {
+  $$ReliefSnapshotCachesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get datasetId => $composableBuilder(
+    column: $table.datasetId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scopeKey => $composableBuilder(
+    column: $table.scopeKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadSha256 => $composableBuilder(
+    column: $table.payloadSha256,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get checkedAt => $composableBuilder(
+    column: $table.checkedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ReliefSnapshotCachesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ReliefSnapshotCachesTable> {
+  $$ReliefSnapshotCachesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get waterbodyId => $composableBuilder(
+    column: $table.waterbodyId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get datasetId =>
+      $composableBuilder(column: $table.datasetId, builder: (column) => column);
+
+  GeneratedColumn<String> get scopeKey =>
+      $composableBuilder(column: $table.scopeKey, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadSha256 => $composableBuilder(
+    column: $table.payloadSha256,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get checkedAt =>
+      $composableBuilder(column: $table.checkedAt, builder: (column) => column);
+}
+
+class $$ReliefSnapshotCachesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ReliefSnapshotCachesTable,
+          ReliefSnapshotCache,
+          $$ReliefSnapshotCachesTableFilterComposer,
+          $$ReliefSnapshotCachesTableOrderingComposer,
+          $$ReliefSnapshotCachesTableAnnotationComposer,
+          $$ReliefSnapshotCachesTableCreateCompanionBuilder,
+          $$ReliefSnapshotCachesTableUpdateCompanionBuilder,
+          (
+            ReliefSnapshotCache,
+            BaseReferences<
+              _$AppDatabase,
+              $ReliefSnapshotCachesTable,
+              ReliefSnapshotCache
+            >,
+          ),
+          ReliefSnapshotCache,
+          PrefetchHooks Function()
+        > {
+  $$ReliefSnapshotCachesTableTableManager(
+    _$AppDatabase db,
+    $ReliefSnapshotCachesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ReliefSnapshotCachesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ReliefSnapshotCachesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ReliefSnapshotCachesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> waterbodyId = const Value.absent(),
+                Value<String> datasetId = const Value.absent(),
+                Value<String> scopeKey = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<String> payloadSha256 = const Value.absent(),
+                Value<DateTime> checkedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ReliefSnapshotCachesCompanion(
+                waterbodyId: waterbodyId,
+                datasetId: datasetId,
+                scopeKey: scopeKey,
+                payload: payload,
+                payloadSha256: payloadSha256,
+                checkedAt: checkedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String waterbodyId,
+                required String datasetId,
+                Value<String> scopeKey = const Value.absent(),
+                required String payload,
+                required String payloadSha256,
+                required DateTime checkedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ReliefSnapshotCachesCompanion.insert(
+                waterbodyId: waterbodyId,
+                datasetId: datasetId,
+                scopeKey: scopeKey,
+                payload: payload,
+                payloadSha256: payloadSha256,
+                checkedAt: checkedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ReliefSnapshotCachesTable, ReliefSnapshotCache>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ReliefSnapshotCachesTable,
+                    ReliefSnapshotCache
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ReliefSnapshotCachesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ReliefSnapshotCachesTable,
+      ReliefSnapshotCache,
+      $$ReliefSnapshotCachesTableFilterComposer,
+      $$ReliefSnapshotCachesTableOrderingComposer,
+      $$ReliefSnapshotCachesTableAnnotationComposer,
+      $$ReliefSnapshotCachesTableCreateCompanionBuilder,
+      $$ReliefSnapshotCachesTableUpdateCompanionBuilder,
+      (
+        ReliefSnapshotCache,
+        BaseReferences<
+          _$AppDatabase,
+          $ReliefSnapshotCachesTable,
+          ReliefSnapshotCache
+        >,
+      ),
+      ReliefSnapshotCache,
+      PrefetchHooks Function()
+    >;
 typedef $$RecommendationFeedbackTableCreateCompanionBuilder =
     RecommendationFeedbackCompanion Function({
       required String ownerId,
@@ -24871,6 +25555,8 @@ typedef $$FishingSyncOwnersTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
+  $$ReliefSnapshotCachesTableTableManager get reliefSnapshotCaches =>
+      $$ReliefSnapshotCachesTableTableManager(_db, _db.reliefSnapshotCaches);
   $$RecommendationFeedbackTableTableManager get recommendationFeedback =>
       $$RecommendationFeedbackTableTableManager(
         _db,

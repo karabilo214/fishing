@@ -101,7 +101,10 @@ class RecommendationAnswer implements RecommendationResult {
     required this.effectiveUntil,
   });
 
-  factory fromJson(Map<String, Object?> json) {
+  factory fromJson(
+    Map<String, Object?> json, {
+    String taskType = 'DAILY_RECOMMENDATION',
+  }) {
     final raw = json['recommendation'];
     if (raw is! Map<String, Object?>) _invalid();
     final status = raw['status'];
@@ -111,7 +114,7 @@ class RecommendationAnswer implements RecommendationResult {
         !const ['complete', 'partial', 'insufficient'].contains(quality) ||
         !const ['allowed', 'prohibited', 'unknown'].contains(regulations) ||
         raw['schema_version'] != 'ai-output/v2' ||
-        raw['task_type'] != 'DAILY_RECOMMENDATION') {
+        raw['task_type'] != taskType) {
       _invalid();
     }
     final items = raw['recommendations'];

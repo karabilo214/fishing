@@ -7,6 +7,7 @@ import 'package:fishtactix/core/sync/sync_api.dart';
 import 'package:fishtactix/core/sync/sync_engine.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
 import 'package:fishtactix/features/favorites/data/favorite_sync_handler.dart';
+import 'package:fishtactix/features/fishing_pressure/data/pressure_consent.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_handler.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_wire.dart';
@@ -74,6 +75,7 @@ SyncEngine buildSyncEngine(
         },
       ),
     RecommendationFeedbackSyncHandler(db),
+    PressureConsentSyncHandler(db),
     ProfileSyncHandler(db),
     PreferencesSyncHandler(db),
     FavoriteSyncHandler(db),

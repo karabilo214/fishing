@@ -61,7 +61,7 @@ final readonly class DailyRecommendationHandler implements QuotaResultAccounting
         }
         try {
             $stored = $this->stored($context);
-            $configurations = DailyRecommendationContract::configurations($this->plan->configurations(AiTaskType::DailyRecommendation), DailyRecommendationContract::selected($stored->input_json));
+            $configurations = DailyRecommendationContract::configurations($this->plan->configurations(AiTaskType::DailyRecommendation), DailyRecommendationContract::selected($stored->input_json), DailyRecommendationContract::version($stored->input_json));
             foreach ($configurations as $configuration) {
                 $checked = $this->cache->read($configuration, $context, $stored->input_json);
                 if ($checked !== null) {

@@ -281,3 +281,73 @@ it('joins only answer text and discards reasoning blocks and unsafe request IDs'
     $reply = $adapter->generate(httpAiCall($provider));
     expect($reply->json)->toBe('{"ok":true}')->not->toContain('CANARY')->and($reply->providerRequestId)->toBeNull();
 })->with(['openai', 'anthropic']);
+
+it('uses a separate history transport revision and explains the negative-experience proxy', function (string $provider, string $adapterClass, string $revision): void {
+    $base = httpAiCall($provider)->configuration;
+    $configuration = new AiTaskConfiguration(
+        AiTaskType::DailyRecommendation,
+        $base->version,
+        $base->modelKey,
+        $provider,
+        $base->remoteModel,
+        false,
+        $base->modelMaxOutputTokens,
+        $base->instructionVersion,
+        $base->instruction,
+        $base->instructionSha256,
+        App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION,
+        'ai-output/v2',
+        $base->maxOutputTokens,
+    );
+    $input = AiContractFixture::input();
+    $input['schema_version'] = App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION;
+    $wire = app(InputDisclosure::class)->prepare(app(AiJsonContracts::class)->input($configuration, AiContractFixture::json($input)))->json;
+    $call = new AiModelCall($configuration, $wire, app(AiJsonContracts::class)->schema(AiTaskType::DailyRecommendation, AiContractDirection::Output, 'ai-output/v2'), 1.25, str_repeat('b', 64));
+    expect(app($adapterClass)->revisionFor($configuration))->toBe($revision);
+    $instruction = App\Modules\Ai\Infrastructure\Http\TransportPrompt::instruction($call, $provider);
+    expect($instruction)->toContain('does not prove zero catch', 'historical forecasts, not measurements');
+    $legacyWire = json_decode($wire, true);
+    $legacyWire['schema_version'] = InputDisclosure::VERSION;
+    $mismatch = new AiModelCall($configuration, json_encode($legacyWire, JSON_THROW_ON_ERROR), $call->outputSchema, 1.25, str_repeat('b', 64));
+    expect(fn() => App\Modules\Ai\Infrastructure\Http\TransportPrompt::instruction($mismatch, $provider))->toThrow(AiCallFailure::class);
+    Http::assertNothingSent();
+})->with([
+    ['openai', OpenAiResponsesAdapter::class, 'openai-responses/v3-history'],
+    ['anthropic', AnthropicMessagesAdapter::class, 'anthropic-messages/v3-history'],
+]);
+
+it('pins the no-bite transport and excludes private session metadata', function (string $provider, string $adapterClass, string $revision): void {
+    $base = httpAiCall($provider)->configuration;
+    $configuration = new AiTaskConfiguration(
+        AiTaskType::NoBiteAnalysis,
+        $base->version,
+        $base->modelKey,
+        $provider,
+        $base->remoteModel,
+        false,
+        $base->modelMaxOutputTokens,
+        $base->instructionVersion,
+        $base->instruction,
+        $base->instructionSha256,
+        App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::INPUT,
+        'ai-output/v2',
+        $base->maxOutputTokens,
+    );
+    $input = AiContractFixture::input(AiTaskType::NoBiteAnalysis);
+    $input['schema_version'] = App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::INPUT;
+    $input['request_context_digest'] = str_repeat('b', 64);
+    $input['session_reference'] = ['id' => AiContractFixture::ID, 'revision' => str_repeat('a', 64)];
+    $input['facts']['sections']['session'] = ['status' => 'available', 'data' => ['elapsed_seconds' => 3600, 'registered_bite_marks' => 0,
+        'registered_catch_marks' => 1, 'bait_change_marks' => 0, 'point_change_marks' => 0, 'method' => null, 'target_species' => null,
+        'recording_completeness' => 'unknown', 'applied_tactics_known' => false, 'notes' => 'PRIVATE_SESSION_CANARY', 'latitude' => 61.12],
+        'sources' => [['id' => 'user_reported_active_session']], 'reason' => null, 'expires_at' => null, 'stale' => false];
+    $wire = app(InputDisclosure::class)->prepare(app(AiJsonContracts::class)->input($configuration, AiContractFixture::json($input)))->json;
+    expect($wire)->not->toContain(AiContractFixture::ID, 'PRIVATE_SESSION_CANARY', 'latitude', 'session_reference');
+    $call = new AiModelCall($configuration, $wire, app(AiJsonContracts::class)->schema(AiTaskType::NoBiteAnalysis, AiContractDirection::Output, 'ai-output/v2'), 1.25, str_repeat('b', 64));
+    expect(app($adapterClass)->revisionFor($configuration))->toBe($revision)
+        ->and(App\Modules\Ai\Infrastructure\Http\TransportPrompt::instruction($call, $provider))->toContain('Which tactics were applied is unknown');
+    Http::assertNothingSent();
+})->with([
+    ['openai', OpenAiResponsesAdapter::class, 'openai-responses/v4-no-bite'],
+    ['anthropic', AnthropicMessagesAdapter::class, 'anthropic-messages/v4-no-bite'],
+]);

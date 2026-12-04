@@ -1,0 +1,1105 @@
+{
+  "schema_version": "relief-class-control/v1",
+  "source": {
+    "dataset_id": "syke-depth-areas",
+    "source_sha256": "6079bbbf15b1bb70d300cebcb7555c54610ad0a99c2d59a25ddc65ba254e337e",
+    "data_date": "2016-09-13",
+    "licence": "CC BY 4.0",
+    "attribution": "Lähde: SYKE",
+    "vertical_reference": "depth below the lake's reference water level"
+  },
+  "scope": "Three deterministic 30-zone samples, not a representative or field-labelled validation set.",
+  "cases": [
+    {
+      "name": "syke-local-sample-1",
+      "waterbody_id": "1c15a71c-6ab3-587e-bdc1-7489ba6af091",
+      "zones": [
+        {
+          "id": "source:57181",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57182",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57196",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57197",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57236",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 6,
+          "depth_max_m": 10,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57249",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 10,
+          "depth_max_m": 15,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57280",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57314",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:57409",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57539",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 10,
+          "depth_max_m": 15,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57574",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57576",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:57611",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:57612",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57613",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:57665",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:57684",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 10,
+          "depth_max_m": 15,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59492",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59498",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 10,
+          "depth_max_m": 15,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59947",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59978",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 6,
+          "depth_max_m": 10,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:60028",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 10,
+          "depth_max_m": 15,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:60034",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:60123",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:61984",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:62026",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:62043",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:62161",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:62162",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:62231",
+          "lake_ref": "23.093.1.001",
+          "survey_ref": "23.093.1.001.000",
+          "depth_min_m": 10,
+          "depth_max_m": 15,
+          "boundary_covered": true
+        }
+      ],
+      "adjacencies": [
+        [
+          "source:57181",
+          "source:57182"
+        ],
+        [
+          "source:57181",
+          "source:57314"
+        ],
+        [
+          "source:57181",
+          "source:60034"
+        ],
+        [
+          "source:57181",
+          "source:60123"
+        ],
+        [
+          "source:57182",
+          "source:57197"
+        ],
+        [
+          "source:57182",
+          "source:57236"
+        ],
+        [
+          "source:57182",
+          "source:57280"
+        ],
+        [
+          "source:57182",
+          "source:57409"
+        ],
+        [
+          "source:57182",
+          "source:57612"
+        ],
+        [
+          "source:57182",
+          "source:59978"
+        ],
+        [
+          "source:57182",
+          "source:61984"
+        ],
+        [
+          "source:57196",
+          "source:57314"
+        ],
+        [
+          "source:57197",
+          "source:57574"
+        ],
+        [
+          "source:57197",
+          "source:57665"
+        ],
+        [
+          "source:57236",
+          "source:57249"
+        ],
+        [
+          "source:57236",
+          "source:57539"
+        ],
+        [
+          "source:57236",
+          "source:57684"
+        ],
+        [
+          "source:57236",
+          "source:59492"
+        ],
+        [
+          "source:57236",
+          "source:59498"
+        ],
+        [
+          "source:57236",
+          "source:60028"
+        ],
+        [
+          "source:57236",
+          "source:62026"
+        ],
+        [
+          "source:57236",
+          "source:62161"
+        ],
+        [
+          "source:57236",
+          "source:62162"
+        ],
+        [
+          "source:57236",
+          "source:62231"
+        ],
+        [
+          "source:57280",
+          "source:57611"
+        ],
+        [
+          "source:57314",
+          "source:59947"
+        ],
+        [
+          "source:57409",
+          "source:57576"
+        ],
+        [
+          "source:57612",
+          "source:57613"
+        ],
+        [
+          "source:61984",
+          "source:62043"
+        ]
+      ],
+      "expected_class_candidates": 17
+    },
+    {
+      "name": "syke-local-sample-2",
+      "waterbody_id": "29af725b-d11c-5a36-a874-d5973d0b79c5",
+      "zones": [
+        {
+          "id": "source:10282",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:10283",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:10370",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:10394",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:10395",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:10396",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 15,
+          "depth_max_m": 20,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:11176",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:11194",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 6,
+          "depth_max_m": 10,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:11195",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 10,
+          "depth_max_m": 15,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:11207",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:11208",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 10,
+          "depth_max_m": 15,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:11215",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:11216",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 6,
+          "depth_max_m": 10,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:11311",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:11318",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:11644",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:11645",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:11760",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:12172",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:12921",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:60859",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:61106",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:63333",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:63336",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:63351",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:9285",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:9287",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 15,
+          "depth_max_m": 20,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:9330",
+          "lake_ref": "65.711.1.001",
+          "survey_ref": "65.711.1.001.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:9566",
+          "lake_ref": "65.711.1.002",
+          "survey_ref": "65.711.1.002.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:9598",
+          "lake_ref": "65.711.1.002",
+          "survey_ref": "65.711.1.002.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        }
+      ],
+      "adjacencies": [
+        [
+          "source:10282",
+          "source:60859"
+        ],
+        [
+          "source:10283",
+          "source:63336"
+        ],
+        [
+          "source:10370",
+          "source:60859"
+        ],
+        [
+          "source:10394",
+          "source:60859"
+        ],
+        [
+          "source:10395",
+          "source:63351"
+        ],
+        [
+          "source:10396",
+          "source:11195"
+        ],
+        [
+          "source:11176",
+          "source:63351"
+        ],
+        [
+          "source:11194",
+          "source:11195"
+        ],
+        [
+          "source:11194",
+          "source:11208"
+        ],
+        [
+          "source:11194",
+          "source:11644"
+        ],
+        [
+          "source:11195",
+          "source:9287"
+        ],
+        [
+          "source:11207",
+          "source:63336"
+        ],
+        [
+          "source:11215",
+          "source:63351"
+        ],
+        [
+          "source:11216",
+          "source:11644"
+        ],
+        [
+          "source:11311",
+          "source:11644"
+        ],
+        [
+          "source:11318",
+          "source:60859"
+        ],
+        [
+          "source:11644",
+          "source:60859"
+        ],
+        [
+          "source:11645",
+          "source:63351"
+        ],
+        [
+          "source:11760",
+          "source:63351"
+        ],
+        [
+          "source:12172",
+          "source:63336"
+        ],
+        [
+          "source:12921",
+          "source:63336"
+        ],
+        [
+          "source:60859",
+          "source:61106"
+        ],
+        [
+          "source:60859",
+          "source:63333"
+        ],
+        [
+          "source:60859",
+          "source:63336"
+        ],
+        [
+          "source:60859",
+          "source:63351"
+        ],
+        [
+          "source:60859",
+          "source:9285"
+        ],
+        [
+          "source:63336",
+          "source:9330"
+        ],
+        [
+          "source:9566",
+          "source:9598"
+        ]
+      ],
+      "expected_class_candidates": 22
+    },
+    {
+      "name": "syke-local-sample-3",
+      "waterbody_id": "2ecbe054-2e15-5e04-ba1b-74eec423b5da",
+      "zones": [
+        {
+          "id": "source:55929",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:55941",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 6,
+          "depth_max_m": 10,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:55955",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:55960",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:55961",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:55989",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:56789",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:56882",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:56904",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:57030",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:57031",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:58788",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 10,
+          "depth_max_m": 15,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:58819",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59246",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59261",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 6,
+          "depth_max_m": 10,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59267",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59269",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59272",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59274",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59277",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:59281",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59342",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:59355",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 0,
+          "depth_max_m": 1.5,
+          "boundary_covered": false
+        },
+        {
+          "id": "source:59370",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 10,
+          "depth_max_m": 15,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59382",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59383",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 6,
+          "depth_max_m": 10,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:59384",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:61848",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 3,
+          "depth_max_m": 6,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:61854",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 1.5,
+          "depth_max_m": 3,
+          "boundary_covered": true
+        },
+        {
+          "id": "source:63472",
+          "lake_ref": "23.063.1.009",
+          "survey_ref": "23.063.1.009.000",
+          "depth_min_m": 6,
+          "depth_max_m": 10,
+          "boundary_covered": true
+        }
+      ],
+      "adjacencies": [
+        [
+          "source:55929",
+          "source:55960"
+        ],
+        [
+          "source:55929",
+          "source:59355"
+        ],
+        [
+          "source:55941",
+          "source:56789"
+        ],
+        [
+          "source:55941",
+          "source:58788"
+        ],
+        [
+          "source:55955",
+          "source:59272"
+        ],
+        [
+          "source:55961",
+          "source:59246"
+        ],
+        [
+          "source:55961",
+          "source:59355"
+        ],
+        [
+          "source:55989",
+          "source:56882"
+        ],
+        [
+          "source:55989",
+          "source:59272"
+        ],
+        [
+          "source:56789",
+          "source:57030"
+        ],
+        [
+          "source:56904",
+          "source:59382"
+        ],
+        [
+          "source:57030",
+          "source:57031"
+        ],
+        [
+          "source:57030",
+          "source:59281"
+        ],
+        [
+          "source:57030",
+          "source:59355"
+        ],
+        [
+          "source:58819",
+          "source:59272"
+        ],
+        [
+          "source:59261",
+          "source:59272"
+        ],
+        [
+          "source:59267",
+          "source:59355"
+        ],
+        [
+          "source:59269",
+          "source:59382"
+        ],
+        [
+          "source:59272",
+          "source:59382"
+        ],
+        [
+          "source:59272",
+          "source:59383"
+        ],
+        [
+          "source:59272",
+          "source:63472"
+        ],
+        [
+          "source:59274",
+          "source:59355"
+        ],
+        [
+          "source:59277",
+          "source:59382"
+        ],
+        [
+          "source:59342",
+          "source:59382"
+        ],
+        [
+          "source:59355",
+          "source:59382"
+        ],
+        [
+          "source:59355",
+          "source:61854"
+        ],
+        [
+          "source:59370",
+          "source:59383"
+        ],
+        [
+          "source:59382",
+          "source:61848"
+        ],
+        [
+          "source:59383",
+          "source:59384"
+        ]
+      ],
+      "expected_class_candidates": 16
+    }
+  ]
+}

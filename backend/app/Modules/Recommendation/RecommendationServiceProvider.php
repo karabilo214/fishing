@@ -23,6 +23,7 @@ final class RecommendationServiceProvider extends ModuleServiceProvider
     public function register(): void
     {
         parent::register();
+        $this->app->bind(\App\Shared\Contracts\Recommendation\DailyFacts::class, DailyFactCollector::class);
         $this->app->bind(\App\Shared\Contracts\Recommendation\RecommendationFeedbackTargets::class, \App\Modules\Recommendation\Application\Feedback\FeedbackTargets::class);
         $this->app->tag([\App\Modules\Recommendation\Application\Feedback\FeedbackSyncEntity::class], \App\Shared\Contracts\Sync\SyncEntity::TAG);
         $this->app->tag([DailyRecommendationHandler::class, WaterbodyRankingHandler::class], OperationHandler::TAG);

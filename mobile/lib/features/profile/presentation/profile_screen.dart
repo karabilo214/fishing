@@ -9,6 +9,7 @@ import 'package:fishtactix/core/session/session_sign_out.dart';
 import 'package:fishtactix/core/session/session_state.dart';
 import 'package:fishtactix/core/theme/theme_mode_controller.dart';
 import 'package:fishtactix/features/auth/presentation/google_button.dart';
+import 'package:fishtactix/features/fishing_pressure/presentation/pressure_consent_tile.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_auto_settings.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_sync_conflicts.dart';
 import 'package:fishtactix/features/profile/data/profile_repository.dart';
@@ -140,6 +141,7 @@ class _ProfileForm extends ConsumerWidget {
         ),
         if (view.preferences case final Preference prefs)
           _UnitsSection(prefs: prefs),
+        const PressureConsentTile(),
         const FishingAutoSettingsTile(),
         const _LanguageSection(),
         const _ThemeSection(),

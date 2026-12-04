@@ -103,3 +103,16 @@ it('uses a separate river profile and three day persistence without lake radiati
         ->assertJsonPath('data.temperature_k', 295.50517712541347);
     Http::assertSent(fn(HttpRequest $r): bool => (string) $r['end'] === '20250627');
 });
+
+it('reports a separate possible-freezing state without inventing a water temperature', function (string $kind): void {
+    $payload = thermalPowerResponse();
+    foreach (['T2M' => -25, 'T2M_MIN' => -27, 'T2M_MAX' => -23, 'RH2M' => 70, 'WS10M' => 3, 'PS' => 101.325] as $field => $value) {
+        for ($day = 1; $day <= 27; $day++) {
+            $payload['properties']['parameter'][$field][sprintf('202506%02d', $day)] = $value;
+        }
+    }
+    Http::fake(['power.larc.nasa.gov/*' => Http::response($payload)]);
+    $this->getJson('/api/v1/hydrology/water-temperature?lat=48&lon=33.3&kind=' . $kind)->assertOk()
+        ->assertJsonPath('data.temperature_k', null)->assertJsonPath('data.range_k', null)
+        ->assertJsonPath('data.reason', 'outside_open_water_domain')->assertJsonPath('data.freezing_possible', true);
+})->with(['river', 'lake']);

@@ -15,6 +15,7 @@ import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/no_bite/presentation/no_bite_panel.dart';
 import 'package:fishtactix/features/photo_analysis/presentation/photo_analysis_panel.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -285,6 +286,10 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
                 compact: true,
               ),
               const SizedBox(height: 16),
+              NoBitePanel(
+                key: ValueKey('no-bite-${access.sessionEpoch}:${session.id}'),
+                session: session,
+              ),
               FishingSpeciesSuggestionsPanel(
                 key: ValueKey('fishing-suggestions-${session.id}'),
                 owner: owner,

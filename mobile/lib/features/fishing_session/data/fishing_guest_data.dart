@@ -333,11 +333,31 @@ class FishingSessionsGuestData implements GuestDataHandler {
     if (!await _accountMatches(userId)) {
       throw const FishingTransferConflictException();
     }
+    final promptRows = await (db.select(
+      db.syncState,
+    )..where((row) => row.key.like('no-bite-prompt/v1/guest/%'))).get();
+    for (final prompt in promptRows) {
+      await db
+          .into(db.syncState)
+          .insert(
+            SyncStateCompanion.insert(
+              key: prompt.key.replaceFirst(
+                'no-bite-prompt/v1/guest/',
+                'no-bite-prompt/v1/$userId/',
+              ),
+              value: prompt.value,
+            ),
+            mode: InsertMode.insertOrIgnore,
+          );
+    }
     await FishingSyncStore(db).transfer(userId);
     await discard();
   });
   @override
   Future<void> discard() => db.transaction(() async {
+    await (db.delete(
+      db.syncState,
+    )..where((row) => row.key.like('no-bite-prompt/v1/guest/%'))).go();
     await (db.delete(
       db.fishingSyncRecords,
     )..where((r) => r.ownerId.equals(guestUserId))).go();

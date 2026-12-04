@@ -13,7 +13,7 @@ use App\Shared\Exceptions\ErrorCode;
 use LogicException;
 
 /** Facts only. Generation, ranking and caching belong to subsequent roadmap items. */
-final readonly class DailyFactCollector
+final readonly class DailyFactCollector implements \App\Shared\Contracts\Recommendation\DailyFacts
 {
     /** @param iterable<DailyFactSource> $sources */
     public function __construct(private RecommendationWaterbodies $waterbodies, private iterable $sources) {}
