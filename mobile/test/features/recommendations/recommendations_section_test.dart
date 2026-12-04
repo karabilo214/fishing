@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
@@ -8,6 +10,7 @@ import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
+import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/recommendations/data/device_timezone.dart';
 import 'package:fishtactix/features/recommendations/data/recommendation_clock.dart';
 import 'package:fishtactix/features/recommendations/data/recommendations_repository.dart';
@@ -38,6 +41,25 @@ const _waterbody = SuggestedWaterbody(
   favorite: false,
 );
 
+class _DelayedPointAdapter extends FakeAdapter {
+  final firstResponse = Completer<void>();
+  bool waiting = false;
+  bool _first = true;
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    if (_first && options.path == '/recommendations') {
+      _first = false;
+      waiting = true;
+      await firstResponse.future;
+    }
+    return await super.fetch(options, requestStream, cancelFuture);
+  }
+}
+
 void main() {
   late AppDatabase db;
   late FakeAdapter adapter;
@@ -63,7 +85,11 @@ void main() {
     String language = 'en',
     double scale = 1,
     bool compare = false,
+    ValueNotifier<RiverSection?>? selectedPoint,
+    bool settle = true,
   }) async {
+    final pointNotifier = selectedPoint ?? ValueNotifier<RiverSection?>(null);
+    if (selectedPoint == null) addTearDown(pointNotifier.dispose);
     tester.view.physicalSize = const Size(430, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -101,21 +127,25 @@ void main() {
             data: MediaQueryData(textScaler: TextScaler.linear(scale)),
             child: Scaffold(
               body: SingleChildScrollView(
-                child: RecommendationsSection(
-                  waterbodies: [
-                    _waterbody,
-                    if (compare)
-                      const SuggestedWaterbody(
-                        id: otherWaterbody,
-                        name: 'Other Lake',
-                        kind: 'lake',
-                        areaM2: null,
-                        latitude: null,
-                        longitude: null,
-                        distanceM: null,
-                        favorite: false,
-                      ),
-                  ],
+                child: ValueListenableBuilder<RiverSection?>(
+                  valueListenable: pointNotifier,
+                  builder: (context, point, child) => RecommendationsSection(
+                    selectedPoint: point,
+                    waterbodies: [
+                      _waterbody,
+                      if (compare)
+                        const SuggestedWaterbody(
+                          id: otherWaterbody,
+                          name: 'Other Lake',
+                          kind: 'lake',
+                          areaM2: null,
+                          latitude: null,
+                          longitude: null,
+                          distanceM: null,
+                          favorite: false,
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -123,13 +153,52 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    if (settle) await tester.pumpAndSettle();
   }
 
   Future<void> close(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 1));
   }
+
+  testWidgets(
+    'late response from the previous selected point stays out of the new card',
+    (tester) async {
+      final deferred = _DelayedPointAdapter();
+      adapter = deferred
+        ..on('GET', '/recommendations', (request) {
+          final latitude =
+              (request.queryParameters['selected_point'] as Map)['latitude'];
+          final payload = delivery();
+          final recommendation =
+              payload['recommendation']! as Map<String, Object?>;
+          (recommendation['recommendations']! as List<Map<String, Object?>>)
+              .single['title'] = latitude == 61.123451
+              ? 'Previous point recommendation'
+              : 'Selected point recommendation';
+          return json(200, {'data': payload});
+        });
+      final point = ValueNotifier<RiverSection?>((
+        latitude: 61.123451,
+        longitude: 24.123456,
+      ));
+      addTearDown(point.dispose);
+      await show(tester, selectedPoint: point, settle: false);
+      for (var i = 0; i < 10 && !deferred.waiting; i++) {
+        await tester.pump(const Duration(milliseconds: 10));
+      }
+      expect(deferred.waiting, isTrue);
+      point.value = (latitude: 61.123452, longitude: 24.123456);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 10));
+      deferred.firstResponse.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Selected point recommendation'), findsOneWidget);
+      expect(find.text('Previous point recommendation'), findsNothing);
+      expect(adapter.requests, hasLength(2));
+      await close(tester);
+    },
+  );
 
   testWidgets(
     'a guest sees sign-in, no paid controls and no AI endpoint requests',

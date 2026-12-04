@@ -233,7 +233,11 @@ void main() {
               );
             }),
             sectionSurfaceTemperatureProvider.overrideWith((ref, point) {
-              expect(point, (id: 'pond', latitude: 61.0, longitude: 25.0));
+              expect(point, (
+                id: '11111111-1111-4111-8111-111111111111',
+                latitude: 61.0,
+                longitude: 25.0,
+              ));
               return Stream.value(
                 SurfaceTemperature.fromJson({
                   ...temperatureJson(),
@@ -258,7 +262,7 @@ void main() {
                 body: SingleChildScrollView(
                   child: WaterbodyCard(
                     summary: const WaterbodySummary(
-                      id: 'pond',
+                      id: '11111111-1111-4111-8111-111111111111',
                       name: 'Pond',
                       distanceM: 0,
                     ),
@@ -476,7 +480,7 @@ void main() {
         owner: 'guest',
         waterbody: 'pond',
         species: 'Perca fluviatilis',
-        version: 'fixture',
+        version: '11111111-1111-4111-8111-111111111111',
         at: now,
         inputs: {'water_temperature': 290.15},
         prediction: const HybridAssessment(

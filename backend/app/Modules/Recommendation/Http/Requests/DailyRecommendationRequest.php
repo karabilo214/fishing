@@ -30,23 +30,32 @@ final class DailyRecommendationRequest extends FormRequest
                 if (! IanaTimezone::accepts($value)) {
                     $fail('IANA timezone required.');
                 }
-            }], 'language' => ['required', Rule::in(Accounts::LOCALES)]];
+            }], 'language' => ['required', Rule::in(Accounts::LOCALES)],
+            'selected_point' => ['sometimes', 'required', 'array:latitude,longitude'],
+            'selected_point.latitude' => ['required_with:selected_point', 'numeric', 'between:-90,90'],
+            'selected_point.longitude' => ['required_with:selected_point', 'numeric', 'between:-180,180']];
     }
 
     /** @return list<Closure(Validator): void> */
     public function after(): array
     {
         return [function (Validator $validator): void {
-            foreach (array_diff(array_keys($this->all()), ['waterbody_id', 'date', 'timezone', 'language']) as $field) {
+            foreach (array_diff(array_keys($this->all()), ['waterbody_id', 'date', 'timezone', 'language', 'selected_point']) as $field) {
                 $validator->errors()->add($field, 'Unsupported recommendation field.');
             }
         }];
     }
 
-    /** @return array{waterbody_id: string, date: string, timezone: string, language: string} */
+    /** @return array{waterbody_id: string, date: string, timezone: string, language: string, selected_point?: array{latitude: float, longitude: float}} */
     public function scope(): array
     {
-        return ['waterbody_id' => strtolower($this->string('waterbody_id')->toString()), 'date' => $this->string('date')->toString(),
+        $scope = ['waterbody_id' => strtolower($this->string('waterbody_id')->toString()), 'date' => $this->string('date')->toString(),
             'timezone' => $this->string('timezone')->toString(), 'language' => $this->string('language')->toString()];
+        if ($this->has('selected_point')) {
+            $latitude = $this->float('selected_point.latitude');
+            $longitude = $this->float('selected_point.longitude');
+            $scope['selected_point'] = ['latitude' => $latitude === 0.0 ? 0.0 : $latitude, 'longitude' => $longitude === 0.0 ? 0.0 : $longitude];
+        }
+        return $scope;
     }
 }

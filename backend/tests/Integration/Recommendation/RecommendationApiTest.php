@@ -34,10 +34,13 @@ use Tests\Support\AiGatewayFixture as GatewayFixture;
 
 final class RecommendationApiWeather implements DailyFactSource
 {
+    /** @var list<GeoPoint> */
+    public array $locations = [];
     public float $wind = 1.0;
     public string $expiresAt = '2026-12-01T13:00:00Z';
     public function collect(DailyFactsRequest $request, GeoPoint $location): array
     {
+        $this->locations[] = $location;
         return ['weather' => FactSection::known(
             ['hours' => [['time' => '2026-12-01T12:00:00+00:00', 'kind' => 'forecast',
                 'air_temperature_k' => 275.15, 'sea_level_pressure_pa' => 100000.0, 'wind_speed_m_s' => $this->wind,
@@ -49,6 +52,19 @@ final class RecommendationApiWeather implements DailyFactSource
         ),
             'weather_alerts' => FactSection::missing('fixture_unavailable'), 'astronomy' => FactSection::missing('fixture_unavailable')];
     }
+}
+
+/** @return array<string, mixed> */
+function recommendationPointPolicy(): array
+{
+    $manifest = GatewayFixture::manifest(AiTaskType::DailyRecommendation);
+    foreach ($manifest['tasks'] as &$task) {
+        $task['version'] .= '-point';
+        $task['input_contract_version'] = 'ai-daily-point-input/v1';
+    }
+    unset($task);
+    GatewayFixture::register($manifest);
+    return ['primary_version' => 'primary/v1-point', 'fallback_version' => 'fallback/v1-point', ...array_diff_key(GatewayFixture::policy(), ['primary_version' => true, 'fallback_version' => true])];
 }
 
 beforeEach(function (): void {
@@ -299,4 +315,58 @@ it('does not extend a cached delivery when the next forecast extends source expi
     ($this->run)(($this->start)()->assertAccepted()->json('data.id'));
     $this->weather->expiresAt = '2026-12-01T12:40:00Z';
     $this->getJson($this->url, $this->headers)->assertOk()->assertJsonPath('data.cache_valid_until', '2026-12-01T12:20:00+00:00');
+});
+
+it('collects selected-point facts and isolates them from catalogue and other selected-point caches', function (): void {
+    config(['ai.routes.DAILY_RECOMMENDATION' => recommendationPointPolicy()]);
+    $this->scope['selected_point'] = ['latitude' => 60.1234, 'longitude' => 23.9876];
+    $first = ($this->start)()->assertAccepted()->json('data.id');
+    $input = json_decode(DailyRecommendationInput::query()->findOrFail($first)->input_json, true, flags: JSON_THROW_ON_ERROR);
+    expect($input['facts']['location_role'])->toBe('selected_fishing_point')
+        ->and($input['facts']['selected_point'])->toBe(['latitude' => 60.1234, 'longitude' => 23.9876])
+        ->and($this->weather->locations[0]->latitude)->toBe(60.1234)
+        ->and($this->weather->locations[0]->longitude)->toBe(23.9876)
+        ->and(json_encode(Operation::query()->findOrFail($first)->payload))->not->toContain('60.12', '23.99', 'latitude', 'longitude');
+    $disclosed = (new App\Modules\Ai\Application\Privacy\InputDisclosure())->prepare(json_decode(json_encode($input, JSON_THROW_ON_ERROR), flags: JSON_THROW_ON_ERROR))->json;
+    expect($disclosed)->toContain('selected_fishing_point')->not->toContain('60.1234', '23.9876', 'latitude', 'longitude');
+    expect(($this->run)($first)->status)->toBe(OperationStatus::Succeeded);
+    $this->getJson('/api/v1/recommendations?' . http_build_query($this->scope), $this->headers)->assertOk()->assertJsonPath('data.cached', true);
+    $samePoint = [...$this->scope, 'selected_point' => ['latitude' => 60.1234, 'longitude' => 23.9876]];
+    $this->getJson('/api/v1/recommendations?' . http_build_query($samePoint), $this->headers)->assertOk()->assertJsonPath('data.cached', true);
+    $other = [...$this->scope, 'selected_point' => ['latitude' => 60.12341, 'longitude' => 23.9876]];
+    $this->getJson('/api/v1/recommendations?' . http_build_query($other), $this->headers)->assertOk()->assertJsonPath('data', null);
+    $this->postJson('/api/v1/recommendations/generate', $other, $this->headers)->assertUnprocessable()->assertJsonPath('code', 'idempotency_key_reused');
+    unset($this->scope['selected_point']);
+    $this->getJson('/api/v1/recommendations?' . http_build_query($this->scope), $this->headers)->assertOk()->assertJsonPath('data', null);
+});
+
+it('rejects incomplete, out-of-range and unsupported selected-point values', function (array $point): void {
+    $this->scope['selected_point'] = $point;
+    ($this->start)()->assertUnprocessable();
+    expect(Operation::query()->count())->toBe(0);
+})->with([
+    'latitude only' => [['latitude' => 60]],
+    'longitude only' => [['longitude' => 24]],
+    'outside latitude range' => [['latitude' => 91, 'longitude' => 24]],
+    'outside longitude range' => [['latitude' => 60, 'longitude' => -181]],
+    'unexpected field' => [['latitude' => 60, 'longitude' => 24, 'name' => 'untrusted']],
+]);
+
+
+it('rejects mixed catalogue and point generation plans before any model call', function (bool $pointPrimary): void {
+    $policy = recommendationPointPolicy();
+    $policy[$pointPrimary ? 'fallback_version' : 'primary_version'] = $pointPrimary ? 'fallback/v1' : 'primary/v1';
+    config(['ai.routes.DAILY_RECOMMENDATION' => $policy]);
+    $this->scope['selected_point'] = ['latitude' => 60.1234, 'longitude' => 23.9876];
+    $this->getJson('/api/v1/recommendations?' . http_build_query($this->scope), $this->headers)->assertOk()->assertJsonPath('data', null);
+    ($this->start)()->assertServiceUnavailable();
+    expect($this->primary->calls)->toBe([])->and($this->fallback->calls)->toBe([])->and(Operation::query()->count())->toBe(0);
+})->with([true, false]);
+
+it('never sends an old catalogue operation to a newly selected-point generation plan', function (): void {
+    $id = ($this->start)()->assertAccepted()->json('data.id');
+    config(['ai.routes.DAILY_RECOMMENDATION' => recommendationPointPolicy()]);
+    expect(($this->run)($id)->status)->toBe(OperationStatus::Failed)
+        ->and($this->primary->calls)->toBe([])->and($this->fallback->calls)->toBe([])
+        ->and($this->quotas->reservation($this->owner->id, $id)->state)->toBe(QuotaState::Released);
 });

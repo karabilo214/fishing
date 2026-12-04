@@ -12,6 +12,7 @@ use App\Shared\Contracts\Ai\AiTaskType;
 use App\Shared\Contracts\Ai\AiUnavailable;
 use App\Shared\Contracts\Operations\OperationContext;
 use App\Shared\Contracts\Operations\Operations;
+use App\Shared\Contracts\Providers\GeoPoint;
 use App\Shared\Contracts\Recommendation\DailyFactsRequest;
 use App\Shared\Infrastructure\Operations\Operation;
 use Carbon\CarbonImmutable;
@@ -30,13 +31,13 @@ final readonly class DailyRecommendations
         private \App\Shared\Contracts\Tackle\OwnedTackle $tackle,
     ) {}
 
-    /** @param array{waterbody_id: string, date: string, timezone: string, language: string} $scope
+    /** @param array{waterbody_id: string, date: string, timezone: string, language: string, selected_point?: array{latitude: float, longitude: float}} $scope
      * @return array<string, mixed>|null
      */
     public function read(string $userId, array $scope): ?array
     {
         try {
-            $configurations = $this->plan->configurations(AiTaskType::DailyRecommendation);
+            $configurations = DailyRecommendationContract::configurations($this->plan->configurations(AiTaskType::DailyRecommendation), isset($scope['selected_point']));
         } catch (AiUnavailable|AiConfigurationUnavailable) {
             return null;
         }
@@ -57,16 +58,16 @@ final readonly class DailyRecommendations
         return null;
     }
 
-    /** @param array{waterbody_id: string, date: string, timezone: string, language: string} $scope
+    /** @param array{waterbody_id: string, date: string, timezone: string, language: string, selected_point?: array{latitude: float, longitude: float}} $scope
      * @return Operation|array<string, mixed>
      */
     public function generate(string $userId, array $scope, string $requestKey): Operation|array
     {
         // Resolve a durable repeat before consulting fresh weather or a potentially changed configuration.
         if ($this->operations->findRequest($userId, DailyRecommendationHandler::TYPE, $requestKey) !== null) {
-            return $this->operations->start($userId, DailyRecommendationHandler::TYPE, $scope, $requestKey);
+            return $this->operations->start($userId, DailyRecommendationHandler::TYPE, $this->operationScope($scope), $requestKey);
         }
-        $configurations = $this->plan->configurations(AiTaskType::DailyRecommendation);
+        $configurations = DailyRecommendationContract::configurations($this->plan->configurations(AiTaskType::DailyRecommendation), isset($scope['selected_point']));
         $input = $this->input($userId, $scope);
         $cached = $this->cached($userId, $input, $configurations);
         if ($cached !== null) {
@@ -76,7 +77,7 @@ final readonly class DailyRecommendations
             throw new AiUnavailable();
         }
         return DB::transaction(function () use ($userId, $scope, $requestKey, $input): Operation {
-            $operation = $this->operations->start($userId, DailyRecommendationHandler::TYPE, $scope, $requestKey);
+            $operation = $this->operations->start($userId, DailyRecommendationHandler::TYPE, $this->operationScope($scope), $requestKey);
             DailyRecommendationInput::query()->firstOrCreate(
                 ['operation_id' => $operation->id],
                 ['user_id' => $userId, 'input_json' => $input, 'created_at' => CarbonImmutable::now('UTC')],
@@ -85,7 +86,7 @@ final readonly class DailyRecommendations
         });
     }
 
-    /** @param array{waterbody_id: string, date: string, timezone: string, language: string} $scope */
+    /** @param array{waterbody_id: string, date: string, timezone: string, language: string, selected_point?: array{latitude: float, longitude: float}} $scope */
     private function input(string $userId, array $scope): string
     {
         /** @var array{sections:array<string,mixed>} $facts */
@@ -95,11 +96,29 @@ final readonly class DailyRecommendations
             $scope['timezone'],
             CarbonImmutable::now('UTC')->toDateTimeImmutable(),
             $userId,
+            isset($scope['selected_point']) ? new GeoPoint($scope['selected_point']['latitude'], $scope['selected_point']['longitude']) : null,
         ));
         $inventory = $this->tackle->snapshot($userId);
         $facts['sections']['tackle'] = $inventory->facts()->toArray(CarbonImmutable::now('UTC')->toDateTimeImmutable());
-        return json_encode(['schema_version' => 'ai-input/v1', 'task_type' => AiTaskType::DailyRecommendation->value, 'language' => $scope['language'], 'facts' => $facts,
+        return json_encode(['schema_version' => isset($scope['selected_point']) ? DailyRecommendationContract::SELECTED_POINT : 'ai-input/v1', 'task_type' => AiTaskType::DailyRecommendation->value, 'language' => $scope['language'], 'facts' => $facts,
             'relevant_history' => [], 'tackle' => $inventory->contextRecords(), 'constraints' => [], 'photos' => []], JSON_THROW_ON_ERROR);
     }
 
+    /**
+     * Coordinates remain in the encrypted snapshot, never the operation JSON.
+     * @param array{waterbody_id: string, date: string, timezone: string, language: string, selected_point?: array{latitude: float, longitude: float}} $scope
+     * @return array<string, mixed>
+     */
+    private function operationScope(array $scope): array
+    {
+        if (isset($scope['selected_point'])) {
+            $point = $scope['selected_point'];
+            $scope['selected_point_digest'] = hash('sha256', json_encode([
+                $point['latitude'] === 0.0 ? 0.0 : $point['latitude'],
+                $point['longitude'] === 0.0 ? 0.0 : $point['longitude'],
+            ], JSON_THROW_ON_ERROR));
+            unset($scope['selected_point']);
+        }
+        return $scope;
+    }
 }

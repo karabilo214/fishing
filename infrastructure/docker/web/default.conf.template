@@ -50,6 +50,10 @@ server {
 
 # Mobile API.
 server {
+    # Raw nginx diagnostics include request query strings; private coordinates
+    # are diagnosed through the scrubbed application/Sentry events instead.
+    access_log off;
+    error_log /dev/null;
     listen 80;
     server_name ${API_HOST};
     client_max_body_size 26m;

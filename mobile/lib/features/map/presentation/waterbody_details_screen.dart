@@ -4,15 +4,10 @@ import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
-import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
-import 'package:fishtactix/features/fishing_session/presentation/fishing_session_entry.dart';
-import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_selection_distance.dart';
-import 'package:fishtactix/features/recommendations/presentation/recommendations_section.dart';
-import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,11 +19,13 @@ class WaterbodyDetailsScreen extends ConsumerWidget {
   const new({
     required this.waterbodyId,
     this.section,
+    this.selectedPoint,
     this.offline = false,
     super.key,
   });
   final String waterbodyId;
   final RiverSection? section;
+  final RiverSection? selectedPoint;
   final bool offline;
 
   @override
@@ -77,22 +74,6 @@ class WaterbodyDetailsScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: FishingSessionEntry(
-                            initialInput: FishingStartInput(
-                              placeName: facts.summary.name,
-                              waterbodyId: waterbodyId,
-                              point: facts.weatherLocation,
-                              section: section == null
-                                  ? null
-                                  : GridPoint.rounded(
-                                      section!.latitude,
-                                      section!.longitude,
-                                    ),
-                            ),
-                          ),
-                        ),
                         WaterbodyCard(
                           summary: facts.summary,
                           depths: facts.depths,
@@ -107,33 +88,13 @@ class WaterbodyDetailsScreen extends ConsumerWidget {
                           travel: route?.estimate,
                           travelSavedAt: route?.fetchedAt,
                           section: facts.section,
+                          selectedPoint: selectedPoint,
                           favorite: favorite,
                           onToggleFavorite: owner == null || favorite == null
                               ? null
                               : () => unawaited(
                                   _toggleFavorite(ref, owner, facts, favorite),
                                 ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
-                          ),
-                          child: Text(l10n.waterbodyRulesNotice),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
-                          ),
-                          child: Text(
-                            section == null
-                                ? l10n.waterbodyAnalysisWholeWaterbody
-                                : l10n.waterbodyAnalysisCatalogPoint,
-                          ),
-                        ),
-                        RecommendationsSection(
-                          waterbodies: [_suggested(facts)],
                         ),
                         const SizedBox(height: 16),
                       ],
@@ -144,25 +105,6 @@ class WaterbodyDetailsScreen extends ConsumerWidget {
       ),
     );
   }
-
-  static SuggestedWaterbody _suggested(WaterbodyFacts facts) =>
-      SuggestedWaterbody(
-        id: facts.summary.id,
-        name: facts.summary.name,
-        names: facts.summary.names,
-        kind: switch (facts.details?.kind) {
-          WaterbodyKind.lake => 'lake',
-          WaterbodyKind.river => 'river',
-          WaterbodyKind.reservoir => 'reservoir',
-          WaterbodyKind.regulatedLake => 'regulated_lake',
-          _ => null,
-        },
-        areaM2: facts.details?.areaM2,
-        latitude: facts.details?.centroidLatitude,
-        longitude: facts.details?.centroidLongitude,
-        distanceM: null,
-        favorite: false,
-      );
 
   static Future<void> _toggleFavorite(
     WidgetRef ref,

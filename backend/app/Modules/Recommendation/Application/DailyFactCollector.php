@@ -27,7 +27,7 @@ final readonly class DailyFactCollector
         }
         $sections = $waterbody->sections;
         foreach ($this->sources as $source) {
-            foreach ($source->collect($request, $waterbody->location) as $key => $section) {
+            foreach ($source->collect($request, $request->selectedPoint ?? $waterbody->location) as $key => $section) {
                 if (array_key_exists($key, $sections)) {
                     throw new LogicException('Duplicate daily fact source.');
                 }
@@ -47,11 +47,15 @@ final readonly class DailyFactCollector
             }
         }
 
-        return ['schema' => 'daily-recommendation-facts/v1', 'waterbody_id' => $request->waterbodyId,
+        $result = ['schema' => 'daily-recommendation-facts/v1', 'waterbody_id' => $request->waterbodyId,
             'date' => $request->date, 'timezone' => $request->timezone,
             'period' => ['start' => $request->start->format(DATE_ATOM), 'end_exclusive' => $request->end->format(DATE_ATOM)],
             'collected_at' => $request->collectedAt->format(DATE_ATOM),
-            'location_role' => 'catalogue_waterbody_reference_not_angler_position',
+            'location_role' => $request->selectedPoint === null ? 'catalogue_waterbody_reference_not_angler_position' : 'selected_fishing_point',
             'sections' => $plain, 'gaps' => $gaps];
+        if ($request->selectedPoint !== null) {
+            $result['selected_point'] = ['latitude' => $request->selectedPoint->latitude, 'longitude' => $request->selectedPoint->longitude];
+        }
+        return $result;
     }
 }

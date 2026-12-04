@@ -411,7 +411,7 @@ void main() {
             home: Scaffold(
               body: WaterbodyCard(
                 summary: const WaterbodySummary(
-                  id: 'w1',
+                  id: '11111111-1111-4111-8111-111111111111',
                   name: null,
                   distanceM: 0,
                 ),
@@ -494,7 +494,7 @@ void main() {
       expect(find.byTooltip('River'), findsOneWidget);
       expect(
         find.text('© OpenStreetMap contributors · ODbL 1.0'),
-        findsOneWidget,
+        findsNothing,
       );
       expect(
         find.byKey(const ValueKey('missing-measured-depths')),

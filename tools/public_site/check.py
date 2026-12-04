@@ -63,6 +63,8 @@ for anchor in re.findall(r'href="#([^"]+)"', page):
 with tempfile.TemporaryDirectory(prefix='fishtactix-public-check-') as folder:
     config = (ROOT / 'infrastructure/docker/web/default.conf.template').read_text()
     config = config.replace('${API_HOST}', 'api.example.test').replace('${ADMIN_HOST}', 'admin.example.test')
+    # Deterministic closed upstream for the private-query logging regression.
+    config = config.replace('set $php_upstream app:9000;', 'set $php_upstream 127.0.0.1:9;')
     target = Path(folder) / 'default.conf'
     target.write_text(config)
     container = subprocess.check_output([
@@ -131,6 +133,11 @@ with tempfile.TemporaryDirectory(prefix='fishtactix-public-check-') as folder:
             pass
         else:
             raise AssertionError('Unknown host must be rejected')
-        print('Policy source, content, assets, security headers and nginx routing passed')
+        # A failing upstream must not echo private API query parameters in nginx logs.
+        private_marker = 'private-selected-point-canary'
+        assert get('/api/v1/recommendations?selected_point[latitude]=61.123456&marker=' + private_marker, 'api.example.test')[0] == 502
+        logs = subprocess.check_output(['docker', 'logs', container], stderr=subprocess.STDOUT, text=True)
+        assert private_marker not in logs and '61.123456' not in logs, 'Private API query leaked into nginx logs'
+        print('Policy source, content, assets, security headers, nginx routing and private API logs passed')
     finally:
         subprocess.run(['docker', 'stop', container], check=True, stdout=subprocess.DEVNULL)

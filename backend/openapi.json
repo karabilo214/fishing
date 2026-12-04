@@ -3078,6 +3078,24 @@
                         }
                     },
                     {
+                        "name": "selected_point[latitude]",
+                        "in": "query",
+                        "schema": {
+                            "type": "number",
+                            "minimum": -90,
+                            "maximum": 90
+                        }
+                    },
+                    {
+                        "name": "selected_point[longitude]",
+                        "in": "query",
+                        "schema": {
+                            "type": "number",
+                            "minimum": -180,
+                            "maximum": 180
+                        }
+                    },
+                    {
                         "name": "X-Account-Scope",
                         "in": "header",
                         "description": "Optional SHA-256 of the expected account UUID. A mismatch is rejected before processing.",
@@ -6904,6 +6922,21 @@
                             "ru",
                             "uk"
                         ]
+                    },
+                    "selected_point": {
+                        "type": "object",
+                        "properties": {
+                            "latitude": {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                            },
+                            "longitude": {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                            }
+                        }
                     }
                 },
                 "required": [

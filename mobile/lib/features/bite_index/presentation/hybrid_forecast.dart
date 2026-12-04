@@ -147,6 +147,7 @@ class HybridForecastPanel extends ConsumerStatefulWidget {
     this.waterTemperatureK,
     this.weather,
     this.astronomyLongitude,
+    this.showHistory = true,
     super.key,
   });
   final String waterbodyId;
@@ -156,6 +157,7 @@ class HybridForecastPanel extends ConsumerStatefulWidget {
   final double? waterTemperatureK;
   final ForecastFacts? weather;
   final double? astronomyLongitude;
+  final bool showHistory;
   @override
   ConsumerState<HybridForecastPanel> createState() =>
       _HybridForecastPanelState();
@@ -412,66 +414,67 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                 speciesTile(model, regional: true),
             ],
           ),
-        ExpansionTile(
-          tilePadding: EdgeInsets.zero,
-          title: Row(
-            children: [
-              Expanded(child: Text(l10n.activityHistory)),
-              IconButton(
-                icon: const Icon(Icons.info_outline),
-                tooltip: l10n.activityPrivacyTitle,
-                onPressed: () => showDialog<void>(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: Text(l10n.activityPrivacyTitle),
-                    content: Text(l10n.activityPrivacyNote),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: Text(
-                          MaterialLocalizations.of(context).closeButtonLabel,
+        if (widget.showHistory)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Row(
+              children: [
+                Expanded(child: Text(l10n.activityHistory)),
+                IconButton(
+                  icon: const Icon(Icons.info_outline),
+                  tooltip: l10n.activityPrivacyTitle,
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: Text(l10n.activityPrivacyTitle),
+                      content: Text(l10n.activityPrivacyNote),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(
+                            MaterialLocalizations.of(context).closeButtonLabel,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
+              ],
+            ),
+            children: [
+              if (owner != null && best != null && best.$2.index != null)
+                FilledButton.icon(
+                  key: const ValueKey('save-current-forecast'),
+                  icon: const Icon(Icons.bookmark_add_outlined),
+                  label: Text(
+                    '${l10n.activitySave}: '
+                    '${_displaySpecies(l10n, bundle, best.$1.species)}',
+                  ),
+                  onPressed: () => saveForecast(best.$1, best.$2),
+                ),
+              if (history.isEmpty) Text(l10n.activityNoChecks),
+              for (final check in history)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(_savedLabel(l10n, bundle, check)),
+                  subtitle: check.observedCount == null
+                      ? null
+                      : Text(
+                          l10n.activityResult(
+                            '${check.observedCount}',
+                            '${check.durationSeconds! / 60}',
+                          ),
+                        ),
+                  trailing: check.observedCount != null || owner == null
+                      ? null
+                      : IconButton(
+                          tooltip: l10n.activityAddResult,
+                          icon: const Icon(Icons.edit_note),
+                          onPressed: () => _result(context, owner, check),
+                        ),
+                ),
             ],
           ),
-          children: [
-            if (owner != null && best != null && best.$2.index != null)
-              FilledButton.icon(
-                key: const ValueKey('save-current-forecast'),
-                icon: const Icon(Icons.bookmark_add_outlined),
-                label: Text(
-                  '${l10n.activitySave}: '
-                  '${_displaySpecies(l10n, bundle, best.$1.species)}',
-                ),
-                onPressed: () => saveForecast(best.$1, best.$2),
-              ),
-            if (history.isEmpty) Text(l10n.activityNoChecks),
-            for (final check in history)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(_savedLabel(l10n, bundle, check)),
-                subtitle: check.observedCount == null
-                    ? null
-                    : Text(
-                        l10n.activityResult(
-                          '${check.observedCount}',
-                          '${check.durationSeconds! / 60}',
-                        ),
-                      ),
-                trailing: check.observedCount != null || owner == null
-                    ? null
-                    : IconButton(
-                        tooltip: l10n.activityAddResult,
-                        icon: const Icon(Icons.edit_note),
-                        onPressed: () => _result(context, owner, check),
-                      ),
-              ),
-          ],
-        ),
       ],
     );
   }

@@ -26,6 +26,8 @@ import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../test/core/network/fake_adapter.dart';
+import '../test/features/map/waterbody_details_test.dart'
+    show waterbodyDetailsTests;
 
 const _id = '55555555-5555-4555-8555-555555555555';
 const _origin = GridPoint(61, 24.1);
@@ -35,6 +37,7 @@ const _origin = GridPoint(61, 24.1);
 /// Run with --no-uninstall to retain the installed app and its local database.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  waterbodyDetailsTests();
   testWidgets(
     'full local waterbody card opens offline and returns to selection',
     (tester) async {
@@ -209,10 +212,7 @@ void main() {
           () => Future<void>.delayed(const Duration(seconds: 20)),
         );
       }
-      await tester.scrollUntilVisible(
-        find.text('Sign in to get personal AI analysis.'),
-        200,
-      );
+      expect(find.text('Sign in to get personal AI analysis.'), findsNothing);
       expect(find.text('Get analysis · 1 request'), findsNothing);
       expect(adapter.requests, isEmpty);
       await tester.pageBack();

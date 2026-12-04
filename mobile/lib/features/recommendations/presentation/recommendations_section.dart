@@ -7,6 +7,7 @@ import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/core/theme/app_colors.dart';
 import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
+import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/recommendations/data/recommendation_clock.dart';
 import 'package:fishtactix/features/recommendations/data/recommendations_repository.dart';
 import 'package:fishtactix/features/recommendations/domain/recommendation.dart';
@@ -23,8 +24,9 @@ import 'package:material_ui/material_ui.dart';
 /// Read-only background refresh; a model request needs an explicit signed-in
 /// tap.
 class RecommendationsSection extends ConsumerStatefulWidget {
-  const new({required this.waterbodies, super.key});
+  const new({required this.waterbodies, this.selectedPoint, super.key});
   final List<SuggestedWaterbody> waterbodies;
+  final RiverSection? selectedPoint;
   @override
   ConsumerState<RecommendationsSection> createState() =>
       _RecommendationsSectionState();
@@ -324,6 +326,7 @@ class _RecommendationsSectionState
                   for (final day in days)
                     RecommendationScope(
                       userId: owner,
+                      selectedPoint: widget.selectedPoint,
                       waterbodyId: selected,
                       date: RecommendationScope.day(day),
                       timezone: timezone,

@@ -132,9 +132,12 @@ final readonly class InputDisclosure
                 'expires_at' => $this->select($section->expires_at, 'instant'), 'stale' => $section->stale];
         }
         $facts = ['collected_at' => $this->select($input->facts->collected_at, 'instant'), 'sections' => $sections, 'gaps' => $input->facts->gaps];
-        // The daily collector's period is needed, its catalogue UUID and reference point are not.
+        // The daily collector's period is needed; identifiers and coordinates stay private.
         if (AiTaskType::tryFrom($input->task_type) === AiTaskType::DailyRecommendation || $ranking) {
             $facts['period'] = $this->select($input->facts->period, ['start' => 'instant', 'end_exclusive' => 'instant']);
+            if (($input->facts->location_role ?? null) === 'selected_fishing_point') {
+                $facts['location_role'] = 'selected_fishing_point';
+            }
         }
         $document = ['schema_version' => $placePhoto ? self::PLACE_PHOTO_VERSION : ($ranking ? self::RANKING_VERSION : self::VERSION), 'task_type' => $input->task_type,
             'language' => $language, 'facts' => $facts];

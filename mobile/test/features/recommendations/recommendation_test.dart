@@ -5,6 +5,34 @@ import 'recommendation_fixtures.dart';
 
 void main() {
   test(
+    'selected point is exact and isolated from catalog and nearby scopes',
+    () {
+      RecommendationScope at(double latitude) => RecommendationScope(
+        userId: testOwner,
+        waterbodyId: testWaterbody,
+        date: '2026-12-02',
+        timezone: 'UTC',
+        language: 'en',
+        selectedPoint: (latitude: latitude, longitude: 24.123456),
+      );
+      const catalog = RecommendationScope(
+        userId: testOwner,
+        waterbodyId: testWaterbody,
+        date: '2026-12-02',
+        timezone: 'UTC',
+        language: 'en',
+      );
+      expect(at(61.123451), isNot(at(61.123452)));
+      expect(at(61.123451).key, isNot(catalog.key));
+      expect(at(61.123451).query['selected_point'], {
+        'latitude': 61.123451,
+        'longitude': 24.123456,
+      });
+      expect(catalog.query.containsKey('selected_point'), isFalse);
+      expect(catalog.key, '["$testWaterbody","2026-12-02","UTC","en"]');
+    },
+  );
+  test(
     'keeps model confidence subjective and uses the server freshness bound',
     () {
       final answer = RecommendationAnswer.fromJson(delivery());

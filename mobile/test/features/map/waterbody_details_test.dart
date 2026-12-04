@@ -5,13 +5,14 @@ import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
-
 import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
+import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
@@ -20,6 +21,7 @@ import 'package:fishtactix/features/map/presentation/waterbody_details_screen.da
 import 'package:fishtactix/features/recommendations/data/device_timezone.dart';
 import 'package:fishtactix/features/recommendations/data/recommendation_clock.dart';
 import 'package:fishtactix/features/recommendations/data/recommendations_repository.dart';
+import 'package:fishtactix/features/recommendations/presentation/recommendations_section.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -34,35 +36,36 @@ const _id = '11111111-1111-4111-8111-111111111111';
 const RiverSection _section = (latitude: 61.1, longitude: 24.1);
 final _stored = DateTime.utc(2026, 11, 27, 12);
 
-WaterbodyFacts _facts({bool known = false, RiverSection? section}) =>
-    WaterbodyFacts(
-      summary: const WaterbodySummary(
-        id: _id,
-        name: 'Test Lake',
-        distanceM: null,
-      ),
-      depths: WaterbodyDepths.fromJson({
-        'mode': 'C',
-        'mean_depth': null,
-        'deepest_zone': null,
-        'datasets': <Object?>[],
-        'zones': {'type': 'FeatureCollection', 'features': <Object?>[]},
-      }),
-      fetchedAt: _stored,
-      details: known
-          ? const WaterbodyDetails(
-              kind: WaterbodyKind.lake,
-              areaM2: 1000000,
-              centroidLatitude: 61,
-              centroidLongitude: 24,
-            )
-          : null,
-      weather: known ? ForecastFacts.fromJson(forecastData()) : null,
-      weatherFetchedAt: known ? _stored : null,
-      section: section,
-    );
+WaterbodyFacts _facts({
+  bool known = false,
+  RiverSection? section,
+  WaterbodyKind kind = WaterbodyKind.lake,
+}) => WaterbodyFacts(
+  summary: const WaterbodySummary(id: _id, name: 'Test Lake', distanceM: null),
+  depths: WaterbodyDepths.fromJson({
+    'mode': 'C',
+    'mean_depth': null,
+    'deepest_zone': null,
+    'datasets': <Object?>[],
+    'zones': {'type': 'FeatureCollection', 'features': <Object?>[]},
+  }),
+  fetchedAt: _stored,
+  details: known
+      ? WaterbodyDetails(
+          kind: kind,
+          areaM2: 1000000,
+          centroidLatitude: 61,
+          centroidLongitude: 24,
+        )
+      : null,
+  weather: known ? ForecastFacts.fromJson(forecastData()) : null,
+  weatherFetchedAt: known ? _stored : null,
+  section: section,
+);
 
-void main() {
+void main() => waterbodyDetailsTests();
+
+void waterbodyDetailsTests() {
   Future<void> show(
     WidgetTester tester, {
     WaterbodyFacts? facts,
@@ -70,6 +73,7 @@ void main() {
     GridPoint? origin,
     SavedTravelEstimate? route,
     RiverSection? section,
+    RiverSection? point,
     String language = 'en',
     double scale = 1,
     bool entry = false,
@@ -90,6 +94,10 @@ void main() {
       ProviderScope(
         overrides: [
           if (db != null) appDatabaseProvider.overrideWithValue(db),
+          fishingOwnerProvider.overrideWithValue('guest'),
+          activeFishingSessionProvider.overrideWith(
+            (ref, owner) => Stream.value(null),
+          ),
           if (adapter != null)
             apiClientProvider.overrideWithValue(
               ApiClient(
@@ -157,11 +165,16 @@ void main() {
                           l10n: localizations,
                         ),
                         onClose: onClose ?? () {},
+                        details: facts.details,
+                        weather: facts.weather,
+                        section: section,
+                        selectedPoint: point ?? section,
                         onOpenDetails: () => Navigator.of(context).push<void>(
                           MaterialPageRoute<void>(
                             builder: (_) => WaterbodyDetailsScreen(
                               waterbodyId: _id,
                               section: section,
+                              selectedPoint: point ?? section,
                             ),
                           ),
                         ),
@@ -186,6 +199,42 @@ void main() {
   }
 
   testWidgets(
+    'main card has concise weather and start below it; detail owns history',
+    (tester) async {
+      await show(tester, facts: _facts(known: true), entry: true);
+      expect(find.byIcon(Icons.air), findsOneWidget);
+      expect(find.byIcon(Icons.water_drop_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.thermostat_outlined), findsNothing);
+      expect(find.text('Weather data from MET Norway'), findsNothing);
+      expect(find.byType(RecommendationsSection), findsOneWidget);
+      expect(
+        tester
+            .widget<HybridForecastPanel>(find.byType(HybridForecastPanel))
+            .showHistory,
+        isFalse,
+      );
+      expect(
+        tester.getTopLeft(find.byKey(const ValueKey('fishing-entry'))).dy,
+        greaterThan(
+          tester.getTopLeft(find.byIcon(Icons.water_drop_outlined)).dy,
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('open-waterbody-details')));
+      await tester.pumpAndSettle();
+      expect(find.byType(RecommendationsSection), findsNothing);
+      expect(find.byIcon(Icons.thermostat_outlined), findsOneWidget);
+      expect(find.text('Weather data from MET Norway'), findsNothing);
+      expect(
+        tester
+            .widget<HybridForecastPanel>(find.byType(HybridForecastPanel))
+            .showHistory,
+        isTrue,
+      );
+      await close(tester);
+    },
+  );
+
+  testWidgets(
     'unknown facts do not claim there is no road or that fishing is allowed',
     (tester) async {
       await show(tester, facts: _facts());
@@ -194,7 +243,7 @@ void main() {
       expect(find.text('Weather data is unavailable.'), findsOneWidget);
       expect(find.text('No road route found'), findsNothing);
       expect(find.text('No data'), findsOneWidget);
-      expect(find.text('Sign in to get personal AI analysis.'), findsOneWidget);
+      expect(find.text('Sign in to get personal AI analysis.'), findsNothing);
       expect(find.text('Get analysis · 1 request'), findsNothing);
       await close(tester);
     },
@@ -300,7 +349,7 @@ void main() {
       expect(watched?.section, _section);
       expect(
         find.textContaining('not the selected river section'),
-        findsOneWidget,
+        findsNothing,
       );
       await tester.pageBack();
       await tester.pumpAndSettle();
@@ -313,75 +362,93 @@ void main() {
     },
   );
 
-  testWidgets(
-    'verified full card sends only the catalog scope on an explicit tap',
-    (tester) async {
-      const owner = '22222222-2222-4222-8222-222222222222';
-      final db = AppDatabase(NativeDatabase.memory());
-      addTearDown(db.close);
-      await db
-          .into(db.syncState)
-          .insert(
-            SyncStateCompanion.insert(
-              key: 'account',
-              value: jsonEncode({'id': owner, 'email_verified': true}),
-            ),
+  for (final kind in [WaterbodyKind.lake, WaterbodyKind.river]) {
+    testWidgets(
+      'main $kind card uses selected point on explicit analysis tap',
+      (tester) async {
+        const owner = '22222222-2222-4222-8222-222222222222';
+        final db = AppDatabase(NativeDatabase.memory());
+        addTearDown(db.close);
+        await db
+            .into(db.syncState)
+            .insert(
+              SyncStateCompanion.insert(
+                key: 'account',
+                value: jsonEncode({'id': owner, 'email_verified': true}),
+              ),
+            );
+        final adapter = FakeAdapter()
+          ..on('GET', '/recommendations', (_) => json(200, {'data': null}))
+          ..on(
+            'POST',
+            '/recommendations/generate',
+            (_) => json(503, {
+              'code': 'ai_provider_unavailable',
+              'title': 'AI disabled in widget test',
+            }),
           );
-      final adapter = FakeAdapter()
-        ..on('GET', '/recommendations', (_) => json(200, {'data': null}))
-        ..on(
-          'POST',
-          '/recommendations/generate',
-          (_) => json(503, {
-            'code': 'ai_provider_unavailable',
-            'title': 'AI disabled in widget test',
-          }),
+        await show(
+          tester,
+          facts: _facts(
+            known: true,
+            section: kind == WaterbodyKind.river ? _section : null,
+            kind: kind,
+          ),
+          section: kind == WaterbodyKind.river ? _section : null,
+          point: _section,
+          db: db,
+          adapter: adapter,
+          analysisOwner: owner,
+          entry: true,
         );
-      await show(
-        tester,
-        facts: _facts(section: _section),
-        section: _section,
-        db: db,
-        adapter: adapter,
-        analysisOwner: owner,
-      );
-      expect(
-        find.textContaining('not the selected river section'),
-        findsOneWidget,
-      );
-      expect(adapter.requests, hasLength(1));
-      final query = adapter.requests.single.queryParameters;
-      expect(query['waterbody_id'], _id);
-      expect(query.keys.toSet(), {
-        'waterbody_id',
-        'date',
-        'timezone',
-        'language',
-      });
-      final button = find.text('Get analysis · 1 request');
-      await tester.scrollUntilVisible(button, 200);
-      await tester.tap(button);
-      await tester.pumpAndSettle();
-      final posts = adapter.requests
-          .where((request) => request.method == 'POST')
-          .toList();
-      expect(posts, hasLength(1));
-      expect(posts.single.path, '/recommendations/generate');
-      final data = posts.single.data as Map;
-      expect(data['waterbody_id'], _id);
-      expect(data.keys.toSet(), {
-        'waterbody_id',
-        'date',
-        'timezone',
-        'language',
-      });
-      expect(
-        find.text('The request failed; no quota was consumed.'),
-        findsOneWidget,
-      );
-      await close(tester);
-    },
-  );
+        expect(
+          find.textContaining('not the selected river section'),
+          findsNothing,
+        );
+        expect(adapter.requests, hasLength(1));
+        final query = adapter.requests.single.queryParameters;
+        expect(query['waterbody_id'], _id);
+        expect(query['selected_point'], {
+          'latitude': _section.latitude,
+          'longitude': _section.longitude,
+        });
+        expect(query.keys.toSet(), {
+          'waterbody_id',
+          'date',
+          'timezone',
+          'language',
+          'selected_point',
+        });
+        final button = find.text('Get analysis · 1 request');
+        await tester.scrollUntilVisible(button, 200);
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        final posts = adapter.requests
+            .where((request) => request.method == 'POST')
+            .toList();
+        expect(posts, hasLength(1));
+        expect(posts.single.path, '/recommendations/generate');
+        final data = posts.single.data as Map;
+        expect(data['waterbody_id'], _id);
+        expect(data['selected_point'], {
+          'latitude': _section.latitude,
+          'longitude': _section.longitude,
+        });
+        expect(data.keys.toSet(), {
+          'waterbody_id',
+          'date',
+          'timezone',
+          'language',
+          'selected_point',
+        });
+        expect(
+          find.text('The request failed; no quota was consumed.'),
+          findsOneWidget,
+        );
+        await close(tester);
+      },
+    );
+  }
 
   for (final language in ['en', 'de', 'ru', 'uk']) {
     testWidgets(

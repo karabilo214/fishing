@@ -59,7 +59,9 @@ class _Offline extends _Selection {
 }
 
 class _Found extends _Selection {
-  const new(this.facts, {this.offline = false});
+  const new(this.facts, {required this.selectedPoint, this.offline = false});
+
+  final RiverSection selectedPoint;
 
   final WaterbodyFacts facts;
 
@@ -200,6 +202,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   /// facts that are missing or older than [WaterbodyFacts.refreshAfter].
   Future<void> _select(LatLng at) async {
     final request = ++_request;
+    final selectedPoint = (latitude: at.latitude, longitude: at.longitude);
     final cached = await _repo.savedAt(at.latitude, at.longitude);
     final saved = cached == null
         ? null
@@ -208,7 +211,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       return;
     }
     await _show(
-      saved == null ? const _Loading() : _Found(saved),
+      saved == null
+          ? const _Loading()
+          : _Found(saved, selectedPoint: selectedPoint),
       frame: saved?.section != null,
     );
     _Selection next;
@@ -218,7 +223,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       if (saved != null &&
           candidate?.id == saved.summary.id &&
           !saved.isStale(DateTime.now())) {
-        next = _Found(saved);
+        next = _Found(saved, selectedPoint: selectedPoint);
       } else {
         final fresh = candidate == null
             ? null
@@ -229,12 +234,19 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               );
         next = fresh == null
             ? const _Missing()
-            : _Found(await _repo.atSection(fresh, at.latitude, at.longitude));
+            : _Found(
+                await _repo.atSection(fresh, at.latitude, at.longitude),
+                selectedPoint: selectedPoint,
+              );
       }
     } on NetworkFailure {
-      next = saved == null ? const _Offline() : _Found(saved, offline: true);
+      next = saved == null
+          ? const _Offline()
+          : _Found(saved, selectedPoint: selectedPoint, offline: true);
     } on AppFailure {
-      next = saved == null ? const _Missing() : _Found(saved);
+      next = saved == null
+          ? const _Missing()
+          : _Found(saved, selectedPoint: selectedPoint);
     }
     if (mounted && request == _request) {
       await _show(next);
@@ -282,7 +294,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     try {
       final updated = await _repo.refreshWeather(facts);
       if (mounted && request == _request) {
-        setState(() => _selection = _Found(updated));
+        final current = _selection;
+        if (current is _Found) {
+          setState(
+            () => _selection = _Found(
+              updated,
+              selectedPoint: current.selectedPoint,
+            ),
+          );
+        }
       }
     } on AppFailure {
       // Keep the saved weather, if any, with its time.
@@ -767,9 +787,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       ),
       _Missing() => _Hint(text: l10n.mapNoWaterbody, icon: Icons.water),
       _Offline() => _Hint(text: l10n.mapOffline, icon: Icons.cloud_off),
-      _Found(:final facts, :final offline) => _card(
+      _Found(:final facts, :final offline, :final selectedPoint) => _card(
         facts,
         offline: offline,
+        selectedPoint: selectedPoint,
         format: format,
         userPoint: userPoint,
       ),
@@ -779,6 +800,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Widget _card(
     WaterbodyFacts facts, {
     required bool offline,
+    required RiverSection selectedPoint,
     required MeasurementFormatter format,
     required GridPoint? userPoint,
   }) {
@@ -821,6 +843,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       details: local.details,
       distanceM: _distanceToSelection(local, userPoint),
       section: local.section,
+      selectedPoint: selectedPoint,
       weather: local.weather,
       travel: route?.estimate,
       weatherSavedAt: local.weatherFetchedAt,
@@ -831,6 +854,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             builder: (_) => WaterbodyDetailsScreen(
               waterbodyId: local.summary.id,
               section: local.section,
+              selectedPoint: selectedPoint,
               offline: offline,
             ),
           ),

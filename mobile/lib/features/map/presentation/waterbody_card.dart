@@ -4,8 +4,12 @@ import 'package:fishtactix/core/theme/app_colors.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_session_entry.dart';
+import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
+import 'package:fishtactix/features/recommendations/presentation/recommendations_section.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_labels.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -29,6 +33,7 @@ class WaterbodyCard extends ConsumerWidget {
     this.travel,
     this.waterTemperatureK,
     this.section,
+    this.selectedPoint,
     this.favorite,
     this.onToggleFavorite,
     this.onOpenDetails,
@@ -64,6 +69,7 @@ class WaterbodyCard extends ConsumerWidget {
   /// Source water measurement in kelvins; never the air temperature.
   final double? waterTemperatureK;
   final RiverSection? section;
+  final RiverSection? selectedPoint;
 
   /// Null hides the star (no owner yet).
   final bool? favorite;
@@ -85,8 +91,12 @@ class WaterbodyCard extends ConsumerWidget {
     final max = depths.deepestMaxM;
     final mean = depths.meanDepthM;
     final saved = savedAt;
+    final depthAttributions = depths.attributions
+        .where((credit) => !credit.contains('OpenStreetMap'))
+        .toList();
     final now = ref.watch(activityClockProvider).value ?? DateTime.now();
     final selected = section;
+    final chosen = selectedPoint ?? section;
     final estimate = selected == null
         ? ref.watch(surfaceTemperatureProvider(summary.id)).value
         : ref
@@ -300,19 +310,20 @@ class WaterbodyCard extends ConsumerWidget {
                         label: l10n.weatherPressure,
                         value: format.pressure(current.pressurePa),
                       ),
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.thermostat_outlined,
-                      label: l10n.waterbodyAirTemperature,
-                      value: format.temperature(current.airTemperatureK),
-                    ),
+                    if (expanded)
+                      _WaterbodyFact(
+                        showLabel: expanded,
+                        icon: Icons.thermostat_outlined,
+                        label: l10n.waterbodyAirTemperature,
+                        value: format.temperature(current.airTemperatureK),
+                      ),
                     _WaterbodyFact(
                       showLabel: expanded,
                       icon: Icons.air,
                       label: l10n.waterbodyWind,
                       value: format.speed(current.windSpeed),
                     ),
-                    if (sky != null)
+                    if (expanded && sky != null)
                       _WaterbodyFact(
                         showLabel: expanded,
                         icon: sky.icon(night: isNight(current.symbol)),
@@ -341,6 +352,19 @@ class WaterbodyCard extends ConsumerWidget {
                 );
               },
             ),
+            const SizedBox(height: 12),
+            FishingSessionEntry(
+              initialInput: FishingStartInput(
+                placeName: summary.name,
+                waterbodyId: summary.id,
+                point: chosen == null
+                    ? null
+                    : GridPoint.rounded(chosen.latitude, chosen.longitude),
+                section: section == null
+                    ? null
+                    : GridPoint.rounded(section!.latitude, section!.longitude),
+              ),
+            ),
             if (expanded && weatherSavedAt != null)
               Text(
                 l10n.waterbodyWeatherSavedAt(_date(weatherSavedAt!, l10n)),
@@ -351,7 +375,6 @@ class WaterbodyCard extends ConsumerWidget {
                 l10n.weatherUpdated(_date(weather!.updatedAt, l10n)),
                 style: theme.textTheme.bodySmall,
               ),
-              Text(weather!.attribution, style: theme.textTheme.bodySmall),
             ],
             if (expanded && travelSavedAt != null)
               Text(
@@ -375,19 +398,36 @@ class WaterbodyCard extends ConsumerWidget {
               meanDepthM: depths.meanDepthM,
               waterTemperatureK: waterTemperatureK,
               weather: weather,
+              showHistory: expanded,
             ),
-            const SizedBox(height: 4),
-            if (details?.source == 'osm-rivers') ...[
-              const SizedBox(height: 8),
-              Text(
-                '© OpenStreetMap contributors · ODbL 1.0',
-                style: theme.textTheme.bodySmall,
+            if (!expanded)
+              RecommendationsSection(
+                waterbodies: [
+                  SuggestedWaterbody(
+                    id: summary.id,
+                    name: summary.name,
+                    names: summary.names,
+                    kind: switch (details?.kind) {
+                      WaterbodyKind.lake => 'lake',
+                      WaterbodyKind.river => 'river',
+                      WaterbodyKind.reservoir => 'reservoir',
+                      WaterbodyKind.regulatedLake => 'regulated_lake',
+                      _ => null,
+                    },
+                    areaM2: details?.areaM2,
+                    latitude: details?.centroidLatitude,
+                    longitude: details?.centroidLongitude,
+                    distanceM: null,
+                    favorite: false,
+                  ),
+                ],
+                selectedPoint: selectedPoint ?? section,
               ),
-            ],
-            if (depths.attributions.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            if (depthAttributions.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
-                l10n.depthSources(depths.attributions.join(', ')),
+                l10n.depthSources(depthAttributions.join(', ')),
                 style: theme.textTheme.bodySmall,
               ),
             ],

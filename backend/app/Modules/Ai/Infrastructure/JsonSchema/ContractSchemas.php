@@ -13,6 +13,7 @@ use stdClass;
 final readonly class ContractSchemas
 {
     private const array SCHEMAS = [
+        'ai-daily-point-input/v1' => ['input', 'ai-daily-point-input.v1.json', '774af332ffc2e555f2476d66cf831ab886f603a5dfb51cbb3836bb4136c571b3'],
         'ai-place-photo-analysis-output/v1' => ['output', 'ai-place-photo-analysis-output.v1.json', '4e260be712cdaef67789136f77e1aa225e194210c77f5a7fdc5e97e0f8c4c059'],
 
         'ai-place-photo-analysis-input/v1' => ['input', 'ai-place-photo-analysis-input.v1.json', 'dd1830f6c718cbdbe99d1840581d7d4740f68b7103e0076bedfbb80d6b4ea556'],
@@ -47,6 +48,9 @@ final readonly class ContractSchemas
 
     public function read(AiTaskType $task, AiContractDirection $direction, string $version): string
     {
+        if ($version === 'ai-daily-point-input/v1' && $task !== AiTaskType::DailyRecommendation) {
+            throw new AiConfigurationUnavailable();
+        }
         if (str_starts_with($version, 'ai-place-photo-analysis-') && $task !== AiTaskType::PhotoAnalysis) {
             throw new AiConfigurationUnavailable();
         }

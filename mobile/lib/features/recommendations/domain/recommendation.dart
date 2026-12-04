@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:flutter/foundation.dart' show immutable;
 
 abstract interface class RecommendationContext {
@@ -22,6 +23,7 @@ class RecommendationScope implements RecommendationContext {
     required this.date,
     required this.timezone,
     required this.language,
+    this.selectedPoint,
   });
 
   @override
@@ -30,15 +32,28 @@ class RecommendationScope implements RecommendationContext {
   final String date;
   final String timezone;
   final String language;
+  final RiverSection? selectedPoint;
 
   @override
-  String get key => jsonEncode([waterbodyId, date, timezone, language]);
+  String get key => jsonEncode([
+    waterbodyId,
+    date,
+    timezone,
+    language,
+    if (selectedPoint != null) selectedPoint!.latitude,
+    if (selectedPoint != null) selectedPoint!.longitude,
+  ]);
   @override
   Map<String, Object?> get query => {
     'waterbody_id': waterbodyId,
     'date': date,
     'timezone': timezone,
     'language': language,
+    if (selectedPoint != null)
+      'selected_point': {
+        'latitude': selectedPoint!.latitude,
+        'longitude': selectedPoint!.longitude,
+      },
   };
 
   @override

@@ -88,7 +88,7 @@ void main() {
                     child: Builder(
                       builder: (context) => WaterbodyCard(
                         summary: const WaterbodySummary(
-                          id: 'fixture',
+                          id: '11111111-1111-4111-8111-111111111111',
                           name: 'Fixture',
                           distanceM: null,
                         ),
@@ -214,7 +214,7 @@ void main() {
             home: Scaffold(
               body: SingleChildScrollView(
                 child: HybridForecastPanel(
-                  waterbodyId: 'fixture',
+                  waterbodyId: '11111111-1111-4111-8111-111111111111',
                   latitude: 61,
                   astronomyLongitude: 25,
                 ),
