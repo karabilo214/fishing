@@ -12,6 +12,7 @@ import 'package:fishtactix/features/fishing_experience/domain/experience_context
 import 'package:fishtactix/features/fishing_experience/domain/experience_events.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_snapshot_builder.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/features/hydrology/domain/surface_temperature.dart';
@@ -44,6 +45,14 @@ class FishingSpeciesSuggestions {
   final bool regional;
   final String? geographyScope;
   final String? contextName;
+}
+
+/// A selected forecast location is separate from immutable session history.
+class FishingForecastContext {
+  const new({this.input, this.point});
+  final FishingStartInput? input;
+  final GridPoint? point;
+  String? get waterbodyId => input?.waterbodyId;
 }
 
 /// Shares the existing model and assessment, without filling unknown inputs.
@@ -99,7 +108,17 @@ final fishingSpeciesSuggestionsProvider = StreamProvider.autoDispose
           .watch(key.owner, key.id, bundle, now);
     });
 
-/// No API client, refresh-capable providers, or writes are used here.
+// Explicit family arguments identify the owner-scoped session.
+// ignore: specify_nonobvious_property_types
+final fishingForecastContextProvider = StreamProvider.autoDispose
+    .family<FishingForecastContext?, FishingSessionKey>((ref, key) {
+      ref.watch(mediaOwnerContextProvider);
+      return ref
+          .watch(fishingSpeciesSuggestionsRepositoryProvider)
+          .watchContext(key.owner, key.id);
+    });
+
+/// Source caches are read only; explicit forecast selection is local UI state.
 class FishingSpeciesSuggestionsRepository {
   new(this.db, {required this.isOwner, required this.epoch});
   final AppDatabase db;
@@ -107,6 +126,170 @@ class FishingSpeciesSuggestionsRepository {
   final int Function() epoch;
   bool _closed = false;
   void dispose() => _closed = true;
+
+  static String contextKey(String owner, String id) =>
+      'fishing-forecast-context/v1/$owner/$id';
+
+  Future<List<FishingEventRow>> _pointChanges(String owner, String id) =>
+      (db.select(db.fishingEvents)
+            ..where(
+              (r) =>
+                  r.ownerId.equals(owner) &
+                  r.sessionId.equals(id) &
+                  r.type.equals(FishingEventType.pointChange.wire),
+            )
+            ..orderBy([
+              (r) => OrderingTerm.asc(r.occurredAt),
+              (r) => OrderingTerm.asc(r.localOrdinal),
+              (r) => OrderingTerm.asc(r.id),
+            ]))
+          .get();
+
+  String _pointRevision(List<FishingEventRow> rows) => jsonEncode([
+    for (final row in rows)
+      {'id': row.id, 'version': row.version, 'deleted': row.deleted},
+  ]);
+
+  Future<FishingSession?> _active(String owner, String id) async {
+    final row =
+        await (db.select(db.fishingSessions)
+              ..where((r) => r.ownerId.equals(owner) & r.id.equals(id)))
+            .getSingleOrNull();
+    if (row == null || row.status != 'active') return null;
+    final session = FishingSession.fromJson(_object(jsonDecode(row.payload)));
+    if (session.id != id ||
+        session.ownerId != owner ||
+        session.version != row.version ||
+        session.status != row.status ||
+        session.startedAt != row.startedAt ||
+        session.endedAt != row.endedAt) {
+      return null;
+    }
+    return session;
+  }
+
+  Future<FishingForecastContext> _context(
+    String owner,
+    String id,
+    FishingStartInput initial,
+  ) async {
+    final changes = await _pointChanges(owner, id);
+    final saved = await (db.select(
+      db.syncState,
+    )..where((r) => r.key.equals(contextKey(owner, id)))).getSingleOrNull();
+    if (saved != null) {
+      try {
+        final data = _object(jsonDecode(saved.value));
+        if (data['point_revision'] == _pointRevision(changes)) {
+          final input = FishingStartInput.fromJson(_object(data['input']));
+          return FishingForecastContext(
+            input: input,
+            point: input.section ?? input.point,
+          );
+        }
+      } on Object {
+        // A damaged view preference does not replace persisted history.
+      }
+    }
+    final latest = changes.where((r) => !r.deleted).lastOrNull;
+    if (latest != null) {
+      final event = FishingSessionEvent.fromJson(
+        _object(jsonDecode(latest.payload)),
+      );
+      if (event.id != latest.id ||
+          event.ownerId != owner ||
+          event.sessionId != id ||
+          event.version != latest.version ||
+          event.deleted != latest.deleted ||
+          event.type != FishingEventType.pointChange) {
+        throw const FormatException('Invalid current fishing point.');
+      }
+      // A point-change mark never inherits the previous waterbody.
+      return FishingForecastContext(point: event.place.point);
+    }
+    return FishingForecastContext(
+      input: initial,
+      point: initial.section ?? initial.point,
+    );
+  }
+
+  Future<bool> selectForecastContext(
+    String owner,
+    String id,
+    FishingStartInput input, {
+    bool Function()? selectionIsCurrent,
+  }) async {
+    bool selectionCurrent() => selectionIsCurrent?.call() ?? true;
+    if (!selectionCurrent()) return false;
+    if (input.waterbodyId == null || _closed || !isOwner(owner)) return false;
+    final captured = epoch();
+    try {
+      final generation = await _generation();
+      final revision = _pointRevision(await _pointChanges(owner, id));
+      return await db.transaction(() async {
+        if (!selectionCurrent() ||
+            !await _allowed(owner, captured, generation) ||
+            await _active(owner, id) == null ||
+            revision != _pointRevision(await _pointChanges(owner, id))) {
+          return false;
+        }
+        final selected = FishingStartInput(
+          waterbodyId: input.waterbodyId,
+          placeName: input.placeName,
+          point: input.point,
+          section: input.section,
+        );
+        await db
+            .into(db.syncState)
+            .insertOnConflictUpdate(
+              SyncStateCompanion.insert(
+                key: contextKey(owner, id),
+                value: jsonEncode({
+                  'input': selected.toJson(),
+                  'point_revision': revision,
+                }),
+              ),
+            );
+        if (!selectionCurrent() ||
+            !await _allowed(owner, captured, generation)) {
+          throw const FormatException('Fishing selection changed.');
+        }
+        return true;
+      });
+    } on Object {
+      return false;
+    }
+  }
+
+  Stream<FishingForecastContext?> watchContext(String owner, String id) async* {
+    if (_closed) {
+      yield null;
+      return;
+    }
+    final captured = epoch();
+    final generation = await _generation();
+    yield* db
+        .customSelect(
+          'SELECT 1 AS fishing_forecast_context WHERE ? = ? AND ? = ?',
+          variables: [
+            Variable<String>(owner),
+            Variable<String>(owner),
+            Variable<String>(id),
+            Variable<String>(id),
+          ],
+          readsFrom: {db.fishingSessions, db.fishingEvents, db.syncState},
+        )
+        .watch()
+        .asyncMap(
+          (_) => db.transaction(() async {
+            if (!await _allowed(owner, captured, generation)) return null;
+            final session = await _active(owner, id);
+            if (session == null) return null;
+            final context = await _context(owner, id, session.input);
+            return await _allowed(owner, captured, generation) ? context : null;
+          }),
+        );
+  }
 
   Stream<FishingSpeciesSuggestions?> watch(
     String owner,
@@ -130,6 +313,7 @@ class FishingSpeciesSuggestionsRepository {
           variables: [Variable<String>(owner), Variable<String>(owner)],
           readsFrom: {
             db.fishingSessions,
+            db.fishingEvents,
             db.waterbodyFishSnapshots,
             db.waterbodyCards,
             db.weatherSnapshots,
@@ -215,8 +399,9 @@ class FishingSpeciesSuggestionsRepository {
             session.endedAt != row.endedAt) {
           return null;
         }
-        final input = session.input;
-        final body = input.waterbodyId;
+        final context = await _context(owner, id, session.input);
+        final input = context.input;
+        final body = input?.waterbodyId;
         FishingSpeciesSuggestions unavailable(String reason) =>
             FishingSpeciesSuggestions(
               assessedAt: now,
@@ -224,14 +409,18 @@ class FishingSpeciesSuggestionsRepository {
               items: [],
               unavailableReason: reason,
             );
-        if (body == null) return unavailable('waterbody_unknown');
+        if (body == null || input == null) {
+          return unavailable('waterbody_unknown');
+        }
         final card = await (db.select(
           db.waterbodyCards,
         )..where((r) => r.id.equals(body))).getSingleOrNull();
         WaterbodyDetails? details;
         if (card?.details != null) {
           final raw = _object(jsonDecode(card!.details!));
-          if (raw['id'] != body) return unavailable('invalid_waterbody_cache');
+          if (raw.containsKey('id') && raw['id'] != body) {
+            return unavailable('invalid_waterbody_cache');
+          }
           details = WaterbodyDetails.fromJson(raw);
         }
         final point =

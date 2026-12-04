@@ -1,5 +1,8 @@
-// Localized summaries retain formatter indentation inside slivers.
+// Localized declarative widgets retain readable formatter layout.
 // ignore_for_file: lines_longer_than_80_chars
+import 'package:fishtactix/core/widgets/information_notice.dart';
+import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
+// Localized summaries retain formatter indentation inside slivers.
 import 'package:fishtactix/features/species/data/species_repository.dart';
 import 'package:fishtactix/features/species/domain/species_catalog.dart';
 import 'package:fishtactix/features/species/presentation/species_details_screen.dart';
@@ -28,7 +31,21 @@ class _SpeciesScreenState extends ConsumerState<SpeciesScreen> {
     final l = AppLocalizations.of(context);
     final catalog = ref.watch(speciesCatalogProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.speciesTitle)),
+      appBar: AppBar(
+        title: Text(l.speciesTitle),
+        actions: [
+          IconButton(
+            key: const ValueKey('species-download'),
+            tooltip: catalog.asData?.value.active == null
+                ? l.speciesDownload
+                : l.speciesRefresh,
+            onPressed: catalog.asData?.value.phase == 'downloading'
+                ? null
+                : () => ref.read(speciesRepositoryProvider).download(),
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
       body: catalog.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: Text(l.speciesDownloadFailed)),
@@ -47,20 +64,11 @@ class _SpeciesScreenState extends ConsumerState<SpeciesScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       if (metadata == null) Text(l.speciesNotDownloaded),
-                      if (metadata != null) ...[
-                        Text(
-                          '${metadata.count} · ${l.speciesSaved}: ${DateFormat.yMd(l.localeName).add_Hm().format(status.downloadedAt!.toLocal())}',
+                      if (metadata != null)
+                        InformationNotice(
+                          text:
+                              '${l.speciesSaved}${status.downloadedAt == null ? '' : ': ${DateFormat.yMd(l.localeName).add_Hm().format(status.downloadedAt!.toLocal())}'}',
                         ),
-                        ExpansionTile(
-                          title: Text(l.speciesCatalogVersion),
-                          children: [
-                            SelectableText(metadata.version),
-                            Text(
-                              '${l.speciesPublished}: ${DateFormat.yMd(l.localeName).add_Hm().format(metadata.publishedAt.toLocal())}',
-                            ),
-                          ],
-                        ),
-                      ],
                       if (downloading) ...[
                         const LinearProgressIndicator(),
                         Text(l.speciesDownloading),
@@ -68,19 +76,6 @@ class _SpeciesScreenState extends ConsumerState<SpeciesScreen> {
                       ],
                       if (status.phase == 'failed')
                         Text(l.speciesDownloadFailed),
-                      FilledButton(
-                        key: const ValueKey('species-download'),
-                        onPressed: downloading
-                            ? null
-                            : () => ref
-                                  .read(speciesRepositoryProvider)
-                                  .download(),
-                        child: Text(
-                          metadata == null
-                              ? l.speciesDownload
-                              : l.speciesRefresh,
-                        ),
-                      ),
                       TextField(
                         key: const ValueKey('species-search'),
                         decoration: InputDecoration(
@@ -127,9 +122,6 @@ class _SpeciesScreenState extends ConsumerState<SpeciesScreen> {
                             itemCount: page.items.length,
                             itemBuilder: (context, index) {
                               final taxon = page.items[index];
-                              final names = taxon.names(
-                                l.localeName.split(RegExp('[-_]')).first,
-                              );
                               return Card(
                                 child: InkWell(
                                   key: ValueKey('species-${taxon.id}'),
@@ -156,24 +148,30 @@ class _SpeciesScreenState extends ConsumerState<SpeciesScreen> {
                                   },
                                   child: Padding(
                                     padding: const EdgeInsets.all(16),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                    child: Row(
                                       children: [
-                                        Text(
-                                          speciesLocalLabel(
-                                            taxon,
-                                            l.localeName,
+                                        const FishIcon(size: 28),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                speciesLocalLabel(
+                                                  taxon,
+                                                  l.localeName,
+                                                ),
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .titleMedium,
+                                              ),
+                                              Text(taxon.scientificName),
+                                            ],
                                           ),
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleMedium,
                                         ),
-                                        Text(taxon.scientificName),
-                                        if (names.isEmpty)
-                                          Text(l.speciesNoLocalName),
                                       ],
                                     ),
                                   ),

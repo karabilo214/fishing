@@ -1,5 +1,6 @@
 {
   "@@locale": "uk",
+  "informationButton": "Інформація",
   "appTitle": "FishTactix",
   "navHome": "Головна",
   "navMap": "Клювання",
@@ -636,7 +637,7 @@
   "mediaWaterbody": "Водойма",
   "mediaTackle": "Снасть",
   "mediaGeneral": "Інше приватне фото",
-  "mediaKeepOriginal": "Зберігати оригінали майбутніх фото на цьому пристрої",
+  "mediaKeepOriginal": "Зберігати оригінали локально",
   "mediaOriginalNotice": "Оригінали залишаються приватними на пристрої та не завантажуються. Зміна налаштування не видаляє попередні фото.",
   "mediaEmpty": "Приватних фотографій поки немає.",
   "mediaNormal": "Звичайна копія",
@@ -808,6 +809,8 @@
   "speciesEditorialNotes": "Редакційне пояснення FishTactix",
   "speciesEditorialSource": "Редакційна версія",
   "fishingStart": "Почати риболовлю",
+  "fishingGoTo": "Перейти до риболовлі",
+  "fishingFinish": "Закінчити риболовлю",
   "fishingResume": "Продовжити риболовлю",
   "fishingNew": "Нова риболовля",
   "fishingActive": "Риболовля триває",
@@ -926,7 +929,7 @@
       }
     }
   },
-  "fishingLocalOnly": "Збережено на цьому пристрої. Синхронізація риболовель поки недоступна.",
+  "fishingLocalOnly": "Дані доступні на цьому пристрої без мережі. Синхронізація доступна після входу в обліковий запис.",
   "sourcesTitle": "Джерела даних і ліцензії",
   "sourcesWebsite": "Відкрити на сайті",
   "softwareLicenses": "Ліцензії компонентів",
@@ -1106,5 +1109,7 @@
   "fishingSyncHistoryTitle": "Синхронізація риболовель",
   "fishingSyncCompletionResolved": "Час завершення узгоджено. Локальний варіант збережено.",
   "fishingSyncHistoryPreserved": "Локальну історію збережено.",
-  "fishingSyncNotDelivered": "Ще не синхронізовано. Локальні записи збережено."
+  "fishingSyncNotDelivered": "Ще не синхронізовано. Локальні записи збережено.",
+  "fishingDelete": "Видалити риболовлю",
+  "fishingDeleteNotice": "Риболовля більше не відображатиметься у збережених. Її історія залишиться в базі з позначкою про видалення."
 }

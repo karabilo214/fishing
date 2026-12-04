@@ -24,9 +24,15 @@ import 'package:material_ui/material_ui.dart';
 /// Read-only background refresh; a model request needs an explicit signed-in
 /// tap.
 class RecommendationsSection extends ConsumerStatefulWidget {
-  const new({required this.waterbodies, this.selectedPoint, super.key});
+  const new({
+    required this.waterbodies,
+    this.selectedPoint,
+    this.embedded = false,
+    super.key,
+  });
   final List<SuggestedWaterbody> waterbodies;
   final RiverSection? selectedPoint;
+  final bool embedded;
   @override
   ConsumerState<RecommendationsSection> createState() =>
       _RecommendationsSectionState();
@@ -191,6 +197,9 @@ class _RecommendationsSectionState
     }
   }
 
+  Widget _frame({required Widget child}) =>
+      widget.embedded ? child : Card(child: child);
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -207,9 +216,9 @@ class _RecommendationsSectionState
       _signature = '';
       _scopes = const [];
       _epoch++;
-      return Card(
+      return _frame(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: widget.embedded ? EdgeInsets.zero : const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -232,9 +241,9 @@ class _RecommendationsSectionState
       _signature = '';
       _scopes = const [];
       _epoch++;
-      return Card(
+      return _frame(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: widget.embedded ? EdgeInsets.zero : const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -250,9 +259,9 @@ class _RecommendationsSectionState
     final selected = ids.contains(_selected)
         ? _selected!
         : widget.waterbodies.first.id;
-    return Card(
+    return _frame(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: widget.embedded ? EdgeInsets.zero : const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

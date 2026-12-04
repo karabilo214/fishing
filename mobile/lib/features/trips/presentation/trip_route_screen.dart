@@ -1,13 +1,15 @@
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
+import 'package:fishtactix/core/widgets/explanation_button.dart';
 import 'package:fishtactix/features/trips/data/trip_preview_repository.dart';
 import 'package:fishtactix/features/trips/data/trips_repository.dart';
+import 'package:fishtactix/features/trips/domain/trip_arrival_calculator.dart';
 import 'package:fishtactix/features/trips/domain/trip_draft.dart';
 import 'package:fishtactix/features/trips/domain/trip_preview.dart';
 import 'package:fishtactix/features/trips/domain/trip_timing.dart';
 import 'package:fishtactix/features/trips/domain/trip_values.dart';
 import 'package:fishtactix/features/trips/presentation/trip_forecast_view.dart';
-import 'package:fishtactix/features/trips/presentation/trip_place_credits.dart';
 import 'package:fishtactix/features/trips/presentation/trip_planning_form.dart';
 import 'package:fishtactix/features/trips/presentation/trip_route_map.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -98,7 +100,10 @@ class _TripRouteScreenState extends ConsumerState<TripRouteScreen> {
                       destination: draft.destination?.point,
                       geometry: road?.geometry,
                     );
-                    final dates = preview?.arrival.destinationDates;
+                    final arrival =
+                        TripArrivalCalculator.calculate(draft, road: road) ??
+                        preview?.arrival;
+                    final dates = arrival?.destinationDates;
                     String date(TripLocalDate value) =>
                         DateFormat.yMMMd(l.localeName)
                             .format(value.calendarValue);
@@ -109,24 +114,22 @@ class _TripRouteScreenState extends ConsumerState<TripRouteScreen> {
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     );
-                    String placeLabel(TripPlace? value) =>
-                        value?.label ??
-                        (value == null
-                            ? l.tripPlaceUnknown
-                            : l.tripMapPointSelected);
+                    String placeLabel(TripPlace value) => [
+                      if (value.label != null) value.label!,
+                      if (value.timezoneId != null) value.timezoneId!,
+                    ].join(' · ');
                     return ListView(
                       padding: const EdgeInsets.all(16),
                       children: [
-                        Text(
-                          'A · ${l.tripOrigin}: '
-                          '${placeLabel(draft.origin)}',
-                        ),
-                        Text(
-                          'B · ${l.tripDestination}: '
-                          '${placeLabel(draft.destination)}',
-                        ),
-                        if (draft.origin == null || draft.destination == null)
-                          Text(l.tripRouteMissingPoints),
+                        if (draft.origin != null)
+                          Text(
+                            'A · ${l.tripOrigin}: ${placeLabel(draft.origin!)}',
+                          ),
+                        if (draft.destination != null)
+                          Text(
+                            'B · ${l.tripDestination}: '
+                            '${placeLabel(draft.destination!)}',
+                          ),
                         if (draft.origin != null || draft.destination != null)
                           SizedBox(
                             height: 300,
@@ -137,91 +140,58 @@ class _TripRouteScreenState extends ConsumerState<TripRouteScreen> {
                                   data: data,
                                 ),
                           ),
-                        Text(l.tripRouteAccessUnknown),
                         if (incompatible) Text(l.tripRouteRefreshRequired),
-                        if (road?.geometry == null)
-                          Text(l.tripRouteGeometryUnavailable),
                         FilledButton.icon(
                           onPressed: _refreshing ? null : () => _refresh(draft),
                           icon: const Icon(Icons.refresh),
                           label: Text(l.tripRefreshFacts),
                         ),
                         if (_refreshing) const LinearProgressIndicator(),
-                        heading(l.tripRoadEta),
-                        Text(switch (road?.status) {
-                          TripRoadStatus.available => tripDurationText(
-                            l,
-                            road!.durationSeconds!.round(),
-                          ),
-                          TripRoadStatus.noRoute => l.tripRoadNoRoute,
-                          _ => l.tripRoadUnavailable,
-                        }),
-                        if (road?.status == TripRoadStatus.available)
+                        if (road?.status == TripRoadStatus.available) ...[
+                          heading(l.tripRoadEta),
                           Text(
+                            tripDurationText(l, road!.durationSeconds!.round()),
+                          ),
+                          AvailableText(
                             '${l.tripRouteDistance}: '
-                            '${format?.distance(road!.distanceM) ?? l.noData}',
+                            '${format?.distance(road.distanceM) ?? l.noData}',
                           ),
-                        if (road != null) ...[
-                          if (road.fetchedAt != null)
-                            Text(
-                              l.tripForecastCollected(
-                                DateFormat.yMMMd(l.localeName)
-                                    .add_Hms()
-                                    .format(road.fetchedAt!.toUtc()),
-                              ),
+                          if (road.usage case final TripRouteUsage usage)
+                            ExplanationButton(
+                              title: l.tripRoadEta,
+                              message: [
+                                if (usage.credits != null)
+                                  l.tripRouteCredits(
+                                    NumberFormat.decimalPattern(l.localeName)
+                                        .format(usage.credits),
+                                  ),
+                                if (usage.budgetPolicy == 'proxy')
+                                  l.tripRouteProxyPolicy
+                                else
+                                  l.tripRouteSoftBudget,
+                                if (usage.chargeStatus == 'conservative')
+                                  l.tripRouteCreditsConservative,
+                              ].join('\n\n'),
                             ),
-                          TripPlaceCredits.source(
-                            sourceId: road.provider,
-                            attribution: road.attribution,
-                          ),
-                          if (road.usage case final TripRouteUsage usage) ...[
-                            Text(
-                              usage.credits == null
-                                  ? l.tripRouteCreditsUnknown
-                                  : l.tripRouteCredits(
-                                      NumberFormat.decimalPattern(l.localeName)
-                                          .format(usage.credits),
-                                    ),
-                            ),
-                            if (usage.chargeStatus == 'conservative')
-                              Text(l.tripRouteCreditsConservative),
-                            if (usage.chargeStatus == 'unknown' &&
-                                usage.credits != null)
-                              Text(l.tripRouteCreditsUnknown),
-                            Text(
-                              usage.budgetPolicy == 'proxy'
-                                  ? l.tripRouteProxyPolicy
-                                  : l.tripRouteSoftBudget,
-                            ),
-                          ],
                         ],
-                        heading(l.tripPlannedDuration),
-                        Text(
-                          draft.plannedTravelSeconds == null
-                              ? l.tripUnknown
-                              : tripDurationText(
-                                  l,
-                                  draft.plannedTravelSeconds!,
-                                ),
-                        ),
-                        heading(l.tripArrivalDates),
-                        Text(
-                          dates == null
-                              ? l.tripArrivalUnknown
-                              : '${date(dates.start)} – '
-                                    '${date(dates.lastDate)}',
-                        ),
-                        if (dates != null)
+                        if (draft.plannedTravelSeconds != null) ...[
+                          heading(l.tripPlannedDuration),
                           Text(
-                            preview!.arrival.basis == TripArrivalBasis.manual
+                            tripDurationText(l, draft.plannedTravelSeconds!),
+                          ),
+                        ],
+                        if (dates != null) ...[
+                          heading(l.tripArrivalDates),
+                          Text(
+                            '${date(dates.start)} – ${date(dates.lastDate)}',
+                          ),
+                          ExplanationButton(
+                            title: l.tripArrivalDates,
+                            message: arrival!.basis == TripArrivalBasis.manual
                                 ? l.tripArrivalManual
                                 : l.tripArrivalRoad,
                           ),
-                        if (draft.destination?.timezoneId
-                            case final String timezone)
-                          Text(l.tripTimezone(timezone))
-                        else
-                          Text(l.tripTimezoneUnknown),
+                        ],
                         const SizedBox(height: 16),
                         TripForecastView(preview: preview),
                       ],

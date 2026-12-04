@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
+import 'package:fishtactix/core/widgets/explanation_button.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/catches/presentation/catch_ai_picker.dart';
 import 'package:fishtactix/features/catches/presentation/catch_detail_editor.dart';
@@ -87,31 +89,35 @@ class _SummaryState extends ConsumerState<FishingSummaryPanel> {
       key: const ValueKey('fishing-summary'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l.fishingSummaryTitle,
+        ExplanationLabel(
+          label: l.fishingSummaryTitle,
+          message:
+              '${l.fishingSummaryCompleteness}\n\n'
+              '${l.fishingSummaryInitialConditions}',
           style: Theme.of(context).textTheme.headlineSmall,
+          buttonKey: const ValueKey('fishing-summary-help'),
         ),
-        Text(l.fishingSummaryCompleteness),
         if (summary.completionEvidenceUnavailable)
           Text(l.fishingAutoEvidenceUnavailable),
         if (summary.completionEvidence case final evidence?)
           FishingAutoEvidencePanel(evidence: evidence),
         if (summary.durationSeconds case final int seconds)
-          Text(
-            l.fishingDuration(
+          ExplanationLabel(
+            label: l.fishingDuration(
               '${seconds ~/ 3600}',
               '${seconds % 3600 ~/ 60}',
               '${seconds % 60}',
             ),
+            message: l.fishingSummaryDurationNotice,
+            buttonKey: const ValueKey('fishing-summary-duration-help'),
           ),
-        Text(l.fishingSummaryDurationNotice),
-        Text(
-          l.fishingSummaryMarks,
+        ExplanationLabel(
+          label: l.fishingSummaryMarks,
+          message: l.fishingSummaryBiteNotice,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         Text(l.fishingEventBiteMarks(number.format(summary.biteMarks))),
         Text(l.fishingEventCatchMarks(number.format(summary.catchMarks))),
-        Text(l.fishingSummaryBiteNotice),
         count(l.fishingSummaryDirectBites, summary.directBiteMarks),
         count(l.fishingSummaryLateEntries, summary.lateCatchMarks),
         Text('${l.fishingSummaryKnownQuantity}: $quantitySubtotal'),
@@ -138,11 +144,13 @@ class _SummaryState extends ConsumerState<FishingSummaryPanel> {
         ),
         ExpansionTile(
           key: const ValueKey('fishing-summary-actions'),
-          title: Text(l.fishingSummaryActions),
+          title: ExplanationLabel(
+            label: l.fishingSummaryActions,
+            message: l.fishingSummaryActionNotice,
+          ),
           children: [
             count(l.fishingSummaryBaitChanges, summary.baitChangeMarks),
             count(l.fishingSummaryPointChanges, summary.pointChangeMarks),
-            Text(l.fishingSummaryActionNotice),
           ],
         ),
         ExpansionTile(
@@ -153,7 +161,7 @@ class _SummaryState extends ConsumerState<FishingSummaryPanel> {
             for (final group in summary.groupWeights)
               Column(
                 children: [
-                  Text(format.weight(group.weightKg)),
+                  AvailableText(format.weight(group.weightKg)),
                   open(group.eventId),
                 ],
               ),
@@ -172,13 +180,13 @@ class _SummaryState extends ConsumerState<FishingSummaryPanel> {
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     children: [
-                      Text(
+                      AvailableText(
                         '${l.fishingCatchLength}: '
                         '${format.length(row.actual.actualLengthM)}',
                       ),
                       if (row.actual.lengthType case final String type)
                         Text(type),
-                      Text(
+                      AvailableText(
                         '${l.fishingCatchWeight}: '
                         '${format.weight(row.actual.actualWeightKg)}',
                       ),
@@ -191,13 +199,19 @@ class _SummaryState extends ConsumerState<FishingSummaryPanel> {
         ),
         ExpansionTile(
           key: const ValueKey('fishing-summary-ai'),
-          title: Text(l.fishingCatchAi),
+          title: ExplanationLabel(
+            label: l.fishingCatchAi,
+            message: l.fishingCatchAiNotice,
+          ),
           children: [
             if (summary.aiSnapshots.isEmpty) Text(l.fishingCatchNoAi),
             for (final ai in summary.aiSnapshots)
               Column(
                 children: [
-                  CatchAiEstimates(snapshot: ai.snapshot),
+                  CatchAiEstimates(
+                    snapshot: ai.snapshot,
+                    inlineExplanation: false,
+                  ),
                   open(ai.eventId),
                 ],
               ),
@@ -211,7 +225,6 @@ class _SummaryState extends ConsumerState<FishingSummaryPanel> {
             for (final record in summary.records) recordCard(record, l, number),
           ],
         ),
-        Text(l.fishingSummaryInitialConditions),
         const SizedBox(height: 16),
       ],
     );

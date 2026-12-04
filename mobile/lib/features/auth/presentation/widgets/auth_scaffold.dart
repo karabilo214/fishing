@@ -7,12 +7,14 @@ class AuthScaffold extends StatelessWidget {
     required this.title,
     required this.children,
     this.subtitle,
+    this.onBack,
     this.actions = const [],
     super.key,
   });
 
   final String title;
   final String? subtitle;
+  final VoidCallback? onBack;
   final List<Widget> children;
   final List<Widget> actions;
 
@@ -21,7 +23,10 @@ class AuthScaffold extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(actions: actions),
+      appBar: AppBar(
+        leading: onBack == null ? null : BackButton(onPressed: onBack),
+        actions: actions,
+      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(

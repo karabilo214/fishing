@@ -1,6 +1,7 @@
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/features/catches/data/catch_repository.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/fish_recognition/data/fish_recognition_repository.dart';
@@ -79,7 +80,7 @@ class _CatchAiPickerState extends ConsumerState<CatchAiPicker> {
     ref.watch(mediaOwnerContextProvider);
     final l = AppLocalizations.of(context);
     if (!mounted || !current) {
-      return Scaffold(body: Center(child: Text(l.noData)));
+      return Scaffold(body: Center(child: AvailableText(l.noData)));
     }
     final records = ref.watch(fishRecognitionsProvider(widget.owner));
     return Scaffold(
@@ -98,7 +99,7 @@ class _CatchAiPickerState extends ConsumerState<CatchAiPicker> {
               if (ready.isEmpty) Text(l.fishingCatchNoAi),
               for (final record in ready)
                 ListTile(
-                  title: Text(
+                  title: AvailableText(
                     record.answer?.raw['identification'] is Map
                         ? ((record.answer!.raw['identification']!
                                       as Map)['scientific_name']
@@ -123,8 +124,9 @@ class _CatchAiPickerState extends ConsumerState<CatchAiPicker> {
 }
 
 class CatchAiEstimates extends ConsumerWidget {
-  const new({required this.snapshot, super.key});
+  const new({required this.snapshot, this.inlineExplanation = true, super.key});
   final CatchAiSnapshot snapshot;
+  final bool inlineExplanation;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
@@ -136,7 +138,7 @@ class CatchAiEstimates extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l.fishingCatchAiNotice),
+        if (inlineExplanation) Text(l.fishingCatchAiNotice),
         if (snapshot.data['identification'] case final Map<String, Object?> id)
           Text(id['scientific_name']! as String),
         if (snapshot.data['reviewed_species']
@@ -156,7 +158,7 @@ class CatchAiEstimates extends ConsumerWidget {
               final range = length
                   ? snapshot.lengthRange
                   : snapshot.weightRange;
-              if (range == null) return Text(l.noData);
+              if (range == null) return AvailableText(l.noData);
               final lower = (range[length ? 'lower_m' : 'lower_kg']! as num)
                   .toDouble();
               final upper = (range[length ? 'upper_m' : 'upper_kg']! as num)
@@ -164,12 +166,12 @@ class CatchAiEstimates extends ConsumerWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  AvailableText(
                     length
                         ? '${format.length(lower)} – ${format.length(upper)}'
                         : '${format.weight(lower)} – ${format.weight(upper)}',
                   ),
-                  Text(
+                  AvailableText(
                     l.recConfidence(
                       range['confidence'] == null
                           ? l.noData

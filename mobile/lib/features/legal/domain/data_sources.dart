@@ -50,6 +50,9 @@ class DataSources {
             id: entryId,
             name: _text(entry['name']),
             description: SourceTranslations.fromJson(entry['description']),
+            license: entry['license'] == null
+                ? null
+                : SourceTranslations.fromJson(entry['license']),
             status: SourceTranslations.fromJson(entry['status']),
             links: List.unmodifiable(links),
           ),
@@ -107,10 +110,12 @@ class DataSourceEntry {
     required this.description,
     required this.status,
     required this.links,
+    this.license,
   });
   final String id;
   final String name;
   final SourceTranslations description;
+  final SourceTranslations? license;
   final SourceTranslations status;
   final List<DataSourceLink> links;
 }

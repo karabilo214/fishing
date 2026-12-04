@@ -1,7 +1,9 @@
 import 'package:fishtactix/app/router.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_auto_coordinator.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_place_photo_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_events_panel.dart';
@@ -34,6 +36,8 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
   bool busy = false;
   bool grid = true;
   String? _autoNoticeSessionId;
+  String? _selectionSession;
+  FishingStartInput? _selectionApplied;
 
   bool get current =>
       mounted &&
@@ -107,7 +111,7 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
     if (!current) {
       return Scaffold(
         appBar: AppBar(title: Text(l.navFishing)),
-        body: Center(child: Text(l.noData)),
+        body: Center(child: AvailableText(l.noData)),
       );
     }
     final owner = access.ownerId!;
@@ -137,6 +141,42 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
     });
     final active = ref.watch(activeFishingSessionProvider(owner));
     final session = active.value;
+    final selection = widget.initialInput;
+    if (session != null &&
+        selection?.waterbodyId != null &&
+        (_selectionSession != session.id ||
+            !identical(_selectionApplied, selection))) {
+      _selectionSession = session.id;
+      _selectionApplied = selection;
+      final route = ModalRoute.of(context);
+      bool selectionCurrent() =>
+          current &&
+          identical(widget.initialInput, selection) &&
+          _selectionSession == session.id &&
+          ref.read(activeFishingSessionProvider(owner)).value?.id ==
+              session.id &&
+          (route?.isCurrent ?? true) &&
+          TickerMode.valuesOf(context).enabled;
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!selectionCurrent()) return;
+        await ref
+            .read(fishingSpeciesSuggestionsRepositoryProvider)
+            .selectForecastContext(
+              owner,
+              session.id,
+              selection!,
+              selectionIsCurrent: selectionCurrent,
+            );
+      });
+    }
+    final forecast = session == null
+        ? null
+        : ref
+              .watch(
+                fishingForecastContextProvider((owner: owner, id: session.id)),
+              )
+              .asData
+              ?.value;
     final photos = session == null
         ? const <FishingPlacePhoto>[]
         : ref
@@ -169,8 +209,9 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
     // a guessed square while the independently watched manifest is loading.
     final bytes = variant == null ? null : verifiedBytes;
     final aspect = variant == null ? 1.0 : variant.width / variant.height;
-    final waterbodyId =
-        session?.input.waterbodyId ?? widget.initialInput?.waterbodyId;
+    final waterbodyId = forecast == null
+        ? session?.input.waterbodyId ?? widget.initialInput?.waterbodyId
+        : forecast.waterbodyId;
     final details = waterbodyId == null
         ? null
         : ref
@@ -183,12 +224,13 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
     final cataloguePoint = details == null
         ? null
         : GridPoint(details.centroidLatitude, details.centroidLongitude);
-    final point =
-        session?.input.section ??
-        session?.input.point ??
-        widget.initialInput?.section ??
-        widget.initialInput?.point ??
-        cataloguePoint;
+    final point = forecast != null
+        ? forecast.point ?? cataloguePoint
+        : session?.input.section ??
+              session?.input.point ??
+              widget.initialInput?.section ??
+              widget.initialInput?.point ??
+              cataloguePoint;
 
     return Theme(
       data: _fishingPhotoTheme(Theme.of(context)),

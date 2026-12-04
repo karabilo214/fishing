@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
@@ -8,7 +9,10 @@ import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
 import 'package:fishtactix/features/fishing_experience/domain/fishing_experience_engine.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_snapshot_builder.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_handler.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_sync_wire.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -97,6 +101,252 @@ void main() {
           ),
         );
   }
+
+  test(
+    'photo-only fishing accepts a later explicit waterbody selection',
+    () async {
+      const id = '20000000-0000-4000-8000-000000000001';
+      final input = FishingStartInput(photoContext: true);
+      final snapshot = await FishingSnapshotBuilder(db)
+          .capture('guest', input, now);
+      final session = FishingSession(
+        id: id,
+        ownerId: 'guest',
+        version: 1,
+        startedAt: now,
+        input: input,
+        initialSnapshot: snapshot,
+      );
+      await installFishingWire(db, 'guest', fishingSessionEntity, id, {
+        'session': session.toJson(),
+        'completion_evidence': null,
+      });
+      final before = await (db.select(
+        db.fishingSessions,
+      )..where((row) => row.id.equals(id))).getSingle();
+      await cache();
+      expect(
+        await suggestions.selectForecastContext(
+          'guest',
+          id,
+          FishingStartInput(
+            waterbodyId: body,
+            placeName: 'Chosen lake',
+            point: const GridPoint(61.2, 24.2),
+          ),
+        ),
+        isTrue,
+      );
+      final context = await suggestions.watchContext('guest', id).first;
+      expect(context!.waterbodyId, body);
+      expect(context.input!.placeName, 'Chosen lake');
+      expect(
+        (await suggestions.read('guest', id, bundle, now))!.waterbodyId,
+        body,
+      );
+      expect(
+        (await (db.select(
+          db.fishingSessions,
+        )..where((row) => row.id.equals(id))).getSingle()).payload,
+        before.payload,
+      );
+    },
+  );
+  test(
+    'restored session reads legacy keyed card metadata with the real model',
+    () async {
+      await db
+          .into(db.waterbodyCards)
+          .insert(
+            WaterbodyCardsCompanion.insert(
+              id: body,
+              name: const Value('Synthetic lake'),
+              outline: '{}',
+              minLatitude: 61,
+              minLongitude: 24,
+              maxLatitude: 62,
+              maxLongitude: 25,
+              depths: jsonEncode({
+                'mode': 'C',
+                'datasets': <Object?>[],
+                'zones': {'type': 'FeatureCollection', 'features': <Object?>[]},
+              }),
+              details: Value(
+                jsonEncode({
+                  'kind': 'lake',
+                  'centroid': {'latitude': 61.2, 'longitude': 24.2},
+                }),
+              ),
+              fetchedAt: now,
+              viewedAt: now,
+            ),
+          );
+      await cache();
+      final id = await start(point: GridPoint.rounded(61.2, 24.2));
+      sessions.dispose();
+      sessions = FishingSessionRepository(
+        db,
+        isOwner: (o) => owner == o,
+        epoch: () => epoch,
+        clock: () => now,
+      );
+      suggestions.dispose();
+      suggestions = FishingSpeciesSuggestionsRepository(
+        db,
+        isOwner: (o) => owner == o,
+        epoch: () => epoch,
+      );
+      final restored = await sessions.watchActive('guest').first;
+      expect(restored!.input.waterbodyId, body);
+      final actual = HybridBundle(
+        File('assets/models/hybrid_activity.json').readAsStringSync(),
+        experience: FishingExperienceEngine(
+          File('assets/models/fishing_experience.json').readAsStringSync(),
+        ),
+      );
+      final result = await suggestions.read('guest', id, actual, now);
+      expect(result!.waterbodyId, body);
+      expect(result.items, isNotEmpty);
+      expect(result.unavailableReason, isNull);
+    },
+  );
+
+  test(
+    'explicit forecast context survives reopening without rewriting history',
+    () async {
+      final id = await start(id: null);
+      await cache();
+      final before = await (db.select(
+        db.fishingSessions,
+      )..where((r) => r.id.equals(id))).getSingle();
+      final selected = FishingStartInput(
+        waterbodyId: body,
+        point: GridPoint.rounded(61.2, 24.2),
+      );
+      expect(
+        await suggestions.selectForecastContext('guest', id, selected),
+        isTrue,
+      );
+      final resumed = await sessions.startOrResume('guest', selected);
+      expect(resumed!.created, isFalse);
+      expect(resumed.session.input.waterbodyId, isNull);
+      suggestions.dispose();
+      suggestions = FishingSpeciesSuggestionsRepository(
+        db,
+        isOwner: (o) => owner == o,
+        epoch: () => epoch,
+      );
+      final current = await suggestions.watchContext('guest', id).first;
+      expect(current!.waterbodyId, body);
+      final result = await suggestions.read('guest', id, bundle, now);
+      expect(result!.items, hasLength(5));
+      expect(result.waterbodyId, body);
+      final after = await (db.select(
+        db.fishingSessions,
+      )..where((r) => r.id.equals(id))).getSingle();
+      expect(after.payload, before.payload);
+      expect(after.version, before.version);
+      expect(await suggestions.read('another-owner', id, bundle, now), isNull);
+    },
+  );
+
+  test('new point invalidates the earlier forecast selection '
+      'until explicit choice', () async {
+    final id = await start(point: GridPoint.rounded(61.2, 24.2));
+    await cache();
+    final selected = FishingStartInput(
+      waterbodyId: body,
+      point: GridPoint.rounded(61.2, 24.2),
+    );
+    expect(
+      await suggestions.selectForecastContext('guest', id, selected),
+      isTrue,
+    );
+    now = now.add(const Duration(minutes: 1));
+    expect(
+      await sessions.changePoint(
+        'guest',
+        id,
+        eventId: '20000000-0000-4000-8000-000000000001',
+        point: GridPoint.rounded(61.3, 24.3),
+      ),
+      isNotNull,
+    );
+    final unknown = await suggestions.watchContext('guest', id).first;
+    expect(unknown!.waterbodyId, isNull);
+    expect(unknown.point, GridPoint.rounded(61.3, 24.3));
+    expect(
+      (await suggestions.read('guest', id, bundle, now))!.unavailableReason,
+      'waterbody_unknown',
+    );
+    expect(
+      await suggestions.selectForecastContext(
+        'guest',
+        id,
+        FishingStartInput(
+          waterbodyId: body,
+          point: GridPoint.rounded(61.3, 24.3),
+        ),
+      ),
+      isTrue,
+    );
+    expect(
+      (await suggestions.read('guest', id, bundle, now))!.items,
+      hasLength(5),
+    );
+  });
+
+  test(
+    'a replaced map selection cannot publish its pending forecast context',
+    () async {
+      final id = await start(id: null);
+      var current = true;
+      final pending = suggestions.selectForecastContext(
+        'guest',
+        id,
+        FishingStartInput(waterbodyId: body, point: GridPoint.rounded(61, 24)),
+        selectionIsCurrent: () => current,
+      );
+      current = false;
+      expect(await pending, isFalse);
+      final saved =
+          await (db.select(db.syncState)..where(
+                (r) => r.key.equals(
+                  FishingSpeciesSuggestionsRepository.contextKey('guest', id),
+                ),
+              ))
+              .getSingleOrNull();
+      expect(saved, isNull);
+    },
+  );
+
+  test(
+    'selection revoked after writing rolls back its private context',
+    () async {
+      final id = await start(id: null);
+      var checks = 0;
+      expect(
+        await suggestions.selectForecastContext(
+          'guest',
+          id,
+          FishingStartInput(
+            waterbodyId: body,
+            point: GridPoint.rounded(61, 24),
+          ),
+          selectionIsCurrent: () => ++checks < 3,
+        ),
+        isFalse,
+      );
+      final saved =
+          await (db.select(db.syncState)..where(
+                (r) => r.key.equals(
+                  FishingSpeciesSuggestionsRepository.contextKey('guest', id),
+                ),
+              ))
+              .getSingleOrNull();
+      expect(saved, isNull);
+    },
+  );
 
   test('ranking matches existing assessments, sorted and limited', () {
     final facts = currentActivityFacts(now, latitude: 64.2, meanDepthM: 8);

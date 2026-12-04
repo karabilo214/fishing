@@ -165,18 +165,35 @@ void fishingSummaryWidgetTests() {
       final container = await mount(tester);
       expect(
         find.textContaining('Recording completeness is unknown.'),
+        findsNothing,
+      );
+      await tapFishing(
+        tester,
+        find.byKey(const ValueKey('fishing-summary-help')),
+      );
+      expect(
+        find.textContaining('Recording completeness is unknown.'),
         findsOneWidget,
       );
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
       expect(find.text('Bite marks: 0'), findsOneWidget);
       expect(find.text('Catch marks: 0'), findsOneWidget);
       expect(
         find.text('Subtotal of stated fish quantities: Not stated'),
         findsOneWidget,
       );
+      expect(find.textContaining('not measured fishing effort'), findsNothing);
+      await tapFishing(
+        tester,
+        find.byKey(const ValueKey('fishing-summary-duration-help')),
+      );
       expect(
         find.textContaining('not measured fishing effort'),
         findsOneWidget,
       );
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
       await tapFishing(
         tester,
         find.byKey(const ValueKey('fishing-summary-catches')),

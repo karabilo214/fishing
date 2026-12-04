@@ -160,6 +160,18 @@ void fishingSuggestedSpeciesWidgetTests() {
           expect(find.text(name), findsOneWidget);
         }
         expect(find.text(l.fishingSuggestedTitle), findsOneWidget);
+        expect(find.byType(ActivitySpeciesRow), findsNWidgets(5));
+        for (final row in find.byType(ActivitySpeciesRow).evaluate()) {
+          final box = tester.widget<Container>(
+            find
+                .descendant(
+                  of: find.byWidget(row.widget),
+                  matching: find.byType(Container),
+                )
+                .first,
+          );
+          expect((box.decoration! as BoxDecoration).border, isNotNull);
+        }
         expect(find.text(l.fishingSuggestedRegional), findsOneWidget);
         expect(
           tester.widget<Text>(find.text(l.fishingSuggestedRegional)).maxLines,
@@ -173,7 +185,7 @@ void fishingSuggestedSpeciesWidgetTests() {
         expect(
           gauges.every(
             (gauge) =>
-                !gauge.showPercent && gauge.continuousColor && gauge.size == 48,
+                !gauge.showPercent && gauge.continuousColor && gauge.size == 24,
           ),
           isTrue,
         );
@@ -217,6 +229,17 @@ void fishingSuggestedSpeciesWidgetTests() {
       expect(http.requests, isEmpty);
     },
   );
+
+  testWidgets('unavailable projection never asks to reselect a waterbody', (
+    tester,
+  ) async {
+    result = null;
+    await mount(tester);
+    final l = await AppLocalizations.delegate.load(const Locale('en'));
+    expect(find.text(l.fishingSuggestedChooseWaterbody), findsNothing);
+    expect(find.text(l.fishingSuggestedUnavailable), findsOneWidget);
+    expect(http.requests, isEmpty);
+  });
 
   testWidgets(
     'only known finite scores are shown, fewer than five stays fewer',

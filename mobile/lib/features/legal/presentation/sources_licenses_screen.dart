@@ -93,8 +93,6 @@ class _SourcesLicensesScreenState extends State<SourcesLicensesScreen> {
                 else if (sources == null)
                   Semantics(liveRegion: true, child: Text(l10n.loading))
                 else ...[
-                  Text(sources.introduction.forLanguage(language)),
-                  const SizedBox(height: 12),
                   Text(
                     '${strings.updated}: '
                     '${DateFormat.yMMMd(language).format(sources.updatedAt)}',
@@ -127,12 +125,9 @@ class _SourcesLicensesScreenState extends State<SourcesLicensesScreen> {
                                 ),
                               ),
                               const SizedBox(height: 8),
-                              Text(entry.description.forLanguage(language)),
-                              const SizedBox(height: 8),
-                              Text(
-                                entry.status.forLanguage(language),
-                                style: theme.textTheme.bodySmall,
-                              ),
+
+                              if (entry.license != null)
+                                Text(entry.license!.forLanguage(language)),
                               for (final link in entry.links)
                                 Semantics(
                                   link: true,

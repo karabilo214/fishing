@@ -31,6 +31,9 @@ Map<String, Object?> validateFishingWire(
 ) {
   switch (entity) {
     case fishingSessionEntity:
+      if (data.containsKey('deleted') && data['deleted'] is! bool) {
+        throw const FormatException('Invalid session deletion flag.');
+      }
       final session = FishingSession.fromJson(fishingObject(data['session']));
       if (session.ownerId != owner || session.id != id) {
         throw const FormatException('Fishing session scope mismatch.');
@@ -80,7 +83,11 @@ Map<String, Object?> validateFishingWire(
   }
   // Deep copy: callers cannot mutate stored variants.
   final keys = switch (entity) {
-    fishingSessionEntity => {'session', 'completion_evidence'},
+    fishingSessionEntity => {
+      'session',
+      'completion_evidence',
+      if (data['deleted'] == true) 'deleted',
+    },
     fishingEventEntity => {
       'event',
       'catch_details',

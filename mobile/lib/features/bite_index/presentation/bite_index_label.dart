@@ -1,4 +1,5 @@
 import 'package:fishtactix/features/bite_index/domain/feeding_group.dart';
+import 'package:fishtactix/features/bite_index/presentation/activity_gauge.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -117,3 +118,48 @@ String feedingGroupLabel(AppLocalizations l10n, FeedingGroup group) =>
       FeedingGroup.herbivores => l10n.fishGroupHerbivores,
       FeedingGroup.omnivores => l10n.fishGroupOmnivores,
     };
+
+/// Shared appearance for local and basin species; the index is not a percent.
+class ActivitySpeciesRow extends StatelessWidget {
+  const new({
+    required this.label,
+    required this.index,
+    this.subtitle,
+    super.key,
+  });
+  final String label;
+  final double? index;
+  final String? subtitle;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(vertical: 12),
+    decoration: BoxDecoration(
+      border: Border(
+        bottom: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+      ),
+    ),
+    child: Row(
+      children: [
+        FishIcon(size: 28, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: Theme.of(context).textTheme.titleSmall),
+              if (subtitle != null && subtitle!.isNotEmpty)
+                Text(subtitle!, style: Theme.of(context).textTheme.labelSmall),
+            ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        ActivityGauge(
+          index: index,
+          size: 24,
+          showPercent: false,
+          continuousColor: true,
+        ),
+      ],
+    ),
+  );
+}

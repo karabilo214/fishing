@@ -1,3 +1,5 @@
+import 'package:fishtactix/core/widgets/explanation_button.dart';
+import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A frame-relative grid. It carries no geographic or depth information.
@@ -119,10 +121,21 @@ class FishingPhotoStage extends StatelessWidget {
                       icon: Icons.camera_alt_outlined,
                       onPressed: onCapture,
                     ),
-                  _StageControl(
-                    label: gridLabel,
-                    icon: showGrid ? Icons.grid_on : Icons.grid_off,
-                    onPressed: hasPhoto ? onGrid : null,
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _StageControl(
+                        label: gridLabel,
+                        icon: showGrid ? Icons.grid_on : Icons.grid_off,
+                        onPressed: hasPhoto ? onGrid : null,
+                      ),
+                      ExplanationButton(
+                        key: const ValueKey('fishing-grid-help'),
+                        title: gridLabel,
+                        message: AppLocalizations.of(context)
+                            .fishingStageGridNotice,
+                      ),
+                    ],
                   ),
                   _StageControl(
                     key: const ValueKey('fishing-place-depths'),

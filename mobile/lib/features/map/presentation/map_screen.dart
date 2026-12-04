@@ -8,6 +8,9 @@ import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/favorites/domain/favorite_waterbody.dart';
 import 'package:fishtactix/features/favorites/presentation/favorites_sheet.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/map/data/depth_grid_repository.dart';
 import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/data/map_repository.dart';
@@ -21,6 +24,7 @@ import 'package:fishtactix/features/map/presentation/offline_areas_sheet.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_card.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_details_screen.dart';
 import 'package:fishtactix/features/map/presentation/waterbody_selection_distance.dart';
+import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
@@ -167,7 +171,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     } else {
       await controller.animateCamera(CameraUpdate.newLatLngZoom(at, 11));
     }
-    await _select(at);
+    await _select(at, selectedWaterbody: target.waterbody);
   }
 
   Future<void> _checkLocation() async {
@@ -200,26 +204,71 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   /// The local database answers first (§24); the network only refreshes
   /// facts that are missing or older than [WaterbodyFacts.refreshAfter].
-  Future<void> _select(LatLng at) async {
+  Future<void> _select(LatLng at, {WaterbodySummary? selectedWaterbody}) async {
     final request = ++_request;
     final selectedPoint = (latitude: at.latitude, longitude: at.longitude);
-    final cached = await _repo.savedAt(at.latitude, at.longitude);
+    final owner = ref.read(fishingOwnerProvider);
+    final access = ref.read(mediaOwnerContextProvider);
+    final session = owner == null
+        ? null
+        : await ref
+              .read(fishingSessionRepositoryProvider)
+              .watchActive(owner)
+              .first
+              .onError((_, _) => null);
+    bool currentSelection() =>
+        mounted &&
+        request == _request &&
+        ref.read(fishingOwnerProvider) == owner &&
+        ref.read(mediaOwnerContextProvider).ownerId == access.ownerId &&
+        ref.read(mediaOwnerContextProvider).sessionEpoch == access.sessionEpoch;
+    if (!currentSelection()) return;
+    Future<void> rememberForecast(WaterbodyFacts facts) async {
+      if (owner == null || session == null || !currentSelection()) return;
+      await ref
+          .read(fishingSpeciesSuggestionsRepositoryProvider)
+          .selectForecastContext(
+            owner,
+            session.id,
+            FishingStartInput(
+              waterbodyId: facts.summary.id,
+              placeName: facts.summary.name,
+              point: GridPoint.rounded(at.latitude, at.longitude),
+              section: facts.section == null
+                  ? null
+                  : GridPoint.rounded(
+                      facts.section!.latitude,
+                      facts.section!.longitude,
+                    ),
+            ),
+            selectionIsCurrent: currentSelection,
+          );
+    }
+
+    final nearbyCache = await _repo.savedAt(at.latitude, at.longitude);
+    final cached =
+        selectedWaterbody != null &&
+            nearbyCache?.summary.id != selectedWaterbody.id
+        ? null
+        : nearbyCache;
     final saved = cached == null
         ? null
         : await _repo.atSection(cached, at.latitude, at.longitude);
-    if (!mounted || request != _request) {
-      return;
-    }
+    if (!currentSelection()) return;
     await _show(
       saved == null
           ? const _Loading()
           : _Found(saved, selectedPoint: selectedPoint),
       frame: saved?.section != null,
     );
+    if (saved != null) await rememberForecast(saved);
+    if (!currentSelection()) return;
     _Selection next;
     try {
       // A precise river may have been added over an older lake outline.
-      final candidate = await _repo.waterbodyAt(at.latitude, at.longitude);
+      final candidate =
+          selectedWaterbody ??
+          await _repo.waterbodyAt(at.latitude, at.longitude);
       if (saved != null &&
           candidate?.id == saved.summary.id &&
           !saved.isStale(DateTime.now())) {
@@ -248,8 +297,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           ? const _Missing()
           : _Found(saved, selectedPoint: selectedPoint);
     }
-    if (mounted && request == _request) {
+    if (currentSelection()) {
       await _show(next);
+      if (next case _Found(:final facts)) await rememberForecast(facts);
+      if (!currentSelection()) return;
       if (next case _Found(:final facts, offline: false)) {
         unawaited(_loadTravel(facts));
         await _refreshWeather(facts, request);
@@ -818,10 +869,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               padding: EdgeInsets.all(24),
               child: CircularProgressIndicator(),
             )
-          : _Hint(
-              text: AppLocalizations.of(context).waterbodyDataUnknown,
-              icon: Icons.cloud_off,
-            );
+          : const SizedBox.shrink();
     }
     final route = owner == null || userPoint == null
         ? null

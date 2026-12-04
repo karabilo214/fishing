@@ -229,13 +229,29 @@ void fishingPhotoThemeWidgetTests() {
                 );
               }
               final gate = find.text(l.photoAnalysisGate);
-              expect(_textColor(tester, gate), scheme.onSurface);
+              expect(gate, findsNothing);
               expect(find.text(l.recognitionSignIn), findsOneWidget);
               expect(find.text(l.fishingPlaceAnalyze), findsNothing);
               final frame = tester.getSize(
                 find.byKey(const ValueKey('fishing-photo-frame')),
               );
               expect(frame.width / frame.height, closeTo(4 / 3, .001));
+              await tester.ensureVisible(
+                find.byKey(const ValueKey('photo-analysis-sign-in-info')),
+              );
+              await tester.tap(
+                find.byKey(const ValueKey('photo-analysis-sign-in-info')),
+              );
+              await tester.pumpAndSettle();
+              expect(_textColor(tester, gate), scheme.onSurface);
+              await tester.tap(
+                find.text(
+                  MaterialLocalizations.of(
+                    tester.element(find.byType(AlertDialog)),
+                  ).closeButtonLabel,
+                ),
+              );
+              await tester.pumpAndSettle();
             }
             expect(api.requests, isEmpty);
             expect(tester.takeException(), isNull);

@@ -5,18 +5,19 @@ import 'package:material_ui/material_ui.dart';
 class InformationNotice extends StatelessWidget {
   const new({
     required this.text,
-    required this.accent,
+    this.accent,
     this.icon = Icons.info_outline,
     this.critical = false,
     super.key,
   });
   final String text;
-  final Color accent;
+  final Color? accent;
   final IconData icon;
   final bool critical;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final accent = this.accent ?? theme.colorScheme.secondaryContainer;
     return Semantics(
       liveRegion: critical,
       child: DecoratedBox(

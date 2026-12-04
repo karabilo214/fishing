@@ -166,6 +166,7 @@ void waterbodyDetailsTests() {
                         ),
                         onClose: onClose ?? () {},
                         details: facts.details,
+                        distanceM: 2400,
                         weather: facts.weather,
                         section: section,
                         selectedPoint: point ?? section,
@@ -202,11 +203,47 @@ void waterbodyDetailsTests() {
     'main card has concise weather and start below it; detail owns history',
     (tester) async {
       await show(tester, facts: _facts(known: true), entry: true);
-      expect(find.byIcon(Icons.air), findsOneWidget);
-      expect(find.byIcon(Icons.water_drop_outlined), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('missing-measured-depths')),
+        findsNothing,
+      );
+      expect(find.text('Not for navigation'), findsNothing);
+      expect(find.byIcon(Icons.water_outlined), findsNothing);
+      expect(find.byIcon(Icons.near_me_outlined), findsNothing);
+      expect(
+        find.byKey(const ValueKey('waterbody-wind-direction')),
+        findsOneWidget,
+      );
+      expect(find.byIcon(Icons.north), findsOneWidget);
+      expect(find.textContaining('SW'), findsOneWidget);
+      expect(
+        tester.getSize(find.byKey(const ValueKey('fishing-entry'))).width,
+        greaterThan(280),
+      );
+      expect(find.byIcon(Icons.water_drop_outlined), findsNothing);
       expect(find.byIcon(Icons.thermostat_outlined), findsNothing);
       expect(find.text('Weather data from MET Norway'), findsNothing);
       expect(find.byType(RecommendationsSection), findsOneWidget);
+      expect(
+        find.ancestor(
+          of: find.byType(RecommendationsSection),
+          matching: find.byType(Card),
+        ),
+        findsNothing,
+      );
+      expect(
+        tester
+            .widget<RecommendationsSection>(find.byType(RecommendationsSection))
+            .embedded,
+        isFalse,
+      );
+      expect(
+        find.descendant(
+          of: find.byType(RecommendationsSection),
+          matching: find.byType(Card),
+        ),
+        findsOneWidget,
+      );
       expect(
         tester
             .widget<HybridForecastPanel>(find.byType(HybridForecastPanel))
@@ -216,12 +253,24 @@ void waterbodyDetailsTests() {
       expect(
         tester.getTopLeft(find.byKey(const ValueKey('fishing-entry'))).dy,
         greaterThan(
-          tester.getTopLeft(find.byIcon(Icons.water_drop_outlined)).dy,
+          tester
+              .getTopLeft(
+                find.byKey(const ValueKey('waterbody-wind-direction')),
+              )
+              .dy,
         ),
       );
       await tester.tap(find.byKey(const ValueKey('open-waterbody-details')));
       await tester.pumpAndSettle();
       expect(find.byType(RecommendationsSection), findsNothing);
+      final forecast = tester.widget<HybridForecastPanel>(
+        find.byType(HybridForecastPanel),
+      );
+      expect(forecast.afterIndex, isNotNull);
+      expect(
+        tester.getTopLeft(find.byKey(const ValueKey('fishing-entry'))).dy,
+        greaterThan(tester.getTopLeft(find.byType(HybridForecastPanel)).dy),
+      );
       expect(find.byIcon(Icons.thermostat_outlined), findsOneWidget);
       expect(find.text('Weather data from MET Norway'), findsNothing);
       expect(
@@ -239,10 +288,10 @@ void waterbodyDetailsTests() {
     (tester) async {
       await show(tester, facts: _facts());
       expect(find.text('Type unknown'), findsWidgets);
-      expect(find.text('Travel time is unavailable.'), findsOneWidget);
-      expect(find.text('Weather data is unavailable.'), findsOneWidget);
+      expect(find.text('Travel time is unavailable.'), findsNothing);
+      expect(find.text('Weather data is unavailable.'), findsNothing);
       expect(find.text('No road route found'), findsNothing);
-      expect(find.text('No data'), findsOneWidget);
+      expect(find.text('No data'), findsNothing);
       expect(find.text('Sign in to get personal AI analysis.'), findsNothing);
       expect(find.text('Get analysis · 1 request'), findsNothing);
       await close(tester);
@@ -324,7 +373,7 @@ void waterbodyDetailsTests() {
     controller.add(null);
     await tester.pumpAndSettle();
     expect(find.text('Test Lake'), findsNothing);
-    expect(find.text('No data'), findsOneWidget);
+    expect(find.text('No data'), findsNothing);
     expect(find.text('AI recommendations'), findsNothing);
     await close(tester);
   });

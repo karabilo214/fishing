@@ -1,12 +1,16 @@
+// Localized declarative widgets retain readable formatter layout.
+// ignore_for_file: lines_longer_than_80_chars
+// Long localized summaries retain formatter layout.
+
 import 'dart:async';
 
-// Long localized summaries retain formatter layout.
-// ignore_for_file: lines_longer_than_80_chars
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/features/tackle/data/tackle_category_repository.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_editor.dart';
+import 'package:fishtactix/features/tackle/presentation/tackle_info_notice.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_labels.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_recognition_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -49,16 +53,19 @@ class _TackleScreenState extends ConsumerState<TackleScreen> {
         ? null
         : ref.watch(tackleMediaIntentsProvider(owner)).asData?.value;
     return Scaffold(
-      appBar: AppBar(title: Text(l.tackleTitle)),
-      floatingActionButton: owner == null
-          ? null
-          : FloatingActionButton.extended(
+      appBar: AppBar(
+        title: Text(l.tackleTitle),
+        actions: [
+          if (owner != null)
+            IconButton(
+              tooltip: l.tackleAdd,
               onPressed: () => open(owner),
               icon: const Icon(Icons.add),
-              label: Text(l.tackleAdd),
             ),
+        ],
+      ),
       body: owner == null
-          ? Center(child: Text(l.noData))
+          ? Center(child: AvailableText(l.noData))
           : ref
                 .watch(tackleItemsProvider(owner))
                 .when(
@@ -101,16 +108,12 @@ class _TackleScreenState extends ConsumerState<TackleScreen> {
                           onChanged: (value) =>
                               setState(() => archived = value),
                         ),
-                        if (shown.isEmpty)
-                          Padding(
-                            padding: const EdgeInsets.all(24),
-                            child: Text(l.tackleEmpty),
-                          ),
+                        if (shown.isEmpty) TackleInfoNotice(l.tackleEmpty),
                         for (final item in shown)
                           Card(
                             child: ListTile(
                               title: Text(item.name),
-                              subtitle: Text(
+                              subtitle: AvailableText(
                                 '${tackleCategoryLabel(l, item.category, ref.watch(tackleCategoryCatalogProvider).asData?.value)} · ${l.tackleQuantity}: ${item.quantity}'
                                 '\n${item.archived
                                     ? l.tackleArchived

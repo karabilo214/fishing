@@ -3,13 +3,13 @@ import 'dart:convert';
 
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
+import 'package:fishtactix/core/widgets/explanation_button.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/tackle/data/tackle_category_repository.dart';
 import 'package:fishtactix/features/tackle/data/tackle_recognition_repository.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_recognition.dart';
-import 'package:fishtactix/features/tackle/presentation/tackle_info_notice.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_labels.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_photo_picker.dart';
 import 'package:fishtactix/features/tackle/presentation/tackle_recognition_screen.dart';
@@ -444,6 +444,15 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
                 enabled: !busy,
                 decoration: InputDecoration(labelText: entry.value),
                 maxLines: entry.key == 'notes' ? 3 : 1,
+                hintLocales:
+                    ['length_m', 'weight_kg', 'quantity'].contains(entry.key)
+                    ? null
+                    : [
+                        Localizations.localeOf(context),
+                        ...AppLocalizations.supportedLocales.where(
+                          (locale) => locale != Localizations.localeOf(context),
+                        ),
+                      ],
                 keyboardType:
                     ['length_m', 'weight_kg', 'quantity'].contains(entry.key)
                     ? const TextInputType.numberWithOptions(decimal: true)
@@ -505,10 +514,15 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
             icon: const Icon(Icons.photo_library),
             label: Text('${l.tacklePhotos}: ${photos.length}'),
           ),
-          TackleInfoNotice(
-            widget.ownerId == guestUserId
-                ? l.tackleLocalNotice
-                : l.tackleSyncNotice,
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: ExplanationButton(
+              key: const ValueKey('tackle-storage-info'),
+              title: l.tackleSave,
+              message: widget.ownerId == guestUserId
+                  ? l.tackleLocalNotice
+                  : l.tackleSyncNotice,
+            ),
           ),
           FilledButton(
             onPressed: busy ? null : () => run(save),

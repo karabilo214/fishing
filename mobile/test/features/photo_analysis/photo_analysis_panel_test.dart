@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/widgets/explanation_button.dart';
+import 'package:fishtactix/features/auth/presentation/login_screen.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
@@ -9,6 +11,7 @@ import 'package:fishtactix/features/photo_analysis/presentation/photo_analysis_p
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'photo_analysis_fixture.dart';
@@ -56,9 +59,78 @@ void photoAnalysisPanelTests() {
     expect(constructed, isFalse);
     expect(
       find.textContaining('Sign in and verify your account'),
+      findsNothing,
+    );
+    final signIn = find.widgetWithText(TextButton, 'Sign in');
+    final info = find.byKey(const ValueKey('photo-analysis-sign-in-info'));
+    expect(signIn, findsOneWidget);
+    expect(info, findsOneWidget);
+    expect(find.byType(ActionWithExplanation), findsOneWidget);
+    expect(find.byKey(const ValueKey('joined-action-outline')), findsOneWidget);
+    expect(find.byType(VerticalDivider), findsOneWidget);
+    expect(tester.getCenter(signIn).dy, tester.getCenter(info).dy);
+    await tester.tap(info);
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(
+      find.textContaining('Sign in and verify your account'),
       findsOneWidget,
     );
+    expect(constructed, isFalse);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Sign in and verify your account'),
+      findsNothing,
+    );
     expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+  });
+  testWidgets('login keeps the fishing page and has an explicit way back', (
+    tester,
+  ) async {
+    final photo = FishingPlacePhoto.fromJson({
+      ...f.photo.toJson(),
+      'owner_id': 'guest',
+    });
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => Scaffold(body: PhotoAnalysisPanel(photo: photo)),
+        ),
+        GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+      ],
+    );
+    addTearDown(router.dispose);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          mediaOwnerContextProvider.overrideWithValue(
+            const MediaOwnerContext(
+              ownerId: 'guest',
+              cloudAllowed: false,
+              sessionEpoch: 1,
+            ),
+          ),
+        ],
+        child: MaterialApp.router(
+          routerConfig: router,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LoginScreen), findsOneWidget);
+    expect(find.byType(BackButton), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(PhotoAnalysisPanel), findsOneWidget);
+    expect(find.byType(LoginScreen), findsNothing);
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
   });
@@ -179,7 +251,7 @@ void photoAnalysisPanelTests() {
       await show(tester);
       expect(
         find.textContaining('Sign in and verify your account'),
-        findsOneWidget,
+        findsNothing,
       );
       expect(find.byKey(const ValueKey('fishing-place-analyze')), findsNothing);
       expect(f.postedKeys, isEmpty);

@@ -11,6 +11,7 @@ import 'package:fishtactix/core/sync/sync_providers.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/catches/presentation/catch_ai_picker.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_resolution.dart';
@@ -387,7 +388,7 @@ class _ConflictCardState extends ConsumerState<_ConflictCard> {
     }
     final field = path.split('.').last;
     if (field == 'group_total_weight_kg') {
-      return Text(format.weight((value as num?)?.toDouble()));
+      return AvailableText(format.weight((value as num?)?.toDouble()));
     }
     if (field == 'caught_at') {
       return Text(

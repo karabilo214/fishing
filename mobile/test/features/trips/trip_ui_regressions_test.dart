@@ -119,7 +119,7 @@ void main() {
   testWidgets('empty draft does not claim a selected point', (tester) async {
     await tester.pumpWidget(app(const TripsScreen()));
     await tester.pumpAndSettle();
-    expect(find.text('Place not selected'), findsOneWidget);
+    expect(find.text('Place not selected'), findsNothing);
     expect(find.text('Selected point'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();

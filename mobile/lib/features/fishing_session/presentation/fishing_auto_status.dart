@@ -1,6 +1,9 @@
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
+import 'package:fishtactix/core/widgets/explanation_button.dart';
+import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_auto_completion_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_auto_coordinator.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_auto_completion.dart';
@@ -46,11 +49,15 @@ class FishingAutoStatusPanel extends ConsumerWidget {
       key: const ValueKey('fishing-auto-status'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l.fishingAutoTitle,
+        ExplanationLabel(
+          label: l.fishingAutoTitle,
+          message: l.fishingAutoSettingBody,
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        Text(text),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: InformationNotice(text: text),
+        ),
         if (phase == 'waiting')
           if (state?.candidateAt case final DateTime time)
             Text('${l.fishingAutoCandidateLabel}: ${fishingDate(time, l)}'),
@@ -91,18 +98,20 @@ class FishingAutoEvidencePanel extends ConsumerWidget {
           '${l.fishingAutoDetectedLabel}: ${fishingDate(saved.detectedAt, l)}',
         ),
         ExpansionTile(
-          title: Text(l.fishingAutoEvidenceTitle),
+          title: ExplanationLabel(
+            label: l.fishingAutoEvidenceTitle,
+            message: l.fishingAutoContourNotice,
+          ),
           children: [
-            Text(
+            AvailableText(
               '${l.fishingAutoDistanceLabel}: '
               '${format.distance(saved.distanceM)}',
             ),
-            Text(
+            AvailableText(
               '${l.fishingAutoAccuracyLabel}: '
               '${format.length(saved.accuracyM)}',
             ),
-            Text(saved.sourceId == 'hydrolakes-v10' ? 'HydroLAKES' : l.noData),
-            Text(l.fishingAutoContourNotice),
+            if (saved.sourceId == 'hydrolakes-v10') const Text('HydroLAKES'),
           ],
         ),
       ],

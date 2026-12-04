@@ -1,5 +1,6 @@
 {
   "@@locale": "en",
+  "informationButton": "Information",
   "appTitle": "FishTactix",
   "@appTitle": {
     "description": "Application name (brand, not translated)."
@@ -914,7 +915,7 @@
   "mediaWaterbody": "Waterbody",
   "mediaTackle": "Tackle",
   "mediaGeneral": "Other private photo",
-  "mediaKeepOriginal": "Keep originals for future photos on this device",
+  "mediaKeepOriginal": "Keep originals locally",
   "mediaOriginalNotice": "Originals stay private on this device and are never uploaded. Changing this setting does not delete earlier photos.",
   "mediaEmpty": "No private photos yet.",
   "mediaNormal": "Normal copy",
@@ -1086,6 +1087,8 @@
   "speciesEditorialNotes": "FishTactix editorial explanation",
   "speciesEditorialSource": "Editorial revision",
   "fishingStart": "Start fishing",
+  "fishingGoTo": "Go to fishing",
+  "fishingFinish": "Finish fishing",
   "fishingResume": "Continue fishing",
   "fishingNew": "New fishing session",
   "fishingActive": "Fishing in progress",
@@ -1204,7 +1207,7 @@
       }
     }
   },
-  "fishingLocalOnly": "Stored on this device. Session sync is not available yet.",
+  "fishingLocalOnly": "Data is available on this device offline. Sign in to an account to synchronise.",
   "sourcesTitle": "Data sources and licences",
   "sourcesWebsite": "Open website",
   "softwareLicenses": "Software licences",
@@ -1387,5 +1390,7 @@
   "fishingSyncHistoryTitle": "Fishing synchronisation",
   "fishingSyncCompletionResolved": "Finishing time reconciled. Your local version is preserved.",
   "fishingSyncHistoryPreserved": "Local history is preserved.",
-  "fishingSyncNotDelivered": "Not synchronised yet. Local records are preserved."
+  "fishingSyncNotDelivered": "Not synchronised yet. Local records are preserved.",
+  "fishingDelete": "Delete fishing session",
+  "fishingDeleteNotice": "The session will no longer appear in saved sessions. Its history is retained with a deletion flag."
 }

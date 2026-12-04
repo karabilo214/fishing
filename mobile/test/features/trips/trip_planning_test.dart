@@ -88,7 +88,7 @@ void main() {
       TripPlace(point: TripGeoPoint(50, 30), label: 'Chosen lake'),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Chosen lake'), findsOneWidget);
+    expect(find.textContaining('Chosen lake'), findsOneWidget);
     final saved = await container
         .read(tripsRepositoryProvider)
         .watch('guest', value.id)
@@ -233,7 +233,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text('Time zone is not determined.'), findsNWidgets(2));
+      expect(find.text('Time zone is not determined.'), findsNothing);
       await tester.tap(find.text('Choose on map').first);
       expect(clicks, 1);
       expect(tester.takeException(), isNull);

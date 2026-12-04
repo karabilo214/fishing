@@ -173,7 +173,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(calls, 1);
     expect(find.text('Lake result'), findsOneWidget);
-    expect(find.text('Powered by Geoapify'), findsOneWidget);
+    expect(find.text('Powered by Geoapify'), findsNothing);
     expect((await db.select(db.tripFactSnapshots).get()).length, 1);
     await tester.tap(find.text('Lake result'));
     await tester.pumpAndSettle();

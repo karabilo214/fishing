@@ -1,8 +1,11 @@
-// Nested declarative UI retains formatter indentation.
+// Localized declarative widgets retain readable formatter layout.
 // ignore_for_file: lines_longer_than_80_chars
+// Nested declarative UI retains formatter indentation.
+
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/media/domain/media_models.dart';
@@ -76,7 +79,7 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
     return Scaffold(
       appBar: AppBar(title: Text(l.tacklePhotos)),
       body: owner == null
-          ? Center(child: Text(l.noData))
+          ? Center(child: AvailableText(l.noData))
           : ref
                 .watch(mediaAssetsProvider(owner))
                 .when(
@@ -151,7 +154,7 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
                                             snapshot.data!,
                                             height: 120,
                                             errorBuilder: (_, _, _) =>
-                                                Text(l.noData),
+                                                AvailableText(l.noData),
                                           ),
                                   ),
                                 CheckboxListTile(
@@ -230,12 +233,13 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
                                             }
                                             await showDialog<void>(
                                               context: context,
-                                              builder: (_) => _PreparedPhoto(
-                                                file: file,
-                                                owner: owner,
-                                                epoch:
-                                                    initialAccess.sessionEpoch,
-                                              ),
+                                              builder: (_) =>
+                                                  PreparedPhotoPreview(
+                                                    file: file,
+                                                    owner: owner,
+                                                    epoch: initialAccess
+                                                        .sessionEpoch,
+                                                  ),
                                             );
                                           }),
                                     child: Text(l.tacklePreview),
@@ -326,8 +330,13 @@ class _TacklePhotoPickerState extends ConsumerState<TacklePhotoPicker> {
   }
 }
 
-class _PreparedPhoto extends ConsumerWidget {
-  const new({required this.file, required this.owner, required this.epoch});
+class PreparedPhotoPreview extends ConsumerWidget {
+  const new({
+    required this.file,
+    required this.owner,
+    required this.epoch,
+    super.key,
+  });
   final File file;
   final String owner;
   final int epoch;
@@ -337,13 +346,27 @@ class _PreparedPhoto extends ConsumerWidget {
     if (access.ownerId != owner || access.sessionEpoch != epoch) {
       return const SizedBox.shrink();
     }
-    return Dialog(
-      child: InteractiveViewer(
-        child: Image.file(
-          file,
-          errorBuilder: (_, _, _) => Text(AppLocalizations.of(context).noData),
+    final l = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l.tacklePhotoReady),
+      content: SizedBox(
+        width: double.maxFinite,
+        height: MediaQuery.sizeOf(context).height * 0.6,
+        child: InteractiveViewer(
+          child: Image.file(
+            file,
+            fit: BoxFit.contain,
+            errorBuilder: (_, _, _) => AvailableText(l.noData),
+          ),
         ),
       ),
+      actions: [
+        TextButton(
+          key: const ValueKey('prepared-photo-close'),
+          onPressed: () => Navigator.pop(context),
+          child: Text(MaterialLocalizations.of(context).closeButtonLabel),
+        ),
+      ],
     );
   }
 }

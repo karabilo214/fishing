@@ -73,6 +73,8 @@ void fishingPhotoStageWidgetTests() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SingleChildScrollView(
               child: FishingPhotoStage(
@@ -119,6 +121,8 @@ void fishingPhotoStageWidgetTests() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(
             child: FishingPhotoStage(
@@ -145,6 +149,9 @@ void fishingPhotoStageWidgetTests() {
       }
     }
     expect(find.textContaining(' m'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('fishing-grid-help')));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

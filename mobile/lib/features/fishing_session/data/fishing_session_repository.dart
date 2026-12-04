@@ -125,7 +125,13 @@ class FishingSessionRepository with _FishingEventsRepository {
     }
   }
 
-  Stream<List<FishingSession>> watchAll(String owner) {
+  Stream<List<FishingSession>> watchAll(
+    String owner, {
+    int? limit,
+    int offset = 0,
+    String? id,
+    bool activeOnly = false,
+  }) {
     final captured = epoch();
     return db
         .customSelect(
@@ -137,11 +143,22 @@ class FishingSessionRepository with _FishingEventsRepository {
           if (captured != epoch() || !await _authorised(owner)) {
             return <FishingSession>[];
           }
-          final rows =
-              await (db.select(db.fishingSessions)
-                    ..where((r) => r.ownerId.equals(owner))
-                    ..orderBy([(r) => OrderingTerm.desc(r.startedAt)]))
-                  .get();
+          final query = (db.select(db.fishingSessions)
+            ..where(
+              (r) =>
+                  r.ownerId.equals(owner) &
+                  r.status.isNotValue('deleted') &
+                  (id == null ? const Constant(true) : r.id.equals(id)) &
+                  (activeOnly
+                      ? r.status.equals('active')
+                      : const Constant(true)),
+            )
+            ..orderBy([
+              (r) => OrderingTerm.desc(r.startedAt),
+              (r) => OrderingTerm.desc(r.id),
+            ]));
+          if (limit != null) query.limit(limit, offset: offset);
+          final rows = await query.get();
           if (captured != epoch() || !await _authorised(owner)) {
             return <FishingSession>[];
           }
@@ -152,11 +169,49 @@ class FishingSessionRepository with _FishingEventsRepository {
         });
   }
 
-  Stream<FishingSession?> watchActive(String owner) =>
-      watchAll(owner)
-          .map((rows) => rows.where((r) => r.status == 'active').firstOrNull);
+  /// Retains local history and queues a terminal, owner-scoped tombstone.
+  Future<bool> deleteSession(String owner, String id) async {
+    final captured = epoch();
+    final generation = await _generation();
+    return await db.transaction(() async {
+      if (captured != epoch() ||
+          generation != await _generation() ||
+          !await _authorised(owner)) {
+        return false;
+      }
+      final row =
+          await (db.select(db.fishingSessions)
+                ..where((r) => r.ownerId.equals(owner) & r.id.equals(id)))
+              .getSingleOrNull();
+      if (row == null || row.status == 'deleted') return false;
+      final store = FishingSyncStore(db);
+      await store.session(owner, id);
+      final record = await store.read(owner, 'fishing_session', id);
+      if (record == null) return false;
+      await store.record(owner, 'fishing_session', id, {
+        ...jsonDecode(record.payload) as Map<String, Object?>,
+        'deleted': true,
+      });
+      await (db.update(db.fishingSessions)
+            ..where((r) => r.ownerId.equals(owner) & r.id.equals(id)))
+          .write(const FishingSessionsCompanion(status: Value('deleted')));
+      _cancelSessionFixes(owner, id);
+      if (captured != epoch() ||
+          generation != await _generation() ||
+          !await _authorised(owner)) {
+        throw const _FishingWriteCancelled();
+      }
+      return true;
+    });
+  }
+
+  Stream<FishingSession?> watchActive(String owner) => watchAll(
+    owner,
+    activeOnly: true,
+    limit: 1,
+  ).map((rows) => rows.firstOrNull);
   Stream<FishingSession?> watchById(String owner, String id) =>
-      watchAll(owner).map((rows) => rows.where((r) => r.id == id).firstOrNull);
+      watchAll(owner, id: id, limit: 1).map((rows) => rows.firstOrNull);
   Future<FishingStartResult?> startOrResume(
     String owner,
     FishingStartInput input,

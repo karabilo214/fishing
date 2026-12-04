@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -7,6 +8,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_place_photo_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_photo_screen.dart';
@@ -17,6 +19,7 @@ import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/media/domain/media_models.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -98,7 +101,7 @@ void fishingPhotoWidgetTests() {
     await db.close();
   });
 
-  Future<void> mount(WidgetTester tester) async {
+  Future<void> mount(WidgetTester tester, {FishingStartInput? input}) async {
     if (const String.fromEnvironment('PHOTO_UI_PREVIEW').isNotEmpty) {
       tester.view.physicalSize = const Size(400, 900);
       tester.view.devicePixelRatio = 1;
@@ -130,15 +133,108 @@ void fishingPhotoWidgetTests() {
           ],
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
-          home: const RepaintBoundary(
-            key: ValueKey('synthetic-preview'),
-            child: FishingPhotoScreen(),
+          home: RepaintBoundary(
+            key: const ValueKey('synthetic-preview'),
+            child: FishingPhotoScreen(initialInput: input),
           ),
         ),
       ),
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'selected forecast survives tab reopen for an existing unbound session',
+    (tester) async {
+      const bodyId = '10000000-0000-4000-8000-000000000010';
+      final active = (await sessions.startOrResume(
+        'guest',
+        FishingStartInput(placeName: 'Original private place'),
+      ))!.session;
+      await db
+          .into(db.waterbodyFishSnapshots)
+          .insert(
+            WaterbodyFishSnapshotsCompanion.insert(
+              waterbodyId: bodyId,
+              fetchedAt: DateTime.now().toUtc(),
+              payload: jsonEncode({
+                'status': 'available',
+                'waterbody_id': bodyId,
+                'species': [
+                  for (final name in [
+                    'Esox lucius',
+                    'Perca fluviatilis',
+                    'Rutilus rutilus',
+                    'Abramis brama',
+                    'Tinca tinca',
+                  ])
+                    {'scientific_name': name},
+                ],
+              }),
+            ),
+          );
+      final selected = FishingStartInput(
+        waterbodyId: bodyId,
+        point: GridPoint.rounded(61.2, 24.2),
+      );
+      Future<FishingForecastContext?> current() => container
+          .read(fishingSpeciesSuggestionsRepositoryProvider)
+          .watchContext('guest', active.id)
+          .first;
+      await mount(tester, input: selected);
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 30));
+      });
+      await tester.pumpAndSettle();
+      expect((await tester.runAsync(current))!.waterbodyId, bodyId);
+      final suggestions = find.byKey(
+        const ValueKey('fishing-suggested-species'),
+      );
+      await tester.scrollUntilVisible(suggestions, 200);
+      await tester.pumpAndSettle();
+      expect(find.text('Select a waterbody for a forecast'), findsNothing);
+      expect(
+        find.byKey(const ValueKey('fishing-suggested-Esox lucius')),
+        findsOneWidget,
+      );
+
+      await tester.runAsync(
+        () => sessions.changePoint(
+          'guest',
+          active.id,
+          eventId: '20000000-0000-4000-8000-000000000001',
+          point: null,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect((await tester.runAsync(current))!.waterbodyId, isNull);
+
+      // Reopening from a card is another explicit choice, not a history edit.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      await mount(tester, input: selected);
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 30));
+      });
+      await tester.pumpAndSettle();
+      expect((await tester.runAsync(current))!.waterbodyId, bodyId);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      await mount(tester);
+      await tester.scrollUntilVisible(suggestions, 200);
+      await tester.pumpAndSettle();
+      expect((await tester.runAsync(current))!.waterbodyId, bodyId);
+      expect(
+        find.byKey(const ValueKey('fishing-suggested-Esox lucius')),
+        findsOneWidget,
+      );
+      final original = await tester.runAsync(
+        () => sessions.watchById('guest', active.id).first,
+      );
+      expect(original!.input.waterbodyId, isNull);
+      expect(original.input.placeName, 'Original private place');
+    },
+  );
 
   testWidgets('camera cancellation leaves guest without a session or marks', (
     tester,
@@ -330,7 +426,11 @@ void fishingPhotoWidgetTests() {
     );
     expect(frame.width / frame.height, closeTo(4 / 3, 0.001));
     expect(find.byKey(const ValueKey('fishing-place-analyze')), findsNothing);
-    expect(find.textContaining('Sign in and verify'), findsOneWidget);
+    expect(find.textContaining('Sign in and verify'), findsNothing);
+    expect(
+      find.byKey(const ValueKey('photo-analysis-sign-in-info')),
+      findsOneWidget,
+    );
 
     expect(tester.takeException(), isNull);
   });

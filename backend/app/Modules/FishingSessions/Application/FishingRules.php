@@ -19,7 +19,8 @@ final class FishingRules
      */
     public function session(string $owner, string $id, array $data): array
     {
-        $this->keys($data, ['session', 'completion_evidence']);
+        $this->keys($data, ['session', 'completion_evidence', ...array_key_exists('deleted', $data) ? ['deleted'] : []]);
+        $this->require(! array_key_exists('deleted', $data) || is_bool($data['deleted']), 'deleted');
         $s = $this->object($data['session'] ?? null);
         $this->keys($s, ['schema_version', 'id', 'owner_id', 'version', 'started_at', 'ended_at', 'input', 'initial_snapshot']);
         $this->identity($s, $owner, $id, 'fishing-session/v1');
@@ -32,7 +33,7 @@ final class FishingRules
         if ($receipt !== null) {
             $this->evidence($owner, $id, $s, $this->object($receipt));
         }
-        return ['session' => $s, 'completion_evidence' => $receipt];
+        return ['session' => $s, 'completion_evidence' => $receipt, ...($data['deleted'] ?? false) ? ['deleted' => true] : []];
     }
 
     /** @param array<string,mixed> $data

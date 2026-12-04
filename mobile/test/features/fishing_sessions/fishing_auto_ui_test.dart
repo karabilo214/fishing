@@ -261,8 +261,16 @@ void fishingAutoUiTests() {
     expect(find.byKey(const ValueKey('fishing-auto-setting')), findsOneWidget);
     expect(
       find.textContaining('Missing location or a reliable boundary'),
+      findsNothing,
+    );
+    await tester.tap(find.byIcon(Icons.info_outline));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Missing location or a reliable boundary'),
       findsOneWidget,
     );
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await close(tester);
   });

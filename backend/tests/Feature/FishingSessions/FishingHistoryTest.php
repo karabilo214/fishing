@@ -397,3 +397,35 @@ it('accepts equivalent UTC spellings of immutable wrapper times while preserving
     $savedPhoto = $this->history->apply($this->owner->id, 'fishing_place_photo', $photoId, 1, $photo);
     expect($savedPhoto->status)->toBe(SyncStatus::Applied)->and($savedPhoto->record['photo']['linked_at'])->toBe('2026-12-03T10:05:00Z');
 });
+
+it('soft deletes an entire session while retaining its encrypted history and children', function (): void {
+    $id = $this->wire['session_id'];
+    $this->history->apply($this->owner->id, 'fishing_session', $id, null, $this->wire['session']);
+    $this->history->apply($this->owner->id, 'fishing_event', $this->wire['event_id'], null, $this->wire['event']);
+    $data = [...$this->wire['session'], 'deleted' => true];
+    $result = $this->history->apply($this->owner->id, 'fishing_session', $id, 1, $data);
+    expect($result->status)->toBe(SyncStatus::Applied);
+    expect(DB::table('fishing_sessions')->where('id', $id)->value('deleted'))->toBeTrue();
+    expect(DB::table('fishing_session_events')->where('session_id', $id)->count())->toBe(1);
+    expect($result->record['session'])->toBe($this->wire['session']['session']);
+    $this->getJson('/api/v1/sessions')->assertOk()->assertJsonCount(0, 'data');
+    $this->getJson('/api/v1/sessions/active')->assertOk()->assertJsonPath('data', null);
+    $changes = $this->history->changes($this->owner->id, 'fishing_session', 0, 100);
+    expect($changes[0]->deleted)->toBeTrue();
+    expect($this->history->apply($this->owner->id, 'fishing_session', $id, $result->version, $this->wire['session'])->status)->toBe(SyncStatus::Conflict);
+    $other = User::factory()->create();
+    expect($this->history->apply($other->id, 'fishing_session', $id, $result->version, $data)->code)->toBe('not_found');
+});
+
+it('requires CAS for session deletion and retains unsynced deleted sessions without activating them', function (): void {
+    $id = $this->wire['session_id'];
+    $this->history->apply($this->owner->id, 'fishing_session', $id, null, $this->wire['session']);
+    $data = [...$this->wire['session'], 'deleted' => true];
+    expect($this->history->apply($this->owner->id, 'fishing_session', $id, 99, $data)->status)->toBe(SyncStatus::Conflict);
+    expect(DB::table('fishing_sessions')->where('id', $id)->value('deleted'))->toBeFalse();
+    $newId = (string) Str::uuid();
+    $data['session']['id'] = $newId;
+    expect($this->history->apply($this->owner->id, 'fishing_session', $newId, null, $data)->status)->toBe(SyncStatus::Applied);
+    expect(DB::table('fishing_sessions')->where('id', $newId)->value('deleted'))->toBeTrue();
+    expect($this->history->active($this->owner->id)['id'])->toBe($id);
+});

@@ -1,5 +1,6 @@
 {
   "@@locale": "de",
+  "informationButton": "Information",
   "appTitle": "FishTactix",
   "navHome": "Start",
   "navMap": "Beißen",
@@ -636,7 +637,7 @@
   "mediaWaterbody": "Gewässer",
   "mediaTackle": "Angelgerät",
   "mediaGeneral": "Anderes privates Foto",
-  "mediaKeepOriginal": "Originale künftiger Fotos auf diesem Gerät behalten",
+  "mediaKeepOriginal": "Originale lokal speichern",
   "mediaOriginalNotice": "Originale bleiben privat auf diesem Gerät und werden nie hochgeladen. Diese Einstellung löscht keine früheren Fotos.",
   "mediaEmpty": "Noch keine privaten Fotos.",
   "mediaNormal": "Normale Kopie",
@@ -808,6 +809,8 @@
   "speciesEditorialNotes": "Redaktionelle Erläuterung von FishTactix",
   "speciesEditorialSource": "Redaktionelle Version",
   "fishingStart": "Angeln starten",
+  "fishingGoTo": "Zum Angeln",
+  "fishingFinish": "Angeln beenden",
   "fishingResume": "Angeln fortsetzen",
   "fishingNew": "Neue Angelsitzung",
   "fishingActive": "Angeln läuft",
@@ -926,7 +929,7 @@
       }
     }
   },
-  "fishingLocalOnly": "Auf diesem Gerät gespeichert. Die Synchronisierung von Angelsitzungen ist noch nicht verfügbar.",
+  "fishingLocalOnly": "Daten sind auf diesem Gerät offline verfügbar. Die Synchronisierung ist nach der Anmeldung verfügbar.",
   "sourcesTitle": "Datenquellen und Lizenzen",
   "sourcesWebsite": "Website öffnen",
   "softwareLicenses": "Softwarelizenzen",
@@ -1106,5 +1109,7 @@
   "fishingSyncHistoryTitle": "Synchronisierung der Angeltouren",
   "fishingSyncCompletionResolved": "Endzeit abgeglichen. Die lokale Version bleibt erhalten.",
   "fishingSyncHistoryPreserved": "Der lokale Verlauf bleibt erhalten.",
-  "fishingSyncNotDelivered": "Noch nicht synchronisiert. Die lokalen Einträge bleiben erhalten."
+  "fishingSyncNotDelivered": "Noch nicht synchronisiert. Die lokalen Einträge bleiben erhalten.",
+  "fishingDelete": "Angelsitzung löschen",
+  "fishingDeleteNotice": "Die Sitzung wird nicht mehr in den gespeicherten Sitzungen angezeigt. Ihr Verlauf bleibt mit einer Löschmarkierung in der Datenbank."
 }

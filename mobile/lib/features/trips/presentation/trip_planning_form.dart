@@ -1,7 +1,8 @@
+import 'package:fishtactix/core/widgets/explanation_button.dart';
+import 'package:fishtactix/features/trips/domain/trip_arrival_calculator.dart';
 import 'package:fishtactix/features/trips/domain/trip_draft.dart';
 import 'package:fishtactix/features/trips/domain/trip_timing.dart';
 import 'package:fishtactix/features/trips/domain/trip_values.dart';
-import 'package:fishtactix/features/trips/presentation/trip_place_credits.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -70,37 +71,45 @@ class TripPlanningForm extends StatelessWidget {
       VoidCallback? search,
       VoidCallback? retry,
     ) => section(title, [
-      Text(
-        value?.label ??
-            (value == null ? l.tripPlaceUnknown : l.tripMapPointSelected),
+      if (value != null) ...[
+        Text(
+          [
+            value.label ?? l.tripMapPointSelected,
+            if (value.timezoneId != null) value.timezoneId!,
+          ].join(' · '),
+        ),
+        const SizedBox(height: 8),
+      ],
+      Row(
+        children: [
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: resolvingPlace ? null : choose,
+              icon: const Icon(Icons.map_outlined),
+              label: Text(l.tripChooseOnMap),
+            ),
+          ),
+          if (search != null) ...[
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: resolvingPlace ? null : search,
+                icon: const Icon(Icons.search),
+                label: Text(l.tripSearchPlaces),
+              ),
+            ),
+          ],
+        ],
       ),
-      Text(
-        value?.timezoneId == null
-            ? l.tripTimezoneUnknown
-            : l.tripTimezone(value!.timezoneId!),
-      ),
-      if (value != null && value.attribution != null)
-        TripPlaceCredits(place: value),
-      OutlinedButton.icon(
-        onPressed: resolvingPlace ? null : choose,
-        icon: const Icon(Icons.map_outlined),
-        label: Text(l.tripChooseOnMap),
-      ),
-      if (search != null)
-        OutlinedButton.icon(
-          onPressed: resolvingPlace ? null : search,
-          icon: const Icon(Icons.search),
-          label: Text(l.tripSearchPlaces),
-        )
-      else
-        Text(l.tripSearchUnavailable),
       if (value != null && value.timezoneId == null && retry != null)
         TextButton(
           onPressed: resolvingPlace ? null : retry,
           child: Text(l.tripRetryTimezone),
         ),
     ]);
-    final dates = arrival?.destinationDates;
+    final computedArrival =
+        TripArrivalCalculator.calculate(draft, road: road) ?? arrival;
+    final dates = computedArrival?.destinationDates;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -123,28 +132,34 @@ class TripPlanningForm extends StatelessWidget {
           onRetryDestinationTimezone,
         ),
         section(l.tripDepartureDate, [
-          Text(draft.departureDate?.iso ?? l.tripUnknown),
-          Text(l.tripDateOnlyNotice),
+          if (draft.departureDate != null) Text(draft.departureDate!.iso),
           OutlinedButton(
             onPressed: onChooseDepartureDate,
             child: Text(l.tripChooseDate),
           ),
         ]),
         section(l.tripPlannedDuration, [
-          Text(
-            draft.plannedTravelSeconds == null
-                ? l.tripUnknown
-                : tripDurationText(l, draft.plannedTravelSeconds!),
-          ),
-          OutlinedButton(
-            onPressed: onChooseTravelDuration,
-            child: Text(l.tripChooseDuration),
-          ),
           if (draft.plannedTravelSeconds != null)
-            TextButton(
-              onPressed: onClearTravelDuration,
-              child: Text(l.tripClearDuration),
-            ),
+            Text(tripDurationText(l, draft.plannedTravelSeconds!)),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: onChooseTravelDuration,
+                  child: Text(l.tripChooseDuration),
+                ),
+              ),
+              if (draft.plannedTravelSeconds != null) ...[
+                const SizedBox(width: 8),
+                Expanded(
+                  child: TextButton(
+                    onPressed: onClearTravelDuration,
+                    child: Text(l.tripClearDuration),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ]),
         if (onOpenRoute != null)
           OutlinedButton.icon(
@@ -152,37 +167,29 @@ class TripPlanningForm extends StatelessWidget {
             icon: const Icon(Icons.route_outlined),
             label: Text(l.tripOpenRoute),
           ),
-        section(l.tripRoadEta, [
-          Text(switch (road?.status) {
-            TripRoadStatus.available => tripDurationText(
-              l,
-              road!.durationSeconds!.round(),
+        if (road?.status == TripRoadStatus.available)
+          section(l.tripRoadEta, [
+            Text(tripDurationText(l, road!.durationSeconds!.round())),
+          ]),
+        if (dates != null)
+          section(l.tripArrivalDates, [
+            Text('${dates.start.iso} – ${dates.lastDate.iso}'),
+            Align(
+              alignment: Alignment.centerRight,
+              child: ExplanationButton(
+                title: l.tripArrivalDates,
+                message: computedArrival!.basis == TripArrivalBasis.manual
+                    ? l.tripArrivalManual
+                    : l.tripArrivalRoad,
+              ),
             ),
-            TripRoadStatus.noRoute => l.tripRoadNoRoute,
-            _ => l.tripRoadUnavailable,
-          }),
-          if (road?.attribution case final String credits) Text(credits),
-        ]),
-        section(l.tripArrivalDates, [
-          Text(
-            dates == null
-                ? l.tripArrivalUnknown
-                : '${dates.start.iso} – ${dates.lastDate.iso}',
-          ),
-          if (dates != null)
-            Text(
-              arrival!.basis == TripArrivalBasis.manual
-                  ? l.tripArrivalManual
-                  : l.tripArrivalRoad,
-            ),
-        ]),
+          ]),
         section(l.tripStayPeriod, [
-          Text(
-            draft.stayPeriod == null
-                ? l.tripUnknown
-                : '${draft.stayPeriod!.start.iso} – '
-                      '${draft.stayPeriod!.lastDate.iso}',
-          ),
+          if (draft.stayPeriod != null)
+            Text(
+              '${draft.stayPeriod!.start.iso} – '
+              '${draft.stayPeriod!.lastDate.iso}',
+            ),
           OutlinedButton(
             onPressed: onChooseStayPeriod,
             child: Text(l.tripChooseStay),

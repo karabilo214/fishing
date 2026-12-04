@@ -28,6 +28,7 @@ dependencies:
   package_info_plus: ^10.2.2
   path_provider: 2.1.6
   sentry_flutter: ^10.7.0
+  timezone: ^0.11.2
   url_launcher: ^6.3.3
   uuid: ^4.6.0
   workmanager: ^0.10.10

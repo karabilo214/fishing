@@ -2,6 +2,7 @@ import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
+import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
@@ -39,7 +40,11 @@ void main() {
     container.dispose();
     await db.close();
   });
-  Future<void> pump(WidgetTester tester, {double textScale = 1}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    double textScale = 1,
+    Locale locale = const Locale('en'),
+  }) async {
     addTearDown(() async {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
@@ -53,7 +58,7 @@ void main() {
                 .copyWith(textScaler: TextScaler.linear(textScale)),
             child: child!,
           ),
-          locale: const Locale('en'),
+          locale: locale,
           localizationsDelegates: const [
             AppLocalizations.delegate,
             ...GlobalMaterialLocalizations.delegates,
@@ -67,7 +72,10 @@ void main() {
   }
 
   Future<void> save(WidgetTester tester) async {
-    final button = find.text('Save');
+    final l = AppLocalizations.of(
+      tester.element(find.byKey(const ValueKey('tackle-form-list'))),
+    );
+    final button = find.text(l.tackleSave);
     await tester.scrollUntilVisible(
       button,
       400,
@@ -82,11 +90,71 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets(
+    'empty tackle uses the common notice and storage help is a popup',
+    (tester) async {
+      await pump(tester);
+      expect(find.byType(InformationNotice), findsOneWidget);
+      await tester.tap(find.byTooltip('Add tackle'));
+      await tester.pumpAndSettle();
+      final l = await AppLocalizations.delegate.load(const Locale('en'));
+      expect(find.text(l.tackleLocalNotice), findsNothing);
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('tackle-storage-info')),
+        400,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const ValueKey('tackle-form-list')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.tap(find.byKey(const ValueKey('tackle-storage-info')));
+      await tester.pumpAndSettle();
+      expect(find.text(l.tackleLocalNotice), findsOneWidget);
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
+    },
+  );
+  testWidgets(
+    'Russian text and composing input retain keyboard language hints',
+    (tester) async {
+      await pump(tester, locale: const Locale('ru'));
+      final l = await AppLocalizations.delegate.load(const Locale('ru'));
+      await tester.tap(find.byTooltip(l.tackleAdd));
+      await tester.pumpAndSettle();
+      final name = find.byKey(const ValueKey('tackle-name'));
+      final field = tester.widget<TextField>(name);
+      expect(field.hintLocales!.first, const Locale('ru'));
+      expect(field.inputFormatters, isNull);
+      await tester.showKeyboard(name);
+      tester.testTextInput.updateEditingValue(
+        const TextEditingValue(
+          text: 'Щука',
+          selection: TextSelection.collapsed(offset: 4),
+          composing: TextRange(start: 0, end: 4),
+        ),
+      );
+      await tester.pump();
+      expect(field.controller!.text, 'Щука');
+      await tester.enterText(name, 'Щука — воблер');
+      await tester.tap(find.byKey(const ValueKey('tackle-category')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.tackleRods).last);
+      await tester.pumpAndSettle();
+      await save(tester);
+      final rows = await container
+          .read(tackleRepositoryProvider)
+          .watchAll('guest')
+          .first;
+      expect(rows.single.name, 'Щука — воблер');
+    },
+  );
   testWidgets('guest creates manual tackle without account or network', (
     tester,
   ) async {
     await pump(tester);
-    await tester.tap(find.text('Add tackle'));
+    await tester.tap(find.byTooltip('Add tackle'));
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const ValueKey('tackle-name')),
@@ -158,7 +226,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await pump(tester, textScale: 2);
-      await tester.tap(find.text('Add tackle'));
+      await tester.tap(find.byTooltip('Add tackle'));
       await tester.pumpAndSettle();
       await save(tester);
       expect(find.textContaining('Enter a name'), findsOneWidget);

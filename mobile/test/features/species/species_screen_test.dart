@@ -104,6 +104,7 @@ void main() {
     await pump(tester);
     expect(find.textContaining('Справочник ещё не загружен'), findsOneWidget);
     expect(requests, 0);
+    expect(find.byType(IconButton), findsWidgets);
     await clean(tester);
   });
   testWidgets(
@@ -163,7 +164,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text('В справочнике нет названия на этом языке.'),
-      findsOneWidget,
+      findsNothing,
     );
     expect(find.text('Esox exemplaris'), findsWidgets);
     await clean(tester);

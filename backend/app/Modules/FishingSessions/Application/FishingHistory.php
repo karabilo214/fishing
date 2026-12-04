@@ -59,7 +59,7 @@ final readonly class FishingHistory
                 }
                 if ($entity === 'fishing_session') {
                     if ($action === SyncAction::Delete) {
-                        return SyncResult::rejected('session_delete_not_supported');
+                        $valid['deleted'] = true;
                     }
                     $conflict = $this->saveSession($owner, $id, $valid, $row);
                     if ($conflict !== null) {
@@ -217,6 +217,22 @@ final readonly class FishingHistory
     private function saveSession(string $owner, string $id, array $data, ?stdClass $row, bool $resolving = false): ?SyncResult
     {
         $s = $this->rules->object($data['session']);
+        if (($data['deleted'] ?? false) === true) {
+            // Deletion is terminal. Preserve the accepted history and children.
+            $retained = $row === null ? $data : $this->payload($row);
+            $retained['deleted'] = true;
+            $history = $this->rules->object($retained['session']);
+            $this->persist('fishing_session', $owner, $id, $retained, [
+                'started_at' => $this->rules->instant($history['started_at']),
+                'ended_at' => $history['ended_at'] === null ? null : $this->rules->instant($history['ended_at']),
+                'deleted' => true,
+            ], $row);
+            return null;
+        }
+        if ($row !== null && $row->deleted) {
+            /** @var stdClass&object{version:int} $row */
+            return SyncResult::conflict($row->version, $this->record($row));
+        }
         if ($row !== null) {
             $old = $this->payload($row);
             $this->immutableSession($old, $data);

@@ -1,9 +1,15 @@
+// Localized declarative widgets retain readable formatter layout.
+// ignore_for_file: lines_longer_than_80_chars
+// Localized consent and summaries retain formatter line layout.
+
 import 'dart:async';
 import 'dart:io';
 
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
+import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/tackle/data/tackle_category_repository.dart';
@@ -19,9 +25,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-
-// Localized consent and summaries retain formatter line layout.
-// ignore_for_file: lines_longer_than_80_chars
 
 class TackleRecognitionScreen extends ConsumerStatefulWidget {
   const new({
@@ -132,7 +135,7 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
           children: [
             TackleInfoNotice(l.recognitionGate),
             FilledButton(
-              onPressed: () => context.go('/login'),
+              onPressed: () => context.push<void>('/login'),
               child: Text(l.recognitionSignIn),
             ),
           ],
@@ -207,7 +210,7 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
                   : Image.file(
                       snapshot.data!,
                       height: 140,
-                      errorBuilder: (_, _, _) => Text(l.noData),
+                      errorBuilder: (_, _, _) => AvailableText(l.noData),
                     ),
             ),
           if (mediaId != null && !ready) ...[
@@ -324,7 +327,8 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
                       ? l.tacklePhotos
                       : missing,
                 ),
-              if (!sourceCurrent) Text(l.recognitionSourceUnavailable),
+              if (!sourceCurrent)
+                InformationNotice(text: l.recognitionSourceUnavailable),
               if (answer.proposed == null) Text(l.recognitionNoFields),
               if (answer.proposed case final Map<String, Object?> fields) ...[
                 Text(l.recognitionReview),
@@ -342,7 +346,7 @@ class _RecognitionState extends ConsumerState<TackleRecognitionScreen> {
                             }
                           }),
                     title: Text(tackleFieldLabel(l, key)),
-                    subtitle: Text(
+                    subtitle: AvailableText(
                       fields[key] == null
                           ? l.noData
                           : switch (key) {

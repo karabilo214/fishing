@@ -14,6 +14,7 @@ Map<String, Object?> sourcesFixture() => {
           'id': 'met',
           'name': 'MET Norway',
           'description': translations('Description'),
+          'license': translations('License'),
           'status': translations('Status'),
           'links': [
             {'label': 'Licence', 'url': 'https://example.org/licence'},

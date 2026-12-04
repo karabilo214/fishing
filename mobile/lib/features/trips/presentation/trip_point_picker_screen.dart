@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fishtactix/core/widgets/explanation_button.dart';
 import 'package:fishtactix/features/map/data/map_repository.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/trips/domain/trip_values.dart';
@@ -44,15 +45,19 @@ class _TripPointPickerState extends ConsumerState<TripPointPickerScreen> {
     final l10n = AppLocalizations.of(context);
     final basemap = _basemap;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: AppBar(
+        title: Text(widget.title),
+        actions: [
+          ExplanationButton(
+            title: widget.title,
+            message: l10n.tripMapInstructions,
+          ),
+        ],
+      ),
       body: basemap == null
           ? const Center(child: CircularProgressIndicator())
           : Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(l10n.tripMapInstructions),
-                ),
                 Expanded(
                   child: Stack(
                     alignment: Alignment.center,
@@ -95,8 +100,6 @@ class _TripPointPickerState extends ConsumerState<TripPointPickerScreen> {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(l10n.tripTimezoneUnknown),
-                        const SizedBox(height: 8),
                         FilledButton(
                           onPressed: _selected == null
                               ? null

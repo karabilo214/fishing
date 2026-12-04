@@ -74,12 +74,13 @@ void main() {
       );
       expect(bundle.requested, [DataSourcesRepository.assetPath]);
       expect(opened, isEmpty);
-      expect(find.text('Introduction-$language'), findsOneWidget);
-      await tester.scrollUntilVisible(find.text('Description-$language'), 200);
+      expect(find.text('Introduction-$language'), findsNothing);
+      await tester.scrollUntilVisible(find.text('License-$language'), 200);
       expect(find.text('Weather-$language'), findsOneWidget);
       expect(find.text('MET Norway'), findsOneWidget);
-      expect(find.text('Description-$language'), findsOneWidget);
-      expect(find.text('Status-$language'), findsOneWidget);
+      expect(find.text('Description-$language'), findsNothing);
+      expect(find.text('License-$language'), findsOneWidget);
+      expect(find.text('Status-$language'), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }
@@ -123,13 +124,13 @@ void main() {
         },
       );
       expect(opened, isEmpty);
-      final introduction = find.text(
-        sources.introduction.forLanguage(language),
+      final loaded = find.text(
+        sources.sections.first.title.forLanguage(language),
       );
       // Large production assets decode on an isolate, outside the fake clock.
       for (
         var attempt = 0;
-        attempt < 100 && introduction.evaluate().isEmpty;
+        attempt < 100 && loaded.evaluate().isEmpty;
         attempt++
       ) {
         await tester.runAsync(
@@ -137,10 +138,15 @@ void main() {
         );
         await tester.pumpAndSettle();
       }
-      expect(introduction, findsOneWidget);
+      expect(loaded, findsOneWidget);
+      expect(
+        find.text(sources.introduction.forLanguage(language)),
+        findsNothing,
+      );
       for (final entry in entries) {
         expect(entry.description.forLanguage(language), isNotEmpty);
         expect(entry.status.forLanguage(language), isNotEmpty);
+        expect(entry.license!.forLanguage(language), isNotEmpty);
       }
       await tester.tap(find.byKey(const ValueKey('sources-website')));
       await tester.pumpAndSettle();

@@ -97,6 +97,7 @@ class FishingSyncStore {
       'completion_evidence': evidence == null
           ? null
           : jsonDecode(evidence.payload),
+      if (row.status == 'deleted') 'deleted': true,
     });
   }
 

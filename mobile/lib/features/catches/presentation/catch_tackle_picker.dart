@@ -1,3 +1,4 @@
+import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
@@ -26,7 +27,7 @@ class _CatchTacklePickerState extends ConsumerState<CatchTacklePicker> {
     if (owner == null ||
         owner != access.ownerId ||
         current.sessionEpoch != access.sessionEpoch) {
-      return Scaffold(body: Center(child: Text(l.noData)));
+      return Scaffold(body: Center(child: AvailableText(l.noData)));
     }
     final saved = ref.watch(tackleItemsProvider(owner));
     return Scaffold(
@@ -56,7 +57,7 @@ class _CatchTacklePickerState extends ConsumerState<CatchTacklePicker> {
             ))
               CheckboxListTile(
                 value: true,
-                title: Text(l.noData),
+                title: AvailableText(l.noData),
                 onChanged: (_) => setState(() => selected.remove(id)),
               ),
             FilledButton(

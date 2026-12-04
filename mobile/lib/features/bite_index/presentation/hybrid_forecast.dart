@@ -148,6 +148,7 @@ class HybridForecastPanel extends ConsumerStatefulWidget {
     this.weather,
     this.astronomyLongitude,
     this.showHistory = true,
+    this.afterIndex,
     super.key,
   });
   final String waterbodyId;
@@ -158,6 +159,7 @@ class HybridForecastPanel extends ConsumerStatefulWidget {
   final ForecastFacts? weather;
   final double? astronomyLongitude;
   final bool showHistory;
+  final Widget? afterIndex;
   @override
   ConsumerState<HybridForecastPanel> createState() =>
       _HybridForecastPanelState();
@@ -171,8 +173,16 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
     final loaded = ref.watch(hybridBundleProvider);
     final bundle = loaded.value;
     if (bundle == null) {
-      return Text(
-        loaded.hasError ? l10n.activityModelFailed : l10n.activityModelLoading,
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            loaded.hasError
+                ? l10n.activityModelFailed
+                : l10n.activityModelLoading,
+          ),
+          if (widget.afterIndex != null) widget.afterIndex!,
+        ],
       );
     }
     final owner = ref.watch(favoritesOwnerProvider);
@@ -325,43 +335,28 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
         if (assessment.index == null && assessment.invalid.isNotEmpty)
           l10n.activityNoData,
       ].join('\n');
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Material(
-          color: theme.colorScheme.surface,
-          clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: theme.colorScheme.outlineVariant),
-          ),
-          child: ExpansionTile(
-            key: ValueKey('activity-fish-${model.species}'),
-            tilePadding: const EdgeInsets.symmetric(horizontal: 12),
-            dense: true,
-            leading: const FishIcon(size: 24),
-            title: Text(label, style: theme.textTheme.titleSmall),
-            trailing: Text(
-              assessment.index == null
-                  ? '—'
-                  : NumberFormat.percentPattern(l10n.localeName)
-                        .format(assessment.index!.round() / 100),
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            subtitle: subtitle.isEmpty
-                ? null
-                : Text(subtitle, style: theme.textTheme.labelSmall),
-            children: [
-              if (owner != null && assessment.index != null)
-                TextButton.icon(
-                  icon: const Icon(Icons.bookmark_add_outlined),
-                  label: Text(l10n.activitySave),
-                  onPressed: () => saveForecast(model, assessment),
-                ),
-            ],
-          ),
+      return ExpansionTile(
+        key: ValueKey('activity-fish-${model.species}'),
+        minTileHeight: 0,
+        dense: true,
+        visualDensity: VisualDensity.compact,
+        shape: const Border(),
+        collapsedShape: const Border(),
+        tilePadding: EdgeInsets.zero,
+        title: ActivitySpeciesRow(
+          label: label,
+          index: assessment.index,
+          subtitle: subtitle.isEmpty ? null : subtitle,
         ),
+        showTrailingIcon: false,
+        children: [
+          if (owner != null && assessment.index != null)
+            TextButton.icon(
+              icon: const Icon(Icons.bookmark_add_outlined),
+              label: Text(l10n.activitySave),
+              onPressed: () => saveForecast(model, assessment),
+            ),
+        ],
       );
     }
 
@@ -401,6 +396,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             ),
           ),
         ),
+        if (widget.afterIndex != null) widget.afterIndex!,
         if (local.isLoading) const LinearProgressIndicator(),
         for (final model in models) speciesTile(model),
         if (basinModels.isNotEmpty)
@@ -427,7 +423,12 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                     context: context,
                     builder: (context) => AlertDialog(
                       title: Text(l10n.activityPrivacyTitle),
-                      content: Text(l10n.activityPrivacyNote),
+                      content: SingleChildScrollView(
+                        child: Text(
+                          '${l10n.activityPrivacyNote}\n\n'
+                          '${l10n.activityNoChecks}',
+                        ),
+                      ),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(context),
@@ -452,7 +453,6 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                   ),
                   onPressed: () => saveForecast(best.$1, best.$2),
                 ),
-              if (history.isEmpty) Text(l10n.activityNoChecks),
               for (final check in history)
                 ListTile(
                   contentPadding: EdgeInsets.zero,

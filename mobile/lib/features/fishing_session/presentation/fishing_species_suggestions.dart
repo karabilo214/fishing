@@ -1,5 +1,4 @@
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
-import 'package:fishtactix/features/bite_index/presentation/activity_gauge.dart';
 import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
@@ -73,35 +72,17 @@ class _FishingSpeciesSuggestionsPanelState
             const SizedBox(height: 12),
             if (items.isEmpty)
               Text(
-                data?.waterbodyId == null
+                data?.unavailableReason == 'waterbody_unknown'
                     ? l.fishingSuggestedChooseWaterbody
                     : l.fishingSuggestedUnavailable,
                 style: theme.textTheme.bodyMedium,
               )
             else
               for (final item in items)
-                Padding(
+                ActivitySpeciesRow(
                   key: ValueKey('fishing-suggested-${item.scientificName}'),
-                  padding: const EdgeInsets.symmetric(vertical: 6),
-                  child: Row(
-                    children: [
-                      FishIcon(size: 28, color: theme.colorScheme.primary),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          activitySpeciesLabel(l, bundle!, item.scientificName),
-                          style: theme.textTheme.titleSmall,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      ActivityGauge(
-                        index: item.index,
-                        size: 48,
-                        showPercent: false,
-                        continuousColor: true,
-                      ),
-                    ],
-                  ),
+                  label: activitySpeciesLabel(l, bundle!, item.scientificName),
+                  index: item.index,
                 ),
           ],
         ),

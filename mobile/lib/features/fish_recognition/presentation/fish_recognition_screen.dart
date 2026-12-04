@@ -1,5 +1,6 @@
-// Localized declarative forms retain readable widget layout.
+// Localized declarative widgets retain readable formatter layout.
 // ignore_for_file: lines_longer_than_80_chars
+// Localized declarative forms retain readable widget layout.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -7,6 +8,9 @@ import 'dart:io';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
+import 'package:fishtactix/core/widgets/explanation_button.dart';
+import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/fish_recognition/data/fish_recognition_repository.dart';
 import 'package:fishtactix/features/fish_recognition/domain/fish_recognition.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
@@ -126,7 +130,6 @@ class _FishState extends ConsumerState<FishRecognitionScreen> {
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text(l.fishRecognitionGate),
             OutlinedButton(
               onPressed: () => Navigator.push(
                 context,
@@ -134,9 +137,11 @@ class _FishState extends ConsumerState<FishRecognitionScreen> {
               ),
               child: Text(l.fishRecognitionChooseSpecies),
             ),
-            FilledButton(
-              onPressed: () => context.go('/login'),
-              child: Text(l.recognitionSignIn),
+            const SizedBox(height: 12),
+            ActionWithExplanation(
+              label: l.recognitionSignIn,
+              message: l.fishRecognitionGate,
+              onPressed: () => context.push<void>('/login'),
             ),
           ],
         ),
@@ -156,7 +161,7 @@ class _FishState extends ConsumerState<FishRecognitionScreen> {
         children: [
           Text(l.fishRecognitionPhotoHint),
           const SizedBox(height: 12),
-          Text(l.fishRecognitionRangeNotice),
+          InformationNotice(text: l.fishRecognitionRangeNotice),
           OutlinedButton(
             onPressed: busy
                 ? null
@@ -191,7 +196,7 @@ class _FishState extends ConsumerState<FishRecognitionScreen> {
                   : Image.file(
                       snapshot.data!,
                       height: 140,
-                      errorBuilder: (_, _, _) => Text(l.noData),
+                      errorBuilder: (_, _, _) => AvailableText(l.noData),
                     ),
             ),
           TextField(
@@ -268,7 +273,7 @@ class _FishState extends ConsumerState<FishRecognitionScreen> {
           if (saved != null) ...[
             if (saved.phase == 'uncertain') Text(l.recognitionUncertain),
             if (saved.errorCode == 'recognition_source_unavailable')
-              Text(l.recognitionSourceUnavailable),
+              InformationNotice(text: l.recognitionSourceUnavailable),
             if (saved.errorCode == 'quota_exhausted') Text(l.recQuotaExhausted),
             Text(
               saved.answer != null
@@ -433,7 +438,7 @@ class _ReviewState extends ConsumerState<FishRecognitionReview> {
     }
 
     String score(Object? value) =>
-        value == null ? l.noData : (value as num).toString();
+        value == null ? '' : (value as num).toString();
     final candidates = [
       if (raw['identification'] != null) raw['identification'],
       ...(raw['alternatives']! as List<Object?>),
@@ -447,7 +452,8 @@ class _ReviewState extends ConsumerState<FishRecognitionReview> {
             DateTime.parse(answer.result['checked_at']! as String).toLocal(),
           ),
         ),
-        if (raw['status'] == 'unavailable') Text(l.fishRecognitionUnavailable),
+        if (raw['status'] == 'unavailable')
+          InformationNotice(text: l.fishRecognitionUnavailable),
         for (final recommendation in raw['recommendations']! as List<Object?>)
           if (recommendation is Map<String, Object?>)
             ListTile(
@@ -460,7 +466,8 @@ class _ReviewState extends ConsumerState<FishRecognitionReview> {
           Text(l.recognitionWarning),
 
         Text(l.fishRecognitionUnknownLegality),
-        if (!sourceValid) Text(l.recognitionSourceUnavailable),
+        if (!sourceValid)
+          InformationNotice(text: l.recognitionSourceUnavailable),
         for (final candidate in candidates)
           ListTile(
             selected: scientific == candidate['scientific_name'],
@@ -481,7 +488,11 @@ class _ReviewState extends ConsumerState<FishRecognitionReview> {
                   }),
             title: Text(title(candidate)),
             subtitle: Text(
-              '${l.recConfidence(score(candidate['confidence']))}\n${(candidate['visible_features']! as List).join(', ')}',
+              [
+                if (candidate['confidence'] != null)
+                  l.recConfidence(score(candidate['confidence'])),
+                (candidate['visible_features']! as List).join(', '),
+              ].join('\n'),
             ),
           ),
         OutlinedButton(
@@ -511,21 +522,20 @@ class _ReviewState extends ConsumerState<FishRecognitionReview> {
           Builder(
             builder: (_) {
               final value = raw[key] as Map<String, Object?>?;
+              if (value == null) return const SizedBox.shrink();
               return ListTile(
                 title: Text(
                   key == 'length'
                       ? l.fishRecognitionEstimatedLength
                       : l.fishRecognitionEstimatedWeight,
                 ),
-                subtitle: Text(
-                  value == null
-                      ? l.noData
-                      : '${key == 'length' ? format.length((value['lower_m']! as num).toDouble()) : format.weight((value['lower_kg']! as num).toDouble())} – ${key == 'length' ? format.length((value['upper_m']! as num).toDouble()) : format.weight((value['upper_kg']! as num).toDouble())}\n${l.recConfidence(score(value['confidence']))}\n${value['reason']}',
+                subtitle: AvailableText(
+                  '${key == 'length' ? format.length((value['lower_m']! as num).toDouble()) : format.weight((value['lower_kg']! as num).toDouble())} – ${key == 'length' ? format.length((value['upper_m']! as num).toDouble()) : format.weight((value['upper_kg']! as num).toDouble())}\n${l.recConfidence(score(value['confidence']))}\n${value['reason']}',
                 ),
               );
             },
           ),
-        Text(l.fishRecognitionActualNotice),
+        InformationNotice(text: l.fishRecognitionActualNotice),
         TextField(
           controller: length,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),

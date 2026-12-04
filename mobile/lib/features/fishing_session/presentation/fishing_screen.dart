@@ -1,5 +1,8 @@
+import 'package:fishtactix/core/widgets/available_text.dart';
+import 'package:fishtactix/core/widgets/explanation_button.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_auto_coordinator.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_auto_status.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_events_panel.dart';
@@ -44,6 +47,7 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
   late String? method = widget.initialInput?.method;
   late String? selectedId = widget.initialSessionId;
   bool busy = false;
+  int historyPage = 0;
   bool get current =>
       mounted &&
       ref.read(fishingOwnerProvider) == access.ownerId &&
@@ -196,6 +200,47 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
     });
   }
 
+  Future<void> deleteSession(FishingSession session) async {
+    final l = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l.fishingDelete),
+        content: Text(l.fishingDeleteNotice),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(l.confirmButton),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !current || busy) return;
+    setState(() => busy = true);
+    try {
+      final saved = await ref
+          .read(fishingSessionRepositoryProvider)
+          .deleteSession(session.ownerId, session.id);
+      if (!current) return;
+      if (!saved) {
+        failed();
+        return;
+      }
+      setState(() {
+        if (selectedId == session.id) selectedId = null;
+        historyPage = 0;
+      });
+    } on Object {
+      if (current) failed();
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -219,16 +264,27 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
         appBar: AppBar(
           title: Text(widget.detailsMode ? l.navMore : l.navFishing),
         ),
-        body: Center(child: Text(l.noData)),
+        body: Center(child: AvailableText(l.noData)),
       );
     }
     final active = ref.watch(activeFishingSessionProvider(owner));
-    final all = ref.watch(fishingSessionsProvider(owner));
+    final all = ref.watch(
+      _historyPageProvider((owner: owner, page: historyPage)),
+    );
     final selected = selectedId == null
         ? active
         : ref.watch(fishingSessionProvider((owner: owner, id: selectedId!)));
     final session = selected.value;
     final activeValue = active.value;
+    final forecast = session == null
+        ? null
+        : ref
+              .watch(
+                fishingForecastContextProvider((owner: owner, id: session.id)),
+              )
+              .asData
+              ?.value;
+    final currentPlace = forecast?.input ?? session?.input;
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.detailsMode ? l.navMore : l.navFishing),
@@ -238,16 +294,13 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
         controller: scroll,
         padding: const EdgeInsets.all(16),
         children: [
-          if (widget.detailsMode) ...[
-            Text(l.fishingStageGridNotice),
-            const SizedBox(height: 16),
-          ],
           if (activeValue != null && session?.id != activeValue.id)
-            FilledButton(
+            FilledButton.icon(
+              icon: const Icon(Icons.phishing),
               onPressed: busy
                   ? null
                   : () => setState(() => selectedId = activeValue.id),
-              child: Text(l.fishingResume),
+              label: Text(l.fishingResume),
             ),
           if (selected.isLoading)
             const Center(child: CircularProgressIndicator())
@@ -256,76 +309,85 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
               session.status == 'active' ? l.fishingActive : l.fishingCompleted,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            if (session.status == 'active')
-              FishingAutoStatusPanel(
-                owner: session.ownerId,
-                sessionId: session.id,
-              ),
             if (session.status == 'completed')
               FishingSummaryPanel(
                 owner: session.ownerId,
                 sessionId: session.id,
               ),
             FishingEventsPanel(key: ValueKey(session.id), session: session),
-            Text(l.fishingEventInitialPlace),
+            ExplanationLabel(
+              label: l.fishingPlace,
+              message: [
+                l.fishingLocalOnly,
+                if (session.input.point != null ||
+                    session.input.section != null)
+                  l.fishingApproximatePoint,
+              ].join('\n\n'),
+              buttonKey: const ValueKey('fishing-place-help'),
+            ),
             Text(
-              session.input.placeName ?? l.fishingPlaceUnknown,
+              currentPlace?.placeName ?? '',
               style: Theme.of(context).textTheme.titleLarge,
             ),
-            Text(
-              session.input.waterbodyId == null
-                  ? l.fishingWaterbodyUnknown
-                  : l.fishingWaterbodyLinked,
-            ),
+            if (currentPlace?.waterbodyId != null)
+              Text(l.fishingWaterbodyLinked),
             Text(l.fishingStarted(fishingDate(session.startedAt, l))),
             if (session.endedAt != null)
               Text(l.fishingEnded(fishingDate(session.endedAt!, l))),
             if (session.input.point == null && session.input.section == null)
-              Text(l.fishingCoordinatesUnknown)
-            else
-              Text(l.fishingApproximatePoint),
-            Text(l.fishingLocalOnly),
-            Text(l.fishingTarget),
+              Text(l.fishingCoordinatesUnknown),
             if (session.input.targetSpecies
-                case final SpeciesSelection selection)
-              FishingTargetLabel(selection: selection)
-            else
-              Text(l.noData),
-            Text(l.fishingMethod),
-            Text(ProfileLabels.methods(l)[session.input.method] ?? l.noData),
+                case final SpeciesSelection selection) ...[
+              Text(l.fishingTarget),
+              FishingTargetLabel(selection: selection),
+            ],
+            if (ProfileLabels.methods(l)[session.input.method]
+                case final String method) ...[
+              Text(l.fishingMethod),
+              Text(method),
+            ],
             if (session.status == 'active')
-              FilledButton(
+              FilledButton.icon(
+                icon: const Icon(Icons.stop_circle_outlined),
                 key: const ValueKey('fishing-complete'),
                 onPressed: busy ? null : () => complete(session),
-                child: Text(l.fishingComplete),
+                label: Text(l.fishingComplete),
               )
             else if (activeValue == null)
-              FilledButton(
+              FilledButton.icon(
+                icon: const Icon(Icons.add),
                 onPressed: busy ? null : newSession,
-                child: Text(l.fishingNew),
+                label: Text(l.fishingNew),
               ),
             const SizedBox(height: 16),
             FishingSnapshotView(snapshot: session.initialSnapshot),
           ] else if (selectedId != null) ...[
             Text(l.fishingRecordUnavailable),
-            OutlinedButton(
+            OutlinedButton.icon(
+              icon: const Icon(Icons.arrow_back),
               onPressed: () => setState(() => selectedId = null),
-              child: Text(l.fishingBack),
+              label: Text(l.fishingBack),
             ),
           ] else ...[
-            Text(
-              l.fishingNew,
+            ExplanationLabel(
+              label: l.fishingNew,
+              message: l.fishingOfflineNotice,
               style: Theme.of(context).textTheme.headlineSmall,
+              buttonKey: const ValueKey('fishing-start-help'),
             ),
-            Text(l.fishingOfflineNotice),
-            Text(l.fishingLocalOnly),
             Form(
               key: form,
               child: TextFormField(
                 key: const ValueKey('fishing-place'),
                 controller: place,
                 maxLength: 500,
-                decoration: InputDecoration(labelText: l.fishingPlace),
+                decoration: InputDecoration(
+                  labelText: l.fishingPlace,
+                  suffixIcon: ExplanationButton(
+                    title: l.fishingPlace,
+                    message: l.fishingLocalOnly,
+                  ),
+                ),
                 validator: (value) =>
                     value?.trim().isNotEmpty == true ||
                         point != null ||
@@ -339,18 +401,24 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
             if (point == null)
               Text(l.fishingCoordinatesUnknown)
             else
-              Text(l.fishingApproximatePoint),
+              ExplanationLabel(
+                label: l.fishingPlace,
+                message: l.fishingApproximatePoint,
+              ),
             if (widget.initialInput?.waterbodyId == null)
-              OutlinedButton(
+              OutlinedButton.icon(
+                icon: const Icon(Icons.my_location),
                 onPressed: busy ? null : location,
-                child: Text(l.fishingUseLocation),
+                label: Text(l.fishingUseLocation),
               ),
             if (point != null && widget.initialInput?.point == null)
-              TextButton(
+              TextButton.icon(
+                icon: const Icon(Icons.location_off_outlined),
                 onPressed: busy ? null : () => setState(() => point = null),
-                child: Text(l.fishingRemoveLocation),
+                label: Text(l.fishingRemoveLocation),
               ),
-            OutlinedButton(
+            OutlinedButton.icon(
+              icon: const Icon(Icons.phishing),
               onPressed: busy
                   ? null
                   : () async {
@@ -365,14 +433,15 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
                         setState(() => target = value);
                       }
                     },
-              child: target == null
+              label: target == null
                   ? Text(l.fishingChooseTarget)
                   : FishingTargetLabel(selection: target!),
             ),
             if (target != null)
-              TextButton(
+              TextButton.icon(
+                icon: const Icon(Icons.clear),
                 onPressed: busy ? null : () => setState(() => target = null),
-                child: Text(l.fishingClearTarget),
+                label: Text(l.fishingClearTarget),
               ),
             DropdownButtonFormField<String>(
               isExpanded: true,
@@ -388,26 +457,67 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
                   ? null
                   : (value) => setState(() => method = value),
             ),
-            FilledButton(
+            FilledButton.icon(
+              icon: const Icon(Icons.phishing),
               key: const ValueKey('fishing-start'),
               onPressed: busy ? null : start,
-              child: Text(l.fishingStart),
+              label: Text(l.fishingStart),
             ),
           ],
+          if (activeValue != null)
+            FishingAutoStatusPanel(owner: owner, sessionId: activeValue.id),
           const SizedBox(height: 24),
           Text(l.fishingHistory, style: Theme.of(context).textTheme.titleLarge),
           if (all.hasError)
             Text(l.fishingSaveFailed)
           else if (all.value?.isEmpty ?? false)
             Text(l.fishingNoHistory),
-          for (final item in all.value ?? const <FishingSession>[])
+          for (final item in (all.value ?? const <FishingSession>[]).take(20))
             ListTile(
               title: Text(item.input.placeName ?? l.fishingPlaceUnknown),
               subtitle: Text(fishingHistoryLabel(item, l)),
+              trailing: IconButton(
+                key: ValueKey('fishing-delete-${item.id}'),
+                tooltip: l.fishingDelete,
+                onPressed: busy ? null : () => deleteSession(item),
+                icon: const Icon(Icons.delete_outline),
+              ),
               onTap: busy ? null : () => setState(() => selectedId = item.id),
+            ),
+          if (historyPage > 0 || (all.value?.length ?? 0) > 20)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                IconButton(
+                  tooltip: MaterialLocalizations.of(context)
+                      .previousPageTooltip,
+                  onPressed: historyPage == 0
+                      ? null
+                      : () => setState(() => historyPage--),
+                  icon: const Icon(Icons.chevron_left),
+                ),
+                Text('${historyPage + 1}'),
+                IconButton(
+                  tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+                  onPressed: (all.value?.length ?? 0) <= 20
+                      ? null
+                      : () => setState(() => historyPage++),
+                  icon: const Icon(Icons.chevron_right),
+                ),
+              ],
             ),
         ],
       ),
     );
   }
 }
+
+// A bounded database page keeps long saved-session histories inexpensive.
+// ignore: specify_nonobvious_property_types
+final _historyPageProvider = StreamProvider.autoDispose
+    .family<List<FishingSession>, ({String owner, int page})>((ref, key) {
+      ref.watch(mediaOwnerContextProvider);
+      return ref
+          .watch(fishingSessionRepositoryProvider)
+          .watchAll(key.owner, limit: 21, offset: key.page * 20);
+    });

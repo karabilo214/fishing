@@ -1,12 +1,14 @@
+import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// A point inside a waterbody the bite forecast tab should open, set by the
 /// home screen before switching to the tab.
 class MapFocus {
-  const new(this.latitude, this.longitude);
+  const new(this.latitude, this.longitude, {this.waterbody});
 
   final double latitude;
   final double longitude;
+  final WaterbodySummary? waterbody;
 }
 
 class MapFocusController extends Notifier<MapFocus?> {

@@ -210,6 +210,22 @@ void fishingSessionWidgetTests() {
     await fixture.prepare();
   });
   tearDown(() async => await fixture.close());
+  testWidgets('More help stays in related information popups', (tester) async {
+    final container = await mountFishing(
+      tester,
+      fixture,
+      child: const FishingScreen(detailsMode: true),
+    );
+    final l = await AppLocalizations.delegate.load(const Locale('en'));
+    expect(find.text(l.fishingStageGridNotice), findsNothing);
+    expect(find.text(l.fishingOfflineNotice), findsNothing);
+    expect(find.byKey(const ValueKey('fishing-grid-help')), findsNothing);
+    await tapFishing(tester, find.byKey(const ValueKey('fishing-start-help')));
+    expect(find.text(l.fishingOfflineNotice), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    await unmountFishing(tester, container);
+  });
   testWidgets(
     'guest manual place starts offline and keeps unknown context honest',
     (tester) async {
@@ -220,15 +236,10 @@ void fishingSessionWidgetTests() {
       );
       await tapFishing(tester, find.byKey(const ValueKey('fishing-start')));
       expect(find.text('Fishing in progress'), findsWidgets);
-      await revealFishing(tester, find.text('Waterbody unknown'));
-      expect(find.text('Waterbody unknown'), findsOneWidget);
-      await tapFishing(
-        tester,
-        find.byKey(const ValueKey('fishing-snapshot-weather')),
-      );
+      expect(find.text('Waterbody unknown'), findsNothing);
       expect(
-        find.text('No matching local data was available at the start.'),
-        findsOneWidget,
+        find.byKey(const ValueKey('fishing-snapshot-weather')),
+        findsNothing,
       );
       final rows = await tester.runAsync(
         () => fixture.repository.watchAll(guestUserId).first,
@@ -258,14 +269,24 @@ void fishingSessionWidgetTests() {
         tester,
         find.byKey(const ValueKey('fishing-snapshot-weather')),
       );
-      expect(find.text('Synthetic forecast source'), findsOneWidget);
+      expect(find.text('Synthetic forecast source'), findsNothing);
       expect(find.text('Temperature: 12\u00a0°C'), findsOneWidget);
       expect(find.text('Wind: 3\u00a0m/s'), findsOneWidget);
       expect(find.text('Humidity: 50%'), findsOneWidget);
       expect(
         find.text('Forecast data, not a measurement at your fishing spot.'),
+        findsNothing,
+      );
+      await tapFishing(
+        tester,
+        find.byKey(const ValueKey('fishing-snapshot-weather-help')),
+      );
+      expect(
+        find.text('Forecast data, not a measurement at your fishing spot.'),
         findsOneWidget,
       );
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
       await tapFishing(
         tester,
         find.byKey(const ValueKey('fishing-snapshot-moon')),
@@ -345,7 +366,7 @@ void fishingSessionWidgetTests() {
     await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('Continue fishing'), findsOneWidget);
+    expect(find.text('Go to fishing'), findsOneWidget);
     await tapFishing(tester, find.byKey(const ValueKey('fishing-entry')));
     await tapFishing(tester, find.byKey(const ValueKey('fishing-place-more')));
     expect(find.byKey(const ValueKey('fishing-start')), findsNothing);

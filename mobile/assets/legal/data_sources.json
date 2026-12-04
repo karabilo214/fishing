@@ -40,7 +40,13 @@
               "label": "CC BY 4.0",
               "url": "https://creativecommons.org/licenses/by/4.0/"
             }
-          ]
+          ],
+          "license": {
+            "en": "CC BY 4.0; MET Norway API Terms.",
+            "ru": "CC BY 4.0; MET Norway API Terms.",
+            "uk": "CC BY 4.0; MET Norway API Terms.",
+            "de": "CC BY 4.0; MET Norway API Terms."
+          }
         },
         {
           "id": "fmi",
@@ -66,7 +72,13 @@
               "label": "CC BY 4.0",
               "url": "https://creativecommons.org/licenses/by/4.0/"
             }
-          ]
+          ],
+          "license": {
+            "en": "CC BY 4.0.",
+            "ru": "CC BY 4.0.",
+            "uk": "CC BY 4.0.",
+            "de": "CC BY 4.0."
+          }
         },
         {
           "id": "nasa-power",
@@ -92,7 +104,13 @@
               "label": "Acknowledgements",
               "url": "https://power.larc.nasa.gov/docs/acknowledgements/"
             }
-          ]
+          ],
+          "license": {
+            "en": "NASA POWER data-use and citation conditions.",
+            "ru": "NASA POWER data-use and citation conditions.",
+            "uk": "NASA POWER data-use and citation conditions.",
+            "de": "NASA POWER data-use and citation conditions."
+          }
         },
         {
           "id": "syke-temperature",
@@ -118,7 +136,13 @@
               "label": "Hydrology API",
               "url": "https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.2/"
             }
-          ]
+          ],
+          "license": {
+            "en": "CC BY 4.0.",
+            "ru": "CC BY 4.0.",
+            "uk": "CC BY 4.0.",
+            "de": "CC BY 4.0."
+          }
         }
       ]
     },
@@ -151,7 +175,13 @@
               "label": "OpenMapTiles licence",
               "url": "https://github.com/openmaptiles/openmaptiles/blob/master/LICENSE.md"
             }
-          ]
+          ],
+          "license": {
+            "en": "BSD-3-Clause for code; CC BY 4.0 for cartographic design.",
+            "ru": "BSD-3-Clause for code; CC BY 4.0 for cartographic design.",
+            "uk": "BSD-3-Clause for code; CC BY 4.0 for cartographic design.",
+            "de": "BSD-3-Clause for code; CC BY 4.0 for cartographic design."
+          }
         },
         {
           "id": "openstreetmap",
@@ -177,7 +207,13 @@
               "label": "ODbL 1.0",
               "url": "https://opendatacommons.org/licenses/odbl/1-0/"
             }
-          ]
+          ],
+          "license": {
+            "en": "ODbL 1.0.",
+            "ru": "ODbL 1.0.",
+            "uk": "ODbL 1.0.",
+            "de": "ODbL 1.0."
+          }
         },
         {
           "id": "geoapify",
@@ -199,7 +235,13 @@
               "label": "Terms and conditions",
               "url": "https://www.geoapify.com/terms-and-conditions/"
             }
-          ]
+          ],
+          "license": {
+            "en": "Geoapify Terms and source-data licences.",
+            "ru": "Geoapify Terms and source-data licences.",
+            "uk": "Geoapify Terms and source-data licences.",
+            "de": "Geoapify Terms and source-data licences."
+          }
         },
         {
           "id": "google-routes",
@@ -225,7 +267,13 @@
               "label": "Platform terms",
               "url": "https://cloud.google.com/maps-platform/terms"
             }
-          ]
+          ],
+          "license": {
+            "en": "Google Maps Platform Terms and Routes API policies.",
+            "ru": "Google Maps Platform Terms and Routes API policies.",
+            "uk": "Google Maps Platform Terms and Routes API policies.",
+            "de": "Google Maps Platform Terms and Routes API policies."
+          }
         }
       ]
     },
@@ -262,7 +310,13 @@
               "label": "CC BY 4.0",
               "url": "https://creativecommons.org/licenses/by/4.0/"
             }
-          ]
+          ],
+          "license": {
+            "en": "CC BY 4.0.",
+            "ru": "CC BY 4.0.",
+            "uk": "CC BY 4.0.",
+            "de": "CC BY 4.0."
+          }
         },
         {
           "id": "syke-depths",
@@ -288,7 +342,13 @@
               "label": "CC BY 4.0",
               "url": "https://creativecommons.org/licenses/by/4.0/"
             }
-          ]
+          ],
+          "license": {
+            "en": "CC BY 4.0.",
+            "ru": "CC BY 4.0.",
+            "uk": "CC BY 4.0.",
+            "de": "CC BY 4.0."
+          }
         },
         {
           "id": "nve",
@@ -314,7 +374,13 @@
               "label": "NLOD 1.0",
               "url": "https://data.norge.no/nlod/en/1.0"
             }
-          ]
+          ],
+          "license": {
+            "en": "NLOD 1.0 for the pinned imported dataset.",
+            "ru": "NLOD 1.0 for the pinned imported dataset.",
+            "uk": "NLOD 1.0 for the pinned imported dataset.",
+            "de": "NLOD 1.0 for the pinned imported dataset."
+          }
         }
       ]
     },
@@ -355,7 +421,13 @@
               "label": "CC BY 4.0",
               "url": "https://creativecommons.org/licenses/by/4.0/"
             }
-          ]
+          ],
+          "license": {
+            "en": "CC BY 4.0 for the imported slice; upstream record terms remain applicable.",
+            "ru": "CC BY 4.0 for the imported slice; upstream record terms remain applicable.",
+            "uk": "CC BY 4.0 for the imported slice; upstream record terms remain applicable.",
+            "de": "CC BY 4.0 for the imported slice; upstream record terms remain applicable."
+          }
         },
         {
           "id": "fishbase",
@@ -381,7 +453,13 @@
               "label": "CC BY-NC 3.0",
               "url": "https://creativecommons.org/licenses/by-nc/3.0/"
             }
-          ]
+          ],
+          "license": {
+            "en": "CC BY-NC 3.0 under the public FishBase terms.",
+            "ru": "CC BY-NC 3.0 under the public FishBase terms.",
+            "uk": "CC BY-NC 3.0 under the public FishBase terms.",
+            "de": "CC BY-NC 3.0 under the public FishBase terms."
+          }
         },
         {
           "id": "gbif",
@@ -403,7 +481,13 @@
               "label": "GBIF data-user agreement",
               "url": "https://www.gbif.org/terms/data-user"
             }
-          ]
+          ],
+          "license": {
+            "en": "CC0 or CC BY 4.0 per accepted record.",
+            "ru": "CC0 or CC BY 4.0 per accepted record.",
+            "uk": "CC0 or CC BY 4.0 per accepted record.",
+            "de": "CC0 or CC BY 4.0 per accepted record."
+          }
         }
       ]
     },
@@ -436,7 +520,13 @@
               "label": "Commons reuse rules",
               "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia"
             }
-          ]
+          ],
+          "license": {
+            "en": "CC BY / CC BY-SA where applicable; author and exact licence version are shown with each photo.",
+            "ru": "CC BY / CC BY-SA where applicable; author and exact licence version are shown with each photo.",
+            "uk": "CC BY / CC BY-SA where applicable; author and exact licence version are shown with each photo.",
+            "de": "CC BY / CC BY-SA where applicable; author and exact licence version are shown with each photo."
+          }
         },
         {
           "id": "copernicus",
@@ -458,7 +548,13 @@
               "label": "Sentinel data legal notice",
               "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice"
             }
-          ]
+          ],
+          "license": {
+            "en": "Copernicus Sentinel Data Legal Notice.",
+            "ru": "Copernicus Sentinel Data Legal Notice.",
+            "uk": "Copernicus Sentinel Data Legal Notice.",
+            "de": "Copernicus Sentinel Data Legal Notice."
+          }
         }
       ]
     }

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:fishtactix/core/widgets/available_text.dart';
+import 'package:fishtactix/core/widgets/explanation_button.dart';
 import 'package:fishtactix/features/catches/data/catch_repository.dart';
 import 'package:fishtactix/features/catches/presentation/catch_detail_editor.dart';
 import 'package:fishtactix/features/catches/presentation/catch_local_thumbnail.dart';
@@ -291,10 +293,11 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
-                  child: OutlinedButton(
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.waves),
                     key: const ValueKey('fishing-event-bite'),
                     onPressed: busy ? null : () => mark(FishingEventType.bite),
-                    child: Text(
+                    label: Text(
                       l.fishingEventBite,
                       textAlign: TextAlign.center,
                     ),
@@ -302,12 +305,13 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: OutlinedButton(
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.sync_alt),
                     key: const ValueKey('fishing-event-bait'),
                     onPressed: busy
                         ? null
                         : () => mark(FishingEventType.baitChange),
-                    child: Text(
+                    label: Text(
                       l.fishingEventBait,
                       textAlign: TextAlign.center,
                     ),
@@ -337,10 +341,11 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
-                  child: FilledButton(
+                  child: FilledButton.icon(
+                    icon: const Icon(Icons.waves),
                     key: const ValueKey('fishing-event-bite'),
                     onPressed: busy ? null : () => mark(FishingEventType.bite),
-                    child: Text(
+                    label: Text(
                       l.fishingEventBite,
                       textAlign: TextAlign.center,
                     ),
@@ -348,12 +353,13 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: FilledButton(
+                  child: FilledButton.icon(
+                    icon: const Icon(Icons.sync_alt),
                     key: const ValueKey('fishing-event-bait'),
                     onPressed: busy
                         ? null
                         : () => mark(FishingEventType.baitChange),
-                    child: Text(
+                    label: Text(
                       l.fishingEventBait,
                       textAlign: TextAlign.center,
                     ),
@@ -363,10 +369,11 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
             ),
           ),
           const SizedBox(height: 12),
-          FilledButton(
+          FilledButton.icon(
+            icon: const Icon(Icons.phishing),
             key: const ValueKey('fishing-event-catch'),
             onPressed: busy ? null : () => mark(FishingEventType.catchMark),
-            child: Text(l.fishingEventCatch, textAlign: TextAlign.center),
+            label: Text(l.fishingEventCatch, textAlign: TextAlign.center),
           ),
           const SizedBox(height: 12),
           IntrinsicHeight(
@@ -374,12 +381,13 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
-                  child: OutlinedButton(
+                  child: OutlinedButton.icon(
+                    icon: const Icon(Icons.place_outlined),
                     key: const ValueKey('fishing-event-move'),
                     onPressed: busy
                         ? null
                         : () => mark(FishingEventType.pointChange),
-                    child: Text(
+                    label: Text(
                       l.fishingEventMove,
                       textAlign: TextAlign.center,
                     ),
@@ -404,21 +412,23 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
           ),
         const SizedBox(height: 12),
         if (canMark) ...[
-          Text(
-            l.fishingEventBiteMarks(
+          ExplanationLabel(
+            label: l.fishingEventBiteMarks(
               activity == null ? l.noData : count.format(activity.biteMarks),
             ),
+            message: l.fishingEventCountNotice,
+            buttonKey: const ValueKey('fishing-event-count-help'),
           ),
-          Text(
+          AvailableText(
             l.fishingEventCatchMarks(
               activity == null ? l.noData : count.format(activity.catchMarks),
             ),
           ),
-          Text(l.fishingEventCountNotice),
-          if (canMark) Text(l.fishingEventMoveNotice),
+
           if (activity != null) ...[
-            Text(
-              l.fishingEventCurrentPlace,
+            ExplanationLabel(
+              label: l.fishingEventCurrentPlace,
+              message: l.fishingEventMoveNotice,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             if (activity.currentPlace.source == 'initial_context')

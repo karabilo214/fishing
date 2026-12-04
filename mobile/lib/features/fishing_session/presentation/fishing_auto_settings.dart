@@ -1,6 +1,7 @@
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/explanation_button.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_auto_completion_repository.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
@@ -70,23 +71,25 @@ class _SettingsState extends ConsumerState<_OwnerSettings> {
       units: ref.watch(displayUnitsProvider).value ?? const DisplayUnits(),
       l10n: l,
     );
+    final radii = l.fishingAutoRadii(
+      format.distance(1000),
+      format.distance(2000),
+      format.distance(5000),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SwitchListTile(
           key: const ValueKey('fishing-auto-setting'),
-          title: Text(l.fishingAutoTitle),
+          contentPadding: EdgeInsets.zero,
+          title: ExplanationLabel(
+            label: l.fishingAutoTitle,
+            message: '${l.fishingAutoSettingBody}\n\n$radii',
+          ),
           value: saved.value ?? false,
           onChanged: busy || saved.value == null ? null : change,
         ),
-        Text(l.fishingAutoSettingBody),
-        Text(
-          l.fishingAutoRadii(
-            format.distance(1000),
-            format.distance(2000),
-            format.distance(5000),
-          ),
-        ),
+
         if (saved.hasError) Text(l.fishingSaveFailed),
       ],
     );

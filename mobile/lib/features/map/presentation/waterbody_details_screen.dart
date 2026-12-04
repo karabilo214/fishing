@@ -47,7 +47,7 @@ class WaterbodyDetailsScreen extends ConsumerWidget {
             ? Center(
                 child: selected.isLoading
                     ? const CircularProgressIndicator()
-                    : Text(l10n.waterbodyDataUnknown),
+                    : const SizedBox.shrink(),
               )
             : Consumer(
                 builder: (context, ref, child) {

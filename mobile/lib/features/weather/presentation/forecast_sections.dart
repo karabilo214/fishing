@@ -1,4 +1,5 @@
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/features/weather/presentation/weather_labels.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -69,18 +70,18 @@ class HourlyForecast extends StatelessWidget {
                           color: theme.colorScheme.primary,
                           semanticLabel: sky?.label(l10n),
                         ),
-                        Text(
+                        AvailableText(
                           format.temperature(
                             h.airTemperatureK,
                             fractionDigits: 0,
                           ),
                           style: theme.textTheme.titleSmall,
                         ),
-                        Text(
+                        AvailableText(
                           format.speed(h.windSpeed, fractionDigits: 0),
                           style: theme.textTheme.bodySmall,
                         ),
-                        Text(
+                        AvailableText(
                           rain != null && rain > 0
                               ? format.precipitation(rain)
                               : ' ',
@@ -154,7 +155,7 @@ class DailyForecast extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(
+                      child: AvailableText(
                         l10n.weatherDayRange(
                           format.temperature(d.maxK, fractionDigits: 0),
                           format.temperature(d.minK, fractionDigits: 0),
@@ -165,13 +166,13 @@ class DailyForecast extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text(
+                        AvailableText(
                           format.speed(d.maxWind, fractionDigits: 0),
                           style: theme.textTheme.bodyMedium,
                         ),
                         if (d.precipitationM case final double rain
                             when rain > 0)
-                          Text(
+                          AvailableText(
                             format.precipitation(rain),
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.primary,

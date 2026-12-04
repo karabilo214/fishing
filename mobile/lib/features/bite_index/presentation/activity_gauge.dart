@@ -53,7 +53,11 @@ class ActivityGauge extends StatelessWidget {
           SizedBox.expand(
             child: CircularProgressIndicator(
               value: value == null ? 0 : value / 100,
-              strokeWidth: size < 100 ? 5 : 7,
+              strokeWidth: size < 48
+                  ? 5 * size / 48
+                  : size < 100
+                  ? 5
+                  : 7,
               strokeCap: StrokeCap.round,
               color: accent,
               backgroundColor:

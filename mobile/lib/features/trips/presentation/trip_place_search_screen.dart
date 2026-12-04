@@ -1,6 +1,6 @@
+import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/trips/data/trip_places_repository.dart';
 import 'package:fishtactix/features/trips/domain/trip_draft.dart';
-import 'package:fishtactix/features/trips/presentation/trip_place_credits.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -83,11 +83,11 @@ class _TripPlaceSearchState extends ConsumerState<TripPlaceSearchScreen> {
           if (_failed)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Text(l.tripSearchUnavailable),
+              child: InformationNotice(text: l.tripSearchUnavailable),
             ),
           if (query == null) Text(l.tripSearchPrompt),
           if (query != null && !_loading && !_failed && result == null)
-            Text(l.tripSearchUnavailable),
+            InformationNotice(text: l.tripSearchUnavailable),
           if (result != null)
             Text(
               l.tripForecastCollected(
@@ -99,7 +99,7 @@ class _TripPlaceSearchState extends ConsumerState<TripPlaceSearchScreen> {
               !_failed &&
               result != null &&
               result.places.isEmpty)
-            Text(l.tripSearchNoResults),
+            InformationNotice(text: l.tripSearchNoResults),
           if (result != null)
             for (final place in result.places) ...[
               ListTile(
@@ -109,17 +109,13 @@ class _TripPlaceSearchState extends ConsumerState<TripPlaceSearchScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (place.labelKind == 'nearby_address')
-                      Text(l.tripNearbyAddressNotice),
-                    Text(
-                      place.timezoneId == null
-                          ? l.tripTimezoneUnknown
-                          : l.tripTimezone(place.timezoneId!),
-                    ),
+                      InformationNotice(text: l.tripNearbyAddressNotice),
+                    if (place.timezoneId != null)
+                      Text(l.tripTimezone(place.timezoneId!)),
                   ],
                 ),
                 onTap: () => Navigator.of(context).pop(place),
               ),
-              TripPlaceCredits(place: place),
             ],
         ],
       ),

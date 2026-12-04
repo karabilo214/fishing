@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:fishtactix/core/theme/app_colors.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
@@ -97,6 +98,22 @@ class WaterbodyCard extends ConsumerWidget {
     final now = ref.watch(activityClockProvider).value ?? DateTime.now();
     final selected = section;
     final chosen = selectedPoint ?? section;
+    final sessionActions = Padding(
+      key: const ValueKey('waterbody-session-actions'),
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: FishingSessionEntry(
+        initialInput: FishingStartInput(
+          placeName: summary.name,
+          waterbodyId: summary.id,
+          point: chosen == null
+              ? null
+              : GridPoint.rounded(chosen.latitude, chosen.longitude),
+          section: section == null
+              ? null
+              : GridPoint.rounded(section!.latitude, section!.longitude),
+        ),
+      ),
+    );
     final estimate = selected == null
         ? ref.watch(surfaceTemperatureProvider(summary.id)).value
         : ref
@@ -116,379 +133,394 @@ class WaterbodyCard extends ConsumerWidget {
         ? format.temperature(waterTemperatureK)
         : '≈ ${format.temperature(estimatedTemperatureK)}';
 
-    return Card(
-      margin: const EdgeInsets.all(12),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Card(
+          margin: const EdgeInsets.all(12),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(
-                    summary.localizedName(l10n.localeName) ??
-                        l10n.mapUnnamedWaterbody,
-                    style: theme.textTheme.titleLarge,
-                  ),
-                ),
-                if (favorite case final bool isFavorite)
-                  IconButton(
-                    tooltip: isFavorite
-                        ? l10n.favoriteRemove
-                        : l10n.favoriteAdd,
-                    icon: Icon(
-                      isFavorite ? Icons.star : Icons.star_border,
-                      color: isFavorite ? Colors.amber.shade700 : null,
-                    ),
-                    onPressed: onToggleFavorite,
-                  ),
-                if (onOpenDetails != null)
-                  Semantics(
-                    key: const ValueKey('open-waterbody-details'),
-                    label: l10n.waterbodyOpenDetails,
-                    button: true,
-                    enabled: true,
-                    onTap: onOpenDetails,
-                    excludeSemantics: true,
-                    child: IconButton(
-                      tooltip: l10n.waterbodyOpenDetails,
-                      onPressed: onOpenDetails,
-                      icon: const Icon(Icons.open_in_full),
-                    ),
-                  ),
-                if (!expanded)
-                  IconButton(
-                    tooltip: MaterialLocalizations.of(context)
-                        .closeButtonTooltip,
-                    icon: const Icon(Icons.close),
-                    onPressed: onClose,
-                  ),
-              ],
-            ),
-            if (depthGridPending)
-              Padding(
-                key: const ValueKey('depth-grid-pending'),
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Row(
+                Row(
                   children: [
-                    const SizedBox.square(
-                      dimension: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        l10n.depthGridPreparing,
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            if (saved != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: Row(
-                  children: [
-                    const Icon(Icons.cloud_off, size: 16),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        l10n.mapSavedOffline(
-                          DateFormat.yMMMd(
-                            Localizations.localeOf(context).toLanguageTag(),
-                          ).format(saved.toLocal()),
-                        ),
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final current = weather?.current;
-                final sky = skyOf(current?.symbol);
-                final routeDistance = format.distance(
-                  travel?.distanceM,
-                  fractionDigits: 0,
-                );
-                final distance = distanceM == null
-                    ? null
-                    : format.distance(
-                        distanceM,
-                        fractionDigits: distanceM! >= 10000 ? 0 : 1,
-                      );
-                final facts = <Widget>[
-                  if (details case final WaterbodyDetails d)
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.water_outlined,
-                      label: _kindLabel(d.kind, l10n),
-                      value: d.kind == WaterbodyKind.river
-                          ? l10n.waterbodyRiverSection
-                          : format.area(d.areaM2),
-                    ),
-                  if (expanded && details == null)
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.water_outlined,
-                      label: l10n.waterbodyKindUnknown,
-                      value: l10n.waterbodyKindUnknown,
-                    ),
-                  if (expanded && distanceM == null)
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.near_me_outlined,
-                      label: expanded ? l10n.unitDistance : l10n.mapMyLocation,
-                      value: l10n.waterbodyDataUnknown,
-                    ),
-                  if (distanceM case final double m)
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.near_me_outlined,
-                      label: expanded ? l10n.unitDistance : l10n.mapMyLocation,
-                      value: m < nearM ? l10n.waterbodyNearYou : '≈ $distance',
-                    ),
-                  if (travel case final TravelEstimate t)
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.directions_car_outlined,
-                      label: expanded || t.found
-                          ? l10n.waterbodyCarTravel
-                          : l10n.waterbodyNoRoad,
-                      value: t.found
-                          ? '${_duration(t.durationS!, l10n)} · '
-                                '$routeDistance'
-                          : l10n.waterbodyNoRoad,
-                    ),
-                  if (expanded && travel == null)
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.directions_car_outlined,
-                      label: l10n.waterbodyCarTravel,
-                      value: l10n.waterbodyTravelUnknown,
-                    ),
-                  _WaterbodyFact(
-                    showLabel: expanded,
-                    icon: Icons.water_drop_outlined,
-                    label: l10n.surfaceWaterTemperature,
-                    value: waterTemperature,
-                  ),
-                  if (mean != null)
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.height,
-                      label: l10n.depthMean,
-                      value: depths.meanDepthModelled
-                          ? '≈ ${format.length(mean)} (${l10n.depthEstimate})'
-                          : format.length(mean),
-                    ),
-                  if (min != null && max != null)
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.vertical_align_bottom,
-                      label: l10n.depthDeepest,
-                      value:
-                          '${format.length(min, fractionDigits: 0)} – '
-                          '${format.length(max, fractionDigits: 0)}',
-                    ),
-                  if (expanded && current == null)
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.cloud_off_outlined,
-                      label: l10n.weatherTitle,
-                      value: l10n.waterbodyWeatherUnknown,
-                    ),
-                  if (current != null) ...[
-                    if (expanded)
-                      _WaterbodyFact(
-                        showLabel: expanded,
-                        icon: Icons.speed,
-                        label: l10n.weatherPressure,
-                        value: format.pressure(current.pressurePa),
-                      ),
-                    if (expanded)
-                      _WaterbodyFact(
-                        showLabel: expanded,
-                        icon: Icons.thermostat_outlined,
-                        label: l10n.waterbodyAirTemperature,
-                        value: format.temperature(current.airTemperatureK),
-                      ),
-                    _WaterbodyFact(
-                      showLabel: expanded,
-                      icon: Icons.air,
-                      label: l10n.waterbodyWind,
-                      value: format.speed(current.windSpeed),
-                    ),
-                    if (expanded && sky != null)
-                      _WaterbodyFact(
-                        showLabel: expanded,
-                        icon: sky.icon(night: isNight(current.symbol)),
-                        label: sky.label(l10n),
-                        value: sky.label(l10n),
-                      ),
-                  ],
-                ];
-                final textScale = MediaQuery.textScalerOf(context).scale(1);
-                final minWidth = (expanded ? 240 : 160) * textScale;
-                final columns = constraints.maxWidth >= minWidth * 2 + 10
-                    ? 2
-                    : 1;
-                return Wrap(
-                  spacing: 10,
-                  runSpacing: 6,
-                  children: [
-                    for (final fact in facts)
-                      SizedBox(
-                        width:
-                            (constraints.maxWidth - (columns - 1) * 10) /
-                            columns,
-                        child: fact,
-                      ),
-                  ],
-                );
-              },
-            ),
-            const SizedBox(height: 12),
-            FishingSessionEntry(
-              initialInput: FishingStartInput(
-                placeName: summary.name,
-                waterbodyId: summary.id,
-                point: chosen == null
-                    ? null
-                    : GridPoint.rounded(chosen.latitude, chosen.longitude),
-                section: section == null
-                    ? null
-                    : GridPoint.rounded(section!.latitude, section!.longitude),
-              ),
-            ),
-            if (expanded && weatherSavedAt != null)
-              Text(
-                l10n.waterbodyWeatherSavedAt(_date(weatherSavedAt!, l10n)),
-                style: theme.textTheme.bodySmall,
-              ),
-            if (expanded && weather != null) ...[
-              Text(
-                l10n.weatherUpdated(_date(weather!.updatedAt, l10n)),
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-            if (expanded && travelSavedAt != null)
-              Text(
-                l10n.waterbodyTravelSavedAt(_date(travelSavedAt!, l10n)),
-                style: theme.textTheme.bodySmall,
-              ),
-            if (expanded && travel?.attribution != null)
-              Text(travel!.attribution!, style: theme.textTheme.bodySmall),
-            if (depths.mode != DepthMode.none)
-              Chip(
-                avatar: Icon(_modeIcon(depths.mode), size: 18),
-                label: Text(_modeLabel(depths.mode, l10n)),
-              ),
-            // Bite forecast tab: each fish with its own index (ADR-0013).
-            const SizedBox(height: 12),
-            HybridForecastPanel(
-              waterbodyId: summary.id,
-              latitude: section?.latitude ?? details?.centroidLatitude,
-              longitude: section?.longitude,
-              astronomyLongitude: details?.centroidLongitude,
-              meanDepthM: depths.meanDepthM,
-              waterTemperatureK: waterTemperatureK,
-              weather: weather,
-              showHistory: expanded,
-            ),
-            if (!expanded)
-              RecommendationsSection(
-                waterbodies: [
-                  SuggestedWaterbody(
-                    id: summary.id,
-                    name: summary.name,
-                    names: summary.names,
-                    kind: switch (details?.kind) {
-                      WaterbodyKind.lake => 'lake',
-                      WaterbodyKind.river => 'river',
-                      WaterbodyKind.reservoir => 'reservoir',
-                      WaterbodyKind.regulatedLake => 'regulated_lake',
-                      _ => null,
-                    },
-                    areaM2: details?.areaM2,
-                    latitude: details?.centroidLatitude,
-                    longitude: details?.centroidLongitude,
-                    distanceM: null,
-                    favorite: false,
-                  ),
-                ],
-                selectedPoint: selectedPoint ?? section,
-              ),
-            const SizedBox(height: 4),
-            if (depthAttributions.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                l10n.depthSources(depthAttributions.join(', ')),
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Icon(
-                  Icons.warning_amber_rounded,
-                  size: 18,
-                  color: theme.colorScheme.error,
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    l10n.mapNotForNavigation,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.error,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            if (depths.mode == DepthMode.none)
-              Container(
-                key: const ValueKey('missing-measured-depths'),
-                width: double.infinity,
-                margin: const EdgeInsets.only(top: 8),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color:
-                      theme.extension<AppColors>()?.warning ??
-                      theme.colorScheme.tertiary,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.warning_amber_rounded,
-                      size: 20,
-                      color:
-                          theme.extension<AppColors>()?.onStatus ??
-                          theme.colorScheme.onTertiary,
-                    ),
-                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        l10n.depthModeNone,
-                        style: theme.textTheme.bodyMedium?.copyWith(
+                        summary.localizedName(l10n.localeName) ??
+                            l10n.mapUnnamedWaterbody,
+                        style: theme.textTheme.titleLarge,
+                      ),
+                    ),
+                    if (favorite case final bool isFavorite)
+                      IconButton(
+                        tooltip: isFavorite
+                            ? l10n.favoriteRemove
+                            : l10n.favoriteAdd,
+                        icon: Icon(
+                          isFavorite ? Icons.star : Icons.star_border,
+                          color: isFavorite ? Colors.amber.shade700 : null,
+                        ),
+                        onPressed: onToggleFavorite,
+                      ),
+                    if (onOpenDetails != null)
+                      Semantics(
+                        key: const ValueKey('open-waterbody-details'),
+                        label: l10n.waterbodyOpenDetails,
+                        button: true,
+                        enabled: true,
+                        onTap: onOpenDetails,
+                        excludeSemantics: true,
+                        child: IconButton(
+                          tooltip: l10n.waterbodyOpenDetails,
+                          onPressed: onOpenDetails,
+                          icon: const Icon(Icons.open_in_full),
+                        ),
+                      ),
+                    if (!expanded)
+                      IconButton(
+                        tooltip: MaterialLocalizations.of(context)
+                            .closeButtonTooltip,
+                        icon: const Icon(Icons.close),
+                        onPressed: onClose,
+                      ),
+                  ],
+                ),
+                if (expanded && depthGridPending)
+                  Padding(
+                    key: const ValueKey('depth-grid-pending'),
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Row(
+                      children: [
+                        const SizedBox.square(
+                          dimension: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            l10n.depthGridPreparing,
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                if (expanded && saved != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.cloud_off, size: 16),
+                        const SizedBox(width: 6),
+                        Flexible(
+                          child: Text(
+                            l10n.mapSavedOffline(
+                              DateFormat.yMMMd(
+                                Localizations.localeOf(context).toLanguageTag(),
+                              ).format(saved.toLocal()),
+                            ),
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final current = weather?.current;
+                    final direction = current?.windDirectionDeg;
+                    final windDirection = direction == null
+                        ? ''
+                        : windDirectionLabel(direction, l10n);
+                    final sky = skyOf(current?.symbol);
+                    final routeDistance = format.distance(
+                      travel?.distanceM,
+                      fractionDigits: 0,
+                    );
+                    final distance = distanceM == null
+                        ? null
+                        : format.distance(
+                            distanceM,
+                            fractionDigits: distanceM! >= 10000 ? 0 : 1,
+                          );
+                    final facts = <Widget>[
+                      if (details case final WaterbodyDetails d when expanded)
+                        _WaterbodyFact(
+                          showLabel: expanded,
+                          icon: Icons.water_outlined,
+                          label: _kindLabel(d.kind, l10n),
+                          value: d.kind == WaterbodyKind.river
+                              ? l10n.waterbodyRiverSection
+                              : format.area(d.areaM2),
+                        ),
+                      if (expanded && details == null)
+                        _WaterbodyFact(
+                          showLabel: expanded,
+                          icon: Icons.water_outlined,
+                          label: l10n.waterbodyKindUnknown,
+                          value: l10n.waterbodyKindUnknown,
+                        ),
+                      if (expanded && distanceM == null)
+                        _WaterbodyFact(
+                          showLabel: expanded,
+                          icon: Icons.near_me_outlined,
+                          label: expanded
+                              ? l10n.unitDistance
+                              : l10n.mapMyLocation,
+                          value: l10n.waterbodyDataUnknown,
+                        ),
+                      if (distanceM case final double m when expanded)
+                        _WaterbodyFact(
+                          showLabel: expanded,
+                          icon: Icons.near_me_outlined,
+                          label: expanded
+                              ? l10n.unitDistance
+                              : l10n.mapMyLocation,
+                          value: m < nearM
+                              ? l10n.waterbodyNearYou
+                              : '≈ $distance',
+                        ),
+                      if (travel case final TravelEstimate t when expanded)
+                        _WaterbodyFact(
+                          showLabel: expanded,
+                          icon: Icons.directions_car_outlined,
+                          label: expanded || t.found
+                              ? l10n.waterbodyCarTravel
+                              : l10n.waterbodyNoRoad,
+                          value: t.found
+                              ? '${_duration(t.durationS!, l10n)} · '
+                                    '$routeDistance'
+                              : l10n.waterbodyNoRoad,
+                        ),
+                      if (expanded && travel == null)
+                        _WaterbodyFact(
+                          showLabel: expanded,
+                          icon: Icons.directions_car_outlined,
+                          label: l10n.waterbodyCarTravel,
+                          value: l10n.waterbodyTravelUnknown,
+                        ),
+                      _WaterbodyFact(
+                        showLabel: expanded,
+                        icon: Icons.water_drop_outlined,
+                        label: l10n.surfaceWaterTemperature,
+                        value: waterTemperature,
+                      ),
+                      if (expanded && mean != null)
+                        _WaterbodyFact(
+                          showLabel: expanded,
+                          icon: Icons.height,
+                          label: l10n.depthMean,
+                          value: depths.meanDepthModelled
+                              ? '≈ ${format.length(mean)} '
+                                    '(${l10n.depthEstimate})'
+                              : format.length(mean),
+                        ),
+                      if (expanded && min != null && max != null)
+                        _WaterbodyFact(
+                          showLabel: expanded,
+                          icon: Icons.vertical_align_bottom,
+                          label: l10n.depthDeepest,
+                          value:
+                              '${format.length(min, fractionDigits: 0)} – '
+                              '${format.length(max, fractionDigits: 0)}',
+                        ),
+                      _WaterbodyFact(
+                        showLabel: expanded,
+                        icon: Icons.air,
+                        direction: direction,
+                        label: l10n.waterbodyWind,
+                        value: [
+                          format.speed(current?.windSpeed),
+                          if (windDirection.isNotEmpty) windDirection,
+                        ].join(' · '),
+                      ),
+                      if (expanded && current == null)
+                        _WaterbodyFact(
+                          showLabel: expanded,
+                          icon: Icons.cloud_off_outlined,
+                          label: l10n.weatherTitle,
+                          value: l10n.waterbodyWeatherUnknown,
+                        ),
+                      if (current != null) ...[
+                        if (expanded)
+                          _WaterbodyFact(
+                            showLabel: expanded,
+                            icon: Icons.speed,
+                            label: l10n.weatherPressure,
+                            value: format.pressure(current.pressurePa),
+                          ),
+                        if (expanded)
+                          _WaterbodyFact(
+                            showLabel: expanded,
+                            icon: Icons.thermostat_outlined,
+                            label: l10n.waterbodyAirTemperature,
+                            value: format.temperature(current.airTemperatureK),
+                          ),
+                        if (expanded && sky != null)
+                          _WaterbodyFact(
+                            showLabel: expanded,
+                            icon: sky.icon(night: isNight(current.symbol)),
+                            label: sky.label(l10n),
+                            value: sky.label(l10n),
+                          ),
+                      ],
+                    ];
+                    final textScale = MediaQuery.textScalerOf(context).scale(1);
+                    final minWidth = (expanded ? 240 : 160) * textScale;
+                    final columns = constraints.maxWidth >= minWidth * 2 + 10
+                        ? 2
+                        : 1;
+                    return Wrap(
+                      spacing: 10,
+                      runSpacing: 6,
+                      children: [
+                        for (final fact in facts)
+                          SizedBox(
+                            width:
+                                (constraints.maxWidth - (columns - 1) * 10) /
+                                columns,
+                            child: fact,
+                          ),
+                      ],
+                    );
+                  },
+                ),
+                if (!expanded) sessionActions,
+                if (expanded && weatherSavedAt != null)
+                  Text(
+                    l10n.waterbodyWeatherSavedAt(_date(weatherSavedAt!, l10n)),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                if (expanded && weather != null) ...[
+                  Text(
+                    l10n.weatherUpdated(_date(weather!.updatedAt, l10n)),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+                if (expanded && travelSavedAt != null)
+                  Text(
+                    l10n.waterbodyTravelSavedAt(_date(travelSavedAt!, l10n)),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                if (expanded && travel?.attribution != null)
+                  Text(travel!.attribution!, style: theme.textTheme.bodySmall),
+                if (expanded && depths.mode != DepthMode.none)
+                  Chip(
+                    avatar: Icon(_modeIcon(depths.mode), size: 18),
+                    label: Text(_modeLabel(depths.mode, l10n)),
+                  ),
+                // Bite forecast tab: each fish with its own index (ADR-0013).
+                const SizedBox(height: 12),
+                HybridForecastPanel(
+                  waterbodyId: summary.id,
+                  latitude: section?.latitude ?? details?.centroidLatitude,
+                  longitude: section?.longitude,
+                  astronomyLongitude: details?.centroidLongitude,
+                  meanDepthM: depths.meanDepthM,
+                  waterTemperatureK: waterTemperatureK,
+                  weather: weather,
+                  showHistory: expanded,
+                  afterIndex: expanded ? sessionActions : null,
+                ),
+                const SizedBox(height: 4),
+                if (expanded && depthAttributions.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.depthSources(depthAttributions.join(', ')),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+                if (expanded || depths.mode != DepthMode.none) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.warning_amber_rounded,
+                        size: 18,
+                        color: theme.colorScheme.error,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          l10n.mapNotForNavigation,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.error,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+                if (expanded && depths.mode == DepthMode.none)
+                  Container(
+                    key: const ValueKey('missing-measured-depths'),
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(top: 8),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color:
+                          theme.extension<AppColors>()?.warning ??
+                          theme.colorScheme.tertiary,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.warning_amber_rounded,
+                          size: 20,
                           color:
                               theme.extension<AppColors>()?.onStatus ??
                               theme.colorScheme.onTertiary,
-                          fontWeight: FontWeight.w600,
                         ),
-                      ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l10n.depthModeNone,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color:
+                                  theme.extension<AppColors>()?.onStatus ??
+                                  theme.colorScheme.onTertiary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ),
-          ],
+                  ),
+              ],
+            ),
+          ),
         ),
-      ),
+        if (!expanded)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: RecommendationsSection(
+              waterbodies: [
+                SuggestedWaterbody(
+                  id: summary.id,
+                  name: summary.name,
+                  names: summary.names,
+                  kind: switch (details?.kind) {
+                    WaterbodyKind.lake => 'lake',
+                    WaterbodyKind.river => 'river',
+                    WaterbodyKind.reservoir => 'reservoir',
+                    WaterbodyKind.regulatedLake => 'regulated_lake',
+                    _ => null,
+                  },
+                  areaM2: details?.areaM2,
+                  latitude: details?.centroidLatitude,
+                  longitude: details?.centroidLongitude,
+                  distanceM: null,
+                  favorite: false,
+                ),
+              ],
+              selectedPoint: selectedPoint ?? section,
+            ),
+          ),
+      ],
     );
   }
 
@@ -533,13 +565,16 @@ class _WaterbodyFact extends StatelessWidget {
     required this.label,
     required this.value,
     this.showLabel = false,
+    this.direction,
   });
   final IconData icon;
   final String label;
   final String value;
   final bool showLabel;
+  final double? direction;
   @override
   Widget build(BuildContext context) {
+    if (!hasDisplayValue(context, value)) return const SizedBox.shrink();
     final theme = Theme.of(context);
     return Tooltip(
       message: label,
@@ -554,7 +589,18 @@ class _WaterbodyFact extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(icon, size: 18, color: theme.colorScheme.primary),
+              if (direction != null)
+                Transform.rotate(
+                  key: const ValueKey('waterbody-wind-direction'),
+                  angle: (direction! + 180) * math.pi / 180,
+                  child: Icon(
+                    Icons.north,
+                    size: 18,
+                    color: theme.colorScheme.primary,
+                  ),
+                )
+              else
+                Icon(icon, size: 18, color: theme.colorScheme.primary),
               const SizedBox(width: 6),
               Expanded(
                 child: Column(

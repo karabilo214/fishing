@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
@@ -69,7 +70,8 @@ class _WeatherScreenState extends ConsumerState<WeatherScreen> {
             if (facts == null && status.refreshing)
               _Loading(text: l10n.weatherLoading),
             if (facts != null) ...[
-              if (facts.alerts case final alerts?) ...[
+              if (facts.alerts case final alerts?
+                  when alerts.activeAt(DateTime.now()).isNotEmpty) ...[
                 AlertsSection(alerts: alerts, now: DateTime.now()),
                 const SizedBox(height: 12),
               ],
@@ -305,11 +307,11 @@ class _WeatherCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      AvailableText(
                         format.temperature(now?.airTemperatureK),
                         style: theme.textTheme.displaySmall,
                       ),
-                      Text(
+                      AvailableText(
                         sky?.label(l10n) ?? l10n.noData,
                         style: theme.textTheme.titleMedium,
                       ),
@@ -347,7 +349,7 @@ class _WeatherCard extends StatelessWidget {
                               child: FittedBox(
                                 fit: BoxFit.scaleDown,
                                 alignment: Alignment.centerLeft,
-                                child: Text(
+                                child: AvailableText(
                                   format.speed(now?.windSpeed),
                                   style: theme.textTheme.titleLarge,
                                 ),
@@ -386,7 +388,7 @@ class _WeatherCard extends StatelessWidget {
                           ],
                         ),
                         if (gust != null)
-                          Text(
+                          AvailableText(
                             l10n.weatherGust(format.speed(gust)),
                             style: theme.textTheme.bodySmall,
                           ),
@@ -522,6 +524,7 @@ class _Fact extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!hasDisplayValue(context, value)) return const SizedBox.shrink();
     final theme = Theme.of(context);
 
     return Row(

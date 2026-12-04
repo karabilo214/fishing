@@ -7,6 +7,7 @@ import 'package:fishtactix/core/sync/sync_entity_handler.dart';
 import 'package:fishtactix/core/sync/sync_models.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_wire.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:uuid/uuid.dart';
 
 /// The same owner journal is used by foreground and WorkManager engines.
@@ -31,6 +32,7 @@ class FishingSyncHandler
   @override
   Future<bool> observesUnsentPull(SyncChange change) async {
     if (entity != fishingSessionEntity) return false;
+    if (change.deleted) return true;
     final owner = await store.accountOwner();
     if (owner == null) return false;
     final local = await store.read(owner, entity, change.id);
@@ -283,7 +285,11 @@ class FishingSyncHandler
       fishingSessionEntity,
       child['session_id']! as String,
     );
-    if (parent?.serverVersion == null || parent?.conflict != null) return false;
+    if (parent?.serverVersion == null ||
+        parent?.conflict != null ||
+        fishingObject(jsonDecode(parent!.payload))['deleted'] == true) {
+      return false;
+    }
     final locationId = entity == fishingEventEntity
         ? child['location_event_id']
         : null;
@@ -324,6 +330,7 @@ class FishingSyncHandler
       throw const FormatException('Invalid fishing server version.');
     }
     final record = validateFishingWire(owner, entity, op.recordId, rawRecord);
+    if (await acceptFishingSessionDeletion(db, row, version, record)) return;
     if (await acceptFirstFishingCompletion(db, row, version, record)) return;
     final submitted = fishingObject(jsonDecode(row.sentPayload!));
     final local = fishingObject(jsonDecode(row.payload));
@@ -446,6 +453,21 @@ class FishingSyncHandler
       throw const FormatException('Invalid fishing server version.');
     }
     final local = fishingObject(jsonDecode(row.payload));
+    if (await acceptFishingSessionDeletion(db, row, version, record)) {
+      return null;
+    }
+    if (entity == fishingSessionEntity && local['deleted'] == true) {
+      final tombstone = {...record, 'deleted': true};
+      await _resolved(
+        owner,
+        row,
+        version,
+        tombstone,
+        baseline: record,
+        dirty: true,
+      );
+      return null;
+    }
     if (await acceptFirstFishingCompletion(db, row, version, record)) {
       return null;
     }
@@ -578,6 +600,8 @@ Future<bool> acceptFirstFishingCompletion(
   Map<String, Object?> remote,
 ) => db.transaction(() async {
   if (row.entity != fishingSessionEntity ||
+      remote['deleted'] == true ||
+      fishingObject(jsonDecode(row.payload))['deleted'] == true ||
       version < 1 ||
       (row.serverVersion != null && row.serverVersion! >= version)) {
     return false;
@@ -674,6 +698,61 @@ Future<bool> acceptFirstFishingCompletion(
   return true;
 });
 
+/// Retain competing local edits before hiding a server-deleted session.
+Future<bool> acceptFishingSessionDeletion(
+  AppDatabase db,
+  FishingSyncRecordRow row,
+  int version,
+  Map<String, Object?> remote,
+) async {
+  if (row.entity != fishingSessionEntity ||
+      remote['deleted'] != true ||
+      (row.serverVersion != null && row.serverVersion! >= version)) {
+    return false;
+  }
+  final history = (jsonDecode(row.failureHistory) as List<Object?>)
+    ..add({
+      'code': 'session_deleted',
+      'local': jsonDecode(row.payload),
+      'remote': remote,
+    });
+  await installFishingWire(db, row.ownerId, row.entity, row.recordId, remote);
+  await (db.update(db.fishingSyncRecords)..where(
+        (r) =>
+            r.ownerId.equals(row.ownerId) &
+            r.entity.equals(row.entity) &
+            r.recordId.equals(row.recordId),
+      ))
+      .write(
+        FishingSyncRecordsCompanion(
+          payload: Value(
+            jsonEncode({
+              ...fishingObject(jsonDecode(row.payload)),
+              'deleted': true,
+            }),
+          ),
+          baseline: Value(jsonEncode(remote)),
+          serverVersion: Value(version),
+          dirty: const Value(false),
+          conflict: const Value(null),
+          opId: const Value(null),
+          sentPayload: const Value(null),
+          failureHistory: Value(jsonEncode(history)),
+        ),
+      );
+  if (row.opId != null) {
+    await (db.delete(db.outbox)..where((r) => r.opId.equals(row.opId!))).go();
+  }
+  await (db.delete(db.fishingSyncInbox)..where(
+        (r) =>
+            r.ownerId.equals(row.ownerId) &
+            r.entity.equals(row.entity) &
+            r.recordId.equals(row.recordId),
+      ))
+      .go();
+  return true;
+}
+
 Future<void> drainFishingInbox(AppDatabase db, String owner) async {
   final store = FishingSyncStore(db);
   var progress = true;
@@ -685,6 +764,16 @@ Future<void> drainFishingInbox(AppDatabase db, String owner) async {
     for (final row in rows) {
       final data = fishingObject(jsonDecode(row.payload));
       final local = await store.read(owner, row.entity, row.recordId);
+      if (local != null &&
+          await acceptFishingSessionDeletion(
+            db,
+            local,
+            row.serverVersion,
+            data,
+          )) {
+        progress = true;
+        continue;
+      }
       if (local != null &&
           await acceptFirstFishingCompletion(
             db,
@@ -762,6 +851,32 @@ Future<bool> installFishingWire(
 }) async {
   final data = validateFishingWire(owner, entity, id, raw);
   if (entity == fishingSessionEntity) {
+    if (data['deleted'] == true) {
+      final value = FishingSession.fromJson(fishingObject(data['session']));
+      await db
+          .into(db.fishingSessions)
+          .insert(
+            FishingSessionsCompanion.insert(
+              ownerId: owner,
+              id: id,
+              status: 'deleted',
+              payload: jsonEncode(value.toJson()),
+              version: value.version,
+              startedAt: value.startedAt,
+              endedAt: Value(value.endedAt),
+            ),
+            mode: InsertMode.insertOrIgnore,
+          );
+      await (db.update(db.fishingSessions)
+            ..where((r) => r.ownerId.equals(owner) & r.id.equals(id)))
+          .write(const FishingSessionsCompanion(status: Value('deleted')));
+      return true;
+    }
+    final retained =
+        await (db.select(db.fishingSessions)
+              ..where((r) => r.ownerId.equals(owner) & r.id.equals(id)))
+            .getSingleOrNull();
+    if (retained?.status == 'deleted') return true;
     final value = fishingObject(data['session']);
     final previous =
         await (db.select(db.fishingSessions)

@@ -1,11 +1,14 @@
-// Localized source facts retain formatter indentation in nested widgets.
+// Localized declarative widgets retain readable formatter layout.
 // ignore_for_file: lines_longer_than_80_chars
+// Localized source facts retain formatter indentation in nested widgets.
+
+import 'package:fishtactix/core/widgets/information_notice.dart';
+import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
 import 'package:fishtactix/features/species/data/species_repository.dart';
 import 'package:fishtactix/features/species/domain/species_catalog.dart';
 import 'package:fishtactix/features/species/presentation/species_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SpeciesDetailsScreen extends ConsumerWidget {
@@ -23,7 +26,9 @@ class SpeciesDetailsScreen extends ConsumerWidget {
             error: (_, _) => Center(child: Text(l.speciesDownloadFailed)),
             data: (entry) {
               if (entry == null) {
-                return Center(child: Text(l.speciesUnavailable));
+                return Center(
+                  child: InformationNotice(text: l.speciesUnavailable),
+                );
               }
               final taxon = entry.taxon;
               final language = l.localeName.split(RegExp('[-_]')).first;
@@ -42,6 +47,8 @@ class SpeciesDetailsScreen extends ConsumerWidget {
               return ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  const FishIcon(size: 38),
+                  const SizedBox(height: 12),
                   Text(
                     speciesLocalLabel(taxon, l.localeName),
                     style: Theme.of(context).textTheme.headlineSmall,
@@ -49,24 +56,16 @@ class SpeciesDetailsScreen extends ConsumerWidget {
                   SelectableText(
                     '${l.speciesScientificName}: ${taxon.scientificName}',
                   ),
-                  if (taxon
-                      .names(l.localeName.split(RegExp('[-_]')).first)
-                      .isEmpty)
-                    Text(l.speciesNoLocalName),
-                  Text(l.speciesScopeNotice),
                   if (taxon.data['editorial'] != null &&
                       speciesObject(taxon.data['editorial'])['provenance'] !=
                           null) ...[
-                    if (editorialNames != null) ...[
+                    if (editorialNames != null &&
+                        editorialNames.isNotEmpty) ...[
                       Text(
                         l.speciesEditorialNames,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      Text(
-                        editorialNames.isEmpty
-                            ? l.speciesNoLocalName
-                            : editorialNames.join(' / '),
-                      ),
+                      Text(editorialNames.join(' / ')),
                     ],
                     if (taxon.note(l.localeName.split(RegExp('[-_]')).first) !=
                         null) ...[
@@ -78,11 +77,6 @@ class SpeciesDetailsScreen extends ConsumerWidget {
                   ],
                   if ((taxon.data['source_conflicts']! as List).isNotEmpty)
                     Text(l.speciesConflict),
-                  Text(
-                    taxon.data['extinction_status'] == 'reported_extant'
-                        ? l.speciesReportedExtant
-                        : l.speciesExtinctionUnknown,
-                  ),
                   const SizedBox(height: 16),
                   Text(
                     l.speciesClassification,
@@ -93,9 +87,9 @@ class SpeciesDetailsScreen extends ConsumerWidget {
                     index < speciesClassificationKeys.length;
                     index++
                   )
-                    Text(
-                      '${labels[index]}: ${classification[speciesClassificationKeys[index]] ?? l.noData}',
-                    ),
+                    if (classification[speciesClassificationKeys[index]]
+                        case final String value)
+                      Text('${labels[index]}: $value'),
                   const SizedBox(height: 16),
                   Text(
                     l.speciesSourceNames,
@@ -113,18 +107,6 @@ class SpeciesDetailsScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                  ExpansionTile(
-                    title: Text(l.speciesCatalogVersion),
-                    children: [
-                      SelectableText(entry.metadata.version),
-                      Text(
-                        '${l.speciesPublished}: ${DateFormat.yMd(l.localeName).add_Hm().format(entry.metadata.publishedAt.toLocal())}',
-                      ),
-                      Text(
-                        '${l.speciesSaved}: ${DateFormat.yMd(l.localeName).add_Hm().format(entry.downloadedAt.toLocal())}',
-                      ),
-                    ],
-                  ),
                 ],
               );
             },

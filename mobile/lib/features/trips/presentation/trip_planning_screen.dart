@@ -138,7 +138,7 @@ class _TripPlanningScreenState extends ConsumerState<TripPlanningScreen> {
           ? latest.copyWith(origin: selected)
           : latest.copyWith(destination: selected),
     );
-    if (!persisted || !mounted) return;
+    if (!persisted || !mounted || selected.timezoneId != null) return;
     setState(() => _resolvingPlace = true);
     TripPlace? resolved;
     try {
@@ -180,12 +180,16 @@ class _TripPlanningScreenState extends ConsumerState<TripPlanningScreen> {
       ),
     );
     if (selected != null && mounted) {
-      await _save(
-        draft,
-        (latest) => origin
-            ? latest.copyWith(origin: selected)
-            : latest.copyWith(destination: selected),
-      );
+      if (selected.timezoneId == null) {
+        await _resolvePlace(draft, selected, origin);
+      } else {
+        await _save(
+          draft,
+          (latest) => origin
+              ? latest.copyWith(origin: selected)
+              : latest.copyWith(destination: selected),
+        );
+      }
     }
   }
 

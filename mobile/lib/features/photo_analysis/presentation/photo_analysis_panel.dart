@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fishtactix/core/widgets/explanation_button.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
@@ -119,15 +120,11 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final accessNow = ref.watch(mediaOwnerContextProvider);
-    Widget gate() => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(l.photoAnalysisGate),
-        OutlinedButton(
-          onPressed: () => context.go('/login'),
-          child: Text(l.recognitionSignIn),
-        ),
-      ],
+    Widget gate() => ActionWithExplanation(
+      label: l.recognitionSignIn,
+      message: l.photoAnalysisGate,
+      infoKey: const ValueKey('photo-analysis-sign-in-info'),
+      onPressed: () => context.push<void>('/login'),
     );
     if (!current || !accessNow.cloudAllowed) return gate();
     final verified = ref.watch(
@@ -171,8 +168,11 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
     final answer = ready ? saved?.answer : null;
     final repo = ref.read(photoAnalysisRepositoryProvider);
     String findingText(PlacePhotoFinding finding) {
-      final score = finding.confidence?.toString() ?? l.noData;
-      return '${finding.text}\n${l.recConfidence(score)}';
+      return [
+        finding.text,
+        if (finding.confidence != null)
+          l.recConfidence(finding.confidence.toString()),
+      ].join('\n');
     }
 
     return Column(

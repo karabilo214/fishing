@@ -416,6 +416,7 @@ void main() {
                   distanceM: 0,
                 ),
                 depths: depths,
+                expanded: true,
                 format: MeasurementFormatter(
                   units: const DisplayUnits(),
                   l10n: l10n,
@@ -459,7 +460,7 @@ void main() {
           WaterbodyDepths.fromJson(depthsJson()),
           weather: ForecastFacts.fromJson(forecastData()),
         );
-        expect(find.text('—'), findsOneWidget);
+        expect(find.text('—'), findsNothing);
         expect(find.byType(TextField), findsNothing);
         await show(
           tester,
@@ -470,41 +471,42 @@ void main() {
         expect(find.byIcon(Icons.water_drop_outlined), findsOneWidget);
       },
     );
-    testWidgets('river details retain their type and source-only depths', (
-      tester,
-    ) async {
-      final details = WaterbodyDetails.fromJson({
-        'kind': 'river',
-        'source': {'id': 'osm-rivers'},
-        'area_m2': 125000,
-        'centroid': {'latitude': 64.22, 'longitude': 27.72},
-      });
-      expect(details.kind, WaterbodyKind.river);
-      await show(
-        tester,
-        WaterbodyDepths.fromJson({
-          'waterbody_id': 'w1',
-          'mode': 'C',
-          'mean_depth': null,
-          'datasets': <Object?>[],
-          'zones': {'type': 'FeatureCollection', 'features': <Object?>[]},
-        }),
-        details: details,
-      );
-      expect(find.byTooltip('River'), findsOneWidget);
-      expect(
-        find.text('© OpenStreetMap contributors · ODbL 1.0'),
-        findsNothing,
-      );
-      expect(
-        find.byKey(const ValueKey('missing-measured-depths')),
-        findsOneWidget,
-      );
-      expect(find.byTooltip('Average depth'), findsNothing);
-    });
+    testWidgets(
+      'expanded river details retain their type and source-only depths',
+      (tester) async {
+        final details = WaterbodyDetails.fromJson({
+          'kind': 'river',
+          'source': {'id': 'osm-rivers'},
+          'area_m2': 125000,
+          'centroid': {'latitude': 64.22, 'longitude': 27.72},
+        });
+        expect(details.kind, WaterbodyKind.river);
+        await show(
+          tester,
+          WaterbodyDepths.fromJson({
+            'waterbody_id': 'w1',
+            'mode': 'C',
+            'mean_depth': null,
+            'datasets': <Object?>[],
+            'zones': {'type': 'FeatureCollection', 'features': <Object?>[]},
+          }),
+          details: details,
+        );
+        expect(find.byTooltip('River'), findsOneWidget);
+        expect(
+          find.text('© OpenStreetMap contributors · ODbL 1.0'),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey('missing-measured-depths')),
+          findsOneWidget,
+        );
+        expect(find.byTooltip('Average depth'), findsNothing);
+      },
+    );
 
     testWidgets(
-      'missing measured depths is a full-width warning at the bottom',
+      'expanded missing depths is a full-width warning at the bottom',
       (tester) async {
         await show(tester, WaterbodyDepths.fromJson(depthsJson(mode: 'C')));
         final warning = find.byKey(const ValueKey('missing-measured-depths'));
@@ -610,7 +612,7 @@ void main() {
         WaterbodyDepths.fromJson(depthsJson()),
         travel: const TravelEstimate(distanceM: null, durationS: null),
       );
-      expect(find.byTooltip('No road route found'), findsOneWidget);
+      expect(find.text('No road route found'), findsOneWidget);
     });
 
     testWidgets('within the position precision it says near you', (

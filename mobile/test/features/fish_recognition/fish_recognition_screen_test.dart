@@ -100,7 +100,12 @@ void main() {
     tester,
   ) async {
     final c = await mountFish(tester, fixture, guest: true);
+    expect(find.textContaining('verify your account'), findsNothing);
+    await tester.tap(find.byIcon(Icons.info_outline));
+    await tester.pumpAndSettle();
     expect(find.textContaining('verify your account'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
     expect(fixture.postedKeys, isEmpty);
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();

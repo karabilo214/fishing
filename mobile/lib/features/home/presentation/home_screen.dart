@@ -7,11 +7,16 @@ import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_session_entry.dart';
 import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/home/presentation/waterbody_silhouette.dart';
+import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
+import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/recommendations/data/recommendations_repository.dart';
 import 'package:fishtactix/features/recommendations/data/waterbody_rankings_repository.dart';
 import 'package:fishtactix/features/recommendations/domain/recommendation.dart';
@@ -61,13 +66,54 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.dispose();
   }
 
-  void _open(SuggestedWaterbody waterbody) {
+  int _selectionRequest = 0;
+  Future<void> _open(SuggestedWaterbody waterbody) async {
+    final request = ++_selectionRequest;
+    final access = ref.read(mediaOwnerContextProvider);
+    bool current() =>
+        mounted &&
+        request == _selectionRequest &&
+        ref.read(mediaOwnerContextProvider).ownerId == access.ownerId &&
+        ref.read(mediaOwnerContextProvider).sessionEpoch == access.sessionEpoch;
     final lat = waterbody.latitude;
     final lon = waterbody.longitude;
-    if (lat != null && lon != null) {
-      ref.read(mapFocusProvider.notifier).request = MapFocus(lat, lon);
+    if (access.ownerId != null) {
+      final session = await ref
+          .read(fishingSessionRepositoryProvider)
+          .watchActive(access.ownerId!)
+          .first;
+      if (!current()) return;
+      if (session != null) {
+        await ref
+            .read(fishingSpeciesSuggestionsRepositoryProvider)
+            .selectForecastContext(
+              access.ownerId!,
+              session.id,
+              FishingStartInput(
+                waterbodyId: waterbody.id,
+                placeName: waterbody.name,
+                point: lat == null || lon == null
+                    ? null
+                    : GridPoint.rounded(lat, lon),
+              ),
+              selectionIsCurrent: current,
+            );
+      }
     }
-    context.go(AppRoutes.map);
+    if (!current()) return;
+    if (lat != null && lon != null) {
+      ref.read(mapFocusProvider.notifier).request = MapFocus(
+        lat,
+        lon,
+        waterbody: WaterbodySummary(
+          id: waterbody.id,
+          name: waterbody.name,
+          names: waterbody.names,
+          distanceM: waterbody.distanceM,
+        ),
+      );
+    }
+    if (mounted) context.go(AppRoutes.map);
   }
 
   @override
@@ -144,7 +190,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           children: [
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
-              child: FishingSessionEntry(),
+              child: FishingSessionEntry(allowStart: false),
             ),
             const SizedBox(height: 12),
             if (access != null && access != LocationAccess.granted) ...[

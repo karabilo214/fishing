@@ -1,8 +1,11 @@
+// Localized declarative widgets retain readable formatter layout.
 // Nested declarative widgets retain formatter indentation.
-// ignore_for_file: lines_longer_than_80_chars
+
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fishtactix/core/widgets/explanation_button.dart';
+import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/media/domain/media_models.dart';
@@ -90,6 +93,7 @@ class _MediaScreenState extends ConsumerState<MediaScreen> {
                       padding: const EdgeInsets.all(16),
                       children: [
                         DropdownButtonFormField<MediaPurpose>(
+                          isExpanded: true,
                           initialValue: _purpose,
                           decoration: InputDecoration(
                             labelText: l.mediaPurpose,
@@ -146,236 +150,221 @@ class _MediaScreenState extends ConsumerState<MediaScreen> {
                                         .read(mediaRepositoryProvider)
                                         .setKeepOriginal(owner, value),
                                   ),
-                            title: Text(l.mediaKeepOriginal),
-                          ),
-                        Text(l.mediaOriginalNotice),
-                        const SizedBox(height: 12),
-                        if (assets.isEmpty) Text(l.mediaEmpty),
-                        for (final asset in assets)
-                          Card(
-                            key: ValueKey((owner, asset.id)),
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Text(
-                                    purpose(asset.purpose),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleLarge,
-                                  ),
-                                  if (asset.remoteDeleted)
-                                    Text(l.mediaRemoteDeleted),
-                                  if (asset.remote != null &&
-                                      asset.processed == null) ...[
-                                    Text(l.mediaCloudOnly),
-                                    if (access.cloudAllowed)
-                                      OutlinedButton(
-                                        onPressed: _busy
-                                            ? null
-                                            : () => _action(
-                                                () => ref
-                                                    .read(
-                                                      mediaRepositoryProvider,
-                                                    )
-                                                    .restoreDownload(
-                                                      owner,
-                                                      asset.id,
-                                                    ),
-                                              ),
-                                        child: Text(l.mediaRestore),
-                                      ),
-                                  ],
-                                  if (asset.thumbnail != null)
-                                    FutureBuilder<File>(
-                                      future: ref
-                                          .read(mediaRepositoryProvider)
-                                          .files
-                                          .resolve(asset.thumbnail!.path),
-                                      builder: (context, snapshot) =>
-                                          snapshot.data == null
-                                          ? const SizedBox(height: 160)
-                                          : GestureDetector(
-                                              onTap: () => _preview(asset),
-                                              child: Image.file(
-                                                snapshot.data!,
-                                                height: 180,
-                                                fit: BoxFit.contain,
-                                                errorBuilder: (_, _, _) =>
-                                                    Text(l.mediaLocalDataError),
-                                              ),
-                                            ),
-                                    ),
-                                  if (asset.state ==
-                                          MediaAssetState.importing ||
-                                      asset.state == MediaAssetState.processing)
-                                    Text(l.mediaProcessing),
-                                  if (asset.state ==
-                                      MediaAssetState.failed) ...[
-                                    Text(l.mediaFailed),
-                                    TextButton(
-                                      onPressed: _busy
-                                          ? null
-                                          : () => _action(
-                                              () => ref
-                                                  .read(mediaRepositoryProvider)
-                                                  .prepare(
-                                                    owner,
-                                                    asset.id,
-                                                    asset.mode,
-                                                  ),
-                                            ),
-                                      child: Text(l.mediaRetry),
-                                    ),
-                                  ],
-                                  if (asset.processed
-                                      case final MediaFileManifest file) ...[
-                                    Text(
-                                      '${file.width} × ${file.height} · '
-                                      '${file.bytes} B · ${file.mime}',
-                                    ),
-                                    Text(l.mediaPreviewNotice),
-                                    if (!file.targetMet ||
-                                        asset.thumbnail?.targetMet == false)
-                                      Text(l.mediaTargetMissed),
-                                    if (access.cloudAllowed &&
-                                        asset.remote != null)
-                                      TextButton.icon(
-                                        onPressed: _busy
-                                            ? null
-                                            : () => _delete(asset, true),
-                                        icon: const Icon(
-                                          Icons.delete_forever_outlined,
-                                        ),
-                                        label: Text(l.mediaDeleteBoth),
-                                      ),
-                                    if (asset.processed != null ||
-                                        asset.originalPath != null)
-                                      TextButton(
-                                        onPressed: _busy
-                                            ? null
-                                            : () => _delete(asset, false),
-                                        child: Text(l.mediaDeleteLocal),
-                                      ),
-                                    if (jobs[asset.id] == null)
-                                      Wrap(
-                                        spacing: 8,
-                                        children: [
-                                          for (final mode
-                                              in MediaQualityMode.values)
-                                            OutlinedButton(
-                                              onPressed:
-                                                  _busy || asset.mode == mode
-                                                  ? null
-                                                  : () => _action(
-                                                      () => ref
-                                                          .read(
-                                                            mediaRepositoryProvider,
-                                                          )
-                                                          .prepare(
-                                                            owner,
-                                                            asset.id,
-                                                            mode,
-                                                          ),
-                                                    ),
-                                              child: Text(
-                                                mode == MediaQualityMode.normal
-                                                    ? l.mediaNormal
-                                                    : l.mediaCompact,
-                                              ),
-                                            ),
-                                        ],
-                                      ),
-                                    if (access.cloudAllowed &&
-                                        jobs[asset.id] == null)
-                                      FilledButton(
-                                        onPressed:
-                                            _busy ||
-                                                asset.state !=
-                                                    MediaAssetState.ready
-                                            ? null
-                                            : () => _action(
-                                                () => ref
-                                                    .read(
-                                                      mediaRepositoryProvider,
-                                                    )
-                                                    .enqueueUpload(
-                                                      owner,
-                                                      asset.id,
-                                                    ),
-                                              ),
-                                        child: Text(l.mediaUpload),
-                                      ),
-                                    if (!access.cloudAllowed)
-                                      Text(l.mediaCloudAccount),
-                                  ],
-                                  if (jobs[asset.id]
-                                      case final Map<String, Object?> job) ...[
-                                    Text(switch (job['state']) {
-                                      'pending' => l.mediaPending,
-                                      'processing' => l.mediaUploading,
-                                      'retry' => l.mediaRetryQueued,
-                                      'conflict' => l.mediaConflict,
-                                      'failed' => l.mediaUploadFailed,
-                                      'synced' => l.mediaSynced,
-                                      'delete_pending' => l.mediaDeletePending,
-                                      _ => l.mediaPaused,
-                                    }),
-                                    if (job['state'] == 'processing')
-                                      if (job['total_bytes']
-                                          case final int total when total > 0)
-                                        LinearProgressIndicator(
-                                          value:
-                                              (job['sent_bytes'] as int? ?? 0) /
-                                              total,
-                                        ),
-                                    if (access.cloudAllowed &&
-                                        const [
-                                          'retry',
-                                          'failed',
-                                          'paused',
-                                        ].contains(job['state']))
-                                      TextButton(
-                                        onPressed: _busy
-                                            ? null
-                                            : () => _action(
-                                                () => ref
-                                                    .read(
-                                                      mediaRepositoryProvider,
-                                                    )
-                                                    .retryUpload(
-                                                      owner,
-                                                      asset.id,
-                                                    ),
-                                              ),
-                                        child: Text(l.mediaRetry),
-                                      ),
-                                    if (const [
-                                      'pending',
-                                      'processing',
-                                      'retry',
-                                    ].contains(job['state']))
-                                      TextButton(
-                                        onPressed: _busy
-                                            ? null
-                                            : () => ref
-                                                  .read(mediaRepositoryProvider)
-                                                  .cancelUpload(
-                                                    owner,
-                                                    asset.id,
-                                                  ),
-                                        child: Text(l.mediaPause),
-                                      ),
-                                  ],
-                                ],
-                              ),
+                            title: ExplanationLabel(
+                              label: l.mediaKeepOriginal,
+                              message: l.mediaOriginalNotice,
                             ),
                           ),
+                        const SizedBox(height: 12),
+                        if (assets.isEmpty)
+                          InformationNotice(
+                            text: l.mediaEmpty,
+                            accent: Theme.of(context)
+                                .colorScheme
+                                .secondaryContainer,
+                          ),
+                        for (final type in MediaPurpose.values)
+                          if (assets.any((asset) => asset.purpose == type))
+                            _PhotoCarousel(
+                              key: ValueKey((owner, access.sessionEpoch, type)),
+                              title: purpose(type),
+                              assets: assets
+                                  .where((asset) => asset.purpose == type)
+                                  .toList(),
+                              itemBuilder: (asset) =>
+                                  _photoCard(asset, jobs, access),
+                            ),
                       ],
                     );
                   },
                 ),
+    );
+  }
+
+  Widget _photoCard(
+    MediaAsset asset,
+    Map<String, Map<String, Object?>> jobs,
+    MediaOwnerContext access,
+  ) {
+    final owner = access.ownerId!;
+    final l = AppLocalizations.of(context);
+    return Card(
+      key: ValueKey((access.sessionEpoch, owner, asset.id)),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (asset.remoteDeleted) Text(l.mediaRemoteDeleted),
+            if (asset.remote != null && asset.processed == null) ...[
+              Text(l.mediaCloudOnly),
+              if (access.cloudAllowed)
+                OutlinedButton(
+                  onPressed: _busy
+                      ? null
+                      : () => _action(
+                          () => ref
+                              .read(mediaRepositoryProvider)
+                              .restoreDownload(owner, asset.id),
+                        ),
+                  child: Text(l.mediaRestore),
+                ),
+            ],
+            Stack(
+              children: [
+                SizedBox(
+                  width: double.infinity,
+                  height: 180,
+                  child: asset.thumbnail == null
+                      ? const SizedBox.shrink()
+                      : FutureBuilder<File>(
+                          future: ref
+                              .read(mediaRepositoryProvider)
+                              .files
+                              .resolve(asset.thumbnail!.path),
+                          builder: (context, snapshot) => snapshot.data == null
+                              ? const SizedBox(height: 160)
+                              : GestureDetector(
+                                  onTap: () => _preview(asset),
+                                  child: Image.file(
+                                    snapshot.data!,
+                                    height: 180,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (_, _, _) =>
+                                        Text(l.mediaLocalDataError),
+                                  ),
+                                ),
+                        ),
+                ),
+                if (asset.processed != null || asset.originalPath != null)
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: IconButton.filledTonal(
+                      tooltip: l.mediaDeleteLocal,
+                      onPressed: _busy ? null : () => _delete(asset, false),
+                      icon: const Icon(Icons.delete_outline),
+                    ),
+                  ),
+              ],
+            ),
+            if (asset.state == MediaAssetState.importing ||
+                asset.state == MediaAssetState.processing)
+              Text(l.mediaProcessing),
+            if (asset.state == MediaAssetState.failed) ...[
+              Text(l.mediaFailed),
+              TextButton(
+                onPressed: _busy
+                    ? null
+                    : () => _action(
+                        () => ref
+                            .read(mediaRepositoryProvider)
+                            .prepare(owner, asset.id, asset.mode),
+                      ),
+                child: Text(l.mediaRetry),
+              ),
+            ],
+            if (asset.processed case final MediaFileManifest file) ...[
+              Text(
+                '${file.width} × ${file.height} · '
+                '${file.bytes} B · ${file.mime}',
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: ExplanationButton(
+                  title: l.mediaTitle,
+                  message: l.mediaPreviewNotice,
+                ),
+              ),
+              if (!file.targetMet || asset.thumbnail?.targetMet == false)
+                Text(l.mediaTargetMissed),
+              if (access.cloudAllowed && asset.remote != null)
+                TextButton.icon(
+                  onPressed: _busy ? null : () => _delete(asset, true),
+                  icon: const Icon(Icons.delete_forever_outlined),
+                  label: Text(l.mediaDeleteBoth),
+                ),
+              if (jobs[asset.id] == null)
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final mode in MediaQualityMode.values)
+                      IconButton(
+                        onPressed: _busy || asset.mode == mode
+                            ? null
+                            : () => _action(
+                                () => ref
+                                    .read(mediaRepositoryProvider)
+                                    .prepare(owner, asset.id, mode),
+                              ),
+                        tooltip: mode == MediaQualityMode.normal
+                            ? l.mediaNormal
+                            : l.mediaCompact,
+                        icon: Icon(
+                          mode == MediaQualityMode.normal
+                              ? Icons.hd_outlined
+                              : Icons.compress,
+                        ),
+                      ),
+                  ],
+                ),
+              if (access.cloudAllowed && jobs[asset.id] == null)
+                FilledButton(
+                  onPressed: _busy || asset.state != MediaAssetState.ready
+                      ? null
+                      : () => _action(
+                          () => ref
+                              .read(mediaRepositoryProvider)
+                              .enqueueUpload(owner, asset.id),
+                        ),
+                  child: Text(l.mediaUpload),
+                ),
+            ],
+            if (jobs[asset.id] case final Map<String, Object?> job) ...[
+              Text(switch (job['state']) {
+                'pending' => l.mediaPending,
+                'processing' => l.mediaUploading,
+                'retry' => l.mediaRetryQueued,
+                'conflict' => l.mediaConflict,
+                'failed' => l.mediaUploadFailed,
+                'synced' => l.mediaSynced,
+                'delete_pending' => l.mediaDeletePending,
+                _ => l.mediaPaused,
+              }),
+              if (job['state'] == 'processing')
+                if (job['total_bytes'] case final int total when total > 0)
+                  LinearProgressIndicator(
+                    value: (job['sent_bytes'] as int? ?? 0) / total,
+                  ),
+              if (access.cloudAllowed &&
+                  const ['retry', 'failed', 'paused'].contains(job['state']))
+                TextButton(
+                  onPressed: _busy
+                      ? null
+                      : () => _action(
+                          () => ref
+                              .read(mediaRepositoryProvider)
+                              .retryUpload(owner, asset.id),
+                        ),
+                  child: Text(l.mediaRetry),
+                ),
+              if (const [
+                'pending',
+                'processing',
+                'retry',
+              ].contains(job['state']))
+                TextButton(
+                  onPressed: _busy
+                      ? null
+                      : () => ref
+                            .read(mediaRepositoryProvider)
+                            .cancelUpload(owner, asset.id),
+                  child: Text(l.mediaPause),
+                ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 
@@ -444,4 +433,100 @@ class _MediaScreenState extends ConsumerState<MediaScreen> {
       ),
     );
   }
+}
+
+/// Each type builds only the visible photo and its immediate page neighbours.
+class _PhotoCarousel extends StatefulWidget {
+  const new({
+    required this.title,
+    required this.assets,
+    required this.itemBuilder,
+    super.key,
+  });
+  final String title;
+  final List<MediaAsset> assets;
+  final Widget Function(MediaAsset) itemBuilder;
+  @override
+  State<_PhotoCarousel> createState() => _PhotoCarouselState();
+}
+
+class _PhotoCarouselState extends State<_PhotoCarousel> {
+  final controller = PageController();
+  int page = 0;
+  @override
+  void didUpdateWidget(covariant _PhotoCarousel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (page >= widget.assets.length) {
+      page = widget.assets.length - 1;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && controller.hasClients) controller.jumpToPage(page);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const SizedBox(height: 16),
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              widget.title,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          Text('${page + 1} / ${widget.assets.length}'),
+          if (widget.assets.length > 1) ...[
+            IconButton(
+              tooltip: MaterialLocalizations.of(context).previousPageTooltip,
+              onPressed: page == 0
+                  ? null
+                  : () => controller.previousPage(
+                      duration: const Duration(milliseconds: 200),
+                      curve: Curves.easeOut,
+                    ),
+              icon: const Icon(Icons.chevron_left),
+            ),
+            IconButton(
+              tooltip: MaterialLocalizations.of(context).nextPageTooltip,
+              onPressed: page + 1 >= widget.assets.length
+                  ? null
+                  : () => controller.nextPage(
+                      duration: const Duration(milliseconds: 200),
+                      curve: Curves.easeOut,
+                    ),
+              icon: const Icon(Icons.chevron_right),
+            ),
+          ],
+        ],
+      ),
+      SizedBox(
+        height: (MediaQuery.sizeOf(context).height * .65).clamp(360.0, 720.0),
+        child: PageView.builder(
+          controller: controller,
+          itemCount: widget.assets.length,
+          findChildIndexCallback: (key) {
+            if (key is! ValueKey<String>) return null;
+            final index = widget.assets.indexWhere(
+              (asset) => asset.id == key.value,
+            );
+            return index < 0 ? null : index;
+          },
+          onPageChanged: (value) => setState(() => page = value),
+          itemBuilder: (context, index) => SingleChildScrollView(
+            key: ValueKey(widget.assets[index].id),
+            child: widget.itemBuilder(widget.assets[index]),
+          ),
+        ),
+      ),
+    ],
+  );
 }

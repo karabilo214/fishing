@@ -70,6 +70,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     return AuthScaffold(
       title: l10n.signInTitle,
+      onBack: () {
+        if (context.canPop()) {
+          context.pop();
+        } else {
+          context.go(AppRoutes.home);
+        }
+      },
       children: [
         const GoogleButton(),
         OrDivider(label: l10n.orDivider),

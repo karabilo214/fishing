@@ -1,3 +1,4 @@
+import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/trips/data/trips_repository.dart';
 import 'package:fishtactix/features/trips/domain/trip_draft.dart';
 import 'package:fishtactix/features/trips/presentation/trip_planning_screen.dart';
@@ -14,12 +15,13 @@ class TripsScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final owner = ref.watch(tripOwnerProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.tripTitle)),
-      floatingActionButton: owner == null
-          ? null
-          : FloatingActionButton.extended(
+      appBar: AppBar(
+        title: Text(l.tripTitle),
+        actions: [
+          if (owner != null)
+            IconButton(
               icon: const Icon(Icons.add),
-              label: Text(l.tripCreate),
+              tooltip: l.tripCreate,
               onPressed: () async {
                 final now = DateTime.now().toUtc();
                 final draft = TripDraft(
@@ -47,6 +49,8 @@ class TripsScreen extends ConsumerWidget {
                 }
               },
             ),
+        ],
+      ),
       body: owner == null
           ? Center(child: Text(l.tripNotFound))
           : ref
@@ -56,21 +60,18 @@ class TripsScreen extends ConsumerWidget {
                       const Center(child: CircularProgressIndicator()),
                   error: (_, _) => Center(child: Text(l.tripNotFound)),
                   data: (drafts) => drafts.isEmpty
-                      ? Center(child: Text(l.tripEmpty))
+                      ? Center(child: InformationNotice(text: l.tripEmpty))
                       : ListView(
                           children: [
                             for (final draft in drafts)
                               ListTile(
                                 minTileHeight: 64,
                                 title: Text(
-                                  draft.destination?.label ??
-                                      (draft.destination == null
-                                          ? l.tripPlaceUnknown
-                                          : l.tripMapPointSelected),
+                                  draft.destination?.label ?? l.tripTitle,
                                 ),
-                                subtitle: Text(
-                                  draft.departureDate?.iso ?? l.tripUnknown,
-                                ),
+                                subtitle: draft.departureDate == null
+                                    ? null
+                                    : Text(draft.departureDate!.iso),
                                 trailing: const Icon(Icons.chevron_right),
                                 onTap: () => Navigator.of(context).push(
                                   MaterialPageRoute<void>(

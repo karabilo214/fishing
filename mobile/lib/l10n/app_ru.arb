@@ -1,5 +1,6 @@
 {
   "@@locale": "ru",
+  "informationButton": "Информация",
   "appTitle": "FishTactix",
   "navHome": "Главная",
   "navMap": "Клёв",
@@ -636,7 +637,7 @@
   "mediaWaterbody": "Водоём",
   "mediaTackle": "Снасть",
   "mediaGeneral": "Другое приватное фото",
-  "mediaKeepOriginal": "Хранить оригиналы будущих фото на этом устройстве",
+  "mediaKeepOriginal": "Хранить оригиналы локально",
   "mediaOriginalNotice": "Оригиналы остаются приватными на устройстве и не загружаются. Изменение настройки не удаляет прежние фото.",
   "mediaEmpty": "Приватных фотографий пока нет.",
   "mediaNormal": "Обычная копия",
@@ -808,6 +809,8 @@
   "speciesEditorialNotes": "Редакционное пояснение FishTactix",
   "speciesEditorialSource": "Редакционная версия",
   "fishingStart": "Начать рыбалку",
+  "fishingGoTo": "Перейти к рыбалке",
+  "fishingFinish": "Закончить рыбалку",
   "fishingResume": "Продолжить рыбалку",
   "fishingNew": "Новая рыбалка",
   "fishingActive": "Рыбалка идёт",
@@ -926,7 +929,7 @@
       }
     }
   },
-  "fishingLocalOnly": "Сохранено на этом устройстве. Синхронизация рыбалок пока недоступна.",
+  "fishingLocalOnly": "Данные доступны на этом устройстве без сети. Синхронизация доступна после входа в аккаунт.",
   "sourcesTitle": "Источники данных и лицензии",
   "sourcesWebsite": "Открыть на сайте",
   "softwareLicenses": "Лицензии компонентов",
@@ -1106,5 +1109,7 @@
   "fishingSyncHistoryTitle": "Синхронизация рыбалок",
   "fishingSyncCompletionResolved": "Время завершения согласовано. Локальный вариант сохранён.",
   "fishingSyncHistoryPreserved": "Локальная история сохранена.",
-  "fishingSyncNotDelivered": "Ещё не синхронизировано. Локальные записи сохранены."
+  "fishingSyncNotDelivered": "Ещё не синхронизировано. Локальные записи сохранены.",
+  "fishingDelete": "Удалить рыбалку",
+  "fishingDeleteNotice": "Рыбалка больше не будет отображаться в сохранённых. Её история останется в базе с отметкой об удалении."
 }

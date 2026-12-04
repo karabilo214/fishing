@@ -18,24 +18,7 @@ class AlertsSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final active = alerts.activeAt(now);
-    if (active.isEmpty) {
-      return Row(
-        children: [
-          Icon(
-            alerts.covered ? Icons.verified_outlined : Icons.info_outline,
-            size: 20,
-            color: theme.colorScheme.outline,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              alerts.covered ? l10n.alertsNone : l10n.alertsNotCovered,
-              style: theme.textTheme.bodyMedium,
-            ),
-          ),
-        ],
-      );
-    }
+    if (active.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

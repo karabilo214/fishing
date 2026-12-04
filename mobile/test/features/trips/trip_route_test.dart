@@ -252,9 +252,7 @@ void main() {
       expect(map!.destination, draft.destination!.point);
       expect(map!.geometry!.lines.length, 2);
       expect(map!.geometry!.lines.last.last, isNot(draft.destination!.point));
-      await tester.scrollUntilVisible(find.text('Full routing credits'), 180);
-      expect(find.text('Full routing credits'), findsOneWidget);
-      expect(find.textContaining('Retrieved (UTC):'), findsOneWidget);
+      expect(find.text('Full routing credits'), findsNothing);
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(calls, 0);
@@ -384,11 +382,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.text('The provider found no road route.'),
-        180,
-      );
-      expect(find.text('The provider found no road route.'), findsOneWidget);
+      expect(find.text('The provider found no road route.'), findsNothing);
       expect(calls, 0);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
@@ -416,14 +410,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(find.text('0 d 0 h 0 min 0 s'), 180);
       expect(find.text('0 d 0 h 0 min 0 s'), findsOneWidget);
-      await tester.scrollUntilVisible(
-        find.text('Arrival dates cannot yet be determined.'),
-        180,
-      );
       expect(
         find.text('Arrival dates cannot yet be determined.'),
-        findsOneWidget,
+        findsNothing,
       );
+      expect(find.text('Arrival dates'), findsNothing);
       expect(tester.takeException(), isNull);
       expect(calls, 0);
       await tester.pumpWidget(const SizedBox.shrink());

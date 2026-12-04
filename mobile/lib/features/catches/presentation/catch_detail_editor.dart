@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/features/catches/data/catch_repository.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
 import 'package:fishtactix/features/catches/presentation/catch_ai_picker.dart';
@@ -411,7 +412,7 @@ class _CatchDetailEditorState extends ConsumerState<CatchDetailEditor> {
     ref.watch(mediaOwnerContextProvider);
     final l = AppLocalizations.of(context);
     if (!mounted || !current) {
-      return Scaffold(body: Center(child: Text(l.noData)));
+      return Scaffold(body: Center(child: AvailableText(l.noData)));
     }
     final equipment = ref.watch(tackleItemsProvider(widget.owner)).value;
     final selection =
@@ -577,7 +578,7 @@ class _CatchDetailEditorState extends ConsumerState<CatchDetailEditor> {
                       child: Text(l.fishingCatchTackle),
                     ),
                     for (final id in tackle)
-                      Text(
+                      AvailableText(
                         equipment
                                 ?.where((item) => item.id == id)
                                 .firstOrNull

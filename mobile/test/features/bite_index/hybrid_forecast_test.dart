@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
-
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
@@ -291,19 +290,22 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(
-      find.text(
+      find.textContaining(
         'Saved forecasts and fishing results remain private on this device.',
       ),
       findsNothing,
     );
+    final l = await AppLocalizations.delegate.load(const Locale('en'));
+    expect(find.text(l.activityNoChecks), findsNothing);
     await tester.tap(find.byTooltip('Data privacy'));
     await tester.pumpAndSettle();
     expect(
-      find.text(
+      find.textContaining(
         'Saved forecasts and fishing results remain private on this device.',
       ),
       findsOneWidget,
     );
+    expect(find.textContaining(l.activityNoChecks), findsOneWidget);
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsNothing);

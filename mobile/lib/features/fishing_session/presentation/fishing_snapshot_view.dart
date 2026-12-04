@@ -1,6 +1,8 @@
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
+import 'package:fishtactix/core/widgets/available_text.dart';
+import 'package:fishtactix/core/widgets/explanation_button.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_format.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
@@ -33,11 +35,12 @@ class FishingSnapshotView extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l.fishingSnapshotTitle,
+        ExplanationLabel(
+          label: l.fishingSnapshotTitle,
+          message: l.fishingSnapshotNotice,
           style: Theme.of(context).textTheme.titleLarge,
+          buttonKey: const ValueKey('fishing-snapshot-help'),
         ),
-        Text(l.fishingSnapshotNotice),
         Text(l.fishingCaptured(fishingDate(snapshot.capturedAt, l))),
         for (final key in [
           'weather',
@@ -47,37 +50,49 @@ class FishingSnapshotView extends ConsumerWidget {
           'depths',
           'recommendation',
         ])
-          ExpansionTile(
-            key: ValueKey('fishing-snapshot-$key'),
-            title: Text(labels[key]!),
-            subtitle: Text(
-              snapshot.sections[key]?.status == 'cached'
-                  ? l.fishingCached
-                  : l.noData,
-            ),
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    ...summary(key, snapshot.sections[key], format, l),
-                    if (snapshot.sections[key]?.cachedAt
-                        case final DateTime time) ...[
-                      Text(l.fishingCachedAt(fishingDate(time, l))),
-                      if (!time.isAfter(snapshot.capturedAt))
-                        Text(
-                          l.fishingAgeAtStart(
-                            '${snapshot.capturedAt.difference(time).inMinutes}',
-                          ),
-                        ),
-                    ] else
-                      Text(l.fishingCacheTimeUnknown),
-                  ],
+          if (summary(key, snapshot.sections[key], format, l).isNotEmpty)
+            ExpansionTile(
+              key: ValueKey('fishing-snapshot-$key'),
+              title: switch (key) {
+                'weather' || 'pressure' => ExplanationLabel(
+                  label: labels[key]!,
+                  message: l.fishingForecastNotice,
+                  buttonKey: ValueKey('fishing-snapshot-$key-help'),
                 ),
-              ),
-            ],
-          ),
+                'recommendation' => ExplanationLabel(
+                  label: labels[key]!,
+                  message: l.fishingSavedRecommendationNotice,
+                  buttonKey: ValueKey('fishing-snapshot-$key-help'),
+                ),
+                _ => Text(labels[key]!),
+              },
+              subtitle: Text(l.fishingCached),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ...summary(key, snapshot.sections[key], format, l),
+                      if (snapshot.sections[key]?.cachedAt
+                          case final DateTime time) ...[
+                        Text(l.fishingCachedAt(fishingDate(time, l))),
+                        if (!time.isAfter(snapshot.capturedAt))
+                          Text(
+                            l.fishingAgeAtStart(
+                              snapshot.capturedAt
+                                  .difference(time)
+                                  .inMinutes
+                                  .toString(),
+                            ),
+                          ),
+                      ] else
+                        Text(l.fishingCacheTimeUnknown),
+                    ],
+                  ),
+                ),
+              ],
+            ),
       ],
     );
   }
@@ -88,23 +103,20 @@ class FishingSnapshotView extends ConsumerWidget {
     MeasurementFormatter format,
     AppLocalizations l,
   ) {
-    if (section?.status != 'cached' || section?.data == null) {
-      return [
-        Text(l.noData),
-        Text(switch (section?.reason) {
-          'scope_unknown' || 'point_unknown' => l.fishingScopeUnknown,
-          _ => l.fishingNoMatchingCache,
-        }),
-      ];
-    }
+    if (section?.status != 'cached' || section?.data == null) return [];
     final data = section!.data!;
     final result = <Widget>[];
     try {
       switch (key) {
         case 'weather':
           final sample = data['sample'];
-          if (sample is! Map<String, Object?>) return [Text(l.noData)];
+          if (sample is! Map<String, Object?>) return [];
           final now = WeatherNow.fromJson(sample);
+          if (now.airTemperatureK == null &&
+              now.windSpeed == null &&
+              now.relativeHumidity == null) {
+            return [];
+          }
           final temperature = format.temperature(now.airTemperatureK);
           final humidity = now.relativeHumidity == null
               ? l.noData
@@ -112,44 +124,33 @@ class FishingSnapshotView extends ConsumerWidget {
                     .format(now.relativeHumidity);
 
           result.addAll([
-            Text(l.fishingForecastNotice),
             Text('${l.unitTemperature}: $temperature'),
-            Text('${l.weatherWind}: ${format.speed(now.windSpeed)}'),
+            AvailableText('${l.weatherWind}: ${format.speed(now.windSpeed)}'),
             Text('${l.weatherHumidity}: $humidity'),
             Text(fishingDate(now.time, l)),
           ]);
-          final forecast = data['forecast'];
-          if (forecast is Map<String, Object?>) {
-            final provider = forecast['provider'];
-            if (provider is Map<String, Object?> &&
-                provider['attribution'] is String) {
-              result.add(Text(provider['attribution']! as String));
-            }
-          }
         case 'pressure':
-          result.addAll([
-            Text(l.fishingForecastNotice),
-            Text(format.pressure((data['value_pa'] as num?)?.toDouble())),
-          ]);
-          final provider = data['provider'];
-          if (provider is Map<String, Object?> &&
-              provider['attribution'] is String) {
-            result.add(Text(provider['attribution']! as String));
-          }
+          if (data['value_pa'] is! num) return [];
+          result.add(
+            AvailableText(
+              format.pressure((data['value_pa']! as num).toDouble()),
+            ),
+          );
           final time = data['time'];
           if (time is String && DateTime.tryParse(time) != null) {
             result.add(Text(fishingDate(DateTime.parse(time), l)));
           }
         case 'moon':
           final moon = AstronomyFacts.fromJson(data);
+          if (moon.moonPhase == null && moon.moonIlluminated == null) return [];
           result.addAll([
             Text(
               l.fishingSourceDate(
                 DateFormat.yMd(l.localeName).format(DateTime.parse(moon.date)),
               ),
             ),
-            Text(moon.moonPhase?.label(l) ?? l.noData),
-            Text(
+            AvailableText(moon.moonPhase?.label(l) ?? l.noData),
+            AvailableText(
               l.moonIlluminated(
                 moon.moonIlluminated == null
                     ? l.noData
@@ -161,6 +162,7 @@ class FishingSnapshotView extends ConsumerWidget {
           if (moon.method != null) result.add(Text(moon.method!));
         case 'depths':
           final depth = WaterbodyDepths.fromJson(data);
+          if (depth.meanDepthM == null && depth.deepestMinM == null) return [];
           final mean = format.length(depth.meanDepthM);
           final hint = depth.meanDepthModelled ? ' (${l.depthEstimate})' : '';
           final lower = format.length(depth.deepestMinM);
@@ -176,13 +178,10 @@ class FishingSnapshotView extends ConsumerWidget {
           if (depth.deepestMinM != null && depth.deepestMaxM != null) {
             result.add(Text('${l.depthDeepest}: $lower – $upper'));
           }
-          for (final credit in depth.attributions) {
-            result.add(Text(credit));
-          }
         case 'recommendation':
           final answer = RecommendationAnswer.fromJson(data);
+          if (answer.advice.isEmpty) return [];
           result.addAll([
-            Text(l.fishingSavedRecommendationNotice),
             Text(fishingDate(answer.checkedAt, l)),
             if (answer.regulations != 'allowed')
               Text(
@@ -212,11 +211,19 @@ class FishingSnapshotView extends ConsumerWidget {
             ]);
           }
         default:
-          result.add(Text(l.noData));
+          return [];
       }
     } on Object {
-      return [Text(l.noData), Text(l.fishingNoMatchingCache)];
+      return [];
     }
+    result.removeWhere(
+      (widget) => switch (widget) {
+        Text(:final data) ||
+        AvailableText(:final data) => data == null || data.contains(l.noData),
+        _ => false,
+      },
+    );
+    if (result.isEmpty) return [];
     final scope = section.scope;
     final point = scope?['point'];
     if (point is Map<String, Object?> &&
