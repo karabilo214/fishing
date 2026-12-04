@@ -122,6 +122,12 @@ void main() {
     await until(() => weatherPoints.contains((64.22, 27.75)));
     expect(weatherPoints, containsAll([(64.22, 27.77), (64.22, 27.75)]));
     debugPrint('River check: both weather cells requested');
+    final details = find.byKey(const ValueKey('open-waterbody-details'));
+    await tester.ensureVisible(details);
+    await tester.tap(details);
+    await until(
+      () => find.text('Мои сохранённые прогнозы').evaluate().isNotEmpty,
+    );
     await tester.ensureVisible(find.text('Мои сохранённые прогнозы'));
     await tester.tap(find.text('Мои сохранённые прогнозы'));
     await tester.pumpAndSettle(
@@ -130,6 +136,7 @@ void main() {
       const Duration(seconds: 5),
     );
     final save = find.byKey(const ValueKey('save-current-forecast'));
+    await until(() => save.evaluate().isNotEmpty);
     await tester.ensureVisible(save);
     await tester.tap(save);
     await tester.pumpAndSettle(

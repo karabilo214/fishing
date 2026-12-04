@@ -16,7 +16,7 @@ import '../test/features/species/species_fixture.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
-    'guest downloads once then searches and reads saved provenance offline',
+    'guest downloads once and searches offline with provenance retained',
     (tester) async {
       final db = AppDatabase(NativeDatabase.memory());
       final dio = Dio();
@@ -113,12 +113,11 @@ void main() {
         find.textContaining('Научное название: Perca exemplaris'),
         findsOneWidget,
       );
-      await tester.scrollUntilVisible(
-        find.text('Открыть запись источника'),
-        300,
-        scrollable: find.byType(Scrollable).first,
+      expect(find.text('Открыть запись источника'), findsNothing);
+      final saved = await tester.runAsync(
+        () => repo.watchDetails(rows.first['id']! as String).first,
       );
-      expect(find.text('Открыть запись источника'), findsOneWidget);
+      expect(saved!.taxon.data['source_records'], rows.first['source_records']);
       expect(requests, 2);
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();

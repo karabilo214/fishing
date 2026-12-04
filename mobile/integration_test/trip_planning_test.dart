@@ -161,8 +161,22 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Berlin'), findsOneWidget);
-      expect(find.text('Lake — synthetic scenario'), findsOneWidget);
+      // Native SQLite streams may emit after pumpAndSettle becomes idle.
+      for (
+        var attempt = 0;
+        attempt < 100 && find.text('Berlin · Europe/Berlin').evaluate().isEmpty;
+        attempt++
+      ) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await tester.pump();
+      }
+      expect(find.text('Berlin · Europe/Berlin'), findsOneWidget);
+      expect(
+        find.text('Lake — synthetic scenario · Europe/Oslo'),
+        findsOneWidget,
+      );
       expect(adapter.requests, isEmpty);
       await tester.tap(find.text('Search by name').first);
       await tester.pumpAndSettle();

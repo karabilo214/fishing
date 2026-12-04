@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/wait_for_widget.dart';
 import 'recognition_fixture.dart';
 
 Future<ProviderContainer> mountFish(
@@ -51,6 +52,7 @@ Future<ProviderContainer> mountFish(
     ),
   );
   await tester.pumpAndSettle();
+  await waitForWidget(tester, find.byType(Scrollable));
   return container;
 }
 
@@ -141,12 +143,19 @@ void main() {
         250,
         scrollable: find.byType(Scrollable).first,
       );
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
       await tester.ensureVisible(
         find.byKey(const ValueKey('fish-recognition-confirm')),
       );
       await tester.pumpAndSettle();
+      await waitForWidget(
+        tester,
+        find.byKey(const ValueKey('fish-recognition-confirm')).hitTestable(),
+      );
       await tester.tap(find.byKey(const ValueKey('fish-recognition-confirm')));
       await tester.pumpAndSettle();
+      await waitForWidget(tester, find.text('Review confirmed locally'));
       expect(find.text('Review confirmed locally'), findsOneWidget);
       final rows = await tester.runAsync(
         () => fixture.db.select(fixture.db.fishRecognitionReviews).get(),
@@ -249,11 +258,22 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    await tester.scrollUntilVisible(
-      find.byKey(const ValueKey('fish-recognition-start')),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
+    await waitForWidget(tester, find.byType(Scrollable));
+    final button = find.byKey(const ValueKey('fish-recognition-start'));
+    for (
+      var attempt = 0;
+      attempt < 50 && button.evaluate().isEmpty;
+      attempt++
+    ) {
+      final position = tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position;
+      position.jumpTo(
+        (position.pixels + 200).clamp(0, position.maxScrollExtent),
+      );
+      await tester.pumpAndSettle();
+    }
+    await tester.ensureVisible(button);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     c.dispose();

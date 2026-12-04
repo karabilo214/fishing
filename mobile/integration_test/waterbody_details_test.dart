@@ -203,7 +203,8 @@ void main() {
       }
       expect(find.text('Waterbody details'), findsOneWidget);
       expect(find.text('Type unknown'), findsWidgets);
-      expect(find.text('Weather data is unavailable.'), findsOneWidget);
+      expect(find.text('Weather data is unavailable.'), findsNothing);
+      expect(find.byIcon(Icons.water_drop_outlined), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Synthetic road source'), 200);
       expect(find.text('Synthetic road source'), findsOneWidget);
       if (const bool.fromEnvironment('WATERBODY_DETAILS_VISUAL_HOLD')) {

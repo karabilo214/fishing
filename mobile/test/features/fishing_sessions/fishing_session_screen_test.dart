@@ -21,6 +21,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/wait_for_widget.dart';
+
 import '../species/species_fixture.dart';
 
 final fixtureAccessProvider =
@@ -198,7 +200,10 @@ Future<void> revealFishing(WidgetTester tester, Finder finder) async {
 }
 
 Future<void> tapFishing(WidgetTester tester, Finder finder) async {
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
   await revealFishing(tester, finder);
+  await waitForWidget(tester, finder.hitTestable());
   await tester.tap(finder);
   await tester.pumpAndSettle();
 }
@@ -235,6 +240,7 @@ void fishingSessionWidgetTests() {
         'Quiet bank',
       );
       await tapFishing(tester, find.byKey(const ValueKey('fishing-start')));
+      await waitForWidget(tester, find.text('Fishing in progress'));
       expect(find.text('Fishing in progress'), findsWidgets);
       expect(find.text('Waterbody unknown'), findsNothing);
       expect(
@@ -342,6 +348,7 @@ void fishingSessionWidgetTests() {
       'Manual place',
     );
     await tapFishing(tester, find.byKey(const ValueKey('fishing-start')));
+    await waitForWidget(tester, find.text('Fishing in progress'));
     expect(find.text('Fishing in progress'), findsWidgets);
     await unmountFishing(tester, container);
   });

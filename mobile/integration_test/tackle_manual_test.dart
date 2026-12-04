@@ -104,7 +104,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Add tackle'));
+    await tester.tap(find.byTooltip('Add tackle'));
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const ValueKey('tackle-name')),
@@ -128,6 +128,8 @@ void main() {
     await tester.tap(find.text('Photos: 0'));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(CheckboxListTile).first);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.widgetWithText(FilledButton, 'Confirm'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Confirm'));
     await tester.pumpAndSettle();

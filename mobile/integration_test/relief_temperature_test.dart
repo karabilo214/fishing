@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
+import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
@@ -22,6 +24,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../test/core/network/fake_adapter.dart';
 import '../test/features/relief/relief_fixtures.dart';
 
 const _body = 'abcdef00-0000-4000-8000-000000000001';
@@ -42,6 +45,8 @@ Widget _app(Widget home, ProviderContainer container) =>
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        builder: (context, child) => SafeArea(child: child!),
         theme: AppTheme.dark(),
         locale: const Locale('ru'),
         supportedLocales: AppLocalizations.supportedLocales,
@@ -61,7 +66,12 @@ void main() {
     (tester) async {
       final db = AppDatabase();
       final container = ProviderContainer(
-        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          apiClientProvider.overrideWithValue(
+            ApiClient(Dio()..httpClientAdapter = FakeAdapter()),
+          ),
+        ],
       );
       ReliefMapLayer? layer;
       MapLibreMapController? map;
@@ -147,15 +157,11 @@ void main() {
               body: Stack(
                 children: [
                   MapLibreMap(
-                    styleString:
-                        '{"version":8,"sources":{},'
-                        '"layers":[{"id":"background","type":"background",'
-                        '"paint":{"background-color":"#0B1F2A"}}]}',
+                    styleString: Basemap.fallback.styleUrl,
                     initialCameraPosition: const CameraPosition(
                       target: LatLng(61.005, 24.005),
                       zoom: 13,
                     ),
-                    attributionEnabled: false,
                     onMapCreated: (controller) {
                       map = controller;
                       layer = ReliefMapLayer(MapLibreReliefSurface(controller));
@@ -204,13 +210,28 @@ void main() {
         await tester.runAsync(() => map!.getSourceIds()),
         contains(MapLibreReliefSurface.sourceId),
       );
-      await tester.runAsync(
-        () => map!.setStyle(
-          '{"version":8,"sources":{},'
-          '"layers":[{"id":"background","type":"background",'
-          '"paint":{"background-color":"#0F2E3A"}}]}',
-        ),
+      final mapSize = tester.getSize(find.byType(MapLibreMap));
+      await _until(
+        tester,
+        () async =>
+            (await map!.queryRenderedFeaturesInRect(
+              Rect.fromLTWH(0, 0, mapSize.width, mapSize.height),
+              MapLibreReliefSurface.layerIds,
+              null,
+            )).length >=
+            2,
       );
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 500)),
+      );
+      await tester.pump();
+      if (const bool.fromEnvironment('RELIEF_VISUAL_HOLD')) {
+        debugPrint('RELIEF_MAP_NATIVE_READY');
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(seconds: 20)),
+        );
+      }
+      await tester.runAsync(() => map!.setStyle(Basemap.fallback.styleUrl));
       await _until(
         tester,
         () async =>
@@ -268,6 +289,9 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
+          apiClientProvider.overrideWithValue(
+            ApiClient(Dio()..httpClientAdapter = FakeAdapter()),
+          ),
           favoritesOwnerProvider.overrideWithValue('guest'),
           activityClockProvider.overrideWith((ref) => Stream.value(now)),
           hybridBundleProvider.overrideWith((ref) async => bundle!),
@@ -333,6 +357,12 @@ void main() {
         () async => find.text('Возможен лёд').evaluate().isNotEmpty,
       );
       expect(find.byIcon(Icons.ac_unit), findsOneWidget);
+      if (const bool.fromEnvironment('RELIEF_VISUAL_HOLD')) {
+        debugPrint('FREEZING_NATIVE_READY');
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(seconds: 20)),
+        );
+      }
       expect(
         find.descendant(
           of: find.byType(ActivitySpeciesRow),
