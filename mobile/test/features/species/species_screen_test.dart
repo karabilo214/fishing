@@ -24,10 +24,15 @@ void main() {
     repo = SpeciesRepository(db, ApiClient(dio));
     requests = 0;
     rows = [
-      speciesFixture(),
+      speciesFixture(scientific: 'Perca fluviatilis'),
       speciesFixture(
         id: '00000000-0000-4000-8000-000000000002',
-        scientific: 'Esox exemplaris',
+        scientific: 'Pollachius virens',
+        local: null,
+      ),
+      speciesFixture(
+        id: '00000000-0000-4000-8000-000000000003',
+        scientific: 'Cottus gobio',
         local: null,
       ),
     ];
@@ -114,18 +119,27 @@ void main() {
       await pump(tester);
       final before = requests;
       expect(find.text('Источники и происхождение'), findsNothing);
-      expect(find.text('Рыба-пример / Второе имя'), findsOneWidget);
+      expect(find.text('Основные хищники'), findsOneWidget);
+      expect(find.text('Окунь'), findsOneWidget);
+      expect(find.text('Pollachius virens'), findsNothing);
+      expect(find.text('Cottus gobio'), findsNothing);
+      await tester.enterText(
+        find.byKey(const ValueKey('species-search')),
+        'окунь',
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Окунь'), findsOneWidget);
       await tester.enterText(
         find.byKey(const ValueKey('species-search')),
         'ВТОРОЕ',
       );
       await tester.pumpAndSettle();
-      expect(find.text('Рыба-пример / Второе имя'), findsOneWidget);
+      expect(find.text('Окунь'), findsOneWidget);
       expect(requests, before);
-      await tester.tap(find.text('Рыба-пример / Второе имя'));
+      await tester.tap(find.text('Окунь'));
       await tester.pumpAndSettle();
       expect(
-        find.textContaining('Научное название: Perca exemplaris'),
+        find.textContaining('Научное название: Perca fluviatilis'),
         findsOneWidget,
       );
       await tester.fling(
@@ -157,16 +171,20 @@ void main() {
   ) async {
     await tester.runAsync(repo.download);
     await pump(tester);
+    await tester.tap(find.text('Море'));
+    await tester.pumpAndSettle();
+    expect(find.text('Perca fluviatilis'), findsNothing);
     await tester.enterText(
       find.byKey(const ValueKey('species-search')),
-      'Esox',
+      'Pollachius',
     );
     await tester.pumpAndSettle();
     expect(
       find.text('В справочнике нет названия на этом языке.'),
       findsNothing,
     );
-    expect(find.text('Esox exemplaris'), findsWidgets);
+    expect(find.text('Pollachius virens'), findsWidgets);
+    expect(find.text('Cottus gobio'), findsNothing);
     await clean(tester);
   });
   testWidgets('narrow large-text catalog remains scrollable', (tester) async {

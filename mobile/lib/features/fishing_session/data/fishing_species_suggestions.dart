@@ -5,7 +5,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/bite_index/data/activity_weather_repository.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart'
-    show basinEligibilityPolicy;
+    show basinEligibilityPolicy, readFreshwaterAnglingFish;
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
 import 'package:fishtactix/features/fishing_experience/domain/experience_context.dart';
@@ -444,21 +444,12 @@ class FishingSpeciesSuggestionsRepository {
           return unavailable('invalid_species_cache');
         }
         // Regional candidates are not evidence of presence in this waterbody.
-        final local = fish['species'] as List<Object?>? ?? [];
+        final local = readFreshwaterAnglingFish(fish['species']);
         final regional = local.isEmpty;
-        final candidates =
+        final species =
             regional && fish['basin_policy'] == basinEligibilityPolicy
-            ? fish['basin_species'] as List<Object?>? ?? []
+            ? readFreshwaterAnglingFish(fish['basin_species'])
             : local;
-        final species = <({String name, String? family})>[
-          for (final item in candidates)
-            if (item is Map<String, Object?> &&
-                item['scientific_name'] is String)
-              (
-                name: item['scientific_name']! as String,
-                family: item['family'] as String?,
-              ),
-        ];
         if (species.isEmpty) return unavailable('local_species_unknown');
         final snapshot = await FishingSnapshotBuilder(db)
             .capture(owner, input, now.toUtc());
@@ -543,7 +534,15 @@ class FishingSpeciesSuggestionsRepository {
           facts['_experience_history_kind'] = 'saved_forecast_intervals';
           facts['_experience_history_audit'] = {...derived}..remove('facts');
         }
-        final items = rankFishingSpecies(bundle, species, now, facts);
+        final items = rankFishingSpecies(
+          bundle,
+          [
+            for (final fish in species)
+              (name: fish.scientificName, family: fish.family),
+          ],
+          now,
+          facts,
+        );
         if (!await _allowed(owner, captured, generation)) return null;
         return FishingSpeciesSuggestions(
           assessedAt: now,

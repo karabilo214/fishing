@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:fishtactix/features/bite_index/domain/waterbody_activity.dart';
 import 'package:fishtactix/features/map/domain/waterbody_names.dart';
 
 /// A picture of a waterbody from an open source, with the credit its
@@ -198,16 +199,40 @@ double haversineMeters(double lat1, double lon1, double lat2, double lon2) {
   return 2 * r * math.asin(math.min(1, math.sqrt(a)));
 }
 
-/// Known displayed indices rank first; ties preserve the existing source order.
-List<SuggestedWaterbody> rankByActivity(
+/// Rank by the number shown on the card, then by the evidence behind it.
+({List<SuggestedWaterbody> items, bool recommendFirst}) rankByActivity(
   List<SuggestedWaterbody> items,
-  Map<String, double?> indices,
+  Map<String, WaterbodyActivity?> activities,
 ) {
   final order = {for (var i = 0; i < items.length; i++) items[i].id: i};
-  return [...items]..sort((a, b) {
-    final rank = (indices[b.id]?.round() ?? -1).compareTo(
-      indices[a.id]?.round() ?? -1,
-    );
-    return rank != 0 ? rank : order[a.id]!.compareTo(order[b.id]!);
-  });
+  int compareEvidence(SuggestedWaterbody a, SuggestedWaterbody b) =>
+      _compareEvidence(activities[a.id], activities[b.id]);
+
+  final ranked = [...items]
+    ..sort((a, b) {
+      final evidence = compareEvidence(a, b);
+      if (evidence != 0) return evidence;
+      final distance = _byDistance(a, b);
+      return distance != 0 ? distance : order[a.id]!.compareTo(order[b.id]!);
+    });
+  return (
+    items: ranked,
+    recommendFirst:
+        ranked.isNotEmpty &&
+        activities[ranked.first.id]?.index != null &&
+        (ranked.length == 1 || compareEvidence(ranked[0], ranked[1]) < 0),
+  );
+}
+
+int _compareEvidence(WaterbodyActivity? a, WaterbodyActivity? b) {
+  final index = (b?.index?.round() ?? -1).compareTo(a?.index?.round() ?? -1);
+  if (index != 0 || a?.index == null || b?.index == null) return index;
+
+  final presence = (a!.regional ? 1 : 0).compareTo(b!.regional ? 1 : 0);
+  if (presence != 0) return presence;
+  final completeness = (b.completeness ?? -1).compareTo(a.completeness ?? -1);
+  if (completeness != 0) return completeness;
+  return (b.forecastUpdatedAt?.millisecondsSinceEpoch ?? 0).compareTo(
+    a.forecastUpdatedAt?.millisecondsSinceEpoch ?? 0,
+  );
 }

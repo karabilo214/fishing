@@ -13,6 +13,7 @@ import 'package:fishtactix/features/fishing_session/presentation/fishing_target_
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/profile/presentation/profile_labels.dart';
+import 'package:fishtactix/features/species/domain/angling_species.dart';
 import 'package:fishtactix/features/species/domain/species_catalog.dart';
 import 'package:fishtactix/features/species/presentation/species_screen.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
@@ -425,8 +426,12 @@ class _FishingScreenState extends ConsumerState<FishingScreen> {
                       final value = await Navigator.push<SpeciesSelection>(
                         context,
                         MaterialPageRoute(
-                          builder: (_) =>
-                              const SpeciesScreen(selectionMode: true),
+                          builder: (_) => SpeciesScreen(
+                            selectionMode: true,
+                            water: widget.initialInput?.waterbodyId == null
+                                ? null
+                                : AnglingWater.freshwater,
+                          ),
                         ),
                       );
                       if (current && value != null) {

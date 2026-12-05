@@ -122,19 +122,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final status = ref.watch(weatherControllerProvider);
     final facts = ref.watch(weatherFactsProvider).value;
     final suggestions = ref.watch(suggestionsProvider).value ?? const [];
-    final candidates = rankByActivity(suggestions, {
+    final localRanking = rankByActivity(suggestions, {
       for (final water in suggestions)
-        water.id: ref
-            .watch(
-              waterbodyActivityProvider((
-                id: water.id,
-                latitude: water.latitude,
-                longitude: water.longitude,
-                meanDepthM: water.meanDepthM,
-              )),
-            )
-            ?.index,
+        water.id: ref.watch(
+          waterbodyActivityProvider((
+            id: water.id,
+            latitude: water.latitude,
+            longitude: water.longitude,
+            meanDepthM: water.meanDepthM,
+          )),
+        ),
     });
+    final candidates = localRanking.items;
     final owner = ref.watch(recommendationOwnerProvider);
     final period = ref.watch(recommendationPeriodProvider);
     final calendar = ref.watch(recommendationCalendarProvider);
@@ -154,7 +153,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         comparison = ref.watch(currentWaterbodyRankingProvider(scope));
       }
     }
-    final ranked = comparison?.order(candidates) ?? candidates;
+    final ranked = (comparison?.order(candidates) ?? candidates)
+        .take(10)
+        .toList();
+    final recommendFirst = comparison != null || localRanking.recommendFirst;
     final units = ref.watch(displayUnitsProvider).value ?? const DisplayUnits();
     final format = MeasurementFormatter(units: units, l10n: l10n);
     final access = status.access;
@@ -243,7 +245,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   child: _WaterbodyCard(
                     key: ValueKey('offered-${ranked.first.id}'),
                     waterbody: ranked.first,
-                    offered: true,
+                    featured: true,
+                    offered: recommendFirst,
                     format: format,
                     onTap: () => _open(ranked.first),
                   ),
@@ -376,13 +379,15 @@ class _WaterbodyCard extends ConsumerWidget {
     required this.offered,
     required this.format,
     required this.onTap,
+    this.featured = false,
     super.key,
   });
 
   final SuggestedWaterbody waterbody;
 
-  /// The first card: the one the app offers.
+  /// A recommendation supported by the ranking.
   final bool offered;
+  final bool featured;
   final MeasurementFormatter format;
   final VoidCallback onTap;
 
@@ -422,8 +427,9 @@ class _WaterbodyCard extends ConsumerWidget {
       if (area != null &&
           (waterbody.kind != 'river' || format.area(area) != format.area(0)))
         format.area(area),
-      if (offered && distance != null && distance < 1000) l10n.waterbodyNearYou,
-      if (offered && distance != null && distance >= 1000)
+      if (featured && distance != null && distance < 1000)
+        l10n.waterbodyNearYou,
+      if (featured && distance != null && distance >= 1000)
         l10n.waterbodyDistanceFromYou(
           format.distance(distance, fractionDigits: distance >= 10000 ? 0 : 1),
         ),
@@ -535,7 +541,7 @@ class _WaterbodyCard extends ConsumerWidget {
                                 _ => l10n.homeNearbyWaterbody,
                               },
                         style:
-                            (offered
+                            (featured
                                     ? theme.textTheme.headlineSmall
                                     : theme.textTheme.titleMedium)
                                 ?.copyWith(
@@ -563,7 +569,7 @@ class _WaterbodyCard extends ConsumerWidget {
                         meanDepthM: waterbody.meanDepthM,
                         color: foreground,
                         textShadows: _outline(outlineColor),
-                        compact: !offered,
+                        compact: !featured,
                       ),
                       if (image != null && bytes != null) ...[
                         const SizedBox(height: 4),

@@ -15,6 +15,7 @@ import 'package:fishtactix/features/fishing_session/presentation/fishing_photo_s
 import 'package:fishtactix/features/fishing_session/presentation/fishing_species_suggestions.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/species/presentation/species_portrait.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -189,7 +190,7 @@ void fishingSuggestedSpeciesWidgetTests() {
           ),
           isTrue,
         );
-        expect(find.byType(FishIcon), findsNWidgets(5));
+        expect(find.byType(SpeciesPortrait), findsNWidgets(5));
         expect(find.textContaining('%'), findsNothing);
         for (var i = 1; i < _fish.length; i++) {
           expect(
@@ -225,7 +226,7 @@ void fishingSuggestedSpeciesWidgetTests() {
       final l = await AppLocalizations.delegate.load(const Locale('en'));
       expect(find.text(l.fishingSuggestedChooseWaterbody), findsOneWidget);
       expect(find.byType(ActivityGauge), findsNothing);
-      expect(find.byType(FishIcon), findsNothing);
+      expect(find.byType(SpeciesPortrait), findsNothing);
       expect(http.requests, isEmpty);
     },
   );

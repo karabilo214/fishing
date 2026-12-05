@@ -7,12 +7,12 @@ import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/widgets/information_notice.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
-import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/home/presentation/home_screen.dart';
 import 'package:fishtactix/features/recommendations/data/recommendations_repository.dart';
+import 'package:fishtactix/features/species/presentation/species_portrait.dart';
 import 'package:fishtactix/features/weather/data/location_service.dart';
 import 'package:fishtactix/features/weather/presentation/weather_controller.dart';
 import 'package:fishtactix/features/weather/presentation/weather_screen.dart';
@@ -57,6 +57,7 @@ void main() {
     Widget? child,
     List<SuggestedWaterbody>? waters,
     double index = 72,
+    Map<String, double> indices = const {},
     bool dark = false,
     bool highContrast = false,
   }) async {
@@ -78,7 +79,7 @@ void main() {
         waterbodyActivityProvider.overrideWith(
           (ref, place) => WaterbodyActivity(
             species: 'Esox lucius',
-            index: index,
+            index: indices[place.id] ?? index,
             regional: true,
             geographyScope: 'basin_context',
           ),
@@ -121,6 +122,45 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('the eleventh nearest can lead a list of ten cards', (
+    tester,
+  ) async {
+    final waters = [
+      for (var i = 1; i <= 30; i++)
+        SuggestedWaterbody(
+          id: 'lake-$i',
+          name: 'Lake $i',
+          kind: 'lake',
+          areaM2: null,
+          latitude: null,
+          longitude: null,
+          distanceM: i * 100,
+          favorite: false,
+        ),
+    ];
+    final container = await mount(
+      tester,
+      waters: waters,
+      indices: {'lake-11': 80},
+    );
+    try {
+      expect(find.byKey(const ValueKey('offered-lake-11')), findsOneWidget);
+      expect(find.text('We suggest'), findsOneWidget);
+      final carousel = find.byType(PageView);
+      await tester.scrollUntilVisible(
+        carousel,
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(
+        tester.widget<PageView>(carousel).childrenDelegate.estimatedChildCount,
+        9,
+      );
+    } finally {
+      await unmount(tester, container);
+    }
+  });
+
   testWidgets(
     'home preview is numeric, shows prominent fish and no basin subtitle',
     (tester) async {
@@ -132,7 +172,7 @@ void main() {
         expect(find.text('72'), findsOneWidget);
         expect(find.textContaining('%'), findsNothing);
         expect(find.textContaining('Known in the basin'), findsNothing);
-        expect(find.byType(FishIcon), findsOneWidget);
+        expect(find.byType(SpeciesPortrait), findsOneWidget);
         final name = tester.widget<Text>(find.text('Pike'));
         expect(name.style!.fontSize, greaterThanOrEqualTo(16));
       } finally {

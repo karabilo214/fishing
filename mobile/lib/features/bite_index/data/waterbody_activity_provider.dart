@@ -2,11 +2,16 @@ import 'package:fishtactix/features/bite_index/data/activity_weather_repository.
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
+import 'package:fishtactix/features/bite_index/domain/waterbody_activity.dart';
 import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
 import 'package:fishtactix/features/fishing_experience/domain/experience_context.dart';
+import 'package:fishtactix/features/fishing_session/data/active_fishing_preferences.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
+import 'package:fishtactix/features/species/domain/angling_species.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
+
+export 'package:fishtactix/features/bite_index/domain/waterbody_activity.dart';
 
 typedef ActivityLocation = ({
   String id,
@@ -15,19 +20,6 @@ typedef ActivityLocation = ({
   double? meanDepthM,
 });
 
-class WaterbodyActivity {
-  const new({
-    required this.species,
-    required this.index,
-    required this.regional,
-    this.geographyScope,
-  });
-  final String species;
-  final double? index;
-  final bool regional;
-  final String? geographyScope;
-}
-
 /// One model assessment supplies both ranking and the displayed card value.
 final ProviderFamily<WaterbodyActivity?, ActivityLocation>
 waterbodyActivityProvider = Provider.autoDispose
@@ -35,6 +27,18 @@ waterbodyActivityProvider = Provider.autoDispose
       final bundle = ref.watch(hybridBundleProvider).value;
       final fish = ref.watch(waterbodyFishProvider(location.id)).value;
       if (bundle == null || fish == null) return null;
+      final session = ref.watch(homeFishingSessionProvider);
+      final targetName = session?.input.targetSpecies?.scientificName;
+      final target = targetName == null
+          ? null
+          : freshwaterAnglingName(targetName) ?? targetName;
+      final method = session?.input.method;
+      final provenSpecies = method == null
+          ? const <String>{}
+          : ref
+                    .watch(fishingEquipmentEvidenceProvider(method))
+                    .value?[location.id] ??
+                const <String>{};
       final now = ref.watch(activityClockProvider).value ?? DateTime.now();
       final temperature = ref
           .watch(surfaceTemperatureProvider(location.id))
@@ -58,6 +62,7 @@ waterbodyActivityProvider = Provider.autoDispose
                     )
                     .value ??
                 const <String, Object?>{};
+      final weatherInputs = activityWeatherFacts(weather, now);
       final facts =
           currentActivityFacts(
               now,
@@ -66,26 +71,49 @@ waterbodyActivityProvider = Provider.autoDispose
               meanDepthM: location.meanDepthM,
               waterTemperatureK: temperature?.valueAt(now),
               environment: {
-                ...activityWeatherFacts(weather, now),
+                ...weatherInputs,
                 'water_temperature_layer': temperature?.json['layer'],
               },
             )
             ..addAll(experienceContext(now, location.latitude))
             ..addAll(historyFacts);
-      final regional = fish.species.isEmpty;
+      final local = fish.species.where(
+        (species) => target == null || species.scientificName == target,
+      );
+      final regional = local.isEmpty;
       WaterbodyActivity? best;
-      for (final species in regional ? fish.basinSpecies : fish.species) {
+      var bestUsesProvenEquipment = false;
+      for (final species in regional ? fish.basinSpecies : local) {
+        if (target != null && species.scientificName != target) continue;
         final model = bundle.modelFor(
           species.scientificName,
           family: species.family,
         );
-        final index = model?.assess(now, facts).index;
-        if (index != null && (best?.index == null || index > best!.index!)) {
+        final assessment = model?.assess(now, facts);
+        final index = assessment?.index;
+        if (index == null || assessment == null) continue;
+        final usesProvenEquipment = provenSpecies.contains(
+          species.scientificName,
+        );
+        if (best == null ||
+            (usesProvenEquipment && !bestUsesProvenEquipment) ||
+            (usesProvenEquipment == bestUsesProvenEquipment &&
+                index > best.index!)) {
+          final known = assessment.known.length + (usesProvenEquipment ? 1 : 0);
+          final total =
+              assessment.known.length +
+              assessment.missing.length +
+              (method == null ? 0 : 1);
+          bestUsesProvenEquipment = usesProvenEquipment;
           best = WaterbodyActivity(
             species: species.scientificName,
             index: index,
             regional: regional,
             geographyScope: fish.geographyScope,
+            completeness: total == 0 ? null : known / total,
+            forecastUpdatedAt: weatherInputs.isEmpty
+                ? null
+                : weather?.updatedAt,
           );
         }
       }

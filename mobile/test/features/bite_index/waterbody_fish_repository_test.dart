@@ -9,6 +9,31 @@ import '../../core/network/fake_adapter.dart';
 
 void main() {
   test(
+    'legacy source names resolve to one listed species with its evidence',
+    () {
+      final fish = readFreshwaterAnglingFish([
+        {
+          'scientific_name': 'Aspius aspius',
+          'evidence': [
+            {'url': 'https://example.com/legacy'},
+          ],
+        },
+        {
+          'scientific_name': 'Leuciscus aspius',
+          'family': 'Leuciscidae',
+          'evidence': [
+            {'url': 'https://example.com/current'},
+          ],
+        },
+        {'scientific_name': 'Cottus gobio'},
+      ]).single;
+      expect(fish.scientificName, 'Leuciscus aspius');
+      expect(fish.family, 'Leuciscidae');
+      expect(fish.evidence, hasLength(2));
+    },
+  );
+
+  test(
     'lake-specific evidence survives offline access without default fish',
     () async {
       final db = AppDatabase(NativeDatabase.memory());
@@ -28,6 +53,7 @@ void main() {
               'basin': {'name': 'Fixture basin'},
               'basin_policy': basinEligibilityPolicy,
               'basin_species': [
+                {'scientific_name': 'Cottus gobio'},
                 if (id == 'unknown')
                   {
                     'scientific_name': 'Rutilus rutilus',
@@ -37,8 +63,10 @@ void main() {
               ],
               'status': species == null ? 'unknown' : 'observed',
               'species': [
-                if (species != null)
+                if (species != null) ...[
+                  {'scientific_name': 'Cottus gobio'},
                   {'scientific_name': species, 'evidence': <Object?>[]},
+                ],
               ],
             },
           }),

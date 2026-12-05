@@ -26,7 +26,7 @@ class SuggestionsRepository {
   static const kind = 'nearby_waterbodies';
   static const refreshAfter = Duration(days: 1);
   static const radiusM = 25000;
-  static const limit = 10;
+  static const candidateLimit = 30;
 
   /// Fetches the nearest waterbodies when the point moved or the copy is
   /// older than a day. Throws an `AppFailure` and keeps the old copy.
@@ -39,7 +39,7 @@ class SuggestionsRepository {
         row != null &&
         GridPoint(row.latitude, row.longitude) == point &&
         now.difference(row.fetchedAt) < refreshAfter &&
-        _namesProjected(row.payload)) {
+        _isCurrentSnapshot(row.payload)) {
       return;
     }
     final response = await _api.get(
@@ -48,7 +48,7 @@ class SuggestionsRepository {
         'lat': point.latitude,
         'lon': point.longitude,
         'radius_m': radiusM,
-        'limit': limit,
+        'limit': candidateLimit,
       },
     );
     final data = response['data'];
@@ -70,16 +70,17 @@ class SuggestionsRepository {
             kind: kind,
             latitude: point.latitude,
             longitude: point.longitude,
-            payload: jsonEncode({'items': items}),
+            payload: jsonEncode({'limit': candidateLimit, 'items': items}),
             fetchedAt: now,
           ),
         );
     await _cacheImages(items, now);
   }
 
-  static bool _namesProjected(String payload) {
+  static bool _isCurrentSnapshot(String payload) {
     try {
       final json = jsonDecode(payload) as Map<String, Object?>;
+      if (json['limit'] != candidateLimit) return false;
       final items = json['items']! as List<Object?>;
       return items.every(
         (item) =>
@@ -187,6 +188,7 @@ class SuggestionsRepository {
           ),
       ],
       from: row == null ? null : (row.latitude, row.longitude),
+      limit: candidateLimit,
     );
   }
 }

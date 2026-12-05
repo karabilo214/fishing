@@ -414,9 +414,16 @@ void main() {
     'regional candidates remain explicitly regional and never become presence',
     () async {
       final id = await start(point: GridPoint.rounded(64.2, 26));
-      await cache(local: [], regional: species);
+      await cache(
+        local: ['Cottus gobio'],
+        regional: ['Cottus gobio', ...species],
+      );
       final result = await suggestions.read('guest', id, bundle, now);
       expect(result!.items, hasLength(5));
+      expect(
+        result.items.map((item) => item.scientificName),
+        isNot(contains('Cottus gobio')),
+      );
       expect(result.regional, isTrue);
       expect(result.geographyScope, 'river_context');
     },

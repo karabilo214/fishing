@@ -1,5 +1,6 @@
 import 'package:fishtactix/features/legal/data/data_sources_repository.dart';
 import 'package:fishtactix/features/legal/domain/data_sources.dart';
+import 'package:fishtactix/features/species/data/species_photos.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +18,7 @@ class SourcesLicensesScreen extends StatefulWidget {
 class _SourcesLicensesScreenState extends State<SourcesLicensesScreen> {
   AssetBundle? _bundle;
   Future<DataSources>? _sources;
+  Future<Map<String, SpeciesPhoto>>? _photos;
 
   @override
   void didChangeDependencies() {
@@ -25,6 +27,7 @@ class _SourcesLicensesScreenState extends State<SourcesLicensesScreen> {
     if (_bundle != bundle) {
       _bundle = bundle;
       _sources = DataSourcesRepository(bundle).load();
+      _photos = SpeciesPhotos.load(bundle);
     }
   }
 
@@ -146,6 +149,30 @@ class _SourcesLicensesScreenState extends State<SourcesLicensesScreen> {
                       ),
                   ],
                 ],
+                FutureBuilder<Map<String, SpeciesPhoto>>(
+                  future: _photos,
+                  builder: (context, snapshot) {
+                    final photos = snapshot.data;
+                    if (photos == null || photos.isEmpty) {
+                      return const SizedBox.shrink();
+                    }
+                    return ExpansionTile(
+                      title: Text(l10n.speciesPhotoCredits),
+                      children: [
+                        for (final photo in photos.values)
+                          ListTile(
+                            title: Text(photo.scientificName),
+                            subtitle: Text(photo.credit),
+                            onTap: () => _open(photo.source),
+                            trailing: TextButton(
+                              onPressed: () => _open(photo.licenseUrl),
+                              child: Text(photo.license),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
               ],
             );
           },

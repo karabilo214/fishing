@@ -83,6 +83,7 @@ class _FishingSpeciesSuggestionsPanelState
                   key: ValueKey('fishing-suggested-${item.scientificName}'),
                   label: activitySpeciesLabel(l, bundle!, item.scientificName),
                   index: item.index,
+                  scientificName: item.scientificName,
                 ),
           ],
         ),

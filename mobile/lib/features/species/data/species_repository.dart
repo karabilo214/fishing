@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/features/species/domain/angling_species.dart';
 import 'package:fishtactix/features/species/domain/species_catalog.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -20,14 +21,24 @@ final speciesRepositoryProvider = Provider<SpeciesRepository>((ref) {
 final speciesCatalogProvider = StreamProvider<SpeciesCatalogStatus>(
   (ref) => ref.watch(speciesRepositoryProvider).watchCatalog(),
 );
-typedef SpeciesSearch = ({String query, int limit});
+typedef SpeciesSearch = ({
+  String query,
+  int limit,
+  AnglingWater water,
+  String languageCode,
+});
 // Explicit family arguments describe its public type.
 // ignore: specify_nonobvious_property_types
 final speciesSearchProvider = StreamProvider.autoDispose
     .family<SpeciesSearchPage, SpeciesSearch>(
       (ref, selection) => ref
           .watch(speciesRepositoryProvider)
-          .watchSearch(selection.query, limit: selection.limit),
+          .watchSearch(
+            selection.query,
+            limit: selection.limit,
+            water: selection.water,
+            languageCode: selection.languageCode,
+          ),
     );
 // Explicit family arguments describe the public provider type.
 // ignore: specify_nonobvious_property_types
@@ -105,18 +116,41 @@ class SpeciesRepository {
           errorCode: progress['error'] as String?,
         );
       });
-  Stream<SpeciesSearchPage> watchSearch(String query, {int limit = 100}) {
+  Stream<SpeciesSearchPage> watchSearch(
+    String query, {
+    int limit = 100,
+    AnglingWater? water,
+    String? languageCode,
+  }) {
     if (limit < 1) throw ArgumentError.value(limit, 'limit');
+    final term = query.trim().toLowerCase();
+    final names = water == null ? const <String>[] : anglingSpecies(water);
+    final displayedMatches = languageCode == null || term.isEmpty
+        ? const <String>[]
+        : names.where((name) {
+            final label = anglingDisplayName(name, languageCode)?.toLowerCase();
+            return label != null &&
+                label.replaceAll('ё', 'е').contains(term.replaceAll('ё', 'е'));
+          }).toList();
+    String nameFilter(Iterable<String> values) =>
+        r"json_extract(t.payload, '$.scientific_name') IN "
+        "(${List.filled(values.length, '?').join(', ')})";
+    final anglingFilter = water == null ? '' : 'AND ${nameFilter(names)}';
+    final displayNameFilter = displayedMatches.isEmpty
+        ? ''
+        : 'OR ${nameFilter(displayedMatches)}';
     return db
         .customSelect(
           '''
 SELECT t.*,c.version AS catalog_version FROM species_taxa t
       INNER JOIN species_catalog_state s ON s.key = 'active_snapshot' AND s.value = t.snapshot_id
       INNER JOIN species_catalog_snapshots c ON c.id=t.snapshot_id
-      WHERE instr(t.search_text, ?) > 0
+      WHERE (instr(t.search_text, ?) > 0 $displayNameFilter) $anglingFilter
       ORDER BY t.search_text,t.id LIMIT ?''',
           variables: [
-            Variable.withString(query.trim().toLowerCase()),
+            Variable.withString(term),
+            for (final name in displayedMatches) Variable.withString(name),
+            for (final name in names) Variable.withString(name),
             Variable.withInt(limit + 1),
           ],
           readsFrom: {

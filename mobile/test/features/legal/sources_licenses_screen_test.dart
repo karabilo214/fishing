@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/features/legal/data/data_sources_repository.dart';
 import 'package:fishtactix/features/legal/presentation/sources_licenses_screen.dart';
+import 'package:fishtactix/features/species/data/species_photos.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,10 +19,22 @@ class SourcesBundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async {
     requested.add(key);
-    if (key != DataSourcesRepository.assetPath) {
-      throw StateError('Unexpected asset');
-    }
-    return ByteData.sublistView(Uint8List.fromList(utf8.encode(source)));
+    final content = switch (key) {
+      DataSourcesRepository.assetPath => source,
+      SpeciesPhotos.manifestAsset =>
+        '''
+[{
+  "scientific_name":"Ballerus ballerus",
+  "file":"ballerus_ballerus.png",
+  "credit":"Daderot",
+  "source":"https://example.org/photo",
+  "license":"CC0 1.0",
+  "license_url":"https://creativecommons.org/publicdomain/zero/1.0/"
+}]
+''',
+      _ => throw StateError('Unexpected asset'),
+    };
+    return ByteData.sublistView(Uint8List.fromList(utf8.encode(content)));
   }
 }
 
@@ -72,7 +85,10 @@ void main() {
           return true;
         },
       );
-      expect(bundle.requested, [DataSourcesRepository.assetPath]);
+      expect(bundle.requested, [
+        DataSourcesRepository.assetPath,
+        SpeciesPhotos.manifestAsset,
+      ]);
       expect(opened, isEmpty);
       expect(find.text('Introduction-$language'), findsNothing);
       await tester.scrollUntilVisible(find.text('License-$language'), 200);
@@ -197,6 +213,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(LicensePage), findsOneWidget);
     expect(find.text('FishTactix'), findsOneWidget);
+  });
+
+  testWidgets('the fish photo section links to the source and the license', (
+    tester,
+  ) async {
+    final opened = <Uri>[];
+    await show(
+      tester,
+      bundle: SourcesBundle(jsonEncode(sourcesFixture())),
+      openLink: (uri) async {
+        opened.add(uri);
+        return true;
+      },
+    );
+    final section = find.text('Fish photographs');
+    await tester.scrollUntilVisible(section, 150);
+    await tester.tap(section);
+    await tester.pumpAndSettle();
+    expect(find.text('Daderot'), findsOneWidget);
+    await tester.tap(find.text('Ballerus ballerus'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('CC0 1.0'));
+    await tester.pumpAndSettle();
+    expect(opened.map((uri) => uri.toString()), [
+      'https://example.org/photo',
+      'https://creativecommons.org/publicdomain/zero/1.0/',
+    ]);
   });
 
   testWidgets('malformed asset has an honest error and keeps website access', (

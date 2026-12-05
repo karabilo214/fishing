@@ -378,11 +378,10 @@ void main() {
     );
     expect(nearby.queryParameters['lat'], 61.0);
 
-    // The nearest lake is offered first, with the computed activity index;
-    // the weather is one strip.
+    // The closest lake leads the list while activity is unknown.
     expect(find.textContaining('© OpenStreetMap'), findsNothing);
     expect(find.text('Where to fish'), findsOneWidget);
-    expect(find.text('We suggest'), findsOneWidget);
+    expect(find.text('We suggest'), findsNothing);
     expect(find.text('Pyhäjärvi'), findsOneWidget);
     expect(find.text('—'), findsWidgets);
     // The picture from an open source carries its credit.

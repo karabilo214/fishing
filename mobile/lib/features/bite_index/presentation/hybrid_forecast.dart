@@ -16,6 +16,8 @@ import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
 import 'package:fishtactix/features/fishing_experience/domain/experience_context.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
+import 'package:fishtactix/features/species/domain/angling_species.dart';
+import 'package:fishtactix/features/species/presentation/species_portrait.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -110,7 +112,13 @@ class HomeActivityIndex extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: 6),
               child: Row(
                 children: [
-                  FishIcon(size: compact ? 24 : 28, color: color),
+                  SpeciesPortrait(
+                    scientificName: activity?.species,
+                    iconSize: compact ? 24 : 28,
+                    width: compact ? 42 : 52,
+                    height: compact ? 24 : 30,
+                    iconColor: color,
+                  ),
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
@@ -262,7 +270,8 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
       for (final fish in local.value?.species ?? <LocalFish>[])
         fish.scientificName,
       for (final check in history)
-        if ((check.observedCount ?? 0) > 0) check.species,
+        if ((check.observedCount ?? 0) > 0)
+          ?freshwaterAnglingName(check.species),
     };
     final models = [for (final name in species) ?bundle.modelFor(name)];
     final allBasinModels = [
@@ -346,6 +355,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
         title: ActivitySpeciesRow(
           label: label,
           index: assessment.index,
+          scientificName: model.species,
           subtitle: subtitle.isEmpty ? null : subtitle,
         ),
         showTrailingIcon: false,

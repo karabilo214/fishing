@@ -1,25 +1,10 @@
+import 'package:fishtactix/core/widgets/fish_icon.dart';
 import 'package:fishtactix/features/bite_index/domain/feeding_group.dart';
 import 'package:fishtactix/features/bite_index/presentation/activity_gauge.dart';
+import 'package:fishtactix/features/species/presentation/species_portrait.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// The fish mark of the UI kit, tinted to the text colour.
-class FishIcon extends StatelessWidget {
-  const new({this.size = 24, this.color, super.key});
-
-  final double size;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) => Image.asset(
-    'assets/fish/fish.png',
-    width: size,
-    height: size * 20 / 38,
-    color: color ?? IconTheme.of(context).color,
-    excludeFromSemantics: true,
-  );
-}
 
 /// Fish mark with the bite activity index (ADR-0013), or "soon" while the
 /// model is not on the device: no value is ever made up.
@@ -124,11 +109,13 @@ class ActivitySpeciesRow extends StatelessWidget {
   const new({
     required this.label,
     required this.index,
+    this.scientificName,
     this.subtitle,
     super.key,
   });
   final String label;
   final double? index;
+  final String? scientificName;
   final String? subtitle;
   @override
   Widget build(BuildContext context) => Container(
@@ -140,7 +127,13 @@ class ActivitySpeciesRow extends StatelessWidget {
     ),
     child: Row(
       children: [
-        FishIcon(size: 28, color: Theme.of(context).colorScheme.primary),
+        SpeciesPortrait(
+          scientificName: scientificName,
+          iconSize: 28,
+          width: 56,
+          height: 32,
+          iconColor: Theme.of(context).colorScheme.primary,
+        ),
         const SizedBox(width: 12),
         Expanded(
           child: Column(

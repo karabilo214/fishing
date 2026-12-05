@@ -3,9 +3,9 @@
 // Localized source facts retain formatter indentation in nested widgets.
 
 import 'package:fishtactix/core/widgets/information_notice.dart';
-import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
 import 'package:fishtactix/features/species/data/species_repository.dart';
 import 'package:fishtactix/features/species/domain/species_catalog.dart';
+import 'package:fishtactix/features/species/presentation/species_portrait.dart';
 import 'package:fishtactix/features/species/presentation/species_screen.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,7 +47,12 @@ class SpeciesDetailsScreen extends ConsumerWidget {
               return ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  const FishIcon(size: 38),
+                  SpeciesPortrait(
+                    scientificName: taxon.scientificName,
+                    iconSize: 38,
+                    width: 248,
+                    height: 132,
+                  ),
                   const SizedBox(height: 12),
                   Text(
                     speciesLocalLabel(taxon, l.localeName),

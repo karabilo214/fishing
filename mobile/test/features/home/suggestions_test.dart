@@ -5,6 +5,7 @@ import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/features/bite_index/domain/waterbody_activity.dart';
 import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/map/presentation/map_focus.dart';
@@ -33,6 +34,19 @@ SuggestedWaterbody lake(
 );
 
 void main() {
+  WaterbodyActivity activity(
+    double index, {
+    bool regional = false,
+    double? completeness,
+    DateTime? updatedAt,
+  }) => WaterbodyActivity(
+    species: 'Esox lucius',
+    index: index,
+    regional: regional,
+    completeness: completeness,
+    forecastUpdatedAt: updatedAt,
+  );
+
   test('highest displayed activity outranks distance and unknown values', () {
     final near = lake('near', distance: 10);
     final far = lake('far', distance: 9000);
@@ -40,14 +54,63 @@ void main() {
     expect(
       rankByActivity(
         [unknown, near, far],
-        {'near': 50, 'far': 85, 'unknown': null},
-      ).map((w) => w.id),
+        {'near': activity(50), 'far': activity(85)},
+      ).items.map((w) => w.id),
       ['far', 'near', 'unknown'],
     );
     expect(
-      rankByActivity([near, far], {'near': 50.1, 'far': 50.2}).map((w) => w.id),
+      rankByActivity(
+        [far, near],
+        {'near': activity(50.1), 'far': activity(50.2)},
+      ).items.map((w) => w.id),
       ['near', 'far'],
     );
+  });
+
+  test(
+    'equal indices prefer local evidence, completeness and forecast freshness',
+    () {
+      final old = DateTime.utc(2026, 12, 4);
+      final recent = DateTime.utc(2026, 12, 5);
+      final ranking = rankByActivity(
+        [
+          lake('regional', distance: 100),
+          lake('incomplete', distance: 200),
+          lake('older', distance: 300),
+          lake('fresh', distance: 400),
+        ],
+        {
+          'regional': activity(
+            70,
+            regional: true,
+            completeness: 1,
+            updatedAt: recent,
+          ),
+          'incomplete': activity(70, completeness: 0.5, updatedAt: recent),
+          'older': activity(70, completeness: 0.75, updatedAt: old),
+          'fresh': activity(70, completeness: 0.75, updatedAt: recent),
+        },
+      );
+      expect(ranking.items.map((water) => water.id), [
+        'fresh',
+        'older',
+        'incomplete',
+        'regional',
+      ]);
+      expect(ranking.recommendFirst, isTrue);
+    },
+  );
+
+  test('distance resolves a tie without making a recommendation', () {
+    final near = lake('near', distance: 300);
+    final far = lake('far', distance: 500);
+    final ranking = rankByActivity(
+      [far, near],
+      {'near': activity(80.1), 'far': activity(80.4)},
+    );
+    expect(ranking.items.first, near);
+    expect(ranking.recommendFirst, isFalse);
+    expect(rankByActivity([far, near], {}).recommendFirst, isFalse);
   });
 
   test('home retains source mean depth when a nearby lake is a favourite', () {
@@ -119,7 +182,7 @@ void main() {
         'lat': 61.0,
         'lon': 24.0,
         'radius_m': 25000,
-        'limit': 10,
+        'limit': 30,
       });
       final row = await db.select(db.weatherSnapshots).getSingle();
       expect(row.payload, isNot(contains('geometry')));

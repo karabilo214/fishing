@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
+import 'package:fishtactix/features/species/domain/angling_species.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 
@@ -20,6 +21,30 @@ class LocalFish {
   final List<Map<String, Object?>> evidence;
   final bool personal;
   final String? family;
+}
+
+List<LocalFish> readFreshwaterAnglingFish(Object? rows) {
+  if (rows is! List<Object?>) return const [];
+
+  final fishByName = <String, LocalFish>{};
+  for (final raw in rows.whereType<Map<String, Object?>>()) {
+    final sourceName = raw['scientific_name'];
+    if (sourceName is! String) continue;
+    final name = freshwaterAnglingName(sourceName);
+    if (name == null) continue;
+
+    final previous = fishByName[name];
+    fishByName[name] = LocalFish(
+      name,
+      family: previous?.family ?? raw['family'] as String?,
+      evidence: [
+        ...?previous?.evidence,
+        ...?((raw['evidence'] as List<Object?>?)
+            ?.whereType<Map<String, Object?>>()),
+      ],
+    );
+  }
+  return fishByName.values.toList();
 }
 
 class WaterbodyFishFacts {
@@ -70,29 +95,10 @@ class WaterbodyFishRepository {
           riverName:
               (json['geography'] as Map<String, Object?>?)?['river_name']
                   as String?,
-          basinSpecies: [
-            if (json['basin_policy'] == basinEligibilityPolicy)
-              for (final raw in json['basin_species'] as List<Object?>? ?? [])
-                if (raw is Map<String, Object?> &&
-                    raw['scientific_name'] is String)
-                  LocalFish(
-                    raw['scientific_name']! as String,
-                    family: raw['family'] as String?,
-                    evidence: (raw['evidence'] as List<Object?>? ?? [])
-                        .cast<Map<String, Object?>>(),
-                  ),
-          ],
-          species: [
-            for (final raw in json['species']! as List<Object?>)
-              if (raw is Map<String, Object?> &&
-                  raw['scientific_name'] is String)
-                LocalFish(
-                  raw['scientific_name']! as String,
-                  family: raw['family'] as String?,
-                  evidence: (raw['evidence'] as List<Object?>? ?? [])
-                      .cast<Map<String, Object?>>(),
-                ),
-          ],
+          basinSpecies: json['basin_policy'] == basinEligibilityPolicy
+              ? readFreshwaterAnglingFish(json['basin_species'])
+              : const [],
+          species: readFreshwaterAnglingFish(json['species']),
         );
       });
 
