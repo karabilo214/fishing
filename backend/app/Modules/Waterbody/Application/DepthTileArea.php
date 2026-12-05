@@ -19,7 +19,7 @@ final readonly class DepthTileArea
      * @param list<DepthTileKey> $keys
      * @return array{tiles:list<array{key:string,status:string,modelled:bool,grid:?DepthGrid}>, fused:bool, model:bool}|null
      */
-    public function get(string $waterbody, array $keys): ?array
+    public function get(string $waterbody, array $keys, string $actor): ?array
     {
         if (! $this->waterbodies->exists($waterbody)) {
             return null;
@@ -33,8 +33,9 @@ final readonly class DepthTileArea
                 continue;
             }
             $scoped = $fused ? $this->grids->scoped($waterbody, $tile) : null;
-            $status = $fused ? $this->requests->request($waterbody, $tile, $scoped?->status === 'available') : 'provider_disabled';
-            $grid = $scoped?->status === 'available' ? $scoped : ($fused ? $this->grids->scoped($waterbody, $tile, legacy: true) : null);
+            $ready = $scoped?->status === 'available';
+            $grid = $ready ? $scoped : ($fused ? $this->grids->scoped($waterbody, $tile, legacy: true) : null);
+            $status = $fused ? $this->requests->request($waterbody, $tile, $ready, $grid?->status === 'available', $actor) : 'provider_disabled';
             if ($grid?->status !== 'available' && $model) {
                 $grid = $this->grids->model($waterbody, $tile);
             }

@@ -15,13 +15,14 @@ final readonly class DepthTileRequests
     public function __construct(
         private ConnectionInterface $db,
         private DepthGridImporter $importer,
+        private DepthWorkload $workload,
         private LoggerInterface $log,
     ) {}
 
-    /** @return 'pending'|'available'|'unavailable'|'busy' */
-    public function request(string $waterbody, DepthTileKey $tile, bool $ready): string
+    /** @return 'pending'|'available'|'unavailable'|'busy'|'quota_exhausted' */
+    public function request(string $waterbody, DepthTileKey $tile, bool $ready, bool $hasCachedDepth, string $actor): string
     {
-        return $this->db->transaction(function () use ($waterbody, $tile, $ready): string {
+        return $this->db->transaction(function () use ($waterbody, $tile, $ready, $hasCachedDepth, $actor): string {
             // The cache and queue are shared by everyone requesting this public cell.
             $this->db->selectOne("SELECT pg_advisory_xact_lock(hashtext('fishtactix-depth-grid-queue'))");
             $row = $this->db->selectOne(<<<'SQL'
@@ -43,12 +44,9 @@ final readonly class DepthTileRequests
             } elseif ($ready) {
                 return 'available';
             }
-            $count = $this->db->selectOne(<<<'SQL'
-                SELECT (SELECT count(*) FROM depth_tile_requests WHERE status = 'queued')
-                    + (SELECT count(*) FROM depth_grid_requests WHERE status = 'queued') AS n
-                SQL);
-            if ($count instanceof stdClass && is_numeric($count->n) && (int) $count->n >= DepthGridRequests::MAX_QUEUED) {
-                return 'busy';
+            $blocked = $this->workload->admit($actor, ! ($row instanceof stdClass && $row->status === 'failed'));
+            if ($blocked !== null) {
+                return $hasCachedDepth ? 'available' : $blocked;
             }
             $this->db->statement(<<<'SQL'
                 INSERT INTO depth_tile_requests (waterbody_id, tile_key, bounds, status, requested_at)

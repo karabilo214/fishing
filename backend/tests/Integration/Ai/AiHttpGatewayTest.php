@@ -137,3 +137,39 @@ it('still validates JSON content from both HTTP providers rather than trusting t
     expect($operation->status->value)->toBe('succeeded')->and(DB::table('ai_provider_calls')->orderBy('position')->pluck('state')->all())->toBe(['rejected', 'accepted']);
     Http::assertSentCount(2);
 });
+
+it('skips an open AI circuit before HTTP and settles the unused budget at zero', function (): void {
+    Http::fake([
+        'api.openai.com/*' => Http::response(['error' => ['message' => 'SYNTHETIC_OUTAGE']], 503),
+        'api.anthropic.com/*' => Http::response(['type' => 'message', 'role' => 'assistant', 'stop_reason' => 'end_turn',
+            'content' => [['type' => 'text', 'text' => AiGatewayFixture::output()]]]),
+    ]);
+    $circuit = app(App\Shared\Contracts\Providers\ProviderCircuit::class);
+    $transport = app(App\Modules\Ai\Infrastructure\Http\AiHttpTransport::class);
+    $failures = config()->integer('providers.circuit.failure_threshold');
+    for ($attempt = 0; $attempt < $failures; $attempt++) {
+        $transport->post('https://api.openai.com/v1/responses', [], [], 1, 'x-request-id');
+    }
+    expect($circuit->isOpen('ai:openai'))->toBeTrue();
+
+    $operation = ($this->run)();
+    expect($operation->status->value)->toBe('succeeded')
+        ->and(DB::table('ai_provider_calls')->orderBy('position')->pluck('state')->all())->toBe(['not_sent', 'accepted'])
+        ->and(DB::table('ai_budget_reservations')->where('state', 'settled')->where('charged', 0)->count())->toBe(1);
+    Http::assertSentCount($failures + 1);
+});
+
+it('bounds pending AI operations without rejecting the same request or reserving quota again', function (): void {
+    config(['workloads.ai_pending_and_running_limit' => 2]);
+    $type = 'test.http-gateway';
+    $service = app(Operations::class);
+    $secondUser = User::factory()->create();
+    $this->quota->allocate((string) Str::uuid(), $secondUser->id, $type, 2, new DateTimeImmutable('2026-12-01T00:00:00Z'), new DateTimeImmutable('2026-12-02T00:00:00Z'));
+    $key = (string) Str::uuid();
+    $second = $service->start($secondUser->id, $type, [], $key);
+    expect($service->start($secondUser->id, $type, [], $key)->id)->toBe($second->id);
+    expect(fn() => $service->start($secondUser->id, $type, [], (string) Str::uuid()))
+        ->toThrow(App\Shared\Exceptions\ApiException::class, 'Service unavailable');
+    expect(Operation::query()->where('type', $type)->count())->toBe(2)
+        ->and(DB::table('quota_ledger')->where('event', 'QUOTA_RESERVED')->count())->toBe(2);
+});

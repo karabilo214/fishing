@@ -15,6 +15,7 @@ use App\Shared\Contracts\DataAdmin\ProviderAdministration;
 use App\Shared\Contracts\Providers\ImportedDatasetAccess;
 use App\Shared\Contracts\Providers\ProviderCache;
 use App\Shared\Contracts\Providers\ProviderCalls;
+use App\Shared\Contracts\Providers\ProviderCircuit;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Scheduling\Schedule;
@@ -39,6 +40,7 @@ final class ProviderServiceProvider extends ModuleServiceProvider
                 self::int($config->get('providers.circuit.cooldown_seconds'), 60),
             );
         });
+        $this->app->alias(CircuitBreaker::class, ProviderCircuit::class);
         $this->app->singleton(ImportedDatasetAccess::class, RegisteredDatasetAccess::class);
         $this->app->singleton(ProviderAdministration::class, ProviderAdministrationService::class);
         $this->app->singleton(ProviderCalls::class, static fn(Application $app): ProviderGateway => new ProviderGateway(

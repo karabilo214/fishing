@@ -29,9 +29,12 @@ use App\Modules\Waterbody\Http\Resources\WaterbodyRouteResource;
 use App\Shared\Contracts\Providers\ImportedDatasetAccess;
 use App\Shared\Exceptions\ApiException;
 use App\Shared\Exceptions\ErrorCode;
+use App\Shared\Security\ActorKey;
 use Illuminate\Container\Attributes\Storage;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
@@ -132,13 +135,13 @@ final readonly class WaterbodyController
      * Queues the server-side computation of a waterbody's depth grid (idempotent).
      * Only the waterbody id is needed; nobody's position is sent or stored.
      */
-    public function requestDepthGrid(string $waterbody, DepthGridRequests $requests, ImportedDatasetAccess $access): JsonResponse
+    public function requestDepthGrid(Request $request, string $waterbody, DepthGridRequests $requests, ImportedDatasetAccess $access): JsonResponse
     {
         $status = match (true) {
             ! Str::isUuid($waterbody) => null,
             // A disabled provider must not start computations.
             ! $access->allows('fused-nearshore-v1') => $requests->exists($waterbody) ? 'provider_disabled' : null,
-            default => $requests->request($waterbody),
+            default => $requests->request($waterbody, self::depthActor($request)),
         };
         if ($status === null) {
             throw ApiException::of(ErrorCode::NotFound);
@@ -150,12 +153,27 @@ final readonly class WaterbodyController
     /** Fetches public tiles and queues missing cells without receiving a private position. */
     public function depthTiles(DepthTilesRequest $request, string $waterbody, DepthTileArea $area): DepthTilesResource
     {
-        $result = Str::isUuid($waterbody) ? $area->get($waterbody, $request->tiles()) : null;
+        $result = Str::isUuid($waterbody) ? $area->get($waterbody, $request->tiles(), self::depthActor($request)) : null;
         if ($result === null) {
             throw ApiException::of(ErrorCode::NotFound);
         }
 
         return new DepthTilesResource($waterbody, $result['tiles'], $result['fused'], $result['model']);
+    }
+
+    private static function depthActor(Request $request): string
+    {
+        $owner = $request->user('sanctum');
+        if ($owner instanceof Authenticatable) {
+            return 'user:' . ActorKey::identifier($owner);
+        }
+        $ip = $request->ip();
+        $packed = $ip === null ? false : inet_pton($ip);
+        if (is_string($packed) && strlen($packed) === 16 && substr($packed, 0, 12) === str_repeat("\0", 10) . "\xff\xff") {
+            $packed = substr($packed, 12);
+        }
+
+        return is_string($packed) ? 'network:' . bin2hex(substr($packed, 0, 8)) : 'network:unknown';
     }
 
     /** Published NVE points/contours with cursor pagination; quarantined surveys are withheld. */

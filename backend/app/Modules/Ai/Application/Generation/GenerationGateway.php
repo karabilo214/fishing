@@ -135,10 +135,8 @@ final readonly class GenerationGateway implements AiGeneration
             $reservation = $this->budget->reserve($configuration);
             $remaining = $deadline - ($this->clock)();
             if ($remaining <= 0) {
-                if ($vision) {
-                    // No call receipt exists yet, and transport has not been entered.
-                    $this->budget->cancelBeforeDispatch($reservation, static function (): void {});
-                }
+                // No call receipt exists yet, and transport has not been entered.
+                $this->budget->cancelBeforeDispatch($reservation, static function (): void {});
                 throw new AiUnavailable();
             }
             $call = new AiModelCall(
@@ -180,6 +178,14 @@ final readonly class GenerationGateway implements AiGeneration
             try {
                 $reply = $adapter->generate($call);
             } catch (AiCallFailure $failure) {
+                if (! $failure->dispatched) {
+                    $this->budget->cancelBeforeDispatch($reservation, fn() => $this->journal->notSent($callId));
+                    $calls--;
+                    if ($failure->allowFallback) {
+                        continue;
+                    }
+                    throw new AiUnavailable();
+                }
                 $this->journal->receipt($callId, $failure->usage, $failure->providerRequestId, $this->duration($callStarted), true);
                 $this->budget->settle($reservation, $failure->usage?->cost);
                 if (! $failure->allowFallback || ($vision && $failure->ambiguous)) {

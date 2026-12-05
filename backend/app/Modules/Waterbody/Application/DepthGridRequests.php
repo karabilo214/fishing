@@ -24,6 +24,7 @@ final readonly class DepthGridRequests
     public function __construct(
         private ConnectionInterface $db,
         private DepthGridImporter $importer,
+        private DepthWorkload $workload,
         private LoggerInterface $log,
     ) {}
 
@@ -35,11 +36,11 @@ final readonly class DepthGridRequests
     /**
      * Queues a waterbody (idempotent). Null when the waterbody does not exist.
      *
-     * @return 'pending'|'available'|'unavailable'|'busy'|null
+     * @return 'pending'|'available'|'unavailable'|'busy'|'quota_exhausted'|null
      */
-    public function request(string $waterbody): ?string
+    public function request(string $waterbody, string $actor): ?string
     {
-        return $this->db->transaction(function () use ($waterbody): ?string {
+        return $this->db->transaction(function () use ($waterbody, $actor): ?string {
             if (! $this->db->selectOne('SELECT 1 AS found FROM waterbodies WHERE id = ?', [$waterbody]) instanceof stdClass) {
                 return null;
             }
@@ -65,9 +66,9 @@ final readonly class DepthGridRequests
                     return $hasGrid ? 'available' : ($status === 'failed' ? 'pending' : 'unavailable');
                 }
             }
-            $queued = $this->db->selectOne("SELECT (SELECT count(*) FROM depth_grid_requests WHERE status = 'queued') + (SELECT count(*) FROM depth_tile_requests WHERE status = 'queued') AS n");
-            if ($queued instanceof stdClass && is_numeric($queued->n) && (int) $queued->n >= self::MAX_QUEUED) {
-                return 'busy';
+            $blocked = $this->workload->admit($actor, ! ($row instanceof stdClass && $row->status === 'failed'));
+            if ($blocked !== null) {
+                return $hasGrid ? 'available' : $blocked;
             }
             $this->db->statement(
                 "INSERT INTO depth_grid_requests (waterbody_id, status, requested_at) VALUES (?, 'queued', now())

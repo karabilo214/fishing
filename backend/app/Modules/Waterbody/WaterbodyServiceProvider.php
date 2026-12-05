@@ -7,6 +7,7 @@ namespace App\Modules\Waterbody;
 use App\Modules\Waterbody\Application\Ai\WaterbodyObjectVerifier;
 use App\Modules\Waterbody\Application\DepthGridRequests;
 use App\Modules\Waterbody\Application\DepthTileRequests;
+use App\Modules\Waterbody\Application\DepthWorkload;
 use App\Modules\Waterbody\Application\Facts\WaterbodyRecommendationFacts;
 use App\Modules\Waterbody\Application\Sync\FavoriteWaterbodySyncEntity;
 use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
@@ -29,6 +30,7 @@ use App\Shared\Contracts\Providers\ProviderCache;
 use App\Shared\Contracts\Providers\ProviderCalls;
 use App\Shared\Contracts\Recommendation\RecommendationWaterbodies;
 use App\Shared\Contracts\Sync\SyncEntity;
+use App\Shared\Contracts\Workloads\WorkloadMetrics;
 use App\Shared\Infrastructure\Modules\ModuleServiceProvider;
 use App\Shared\Infrastructure\Routing\GoogleRoutes;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -56,6 +58,7 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
             $app->make(ProviderCache::class),
         ));
         $this->app->tag([FavoriteWaterbodySyncEntity::class], SyncEntity::TAG);
+        $this->app->tag([DepthWorkload::class], WorkloadMetrics::TAG);
     }
 
     public function boot(): void
@@ -71,6 +74,8 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
                 ->name('depth-grids-import-computed')->everyMinute()->withoutOverlapping()->onOneServer();
             $schedule->call(static fn() => app(DepthTileRequests::class)->importComputed())
                 ->name('depth-tiles-import-computed')->everyMinute()->withoutOverlapping()->onOneServer();
+            $schedule->call(static fn() => app(DepthWorkload::class)->prune())
+                ->name('depth-workload-prune')->daily()->onOneServer();
         });
         if ($this->app->runningInConsole()) {
             $this->commands([

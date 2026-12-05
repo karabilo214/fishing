@@ -5,6 +5,7 @@ import signal
 import tempfile
 import threading
 import unittest
+from contextlib import nullcontext
 from pathlib import Path
 from unittest import mock
 
@@ -47,13 +48,58 @@ class FakeConn:
             if fragment in sql:
                 rows = rows() if callable(rows) else rows
                 return FakeCursor(rows, rowcount=len(rows))
+        if sql == worker.SQL_SLOT:
+            return FakeCursor([(True,)])
         return FakeCursor()
+
+    def transaction(self):
+        return nullcontext()
 
     def close(self):
         self.closed = True
 
     def statements(self, fragment):
         return [(sql, params) for sql, params in self.calls if fragment in sql]
+
+
+class WorkloadGuardTest(unittest.TestCase):
+    def test_daily_limit_does_not_claim_any_job(self):
+        conn = FakeConn({worker.SQL_SLOT: [(True,)], worker.SQL_START_COUNT: [(500,)]})
+        runner = worker.Worker(lambda: conn, mock.Mock())
+        self.assertFalse(runner.work_once(conn))
+        self.assertFalse(conn.statements(worker.SQL_CLAIM))
+        self.assertFalse(conn.statements(worker.SQL_START))
+        self.assertEqual(conn.statements(worker.SQL_UNLOCK), [(worker.SQL_UNLOCK, (1,))])
+
+    def test_unavailable_slots_and_open_circuit_do_not_claim_any_job(self):
+        for slot_available, circuit in [(False, []), (True, [(True,)])]:
+            with self.subTest(slot_available=slot_available):
+                conn = FakeConn({worker.SQL_SLOT: [(slot_available,)], worker.SQL_CIRCUIT: circuit})
+                runner = worker.Worker(lambda conn=conn: conn, mock.Mock())
+                self.assertFalse(runner.work_once(conn))
+                self.assertFalse(conn.statements(worker.SQL_CLAIM))
+
+    def test_half_open_probe_counts_one_start_and_records_provider_outage(self):
+        conn = FakeConn(
+            {
+                worker.SQL_SLOT: [(True,)],
+                worker.SQL_CIRCUIT: [(False,)],
+                worker.SQL_CLAIM: [(WATERBODY, 1)],
+            }
+        )
+        job = mock.Mock(side_effect=worker.SatelliteUnavailable("Sentinel provider unavailable"))
+        runner = worker.Worker(lambda: conn, job)
+        self.assertTrue(runner.work_once(conn))
+        job.assert_called_once_with(conn, WATERBODY)
+        self.assertEqual(len(conn.statements(worker.SQL_START)), 1)
+        self.assertEqual(len(conn.statements(worker.SQL_CIRCUIT_FAIL)), 1)
+        self.assertEqual(
+            conn.statements(worker.SQL_UNLOCK),
+            [
+                (worker.SQL_UNLOCK, (0,)),
+                (worker.SQL_UNLOCK, (1,)),
+            ],
+        )
 
 
 class SqlTest(unittest.TestCase):
@@ -107,9 +153,13 @@ class LoopTest(unittest.TestCase):
         w.job = lambda c, wid: ("unavailable", "no_scenes", None)
         w.process(conn, WATERBODY, 1)
         self.assertEqual(
-            conn.calls[0], (worker.SQL_COMPUTED, ('{"dataset": {}}\n', "ab" * 32, WATERBODY))
+            conn.statements(worker.SQL_COMPUTED),
+            [(worker.SQL_COMPUTED, ('{"dataset": {}}\n', "ab" * 32, WATERBODY))],
         )
-        self.assertEqual(conn.calls[1], (worker.SQL_UNAVAILABLE, ("no_scenes", WATERBODY)))
+        self.assertEqual(
+            conn.statements(worker.SQL_UNAVAILABLE),
+            [(worker.SQL_UNAVAILABLE, ("no_scenes", WATERBODY))],
+        )
 
     def test_scoped_claim_and_completion_use_the_same_public_cell_and_lease(self):
         key = "15100.9888"
@@ -140,7 +190,6 @@ class LoopTest(unittest.TestCase):
             (worker.SQL_FAILED, ("RuntimeError: tile <n> <n> failed", "1 hour", WATERBODY)),
         )
         self.assertEqual(conn.calls[1][1][1], "7 days")
-        self.assertEqual(w.in_flight, set())
 
     def test_loop_reclaims_claims_processes_and_stops(self):
         claimed = [[(WATERBODY, 1)], []]
@@ -161,7 +210,7 @@ class LoopTest(unittest.TestCase):
         self.assertFalse(thread.is_alive())
         conn = conns[0]
         self.assertTrue(conn.closed)
-        self.assertEqual(conn.calls[0][0], worker.SQL_RECLAIM)
+        self.assertEqual(conn.calls[0][0], worker.SQL_GUARDED_RECLAIM)
         self.assertTrue(conn.statements("SET status = 'unavailable'"))
 
     def test_sigterm_returns_jobs_in_progress_to_the_queue(self):
@@ -186,7 +235,9 @@ class LoopTest(unittest.TestCase):
         self.assertTrue(w.stop.is_set())
         requeue = [c for c in conns if c.statements("attempts = GREATEST(attempts - 1, 0)")]
         self.assertEqual(len(requeue), 1)
-        self.assertEqual(requeue[0].calls[0][1], (WATERBODY,))
+        self.assertEqual(
+            requeue[0].statements(worker.SQL_REQUEUE), [(worker.SQL_REQUEUE, (WATERBODY,))]
+        )
         self.assertFalse(conns[0].statements("SET status = 'failed'"))  # not counted as failure
 
     def test_database_outage_is_retried_not_fatal(self):

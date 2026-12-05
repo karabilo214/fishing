@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\Modules\Waterbody\Application\DepthGridImporter;
 use App\Modules\Waterbody\Application\DepthGridRequests;
+use App\Modules\Waterbody\Application\RasterBathymetryImporter;
 use App\Modules\Waterbody\Application\WaterbodyImporter;
 use App\Modules\Waterbody\Domain\WaterbodyId;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 /** @param array<string, mixed> $overrides */
@@ -166,7 +168,7 @@ it('queues an uncomputed waterbody once and reports it as pending', function ():
 
 it('imports what the worker computed and serves it', function (): void {
     $id = WaterbodyId::for('hydrolakes-v10', '123');
-    app(DepthGridRequests::class)->request($id);
+    app(DepthGridRequests::class)->request($id, 'test:fixture');
     $result = computedResult();
     DB::table('depth_grid_requests')->where('waterbody_id', $id)->update([
         'status' => 'computed', 'result' => $result, 'result_sha256' => hash('sha256', $result), 'finished_at' => now(),
@@ -182,7 +184,7 @@ it('imports what the worker computed and serves it', function (): void {
 
 it('keeps an invalid worker result out of the product and retries later', function (): void {
     $id = WaterbodyId::for('hydrolakes-v10', '123');
-    app(DepthGridRequests::class)->request($id);
+    app(DepthGridRequests::class)->request($id, 'test:fixture');
     $result = computedResult('456'); // a tile placed on another waterbody
     DB::table('depth_grid_requests')->where('waterbody_id', $id)->update([
         'status' => 'computed', 'result' => $result, 'result_sha256' => hash('sha256', $result), 'finished_at' => now(),
@@ -266,4 +268,52 @@ it('recovers a failed tile after its retry time without affecting another cell',
     $this->postJson($path, ['tiles' => [$tile]])->assertOk()->assertJsonPath('data.tiles.0.status', 'pending');
     expect(DB::table('depth_tile_requests')->value('status'))->toBe('queued')
         ->and(DB::table('waterbody_depth_grids')->count())->toBe(0);
+});
+
+it('limits new public calculations by initiator and server without charging replays or cached tiles', function (): void {
+    config(['workloads.depth_daily_actor_limit' => 1, 'workloads.depth_daily_server_limit' => 2]);
+    $lake = WaterbodyId::for('hydrolakes-v10', '123');
+    $otherLake = WaterbodyId::for('hydrolakes-v10', '456');
+    $legacy = "/api/v1/waterbodies/{$lake}/depth-grid/request";
+    $otherLegacy = "/api/v1/waterbodies/{$otherLake}/depth-grid/request";
+    $tiles = "/api/v1/waterbodies/{$lake}/depth-grid/tiles";
+    $key = '15100.9888';
+
+    $this->postJson($legacy)->assertStatus(202)->assertJsonPath('data.status', 'pending');
+    $this->postJson($tiles, ['tiles' => [$key]])->assertOk()->assertJsonPath('data.tiles.0.status', 'quota_exhausted');
+
+    App\Modules\Auth\Domain\Models\User::factory()->create(['email' => 'depth-test@example.invalid']);
+    $bearer = bearer($this->postJson('/api/v1/auth/login', [
+        'email' => 'depth-test@example.invalid', 'password' => 'password', 'device' => device(),
+    ])->assertOk()->json('data.access_token'));
+    Auth::forgetGuards();
+    $this->postJson($legacy, headers: $bearer)->assertStatus(202)->assertJsonPath('data.status', 'pending');
+    $this->postJson($tiles, ['tiles' => [$key]], $bearer)->assertOk()->assertJsonPath('data.tiles.0.status', 'pending');
+    Auth::forgetGuards();
+    $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.12'])->postJson($otherLegacy)
+        ->assertStatus(202)->assertJsonPath('data.status', 'quota_exhausted');
+
+    $result = gridHeader(['id' => 'fused-nearshore-v1-tile-' . substr(hash('sha256', $lake . '/' . $key), 0, 32)]) . "\n" . gridTile() . "\n";
+    DB::table('depth_tile_requests')->update(['status' => 'computed', 'result' => $result, 'result_sha256' => hash('sha256', $result), 'finished_at' => now()]);
+    app(App\Modules\Waterbody\Application\DepthTileRequests::class)->importComputed();
+    $this->postJson($tiles, ['tiles' => [$key]])->assertOk()->assertJsonPath('data.tiles.0.status', 'available');
+
+    expect((int) DB::table('depth_daily_admissions')->sum('admitted'))->toBe(2)
+        ->and(DB::table('depth_daily_admissions')->pluck('actor_hash')->all())->each->toMatch('/^[0-9a-f]{64}$/');
+    $this->travel(1)->days();
+    $this->postJson($otherLegacy)->assertStatus(202)->assertJsonPath('data.status', 'pending');
+    expect(DB::table('depth_daily_admissions')->distinct()->count('day'))->toBe(2);
+});
+
+it('returns existing public depths during a satellite outage and reports aggregate workload health', function (): void {
+    $id = WaterbodyId::for('hydrolakes-v10', '123');
+    app(RasterBathymetryImporter::class)->import([rasterHeader(), modelRaster()], str_repeat('b', 64));
+    DB::table('depth_provider_circuit')->insert([
+        'provider' => 'sentinel', 'failures' => 5, 'first_failure_at' => now(), 'open_until' => now()->addHour(),
+    ]);
+    $this->postJson("/api/v1/waterbodies/{$id}/depth-grid/tiles", ['tiles' => ['15100.9888']])
+        ->assertOk()->assertJsonPath('data.tiles.0.status', 'busy')
+        ->assertJsonPath('data.tiles.0.grid.status', 'available')->assertJsonPath('data.tiles.0.modelled', true);
+    expect(DB::table('depth_tile_requests')->count())->toBe(0);
+    $this->artisan('workloads:status')->assertSuccessful();
 });

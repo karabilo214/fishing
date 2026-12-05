@@ -67,6 +67,7 @@ services:
       DB_USERNAME: ${DB_USERNAME}
       DB_PASSWORD: ${DB_PASSWORD}
       DEPTH_WORKER_CONCURRENCY: "1"
+      DEPTH_DAILY_SERVER_LIMIT: "${DEPTH_DAILY_SERVER_LIMIT:-500}"
     depends_on:
       postgres:
         condition: service_healthy

@@ -7387,12 +7387,13 @@
                             "string",
                             "null"
                         ],
-                        "description": "pending: queued or computing; available: already computed; unavailable: computed recently, no depths; busy: queue full, try later; provider_disabled.",
+                        "description": "pending: queued or computing; available: already computed; unavailable: computed recently, no depths; busy: workload unavailable, try later; quota_exhausted: daily allowance used; provider_disabled.",
                         "enum": [
                             "provider_disabled",
                             "pending",
-                            "busy",
                             "available",
+                            "quota_exhausted",
+                            "busy",
                             "unavailable",
                             null
                         ]
@@ -7613,6 +7614,7 @@
                                     "enum": [
                                         "pending",
                                         "busy",
+                                        "quota_exhausted",
                                         "available",
                                         "unavailable",
                                         "outside_waterbody",

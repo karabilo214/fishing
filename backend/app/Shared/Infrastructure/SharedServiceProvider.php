@@ -10,6 +10,7 @@ use App\Shared\Contracts\Bootstrap\BootstrapSection;
 use App\Shared\Contracts\Health\HealthCheck;
 use App\Shared\Contracts\Operations\Operations;
 use App\Shared\Contracts\Operations\OperationState;
+use App\Shared\Contracts\Workloads\WorkloadMetrics;
 use App\Shared\Infrastructure\Audit\DatabaseAuditTrail;
 use App\Shared\Infrastructure\Billing\NoSubscriptionHistory;
 use App\Shared\Infrastructure\Bootstrap\BootstrapController;
@@ -26,9 +27,12 @@ use App\Shared\Infrastructure\Operations\OperationController;
 use App\Shared\Infrastructure\Operations\OperationService;
 use App\Shared\Infrastructure\Sync\SyncController;
 use App\Shared\Infrastructure\Sync\SyncService;
+use App\Shared\Infrastructure\Workloads\AiWorkload;
+use App\Shared\Infrastructure\Workloads\WorkloadStatusCommand;
 use App\Shared\Security\ActorKey;
 use Dedoc\Scramble\Scramble;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Http\Request;
 use Illuminate\Log\Context\Repository as ContextRepository;
@@ -65,12 +69,19 @@ final class SharedServiceProvider extends ServiceProvider
         ));
 
         $this->app->tag([DatabaseHealthCheck::class, RedisHealthCheck::class], HealthCheck::TAG);
+        $this->app->tag([AiWorkload::class], WorkloadMetrics::TAG);
         $this->app->tag([FeatureFlagsSection::class, ServerSection::class], BootstrapSection::TAG);
     }
 
     public function boot(): void
     {
         Scramble::afterOpenApiGenerated(new ProblemDetailsDocumentation());
+        if ($this->app->runningInConsole()) {
+            $this->commands([WorkloadStatusCommand::class]);
+        }
+        $this->callAfterResolving(Schedule::class, static function (Schedule $schedule): void {
+            $schedule->command('workloads:status --warn')->everyFiveMinutes()->withoutOverlapping()->onOneServer();
+        });
         Event::listen(DiagnosingHealth::class, RunHealthChecks::class);
 
         if (! $this->app->routesAreCached()) {

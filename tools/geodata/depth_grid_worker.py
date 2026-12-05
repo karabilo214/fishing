@@ -1,10 +1,10 @@
 """On-demand depth grid worker (docs/BATHYMETRY.md, "Расчёт по запросу"; ADR-0062).
 
 A long-running process (container `depth-worker`) that computes the fused nearshore depth
-grid of one waterbody at a time when the backend queues it in `depth_grid_requests`:
+grid of a public tile or a whole waterbody from the shared depth queues:
 
 1. claim the next queued request (`FOR UPDATE SKIP LOCKED`, highest priority, oldest first;
-   requests "running" for more than an hour are returned to the queue first);
+   jobs running for over an hour without an active lease can be reclaimed);
 2. read the waterbody's outline, measured depth zones and published (not quarantined)
    depth observations, and model rasters (GLOBathy) from the database;
 3. build the grid in-process with `tools.geodata.depth_grid` (on-demand imagery profile),
@@ -15,12 +15,13 @@ grid of one waterbody at a time when the backend queues it in `depth_grid_reques
 
 Environment: DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD (as in Laravel's .env),
 DEPTH_WORKER_MODEL (calibration model JSON), DEPTH_WORKER_CONCURRENCY (1 or 2, default 1),
-DEPTH_WORKER_PROFILE ("on-demand" by default, or "full"), DEPTH_WORKER_POLL_SECONDS (5).
+DEPTH_WORKER_PROFILE ("on-demand" by default, or "full"), DEPTH_WORKER_POLL_SECONDS (5),
+DEPTH_DAILY_SERVER_LIMIT (500 starts per UTC day, including retry attempts).
 EARTHDATA_TOKEN is optional: on-demand ICESat-2 retrieval is not enabled in this version
 (it yields no depths over European lakes so far), so the grid is built without it.
 
 Logs carry waterbody ids, statuses and timings only, never coordinates. SIGTERM stops
-claiming and returns jobs in progress to the queue (their attempt is not counted).
+claiming and lets active jobs finish within the shutdown window while holding their leases.
 
     python -m tools.geodata.depth_grid_worker
 """
@@ -107,6 +108,62 @@ SQL_TILE_COMPUTED = _tile_write(SQL_COMPUTED)
 SQL_TILE_UNAVAILABLE = _tile_write(SQL_UNAVAILABLE)
 SQL_TILE_FAILED = _tile_write(SQL_FAILED)
 SQL_TILE_REQUEUE = _tile_write(SQL_REQUEUE)
+
+# PostgreSQL session locks are shared across worker processes and are released on disconnect.
+SQL_SLOT = "SELECT pg_try_advisory_lock(hashtext('fishtactix-depth-worker'), %s)"
+SQL_UNLOCK = "SELECT pg_advisory_unlock(hashtext('fishtactix-depth-worker'), %s)"
+SQL_START_LOCK = "SELECT pg_advisory_xact_lock(hashtext('fishtactix-depth-daily-starts'))"
+SQL_START_COUNT = """
+    SELECT started FROM depth_daily_starts WHERE day = (now() AT TIME ZONE 'UTC')::date
+"""
+SQL_START = """
+    INSERT INTO depth_daily_starts (day, started) VALUES ((now() AT TIME ZONE 'UTC')::date, 1)
+    ON CONFLICT (day) DO UPDATE SET started = depth_daily_starts.started + 1
+"""
+SQL_JOB_LOCK = "SELECT pg_advisory_lock(hashtextextended(%s, 917))"
+SQL_JOB_UNLOCK = "SELECT pg_advisory_unlock(hashtextextended(%s, 917))"
+# A healthy long-running job retains its lease even after the abandonment threshold.
+SQL_GUARDED_RECLAIM = SQL_RECLAIM + (
+    " AND pg_try_advisory_xact_lock(hashtextextended(waterbody_id::text || '/', 917))"
+)
+SQL_GUARDED_TILE_RECLAIM = SQL_TILE_RECLAIM + (
+    " AND pg_try_advisory_xact_lock(hashtextextended(waterbody_id::text || '/' || tile_key, 917))"
+)
+SQL_CIRCUIT = """
+    SELECT open_until > now() FROM depth_provider_circuit WHERE provider = 'sentinel'
+        AND open_until IS NOT NULL
+"""
+SQL_CIRCUIT_FAIL = """
+    INSERT INTO depth_provider_circuit AS s (provider, failures, first_failure_at)
+    VALUES ('sentinel', 1, now())
+    ON CONFLICT (provider) DO UPDATE SET
+        failures = CASE
+            WHEN s.open_until IS NOT NULL THEN 5
+            WHEN s.first_failure_at < now() - interval '1 hour' THEN 1
+            ELSE s.failures + 1 END,
+        first_failure_at = CASE
+            WHEN s.open_until IS NOT NULL OR s.first_failure_at < now() - interval '1 hour'
+            THEN now() ELSE s.first_failure_at END,
+        open_until = CASE WHEN s.open_until IS NOT NULL OR
+            (s.first_failure_at >= now() - interval '1 hour' AND s.failures >= 4)
+            THEN now() + interval '1 hour' END
+"""
+SQL_CIRCUIT_OK = """
+    DELETE FROM depth_provider_circuit WHERE provider = 'sentinel'
+        AND (open_until IS NULL OR open_until <= now())
+"""
+
+
+class SatelliteUnavailable(RuntimeError):
+    """A failed satellite metadata or image request, safe to count across jobs."""
+
+
+def satellite_call(call, *args):
+    try:
+        return call(*args)
+    except Exception:
+        raise SatelliteUnavailable("Sentinel provider unavailable") from None
+
 
 SQL_WATERBODY = (
     "SELECT id::text, source, source_id, kind, ST_AsGeoJSON(geom, 7) FROM waterbodies WHERE id = %s"
@@ -392,6 +449,7 @@ class Worker:
         reclaim_seconds=60.0,
         retry_seconds=30.0,
         scoped=False,
+        daily_limit=500,
     ):
         self.connect = connect
         self.job = job  # (conn, waterbody_id) -> compute() result
@@ -400,8 +458,8 @@ class Worker:
         self.reclaim_seconds = reclaim_seconds
         self.retry_seconds = retry_seconds
         self.scoped = scoped
+        self.daily_limit = max(0, int(daily_limit))
         self.stop = threading.Event()
-        self.in_flight = set()
         self._lock = threading.Lock()
         self._last_reclaim = 0.0
 
@@ -410,9 +468,9 @@ class Worker:
             if time.monotonic() - self._last_reclaim < self.reclaim_seconds:
                 return
             self._last_reclaim = time.monotonic()
-        count = conn.execute(SQL_RECLAIM).rowcount
+        count = conn.execute(SQL_GUARDED_RECLAIM).rowcount
         if self.scoped:
-            count += conn.execute(SQL_TILE_RECLAIM).rowcount
+            count += conn.execute(SQL_GUARDED_TILE_RECLAIM).rowcount
         if count:
             LOG.warning("returned %s abandoned requests to the queue", count)
 
@@ -427,8 +485,6 @@ class Worker:
     def process(self, conn, waterbody_id, attempts, tile_key=None, scope=None, lease=None):
         started = time.monotonic()
         identity = (waterbody_id,) if tile_key is None else (waterbody_id, tile_key, lease)
-        with self._lock:
-            self.in_flight.add(identity)
         try:
             if tile_key is None:
                 status, payload, digest = self.job(conn, waterbody_id)
@@ -436,7 +492,10 @@ class Worker:
                 status, payload, digest = self.job(conn, waterbody_id, tile_key, scope)
         except Exception as error:  # any failure becomes a retry with a short reason
             if self.stop.is_set():
-                return  # shutting down: the request was returned to the queue
+                conn.execute(SQL_REQUEUE if tile_key is None else SQL_TILE_REQUEUE, identity)
+                return
+            if isinstance(error, SatelliteUnavailable):
+                conn.execute(SQL_CIRCUIT_FAIL)
             message = short_error(error)
             conn.execute(
                 SQL_FAILED if tile_key is None else SQL_TILE_FAILED,
@@ -444,22 +503,66 @@ class Worker:
             )
             LOG.error("failed %s (attempt %s): %s", waterbody_id, attempts, message)
             return
-        finally:
-            with self._lock:
-                self.in_flight.discard(identity)
-        seconds = round(time.monotonic() - started, 1)
-        if status == "computed":
-            conn.execute(
-                SQL_COMPUTED if tile_key is None else SQL_TILE_COMPUTED,
-                (payload, digest, *identity),
-            )
-            LOG.info("computed %s in %ss", waterbody_id, seconds)
         else:
-            conn.execute(
-                SQL_UNAVAILABLE if tile_key is None else SQL_TILE_UNAVAILABLE,
-                (str(payload)[:ERROR_LIMIT], *identity),
-            )
-            LOG.info("unavailable %s (%s) in %ss", waterbody_id, payload, seconds)
+            if status == "computed" or payload != "waterbody_not_found":
+                conn.execute(SQL_CIRCUIT_OK)
+            seconds = round(time.monotonic() - started, 1)
+            if status == "computed":
+                conn.execute(
+                    SQL_COMPUTED if tile_key is None else SQL_TILE_COMPUTED,
+                    (payload, digest, *identity),
+                )
+                LOG.info("computed %s in %ss", waterbody_id, seconds)
+            else:
+                conn.execute(
+                    SQL_UNAVAILABLE if tile_key is None else SQL_TILE_UNAVAILABLE,
+                    (str(payload)[:ERROR_LIMIT], *identity),
+                )
+                LOG.info("unavailable %s (%s) in %ss", waterbody_id, payload, seconds)
+
+    def work_once(self, conn):
+        for slot in range(1, MAX_CONCURRENCY + 1):
+            if not conn.execute(SQL_SLOT, (slot,)).fetchone()[0]:
+                continue
+            try:
+                circuit = conn.execute(SQL_CIRCUIT).fetchone()
+                if circuit is None:
+                    return self._claim_and_process(conn)
+                if circuit[0] or not conn.execute(SQL_SLOT, (0,)).fetchone()[0]:
+                    return False
+                try:
+                    current = conn.execute(SQL_CIRCUIT).fetchone()
+                    return (
+                        False
+                        if current is not None and current[0]
+                        else self._claim_and_process(conn)
+                    )
+                finally:
+                    conn.execute(SQL_UNLOCK, (0,))
+            finally:
+                conn.execute(SQL_UNLOCK, (slot,))
+        return False
+
+    def _claim_and_process(self, conn):
+        key = None
+        try:
+            with conn.transaction():
+                conn.execute(SQL_START_LOCK)
+                row = conn.execute(SQL_START_COUNT).fetchone()
+                if (0 if row is None else row[0]) >= self.daily_limit:
+                    return False
+                job = self.claim(conn)
+                if job is None:
+                    return False
+                key = f"{job[0]}/{job[2] if len(job) > 2 else ''}"
+                conn.execute(SQL_JOB_LOCK, (key,))
+                conn.execute(SQL_START)
+            LOG.info("claimed %s (attempt %s)", job[0], job[1])
+            self.process(conn, *job)
+            return True
+        finally:
+            if key is not None:
+                conn.execute(SQL_JOB_UNLOCK, (key,))
 
     def loop(self):
         """Claim and process until stopped; a lost database connection is re-opened after
@@ -470,12 +573,8 @@ class Worker:
                 conn = self.connect()
                 while not self.stop.is_set():
                     self.reclaim(conn)
-                    job = self.claim(conn)
-                    if job is None:
+                    if not self.work_once(conn):
                         self.stop.wait(self.poll_seconds)
-                        continue
-                    LOG.info("claimed %s (attempt %s)", job[0], job[1])
-                    self.process(conn, *job)
             except Exception as error:  # database down or connection lost: retry later
                 LOG.error("database error: %s; retrying", short_error(error))
                 self.stop.wait(self.retry_seconds)
@@ -487,21 +586,8 @@ class Worker:
                         pass
 
     def request_stop(self, *_):
-        """Stop claiming; return requests in progress to the queue."""
-        if self.stop.is_set():
-            return
+        """Stop claiming while live jobs retain their leases."""
         self.stop.set()
-        with self._lock:
-            pending = sorted(self.in_flight)
-        if not pending:
-            return
-        conn = self.connect()
-        try:
-            for identity in pending:
-                conn.execute(SQL_REQUEUE if len(identity) == 1 else SQL_TILE_REQUEUE, identity)
-                LOG.info("returned %s to the queue on shutdown", identity[0])
-        finally:
-            conn.close()
 
     def run(self):
         threads = [
@@ -512,8 +598,9 @@ class Worker:
             thread.start()
         while not self.stop.is_set() and any(t.is_alive() for t in threads):
             self.stop.wait(1.0)
+        deadline = time.monotonic() + 55
         for thread in threads:
-            thread.join(timeout=2.0)
+            thread.join(timeout=max(0, deadline - time.monotonic()))
 
 
 def connect_from_env(env=None):
@@ -548,9 +635,25 @@ def main():
         LOG.info("EARTHDATA_TOKEN set; on-demand ICESat-2 retrieval is not enabled yet")
     import rasterio
 
+    def search_factory(params):
+        search = satellite_call(sdb._stac_search, params)
+        return lambda bounds: satellite_call(search, bounds)
+
+    def reader_factory(crs, transform, shape):
+        reader = sdb._stac_reader(crs, transform, shape)
+        return lambda scene: satellite_call(reader, scene)
+
     def job(conn, waterbody_id, tile_key=None, scope=None):
         with rasterio.Env(**sdb.GDAL_ENV):
-            return compute(conn, waterbody_id, settings, tile_key=tile_key, scope=scope)
+            return compute(
+                conn,
+                waterbody_id,
+                settings,
+                search_factory,
+                reader_factory,
+                tile_key=tile_key,
+                scope=scope,
+            )
 
     worker = Worker(
         connect_from_env(),
@@ -558,6 +661,7 @@ def main():
         concurrency=int(os.environ.get("DEPTH_WORKER_CONCURRENCY", "1")),
         poll_seconds=float(os.environ.get("DEPTH_WORKER_POLL_SECONDS", "5")),
         scoped=True,
+        daily_limit=int(os.environ.get("DEPTH_DAILY_SERVER_LIMIT", "500")),
     )
     signal.signal(signal.SIGTERM, worker.request_stop)
     signal.signal(signal.SIGINT, worker.request_stop)

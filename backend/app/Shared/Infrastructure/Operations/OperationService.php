@@ -12,6 +12,7 @@ use App\Shared\Contracts\Operations\QuotaOperationHandler;
 use App\Shared\Contracts\Quota\Quotas;
 use App\Shared\Exceptions\ApiException;
 use App\Shared\Exceptions\ErrorCode;
+use App\Shared\Infrastructure\Workloads\AiWorkload;
 use Illuminate\Contracts\Bus\Dispatcher;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\Connection;
@@ -29,6 +30,7 @@ final class OperationService implements Operations
         private readonly Dispatcher $bus,
         private readonly Connection $db,
         private readonly Quotas $quotas,
+        private readonly AiWorkload $aiWorkload,
     ) {}
 
     public function findRequest(string $userId, string $type, string $idempotencyKey): ?Operation
@@ -64,6 +66,9 @@ final class OperationService implements Operations
                     }
                     return $existing;
                 }
+            }
+            if ($handler->queue() === 'ai') {
+                $this->aiWorkload->admit();
             }
             $attributes = ['user_id' => $userId, 'type' => $type, 'status' => OperationStatus::Pending, 'payload' => $payload];
             if ($storedKey !== null) {

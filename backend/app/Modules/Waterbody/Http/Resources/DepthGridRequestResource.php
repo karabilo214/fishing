@@ -19,7 +19,7 @@ final class DepthGridRequestResource extends JsonResource
     {
         return [
             'waterbody_id' => $this->waterbodyId,
-            /** pending: queued or computing; available: already computed; unavailable: computed recently, no depths; busy: queue full, try later; provider_disabled. */
+            /** pending: queued or computing; available: already computed; unavailable: computed recently, no depths; busy: workload unavailable, try later; quota_exhausted: daily allowance used; provider_disabled. */
             'status' => $this->status,
         ];
     }

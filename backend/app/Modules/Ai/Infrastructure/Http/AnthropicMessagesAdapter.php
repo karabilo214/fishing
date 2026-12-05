@@ -45,7 +45,7 @@ final readonly class AnthropicMessagesAdapter implements \App\Shared\Contracts\A
     {
         $key = $this->settings->key($this->provider());
         if ($key === null) {
-            throw new AiCallFailure(allowFallback: false);
+            throw new AiCallFailure(allowFallback: false, dispatched: false);
         }
         $instruction = TransportPrompt::instruction($call, $this->provider());
         $imageContent = [['type' => 'text', 'text' => $call->inputJson]];

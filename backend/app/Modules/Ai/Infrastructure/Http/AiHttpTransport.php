@@ -5,19 +5,23 @@ declare(strict_types=1);
 namespace App\Modules\Ai\Infrastructure\Http;
 
 use App\Shared\Contracts\Ai\AiCallFailure;
+use App\Shared\Contracts\Providers\ProviderCircuit;
+use Closure;
 use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\Response;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
 use SensitiveParameter;
 use stdClass;
+use Throwable;
 
 final readonly class AiHttpTransport
 {
     public const int MAX_RESPONSE_BYTES = 4 * 1024 * 1024;
-    public function __construct(private Factory $http) {}
+    public function __construct(private Factory $http, private ProviderCircuit $circuit) {}
 
     /**
      * @param array<string, string> $headers
@@ -27,12 +31,13 @@ final readonly class AiHttpTransport
     {
         if (! in_array($url, ['https://api.openai.com/v1/responses', 'https://api.anthropic.com/v1/messages'], true)
             || ! is_finite($timeout) || $timeout < 0.001 || $timeout > 45) {
-            throw new AiCallFailure(allowFallback: false);
+            throw new AiCallFailure(allowFallback: false, dispatched: false);
         }
         $sink = fopen('php://memory', 'w+b');
         if ($sink === false) {
-            throw new AiCallFailure(allowFallback: false);
+            throw new AiCallFailure(allowFallback: false, dispatched: false);
         }
+        $provider = str_starts_with($url, 'https://api.openai.com/') ? 'ai:openai' : 'ai:anthropic';
         $requestBody = null;
         try {
             // Snapshot a builder without global middleware/options; restore the shared factory before I/O.
@@ -60,18 +65,19 @@ final readonly class AiHttpTransport
             if ($privateImageBody) {
                 $requestBody = fopen('php://memory', 'w+b');
                 if ($requestBody === false) {
-                    throw new AiCallFailure(allowFallback: false);
+                    throw new AiCallFailure(allowFallback: false, dispatched: false);
                 }
                 $json = json_encode($payload, JSON_THROW_ON_ERROR);
                 // One bounded 8 MiB projection plus existing 2 MiB text/schema bounds and JSON encoding.
                 if (strlen($json) > 16 * 1024 * 1024 || fwrite($requestBody, $json) !== strlen($json)) {
-                    throw new AiCallFailure(allowFallback: false);
+                    throw new AiCallFailure(allowFallback: false, dispatched: false);
                 }
                 unset($json);
                 rewind($requestBody);
-                $response = $request->withBody(new \GuzzleHttp\Psr7\Stream($requestBody), 'application/json')->send('POST', $url);
+                $request = $request->withBody(new \GuzzleHttp\Psr7\Stream($requestBody), 'application/json');
+                $response = $this->dispatch($provider, fn(): Response => $request->send('POST', $url));
             } else {
-                $response = $request->post($url, $payload);
+                $response = $this->dispatch($provider, fn(): Response => $request->post($url, $payload));
             }
             $id = $response->header($requestIdHeader);
             $id = preg_match('/^[a-zA-Z0-9._:-]{1,256}$/D', $id) ? $id : null;
@@ -91,13 +97,48 @@ final readonly class AiHttpTransport
                 $decoded = null;
             }
             return new ProviderEnvelope($response->status(), $decoded instanceof stdClass ? $decoded : null, $id);
-        } catch (ConnectionException|GuzzleException|ResponseLimitExceeded) {
-            throw new AiCallFailure(ambiguous: true);
         } finally {
             if (is_resource($requestBody)) {
                 fclose($requestBody);
             }
             fclose($sink);
+        }
+    }
+
+    /** @param Closure(): Response $send */
+    private function dispatch(string $provider, Closure $send): Response
+    {
+        try {
+            $allowed = $this->circuit->allows($provider);
+        } catch (Throwable) {
+            $allowed = false;
+        }
+        if (! $allowed) {
+            throw new AiCallFailure(dispatched: false);
+        }
+
+        try {
+            $response = $send();
+        } catch (ConnectionException|GuzzleException|ResponseLimitExceeded) {
+            $this->observe($provider, false);
+            throw new AiCallFailure(ambiguous: true);
+        }
+        $status = $response->status();
+        $this->observe($provider, $status < 500 && ! in_array($status, [401, 403, 408, 429], true));
+
+        return $response;
+    }
+
+    private function observe(string $provider, bool $successful): void
+    {
+        try {
+            if ($successful) {
+                $this->circuit->success($provider);
+            } else {
+                $this->circuit->failure($provider);
+            }
+        } catch (Throwable) {
+            // The gateway must still settle the real response after transport.
         }
     }
 }
