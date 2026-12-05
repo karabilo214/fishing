@@ -214,3 +214,56 @@ it('does not start computations while the provider is disabled', function (): vo
         ->assertStatus(202)->assertJsonPath('data.status', 'provider_disabled');
     expect(DB::table('depth_grid_requests')->count())->toBe(0);
 });
+
+it('queues public cells idempotently and publishes only the completed cell without replacing legacy grids', function (): void {
+    $id = WaterbodyId::for('hydrolakes-v10', '123');
+    $path = "/api/v1/waterbodies/{$id}/depth-grid/tiles";
+    $tile = '15100.9888';
+    $outside = '15200.9888';
+    app(DepthGridImporter::class)->import([gridHeader(), gridTile()], str_repeat('a', 64));
+
+    foreach (range(1, 2) as $_) {
+        $this->postJson($path, ['tiles' => [$tile, $outside]])->assertOk()
+            ->assertJsonPath('data.tiles.0.key', $tile)
+            ->assertJsonPath('data.tiles.0.status', 'pending')
+            ->assertJsonPath('data.tiles.0.grid.status', 'available')
+            ->assertJsonPath('data.tiles.1.status', 'outside_waterbody')
+            ->assertJsonPath('data.tiles.1.grid', null);
+    }
+    expect(DB::table('depth_tile_requests')->count())->toBe(1)
+        ->and(DB::table('depth_grid_requests')->count())->toBe(0);
+    $build = 'fused-nearshore-v1-tile-' . substr(hash('sha256', $id . '/' . $tile), 0, 32);
+    $result = gridHeader(['id' => $build]) . "\n" . gridTile() . "\n";
+    DB::table('depth_tile_requests')->where('tile_key', $tile)->update([
+        'status' => 'computed', 'result' => $result, 'result_sha256' => hash('sha256', $result), 'finished_at' => now(),
+    ]);
+    app(App\Modules\Waterbody\Application\DepthTileRequests::class)->importComputed();
+    expect(DB::table('waterbody_depth_grids')->whereNull('tile_key')->count())->toBe(1)
+        ->and(DB::table('waterbody_depth_grids')->where('tile_key', $tile)->count())->toBe(1)
+        ->and(DB::table('depth_tile_requests')->value('status'))->toBe('done');
+    $this->postJson($path, ['tiles' => [$tile]])->assertOk()
+        ->assertJsonPath('data.tiles.0.status', 'available')
+        ->assertJsonPath('data.tiles.0.modelled', false);
+    $this->postJson($path, ['tiles' => ['18000.0']])->assertUnprocessable();
+    $this->postJson($path, ['tiles' => [$tile, $tile]])->assertUnprocessable();
+    $this->postJson($path, ['tiles' => [$tile], 'latitude' => 61])->assertUnprocessable();
+});
+
+it('recovers a failed tile after its retry time without affecting another cell', function (): void {
+    $id = WaterbodyId::for('hydrolakes-v10', '123');
+    $tile = '15100.9888';
+    $path = "/api/v1/waterbodies/{$id}/depth-grid/tiles";
+    $this->postJson($path, ['tiles' => [$tile]])->assertOk()->assertJsonPath('data.tiles.0.status', 'pending');
+    $result = gridHeader() . "\n" . gridTile() . "\n"; // A legacy build must not be imported as a public cell.
+    DB::table('depth_tile_requests')->update([
+        'status' => 'computed', 'result' => $result, 'result_sha256' => hash('sha256', $result), 'finished_at' => now(),
+    ]);
+    app(App\Modules\Waterbody\Application\DepthTileRequests::class)->importComputed();
+    expect(DB::table('depth_tile_requests')->value('status'))->toBe('failed');
+    $this->postJson($path, ['tiles' => [$tile]])->assertOk();
+    expect(DB::table('depth_tile_requests')->value('status'))->toBe('failed');
+    DB::table('depth_tile_requests')->update(['next_attempt_at' => now()->subMinute()]);
+    $this->postJson($path, ['tiles' => [$tile]])->assertOk()->assertJsonPath('data.tiles.0.status', 'pending');
+    expect(DB::table('depth_tile_requests')->value('status'))->toBe('queued')
+        ->and(DB::table('waterbody_depth_grids')->count())->toBe(0);
+});

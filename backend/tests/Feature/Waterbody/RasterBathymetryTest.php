@@ -167,3 +167,19 @@ it('keeps earlier parts of a lake when its later raster part crosses a batch bou
     expect($result['tiles'])->toBe(101)
         ->and(DB::table('waterbody_bathymetry_rasters')->where('source_id', '123')->count())->toBe(2);
 });
+
+it('serves a model-only public tile while a fused job is queued and honours the source switch', function (): void {
+    app(RasterBathymetryImporter::class)->import([rasterHeader(), modelRaster()], str_repeat('b', 64));
+    $path = '/api/v1/waterbodies/' . WaterbodyId::for('hydrolakes-v10', '123') . '/depth-grid/tiles';
+    $response = $this->postJson($path, ['tiles' => ['15100.9888']])->assertOk()
+        ->assertJsonPath('data.tiles.0.status', 'pending')
+        ->assertJsonPath('data.tiles.0.modelled', true)
+        ->assertJsonPath('data.tiles.0.grid.not_for_navigation', true)
+        ->assertJsonPath('data.tiles.0.grid.attribution', 'Khazaei et al. (2022)');
+    expect(u16($response->json('data.tiles.0.grid.tiles.0.depth_min_cm'))[0])->toBe(125)
+        ->and(u16($response->json('data.tiles.0.grid.tiles.0.depth_max_cm'))[0])->toBe(375);
+    DB::table('data_providers')->where('id', 'globathy-v1')->update(['enabled' => false]);
+    $this->postJson($path, ['tiles' => ['15100.9888']])->assertOk()
+        ->assertJsonPath('data.model_enabled', false)
+        ->assertJsonPath('data.tiles.0.grid', null);
+});

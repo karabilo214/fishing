@@ -32,13 +32,13 @@ final readonly class DepthGridImporter
      * @param (Closure(int): void)|null $progress
      * @return array{build: string, waterbodies: int, tiles: int}
      */
-    public function import(iterable $lines, string $fileSha256, ?Closure $progress = null): array
+    public function import(iterable $lines, string $fileSha256, ?Closure $progress = null, ?DepthTileKey $scope = null, ?string $waterbody = null): array
     {
-        if (preg_match('/^[a-f0-9]{64}$/D', $fileSha256) !== 1) {
+        if (preg_match('/^[a-f0-9]{64}$/D', $fileSha256) !== 1 || ($scope === null) !== ($waterbody === null)) {
             throw new InvalidArgumentException('File checksum required.');
         }
 
-        return $this->db->transaction(function () use ($lines, $fileSha256, $progress): array {
+        return $this->db->transaction(function () use ($lines, $fileSha256, $progress, $scope, $waterbody): array {
             $this->db->statement("SET LOCAL postgis.gdal_enabled_drivers = 'GTiff'");
             $this->db->statement(<<<'SQL'
                 CREATE TEMPORARY TABLE IF NOT EXISTS fishtactix_depth_grid_batch (
@@ -63,6 +63,9 @@ final readonly class DepthGridImporter
                 }
                 if ($build === null) {
                     $build = $this->build($row['dataset'] ?? null, $fileSha256);
+                    if ($scope !== null && $build !== self::BUILD_PREFIX . '-tile-' . substr(hash('sha256', $waterbody . '/' . $scope->key), 0, 32)) {
+                        throw new InvalidArgumentException('Unexpected public tile build ID.');
+                    }
                     continue;
                 }
                 $tile = $this->tile($row, (int) $number);
@@ -72,7 +75,7 @@ final readonly class DepthGridImporter
                 }
                 $seen[$key] = true;
                 if ($batch !== [] && $batchBytes + strlen($tile['geotiff']) > self::BATCH_BYTES) {
-                    $this->flush($build, $batch, $replaced);
+                    $this->flush($build, $batch, $replaced, $scope, $waterbody);
                     $batch = [];
                     $batchBytes = 0;
                 }
@@ -80,7 +83,7 @@ final readonly class DepthGridImporter
                 $batchBytes += strlen($tile['geotiff']);
                 $count++;
                 if (count($batch) >= 100) {
-                    $this->flush($build, $batch, $replaced);
+                    $this->flush($build, $batch, $replaced, $scope, $waterbody);
                     $batch = [];
                     $batchBytes = 0;
                 }
@@ -93,7 +96,7 @@ final readonly class DepthGridImporter
                 throw new InvalidArgumentException('Build header and grid tiles required.');
             }
             if ($batch !== []) {
-                $this->flush($build, $batch, $replaced);
+                $this->flush($build, $batch, $replaced, $scope, $waterbody);
             }
             $summary = $this->db->selectOne('SELECT count(*) AS tiles, count(DISTINCT waterbody_id) AS waterbodies FROM waterbody_depth_grids WHERE build_id = ?', [$build]);
 
@@ -192,7 +195,7 @@ final readonly class DepthGridImporter
      * @param list<array{source: string, source_id: string, part: int, geotiff: string, sha256: string, image_dates: string, sources: string, processing: string}> $tiles
      * @param array<string, true> $replaced waterbodies already cleared in this build run
      */
-    private function flush(string $build, array $tiles, array &$replaced): void
+    private function flush(string $build, array $tiles, array &$replaced, ?DepthTileKey $scope, ?string $waterbody): void
     {
         $this->db->statement('TRUNCATE fishtactix_depth_grid_batch');
         $values = implode(',', array_fill(0, count($tiles), '(?,?,?,?,?,?,?,?)'));
@@ -229,6 +232,17 @@ final readonly class DepthGridImporter
             || (int) $validation->records !== count($tiles) || $validation->valid !== true) {
             throw new InvalidArgumentException('Unknown waterbody, invalid or misplaced depth grid tile in batch.');
         }
+        if ($scope !== null) {
+            $bounded = $this->db->selectOne(<<<'SQL'
+                SELECT bool_and(waterbody_id = ? AND
+                    ST_CoveredBy(ST_ConvexHull(rast), ST_Expand(ST_MakeEnvelope(?, ?, ?, ?, 4326),
+                        abs(ST_ScaleX(rast)), abs(ST_ScaleY(rast))))) AS valid
+                FROM fishtactix_depth_grid_batch
+                SQL, [$waterbody, ...$scope->bounds()]);
+            if (! $bounded instanceof stdClass || $bounded->valid !== true) {
+                throw new InvalidArgumentException('Grid tile outside its requested public cell.');
+            }
+        }
         $new = [];
         foreach ($this->db->select('SELECT DISTINCT waterbody_id FROM fishtactix_depth_grid_batch') as $row) {
             if ($row instanceof stdClass && is_string($row->waterbody_id) && ! isset($replaced[$row->waterbody_id])) {
@@ -238,11 +252,11 @@ final readonly class DepthGridImporter
         }
         // A rebuilt waterbody replaces all its older tiles of any build, so stale tiles never mix.
         if ($new !== []) {
-            $this->db->delete('DELETE FROM waterbody_depth_grids WHERE waterbody_id = ANY(?::uuid[])', ['{' . implode(',', $new) . '}']);
+            $this->db->delete('DELETE FROM waterbody_depth_grids WHERE waterbody_id = ANY(?::uuid[]) AND tile_key IS NOT DISTINCT FROM ?::varchar', ['{' . implode(',', $new) . '}', $scope?->key]);
         }
         $this->db->statement(<<<'SQL'
-            INSERT INTO waterbody_depth_grids (build_id, waterbody_id, part, source_sha256, image_dates, sources, processing, rast, imported_at)
-            SELECT ?, waterbody_id, part, source_sha256, image_dates, sources, processing, rast, now() FROM fishtactix_depth_grid_batch
-            SQL, [$build]);
+            INSERT INTO waterbody_depth_grids (build_id, waterbody_id, part, source_sha256, image_dates, sources, processing, rast, imported_at, tile_key)
+            SELECT ?, waterbody_id, part, source_sha256, image_dates, sources, processing, rast, now(), ? FROM fishtactix_depth_grid_batch
+            SQL, [$build, $scope?->key]);
     }
 }

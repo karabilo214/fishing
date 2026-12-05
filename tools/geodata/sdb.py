@@ -2799,26 +2799,42 @@ def write_geotiff(path, samples, flat, model, key, transform, shape, crs, tags):
 
 
 def prepare_waterbody(
-    header, truth, params, scenes, icesat2, measured, model_priors, *, allow_no_scenes=False
+    header,
+    truth,
+    params,
+    scenes,
+    icesat2,
+    measured,
+    model_priors,
+    *,
+    allow_no_scenes=False,
+    scope=None,
 ):
     """Grid and sample pixels of one waterbody (tiles on one global grid in the scenes' UTM
     zone), with ground truth and fusion inputs sampled to it. Returns a dict with "status"
     ("ok", "no_scenes", "too_large", "no_water_pixels") and, when ok, the grid and Samples."""
     import shapely
     from rasterio.transform import Affine
+    from shapely.geometry import box, mapping
     from shapely.geometry import shape as to_shape
 
     if not scenes and not allow_no_scenes:
         return {"status": "no_scenes"}
     lake_ll = shapely.make_valid(to_shape(header["geometry"]))
     epsg = Counter(s.epsg for s in scenes if s.epsg).most_common(1)
-    centroid = lake_ll.centroid
-    crs = f"EPSG:{epsg[0][0] if epsg else utm_epsg(centroid.x, centroid.y)}"
+    center = lake_ll.centroid if scope is None else box(*scope).centroid
+    crs = f"EPSG:{epsg[0][0] if epsg else utm_epsg(center.x, center.y)}"
     lake = _to_crs(header["geometry"], crs)
-    minx, miny, maxx, maxy = lake.bounds
+    # The public tile bounds processing; all shore masks use the original geometry.
+    # Clipping the water polygon would turn the tile edges into false shore.
+    scoped_area = None if scope is None else _to_crs(mapping(box(*scope)), crs)
+    footprint = lake if scoped_area is None else lake.intersection(scoped_area)
+    if footprint.is_empty:
+        return {"status": "no_water_pixels", "crs": crs}
+    minx, miny, maxx, maxy = footprint.bounds
     if max(maxx - minx, maxy - miny) > params.max_bbox_km * 1000:
         return {"status": "too_large", "crs": crs}
-    transform, shape = grid_for_bounds(lake.bounds, params.pixel_m)
+    transform, shape = grid_for_bounds(footprint.bounds, params.pixel_m)
     prior_paths = {
         name: found
         for name, location in sorted((model_priors or {}).items())
@@ -2848,6 +2864,7 @@ def prepare_waterbody(
         "status": "ok",
         "crs": crs,
         "lake": lake,
+        "scoped_area": scoped_area,
         "transform": transform,
         "shape": shape,
         "parts": parts,

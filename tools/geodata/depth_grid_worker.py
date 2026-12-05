@@ -80,6 +80,34 @@ SQL_REQUEUE = (
     "UPDATE depth_grid_requests SET status = 'queued', started_at = NULL, "
     "attempts = GREATEST(attempts - 1, 0) WHERE waterbody_id = %s AND status = 'running'"
 )
+SQL_TILE_RECLAIM = SQL_RECLAIM.replace("depth_grid_requests", "depth_tile_requests")
+SQL_TILE_CLAIM = """
+    UPDATE depth_tile_requests AS requests
+    SET status = 'running', started_at = now(), attempts = requests.attempts + 1
+    FROM (
+        SELECT waterbody_id, tile_key FROM depth_tile_requests
+        WHERE status = 'queued' AND (next_attempt_at IS NULL OR next_attempt_at <= now())
+        ORDER BY requested_at, waterbody_id, tile_key FOR UPDATE SKIP LOCKED LIMIT 1
+    ) AS job
+    WHERE requests.waterbody_id = job.waterbody_id AND requests.tile_key = job.tile_key
+    RETURNING requests.waterbody_id::text, requests.attempts, requests.tile_key,
+        ST_XMin(requests.bounds), ST_YMin(requests.bounds),
+        ST_XMax(requests.bounds), ST_YMax(requests.bounds), requests.started_at
+"""
+_TILE_LEASE = "WHERE waterbody_id = %s AND tile_key = %s AND started_at = %s AND status = 'running'"
+
+
+def _tile_write(sql):
+    return sql.replace("depth_grid_requests", "depth_tile_requests").replace(
+        "WHERE waterbody_id = %s AND status = 'running'", _TILE_LEASE
+    )
+
+
+SQL_TILE_COMPUTED = _tile_write(SQL_COMPUTED)
+SQL_TILE_UNAVAILABLE = _tile_write(SQL_UNAVAILABLE)
+SQL_TILE_FAILED = _tile_write(SQL_FAILED)
+SQL_TILE_REQUEUE = _tile_write(SQL_REQUEUE)
+
 SQL_WATERBODY = (
     "SELECT id::text, source, source_id, kind, ST_AsGeoJSON(geom, 7) FROM waterbodies WHERE id = %s"
 )
@@ -110,8 +138,11 @@ SQL_RASTERS = (
 )
 
 
-def build_id(waterbody_id):
+def build_id(waterbody_id, tile_key=None):
     """Build id of an on-demand grid: fused-nearshore-v1-<32 hex>."""
+    if tile_key is not None:
+        digest = hashlib.sha256(f"{waterbody_id}/{tile_key}".encode()).hexdigest()
+        return f"{dg.DATASET_ID}-tile-{digest[:32]}"
     return f"{dg.DATASET_ID}-{uuid.UUID(str(waterbody_id)).hex}"
 
 
@@ -147,7 +178,7 @@ class Inputs:
     input_sha256: str
 
 
-def load_inputs(conn, waterbody_id, work_dir):
+def load_inputs(conn, waterbody_id, work_dir, scope=None):
     """Waterbody feature and fusion inputs written as files under `work_dir` (the formats of
     `depth_grid.export`), or None when the waterbody no longer exists."""
     row = conn.execute(SQL_WATERBODY, (waterbody_id,)).fetchone()
@@ -162,6 +193,31 @@ def load_inputs(conn, waterbody_id, work_dir):
         "geometry": json.loads(geometry),
     }
     datasets = {}
+    envelope = "ST_MakeEnvelope(%s, %s, %s, %s, 4326)"
+    zone_sql, observation_sql, raster_sql = SQL_ZONES, SQL_OBSERVATIONS, SQL_RASTERS
+    local_args = (waterbody_id,)
+    raster_args = local_args
+    if scope is not None:
+        # Filter source records before dumping rasters or sampling survey lines.
+        zone_sql = zone_sql.replace(
+            "WHERE z.waterbody_id = %s",
+            f"WHERE z.waterbody_id = %s AND ST_Intersects(z.geom, {envelope})",
+        )
+        observation_sql = observation_sql.replace(
+            "ST_Segmentize(o.geom::geography, 10)",
+            f"ST_Segmentize(ST_Intersection(o.geom, {envelope})::geography, 10)",
+        ).replace(
+            "WHERE o.waterbody_id = %s",
+            f"WHERE o.waterbody_id = %s AND ST_Intersects(o.geom, {envelope})",
+        )
+        raster_sql = raster_sql.replace(
+            "ST_Union(r.rast)", f"ST_Union(ST_Clip(r.rast, {envelope}, true))"
+        ).replace(
+            "WHERE r.waterbody_id = %s",
+            f"WHERE r.waterbody_id = %s AND ST_Intersects(ST_ConvexHull(r.rast), {envelope})",
+        )
+        local_args = (waterbody_id, *scope)
+        raster_args = (*scope, *local_args)
 
     def dataset_file(dataset_id, provider, licence, attribution):
         if dataset_id not in datasets:
@@ -180,7 +236,7 @@ def load_inputs(conn, waterbody_id, work_dir):
         return datasets[dataset_id]
 
     for dataset_id, provider, licence, attribution, low, high, zone in conn.execute(
-        SQL_ZONES, (waterbody_id,)
+        zone_sql, local_args
     ).fetchall():
         dataset_file(dataset_id, provider, licence, attribution).append(
             json.dumps(
@@ -194,7 +250,7 @@ def load_inputs(conn, waterbody_id, work_dir):
             )
         )
     for dataset_id, provider, licence, attribution, depth, lon, lat in conn.execute(
-        SQL_OBSERVATIONS, (waterbody_id,)
+        observation_sql, (*scope, *local_args) if scope is not None else local_args
     ).fetchall():
         dataset_file(dataset_id, provider, licence, attribution).append(
             json.dumps(
@@ -213,7 +269,7 @@ def load_inputs(conn, waterbody_id, work_dir):
         digests["measured"][dataset_id] = hashlib.sha256(text.encode()).hexdigest()
     model_priors, prior_credits = {}, {}
     for dataset_id, attribution, *georef, srid, nodata, values in conn.execute(
-        SQL_RASTERS, (waterbody_id,)
+        raster_sql, raster_args
     ).fetchall():
         if not values:
             continue
@@ -279,12 +335,22 @@ def load_settings(model_path, profile="on-demand"):
     return Settings(model_file, dg.sha256_file(model_path), params, dg.ExportOptions())
 
 
-def compute(conn, waterbody_id, settings, search_factory=None, reader_factory=None, built_at=None):
+def compute(
+    conn,
+    waterbody_id,
+    settings,
+    search_factory=None,
+    reader_factory=None,
+    built_at=None,
+    *,
+    tile_key=None,
+    scope=None,
+):
     """("computed", NDJSON text, sha256) or ("unavailable", reason, None) for one waterbody."""
     search_factory = search_factory or sdb._stac_search
     reader_factory = reader_factory or sdb._stac_reader
     with tempfile.TemporaryDirectory(prefix="depth-worker-") as work_dir:
-        inputs = load_inputs(conn, waterbody_id, work_dir)
+        inputs = load_inputs(conn, waterbody_id, work_dir, scope)
         if inputs is None:
             return "unavailable", "waterbody_not_found", None
         text, meta = dg.build_waterbody_ndjson(
@@ -301,9 +367,10 @@ def compute(conn, waterbody_id, settings, search_factory=None, reader_factory=No
             search_factory(settings.params),
             reader_factory,
             built_at or dg._now(),
-            build_id(waterbody_id),
+            build_id(waterbody_id, tile_key),
             inputs.input_sha256,
             inputs.prior_credits,
+            scope=scope,
         )
     if text is None:
         return "unavailable", meta.get("status") or "no_depth_cells", None
@@ -324,6 +391,7 @@ class Worker:
         poll_seconds=5.0,
         reclaim_seconds=60.0,
         retry_seconds=30.0,
+        scoped=False,
     ):
         self.connect = connect
         self.job = job  # (conn, waterbody_id) -> compute() result
@@ -331,6 +399,7 @@ class Worker:
         self.poll_seconds = poll_seconds
         self.reclaim_seconds = reclaim_seconds
         self.retry_seconds = retry_seconds
+        self.scoped = scoped
         self.stop = threading.Event()
         self.in_flight = set()
         self._lock = threading.Lock()
@@ -342,35 +411,54 @@ class Worker:
                 return
             self._last_reclaim = time.monotonic()
         count = conn.execute(SQL_RECLAIM).rowcount
+        if self.scoped:
+            count += conn.execute(SQL_TILE_RECLAIM).rowcount
         if count:
             LOG.warning("returned %s abandoned requests to the queue", count)
 
     def claim(self, conn):
+        if self.scoped:
+            row = conn.execute(SQL_TILE_CLAIM).fetchone()
+            if row is not None:
+                return row[0], int(row[1]), row[2], tuple(row[3:7]), row[7]
         row = conn.execute(SQL_CLAIM).fetchone()
         return None if row is None else (row[0], int(row[1]))
 
-    def process(self, conn, waterbody_id, attempts):
+    def process(self, conn, waterbody_id, attempts, tile_key=None, scope=None, lease=None):
         started = time.monotonic()
+        identity = (waterbody_id,) if tile_key is None else (waterbody_id, tile_key, lease)
         with self._lock:
-            self.in_flight.add(waterbody_id)
+            self.in_flight.add(identity)
         try:
-            status, payload, digest = self.job(conn, waterbody_id)
+            if tile_key is None:
+                status, payload, digest = self.job(conn, waterbody_id)
+            else:
+                status, payload, digest = self.job(conn, waterbody_id, tile_key, scope)
         except Exception as error:  # any failure becomes a retry with a short reason
             if self.stop.is_set():
                 return  # shutting down: the request was returned to the queue
             message = short_error(error)
-            conn.execute(SQL_FAILED, (message, retry_interval(attempts), waterbody_id))
+            conn.execute(
+                SQL_FAILED if tile_key is None else SQL_TILE_FAILED,
+                (message, retry_interval(attempts), *identity),
+            )
             LOG.error("failed %s (attempt %s): %s", waterbody_id, attempts, message)
             return
         finally:
             with self._lock:
-                self.in_flight.discard(waterbody_id)
+                self.in_flight.discard(identity)
         seconds = round(time.monotonic() - started, 1)
         if status == "computed":
-            conn.execute(SQL_COMPUTED, (payload, digest, waterbody_id))
+            conn.execute(
+                SQL_COMPUTED if tile_key is None else SQL_TILE_COMPUTED,
+                (payload, digest, *identity),
+            )
             LOG.info("computed %s in %ss", waterbody_id, seconds)
         else:
-            conn.execute(SQL_UNAVAILABLE, (str(payload)[:ERROR_LIMIT], waterbody_id))
+            conn.execute(
+                SQL_UNAVAILABLE if tile_key is None else SQL_TILE_UNAVAILABLE,
+                (str(payload)[:ERROR_LIMIT], *identity),
+            )
             LOG.info("unavailable %s (%s) in %ss", waterbody_id, payload, seconds)
 
     def loop(self):
@@ -386,7 +474,7 @@ class Worker:
                     if job is None:
                         self.stop.wait(self.poll_seconds)
                         continue
-                    LOG.info("claimed %s (attempt %s)", *job)
+                    LOG.info("claimed %s (attempt %s)", job[0], job[1])
                     self.process(conn, *job)
             except Exception as error:  # database down or connection lost: retry later
                 LOG.error("database error: %s; retrying", short_error(error))
@@ -409,9 +497,9 @@ class Worker:
             return
         conn = self.connect()
         try:
-            for waterbody_id in pending:
-                conn.execute(SQL_REQUEUE, (waterbody_id,))
-                LOG.info("returned %s to the queue on shutdown", waterbody_id)
+            for identity in pending:
+                conn.execute(SQL_REQUEUE if len(identity) == 1 else SQL_TILE_REQUEUE, identity)
+                LOG.info("returned %s to the queue on shutdown", identity[0])
         finally:
             conn.close()
 
@@ -460,15 +548,16 @@ def main():
         LOG.info("EARTHDATA_TOKEN set; on-demand ICESat-2 retrieval is not enabled yet")
     import rasterio
 
-    def job(conn, waterbody_id):
+    def job(conn, waterbody_id, tile_key=None, scope=None):
         with rasterio.Env(**sdb.GDAL_ENV):
-            return compute(conn, waterbody_id, settings)
+            return compute(conn, waterbody_id, settings, tile_key=tile_key, scope=scope)
 
     worker = Worker(
         connect_from_env(),
         job,
         concurrency=int(os.environ.get("DEPTH_WORKER_CONCURRENCY", "1")),
         poll_seconds=float(os.environ.get("DEPTH_WORKER_POLL_SECONDS", "5")),
+        scoped=True,
     )
     signal.signal(signal.SIGTERM, worker.request_stop)
     signal.signal(signal.SIGINT, worker.request_stop)

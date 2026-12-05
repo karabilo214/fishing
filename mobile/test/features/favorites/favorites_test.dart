@@ -63,7 +63,7 @@ void main() {
       db,
       SyncQueue(db),
       () {},
-      onAdded: added.add,
+      onAdded: (id, _, _) => added.add(id),
     );
     await hooked.setFavorite(guestUserId, waterbodyId: lake, favorite: true);
     await hooked.setFavorite(guestUserId, waterbodyId: lake, favorite: false);

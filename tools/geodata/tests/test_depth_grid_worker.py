@@ -10,7 +10,7 @@ from unittest import mock
 
 import numpy as np
 import rasterio
-from rasterio.warp import transform_geom
+from rasterio.warp import transform_bounds, transform_geom
 from shapely.geometry import box, mapping
 from tools.geodata import depth_grid as dg
 from tools.geodata import depth_grid_worker as worker
@@ -110,6 +110,22 @@ class LoopTest(unittest.TestCase):
             conn.calls[0], (worker.SQL_COMPUTED, ('{"dataset": {}}\n', "ab" * 32, WATERBODY))
         )
         self.assertEqual(conn.calls[1], (worker.SQL_UNAVAILABLE, ("no_scenes", WATERBODY)))
+
+    def test_scoped_claim_and_completion_use_the_same_public_cell_and_lease(self):
+        key = "15100.9888"
+        bounds = (23.993, 61.0, 24.014, 61.01)
+        claimed = (WATERBODY, 2, key, *bounds, "lease")
+        conn = FakeConn({"RETURNING requests.waterbody_id": [claimed]})
+        job = mock.Mock(return_value=("computed", "data", "sha"))
+        w, _ = self.make(job, scoped=True)
+        picked = w.claim(conn)
+        self.assertIsNotNone(picked)
+        w.process(conn, *picked)
+        job.assert_called_once_with(conn, WATERBODY, key, bounds)
+        self.assertEqual(
+            conn.calls[-1], (worker.SQL_TILE_COMPUTED, ("data", "sha", WATERBODY, key, "lease"))
+        )
+        self.assertIn("started_at = %s", worker.SQL_TILE_COMPUTED)
 
     def test_failures_back_off_and_hide_coordinates(self):
         def boom(conn, wid):
@@ -297,6 +313,45 @@ class ComputeTest(unittest.TestCase):
             built_at=grid_tests.BUILT_AT,
         )
         self.assertEqual(again[2], digest)  # deterministic
+
+    def test_public_tile_limits_scene_search_and_output_cells(self):
+        settings = worker.load_settings(self.model_path, profile="full")
+        settings.params = self.params
+        scope = transform_bounds(helpers.UTM, "EPSG:4326", 500_030, 6_875_350, 500_110, 6_875_770)
+        conn = FakeConn(database_answers())
+        seen = []
+
+        def search(bbox):
+            seen.append(tuple(bbox))
+            return []
+
+        state, text, _ = worker.compute(
+            conn,
+            WATERBODY,
+            settings,
+            search_factory=lambda _: search,
+            reader_factory=helpers.fake_reader,
+            tile_key="15100.9888",
+            scope=scope,
+        )
+        self.assertEqual(state, "computed")
+        self.assertEqual(seen, [scope])
+        lines = [json.loads(line) for line in text.splitlines()]
+        self.assertEqual(lines[0]["dataset"]["id"], worker.build_id(WATERBODY, "15100.9888"))
+        import base64
+
+        for line in lines[1:]:
+            with rasterio.MemoryFile(base64.b64decode(line["geotiff"])) as mem, mem.open() as tile:
+                rows, cols = np.nonzero(tile.read(4))
+                self.assertGreaterEqual(tile.bounds.left, scope[0] - tile.transform.a)
+                self.assertLessEqual(tile.bounds.right, scope[2] + tile.transform.a)
+                self.assertGreaterEqual(tile.bounds.bottom, scope[1] + tile.transform.e)
+                self.assertLessEqual(tile.bounds.top, scope[3] - tile.transform.e)
+                for row, col in zip(rows, cols, strict=True):
+                    lon, lat = tile.xy(row, col)
+                    self.assertTrue(scope[0] <= lon < scope[2] and scope[1] <= lat < scope[3])
+        self.assertTrue(conn.statements("ST_Union(ST_Clip"))
+        self.assertTrue(conn.statements("ST_Intersects(z.geom"))
 
     def test_measured_grid_is_computed_when_no_scenes_are_available(self):
         settings = worker.load_settings(self.model_path, profile="full")

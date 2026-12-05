@@ -3,16 +3,14 @@ import 'dart:async';
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/features/map/domain/depth_grid.dart';
 
-/// Re-checks a pending on-demand depth grid while its waterbody stays
-/// selected: every [interval], for at most [limit], one check at a time.
-/// Stops when the grid is no longer pending, on [stop] (deselect, dispose)
-/// or when another waterbody is watched. Offline checks are skipped quietly.
+/// Re-checks pending tiles while the area stays selected, one check at a time.
 class DepthGridPoller {
   new({
     required this.check,
     required this.onGrid,
-    this.interval = const Duration(seconds: 60),
-    this.limit = const Duration(minutes: 20),
+    this.interval = const Duration(seconds: 15),
+    this.slowAfter = const Duration(minutes: 2),
+    this.slowInterval = const Duration(minutes: 1),
     Timer Function(Duration, void Function(Timer))? periodic,
     DateTime Function()? clock,
   }) : _periodic = periodic ?? Timer.periodic,
@@ -24,7 +22,8 @@ class DepthGridPoller {
   /// Called with every answer for the watched waterbody.
   final void Function(String waterbodyId, DepthGrid grid) onGrid;
   final Duration interval;
-  final Duration limit;
+  final Duration slowAfter;
+  final Duration slowInterval;
   final Timer Function(Duration, void Function(Timer)) _periodic;
   final DateTime Function() _clock;
 
@@ -32,6 +31,8 @@ class DepthGridPoller {
   String? _watched;
   late DateTime _startedAt;
   bool _checking = false;
+  int _generation = 0;
+  DateTime? _lastCheck;
 
   /// The waterbody being re-checked, or null.
   String? get watching => _timer == null ? null : _watched;
@@ -41,25 +42,35 @@ class DepthGridPoller {
     stop();
     _watched = waterbodyId;
     _startedAt = _clock();
-    _timer = _periodic(interval, (_) => unawaited(_tick(waterbodyId)));
+    _lastCheck = null;
+    final generation = _generation;
+    _timer = _periodic(
+      interval,
+      (_) => unawaited(_tick(waterbodyId, generation)),
+    );
   }
 
   void stop() {
+    _generation++;
     _timer?.cancel();
     _timer = null;
     _watched = null;
   }
 
-  Future<void> _tick(String waterbodyId) async {
-    if (_watched != waterbodyId || _checking) return;
-    if (_clock().difference(_startedAt) >= limit) {
-      stop();
+  Future<void> _tick(String waterbodyId, int generation) async {
+    if (_generation != generation || _checking) return;
+    final now = _clock();
+    final last = _lastCheck;
+    if (last != null &&
+        now.difference(_startedAt) >= slowAfter &&
+        now.difference(last) < slowInterval) {
       return;
     }
+    _lastCheck = now;
     _checking = true;
     try {
       final grid = await check(waterbodyId);
-      if (_watched != waterbodyId || grid == null) return;
+      if (_generation != generation || grid == null) return;
       if (!grid.isPending) stop();
       onGrid(waterbodyId, grid);
     } on AppFailure {

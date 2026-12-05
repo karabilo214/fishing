@@ -10,6 +10,7 @@ import 'package:fishtactix/core/sync/sync_queue.dart';
 import 'package:fishtactix/features/favorites/domain/favorite_waterbody.dart';
 import 'package:fishtactix/features/map/data/cached_waterbody_names.dart';
 import 'package:fishtactix/features/map/data/depth_grid_repository.dart';
+import 'package:fishtactix/features/map/domain/depth_area.dart';
 import 'package:fishtactix/features/map/domain/waterbody_names.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -35,7 +36,8 @@ class FavoritesRepository {
 
   /// Told about a new favourite after it is saved (e.g. to have its depth
   /// grid computed); must not fail the save.
-  final void Function(String waterbodyId)? _onAdded;
+  final void Function(String waterbodyId, double? latitude, double? longitude)?
+  _onAdded;
 
   /// Newest first.
   Stream<List<FavoriteWaterbody>> watch(String ownerId) => _db
@@ -120,7 +122,7 @@ class FavoritesRepository {
       _onChanged();
     }
     if (favorite) {
-      _onAdded?.call(waterbodyId);
+      _onAdded?.call(waterbodyId, latitude, longitude);
     }
   }
 
@@ -144,8 +146,13 @@ final favoritesRepositoryProvider = Provider<FavoritesRepository>(
     () => ref.read(syncCoordinatorProvider).requestSync(),
     // A favourite will be opened at the water: have its depth grid computed
     // now (fire-and-forget; offline it is simply asked again later).
-    onAdded: (id) =>
-        unawaited(ref.read(depthGridRepositoryProvider).requestQuietly(id)),
+    onAdded: (id, latitude, longitude) {
+      if (latitude == null || longitude == null) return;
+      final area = DepthArea.around(id, latitude, longitude);
+      if (area != null) {
+        unawaited(ref.read(depthGridRepositoryProvider).prefetchArea(area));
+      }
+    },
   ),
 );
 

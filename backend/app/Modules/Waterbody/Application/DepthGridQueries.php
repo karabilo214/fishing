@@ -44,18 +44,81 @@ final readonly class DepthGridQueries
                 ST_Width(g.rast) AS width, ST_Height(g.rast) AS height,
                 (SELECT array_agg(d.valarray::text ORDER BY d.nband) FROM ST_DumpValues(g.rast, ARRAY[1, 2, 3], false) d) AS bands
             FROM waterbody_depth_grids g JOIN depth_grid_builds b ON b.id = g.build_id
-            WHERE g.waterbody_id = ?
+            WHERE g.waterbody_id = ? AND g.tile_key IS NULL
             ORDER BY g.part
             SQL, [$waterbody]);
-        if ($tiles === []) {
-            return new DepthGrid($waterbody, 'no_data');
+        return self::decode($waterbody, $tiles);
+    }
+
+    public function covers(string $waterbody, DepthTileKey $tile): bool
+    {
+        $row = $this->db->selectOne(
+            'SELECT ST_Intersects(geom, ST_MakeEnvelope(?, ?, ?, ?, 4326)) AS covered FROM waterbodies WHERE id = ?',
+            [...$tile->bounds(), $waterbody],
+        );
+
+        return $row instanceof stdClass && $row->covered === true;
+    }
+
+    public function scoped(string $waterbody, DepthTileKey $tile, bool $legacy = false): DepthGrid
+    {
+        $rows = $this->db->select(<<<'SQL'
+            WITH area AS (SELECT ST_MakeEnvelope(?, ?, ?, ?, 4326) AS geom),
+            clipped AS (
+                SELECT g.part, g.image_dates, b.attribution, b.built_at,
+                    CASE WHEN g.tile_key IS NOT NULL THEN g.processing->>'relief_version' END AS relief_version,
+                    CASE WHEN g.tile_key IS NOT NULL THEN (g.processing->'relief_features')::text END AS relief_features,
+                    ST_Clip(g.rast, area.geom, true) AS rast
+                FROM area CROSS JOIN waterbody_depth_grids g JOIN depth_grid_builds b ON b.id = g.build_id
+                WHERE g.waterbody_id = ? AND g.tile_key IS NOT DISTINCT FROM ?::varchar
+                    AND ST_ConvexHull(g.rast) && area.geom AND ST_Intersects(ST_ConvexHull(g.rast), area.geom)
+            )
+            SELECT attribution, built_at, image_dates, relief_version, relief_features,
+                NOT EXISTS (SELECT 1 FROM ST_ValueCount(rast, 4, true) counts WHERE counts.value BETWEEN 1 AND 5) AS model_only,
+                ST_UpperLeftX(rast) AS origin_lon, ST_UpperLeftY(rast) AS origin_lat,
+                ST_ScaleX(rast) AS cell_lon, -ST_ScaleY(rast) AS cell_lat,
+                ST_Width(rast) AS width, ST_Height(rast) AS height,
+                (SELECT array_agg(d.valarray::text ORDER BY d.nband) FROM ST_DumpValues(rast, ARRAY[1, 2, 3], false) d) AS bands
+            FROM clipped WHERE rast IS NOT NULL ORDER BY part
+            SQL, [...$tile->bounds(), $waterbody, $legacy ? null : $tile->key]);
+
+        return self::decode($waterbody, $rows);
+    }
+
+    public function model(string $waterbody, DepthTileKey $tile): DepthGrid
+    {
+        if (! $this->access->allows('globathy-v1')) {
+            return new DepthGrid($waterbody, 'provider_disabled');
         }
+        $rows = $this->db->select(<<<'SQL'
+            WITH area AS (SELECT ST_MakeEnvelope(?, ?, ?, ?, 4326) AS geom),
+            clipped AS (
+                SELECT r.tile_number, d.attribution, ST_Clip(r.rast, area.geom, true) AS rast
+                FROM area CROSS JOIN waterbody_bathymetry_rasters r JOIN bathymetry_datasets d ON d.id = r.dataset_id
+                WHERE r.waterbody_id = ? AND r.dataset_id = 'globathy-v1'
+                    AND ST_ConvexHull(r.rast) && area.geom AND ST_Intersects(ST_ConvexHull(r.rast), area.geom)
+            )
+            SELECT attribution, NULL AS built_at, '[]' AS image_dates, NULL AS relief_version, NULL AS relief_features,
+                ST_UpperLeftX(rast) AS origin_lon, ST_UpperLeftY(rast) AS origin_lat,
+                ST_ScaleX(rast) AS cell_lon, -ST_ScaleY(rast) AS cell_lat,
+                ST_Width(rast) AS width, ST_Height(rast) AS height,
+                (SELECT array_agg(d.valarray::text ORDER BY d.nband) FROM ST_DumpValues(rast, ARRAY[1], true) d) AS bands
+            FROM clipped WHERE rast IS NOT NULL ORDER BY tile_number
+            SQL, [...$tile->bounds(), $waterbody]);
+
+        return self::decode($waterbody, $rows, true);
+    }
+
+    /** @param array<mixed> $tiles */
+    private static function decode(string $waterbody, array $tiles, bool $model = false): DepthGrid
+    {
         $out = [];
         $dates = [];
         $attribution = null;
         $builtAt = null;
         $profileRelief = null;
         $reliefCurrent = false;
+        $modelOnly = true;
         foreach ($tiles as $tile) {
             if (! $tile instanceof stdClass) {
                 continue;
@@ -63,8 +126,18 @@ final readonly class DepthGridQueries
             $bands = self::bands(is_string($tile->bands) ? $tile->bands : '');
             $width = is_numeric($tile->width) ? (int) $tile->width : 0;
             $height = is_numeric($tile->height) ? (int) $tile->height : 0;
-            if (count($bands) !== 3 || count($bands[0]) !== $width * $height) {
+            if (count($bands) !== ($model ? 1 : 3) || count($bands[0]) !== $width * $height
+                || ! array_filter($bands[0], static fn(?float $value): bool => $value !== null)) {
                 continue;
+            }
+            if ($model) {
+                // Same uncertainty fallback as FusedGridOptions. Model-only cells are
+                // rendered as estimates and excluded from casting-square selection.
+                $bands = [
+                    array_map(static fn(?float $value): ?float => $value === null ? null : 0.5 * $value, $bands[0]),
+                    array_map(static fn(?float $value): ?float => $value === null ? null : 1.5 * $value, $bands[0]),
+                    array_fill(0, $width * $height, 1.0),
+                ];
             }
             if (!$reliefCurrent && $tile->relief_version === (string) GridRelief::VERSION && is_string($tile->relief_features)) {
                 $reliefCurrent = true;
@@ -73,6 +146,7 @@ final readonly class DepthGridQueries
                     $profileRelief = ['revision' => hash('sha256', $tile->relief_features), 'features' => $features];
                 }
             }
+            $modelOnly = $modelOnly && ($model || ($tile->model_only ?? null) === true);
             $out[] = [
                 'origin_lon' => self::float($tile->origin_lon),
                 'origin_lat' => self::float($tile->origin_lat),
@@ -94,7 +168,7 @@ final readonly class DepthGridQueries
         $dates = array_keys($dates);
         sort($dates);
 
-        return new DepthGrid($waterbody, $out === [] ? 'no_data' : 'available', $out, $attribution, $builtAt, $dates === [] ? null : end($dates), $profileRelief, $reliefCurrent);
+        return new DepthGrid($waterbody, $out === [] ? 'no_data' : 'available', $out, $attribution, $builtAt, $dates === [] ? null : end($dates), $profileRelief, $reliefCurrent, $out !== [] && $modelOnly);
     }
 
     private static function float(mixed $value): float

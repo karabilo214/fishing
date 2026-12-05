@@ -6051,6 +6051,78 @@
                 }
             }
         },
+        "/waterbodies/{waterbody}/depth-grid/tiles": {
+            "post": {
+                "operationId": "waterbody.depthTiles",
+                "summary": "Fetches public tiles and queues missing cells without receiving a private position",
+                "tags": [
+                    "Waterbody"
+                ],
+                "parameters": [
+                    {
+                        "name": "waterbody",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DepthTilesRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`DepthTilesResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/DepthTilesResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Too many requests",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "default": {
+                        "description": "Error response (RFC 9457). The status member matches the HTTP status code.",
+                        "content": {
+                            "application/problem+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProblemDetails"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/waterbodies/{waterbody}/route": {
             "get": {
                 "operationId": "waterbody.route",
@@ -7494,6 +7566,89 @@
                     "tiles"
                 ],
                 "title": "DepthGridResource"
+            },
+            "DepthTilesRequest": {
+                "type": "object",
+                "properties": {
+                    "tiles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,4})\\.(0|[1-9][0-9]{0,4})$"
+                        },
+                        "minItems": 1,
+                        "maxItems": 12,
+                        "uniqueItems": true
+                    }
+                },
+                "required": [
+                    "tiles"
+                ],
+                "title": "DepthTilesRequest"
+            },
+            "DepthTilesResource": {
+                "type": "object",
+                "properties": {
+                    "waterbody_id": {
+                        "type": "string"
+                    },
+                    "fused_enabled": {
+                        "type": "boolean",
+                        "description": "The fused provider may be read and queued."
+                    },
+                    "model_enabled": {
+                        "type": "boolean",
+                        "description": "GLOBathy fallback may be served."
+                    },
+                    "tiles": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "status": {
+                                    "type": "string",
+                                    "enum": [
+                                        "pending",
+                                        "busy",
+                                        "available",
+                                        "unavailable",
+                                        "outside_waterbody",
+                                        "provider_disabled"
+                                    ]
+                                },
+                                "modelled": {
+                                    "type": "boolean"
+                                },
+                                "grid": {
+                                    "anyOf": [
+                                        {
+                                            "$ref": "#/components/schemas/DepthGridResource"
+                                        },
+                                        {
+                                            "type": "null"
+                                        }
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "key",
+                                "status",
+                                "modelled",
+                                "grid"
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "waterbody_id",
+                    "fused_enabled",
+                    "model_enabled",
+                    "tiles"
+                ],
+                "title": "DepthTilesResource"
             },
             "DeviceResource": {
                 "type": "object",

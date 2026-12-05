@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/features/map/data/depth_grid_repository.dart';
+import 'package:fishtactix/features/map/domain/depth_area.dart';
 import 'package:fishtactix/features/map/domain/depth_grid.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -44,6 +45,8 @@ class _FakeApi implements ApiClient {
   Map<String, Object?>? answer;
   int calls = 0;
   final List<String> posts = [];
+  final List<Object?> postBodies = [];
+  Map<String, Object?> Function(Object?)? tileResponse;
 
   /// Null makes POST fail like a lost network.
   String? postStatus = 'pending';
@@ -74,6 +77,8 @@ class _FakeApi implements ApiClient {
       throw const NetworkFailure(timeout: false);
     }
     posts.add(path);
+    postBodies.add(data);
+    if (tileResponse case final respond?) return {'data': respond(data)};
     return {
       'data': {'status': status},
     };
@@ -90,6 +95,26 @@ Map<String, Object?> statusJson(String status) => {
 };
 
 void main() {
+  test('public cells cover the same radius on either side of the dateline', () {
+    const id = '11111111-1111-4111-8111-111111111111';
+    final area = DepthArea.around(id, 61, 179.998)!;
+    expect(area.contains(61, -179.998), isTrue);
+    expect(area.contains(61, -179.98), isFalse);
+    expect(area.tileKeys.length, lessThanOrEqualTo(12));
+    expect(
+      area.tileKeys.map(DepthArea.bounds).any((b) => b.west == -180),
+      isTrue,
+    );
+    expect(
+      area.tileKeys.map(DepthArea.bounds).any((b) => b.east > 179.99),
+      isTrue,
+    );
+    expect(
+      DepthArea.around(id, 89.999, 180)!.tileKeys.length,
+      lessThanOrEqualTo(12),
+    );
+  });
+
   test(
     'refreshes legacy relief in the background and saves its new revision',
     () async {
@@ -264,6 +289,99 @@ void main() {
       await repo.requestQuietly('../escape');
       expect(api.posts, hasLength(1));
     });
+
+    test(
+      'shows model fallback, then saves fused public tiles for offline use',
+      () async {
+        const id = '11111111-1111-4111-8111-111111111111';
+        final area = DepthArea.around(id, 61.00195, 24.00105)!;
+        final api = _FakeApi(null);
+        var model = true;
+        var damaged = false;
+        api.tileResponse = (_) => {
+          'waterbody_id': id,
+          'fused_enabled': true,
+          'model_enabled': true,
+          'tiles': [
+            for (final key in area.tileKeys)
+              {
+                'key': key,
+                'status': key == '15100.9888'
+                    ? (model ? 'pending' : 'available')
+                    : 'outside_waterbody',
+                'modelled': model && key == '15100.9888',
+                'grid': key == '15100.9888'
+                    ? (damaged ? statusJson('available') : gridJson())
+                    : null,
+              },
+          ],
+        };
+        final repo = DepthGridRepository(api, directory: () async => dir);
+        final provisional = (await repo.refreshArea(area))!;
+        expect(provisional.isPending, isTrue);
+        expect(provisional.hasModelFallback, isTrue);
+        expect(provisional.at(61.00195, 24.00105)?.minM, .5);
+        expect(await repo.savedArea(area, forCasting: true), isNull);
+        expect(api.posts.single, '/waterbodies/$id/depth-grid/tiles');
+        expect(api.postBodies.single, {'tiles': area.tileKeys});
+        expect(jsonEncode(api.postBodies), isNot(contains('61.00195')));
+        model = false;
+        final ready = (await repo.refreshArea(area, forCasting: true))!;
+        expect(ready.isPending, isFalse);
+        expect(ready.hasCells, isTrue);
+        expect(api.calls, 0);
+        damaged = true;
+        final damagedRefresh = (await repo.refreshArea(area))!;
+        expect(damagedRefresh.hasCells, isTrue);
+        expect(damagedRefresh.isPending, isTrue);
+        expect(dir.listSync().single.path, contains('15100.9888.json'));
+
+        final offline = DepthGridRepository(
+          _FakeApi(null),
+          directory: () async => dir,
+        );
+        final nearby = DepthArea.around(id, 61.002, 24.002)!;
+        expect(
+          (await offline.savedArea(nearby, forCasting: true))?.hasCells,
+          isTrue,
+        );
+        final far = DepthArea.around(id, 61.0099, 24.002)!;
+        expect(await offline.savedArea(far), isNull);
+      },
+    );
+
+    test(
+      'renders a downloaded grid when the cache byte limit prevents a write',
+      () async {
+        const id = '11111111-1111-4111-8111-111111111111';
+        final area = DepthArea.around(id, 61.00195, 24.00105)!;
+        final api = _FakeApi(null)
+          ..tileResponse = (_) => {
+            'waterbody_id': id,
+            'fused_enabled': true,
+            'model_enabled': true,
+            'tiles': [
+              for (final key in area.tileKeys)
+                {
+                  'key': key,
+                  'status': key == '15100.9888'
+                      ? 'available'
+                      : 'outside_waterbody',
+                  'modelled': false,
+                  'grid': key == '15100.9888' ? gridJson() : null,
+                },
+            ],
+          };
+        final repo = DepthGridRepository(
+          api,
+          directory: () async => dir,
+          cacheBytes: 10,
+        );
+        expect((await repo.refreshArea(area))?.hasCells, isTrue);
+        expect(dir.listSync(), isEmpty);
+        expect(await repo.savedArea(area), isNull);
+      },
+    );
 
     test('ignores ids that are not UUIDs', () async {
       final repo = DepthGridRepository(

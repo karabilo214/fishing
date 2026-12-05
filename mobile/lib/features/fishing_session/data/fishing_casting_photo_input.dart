@@ -8,6 +8,7 @@ import 'package:fishtactix/features/fishing_session/domain/fishing_camera_pose.d
 import 'package:fishtactix/features/fishing_session/domain/fishing_casting_candidates.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_photo_projection.dart';
 import 'package:fishtactix/features/map/data/depth_grid_repository.dart';
+import 'package:fishtactix/features/map/domain/depth_area.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/photo_analysis/domain/casting_photo_input.dart';
 import 'package:fishtactix/features/profile/data/profile_repository.dart';
@@ -48,17 +49,18 @@ fishingCastingPhotoInputProvider = FutureProvider.autoDispose
           'spinning';
       final range = fishingCastingRange(method);
       if (range == null || !ref.mounted) return null;
-      var grid = await grids.saved(waterbodyId);
+      final pose = FishingCameraPose.fromJson(data);
+      final area = DepthArea.around(waterbodyId, pose.latitude, pose.longitude);
+      if (area == null) return null;
+      var grid = await grids.savedArea(area, forCasting: true);
       if (grid == null && ref.mounted) {
         try {
-          await grids.refresh(waterbodyId);
-          grid = await grids.saved(waterbodyId);
+          grid = await grids.refreshArea(area, forCasting: true);
         } on AppFailure {
           // A photo can still be analyzed for visible observations.
         }
       }
       if (grid == null || !ref.mounted) return null;
-      final pose = FishingCameraPose.fromJson(data);
       final candidates = fishingCastingCandidates(
         grid: grid,
         latitude: pose.latitude,

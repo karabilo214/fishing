@@ -21,5 +21,6 @@ final readonly class DepthGrid
         public ?string $latestImageDate = null,
         public ?array $profileRelief = null,
         public bool $reliefCurrent = false,
+        public bool $modelOnly = false,
     ) {}
 }

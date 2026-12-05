@@ -496,7 +496,9 @@ def regional_choice(model_file, group, samples, psdb, params, fit_override):
     return raw, psdb, sigmas_from_json(entry["raw"]["sigmas"]), "s2_regional:raw", fit
 
 
-def export_waterbody(feature, model_file, params, options, inputs, search, reader_factory):
+def export_waterbody(
+    feature, model_file, params, options, inputs, search, reader_factory, *, scope=None
+):
     """Lines (without the dataset header) and metadata for one waterbody."""
     group = KIND_GROUPS.get(feature.get("kind"), "lake")
     header = {
@@ -512,7 +514,7 @@ def export_waterbody(feature, model_file, params, options, inputs, search, reade
     from shapely.geometry import shape as to_shape
 
     lake_ll = shapely.make_valid(to_shape(feature["geometry"]))
-    scenes = search(list(lake_ll.bounds))
+    scenes = search(list(lake_ll.bounds if scope is None else scope))
     icesat2 = sdb.read_icesat2(inputs.get("icesat2", []))
     measured, _ = sdb.read_measured(inputs.get("measured", []), None)
     prep = sdb.prepare_waterbody(
@@ -524,6 +526,7 @@ def export_waterbody(feature, model_file, params, options, inputs, search, reade
         measured,
         inputs.get("priors"),
         allow_no_scenes=measured is not None or icesat2 is not None or bool(inputs.get("priors")),
+        scope=scope,
     )
     if prep["status"] != "ok":
         return [], meta | {"status": prep["status"]}
@@ -609,6 +612,9 @@ def export_waterbody(feature, model_file, params, options, inputs, search, reade
     provenance = np.array([CONTRACT_CODES.get(sdb.PROVENANCE[c], 0) for c in codes])
     has_data = (provenance > 0) & samples.in_strip
     shape = prep["shape"]
+    if scope is not None:
+        include = sdb.rasterize_geometry(prep["scoped_area"], prep["transform"], shape)
+        has_data &= include[samples.rows, samples.cols]
     bands = np.empty((4, *shape), dtype=np.float32)
     bands[:2] = np.nan
     bands[2:] = 0
@@ -640,6 +646,20 @@ def export_waterbody(feature, model_file, params, options, inputs, search, reade
     if reprojected is None:
         return [], meta | {"status": "no_depth_cells"}
     data, transform = reprojected
+    if scope is not None:
+        from rasterio.transform import Affine
+        from shapely.geometry import box
+
+        include = sdb.rasterize_geometry(box(*scope), transform, data.shape[1:])
+        data[:2, ~include] = np.nan
+        data[2:, ~include] = 0
+        rows, cols = np.nonzero(data[3])
+        if not len(rows):
+            return [], meta | {"status": "no_depth_cells"}
+        # Cropping the empty border keeps the GeoTIFF footprint in its public tile.
+        top, left = rows.min(), cols.min()
+        data = np.ascontiguousarray(data[:, top : rows.max() + 1, left : cols.max() + 1])
+        transform = transform * Affine.translation(left, top)
     dates = [records[i]["date"] for i in used]
     processing = {
         "calibration": label,
@@ -820,11 +840,13 @@ def build_waterbody_ndjson(
     dataset_id,
     input_sha256,
     prior_credits=None,
+    *,
+    scope=None,
 ):
     """The complete fused-nearshore-v1 NDJSON text of one waterbody (on-demand build) and
     its metadata; text is None when no tile has data."""
     lines, meta = export_waterbody(
-        feature, model_file, params, options, inputs, search, reader_factory
+        feature, model_file, params, options, inputs, search, reader_factory, scope=scope
     )
     if not lines:
         return None, meta

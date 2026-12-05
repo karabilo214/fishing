@@ -58,7 +58,7 @@ void main() {
       },
       onGrid: (id, g) => seen.add((id, g.status)),
       periodic: (interval, callback) {
-        expect(interval, const Duration(seconds: 60));
+        expect(interval, const Duration(seconds: 15));
         final timer = _FakeTimer(callback);
         timers.add(timer);
         return timer;
@@ -67,7 +67,7 @@ void main() {
     );
   });
 
-  test('re-checks every minute until the grid is ready', () async {
+  test('checks promptly until the tiles are ready', () async {
     poller.watch(lake);
     answers.addAll([grid('pending'), grid('available')]);
 
@@ -80,13 +80,24 @@ void main() {
     expect(timers.single.cancelled, isTrue);
   });
 
-  test('stops after 20 minutes without asking again', () async {
-    poller.watch(lake);
-    now = now.add(const Duration(minutes: 20));
-    await tick();
-    expect(checked, isEmpty);
-    expect(poller.watching, isNull);
-  });
+  test(
+    'slows checks and still follows the selected area after 20 minutes',
+    () async {
+      poller.watch(lake);
+      answers.addAll([grid('pending'), grid('pending'), grid('available')]);
+      await tick();
+      now = now.add(const Duration(minutes: 20));
+      await tick();
+      now = now.add(const Duration(seconds: 15));
+      await tick();
+      expect(checked, [lake, lake]);
+      expect(poller.watching, lake);
+      now = now.add(const Duration(seconds: 45));
+      await tick();
+      expect(checked, [lake, lake, lake]);
+      expect(poller.watching, isNull);
+    },
+  );
 
   test('offline checks are skipped and retried on the next tick', () async {
     poller.watch(lake);

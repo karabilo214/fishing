@@ -43,9 +43,10 @@ final readonly class DepthGridRequests
             if (! $this->db->selectOne('SELECT 1 AS found FROM waterbodies WHERE id = ?', [$waterbody]) instanceof stdClass) {
                 return null;
             }
+            $this->db->selectOne("SELECT pg_advisory_xact_lock(hashtext('fishtactix-depth-grid-queue'))");
             $row = $this->db->selectOne('SELECT status, finished_at, next_attempt_at FROM depth_grid_requests WHERE waterbody_id = ? FOR UPDATE', [$waterbody]);
             $grid = $this->db->selectOne(
-                'SELECT processing->>\'relief_version\' AS relief_version FROM waterbody_depth_grids WHERE waterbody_id = ? ORDER BY part LIMIT 1',
+                'SELECT processing->>\'relief_version\' AS relief_version FROM waterbody_depth_grids WHERE waterbody_id = ? AND tile_key IS NULL ORDER BY part LIMIT 1',
                 [$waterbody],
             );
             $hasGrid = $grid instanceof stdClass;
@@ -64,7 +65,7 @@ final readonly class DepthGridRequests
                     return $hasGrid ? 'available' : ($status === 'failed' ? 'pending' : 'unavailable');
                 }
             }
-            $queued = $this->db->selectOne("SELECT count(*) AS n FROM depth_grid_requests WHERE status = 'queued'");
+            $queued = $this->db->selectOne("SELECT (SELECT count(*) FROM depth_grid_requests WHERE status = 'queued') + (SELECT count(*) FROM depth_tile_requests WHERE status = 'queued') AS n");
             if ($queued instanceof stdClass && is_numeric($queued->n) && (int) $queued->n >= self::MAX_QUEUED) {
                 return 'busy';
             }

@@ -14,6 +14,7 @@ import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart'
 import 'package:fishtactix/features/map/data/depth_grid_repository.dart';
 import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/data/map_repository.dart';
+import 'package:fishtactix/features/map/domain/depth_area.dart';
 import 'package:fishtactix/features/map/domain/depth_grid.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/map/domain/offline_area.dart';
@@ -118,7 +119,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   bool _locating = false;
 
   /// Waterbody whose depth grid is on the map; guards late network answers.
-  String? _gridFor;
+  DepthArea? _gridArea;
+  int _gridEpoch = 0;
+  Future<void> _gridRender = Future.value();
+  String? _gridCredit;
+  bool _gridModelled = false;
   ReliefMapView? _gridRelief;
   bool _showingGridRelief = false;
 
@@ -130,11 +135,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   /// Re-checks a pending grid while its waterbody stays selected.
   late final DepthGridPoller _gridPoller = DepthGridPoller(
-    check: (id) => ref.read(depthGridRepositoryProvider).refresh(id),
-    onGrid: (id, grid) {
-      if (!mounted || _gridFor != id) return;
-      setState(() => _gridPending = grid.status == DepthGrid.pending);
-      if (!grid.isPending || grid.hasCells) unawaited(_showGrid(grid));
+    check: (selection) async {
+      final area = _gridArea;
+      if (area == null || selection != '$_gridEpoch') return null;
+      return await ref.read(depthGridRepositoryProvider).refreshArea(area);
+    },
+    onGrid: (selection, grid) {
+      if (!mounted || selection != '$_gridEpoch') return;
+      setState(() => _gridPending = grid.isPending);
+      unawaited(_showGrid(grid, _gridEpoch));
     },
   );
 
@@ -387,9 +396,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       _reliefLayer?.invalidate();
       setState(() => _reliefStyleEpoch++);
     }
-    unawaited(
-      _loadGrid(selection is _Found ? selection.facts.summary.id : null),
-    );
+    unawaited(_loadGrid(selection is _Found ? selection : null));
     await _markSection(selection is _Found ? selection.facts : null);
     if (selection case _Found(:final facts)
         when frame &&
@@ -532,9 +539,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     if (!mounted) return;
     setState(() => _reliefStyleEpoch++);
     unawaited(_markSection(selection is _Found ? selection.facts : null));
-    unawaited(
-      _loadGrid(selection is _Found ? selection.facts.summary.id : null),
-    );
+    unawaited(_loadGrid(selection is _Found ? selection : null));
   }
 
   Future<void> _showZones(WaterbodyDepths? depths) async {
@@ -569,43 +574,57 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   ///
   /// A grid not computed yet is requested by the repository; while it is
   /// pending the card says so and the map asks again every minute.
-  Future<void> _loadGrid(String? waterbodyId) async {
-    _gridFor = waterbodyId;
-    if (_gridPoller.watching != waterbodyId) {
-      _gridPoller.stop();
-      if (_gridPending && mounted) setState(() => _gridPending = false);
-    }
+  Future<void> _loadGrid(_Found? selection) async {
+    final epoch = ++_gridEpoch;
+    _gridPoller.stop();
+    final area = selection == null
+        ? null
+        : DepthArea.around(
+            selection.facts.summary.id,
+            selection.selectedPoint.latitude,
+            selection.selectedPoint.longitude,
+          );
+    _gridArea = area;
+    if (_gridPending && mounted) setState(() => _gridPending = false);
+    await _showGrid(null, epoch);
+    if (area == null || !mounted || epoch != _gridEpoch) return;
     final repo = ref.read(depthGridRepositoryProvider);
-    if (waterbodyId == null) {
-      await _showGrid(null);
-      return;
-    }
-    final saved = await repo.saved(waterbodyId);
-    if (_gridFor != waterbodyId) return;
-    await _showGrid(saved);
+    final saved = await repo.savedArea(area);
+    if (!mounted || epoch != _gridEpoch) return;
+    await _showGrid(saved, epoch);
     try {
-      final fresh = await repo.refresh(waterbodyId);
-      if (_gridFor != waterbodyId || !mounted) return;
+      final fresh = await repo.refreshArea(area);
+      if (!mounted || epoch != _gridEpoch) return;
       final pending = fresh?.isPending ?? false;
-      setState(() => _gridPending = fresh?.status == DepthGrid.pending);
-      if (!pending || fresh?.hasCells == true) {
-        await _showGrid(fresh);
-      }
-      if (pending) {
-        // A saved grid, if any, stays on the map until the new one is ready.
-        _gridPoller.watch(waterbodyId);
+      setState(() => _gridPending = pending);
+      await _showGrid(fresh, epoch);
+      if (pending && mounted && epoch == _gridEpoch) {
+        _gridPoller.watch('$epoch');
       }
     } on AppFailure {
-      // Offline: the saved grid, if any, stays on the map.
+      // Offline: keep the saved area and retry while it stays selected.
+      if (mounted && epoch == _gridEpoch) _gridPoller.watch('$epoch');
     }
   }
 
-  Future<void> _showGrid(DepthGrid? grid) async {
-    if (grid != null && grid.waterbodyId != _gridFor) return;
-    if (mounted && _gridRelief?.key != grid?.profileRelief?.key) {
-      setState(() => _gridRelief = grid?.profileRelief);
-      if (_showingGridRelief && _gridRelief == null) {
-        await _renderRelief(null);
+  Future<void> _showGrid(DepthGrid? grid, int epoch) {
+    final rendering = _gridRender.then((_) => _renderGrid(grid, epoch));
+    _gridRender = rendering.onError<Object>((_, _) {});
+    return rendering;
+  }
+
+  Future<void> _renderGrid(DepthGrid? grid, int epoch) async {
+    if (epoch != _gridEpoch || !mounted) return;
+    if (_gridRelief?.key != grid?.profileRelief?.key ||
+        _gridCredit != grid?.attribution ||
+        _gridModelled != (grid?.hasModelFallback ?? false)) {
+      setState(() {
+        _gridRelief = grid?.profileRelief;
+        _gridCredit = grid?.attribution;
+        _gridModelled = grid?.hasModelFallback ?? false;
+      });
+      if (_showingGridRelief) {
+        await _renderRelief(_gridRelief);
       }
     }
     final controller = _controller;
@@ -993,7 +1012,13 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           ),
         );
       },
-      depthGridPending: _gridPending && _gridFor == local.summary.id,
+      depthGridPending:
+          _gridPending && _gridArea?.waterbodyId == local.summary.id,
+      depthGridAttribution: _gridArea?.waterbodyId == local.summary.id
+          ? _gridCredit
+          : null,
+      depthGridEstimated:
+          _gridArea?.waterbodyId == local.summary.id && _gridModelled,
       favorite: favorite,
       onToggleFavorite: owner == null || favorite == null
           ? null

@@ -6,6 +6,7 @@ namespace App\Modules\Waterbody;
 
 use App\Modules\Waterbody\Application\Ai\WaterbodyObjectVerifier;
 use App\Modules\Waterbody\Application\DepthGridRequests;
+use App\Modules\Waterbody\Application\DepthTileRequests;
 use App\Modules\Waterbody\Application\Facts\WaterbodyRecommendationFacts;
 use App\Modules\Waterbody\Application\Sync\FavoriteWaterbodySyncEntity;
 use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
@@ -68,6 +69,8 @@ final class WaterbodyServiceProvider extends ModuleServiceProvider
         $this->callAfterResolving(Schedule::class, static function (Schedule $schedule): void {
             $schedule->call(static fn() => app(DepthGridRequests::class)->importComputed())
                 ->name('depth-grids-import-computed')->everyMinute()->withoutOverlapping()->onOneServer();
+            $schedule->call(static fn() => app(DepthTileRequests::class)->importComputed())
+                ->name('depth-tiles-import-computed')->everyMinute()->withoutOverlapping()->onOneServer();
         });
         if ($this->app->runningInConsole()) {
             $this->commands([

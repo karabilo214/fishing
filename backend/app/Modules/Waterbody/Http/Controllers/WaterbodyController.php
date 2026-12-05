@@ -8,17 +8,20 @@ use App\Modules\Waterbody\Application\BathymetryObservationQueries;
 use App\Modules\Waterbody\Application\DepthGrid;
 use App\Modules\Waterbody\Application\DepthGridQueries;
 use App\Modules\Waterbody\Application\DepthGridRequests;
+use App\Modules\Waterbody\Application\DepthTileArea;
 use App\Modules\Waterbody\Application\ModelDepthQueries;
 use App\Modules\Waterbody\Application\WaterbodyImagesImporter;
 use App\Modules\Waterbody\Application\WaterbodyQueries;
 use App\Modules\Waterbody\Application\WaterbodyRoutes;
 use App\Modules\Waterbody\Http\Requests\BathymetryObservationsRequest;
+use App\Modules\Waterbody\Http\Requests\DepthTilesRequest;
 use App\Modules\Waterbody\Http\Requests\ModelDepthRequest;
 use App\Modules\Waterbody\Http\Requests\NearbyRequest;
 use App\Modules\Waterbody\Http\Requests\RouteRequest;
 use App\Modules\Waterbody\Http\Resources\BathymetryObservationsResource;
 use App\Modules\Waterbody\Http\Resources\DepthGridRequestResource;
 use App\Modules\Waterbody\Http\Resources\DepthGridResource;
+use App\Modules\Waterbody\Http\Resources\DepthTilesResource;
 use App\Modules\Waterbody\Http\Resources\ModelDepthResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyDepthsResource;
 use App\Modules\Waterbody\Http\Resources\WaterbodyResource;
@@ -142,6 +145,17 @@ final readonly class WaterbodyController
         }
 
         return (new DepthGridRequestResource($waterbody, $status))->response()->setStatusCode(202);
+    }
+
+    /** Fetches public tiles and queues missing cells without receiving a private position. */
+    public function depthTiles(DepthTilesRequest $request, string $waterbody, DepthTileArea $area): DepthTilesResource
+    {
+        $result = Str::isUuid($waterbody) ? $area->get($waterbody, $request->tiles()) : null;
+        if ($result === null) {
+            throw ApiException::of(ErrorCode::NotFound);
+        }
+
+        return new DepthTilesResource($waterbody, $result['tiles'], $result['fused'], $result['model']);
     }
 
     /** Published NVE points/contours with cursor pagination; quarantined surveys are withheld. */

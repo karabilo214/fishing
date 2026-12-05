@@ -43,6 +43,8 @@ class WaterbodyCard extends ConsumerWidget {
     this.weatherSavedAt,
     this.travelSavedAt,
     this.depthGridPending = false,
+    this.depthGridAttribution,
+    this.depthGridEstimated = false,
     super.key,
   });
 
@@ -84,6 +86,8 @@ class WaterbodyCard extends ConsumerWidget {
   /// The on-demand depth grid is being computed; nothing is shown otherwise
   /// (no data means nothing extra on the card).
   final bool depthGridPending;
+  final String? depthGridAttribution;
+  final bool depthGridEstimated;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -194,6 +198,13 @@ class WaterbodyCard extends ConsumerWidget {
                       ),
                   ],
                 ),
+                if (depthGridEstimated)
+                  Text(l10n.depthEstimate, style: theme.textTheme.bodySmall),
+                if (depthGridAttribution case final String credit)
+                  Text(
+                    l10n.depthSources(credit),
+                    style: theme.textTheme.bodySmall,
+                  ),
                 if (expanded && depthGridPending)
                   Padding(
                     key: const ValueKey('depth-grid-pending'),
