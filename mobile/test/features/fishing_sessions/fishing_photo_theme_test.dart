@@ -163,8 +163,8 @@ void fishingPhotoThemeWidgetTests() {
             await tester.pumpAndSettle();
             final l = await AppLocalizations.delegate.load(const Locale('en'));
             final scheme = entry.value.colorScheme;
+            expect(find.byTooltip(l.fishingPlaceCapture), findsOneWidget);
             for (final label in [
-              l.fishingPlaceCapture,
               l.navMore,
               l.fishingEventCatch,
               l.fishingEventBite,

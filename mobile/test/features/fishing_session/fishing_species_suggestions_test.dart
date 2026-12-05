@@ -102,6 +102,24 @@ void main() {
         );
   }
 
+  test(
+    'remembers the selected fish for its owner and ranks it first',
+    () async {
+      final id = await start(point: GridPoint.rounded(64.2, 26));
+      await cache();
+      expect(
+        await suggestions.selectTarget('guest', 'Rutilus rutilus'),
+        isTrue,
+      );
+      expect(await suggestions.watchTarget('guest').first, 'Rutilus rutilus');
+      expect(await suggestions.watchTarget('another-owner').first, isNull);
+      final ranked = await suggestions.read('guest', id, bundle, now);
+      expect(ranked?.items.first.scientificName, 'Rutilus rutilus');
+      expect(await suggestions.selectTarget('guest', 'Esox lucius'), isTrue);
+      expect(await suggestions.watchTarget('guest').first, 'Esox lucius');
+    },
+  );
+
   test('selects only an eligible rig owned by the active session', () async {
     const rigId = '10000000-0000-4000-8000-000000000071';
     final id = await start();
@@ -497,6 +515,12 @@ void main() {
           .listen(output.add);
       await Future<void>.delayed(const Duration(milliseconds: 50));
       expect(output.last!.items.single.scientificName, species.first);
+      final count = output.length;
+      await db
+          .into(db.syncState)
+          .insert(SyncStateCompanion.insert(key: 'pull_cursor', value: '42'));
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(output, hasLength(count));
       await cache(local: [species.last]);
       await Future<void>.delayed(const Duration(milliseconds: 50));
       expect(output.last!.items.single.scientificName, species.last);

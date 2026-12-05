@@ -208,6 +208,7 @@ class DepthGrid {
     this.reliefCurrent = true,
     this.reliefPending = false,
     this.hasModelFallback = false,
+    this.hasPendingTiles = false,
   });
 
   factory fromJson(Map<String, Object?> json, {bool reliefPending = false}) =>
@@ -251,11 +252,12 @@ class DepthGrid {
   final bool reliefCurrent;
   final bool reliefPending;
   final bool hasModelFallback;
+  final bool hasPendingTiles;
 
   bool get hasCells => status == available && tiles.isNotEmpty;
 
   /// Queued or being computed: worth asking again a little later.
-  bool get isPending => status == pending || reliefPending;
+  bool get isPending => status == pending || reliefPending || hasPendingTiles;
 
   /// The cell under a point, or null where there is no depth.
   DepthCell? at(double latitude, double longitude) {

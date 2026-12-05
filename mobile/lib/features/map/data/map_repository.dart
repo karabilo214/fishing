@@ -104,6 +104,40 @@ class MapRepository {
         : WaterbodySummary.fromJson(data.first! as Map<String, Object?>);
   }
 
+  /// Downloads nearby public outlines by coarse cell and selects locally.
+  Future<WaterbodyFacts?> discoverAt(GridPoint point, GridPoint coarse) async {
+    final response = await _api.get(
+      '/waterbodies/nearby',
+      query: {
+        'lat': coarse.latitude,
+        'lon': coarse.longitude,
+        'radius_m': 1200,
+        'limit': 20,
+      },
+    );
+    final data = response['data']! as List<Object?>;
+    // Nearby already includes outlines. Resolve using the same geometry as
+    // the map without sending the precise device fix to the server.
+    WaterbodySummary? match;
+    var nearest = searchRadiusM.toDouble();
+    for (final raw in data) {
+      if (raw is! Map<String, Object?>) continue;
+      final geometry = raw['outline_preview'];
+      if (geometry is! Map<String, Object?>) continue;
+      final outline = Outline.fromGeoJson(geometry);
+      final distance = outline.contains(point.latitude, point.longitude)
+          ? 0.0
+          : outline.distanceMeters(point.latitude, point.longitude);
+      if (distance < nearest) {
+        nearest = distance;
+        match = WaterbodySummary.fromJson(raw);
+      }
+    }
+    return match == null
+        ? null
+        : await fetchAt(coarse.latitude, coarse.longitude, candidate: match);
+  }
+
   Future<WaterbodyDepths> depths(String waterbodyId) async {
     final response = await _api.get('/waterbodies/$waterbodyId/depths');
     return WaterbodyDepths.fromJson(response['data']! as Map<String, Object?>);

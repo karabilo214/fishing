@@ -7,6 +7,7 @@ namespace App\Modules\Ai\Infrastructure\Http;
 use App\Modules\Ai\Application\Privacy\InputDisclosure;
 use App\Shared\Contracts\Ai\AiCallFailure;
 use App\Shared\Contracts\Ai\AiModelCall;
+use App\Shared\Contracts\FishingHistory\ActiveFishingAdvice;
 use JsonException;
 use SensitiveParameter;
 use stdClass;
@@ -20,6 +21,7 @@ final class TransportPrompt
         InputDisclosure::PLACE_PHOTO_VERSION,
         InputDisclosure::CASTING_PHOTO_VERSION,
         InputDisclosure::COVERAGE_PHOTO_VERSION,
+        InputDisclosure::CONTEXT_PHOTO_VERSION,
     ];
 
     public static function instruction(#[SensitiveParameter] AiModelCall $call, string $provider): string
@@ -49,21 +51,35 @@ final class TransportPrompt
                 throw new AiCallFailure(allowFallback: false, dispatched: false);
             }
             if ($expected !== $input->schema_version
-                || ! is_array($input->photos ?? null) || count($input->photos) !== 1 || count($call->images) !== 1) {
+                || ! is_array($input->photos ?? null) || count($input->photos) > 1
+                || count($input->photos) !== count($call->images)
+                || ($input->photos === [] && $input->schema_version !== InputDisclosure::CONTEXT_PHOTO_VERSION)) {
                 throw new AiCallFailure(allowFallback: false, dispatched: false);
             }
             $allowed = ['schema_version','task_type','language','photos'];
-            if (in_array($input->schema_version, [InputDisclosure::PLACE_PHOTO_VERSION, InputDisclosure::CASTING_PHOTO_VERSION, InputDisclosure::COVERAGE_PHOTO_VERSION], true)) {
+            if (in_array($input->schema_version, [InputDisclosure::PLACE_PHOTO_VERSION, InputDisclosure::CASTING_PHOTO_VERSION, InputDisclosure::COVERAGE_PHOTO_VERSION, InputDisclosure::CONTEXT_PHOTO_VERSION], true)) {
                 $allowed[] = 'grid';
                 $allowed[] = 'facts';
                 if (($input->grid ?? null) !== 'frame-grid-3x3/v1' || ! ($input->facts ?? null) instanceof stdClass) {
                     throw new AiCallFailure(allowFallback: false, dispatched: false);
                 }
-                self::photoFacts($input->facts);
+                self::photoFacts($input->facts, $input->schema_version === InputDisclosure::CONTEXT_PHOTO_VERSION);
             }
-            if (in_array($input->schema_version, [InputDisclosure::CASTING_PHOTO_VERSION, InputDisclosure::COVERAGE_PHOTO_VERSION], true)) {
+            if (in_array($input->schema_version, [InputDisclosure::CASTING_PHOTO_VERSION, InputDisclosure::COVERAGE_PHOTO_VERSION, InputDisclosure::CONTEXT_PHOTO_VERSION], true)) {
                 $allowed = [...$allowed, 'casting_method', 'target_species', 'casting_candidates'];
                 self::castingFacts($input);
+            }
+            if ($input->schema_version === InputDisclosure::CONTEXT_PHOTO_VERSION) {
+                if (property_exists($input, 'frame_water_points')) {
+                    $allowed[] = 'frame_water_points';
+                    self::frameWaterPoints($input);
+                }
+                $allowed[] = 'activity';
+                self::photoActivity($input->activity ?? null);
+                if (property_exists($input, 'tackle')) {
+                    $allowed[] = 'tackle';
+                    self::photoTackle($input->tackle);
+                }
             }
             if ($input->schema_version === InputDisclosure::FISH_VISION_VERSION) {
                 $allowed[] = 'reference';
@@ -92,14 +108,16 @@ final class TransportPrompt
             if (!is_array($photos)) {
                 throw new AiCallFailure(allowFallback: false, dispatched: false);
             }
-            $descriptor = $photos[0];
-            if (! $descriptor instanceof stdClass || ($descriptor->id ?? null) !== 'photo_1' || ($descriptor->media_type ?? null) !== $call->images[0]->projection->mime) {
-                throw new AiCallFailure(allowFallback: false, dispatched: false);
-            }
-            $keys = array_keys(get_object_vars($descriptor));
-            sort($keys);
-            if ($keys !== ['id', 'media_type']) {
-                throw new AiCallFailure(allowFallback: false, dispatched: false);
+            if ($photos !== []) {
+                $descriptor = $photos[0];
+                if (! $descriptor instanceof stdClass || ($descriptor->id ?? null) !== 'photo_1' || ($descriptor->media_type ?? null) !== $call->images[0]->projection->mime) {
+                    throw new AiCallFailure(allowFallback: false, dispatched: false);
+                }
+                $keys = array_keys(get_object_vars($descriptor));
+                sort($keys);
+                if ($keys !== ['id', 'media_type']) {
+                    throw new AiCallFailure(allowFallback: false, dispatched: false);
+                }
             }
         }
         if ($call->images !== []) {
@@ -116,13 +134,13 @@ final class TransportPrompt
                     throw new AiCallFailure(allowFallback: false, dispatched: false);
                 }
             }
-        } elseif (in_array($input->schema_version, self::IMAGE_VERSIONS, true)) {
+        } elseif ($input->schema_version !== InputDisclosure::CONTEXT_PHOTO_VERSION && in_array($input->schema_version, self::IMAGE_VERSIONS, true)) {
             throw new AiCallFailure(allowFallback: false, dispatched: false);
         }
         if (($call->configuration->inputContractVersion === \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION) !== ($input->schema_version === InputDisclosure::HISTORY_VERSION)) {
             throw new AiCallFailure(allowFallback: false, dispatched: false);
         }
-        if (($call->configuration->inputContractVersion === \App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::INPUT) !== ($input->schema_version === InputDisclosure::NO_BITE_VERSION)) {
+        if (($call->configuration->inputContractVersion === ActiveFishingAdvice::INPUT) !== ($input->schema_version === InputDisclosure::NO_BITE_VERSION)) {
             throw new AiCallFailure(allowFallback: false, dispatched: false);
         }
         $noBiteInstruction = '';
@@ -148,7 +166,28 @@ final class TransportPrompt
                 . 'Saved conditions are historical forecasts, not measurements. Missing context is unknown. '
                 . 'Avoid blindly repeating negatively associated tactics; do not claim causation or guaranteed success.';
         }
-        return $call->configuration->instruction . $historyInstruction . $noBiteInstruction . "\n\nReturn exactly one JSON object conforming to the following JSON Schema. Do not use Markdown fences.\n" . $call->outputSchema;
+        $targetInstruction = in_array($input->schema_version, [InputDisclosure::NO_BITE_VERSION, InputDisclosure::CONTEXT_PHOTO_VERSION], true)
+            ? "\nWhen the session gives target_species, keep every recommendation and casting-point tactic focused on that species. Do not substitute species with a higher bite index. If there is limited evidence for the target, state the uncertainty and give a conditional tactic for that target."
+            : '';
+        $frameInstruction = property_exists($input, 'frame_water_points')
+            ? "\nFor frame_priorities, use only exact [x, y] pairs in frame_water_points. They are allowed points on visible water in this exact image, normalized from the top left. Copy both coordinates as given and use the matching 3x3 cell. Choose a different allowed point well apart for the alternative only if its visible surroundings support a distinct tactic. Do not move a point toward shore or infer depth at a point from the photo. If the list is empty or none fits, return empty frame_priorities and give useful general fishing advice from the available facts."
+            : '';
+        return $call->configuration->instruction . $frameInstruction . $historyInstruction . $noBiteInstruction . $targetInstruction . "\n\nReturn exactly one JSON object conforming to the following JSON Schema. Do not use Markdown fences.\n" . $call->outputSchema;
+    }
+
+    private static function frameWaterPoints(stdClass $input): void
+    {
+        $points = $input->frame_water_points;
+        if ($input->photos === [] || $input->casting_candidates !== [] || ! is_array($points) || count($points) > 27) {
+            throw new AiCallFailure(allowFallback: false, dispatched: false);
+        }
+        foreach ($points as $point) {
+            if (! is_array($point) || count($point) !== 2
+                || array_filter($point, static fn(mixed $value): bool
+                    => (! is_int($value) && ! is_float($value)) || ! is_finite((float) $value) || $value < 0.02 || $value > 0.98) !== []) {
+                throw new AiCallFailure(allowFallback: false, dispatched: false);
+            }
+        }
     }
 
     private static function castingFacts(stdClass $input): void
@@ -169,7 +208,7 @@ final class TransportPrompt
             $keys = array_keys(get_object_vars($candidate));
             sort($keys);
             $fields = ['depth_max_m', 'depth_min_m', 'distance_max_m', 'distance_min_m', 'id'];
-            if ($input->schema_version === InputDisclosure::COVERAGE_PHOTO_VERSION
+            if (in_array($input->schema_version, [InputDisclosure::COVERAGE_PHOTO_VERSION, InputDisclosure::CONTEXT_PHOTO_VERSION], true)
                 && property_exists($candidate, 'partial_depth_coverage')) {
                 if (! is_bool($candidate->partial_depth_coverage)) {
                     throw new AiCallFailure(allowFallback: false, dispatched: false);
@@ -196,7 +235,7 @@ final class TransportPrompt
             }
         }
     }
-    private static function photoFacts(stdClass $facts): void
+    private static function photoFacts(stdClass $facts, bool $withContext): void
     {
         $keys = array_keys(get_object_vars($facts));
         sort($keys);
@@ -205,13 +244,15 @@ final class TransportPrompt
             || ! $facts->sections instanceof stdClass || ! is_array($facts->gaps)) {
             throw new AiCallFailure(allowFallback: false, dispatched: false);
         }
+        $sessionSections = ['session', 'tackle', 'weather', 'astronomy', 'weather_alerts', 'local_depth'];
+        $sections = $withContext ? ['waterbody', 'depths', 'species', ...$sessionSections] : ['waterbody', 'depths'];
         foreach ($facts->gaps as $gap) {
-            if (! is_string($gap) || ! in_array($gap, ['waterbody', 'depths'], true)) {
+            if (! is_string($gap) || ! in_array($gap, $sections, true)) {
                 throw new AiCallFailure(allowFallback: false, dispatched: false);
             }
         }
         foreach (get_object_vars($facts->sections) as $name => $section) {
-            if (! in_array($name, ['waterbody', 'depths'], true) || ! $section instanceof stdClass) {
+            if (! in_array($name, $sections, true) || ! $section instanceof stdClass) {
                 throw new AiCallFailure(allowFallback: false, dispatched: false);
             }
             $keys = array_keys(get_object_vars($section));
@@ -236,8 +277,21 @@ final class TransportPrompt
             if (! $section->data instanceof stdClass) {
                 throw new AiCallFailure(allowFallback: false, dispatched: false);
             }
+            if (in_array($name, $sessionSections, true)) {
+                if (!(new InputDisclosure())->matchesPhotoContextSection($name, $section->data)) {
+                    throw new AiCallFailure(allowFallback: false, dispatched: false);
+                }
+                continue;
+            }
+            if ($name === 'species') {
+                self::photoSpecies($section->data);
+                continue;
+            }
             $allowed = $name === 'waterbody' ? ['country_code', 'kind', 'area_m2']
                 : ['mode', 'mean_depth_m', 'mean_depth_status', 'deepest_measured_class_m', 'spatial_zones_included'];
+            if ($withContext && $name === 'waterbody') {
+                $allowed = [...$allowed, 'name', 'catalogue_latitude', 'catalogue_longitude'];
+            }
             foreach (get_object_vars($section->data) as $key => $value) {
                 if (! in_array($key, $allowed, true)) {
                     throw new AiCallFailure(allowFallback: false, dispatched: false);
@@ -246,6 +300,10 @@ final class TransportPrompt
                     continue;
                 }
                 $valid = match ($key) {
+                    'name' => is_string($value) && mb_strlen($value) <= 160 && preg_match('/^[^\p{C}]+$/uD', $value) === 1,
+                    'catalogue_latitude', 'catalogue_longitude' => (is_int($value) || is_float($value))
+                        && is_finite((float) $value) && abs($value) <= ($key === 'catalogue_latitude' ? 90 : 180)
+                        && (float) $value === round($value, 1),
                     'country_code' => is_string($value) && preg_match('/^[A-Z]{2}$/D', $value) === 1,
                     'kind' => in_array($value, ['lake', 'river', 'reservoir', 'regulated_lake', 'pond', 'canal', 'unknown'], true),
                     'mode' => in_array($value, ['A', 'B', 'C'], true),
@@ -254,6 +312,82 @@ final class TransportPrompt
                     default => (is_int($value) || is_float($value)) && is_finite((float) $value),
                 };
                 if (! $valid) {
+                    throw new AiCallFailure(allowFallback: false, dispatched: false);
+                }
+            }
+        }
+    }
+
+    private static function photoTackle(mixed $tackle): void
+    {
+        if (! is_array($tackle) || ! array_is_list($tackle) || count($tackle) > 1000) {
+            throw new AiCallFailure(allowFallback: false, dispatched: false);
+        }
+        foreach ($tackle as $i => $item) {
+            if (! $item instanceof stdClass || ($item->id ?? null) !== 'tackle_' . ($i + 1)
+                || array_diff(array_keys(get_object_vars($item)), ['id', 'data']) !== []
+                || !($item->data ?? null) instanceof stdClass
+                || !(new InputDisclosure())->matchesPhotoTackle($item->data)) {
+                throw new AiCallFailure(allowFallback: false, dispatched: false);
+            }
+        }
+    }
+
+    private static function photoActivity(mixed $activity): void
+    {
+        if (! is_array($activity) || ! array_is_list($activity) || count($activity) > 5) {
+            throw new AiCallFailure(allowFallback: false, dispatched: false);
+        }
+        $seen = [];
+        foreach ($activity as $entry) {
+            if (! $entry instanceof stdClass || array_diff(array_keys(get_object_vars($entry)), ['species', 'index', 'regional', 'physiology']) !== []
+                || ! is_string($entry->species ?? null) || preg_match('/^[A-Z][a-z]{1,40} [a-z]{1,40}$/D', $entry->species) !== 1
+                || isset($seen[$entry->species]) || ! is_bool($entry->regional ?? null)) {
+                throw new AiCallFailure(allowFallback: false, dispatched: false);
+            }
+            $index = $entry->index ?? null;
+            if ((! is_int($index) && ! is_float($index)) || ! is_finite((float) $index) || $index < 0 || $index > 100) {
+                throw new AiCallFailure(allowFallback: false, dispatched: false);
+            }
+            if (property_exists($entry, 'physiology')) {
+                if (! $entry->physiology instanceof stdClass) {
+                    throw new AiCallFailure(allowFallback: false, dispatched: false);
+                }
+                foreach (get_object_vars($entry->physiology) as $component => $value) {
+                    if (! in_array($component, ActiveFishingAdvice::PHYSIOLOGY_COMPONENTS, true)
+                        || (! is_int($value) && ! is_float($value))
+                        || ! is_finite((float) $value) || $value < 0 || $value > 1) {
+                        throw new AiCallFailure(allowFallback: false, dispatched: false);
+                    }
+                }
+            }
+            $seen[$entry->species] = true;
+        }
+    }
+
+    private static function photoSpecies(stdClass $data): void
+    {
+        if (array_diff(array_keys(get_object_vars($data)), ['status', 'species', 'basin_species', 'truncated', 'checked_at']) !== []
+            || ! in_array($data->status ?? null, ['observed', 'unknown'], true)
+            || ! is_bool($data->truncated ?? null) || ! self::photoInstant($data->checked_at ?? null)) {
+            throw new AiCallFailure(allowFallback: false, dispatched: false);
+        }
+        foreach (['species', 'basin_species'] as $key) {
+            $entries = $data->{$key} ?? [];
+            if (! is_array($entries) || ! array_is_list($entries) || count($entries) > 12) {
+                throw new AiCallFailure(allowFallback: false, dispatched: false);
+            }
+            $allowed = $key === 'species' ? ['scientific_name', 'habitat'] : ['scientific_name', 'habitat', 'presence_scope'];
+            foreach ($entries as $entry) {
+                if (! $entry instanceof stdClass || array_diff(array_keys(get_object_vars($entry)), $allowed) !== []
+                    || ! is_string($entry->scientific_name ?? null) || preg_match('/^[A-Z][a-z]{1,40} [a-z]{1,40}$/D', $entry->scientific_name) !== 1
+                    || ($key === 'basin_species' && ! in_array($entry->presence_scope ?? null, ['basin_context', 'river_context'], true))) {
+                    throw new AiCallFailure(allowFallback: false, dispatched: false);
+                }
+                if (property_exists($entry, 'habitat')
+                    && (! $entry->habitat instanceof stdClass
+                        || array_diff(array_keys(get_object_vars($entry->habitat)), ['freshwater', 'lakes', 'streams']) !== []
+                        || array_filter(get_object_vars($entry->habitat), static fn(mixed $value): bool => ! is_bool($value)) !== [])) {
                     throw new AiCallFailure(allowFallback: false, dispatched: false);
                 }
             }

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 626" role="img" aria-labelledby="title desc">
+  <title id="title">Координаты маркеров ответа ИИ</title>
+  <desc id="desc">Основная точка на суше. Дополнительная слишком близко к границе воды. Обе точки скрыты приложением.</desc>
+  <rect width="700" height="626" fill="white"/>
+  <g font-family="sans-serif" fill="#172331">
+    <text x="30" y="32" font-size="22" font-weight="bold">Проверка координат на кадре</text>
+    <rect x="30" y="56" width="640" height="480" fill="#f4f5f5" stroke="#73808c"/>
+    <path d="M243.33 56v480 M456.67 56v480 M30 216h640 M30 376h640" fill="none" stroke="#ced5dd"/>
+    <polygon points="44.2,307.7 162.7,307.7 233.3,319.6 534.3,330.2 459.0,344.4 408.1,374.1 428.8,393.0 472.7,421.5 450.1,444.0 417.0,519.3 42.4,519.3" fill="#b9dcf1" stroke="#317197" stroke-width="2"/>
+    <text x="88" y="461" font-size="17">Размеченная вода</text>
+    <circle cx="586.8" cy="449.6" r="8" fill="#10774a" stroke="white" stroke-width="2"/>
+    <text x="586.8" y="435.6" text-anchor="middle" font-size="15" font-weight="bold">C3</text>
+    <circle cx="452.4" cy="430.4" r="8" fill="#a96500" stroke="white" stroke-width="2"/>
+    <text x="452.4" y="416.4" text-anchor="middle" font-size="15" font-weight="bold">B3</text>
+    <circle cx="40" cy="561" r="6" fill="#10774a"/>
+    <text x="56" y="566" font-size="16">C3 · Основная · на суше</text>
+    <circle cx="40" cy="587" r="6" fill="#a96500"/>
+    <text x="56" y="592" font-size="16">B3 · Дополнительная · у края воды</text>
+  </g>
+</svg>

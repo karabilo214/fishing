@@ -25,7 +25,7 @@ final readonly class NoBiteInputs
     {
         $input = $source['input'];
         $scope = NoBiteScope::normalize($scope);
-        if ($scope !== []) {
+        if (array_key_exists('waterbody_id', $scope)) {
             $input['waterbody_id'] = $scope['waterbody_id'];
             $input['section'] = null;
             $input['point'] = $scope['selected_point'];

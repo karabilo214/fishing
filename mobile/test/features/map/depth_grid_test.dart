@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_location_context.dart';
 import 'package:fishtactix/features/map/data/depth_grid_repository.dart';
 import 'package:fishtactix/features/map/domain/depth_area.dart';
 import 'package:fishtactix/features/map/domain/depth_grid.dart';
@@ -95,6 +96,35 @@ Map<String, Object?> statusJson(String status) => {
 };
 
 void main() {
+  test('depth summary keeps covered bands and open ranges only', () {
+    final json = gridJson();
+    final tile = DepthGridTile.fromJson(
+      (json['tiles']! as List<Object?>).single! as Map<String, Object?>,
+    );
+    final area = DepthArea.around(
+      json['waterbody_id']! as String,
+      61.002,
+      24.001,
+    )!;
+    final bands = summarizeFishingDepths([tile], area);
+    expect(bands, hasLength(2));
+    expect(bands.first.toJson(), {
+      'from_m': 0,
+      'to_m': 20,
+      'min_m': 0.5,
+      'max_m': null,
+      'cells': 4,
+    });
+    expect(bands.last.toJson(), {
+      'from_m': 20,
+      'to_m': 40,
+      'min_m': 0,
+      'max_m': 0.5,
+      'cells': 1,
+    });
+    expect(summarizeFishingDepths(const [], area), isEmpty);
+  });
+
   test('public cells cover the same radius on either side of the dateline', () {
     const id = '11111111-1111-4111-8111-111111111111';
     final area = DepthArea.around(id, 61, 179.998)!;
@@ -347,6 +377,34 @@ void main() {
         );
         final far = DepthArea.around(id, 61.0099, 24.002)!;
         expect(await offline.savedArea(far), isNull);
+      },
+    );
+
+    test(
+      'keeps a partial fused grid visible while another tile is pending',
+      () async {
+        const id = '11111111-1111-4111-8111-111111111111';
+        final area = DepthArea.around(id, 61.00195, 24.00105)!;
+        final api = _FakeApi(null)
+          ..tileResponse = (_) => {
+            'waterbody_id': id,
+            'fused_enabled': true,
+            'model_enabled': true,
+            'tiles': [
+              for (final key in area.tileKeys)
+                {
+                  'key': key,
+                  'status': key == '15100.9888' ? 'available' : 'pending',
+                  'modelled': false,
+                  'grid': key == '15100.9888' ? gridJson() : null,
+                },
+            ],
+          };
+        final repo = DepthGridRepository(api, directory: () async => dir);
+        final grid = (await repo.refreshArea(area, forCasting: true))!;
+        expect(grid.hasCells, isTrue);
+        expect(grid.isPending, isTrue);
+        expect(grid.at(61.00195, 24.00105)?.minM, .5);
       },
     );
 

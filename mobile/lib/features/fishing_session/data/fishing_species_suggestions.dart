@@ -20,6 +20,7 @@ import 'package:fishtactix/features/hydrology/domain/surface_temperature.dart';
 import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/species/domain/angling_species.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -82,8 +83,9 @@ List<FishingSpeciesSuggestion> rankFishingSpecies(
 }
 
 List<FishingSpeciesSuggestion> _rankAssessments(
-  Map<String, HybridAssessment> assessments,
-) {
+  Map<String, HybridAssessment> assessments, {
+  String? targetSpecies,
+}) {
   final ranked =
       [
         for (final entry in assessments.entries)
@@ -93,6 +95,10 @@ List<FishingSpeciesSuggestion> _rankAssessments(
               assessment: entry.value,
             ),
       ]..sort((a, b) {
+        final targetOrder =
+            (b.scientificName == targetSpecies ? 1 : 0) -
+            (a.scientificName == targetSpecies ? 1 : 0);
+        if (targetOrder != 0) return targetOrder;
         final order = b.index.compareTo(a.index);
         return order == 0
             ? a.scientificName.compareTo(b.scientificName)
@@ -112,6 +118,14 @@ final fishingSpeciesSuggestionsRepositoryProvider =
       ref.onDispose(repository.dispose);
       return repository;
     });
+
+final StreamProviderFamily<String?, String> fishingTargetProvider =
+    StreamProvider.autoDispose.family((ref, owner) {
+      ref.watch(mediaOwnerContextProvider);
+      return ref
+          .watch(fishingSpeciesSuggestionsRepositoryProvider)
+          .watchTarget(owner);
+    });
 // Explicit family arguments identify the owner-scoped session.
 // ignore: specify_nonobvious_property_types
 final fishingSpeciesSuggestionsProvider = StreamProvider.autoDispose
@@ -120,19 +134,24 @@ final fishingSpeciesSuggestionsProvider = StreamProvider.autoDispose
       final bundle = ref.watch(hybridBundleProvider).value;
       final now = ref.watch(activityClockProvider).value;
       if (bundle == null || now == null) return Stream.value(null);
-      final context = ref
-          .watch(fishingForecastContextProvider(key))
-          .asData
-          ?.value;
-      final section = context?.input?.section;
-      if (context?.waterbodyId case final String id) {
-        ref.watch(
+      final context = ref.watch(
+        fishingForecastContextProvider(key).select((state) {
+          final input = state.asData?.value?.input;
+          return (waterbody: input?.waterbodyId, section: input?.section);
+        }),
+      );
+      final section = context.section;
+      if (context.waterbody case final String id) {
+        // Keep section weather refresh active. The assessment stream reads
+        // relevant weather writes directly from the database.
+        ref.listen(
           waterbodyFactsProvider((
             id: id,
             section: section == null
                 ? null
                 : (latitude: section.latitude, longitude: section.longitude),
           )),
+          (_, _) {},
         );
       }
       return ref
@@ -169,6 +188,50 @@ class FishingSpeciesSuggestionsRepository {
 
   static String contextKey(String owner, String id) =>
       'fishing-forecast-context/v1/$owner/$id';
+  static String _targetKey(String owner) => 'fishing-target/v1/$owner';
+
+  Future<bool> selectTarget(String owner, String scientificName) async {
+    final target = freshwaterAnglingName(scientificName);
+    if (target == null) return false;
+    final captured = epoch();
+    final generation = await _generation();
+    return await db.transaction(() async {
+      if (!await _allowed(owner, captured, generation)) return false;
+      await db
+          .into(db.syncState)
+          .insertOnConflictUpdate(
+            SyncStateCompanion.insert(key: _targetKey(owner), value: target),
+          );
+      if (!await _allowed(owner, captured, generation)) {
+        throw const FormatException('Fishing target owner changed.');
+      }
+      return true;
+    });
+  }
+
+  Stream<String?> watchTarget(String owner) async* {
+    final captured = epoch();
+    final generation = await _generation();
+    yield* (db.select(db.syncState)..where(
+          (row) => row.key.isIn([
+            _targetKey(owner),
+            'account',
+            'guest_mode',
+            'session_ending',
+            'session_generation',
+          ]),
+        ))
+        .watch()
+        .asyncMap((rows) async {
+          if (!await _allowed(owner, captured, generation)) return null;
+          final value = rows
+              .where((row) => row.key == _targetKey(owner))
+              .firstOrNull
+              ?.value;
+          return value == null ? null : freshwaterAnglingName(value);
+        })
+        .distinct();
+  }
 
   Future<List<FishingEventRow>> _pointChanges(String owner, String id) =>
       (db.select(db.fishingEvents)
@@ -308,27 +371,15 @@ class FishingSpeciesSuggestionsRepository {
     }
     final captured = epoch();
     final generation = await _generation();
-    yield* db
-        .customSelect(
-          'SELECT 1 AS fishing_forecast_context WHERE ? = ? AND ? = ?',
-          variables: [
-            Variable<String>(owner),
-            Variable<String>(owner),
-            Variable<String>(id),
-            Variable<String>(id),
-          ],
-          readsFrom: {db.fishingSessions, db.fishingEvents, db.syncState},
-        )
-        .watch()
-        .asyncMap(
-          (_) => db.transaction(() async {
-            if (!await _allowed(owner, captured, generation)) return null;
-            final session = await _active(owner, id);
-            if (session == null) return null;
-            final context = await _context(owner, id, session.input);
-            return await _allowed(owner, captured, generation) ? context : null;
-          }),
-        );
+    yield* _watchInputs(owner, id).asyncMap(
+      (_) => db.transaction(() async {
+        if (!await _allowed(owner, captured, generation)) return null;
+        final session = await _active(owner, id);
+        if (session == null) return null;
+        final context = await _context(owner, id, session.input);
+        return await _allowed(owner, captured, generation) ? context : null;
+      }),
+    );
   }
 
   Future<bool> selectRig(String owner, String id, String? rigId) async {
@@ -424,22 +475,100 @@ class FishingSpeciesSuggestionsRepository {
       yield null;
       return;
     }
-    yield* db
+    yield* _watchInputs(
+      owner,
+      id,
+      includeAssessment: true,
+    ).asyncMap((_) => _read(owner, id, bundle, now, captured, generation));
+  }
+
+  Stream<String> _watchInputs(
+    String owner,
+    String id, {
+    bool includeAssessment = false,
+  }) {
+    final assessment = includeAssessment
+        ? '''
+          UNION ALL
+          SELECT 'rig', id, payload FROM tackle_items WHERE owner_id = ?1 AND
+            id = (SELECT value FROM sync_state WHERE key = ?5)
+          UNION ALL
+          SELECT 'fish', waterbody_id, json_array(fetched_at, payload)
+            FROM waterbody_fish_snapshots
+            WHERE waterbody_id IN (SELECT id FROM bodies)
+          UNION ALL
+          SELECT 'waterbody', id,
+            json_array(details, depths, weather, weather_fetched_at)
+            FROM waterbody_cards WHERE id IN (SELECT id FROM bodies)
+          UNION ALL
+          SELECT 'weather', kind,
+            json_array(latitude, longitude, fetched_at, payload)
+            FROM weather_snapshots WHERE kind = 'forecast'
+              OR kind LIKE 'river-weather/%' OR kind LIKE ?6
+          UNION ALL
+          SELECT 'assessment-state', key, value FROM sync_state
+            WHERE key IN (?5, ?8) OR key LIKE ?7
+              OR key LIKE 'fishing-experience-history/v1/%'
+          '''
+        : '';
+    return db
         .customSelect(
-          'SELECT 1 AS fishing_species_suggestions WHERE ? = ?',
-          variables: [Variable<String>(owner), Variable<String>(owner)],
+          '''
+          WITH session AS (
+            SELECT * FROM fishing_sessions WHERE owner_id = ?1 AND id = ?2
+          ), bodies(id) AS (
+            SELECT json_extract(
+              CASE WHEN json_valid(payload) THEN payload END,
+              '\$.input.waterbody_id'
+            ) FROM session
+            UNION
+            SELECT json_extract(
+              CASE WHEN json_valid(value) THEN value END,
+              '\$.input.waterbody_id'
+            ) FROM sync_state WHERE key = ?3
+          )
+          SELECT 'session' AS source, id,
+            json_array(status, version, started_at, ended_at, payload) AS value
+            FROM session
+          UNION ALL
+          SELECT 'point', id,
+            json_array(version, deleted, occurred_at, local_ordinal, payload)
+            FROM fishing_events WHERE owner_id = ?1 AND session_id = ?2
+              AND type = ?4
+          UNION ALL
+          SELECT 'state', key, value FROM sync_state WHERE key IN (
+            ?3, 'account', 'guest_mode', 'session_ending', 'session_generation'
+          )
+          $assessment
+          ORDER BY source, id
+          ''',
+          variables: [
+            Variable.withString(owner),
+            Variable.withString(id),
+            Variable.withString(contextKey(owner, id)),
+            Variable.withString(FishingEventType.pointChange.wire),
+            if (includeAssessment) ...[
+              Variable.withString(fishingRigKey(owner, id)),
+              Variable.withString('${ActivityWeatherRepository.prefix}%'),
+              Variable.withString('${SurfaceTemperatureRepository.prefix}%'),
+              Variable.withString(_targetKey(owner)),
+            ],
+          ],
           readsFrom: {
             db.fishingSessions,
             db.fishingEvents,
-            db.waterbodyFishSnapshots,
-            db.tackleItems,
-            db.waterbodyCards,
-            db.weatherSnapshots,
             db.syncState,
+            if (includeAssessment) ...{
+              db.waterbodyFishSnapshots,
+              db.tackleItems,
+              db.waterbodyCards,
+              db.weatherSnapshots,
+            },
           },
         )
         .watch()
-        .asyncMap((_) => _read(owner, id, bundle, now, captured, generation));
+        .map((rows) => jsonEncode([for (final row in rows) row.data]))
+        .distinct();
   }
 
   Future<String?> _generation() =>
@@ -609,10 +738,16 @@ class FishingSpeciesSuggestionsRepository {
           point.latitude,
           point.longitude,
         );
-        final state = await (db.select(
-          db.syncState,
-        )..where((r) => r.key.isIn([thermalKey, historyKey]))).get();
+        final state =
+            await (db.select(db.syncState)..where(
+                  (r) =>
+                      r.key.isIn([thermalKey, historyKey, _targetKey(owner)]),
+                ))
+                .get();
         final values = {for (final r in state) r.key: r.value};
+        final target =
+            values[_targetKey(owner)] ??
+            session.input.targetSpecies?.scientificName;
         SurfaceTemperature? temperature;
         final saved = values[thermalKey];
         if (saved != null) {
@@ -660,7 +795,10 @@ class FishingSpeciesSuggestionsRepository {
             (name: fish.scientificName, family: fish.family),
         ]);
         return () async {
-          final items = _rankAssessments(await bundle.assess(request));
+          final items = _rankAssessments(
+            await bundle.assess(request),
+            targetSpecies: target,
+          );
           return FishingSpeciesSuggestions(
             assessedAt: now,
             waterbodyId: body,

@@ -1,5 +1,3 @@
-import 'package:fishtactix/core/widgets/explanation_button.dart';
-import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A frame-relative grid. It carries no geographic or depth information.
@@ -19,12 +17,16 @@ class FishingPhotoStage extends StatelessWidget {
     required this.onMore,
     this.photoAspectRatio = 1,
     this.castingOverlay,
+    this.depthOverlay,
+    this.photoSettings,
     super.key,
   });
 
   final Widget? photo;
   final double photoAspectRatio;
   final Widget? castingOverlay;
+  final Widget? depthOverlay;
+  final Widget? photoSettings;
   final bool hasPhoto;
   final bool showGrid;
   final String title;
@@ -51,66 +53,88 @@ class FishingPhotoStage extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (hasPhoto)
-              SizedBox(
-                height: scaled > 1.5 ? 480 : 360,
-                child: Center(
-                  child: AspectRatio(
-                    aspectRatio: photoAspectRatio,
-                    child: Stack(
-                      key: const ValueKey('fishing-photo-frame'),
-                      fit: StackFit.expand,
+            Stack(
+              children: [
+                if (hasPhoto)
+                  SizedBox(
+                    height: scaled > 1.5 ? 480 : 360,
+                    child: Center(
+                      child: AspectRatio(
+                        aspectRatio: photoAspectRatio,
+                        child: Stack(
+                          key: const ValueKey('fishing-photo-frame'),
+                          fit: StackFit.expand,
+                          children: [
+                            if (photo case final image?)
+                              RepaintBoundary(child: image),
+                            if (showGrid)
+                              const IgnorePointer(
+                                key: ValueKey('fishing-photo-grid'),
+                                child: _FrameGrid(),
+                              ),
+                            if (depthOverlay != null)
+                              IgnorePointer(
+                                key: const ValueKey('fishing-photo-depth'),
+                                child: depthOverlay,
+                              ),
+                            if (castingOverlay != null)
+                              KeyedSubtree(
+                                key: const ValueKey('fishing-photo-casting'),
+                                child: castingOverlay!,
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  )
+                else
+                  Container(
+                    constraints: const BoxConstraints(minHeight: 360),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          colors.surface,
+                          Color.alphaBlend(
+                            colors.primary.withValues(alpha: .12),
+                            colors.surface,
+                          ),
+                        ],
+                      ),
+                    ),
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: 16,
                       children: [
-                        ?photo,
-                        if (showGrid) const IgnorePointer(child: _FrameGrid()),
-                        if (castingOverlay != null)
-                          IgnorePointer(child: castingOverlay),
+                        Icon(
+                          Icons.add_a_photo_outlined,
+                          size: 64,
+                          color: colors.onSurface,
+                        ),
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.titleLarge
+                              ?.copyWith(color: colors.onSurface),
+                        ),
+                        IconButton.filled(
+                          key: const ValueKey('fishing-place-camera'),
+                          onPressed: onCapture,
+                          style: IconButton.styleFrom(
+                            minimumSize: const Size(56, 56),
+                          ),
+                          icon: const Icon(Icons.camera_alt_outlined),
+                          tooltip: captureLabel,
+                        ),
                       ],
                     ),
                   ),
-                ),
-              )
-            else
-              Container(
-                constraints: const BoxConstraints(minHeight: 360),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      colors.surface,
-                      Color.alphaBlend(
-                        colors.primary.withValues(alpha: .12),
-                        colors.surface,
-                      ),
-                    ],
-                  ),
-                ),
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: 16,
-                  children: [
-                    Icon(
-                      Icons.add_a_photo_outlined,
-                      size: 64,
-                      color: colors.onSurface,
-                    ),
-                    Text(
-                      title,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleLarge
-                          ?.copyWith(color: colors.onSurface),
-                    ),
-                    FilledButton.icon(
-                      key: const ValueKey('fishing-place-camera'),
-                      onPressed: onCapture,
-                      icon: const Icon(Icons.camera_alt_outlined),
-                      label: Text(captureLabel, textAlign: TextAlign.center),
-                    ),
-                  ],
-                ),
-              ),
+                if (photoSettings != null)
+                  Positioned(top: 12, right: 4, child: photoSettings!),
+              ],
+            ),
             Padding(
               padding: const EdgeInsets.all(12),
               child: Wrap(
@@ -125,31 +149,25 @@ class FishingPhotoStage extends StatelessWidget {
                       icon: Icons.camera_alt_outlined,
                       onPressed: onCapture,
                     ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _StageControl(
-                        label: gridLabel,
-                        icon: showGrid ? Icons.grid_on : Icons.grid_off,
-                        onPressed: hasPhoto ? onGrid : null,
-                      ),
-                      ExplanationButton(
-                        key: const ValueKey('fishing-grid-help'),
-                        title: gridLabel,
-                        message: AppLocalizations.of(context)
-                            .fishingStageGridNotice,
-                      ),
-                    ],
+                  _StageControl(
+                    key: const ValueKey('fishing-place-grid'),
+                    label: gridLabel,
+                    icon: showGrid ? Icons.grid_on : Icons.grid_off,
+                    onPressed: hasPhoto ? onGrid : null,
                   ),
                   _StageControl(
                     key: const ValueKey('fishing-place-depths'),
                     label: depthLabel,
-                    icon: Icons.layers_outlined,
+                    icon: depthOverlay == null
+                        ? Icons.layers_outlined
+                        : Icons.layers,
+                    selected: depthOverlay != null,
                     onPressed: onDepth,
                   ),
                   _StageControl(
                     key: const ValueKey('fishing-place-more'),
                     label: moreLabel,
+                    showLabel: true,
                     icon: Icons.more_horiz,
                     onPressed: onMore,
                   ),
@@ -168,24 +186,49 @@ class _StageControl extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.selected,
+    this.showLabel = false,
     super.key,
   });
   final String label;
   final IconData icon;
   final VoidCallback? onPressed;
+  final bool? selected;
+  final bool showLabel;
 
   @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-    style: OutlinedButton.styleFrom(
-      backgroundColor: Theme.of(context).colorScheme.surface
-          .withValues(alpha: 0.82),
-      minimumSize: const Size(48, 48),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-    ),
-    onPressed: onPressed,
-    icon: Icon(icon, size: 20),
-    label: Text(label),
-  );
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final background = selected == true
+        ? colors.primaryContainer
+        : colors.surface.withValues(alpha: 0.82);
+    if (showLabel) {
+      return OutlinedButton.icon(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: background,
+          minimumSize: const Size(48, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        ),
+        onPressed: onPressed,
+        icon: Icon(icon, size: 20),
+        label: Text(label),
+      );
+    }
+    return Semantics(
+      selected: selected,
+      child: IconButton.outlined(
+        tooltip: label,
+        style: IconButton.styleFrom(
+          backgroundColor: background,
+          foregroundColor: colors.onSurface,
+          disabledForegroundColor: colors.onSurface.withValues(alpha: .38),
+          minimumSize: const Size(48, 48),
+        ),
+        onPressed: onPressed,
+        icon: Icon(icon, size: 20),
+      ),
+    );
+  }
 }
 
 class _FrameGrid extends StatelessWidget {

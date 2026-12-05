@@ -1,5 +1,7 @@
 import 'package:fishtactix/features/fishing_session/domain/fishing_photo_projection.dart';
 
+enum CastingPriority { low, medium, high }
+
 class CastingPhotoZone {
   const new({
     required this.polygon,

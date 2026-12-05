@@ -18,6 +18,12 @@ final class VisionContracts
             'ai-place-photo-analysis-input/v1' => ['ai-place-photo-analysis-output/v1', InputDisclosure::PLACE_PHOTO_VERSION],
             'ai-place-photo-analysis-input/v2' => ['ai-place-photo-analysis-output/v2', InputDisclosure::CASTING_PHOTO_VERSION],
             'ai-place-photo-analysis-input/v3' => ['ai-place-photo-analysis-output/v2', InputDisclosure::COVERAGE_PHOTO_VERSION],
+            'ai-place-photo-analysis-input/v4' => [
+                in_array($configuration->outputContractVersion, ['ai-place-photo-analysis-output/v4', 'ai-place-photo-analysis-output/v5'], true)
+                    ? $configuration->outputContractVersion
+                    : 'ai-place-photo-analysis-output/v3',
+                InputDisclosure::CONTEXT_PHOTO_VERSION,
+            ],
             default => null,
         };
         if ($photoPair !== null || str_starts_with($configuration->outputContractVersion, 'ai-place-photo-analysis-output/')) {

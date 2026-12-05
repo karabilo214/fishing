@@ -9,11 +9,13 @@ import 'package:fishtactix/features/fishing_session/data/fishing_camera_capture.
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_camera_pose.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_photo_alignment.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/media/data/local_media_references.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
+import 'package:fishtactix/features/media/data/media_vault.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -66,16 +68,40 @@ final fishingPlacePhotosProvider = StreamProvider.autoDispose
           .watchPhotos(key.owner, key.id);
     });
 
-// Gate updates invalidate previews without requesting remote bytes.
-// Generic result/key arguments specify this internal stream type.
+typedef FishingPlaceImageKey = ({String owner, String photoId, bool thumbnail});
+typedef _PlaceImageGate = ({String? mediaId, String fingerprint});
+
+// Drift invalidates by table. Compare only the records that gate this preview.
 // ignore: specify_nonobvious_property_types
-final _placeImageChangesProvider = StreamProvider.autoDispose
-    .family<int, String>((ref, owner) {
-      var revision = 0;
+final _placeImageGateProvider = StreamProvider.autoDispose
+    .family<_PlaceImageGate, ({String owner, String photoId})>((ref, key) {
       final db = ref.watch(appDatabaseProvider);
       return db
           .customSelect(
-            'SELECT 1 AS fishing_place_image_gate_changed',
+            '''
+            WITH photo AS (
+              SELECT * FROM fishing_place_photos WHERE owner_id = ?1 AND id = ?2
+            )
+            SELECT 'photo' AS source, media_id AS id,
+              json_array(session_id, version, deleted, payload) AS value
+              FROM photo
+            UNION ALL
+            SELECT 'session', key, value FROM sync_state
+              WHERE key IN (
+                'account', 'guest_mode', 'session_ending', 'session_generation'
+              )
+            UNION ALL
+            SELECT 'guard', media_id, token FROM media_deletion_guards
+              WHERE owner_id = ?1 AND media_id = (SELECT media_id FROM photo)
+            UNION ALL
+            SELECT 'intent', id, photo_ids FROM tackle_media_intents
+              WHERE owner_id = ?1 AND action = 'delete'
+            ORDER BY source, id
+            ''',
+            variables: [
+              Variable.withString(key.owner),
+              Variable.withString(key.photoId),
+            ],
             readsFrom: {
               db.fishingPlacePhotos,
               db.mediaDeletionGuards,
@@ -84,20 +110,74 @@ final _placeImageChangesProvider = StreamProvider.autoDispose
             },
           )
           .watch()
-          .map((_) => ++revision);
+          .map(
+            (rows) => (
+              mediaId: rows
+                  .where((row) => row.read<String>('source') == 'photo')
+                  .firstOrNull
+                  ?.read<String>('id'),
+              fingerprint: jsonEncode([for (final row in rows) row.data]),
+            ),
+          )
+          .distinct();
     });
-typedef FishingPlaceImageKey = ({String owner, String photoId, bool thumbnail});
+
+// The family arguments specify the selected asset and job records.
+// ignore: specify_nonobvious_property_types
+final _placeImageMediaProvider = StreamProvider.autoDispose
+    .family<({String? asset, String? job}), ({String owner, String mediaId})>((
+      ref,
+      key,
+    ) {
+      final vault = ref.watch(mediaVaultProvider);
+      return vault
+          .customSelect(
+            '''
+            SELECT
+              (SELECT payload FROM vault_assets WHERE owner_id = ?1 AND id = ?2)
+                AS asset,
+              (SELECT payload FROM vault_jobs
+                WHERE owner_id = ?1 AND asset_id = ?2) AS job
+            ''',
+            variables: [
+              Variable.withString(key.owner),
+              Variable.withString(key.mediaId),
+            ],
+            readsFrom: {vault.vaultAssets, vault.vaultJobs},
+          )
+          .watchSingle()
+          .map(
+            (row) => (
+              asset: row.readNullable<String>('asset'),
+              job: row.readNullable<String>('job'),
+            ),
+          )
+          .distinct();
+    });
+
 // Explicit family key/result types define the local-only preview API.
 // ignore: specify_nonobvious_property_types
 final fishingPlaceImageProvider = FutureProvider.autoDispose
-    .family<Uint8List?, FishingPlaceImageKey>((ref, key) {
-      ref
-        ..watch(mediaOwnerContextProvider)
-        ..watch(mediaAssetsProvider(key.owner))
-        ..watch(_placeImageChangesProvider(key.owner));
-      return ref
-          .watch(fishingPlacePhotoRepositoryProvider)
-          .readLocalImage(key.owner, key.photoId, thumbnail: key.thumbnail);
+    .family<Uint8List?, FishingPlaceImageKey>((ref, key) async {
+      if (ref.watch(mediaOwnerContextProvider).ownerId != key.owner) {
+        return null;
+      }
+      final repository = ref.watch(fishingPlacePhotoRepositoryProvider);
+      final gate = await ref.watch(
+        _placeImageGateProvider((owner: key.owner, photoId: key.photoId))
+            .future,
+      );
+      final mediaId = gate.mediaId;
+      if (!ref.mounted || mediaId == null) return null;
+      await ref.watch(
+        _placeImageMediaProvider((owner: key.owner, mediaId: mediaId)).future,
+      );
+      if (!ref.mounted) return null;
+      return await repository.readLocalImage(
+        key.owner,
+        key.photoId,
+        thumbnail: key.thumbnail,
+      );
     });
 
 class _PlaceRejected implements Exception {
@@ -503,6 +583,64 @@ class FishingPlacePhotoRepository {
       );
     } finally {
       await native?.removeTemporaryFile();
+    }
+  }
+
+  Future<bool> saveAlignment(
+    FishingPlacePhoto photo,
+    FishingPhotoAlignment alignment,
+  ) async {
+    final owner = photo.ownerId;
+    final captured = epoch();
+    final generation = await _generation();
+    try {
+      return await db.transaction(() async {
+        await _guard(owner, captured, generation);
+        final row =
+            await (db.select(db.fishingPlacePhotos)..where(
+                  (r) => r.ownerId.equals(owner) & r.id.equals(photo.id),
+                ))
+                .getSingleOrNull();
+        final linked = row == null ? null : _decode(row);
+        if (linked == null ||
+            linked.deleted ||
+            linked.localProcessedSha256 != photo.localProcessedSha256 ||
+            linked.sessionId != photo.sessionId ||
+            await _session(owner, photo.sessionId) == null) {
+          return false;
+        }
+        final poses = db.fishingCameraPoses;
+        final previous =
+            await (db.select(poses)..where(
+                  (pose) =>
+                      pose.ownerId.equals(owner) &
+                      pose.photoId.equals(photo.id),
+                ))
+                .getSingleOrNull();
+        if (previous != null) {
+          final payload = catchObject(jsonDecode(previous.payload));
+          if (payload['photo_sha256'] == photo.localProcessedSha256 &&
+              payload['alignment'] == null) {
+            return false;
+          }
+        }
+        await db
+            .into(poses)
+            .insertOnConflictUpdate(
+              FishingCameraPosesCompanion.insert(
+                ownerId: owner,
+                photoId: photo.id,
+                payload: jsonEncode({
+                  'photo_sha256': photo.localProcessedSha256,
+                  'alignment': alignment.toJson(),
+                }),
+              ),
+            );
+        await _guard(owner, captured, generation);
+        return true;
+      });
+    } on _PlaceRejected {
+      return false;
     }
   }
 

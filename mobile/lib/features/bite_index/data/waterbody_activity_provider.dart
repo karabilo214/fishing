@@ -7,6 +7,8 @@ import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/bite_index/domain/waterbody_activity.dart';
 import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/active_fishing_preferences.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/features/species/domain/angling_species.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,7 +31,12 @@ waterbodyActivityProvider = FutureProvider.autoDispose
       final fish = ref.watch(waterbodyFishProvider(location.id)).value;
       if (bundle == null || fish == null) return null;
       final session = ref.watch(homeFishingSessionProvider);
-      final targetName = session?.input.targetSpecies?.scientificName;
+      final owner = ref.watch(fishingOwnerProvider);
+      final selected = owner == null
+          ? null
+          : ref.watch(fishingTargetProvider(owner)).asData?.value;
+      final targetName =
+          selected ?? session?.input.targetSpecies?.scientificName;
       final target = targetName == null
           ? null
           : freshwaterAnglingName(targetName) ?? targetName;

@@ -111,12 +111,14 @@ class ActivitySpeciesRow extends StatelessWidget {
     required this.index,
     this.scientificName,
     this.subtitle,
+    this.selected = false,
     super.key,
   });
   final String label;
   final double? index;
   final String? scientificName;
   final String? subtitle;
+  final bool selected;
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(vertical: 12),
@@ -146,6 +148,10 @@ class ActivitySpeciesRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
+        if (selected) ...[
+          const Icon(Icons.check_circle_outline, size: 20),
+          const SizedBox(width: 8),
+        ],
         ActivityGauge(
           index: index,
           size: 36,

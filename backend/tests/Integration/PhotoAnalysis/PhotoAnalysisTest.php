@@ -288,6 +288,174 @@ it('chooses only an admitted casting alias in the photo operation and charges on
     'invented alias with partial coverage' => [true, true],
 ]);
 
+it('sends sourced catalogue and habitat context with validated casting priorities and no private position', function (string $mode): void {
+    app(WaterbodyImporter::class)->import([json_encode([
+        'type' => 'Feature',
+        'geometry' => ['type' => 'Polygon', 'coordinates' => [[[26, 58], [26.01, 58], [26.01, 58.01], [26, 58.01], [26, 58]]]],
+        'properties' => ['source' => 'hydrolakes-v10', 'source_id' => 'context-photo', 'kind' => 'lake', 'name' => 'Fixture Lake', 'area_m2' => 650000],
+    ], JSON_THROW_ON_ERROR)]);
+    $lake = WaterbodyId::for('hydrolakes-v10', 'context-photo');
+    app()->instance(RecommendationWaterbodies::class, new class implements RecommendationWaterbodies {
+        public function find(string $id): ?RecommendationWaterbody
+        {
+            return new RecommendationWaterbody(new GeoPoint(58.012345, 26.047891), [
+                'waterbody' => FactSection::known(['name' => 'Fixture Lake', 'kind' => 'lake', 'country_code' => 'EE',
+                    'position' => 'PRIVATE_FISHING_POSITION'], [['id' => 'fixture-waterbody']]),
+                'depths' => FactSection::missing('depth_data_missing'),
+            ], FactSection::known([
+                'status' => 'unknown', 'checked_at' => '2026-12-03T11:00:00Z', 'truncated' => false,
+                'species' => [],
+                'basin_species' => [['scientific_name' => 'Esox lucius', 'presence_scope' => 'basin_context',
+                    'habitat' => ['freshwater' => true, 'lakes' => true, 'streams' => true, 'coordinates' => 'PRIVATE_HABITAT_POSITION']]],
+            ], [['id' => 'fixture-species'], ['id' => 'fishbase-habitat-profiles']], partialReason: 'presence_incomplete'));
+        }
+    });
+    $manifest = AiGatewayFixture::manifest(AiTaskType::PhotoAnalysis);
+    $manifest['models'][0]['provider'] = 'openai';
+    $manifest['models'][1]['provider'] = 'anthropic';
+    $manifest['instructions'][0]['version'] = 'context-fixture/v1';
+    $withTactics = in_array($mode, ['casting tactics', 'frame tactics', 'anchored point', 'mixed points', 'off-water point', 'no verified water', 'wrong point cell', 'unknown depth band', 'reason client'], true);
+    $withReasons = $withTactics || in_array($mode, ['casting reason', 'frame reason', 'missing reason', 'older client'], true);
+    $output = $withTactics ? PhotoAnalysisHandler::POINT_TACTICS_OUTPUT_CONTRACT
+        : ($withReasons ? PhotoAnalysisHandler::POINT_REASONS_OUTPUT_CONTRACT : PhotoAnalysisHandler::CONTEXT_OUTPUT_CONTRACT);
+    $manifest['tasks'] = [[
+        ...$manifest['tasks'][0],
+        'version' => 'context/v1',
+        'instruction_version' => 'context-fixture/v1',
+        'input_contract_version' => PhotoAnalysisHandler::CONTEXT_INPUT_CONTRACT,
+        'output_contract_version' => $output,
+    ]];
+    AiGatewayFixture::register($manifest);
+    config(['ai.routes.PHOTO_ANALYSIS.primary_version' => 'context/v1']);
+    $answer = placePhotoAnswer(['depths', 'species']);
+    $answer['schema_version'] = $output;
+    $frameOnly = in_array($mode, ['without projection', 'unobserved frame cell', 'legacy result', 'frame reason', 'older client', 'frame tactics', 'anchored point', 'mixed points', 'off-water point', 'no verified water', 'wrong point cell', 'unknown depth band', 'reason client'], true);
+    $answer['selected_casting_candidate'] = $frameOnly ? null : 'zone_1';
+    $answer['casting_priorities'] = match ($mode) {
+        'unknown' => [['id' => 'zone_2', 'priority' => 'high']],
+        'duplicate' => [['id' => 'zone_1', 'priority' => 'high'], ['id' => 'zone_1', 'priority' => 'low']],
+        'wrong selected priority' => [['id' => 'zone_1', 'priority' => 'medium']],
+        'without projection', 'unobserved frame cell', 'legacy result', 'frame reason', 'older client', 'frame tactics', 'anchored point', 'mixed points', 'off-water point', 'no verified water', 'wrong point cell', 'unknown depth band', 'reason client' => [],
+        default => [['id' => 'zone_1', 'priority' => 'high']],
+    };
+    $answer['recommendations'] = [[
+        'id' => 'fixture-check-edge',
+        'title' => 'Check the vegetation edge',
+        'reason' => 'A visible edge provides a starting point for checking the depth.',
+        'confidence' => null, 'source_ids' => [], 'tackle_ids' => [],
+        'zone_ids' => [], 'warnings' => [], 'fact_claim_ids' => [],
+    ]];
+    $answer['frame_priorities'] = match ($mode) {
+        'without projection', 'legacy result', 'frame reason', 'older client', 'frame tactics', 'anchored point', 'mixed points', 'off-water point', 'no verified water', 'wrong point cell', 'unknown depth band', 'reason client' => [['cell' => 'A1', 'priority' => 'medium']],
+        'unobserved frame cell' => [['cell' => 'C3', 'priority' => 'high']],
+        default => [],
+    };
+    if ($mode === 'without advice') {
+        $answer['recommendations'] = [];
+    }
+    if ($withReasons && $mode !== 'missing reason') {
+        $key = $frameOnly ? 'frame_priorities' : 'casting_priorities';
+        $answer[$key][0]['reason'] = $frameOnly
+            ? 'Visible cover borders this patch of water.'
+            : 'The supplied depth range supports this retrieve.';
+    }
+    if ($withTactics) {
+        $key = $frameOnly ? 'frame_priorities' : 'casting_priorities';
+        $answer[$key][0]['tactics'] = [
+            'tackle' => ['title' => 'Shallow crankbait', 'detail' => 'It passes over the vegetation.'],
+            'retrieve' => ['title' => 'Retrieve with pauses', 'detail' => 'Pause beside the cover.'],
+            'depths' => ['title' => 'Check the shallows', 'detail' => 'Work the edge before going deeper.', 'band_from_m' => $mode === 'unknown depth band' ? 20 : null],
+        ];
+        if ($frameOnly) {
+            $answer[$key][0]['point'] = ['x' => $mode === 'wrong point cell' ? 0.5 : 0.2, 'y' => 0.2];
+        }
+        if ($mode === 'mixed points') {
+            $answer['frame_priorities'][] = [
+                ...$answer['frame_priorities'][0],
+                'cell' => 'C3',
+                'point' => ['x' => 0.87, 'y' => 0.82],
+            ];
+        }
+        if ($mode === 'frame tactics') {
+            $answer['recommendations'] = [];
+            $answer['findings'] = [['text' => 'Incomplete technical finding.']];
+        }
+    }
+    $projected = null;
+    Http::fake(['api.openai.com/*' => function ($request) use (&$projected, $answer) {
+        $wire = $request->data()['input'][1]['content'][0]['text'];
+        expect($wire)->not->toContain('58.012345', '26.047891', 'PRIVATE_FISHING_POSITION', 'PRIVATE_HABITAT_POSITION');
+        $projected = json_decode($wire, true, flags: JSON_THROW_ON_ERROR);
+
+        return Http::response(placePhotoOpenAi($answer));
+    }]);
+    $request = ['media_id' => $this->photo, 'language' => 'ru', 'waterbody_id' => $lake];
+    $request['activity'] = [['species' => 'Esox lucius', 'index' => 64.5, 'regional' => true]];
+    if ($mode !== 'legacy result') {
+        $request['include_priorities'] = true;
+    }
+    if (! $frameOnly) {
+        $request['casting'] = ['method' => 'spinning', 'candidates' => [[
+            'distance_min_m' => 10, 'distance_max_m' => 20, 'depth_min_m' => 1.5, 'depth_max_m' => 2.5, 'quality' => 50,
+            'polygon' => [[0.2, 0.4], [0.3, 0.4], [0.3, 0.6], [0.2, 0.6]],
+        ]]];
+    }
+    if ($withReasons && $mode !== 'older client') {
+        $this->withHeader('X-Casting-Point-Reasons', $withTactics && $mode !== 'reason client' ? '2' : '1');
+    }
+    if (in_array($mode, ['anchored point', 'mixed points', 'off-water point', 'no verified water'], true)) {
+        $request['frame_water_points'] = match ($mode) {
+            'no verified water' => [],
+            'off-water point' => [[0.25, 0.2]],
+            default => [[0.2, 0.2]],
+        };
+    }
+    $id = $this->postJson('/api/v1/photo-analysis', $request)->assertAccepted()->json('data.id');
+    (new RunOperation($id))->handle(app(OperationService::class));
+
+    expect($projected['activity'])->toBe($request['activity']);
+    expect($projected['frame_water_points'] ?? null)->toBe($request['frame_water_points'] ?? null);
+    expect($projected['facts']['sections']['waterbody']['data'])->toMatchArray([
+        'name' => 'Fixture Lake', 'catalogue_latitude' => 58, 'catalogue_longitude' => 26,
+    ]);
+    expect($projected['facts']['sections']['species']['data']['basin_species'][0])->toBe([
+        'scientific_name' => 'Esox lucius', 'presence_scope' => 'basin_context',
+        'habitat' => ['freshwater' => true, 'lakes' => true, 'streams' => true],
+    ]);
+    $valid = in_array($mode, ['supported', 'without projection', 'legacy result', 'frame reason', 'casting reason', 'older client', 'frame tactics', 'anchored point', 'mixed points', 'off-water point', 'no verified water', 'casting tactics', 'reason client'], true);
+    expect(Operation::findOrFail($id)->status)->toBe($valid ? OperationStatus::Succeeded : OperationStatus::Failed);
+    if ($mode === 'legacy result') {
+        $this->getJson('/api/v1/operations/' . $id)->assertOk()
+            ->assertJsonPath('data.result.analysis.schema_version', PhotoAnalysisHandler::OUTPUT_CONTRACT)
+            ->assertJsonMissingPath('data.result.analysis.frame_priorities');
+    } elseif ($mode === 'older client') {
+        $this->getJson('/api/v1/operations/' . $id)->assertOk()
+            ->assertJsonPath('data.result.analysis.schema_version', PhotoAnalysisHandler::CONTEXT_OUTPUT_CONTRACT)
+            ->assertJsonMissingPath('data.result.analysis.frame_priorities.0.reason');
+    } elseif ($mode === 'reason client') {
+        $this->getJson('/api/v1/operations/' . $id)->assertOk()
+            ->assertJsonPath('data.result.analysis.schema_version', PhotoAnalysisHandler::POINT_REASONS_OUTPUT_CONTRACT)
+            ->assertJsonPath('data.result.analysis.frame_priorities.0.reason', $answer['frame_priorities'][0]['reason'])
+            ->assertJsonMissingPath('data.result.analysis.frame_priorities.0.point')
+            ->assertJsonMissingPath('data.result.analysis.frame_priorities.0.tactics');
+    } elseif ($valid) {
+        $expectedPoints = match ($mode) {
+            'off-water point', 'no verified water' => [],
+            'mixed points' => [$answer['frame_priorities'][0]],
+            default => $answer['frame_priorities'],
+        };
+        $this->getJson('/api/v1/operations/' . $id)->assertOk()
+            ->assertJsonPath('data.result.analysis.schema_version', $output)
+            ->assertJsonPath('data.result.analysis.casting_priorities', $answer['casting_priorities'])
+            ->assertJsonPath('data.result.analysis.frame_priorities', $expectedPoints);
+        if ($mode === 'frame tactics') {
+            $this->getJson('/api/v1/operations/' . $id)->assertOk()
+                ->assertJsonPath('data.result.analysis.recommendations.0.title', 'Shallow crankbait');
+        }
+    }
+    expect(app(QuotaService::class)->balancesFor($this->owner->id)[0]->consumedUnits)->toBe($valid ? 1 : 0);
+})->with(['supported', 'unknown', 'duplicate', 'wrong selected priority', 'without projection', 'unobserved frame cell', 'legacy result', 'without advice', 'casting reason', 'frame reason', 'missing reason', 'older client', 'casting tactics', 'frame tactics', 'anchored point', 'mixed points', 'off-water point', 'no verified water', 'wrong point cell', 'unknown depth band', 'reason client']);
+
 it('does not start or reserve for guests unverified accounts disabled analysis foreign media or scope mismatch', function (string $mode): void {
     $request = ['media_id' => $this->photo, 'language' => 'en'];
     $status = match ($mode) {
@@ -505,4 +673,95 @@ it('fails closed on tampered plaintext confidential operation output', function 
     ]);
     $this->getJson('/api/v1/operations/' . $id)->assertServiceUnavailable();
     Http::assertNothingSent();
+});
+
+it('generates current fishing advice without a photo using owned session, local depths and tackle', function (): void {
+    $wire = json_decode(file_get_contents(base_path('tests/Fixtures/fishing-sync-v1.json')), true, flags: JSON_THROW_ON_ERROR);
+    $wire['session']['session']['owner_id'] = $this->owner->id;
+    $session = $wire['session_id'];
+    app(App\Modules\FishingSessions\Application\FishingHistory::class)->apply($this->owner->id, 'fishing_session', $session, null, $wire['session']);
+    app(WaterbodyImporter::class)->import([json_encode([
+        'type' => 'Feature',
+        'geometry' => ['type' => 'Polygon', 'coordinates' => [[[26, 58], [26.01, 58], [26.01, 58.01], [26, 58.01], [26, 58]]]],
+        'properties' => ['source' => 'hydrolakes-v10', 'source_id' => 'live-fishing', 'kind' => 'lake', 'name' => 'Fixture Lake', 'area_m2' => 650000],
+    ], JSON_THROW_ON_ERROR)]);
+    $lake = WaterbodyId::for('hydrolakes-v10', 'live-fishing');
+    $tackle = (string) Str::uuid();
+    app()->instance(RecommendationWaterbodies::class, new class implements RecommendationWaterbodies {
+        public function find(string $id): ?RecommendationWaterbody
+        {
+            return new RecommendationWaterbody(new GeoPoint(58, 26), [
+                'waterbody' => FactSection::known(['name' => 'Fixture Lake', 'kind' => 'lake'], [['id' => 'catalogue']]),
+                'depths' => FactSection::missing('global_depth_missing'),
+            ]);
+        }
+    });
+    $inventory = Mockery::mock(App\Shared\Contracts\Tackle\OwnedTackle::class);
+    $inventory->shouldReceive('snapshot')->with($this->owner->id)->once()->andReturn(new App\Shared\Contracts\Tackle\TackleInventory([[
+        'id' => $tackle, 'category' => 'lures', 'quantity' => 1,
+        'working_depth_m' => ['min' => 1, 'max' => 2], 'name' => 'PRIVATE_TACKLE_NAME',
+    ]]));
+    $inventory->shouldReceive('eligible')->with($this->owner->id, $tackle)->andReturn(true);
+    app()->instance(App\Shared\Contracts\Tackle\OwnedTackle::class, $inventory);
+    $daily = Mockery::mock(App\Shared\Contracts\Recommendation\DailyFacts::class);
+    $daily->shouldReceive('collect')->once()->andReturnUsing(function ($request) {
+        expect($request->selectedPoint->latitude)->toBe(58.11);
+        return ['sections' => [
+            'weather' => FactSection::known(['hours' => [['time' => '2026-12-03T12:00:00Z', 'wind_speed_m_s' => 4.2]]], [['id' => 'weather']])->toArray($request->collectedAt),
+            'astronomy' => FactSection::known(['moon_phase' => 'full_moon'], [['id' => 'astro']])->toArray($request->collectedAt),
+        ], 'gaps' => []];
+    });
+    app()->instance(App\Shared\Contracts\Recommendation\DailyFacts::class, $daily);
+    $manifest = AiGatewayFixture::manifest(AiTaskType::PhotoAnalysis);
+    $manifest['models'][0]['provider'] = 'openai';
+    $manifest['models'][1]['provider'] = 'anthropic';
+    $manifest['instructions'][0]['version'] = 'live-fixture/v1';
+    $manifest['tasks'] = [[
+        ...$manifest['tasks'][0], 'version' => 'live/v1', 'instruction_version' => 'live-fixture/v1',
+        'input_contract_version' => PhotoAnalysisHandler::CONTEXT_INPUT_CONTRACT,
+        'output_contract_version' => PhotoAnalysisHandler::CONTEXT_OUTPUT_CONTRACT,
+    ]];
+    AiGatewayFixture::register($manifest);
+    config(['ai.routes.PHOTO_ANALYSIS.primary_version' => 'live/v1']);
+    $request = [
+        'session_id' => $session, 'waterbody_id' => $lake, 'language' => 'en', 'include_priorities' => true,
+        'target_species' => 'Perca fluviatilis',
+        'forecast_point' => ['latitude' => 58.11, 'longitude' => 26.01],
+        'activity' => [['species' => 'Esox lucius', 'index' => 64.5, 'regional' => true, 'physiology' => ['temperature' => 0.7]]],
+        'depth_bands' => [['from_m' => 20, 'to_m' => 40, 'min_m' => 1.1, 'max_m' => 2.4, 'cells' => 11]],
+    ];
+    Http::fake(['api.openai.com/*' => function ($http) use ($session, $tackle, $request) {
+        $json = $http->data()['input'][1]['content'];
+        expect($json)->toBeString()->not->toContain($session, $tackle, 'PRIVATE_TACKLE_NAME', '58.11');
+        $input = json_decode($json, true, flags: JSON_THROW_ON_ERROR);
+        expect($input['photos'])->toBe([])
+            ->and($input['facts']['sections']['session']['data']['target_species'])->toBe('Perca fluviatilis')
+            ->and($input['activity'])->toBe($request['activity'])
+            ->and($input['facts']['sections']['local_depth']['data']['bands'])->toBe($request['depth_bands'])
+            ->and($input['facts']['sections']['weather']['data']['hours'][0]['wind_speed_m_s'])->toBe(4.2)
+            ->and($input['facts']['sections']['astronomy']['data']['moon_phase'])->toBe('full_moon')
+            ->and($input['tackle'][0]['data']['working_depth_m'])->toBe(['min' => 1, 'max' => 2]);
+        $answer = placePhotoAnswer($input['facts']['gaps']);
+        $answer['schema_version'] = PhotoAnalysisHandler::CONTEXT_OUTPUT_CONTRACT;
+        $answer['status'] = 'ok';
+        $answer['data_quality'] = 'complete';
+        $answer['findings'] = $answer['frame_priorities'] = $answer['casting_priorities'] = [];
+        $answer['selected_casting_candidate'] = null;
+        $answer['recommendations'] = [[
+            'id' => 'first-cast', 'title' => 'Probe the 1–2 m layer', 'reason' => 'The working depth fits the nearest covered band.',
+            'confidence' => null, 'source_ids' => [], 'tackle_ids' => ['tackle_1'], 'zone_ids' => [], 'warnings' => [], 'fact_claim_ids' => [],
+        ]];
+        return Http::response(placePhotoOpenAi($answer));
+    }]);
+    $this->postJson('/api/v1/photo-analysis', [...$request, 'media_id' => $this->photo])->assertNotFound();
+    $this->postJson('/api/v1/photo-analysis', [...$request, 'forecast_point' => ['latitude' => 58.12345, 'longitude' => 26.01]])->assertUnprocessable();
+    $id = $this->postJson('/api/v1/photo-analysis', $request)->assertAccepted()->json('data.id');
+    (new RunOperation($id))->handle(app(OperationService::class));
+    expect(Operation::findOrFail($id)->status)->toBe(OperationStatus::Succeeded, json_encode(Operation::findOrFail($id)->error));
+    $this->getJson('/api/v1/operations/' . $id)->assertOk()
+        ->assertJsonPath('data.result.media_id', null)
+        ->assertJsonPath('data.result.analysis.status', 'partial')
+        ->assertJsonPath('data.result.analysis.data_quality', 'partial')
+        ->assertJsonPath('data.result.analysis.recommendations.0.tackle_ids.0', $tackle);
+    Http::assertSentCount(1);
 });

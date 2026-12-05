@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:fishtactix/features/fishing_session/domain/fishing_camera_pose.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_casting_candidates.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_photo_projection.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_projected_depth.dart';
 import 'package:fishtactix/features/map/domain/depth_grid.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -50,6 +52,38 @@ void main() {
         projection: projection,
         cameraHeightM: FishingPhotoProjection.standingBankHeightM,
       );
+
+  test('projects covered bathymetry only with a usable position and view', () {
+    final grid = DepthGrid(
+      waterbodyId: 'lake',
+      status: DepthGrid.available,
+      tiles: [
+        tile(-5, 5, upperCm: DepthGrid.deeperThanCode),
+        tile(0, 5, lowerCm: DepthGrid.noData),
+        tile(-5, 5, southM: -16, northM: -6),
+      ],
+    );
+    FishingCameraPose pose(double error) => FishingCameraPose.fromJson({
+      'exposure_ms': 0,
+      'latitude': 0.0,
+      'longitude': 0.0,
+      'position_error_m': error,
+      'attitude_error_rad': 0.0,
+      'right': [1, 0, 0],
+      'up': [0, 0, 1],
+      'forward': [0, 1, 0],
+      'focal_x': 0.24,
+      'focal_y': 0.5,
+      'center_x': 0.5,
+      'center_y': 0.5,
+    });
+    final cells = projectFishingDepths(grid, pose(0.1));
+    expect(cells, hasLength(1));
+    expect(cells.single.depth.minM, 1.25);
+    expect(cells.single.depth.maxM, isNull);
+    expect(cells.single.corners, hasLength(4));
+    expect(projectFishingDepths(grid, pose(5)), isEmpty);
+  });
 
   test(
     'a 10 metre float square combines the covered patches across a tile seam',

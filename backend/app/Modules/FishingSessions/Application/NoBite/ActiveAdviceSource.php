@@ -17,9 +17,9 @@ final readonly class ActiveAdviceSource implements ActiveFishingAdvice
 {
     public function __construct(private ConnectionInterface $db, private FishingHistory $history) {}
 
-    public function source(string $owner, string $session, DateTimeImmutable $at): array
+    public function source(string $owner, string $session, DateTimeImmutable $at, ?string $targetSpecies = null): array
     {
-        return $this->db->transaction(function () use ($owner, $session, $at): array {
+        return $this->db->transaction(function () use ($owner, $session, $at, $targetSpecies): array {
             $this->db->table('users')->where('id', $owner)->lockForUpdate()->first();
             $row = $this->db->table('fishing_sessions')->where('id', $session)->where('user_id', $owner)->where('deleted', false)->first();
             if ($row === null) {
@@ -61,7 +61,7 @@ final readonly class ActiveAdviceSource implements ActiveFishingAdvice
                 $input['waterbody_id'] = null;
                 $input['timezone'] = null;
             }
-            $target = ((array) ($input['target_species'] ?? []))['scientific_name'] ?? null;
+            $target = $targetSpecies ?? (((array) ($input['target_species'] ?? []))['scientific_name'] ?? null);
             return [
                 'revision' => hash('sha256', json_encode([$record['version'], $versions], JSON_THROW_ON_ERROR)),
                 'input' => $input,
@@ -77,10 +77,17 @@ final readonly class ActiveAdviceSource implements ActiveFishingAdvice
         });
     }
 
-    public function matches(string $owner, string $session, string $revision, DateTimeImmutable $at, array $data): bool
+    public function hasPlacePhoto(string $owner, string $session, string $media): bool
+    {
+        return $this->db->table('fishing_place_photos as p')->join('fishing_media_links as m', 'm.record_id', '=', 'p.id')
+            ->where('p.user_id', $owner)->where('m.user_id', $owner)->where('m.entity', 'fishing_place_photo')
+            ->where('p.session_id', $session)->where('m.media_id', $media)->where('p.deleted', false)->exists();
+    }
+
+    public function matches(string $owner, string $session, string $revision, DateTimeImmutable $at, array $data, ?string $targetSpecies = null): bool
     {
         try {
-            $current = $this->source($owner, $session, $at);
+            $current = $this->source($owner, $session, $at, $targetSpecies);
             ksort($data);
             $expected = $current['data'];
             ksort($expected);

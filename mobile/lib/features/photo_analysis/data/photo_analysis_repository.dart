@@ -7,12 +7,15 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/core/network/problem_details.dart';
+import 'package:fishtactix/core/sync/sync_providers.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_photo_projection.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/photo_analysis/domain/casting_photo_input.dart';
 import 'package:fishtactix/features/photo_analysis/domain/photo_analysis.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -24,6 +27,9 @@ final photoAnalysisRepositoryProvider = Provider<PhotoAnalysisRepository>((
     ref.watch(apiClientProvider),
     ref.watch(mediaRepositoryProvider),
     context: () => ref.read(mediaOwnerContextProvider),
+    synchronize: () async {
+      await ref.read(syncEngineProvider).sync();
+    },
   );
   ref
     ..listen(mediaOwnerContextProvider, (old, next) {
@@ -61,11 +67,12 @@ final photoAnalysisAllowedProvider = StreamProvider.autoDispose
     });
 
 class PhotoAnalysisRepository {
-  new(this.db, this.api, this.media, {required this.context});
+  new(this.db, this.api, this.media, {required this.context, this.synchronize});
   final AppDatabase db;
   final ApiClient api;
   final MediaRepository media;
   final MediaOwnerContext Function() context;
+  final Future<void> Function()? synchronize;
   final Set<CancelToken> _tokens = {};
   final Set<String> _busy = {};
   int _generation = 0;
@@ -173,11 +180,25 @@ class PhotoAnalysisRepository {
   }
 
   Future<bool> sourceCurrent(SavedPlacePhotoAnalysis saved) async {
+    if (saved.liveSession) {
+      final active =
+          await (db.select(db.fishingSessions)..where(
+                (row) =>
+                    row.ownerId.equals(saved.owner) &
+                    row.id.equals(saved.sessionId) &
+                    row.status.equals('active'),
+              ))
+              .getSingleOrNull();
+      if (active == null) return false;
+    }
+    final photoId = saved.photoLinkId;
+    final mediaId = saved.mediaId;
+    if (photoId == null || mediaId == null) {
+      return saved.liveSession && photoId == null && mediaId == null;
+    }
     final link =
         await (db.select(db.fishingPlacePhotos)..where(
-              (row) =>
-                  row.ownerId.equals(saved.owner) &
-                  row.id.equals(saved.photoLinkId),
+              (row) => row.ownerId.equals(saved.owner) & row.id.equals(photoId),
             ))
             .getSingleOrNull();
     if (link == null ||
@@ -199,9 +220,9 @@ class PhotoAnalysisRepository {
         photo.localProcessedSha256 != saved.localSha256) {
       return false;
     }
-    final asset = await media.read(saved.owner, saved.mediaId);
+    final asset = await media.read(saved.owner, mediaId);
     return asset?.processed?.sha256 == saved.localSha256 &&
-        await sourceSha(saved.owner, saved.mediaId) == saved.sourceSha256;
+        await sourceSha(saved.owner, mediaId) == saved.sourceSha256;
   }
 
   Future<void> store(
@@ -236,24 +257,35 @@ class PhotoAnalysisRepository {
     }
   });
   Future<String?> start(
-    FishingPlacePhoto photo,
+    FishingPlacePhoto? photo,
     String language, {
     String? waterbodyId,
     CastingPhotoInput? casting,
+    List<FramePoint>? frameWaterPoints,
+    List<PhotoActivityIndex> activity = const [],
+    String? activeSessionId,
+    List<PhotoDepthBand> depthBands = const [],
+    GridPoint? forecastPoint,
+    String? targetSpecies,
   }) async {
     final access = context();
     final owner = access.ownerId;
+    final sessionId = activeSessionId ?? photo?.sessionId;
+    final scope = 'start:$owner:$sessionId:${photo?.id}';
     if (_closed ||
         owner == null ||
-        owner != photo.ownerId ||
-        !_busy.add('start:$owner:${photo.id}')) {
+        sessionId == null ||
+        (photo != null &&
+            (owner != photo.ownerId || photo.sessionId != sessionId)) ||
+        !_busy.add(scope)) {
       return null;
     }
     final generation = _generation;
     try {
       if (!await allowed(owner, access.sessionEpoch, generation)) return null;
-      final hash = await sourceSha(owner, photo.mediaId);
-      if (hash == null || !valid(owner, access.sessionEpoch, generation)) {
+      final hash = photo == null ? null : await sourceSha(owner, photo.mediaId);
+      if ((photo != null && hash == null) ||
+          !valid(owner, access.sessionEpoch, generation)) {
         return null;
       }
       final rows = await (db.select(
@@ -262,12 +294,15 @@ class PhotoAnalysisRepository {
       final pending = [
         for (final row in rows)
           if (decode(row) case final SavedPlacePhotoAnalysis value)
-            if (value.photoLinkId == photo.id &&
-                value.photoLinkVersion == photo.version &&
-                value.mediaId == photo.mediaId &&
+            if (value.photoLinkId == photo?.id &&
+                value.photoLinkVersion == photo?.version &&
+                value.mediaId == photo?.mediaId &&
+                value.sessionId == sessionId &&
+                value.liveSession == (activeSessionId != null) &&
                 value.language == language &&
                 value.waterbodyId == waterbodyId &&
                 value.sourceSha256 == hash &&
+                value.targetSpecies == targetSpecies &&
                 value.pending)
               value,
       ];
@@ -276,16 +311,32 @@ class PhotoAnalysisRepository {
           SavedPlacePhotoAnalysis(
             id: const Uuid().v4(),
             owner: owner,
-            mediaId: photo.mediaId,
+            mediaId: photo?.mediaId,
             sourceSha256: hash,
-            localSha256: photo.localProcessedSha256,
+            localSha256: photo?.localProcessedSha256,
             language: language,
             phase: 'waiting',
-            photoLinkId: photo.id,
-            photoLinkVersion: photo.version,
-            sessionId: photo.sessionId,
+            photoLinkId: photo?.id,
+            photoLinkVersion: photo?.version,
+            sessionId: sessionId,
             waterbodyId: waterbodyId,
             casting: casting,
+            frameWaterPoints: photo == null || casting != null
+                ? null
+                : frameWaterPoints,
+            activity: activity,
+            includePriorities: true,
+            includePointReasons: photo != null,
+            includePointTactics: photo != null,
+            targetSpecies: targetSpecies,
+            liveSession: activeSessionId != null,
+            depthBands: depthBands,
+            forecastPoint: forecastPoint == null
+                ? null
+                : GridPoint.rounded(
+                    forecastPoint.latitude,
+                    forecastPoint.longitude,
+                  ),
           );
       if (!await sourceCurrent(saved) ||
           !valid(owner, access.sessionEpoch, generation)) {
@@ -298,7 +349,7 @@ class PhotoAnalysisRepository {
       await submit(owner, saved.id);
       return saved.id;
     } finally {
-      _busy.remove('start:$owner:${photo.id}');
+      _busy.remove(scope);
     }
   }
 
@@ -333,21 +384,51 @@ class PhotoAnalysisRepository {
         );
         return;
       }
+      if (saved.liveSession && saved.operationId == null) {
+        await synchronize?.call();
+        if (!await allowed(owner, epoch, generation) ||
+            !await sourceCurrent(saved)) {
+          return;
+        }
+      }
       if (!valid(owner, epoch, generation)) return;
       final options = Options(
         followRedirects: false,
         headers: {
           'X-Account-Scope': sha256.convert(utf8.encode(owner)).toString(),
           if (saved.operationId == null) 'Idempotency-Key': saved.id,
+          if (saved.operationId == null && saved.includePointReasons)
+            'X-Casting-Point-Reasons': saved.includePointTactics ? '2' : '1',
         },
       );
       final response = saved.operationId == null
           ? await api.dio.post<Map<String, Object?>>(
               '/photo-analysis',
               data: {
-                'media_id': saved.mediaId,
+                if (saved.mediaId != null) 'media_id': saved.mediaId,
+                if (saved.liveSession) 'session_id': saved.sessionId,
+                if (saved.forecastPoint case final point?)
+                  'forecast_point': {
+                    'latitude': point.latitude,
+                    'longitude': point.longitude,
+                  },
+                if (saved.depthBands.isNotEmpty)
+                  'depth_bands': saved.depthBands
+                      .map((band) => band.toJson())
+                      .toList(),
                 'language': saved.language,
+                if (saved.targetSpecies != null)
+                  'target_species': saved.targetSpecies,
                 'waterbody_id': saved.waterbodyId,
+                if (saved.includePriorities) 'include_priorities': true,
+                if (saved.activity.isNotEmpty)
+                  'activity': saved.activity
+                      .map((entry) => entry.toJson())
+                      .toList(),
+                if (saved.frameWaterPoints case final points?)
+                  'frame_water_points': [
+                    for (final point in points) [point.x, point.y],
+                  ],
                 if (saved.casting case final CastingPhotoInput casting)
                   'casting': casting.toJson(),
               },
@@ -400,6 +481,7 @@ class PhotoAnalysisRepository {
           mediaId: saved.mediaId,
           sourceSha256: saved.sourceSha256,
           casting: saved.casting,
+          depthBands: saved.depthBands,
         );
       }
       final error = data['error'];

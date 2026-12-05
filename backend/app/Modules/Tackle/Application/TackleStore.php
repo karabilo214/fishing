@@ -151,7 +151,7 @@ final readonly class TackleStore implements OwnedTackle
             $this->media->lockOwned($ownerId, []);
             return array_values($this->db->table('user_tackle')->where('user_id', $ownerId)->where('deleted', false)->where('archived', false)->where('available', true)->where('quantity', '>', 0)->orderBy('id')->lockForUpdate()->get()->map(function (stdClass $row): array {
                 $record = $this->record($row);
-                return array_intersect_key($record, array_flip(['id', 'category', 'quantity', 'length_m', 'weight_kg']));
+                return array_intersect_key($record, array_flip(['id', 'category', 'quantity', 'length_m', 'weight_kg', 'working_depth_m']));
             })->all());
         });
     }

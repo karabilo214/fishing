@@ -4,6 +4,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
+import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/bite_index/presentation/activity_gauge.dart';
 import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
@@ -241,6 +242,62 @@ void fishingSuggestedSpeciesWidgetTests() {
     expect(find.text(l.fishingSuggestedUnavailable), findsOneWidget);
     expect(http.requests, isEmpty);
   });
+
+  for (final rankedCount in [0, 2, 5]) {
+    testWidgets('shows at most five species with $rankedCount ranked', (
+      tester,
+    ) async {
+      const sixth = 'Sander lucioperca';
+      result = rankedCount == 0
+          ? null
+          : FishingSpeciesSuggestions(
+              assessedAt: DateTime.utc(2026, 12, 3),
+              waterbodyId: 'resolved',
+              regional: true,
+              items: _five().items.take(rankedCount).toList(),
+            );
+      final scope = ProviderContainer(
+        parent: container,
+        overrides: [
+          waterbodyFishProvider('resolved').overrideWith(
+            (ref) => Stream.value(
+              WaterbodyFishFacts(
+                species: const [],
+                status: 'unknown',
+                at: DateTime.utc(2026, 12, 3),
+                basinSpecies: [
+                  for (final name in [..._fish, sixth]) LocalFish(name),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+      addTearDown(scope.dispose);
+      await mount(
+        tester,
+        child: UncontrolledProviderScope(
+          container: scope,
+          child: const FishingSpeciesSuggestionsPanel(
+            owner: 'guest',
+            sessionId: _sessionId,
+            waterbodyId: 'resolved',
+          ),
+        ),
+      );
+      final l = await AppLocalizations.delegate.load(const Locale('en'));
+      for (final name in _fish) {
+        expect(find.byKey(ValueKey('fishing-suggested-$name')), findsOneWidget);
+      }
+      expect(
+        find.byKey(const ValueKey('fishing-suggested-$sixth')),
+        findsNothing,
+      );
+      expect(find.text(l.fishingSuggestedRegional), findsOneWidget);
+      expect(find.byType(ActivityGauge), findsNWidgets(rankedCount));
+      expect(http.requests, isEmpty);
+    });
+  }
 
   testWidgets(
     'only known finite scores are shown, fewer than five stays fewer',

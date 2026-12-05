@@ -20,9 +20,14 @@ final class NoBiteScope
         }
         $body = $context['waterbody_id'] ?? null;
         $point = $context['selected_point'] ?? null;
-        if (array_diff(array_keys($context), ['waterbody_id', 'selected_point']) !== []
+        $target = $context['target_species'] ?? null;
+        if (array_diff(array_keys($context), ['waterbody_id', 'selected_point', 'target_species']) !== []
+            || $target !== null && (!is_string($target) || preg_match('/^[A-Z][a-z]{1,40} [a-z]{1,40}$/D', $target) !== 1)
             || $body !== null && (!is_string($body) || !Str::isUuid($body))) {
             throw ValidationException::withMessages(['context' => ['Invalid fishing context.']]);
+        }
+        if (array_keys($context) === ['target_species'] && is_string($target)) {
+            return ['target_species' => $target];
         }
         $selected = null;
         if ($point !== null) {
@@ -40,7 +45,8 @@ final class NoBiteScope
             $lon = (float) $lon;
             $selected = ['latitude' => $lat === 0.0 ? 0.0 : $lat, 'longitude' => $lon === 0.0 ? 0.0 : $lon];
         }
-        return ['waterbody_id' => is_string($body) ? strtolower($body) : null, 'selected_point' => $selected];
+        return ['waterbody_id' => is_string($body) ? strtolower($body) : null, 'selected_point' => $selected,
+            ...($target === null ? [] : ['target_species' => $target])];
     }
     /** @param array<string,mixed> $context */
     public static function digest(array $context): string

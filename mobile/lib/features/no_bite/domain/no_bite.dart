@@ -1,5 +1,6 @@
 import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
+import 'package:fishtactix/features/photo_analysis/domain/casting_photo_input.dart';
 import 'package:fishtactix/features/recommendations/domain/recommendation.dart';
 
 bool noBitePromptDue(
@@ -61,10 +62,18 @@ class SavedNoBiteAnalysis {
     final scope = record.requestContext;
     final body = scope['waterbody_id'];
     final point = scope['selected_point'];
+    final target = scope['target_species'];
     if (scope.keys.any(
-          (key) => !const ['waterbody_id', 'selected_point'].contains(key),
+          (key) => !const [
+            'waterbody_id',
+            'selected_point',
+            'target_species',
+          ].contains(key),
         ) ||
-        body != null && (body is! String || !uuid.hasMatch(body))) {
+        body != null && (body is! String || !uuid.hasMatch(body)) ||
+        target != null &&
+            (target is! String ||
+                CastingPhotoInput.validTarget(target) == null)) {
       throw const FormatException('Invalid saved analysis context.');
     }
     if (point != null) {

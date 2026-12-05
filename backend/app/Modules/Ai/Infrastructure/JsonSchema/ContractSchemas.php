@@ -21,7 +21,11 @@ final readonly class ContractSchemas
         'ai-place-photo-analysis-input/v1' => ['input', 'ai-place-photo-analysis-input.v1.json', 'dd1830f6c718cbdbe99d1840581d7d4740f68b7103e0076bedfbb80d6b4ea556'],
         'ai-place-photo-analysis-input/v2' => ['input', 'ai-place-photo-analysis-input.v2.json', 'd70e085a35ee2f954b67f773d358466740fab09cb25ad9b88a2b4a9c8882951e'],
         'ai-place-photo-analysis-input/v3' => ['input', 'ai-place-photo-analysis-input.v3.json', '63608ac60231f8076d2f408ddbfd7ccb5df579549acadf0285a21567d427f8b5'],
+        'ai-place-photo-analysis-input/v4' => ['input', 'ai-place-photo-analysis-input.v4.json', '5055160cb4019b9700c2988057dda74f7e836d2dfe1c5394bcb25f54109c573e'],
         'ai-place-photo-analysis-output/v2' => ['output', 'ai-place-photo-analysis-output.v2.json', 'c4945ab8db78725c43a55833b7089c97d79b0d833c23448b8465e3f6cfc08eb3'],
+        'ai-place-photo-analysis-output/v3' => ['output', 'ai-place-photo-analysis-output.v3.json', 'b99d3c7ff6b3aeca703ae0fc0639930df6d8f06beaec7d5ae0089c5e319f0031'],
+        'ai-place-photo-analysis-output/v4' => ['output', 'ai-place-photo-analysis-output.v4.json', '20eeec8df888c99b764f5652bb4416c5986fcf22e546886182f3973e9bd924c7'],
+        'ai-place-photo-analysis-output/v5' => ['output', 'ai-place-photo-analysis-output.v5.json', 'f5329d3db97a00dd2cc9af23cf6286802140ecfd04e53391adf05043f091aed8'],
 
         'ai-fish-recognition-output/v1' => ['output', 'ai-fish-recognition-output.v1.json', '049203002726d834bee46e356ab3347b40dc2e27bb6b661ae655745501f96ef5'],
         'ai-fish-recognition-input/v1' => ['input', 'ai-fish-recognition-input.v1.json', 'c76efa940d07303dc8e21be6b9ab664420b4f3b153f83e889c0a5ab0369e7486'],

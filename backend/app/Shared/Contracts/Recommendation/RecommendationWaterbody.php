@@ -9,5 +9,5 @@ use App\Shared\Contracts\Providers\GeoPoint;
 final readonly class RecommendationWaterbody
 {
     /** @param array<string, FactSection> $sections */
-    public function __construct(public GeoPoint $location, public array $sections) {}
+    public function __construct(public GeoPoint $location, public array $sections, public ?FactSection $photoSpecies = null) {}
 }

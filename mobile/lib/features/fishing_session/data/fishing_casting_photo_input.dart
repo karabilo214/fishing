@@ -41,7 +41,10 @@ fishingCastingPhotoInputProvider = FutureProvider.autoDispose
               .getSingleOrNull();
       if (row == null || !ref.mounted) return null;
       final data = jsonDecode(row.payload) as Map<String, Object?>;
-      if (data['photo_sha256'] != key.photoSha256) return null;
+      if (data['photo_sha256'] != key.photoSha256 ||
+          data['alignment'] != null) {
+        return null;
+      }
       final method =
           key.method ??
           (await profiles.watch(key.owner).first)?.fishingMethods.firstOrNull ??

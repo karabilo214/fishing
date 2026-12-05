@@ -90,7 +90,8 @@ final readonly class ReferenceChecks
                 }
             }
         }
-        if ($input->schema_version === \App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::INPUT) {
+        if ($input->schema_version === \App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::INPUT
+            || ($input->schema_version === 'ai-place-photo-analysis-input/v4' && isset($context->payload['session_id']))) {
             $ref = $input->session_reference ?? null;
             $inputFacts = $input->facts ?? null;
             $sections = $inputFacts instanceof stdClass ? ($inputFacts->sections ?? null) : null;
@@ -104,7 +105,9 @@ final readonly class ReferenceChecks
             }
             /** @var array<string,mixed> $sessionData */
             $sessionData = get_object_vars($section->data);
-            if (!$this->activeSessions->matches($owner, $ref->id, $ref->revision, $facts->collectedAt, $sessionData)) {
+            $targetSpecies = $context->payload['target_species'] ?? null;
+            if (($targetSpecies !== null && !is_string($targetSpecies))
+                || !$this->activeSessions->matches($owner, $ref->id, $ref->revision, $facts->collectedAt, $sessionData, $targetSpecies)) {
                 throw new AiResponseRejected(AiRejectionReason::Freshness);
             }
         }

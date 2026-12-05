@@ -85,6 +85,16 @@ it('uses one explicit durable intent charges once and serves encrypted dated res
     Http::assertNothingSent();
 });
 
+it('carries the selected target into follow-up advice', function (): void {
+    $request = ['language' => 'ru', 'context' => ['target_species' => 'Perca fluviatilis']];
+    $id = $this->postJson($this->url, $request, $this->headers)->assertAccepted()->json('data.id');
+    $this->postJson($this->url, ['language' => 'ru', 'context' => ['target_species' => 'Esox lucius']], $this->headers)->assertUnprocessable();
+    (new RunOperation($id))->handle(app(OperationService::class));
+    expect(Operation::query()->findOrFail($id)->status)->toBe(OperationStatus::Succeeded);
+    $wire = json_decode($this->primary->calls[0]->inputJson, true, flags: JSON_THROW_ON_ERROR);
+    expect($wire['facts']['sections']['session']['data']['target_species'])->toBe('Perca fluviatilis');
+});
+
 it('rejects another owner completed sessions disabled calls extra fields and changed idempotency scope', function (): void {
     $this->postJson('/api/v1/sessions/' . Str::uuid() . '/no-bite', ['language' => 'ru'], $this->headers)->assertNotFound();
     $this->postJson($this->url, ['language' => 'ru', 'automatic' => true], $this->headers)->assertUnprocessable();

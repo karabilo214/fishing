@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:fishtactix/core/widgets/explanation_button.dart';
+import 'package:fishtactix/core/widgets/information_notice.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_photo_projection.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
@@ -8,6 +10,9 @@ import 'package:fishtactix/features/photo_analysis/data/photo_analysis_repositor
 import 'package:fishtactix/features/photo_analysis/domain/casting_photo_input.dart';
 import 'package:fishtactix/features/photo_analysis/domain/photo_analysis.dart';
 import 'package:fishtactix/features/recommendations/presentation/recommendation_feedback_control.dart';
+import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
+import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
+import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,10 +21,27 @@ import 'package:material_ui/material_ui.dart';
 
 /// Results are read from SQLite. Paid requests require explicit consent.
 class PhotoAnalysisPanel extends ConsumerStatefulWidget {
-  const new({required this.photo, this.waterbodyId, this.casting, super.key});
-  final FishingPlacePhoto photo;
+  const new({
+    this.photo,
+    this.activeSessionId,
+    this.waterbodyId,
+    this.casting,
+    this.frameWaterPoints,
+    this.activity = const [],
+    this.depthBands = const [],
+    this.forecastPoint,
+    this.targetSpecies,
+    super.key,
+  });
+  final FishingPlacePhoto? photo;
+  final String? activeSessionId;
   final String? waterbodyId;
   final Future<CastingPhotoInput?> Function()? casting;
+  final List<FramePoint>? frameWaterPoints;
+  final List<PhotoActivityIndex> activity;
+  final List<PhotoDepthBand> depthBands;
+  final GridPoint? forecastPoint;
+  final String? targetSpecies;
   @override
   ConsumerState<PhotoAnalysisPanel> createState() => _PhotoAnalysisPanelState();
 }
@@ -30,7 +52,7 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
   bool busy = false;
   bool get current =>
       mounted &&
-      widget.photo.ownerId == access.ownerId &&
+      (widget.photo == null || widget.photo?.ownerId == access.ownerId) &&
       ref.read(mediaOwnerContextProvider).ownerId == access.ownerId &&
       ref.read(mediaOwnerContextProvider).sessionEpoch == access.sessionEpoch &&
       ref.read(mediaOwnerContextProvider).cloudAllowed;
@@ -41,8 +63,7 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
     timer = Timer.periodic(const Duration(seconds: 3), (_) {
       if (!current || busy) return;
       final records =
-          ref.read(photoAnalysesProvider(widget.photo.ownerId)).asData?.value ??
-          [];
+          ref.read(photoAnalysesProvider(access.ownerId!)).asData?.value ?? [];
       for (final saved in records) {
         if (matches(saved) &&
             saved.language ==
@@ -66,13 +87,19 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
     super.dispose();
   }
 
-  bool matches(SavedPlacePhotoAnalysis saved) =>
-      saved.photoLinkId == widget.photo.id &&
-      saved.photoLinkVersion == widget.photo.version &&
-      saved.localSha256 == widget.photo.localProcessedSha256 &&
-      saved.sessionId == widget.photo.sessionId &&
-      saved.waterbodyId == widget.waterbodyId &&
-      saved.mediaId == widget.photo.mediaId;
+  bool matches(SavedPlacePhotoAnalysis saved) {
+    final photo = widget.photo;
+    final session = widget.activeSessionId ?? photo?.sessionId;
+    return saved.liveSession == (widget.activeSessionId != null) &&
+        saved.sessionId == session &&
+        saved.waterbodyId == widget.waterbodyId &&
+        saved.targetSpecies == widget.targetSpecies &&
+        (saved.mediaId == null ||
+            (saved.photoLinkId == photo?.id &&
+                saved.photoLinkVersion == photo?.version &&
+                saved.localSha256 == photo?.localProcessedSha256 &&
+                saved.mediaId == photo?.mediaId));
+  }
 
   Future<void> action(Future<void> Function() work) async {
     if (busy || !current) return;
@@ -92,16 +119,22 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
     }
   }
 
-  Future<bool> consent({bool recover = false}) async {
+  Future<bool> consent({bool recover = false, bool withPhoto = false}) async {
     final l = AppLocalizations.of(context);
+    final disclosure = widget.activeSessionId == null
+        ? l.photoAnalysisDisclosure
+        : withPhoto
+        ? '${l.fishingAdviceDisclosure}\n\n${l.photoAnalysisDisclosure}'
+        : l.fishingAdviceDisclosure;
     return await showDialog<bool>(
           context: context,
           builder: (dialog) => AlertDialog(
-            title: Text(recover ? l.recognitionRecover : l.recognitionConsent),
+            title: Text(recover ? l.recognitionRecover : l.fishingAdviceTitle),
             content: SingleChildScrollView(
               child: Text(
-                '${recover ? l.recognitionRecoverConsent : l.recognitionCost}'
-                '\n\n${l.photoAnalysisDisclosure}',
+                recover
+                    ? '${l.recognitionRecoverConsent}\n\n$disclosure'
+                    : disclosure,
               ),
             ),
             actions: [
@@ -130,15 +163,14 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
       onPressed: () => context.push<void>('/login'),
     );
     if (!current || !accessNow.cloudAllowed) return gate();
-    final verified = ref.watch(
-      photoAnalysisAllowedProvider(widget.photo.ownerId),
-    );
+    final verified = ref.watch(photoAnalysisAllowedProvider(access.ownerId!));
     if (verified.asData?.value != true) return gate();
-    final owner = widget.photo.ownerId;
+    final owner = access.ownerId!;
+    final photo = widget.photo;
     final records = ref.watch(photoAnalysesProvider(owner)).asData?.value ?? [];
     final assets = ref.watch(mediaAssetsProvider(owner)).asData?.value ?? [];
     final asset = assets
-        .where((a) => a.ownerId == owner && a.id == widget.photo.mediaId)
+        .where((a) => a.ownerId == owner && a.id == photo?.mediaId)
         .firstOrNull;
     String? source;
     final variants = asset?.remote?['variants'];
@@ -154,37 +186,34 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
     final ready =
         asset != null &&
         !asset.remoteDeleted &&
-        asset.processed?.sha256 == widget.photo.localProcessedSha256 &&
+        asset.processed?.sha256 == photo?.localProcessedSha256 &&
         source != null;
     final sourceUnavailable =
         asset == null ||
         asset.remoteDeleted ||
-        asset.processed?.sha256 != widget.photo.localProcessedSha256;
+        asset.processed?.sha256 != photo?.localProcessedSha256;
     final saved = records
         .where(
           (s) =>
               matches(s) &&
               s.language == l.localeName.split('_').first &&
-              s.sourceSha256 == source,
+              (s.mediaId == null || s.sourceSha256 == source),
         )
         .firstOrNull;
-    final answer = ready ? saved?.answer : null;
+    final answer = saved?.mediaId == null || ready ? saved?.answer : null;
     final repo = ref.read(photoAnalysisRepositoryProvider);
-    String findingText(PlacePhotoFinding finding) {
-      return [
-        finding.text,
-        if (finding.confidence != null)
-          l.recConfidence(finding.confidence.toString()),
-      ].join('\n');
-    }
-
+    final tackle =
+        answer?.advice.any((item) => item.tackleIds.isNotEmpty) == true
+        ? ref.watch(tackleItemsProvider(owner)).asData?.value ??
+              const <TackleItem>[]
+        : const <TackleItem>[];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 8,
       children: [
-        Text(l.recognitionCost, style: Theme.of(context).textTheme.bodySmall),
-        if (!ready) ...[
-          Text(
-            sourceUnavailable
+        if (photo != null && !ready) ...[
+          InformationNotice(
+            text: sourceUnavailable
                 ? l.recognitionSourceUnavailable
                 : l.recognitionUploadFirst,
           ),
@@ -196,25 +225,35 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
                   : () => action(
                       () => ref
                           .read(mediaRepositoryProvider)
-                          .enqueueUpload(owner, widget.photo.mediaId),
+                          .enqueueUpload(owner, photo.mediaId),
                     ),
               child: Text(l.mediaUpload),
             ),
         ],
         OutlinedButton.icon(
           key: const ValueKey('fishing-place-analyze'),
-          onPressed: busy || !ready || saved?.pending == true
+          onPressed:
+              busy ||
+                  (!ready && widget.activeSessionId == null) ||
+                  saved?.pending == true
               ? null
               : () async {
-                  if (await consent() && current) {
+                  if (await consent(withPhoto: ready) && current) {
                     await action(() async {
-                      final photo = widget.photo;
+                      final photo = ready ? widget.photo : null;
+                      final session = widget.activeSessionId;
                       final waterbody = widget.waterbodyId;
-                      final casting = await widget.casting?.call();
+                      final target = widget.targetSpecies;
+                      final casting = photo == null
+                          ? null
+                          : await widget.casting?.call();
                       if (!current ||
-                          widget.photo.id != photo.id ||
-                          widget.photo.version != photo.version ||
-                          widget.waterbodyId != waterbody) {
+                          (photo != null &&
+                              (widget.photo?.id != photo.id ||
+                                  widget.photo?.version != photo.version)) ||
+                          widget.activeSessionId != session ||
+                          widget.waterbodyId != waterbody ||
+                          widget.targetSpecies != target) {
                         return;
                       }
                       await repo.start(
@@ -222,28 +261,45 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
                         l.localeName.split('_').first,
                         waterbodyId: waterbody,
                         casting: casting,
+                        frameWaterPoints: widget.frameWaterPoints,
+                        activity: widget.activity,
+                        activeSessionId: session,
+                        depthBands: widget.depthBands,
+                        forecastPoint: widget.forecastPoint,
+                        targetSpecies: target,
                       );
                     });
                   }
                 },
           icon: const Icon(Icons.auto_awesome_outlined),
-          label: Text(l.fishingPlaceAnalyze),
+          label: Text(
+            widget.activeSessionId == null
+                ? l.fishingPlaceAnalyze
+                : l.fishingAdviceTitle,
+          ),
         ),
         if (busy) const LinearProgressIndicator(),
         if (saved != null) ...[
-          if (saved.phase == 'uncertain') Text(l.recognitionUncertain),
+          if (saved.phase == 'uncertain')
+            InformationNotice(text: l.recognitionUncertain),
           if (saved.errorCode == 'recognition_source_unavailable')
-            Text(l.recognitionSourceUnavailable),
-          if (saved.errorCode == 'quota_exhausted') Text(l.recQuotaExhausted),
-          if (saved.phase == 'failed') Text(l.recServiceUnavailable),
+            InformationNotice(text: l.recognitionSourceUnavailable),
+          if (saved.errorCode == 'quota_exhausted')
+            InformationNotice(text: l.recQuotaExhausted),
+          if (saved.phase == 'failed')
+            InformationNotice(text: l.recServiceUnavailable),
           if (saved.pending && saved.phase != 'uncertain')
-            Text(l.recognitionPending),
+            InformationNotice(text: l.recognitionPending),
           if (saved.phase == 'uncertain')
             OutlinedButton(
               onPressed: busy
                   ? null
                   : () async {
-                      if (await consent(recover: true) && current) {
+                      if (await consent(
+                            recover: true,
+                            withPhoto: saved.mediaId != null,
+                          ) &&
+                          current) {
                         await action(() => repo.submit(owner, saved.id));
                       }
                     },
@@ -258,46 +314,41 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
             ),
         ],
         if (answer != null) ...[
-          Text(l.recognitionSaved),
+          if (widget.activeSessionId == null) Text(l.recognitionSaved),
           Text(
             DateFormat.yMd(l.localeName)
                 .add_jm()
                 .format(answer.checkedAt.toLocal()),
           ),
-          Text(
-            l.photoAnalysisFrameNotice,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          if (answer.status == 'unavailable') Text(l.recServiceUnavailable),
-          if (answer.warnings.isNotEmpty) Text(l.recognitionWarning),
-          for (final kind in ['observation', 'assumption'])
-            if (answer.findings.any((f) => f.kind == kind)) ...[
-              const SizedBox(height: 8),
-              Text(
-                kind == 'observation'
-                    ? l.photoAnalysisObservations
-                    : l.photoAnalysisAssumptions,
-                style: Theme.of(context).textTheme.titleSmall,
-              ),
-              for (final finding in answer.findings.where(
-                (f) => f.kind == kind,
-              ))
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(finding.cells.join(', ')),
-                  subtitle: Text(findingText(finding)),
+          if (answer.status == 'unavailable')
+            InformationNotice(text: l.recServiceUnavailable),
+          if (widget.activeSessionId == null && answer.findings.isNotEmpty) ...[
+            Text(l.photoAnalysisFrameNotice),
+            for (final kind in ['observation', 'assumption'])
+              if (answer.findings.any((finding) => finding.kind == kind)) ...[
+                Text(
+                  kind == 'observation'
+                      ? l.photoAnalysisObservations
+                      : l.photoAnalysisAssumptions,
                 ),
-            ],
+                for (final finding in answer.findings.where(
+                  (f) => f.kind == kind,
+                ))
+                  ListTile(
+                    title: Text(finding.cells.join(', ')),
+                    subtitle: Text(finding.text),
+                  ),
+              ],
+          ],
           for (var i = 0; i < answer.advice.length; i++) ...[
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(answer.advice[i].title),
-              subtitle: Text(
-                [
-                  answer.advice[i].reason,
-                  ...answer.advice[i].warnings,
-                ].join('\n'),
-              ),
+            InformationNotice(
+              text: [
+                answer.advice[i].title,
+                answer.advice[i].reason,
+                for (final item in tackle)
+                  if (answer.advice[i].tackleIds.contains(item.id)) item.name,
+                ...answer.advice[i].warnings,
+              ].join('\n'),
             ),
             if (i < answer.feedbackTargets.length &&
                 answer.feedbackTargets[i] != null)
@@ -306,7 +357,8 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
                 id: answer.feedbackTargets[i]!,
               ),
           ],
-          if (answer.missing.isNotEmpty) Text(l.recRankingMissing),
+          if (answer.missing.isNotEmpty)
+            InformationNotice(text: l.recRankingMissing),
         ],
       ],
     );

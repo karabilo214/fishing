@@ -2921,6 +2921,14 @@
                         "schema": {
                             "type": "string"
                         }
+                    },
+                    {
+                        "name": "X-Casting-Point-Reasons",
+                        "in": "header",
+                        "description": "Send 1 for point explanations or 2 for structured tackle, retrieve and depth advice when available.",
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "requestBody": {
@@ -7032,6 +7040,13 @@
                 "type": "object",
                 "properties": {
                     "media_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "session_id": {
                         "type": "string",
                         "format": "uuid"
                     },
@@ -7044,12 +7059,136 @@
                             "uk"
                         ]
                     },
+                    "target_species": {
+                        "type": "string",
+                        "pattern": "^[A-Z][a-z]{1,40} [a-z]{1,40}$"
+                    },
                     "waterbody_id": {
                         "type": [
                             "string",
                             "null"
                         ],
                         "format": "uuid"
+                    },
+                    "include_priorities": {
+                        "type": "boolean"
+                    },
+                    "activity": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "species": {
+                                    "type": "string",
+                                    "pattern": "^[A-Z][a-z]{1,40} [a-z]{1,40}$"
+                                },
+                                "index": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100
+                                },
+                                "regional": {
+                                    "type": "boolean"
+                                },
+                                "physiology": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                    }
+                                }
+                            },
+                            "required": [
+                                "species",
+                                "index",
+                                "regional"
+                            ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 5,
+                        "uniqueItems": true
+                    },
+                    "forecast_point": {
+                        "type": "object",
+                        "properties": {
+                            "latitude": {
+                                "type": "number",
+                                "minimum": -90,
+                                "maximum": 90
+                            },
+                            "longitude": {
+                                "type": "number",
+                                "minimum": -180,
+                                "maximum": 180
+                            }
+                        }
+                    },
+                    "depth_bands": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "from_m": {
+                                    "type": "integer",
+                                    "enum": [
+                                        "0",
+                                        "20",
+                                        "40",
+                                        "100"
+                                    ]
+                                },
+                                "to_m": {
+                                    "type": "integer",
+                                    "enum": [
+                                        "20",
+                                        "40",
+                                        "100",
+                                        "500"
+                                    ]
+                                },
+                                "min_m": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 655.33
+                                },
+                                "max_m": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ],
+                                    "minimum": 0,
+                                    "maximum": 655.33
+                                },
+                                "cells": {
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            },
+                            "required": [
+                                "from_m",
+                                "to_m",
+                                "min_m",
+                                "max_m",
+                                "cells"
+                            ]
+                        },
+                        "minItems": 1,
+                        "maxItems": 4
+                    },
+                    "frame_water_points": {
+                        "type": "array",
+                        "items": {
+                            "type": "array",
+                            "items": {
+                                "type": "number",
+                                "minimum": 0.02,
+                                "maximum": 0.98
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                        },
+                        "maxItems": 27
                     },
                     "casting": {
                         "type": "object",
@@ -7139,7 +7278,6 @@
                     }
                 },
                 "required": [
-                    "media_id",
                     "language",
                     "casting"
                 ],
@@ -8544,6 +8682,10 @@
                                         "maximum": 180
                                     }
                                 }
+                            },
+                            "target_species": {
+                                "type": "string",
+                                "pattern": "^[A-Z][a-z]{1,40} [a-z]{1,40}$"
                             }
                         }
                     }

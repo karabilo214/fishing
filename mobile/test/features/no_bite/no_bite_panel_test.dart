@@ -128,7 +128,7 @@ void main() {
   }
 
   testWidgets(
-    'hour proposal contains the cost and dismissing it never calls the network',
+    'hour proposal explains disclosure and dismissal never calls the network',
     (tester) async {
       now = now.add(const Duration(hours: 1));
       await show(tester);
@@ -139,7 +139,11 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsOneWidget);
-      expect(find.textContaining('1'), findsWidgets);
+      expect(
+        find.textContaining('Подобрать другой вариант ловли?'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('1 единиц'), findsNothing);
       expect(calls, 0);
       await tester.tap(find.text('Отмена'));
       await tester.pumpAndSettle();
@@ -155,7 +159,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1));
     },
   );
-  testWidgets('manual action waits for explicit cost consent before POST', (
+  testWidgets('manual action waits for explicit consent before POST', (
     tester,
   ) async {
     await show(tester);

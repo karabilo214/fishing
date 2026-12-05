@@ -21,8 +21,9 @@ final class NoBiteRequest extends FormRequest
     public function rules(): array
     {
         return ['language' => ['required', 'in:en,de,ru,uk'],
-            'context' => ['sometimes', 'array:waterbody_id,selected_point'],
+            'context' => ['sometimes', 'array:waterbody_id,selected_point,target_species'],
             'context.waterbody_id' => ['sometimes', 'nullable', 'uuid'],
+            'context.target_species' => ['sometimes', 'string', 'regex:/^[A-Z][a-z]{1,40} [a-z]{1,40}$/D'],
             'context.selected_point' => ['sometimes', 'nullable', 'array:latitude,longitude'],
             'context.selected_point.latitude' => ['required_with:context.selected_point', 'numeric', 'between:-90,90'],
             'context.selected_point.longitude' => ['required_with:context.selected_point', 'numeric', 'between:-180,180']];

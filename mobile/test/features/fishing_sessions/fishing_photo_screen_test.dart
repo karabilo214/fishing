@@ -10,8 +10,10 @@ import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_camera_capture.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_place_photo_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_projected_depths.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_photo_alignment.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_photo_screen.dart';
@@ -148,6 +150,65 @@ void fishingPhotoWidgetTests() {
     );
     await tester.pumpAndSettle();
   }
+
+  test(
+    'keeps imported photo alignment with the local image identity',
+    () async {
+      final started = await sessions.startOrResume(
+        'guest',
+        FishingStartInput(placeName: 'Synthetic place'),
+      );
+      final photo = FishingPlacePhoto(
+        ownerId: 'guest',
+        id: '10000000-0000-4000-8000-000000000001',
+        sessionId: started!.session.id,
+        mediaId: '10000000-0000-4000-8000-000000000002',
+        version: 1,
+        localProcessedSha256: 'a' * 64,
+        linkedAt: DateTime.utc(2026, 12, 3),
+        source: 'gallery',
+      );
+      await db
+          .into(db.fishingPlacePhotos)
+          .insert(
+            FishingPlacePhotosCompanion.insert(
+              ownerId: photo.ownerId,
+              id: photo.id,
+              sessionId: photo.sessionId,
+              mediaId: photo.mediaId,
+              version: photo.version,
+              deleted: false,
+              payload: jsonEncode(photo.toJson()),
+            ),
+          );
+      final alignment = FishingPhotoAlignment(
+        point: const GridPoint(10.123456, 20.456789),
+        heading: 270,
+        tilt: 8,
+        fieldOfView: 60,
+        height: 1.8,
+      );
+      expect(await photos.saveAlignment(photo, alignment), isTrue);
+      Future<FishingPhotoCalibration?> load(String hash) async {
+        final provider = fishingPhotoCalibrationProvider((
+          owner: photo.ownerId,
+          photoId: photo.id,
+          photoSha256: hash,
+        ));
+        final subscription = container.listen(provider, (_, _) {});
+        try {
+          return await container.read(provider.future);
+        } finally {
+          subscription.close();
+        }
+      }
+
+      final saved = await load(photo.localProcessedSha256);
+      expect(saved?.alignment?.toJson(), alignment.toJson());
+      expect(saved?.camera, isNull);
+      expect(await load('b' * 64), isNull);
+    },
+  );
 
   testWidgets(
     'selected forecast survives tab reopen for an existing unbound session',
@@ -300,6 +361,10 @@ void fishingPhotoWidgetTests() {
     await mount(tester);
     final finish = find.byKey(const ValueKey('fishing-complete'));
     await tester.ensureVisible(finish);
+    expect(
+      find.descendant(of: finish, matching: find.byIcon(Icons.close)),
+      findsOneWidget,
+    );
     await tester.pumpAndSettle();
     expect(
       tester.getTopLeft(finish).dy,
@@ -422,16 +487,28 @@ void fishingPhotoWidgetTests() {
     ]);
     await tester.pumpAndSettle();
     expect(find.text('A1'), findsOneWidget);
-    final frame = tester.getSize(
+    final frame = tester.getRect(
       find.byKey(const ValueKey('fishing-photo-frame')),
     );
     expect(frame.width / frame.height, closeTo(4 / 3, 0.001));
     expect(find.byKey(const ValueKey('fishing-place-analyze')), findsNothing);
     expect(find.textContaining('Sign in and verify'), findsNothing);
-    expect(
-      find.byKey(const ValueKey('photo-analysis-sign-in-info')),
-      findsOneWidget,
+    expect(find.text('Choose a photo'), findsNothing);
+    expect(find.text('Align depth map'), findsNothing);
+    final settings = find.byKey(const ValueKey('fishing-photo-settings'));
+    expect(tester.getTopRight(settings).dx, greaterThan(frame.center.dx));
+    expect(tester.getTopRight(settings).dy, lessThan(frame.center.dy));
+    await tester.tap(settings);
+    await tester.pumpAndSettle();
+    expect(find.text('Choose a photo'), findsOneWidget);
+    expect(find.text('Align depth map'), findsOneWidget);
+    await tester.tapAt(const Offset(10, 350));
+    await tester.pumpAndSettle();
+    final signInInfo = find.byKey(
+      const ValueKey('photo-analysis-sign-in-info'),
     );
+    await tester.scrollUntilVisible(signInInfo, 80);
+    expect(signInInfo, findsOneWidget);
 
     expect(tester.takeException(), isNull);
   });

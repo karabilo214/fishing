@@ -44,6 +44,17 @@ final class FishHabitatProfiles
         return null;
     }
 
+    /** @return array<string, bool> */
+    public function summarize(string $scientificName): array
+    {
+        $profile = $this->profiles()[$scientificName] ?? [];
+
+        return array_filter(
+            array_intersect_key($profile, array_flip(['freshwater', 'lakes', 'streams'])),
+            is_bool(...),
+        );
+    }
+
     /** @return array<string, array<string, mixed>> */
     private function profiles(): array
     {

@@ -20,11 +20,13 @@ import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.d
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/media/data/local_media_references.dart';
 import 'package:fishtactix/features/media/data/media_files.dart';
+import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
 import 'package:fishtactix/features/media/data/media_vault.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/tackle/data/tackle_repository.dart';
 import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -407,6 +409,52 @@ void main() {
     );
     expect(await photos.readLocalImage('guest', photo.id), isNull);
     expect(network, 0);
+  });
+  test('preview stays loaded through unrelated writes and hides on deletion reservation', () async {
+    final result = await photos.captureAndStart('guest');
+    final photo = result.photo!;
+    final unrelated = await media.importPicked(
+      'guest',
+      MediaPurpose.gallery,
+      picker.file!,
+    );
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+        mediaVaultProvider.overrideWithValue(vault),
+        mediaOwnerContextProvider.overrideWithValue(access),
+        mediaRepositoryProvider.overrideWithValue(media),
+        fishingPlacePhotoRepositoryProvider.overrideWithValue(photos),
+      ],
+    );
+    addTearDown(container.dispose);
+    final preview = fishingPlaceImageProvider((
+      owner: 'guest',
+      photoId: photo.id,
+      thumbnail: false,
+    ));
+    final hidden = Completer<void>();
+    var reloads = 0;
+    container.listen(preview, (previous, next) {
+      if (previous?.hasValue == true && next.isLoading) reloads++;
+      if (next.asData?.value == null &&
+          next is AsyncData &&
+          !hidden.isCompleted) {
+        hidden.complete();
+      }
+    });
+    expect(await container.read(preview.future), cleanPhotoFixture());
+    await db
+        .into(db.syncState)
+        .insert(SyncStateCompanion.insert(key: 'pull_cursor', value: '10'));
+    await refs.reserveDeletion('guest', unrelated);
+    await media.importPicked('guest', MediaPurpose.gallery, picker.file!);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    expect(reloads, 0);
+    expect(container.read(preview).asData?.value, cleanPhotoFixture());
+    await refs.reserveDeletion('guest', photo.mediaId);
+    await hidden.future.timeout(const Duration(seconds: 2));
+    expect(container.read(preview).asData?.value, isNull);
   });
   test(
     'unlink uses CAS and never deletes media or invalidates photo-only session',

@@ -325,7 +325,7 @@ class _FishingEventsState extends ConsumerState<FishingEventsPanel> {
             child: TextButton.icon(
               key: const ValueKey('fishing-complete'),
               onPressed: busy ? null : complete,
-              icon: const Icon(Icons.flag_outlined),
+              icon: const Icon(Icons.close),
               label: Text(l.fishingFinishShort),
             ),
           ),

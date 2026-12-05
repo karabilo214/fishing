@@ -304,6 +304,7 @@ class DepthGridRepository {
       profileRelief: _localRelief(area, relief),
       reliefPending: pending,
       hasModelFallback: modelFallback,
+      hasPendingTiles: pending,
     );
   }
 

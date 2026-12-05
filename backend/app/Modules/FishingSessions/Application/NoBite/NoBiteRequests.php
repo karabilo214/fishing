@@ -42,6 +42,7 @@ final readonly class NoBiteRequests
             throw ApiException::of(ErrorCode::IdempotencyKeyInvalid);
         }
         $scope = NoBiteScope::normalize($scope);
+        $targetSpecies = is_string($scope['target_species'] ?? null) ? $scope['target_species'] : null;
         $digest = NoBiteScope::digest($scope);
         $account = $this->accounts->summary($owner);
         if (!$account->emailVerified || $account->blockedAt !== null || $account->deletionScheduledFor !== null) {
@@ -54,7 +55,7 @@ final readonly class NoBiteRequests
             return $this->operations->start($owner, NoBiteHandler::TYPE, $existing->payload, $key);
         }
         $at = CarbonImmutable::now('UTC')->toDateTimeImmutable();
-        $source = $this->sessions->source($owner, $session, $at);
+        $source = $this->sessions->source($owner, $session, $at, $targetSpecies);
         if ($this->config->get('no_bite.enabled') !== true) {
             throw new AiUnavailable();
         }
@@ -65,12 +66,13 @@ final readonly class NoBiteRequests
         }
         $input = $this->inputs->build($owner, $session, $language, $source, $at, $scope);
         try {
-            return $this->db->transaction(function () use ($owner, $session, $language, $key, $source, $at, $input, $digest): Operation {
+            return $this->db->transaction(function () use ($owner, $session, $language, $key, $source, $at, $input, $digest, $targetSpecies): Operation {
                 $this->db->table('users')->where('id', $owner)->lockForUpdate()->first();
-                if (!$this->sessions->matches($owner, $session, $source['revision'], $at, $source['data'])) {
+                if (!$this->sessions->matches($owner, $session, $source['revision'], $at, $source['data'], $targetSpecies)) {
                     throw ApiException::of(ErrorCode::Conflict);
                 }
-                $operation = $this->operations->start($owner, NoBiteHandler::TYPE, ['session_id' => $session, 'language' => $language, 'source_revision' => $source['revision'], 'context_digest' => $digest], $key);
+                $operation = $this->operations->start($owner, NoBiteHandler::TYPE, ['session_id' => $session, 'language' => $language, 'source_revision' => $source['revision'], 'context_digest' => $digest,
+                    ...($targetSpecies === null ? [] : ['target_species' => $targetSpecies])], $key);
                 $this->db->table('no_bite_inputs')->insertOrIgnore(['operation_id' => $operation->id, 'user_id' => $owner,
                     'input_ciphertext' => $this->encryption->encrypt($input, false), 'created_at' => $at]);
                 return $operation;

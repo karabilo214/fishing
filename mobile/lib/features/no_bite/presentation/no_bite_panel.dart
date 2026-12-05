@@ -105,9 +105,6 @@ class _NoBitePanelState extends ConsumerState<NoBitePanel>
     }
     final l = AppLocalizations.of(context);
     _dialog = true;
-    final cost = recoverId == null
-        ? l.recognitionCost
-        : l.recognitionRecoverConsent;
     final yes = await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
@@ -115,8 +112,8 @@ class _NoBitePanelState extends ConsumerState<NoBitePanel>
         content: SingleChildScrollView(
           child: Text(
             '${automatic ? '${l.noBiteQuestion}\n\n' : ''}'
-            '$cost'
-            '\n\n${l.noBiteDisclosure}',
+            '${recoverId == null ? '' : '${l.recognitionRecoverConsent}\n\n'}'
+            '${l.noBiteDisclosure}',
           ),
         ),
         actions: [
@@ -184,6 +181,9 @@ class _NoBitePanelState extends ConsumerState<NoBitePanel>
             ?.value ??
         [];
     final language = l.localeName.split('_').first;
+    final target = widget.session.status == 'active'
+        ? ref.watch(fishingTargetProvider(widget.session.ownerId)).asData?.value
+        : null;
     final selected = widget.session.status == 'active'
         ? ref
               .watch(
@@ -197,6 +197,7 @@ class _NoBitePanelState extends ConsumerState<NoBitePanel>
         : null;
     bool sameContext(Map<String, Object?> scope) {
       if (widget.session.status != 'active') return true;
+      if (scope['target_species'] != target) return false;
       if (selected == null) return false;
       if (scope.isEmpty) {
         return selected.waterbodyId == widget.session.input.waterbodyId &&
@@ -213,7 +214,13 @@ class _NoBitePanelState extends ConsumerState<NoBitePanel>
     }
 
     final pending = records
-        .where((r) => r.language == language && r.pending)
+        .where(
+          (r) =>
+              r.language == language &&
+              r.pending &&
+              (widget.session.status != 'active' ||
+                  r.requestContext['target_species'] == target),
+        )
         .firstOrNull;
     final saved =
         records

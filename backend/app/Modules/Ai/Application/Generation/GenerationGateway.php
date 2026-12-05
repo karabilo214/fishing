@@ -241,6 +241,10 @@ final readonly class GenerationGateway implements AiGeneration
             }
             $this->species->findScientificName('', $version);
         }
+        if (($input->schema_version ?? null) === 'ai-place-photo-analysis-input/v4' && $input->photos === []
+            && is_string($context->payload['session_id'] ?? null) && ($context->payload['media_id'] ?? null) === null) {
+            return [];
+        }
         $photo = $input->photos[0] ?? null;
         if (! $photo instanceof stdClass || ! is_string($photo->id ?? null) || ! is_string($photo->sha256 ?? null) || $this->photos === null) {
             throw new AiUnavailable();

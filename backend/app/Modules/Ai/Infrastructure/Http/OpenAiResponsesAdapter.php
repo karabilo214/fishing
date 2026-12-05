@@ -34,6 +34,7 @@ final readonly class OpenAiResponsesAdapter implements \App\Shared\Contracts\Ai\
             \App\Modules\Ai\Application\Privacy\InputDisclosure::PLACE_PHOTO_VERSION => 'openai-responses/v3-place-photo',
             \App\Modules\Ai\Application\Privacy\InputDisclosure::CASTING_PHOTO_VERSION => 'openai-responses/v5-casting-photo',
             \App\Modules\Ai\Application\Privacy\InputDisclosure::COVERAGE_PHOTO_VERSION => 'openai-responses/v6-casting-coverage',
+            \App\Modules\Ai\Application\Privacy\InputDisclosure::CONTEXT_PHOTO_VERSION => 'openai-responses/v9-frame-water-points',
             default => $this->revision(),
         };
     }

@@ -21,15 +21,35 @@ void photoAnalysisRepositoryTests() {
     await f.prepare();
   });
   tearDown(() async => await f.close());
-  for (final selection in ['zone_1', 'zone_2']) {
+  for (final (version, selection, priorities) in [
+    (2, 'zone_1', null),
+    (2, 'zone_2', null),
+    (
+      3,
+      'zone_1',
+      [
+        {'id': 'zone_1', 'priority': 'high'},
+        {'id': 'zone_2', 'priority': 'medium'},
+        {'id': 'zone_3', 'priority': 'low'},
+      ],
+    ),
+    (
+      3,
+      'zone_1',
+      [
+        {'id': 'zone_1', 'priority': 'high'},
+        {'id': 'zone_1', 'priority': 'low'},
+      ],
+    ),
+  ]) {
     test(
-      'casting selection $selection is bound to the saved candidate list',
+      'v$version selection $selection and grades $priorities bind saved zones',
       () async {
-        const casting = CastingPhotoInput(
+        final casting = CastingPhotoInput(
           method: 'spinning',
           targetSpecies: 'Esox lucius',
           candidates: [
-            CastingPhotoZone(
+            const CastingPhotoZone(
               polygon: [
                 (x: .2, y: .3),
                 (x: .4, y: .3),
@@ -43,13 +63,30 @@ void photoAnalysisRepositoryTests() {
               quality: 50,
               partialDepthCoverage: true,
             ),
+            if (version == 3)
+              for (final x in [.5, .7])
+                CastingPhotoZone(
+                  polygon: [
+                    (x: x, y: .3),
+                    (x: x + .1, y: .3),
+                    (x: x + .1, y: .6),
+                    (x: x, y: .6),
+                  ],
+                  distanceMinM: 20,
+                  distanceMaxM: 30,
+                  depthMinM: 2,
+                  depthMaxM: 4,
+                  quality: 40,
+                ),
           ],
         );
         f.transform = (result) => {
           ...result,
           'analysis': {
             ...result['analysis']! as Map<String, Object?>,
-            'schema_version': 'ai-place-photo-analysis-output/v2',
+            'schema_version': 'ai-place-photo-analysis-output/v$version',
+            if (version == 3) 'casting_priorities': priorities,
+            if (version == 3) 'frame_priorities': <Object?>[],
             'selected_casting_candidate': selection,
           },
         };
@@ -63,11 +100,22 @@ void photoAnalysisRepositoryTests() {
         final saved = (await f.analysis.read(photoOwner, id))!;
         final request = f.postedBodies.single! as Map<String, Object?>;
         expect(request['casting'], casting.toJson());
-        if (selection == 'zone_1') {
+        if (selection == 'zone_1' &&
+            (version == 2 || priorities?.length == 3)) {
           expect(saved.answer?.selectedZone?.partialDepthCoverage, isTrue);
           expect(
             saved.answer?.selectedZone?.polygon,
-            casting.candidates.single.polygon,
+            casting.candidates.first.polygon,
+          );
+          expect(
+            saved.answer?.prioritizedZones.map((entry) => entry.priority),
+            [
+              if (version == 3) ...[
+                CastingPriority.low,
+                CastingPriority.medium,
+              ],
+              CastingPriority.high,
+            ],
           );
         } else {
           expect(saved.phase, 'failed');
@@ -78,6 +126,53 @@ void photoAnalysisRepositoryTests() {
       },
     );
   }
+  test(
+    'freezes eligible frame water points and sends them with the photo',
+    () async {
+      const points = [(x: .20, y: .70), (x: .43, y: .81)];
+      final id = (await f.analysis.start(
+        f.photo,
+        'en',
+        frameWaterPoints: points,
+      ))!;
+      final request = f.postedBodies.single! as Map<String, Object?>;
+      expect(request['frame_water_points'], [
+        [.20, .70],
+        [.43, .81],
+      ]);
+      final saved = (await f.analysis.read(photoOwner, id))!;
+      expect(saved.frameWaterPoints, points);
+      expect(saved.update(phase: 'uncertain').frameWaterPoints, points);
+    },
+  );
+
+  test(
+    'stores frame priorities and sends the saved FishTactix activity index',
+    () async {
+      const index = PhotoActivityIndex('Esox lucius', 64.5, regional: true);
+      f.transform = (result) => {
+        ...result,
+        'analysis': {
+          ...result['analysis']! as Map<String, Object?>,
+          'schema_version': 'ai-place-photo-analysis-output/v3',
+          'selected_casting_candidate': null,
+          'casting_priorities': <Object?>[],
+          'frame_priorities': [
+            {'cell': 'A1', 'priority': 'medium'},
+          ],
+        },
+      };
+      final id = (await f.analysis.start(f.photo, 'en', activity: [index]))!;
+      expect((f.postedBodies.single! as Map<String, Object?>)['activity'], [
+        index.toJson(),
+      ]);
+      await f.analysis.poll(photoOwner, id);
+      final saved = (await f.analysis.read(photoOwner, id))!;
+      expect(saved.answer?.framePriorities, {'A1': CastingPriority.medium});
+      expect(saved.answer?.selectedZone, isNull);
+      expect(saved.activity.single.toJson(), index.toJson());
+    },
+  );
   test(
     'explicit request binds photo and free GET persists observations offline',
     () async {

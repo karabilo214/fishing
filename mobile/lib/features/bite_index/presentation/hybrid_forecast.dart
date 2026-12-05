@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:fishtactix/app/router.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/units/display_units.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
@@ -17,12 +18,14 @@ import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dar
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/active_fishing_preferences.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/features/species/domain/angling_species.dart';
 import 'package:fishtactix/features/species/presentation/species_portrait.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -199,6 +202,14 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
       );
     }
     final owner = ref.watch(favoritesOwnerProvider);
+    final target = owner == null
+        ? null
+        : ref.watch(fishingTargetProvider(owner)).asData?.value ??
+              ref
+                  .watch(homeFishingSessionProvider)
+                  ?.input
+                  .targetSpecies
+                  ?.scientificName;
     final now = ref.watch(activityClockProvider).value;
     if (now == null) {
       return widget.afterIndex ?? const SizedBox.shrink();
@@ -306,7 +317,12 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
       for (final name in models.isNotEmpty ? models : allBasinModels)
         (name, assessments[name]!),
     ]..sort((a, b) => (b.$2.index ?? -1).compareTo(a.$2.index ?? -1));
-    final best = featured.firstOrNull;
+    final targetAssessment = assessments[target];
+    final best = target == null
+        ? featured.firstOrNull
+        : targetAssessment == null
+        ? null
+        : (target, targetAssessment);
     Future<void> saveForecast(String name, HybridAssessment assessment) async {
       if (owner == null) return;
       await ref
@@ -368,11 +384,22 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
         shape: const Border(),
         collapsedShape: const Border(),
         tilePadding: EdgeInsets.zero,
+        onExpansionChanged: owner == null || assessment.index?.isFinite != true
+            ? null
+            : (_) async {
+                final saved = await ref
+                    .read(fishingSpeciesSuggestionsRepositoryProvider)
+                    .selectTarget(owner, name);
+                if (saved && context.mounted) {
+                  GoRouter.maybeOf(context)?.go(AppRoutes.fishing);
+                }
+              },
         title: ActivitySpeciesRow(
           label: label,
           index: assessment.index,
           scientificName: name,
           subtitle: subtitle.isEmpty ? null : subtitle,
+          selected: target == name,
         ),
         showTrailingIcon: false,
         children: [

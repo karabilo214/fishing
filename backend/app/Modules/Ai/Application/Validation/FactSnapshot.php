@@ -80,6 +80,12 @@ final readonly class FactSnapshot
         return $missing;
     }
 
+    public function sectionData(string $name): ?stdClass
+    {
+        $data = ($this->sections[$name] ?? null)?->data;
+        return $data instanceof stdClass ? $data : null;
+    }
+
     /**
      * A dependency is usable only if it contains sourced data and has not expired.
      * Null means unknown validity, never an invented TTL.

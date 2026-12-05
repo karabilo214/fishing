@@ -26,19 +26,20 @@ final noBiteRepositoryProvider = Provider<NoBiteRepository>((ref) {
       await ref.read(syncEngineProvider).sync();
     },
     selection: (owner, session) async {
-      final selected = await ref
-          .read(fishingSpeciesSuggestionsRepositoryProvider)
-          .watchContext(owner, session)
-          .first;
-      if (selected == null) return {};
+      final preferences = ref.read(fishingSpeciesSuggestionsRepositoryProvider);
+      final selected = await preferences.watchContext(owner, session).first;
+      final target = await preferences.watchTarget(owner).first;
       return {
-        'waterbody_id': selected.waterbodyId,
-        'selected_point': selected.point == null
-            ? null
-            : {
-                'latitude': selected.point!.latitude,
-                'longitude': selected.point!.longitude,
-              },
+        if (selected != null) ...{
+          'waterbody_id': selected.waterbodyId,
+          'selected_point': selected.point == null
+              ? null
+              : {
+                  'latitude': selected.point!.latitude,
+                  'longitude': selected.point!.longitude,
+                },
+        },
+        'target_species': ?target,
       };
     },
   );
@@ -343,21 +344,18 @@ class NoBiteRepository {
       final rows = await (db.select(
         db.syncState,
       )..where((r) => r.key.like('${prefix(owner)}%'))).get();
+      final selected =
+          await selection?.call(owner, sessionId) ?? <String, Object?>{};
       final pending = [
         for (final row in rows)
           if (_decode(row, owner) case final SavedNoBiteAnalysis saved)
             if (saved.sessionId == sessionId &&
                 saved.language == language &&
+                saved.requestContext['target_species'] ==
+                    selected['target_species'] &&
                 saved.pending)
               saved,
       ];
-      final selected = pending.isEmpty
-          ? jsonDecode(
-              jsonEncode(
-                await selection?.call(owner, sessionId) ?? <String, Object?>{},
-              ),
-            ) as Map<String, Object?>
-          : <String, Object?>{};
       if (!valid(owner, epoch, generation)) return null;
       await synchronize?.call();
       if (!await allowed(owner, epoch, generation)) return null;

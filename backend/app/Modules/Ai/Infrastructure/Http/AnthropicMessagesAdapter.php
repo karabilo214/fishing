@@ -35,6 +35,7 @@ final readonly class AnthropicMessagesAdapter implements \App\Shared\Contracts\A
             \App\Modules\Ai\Application\Privacy\InputDisclosure::PLACE_PHOTO_VERSION => 'anthropic-messages/v3-place-photo',
             \App\Modules\Ai\Application\Privacy\InputDisclosure::CASTING_PHOTO_VERSION => 'anthropic-messages/v5-casting-photo',
             \App\Modules\Ai\Application\Privacy\InputDisclosure::COVERAGE_PHOTO_VERSION => 'anthropic-messages/v6-casting-coverage',
+            \App\Modules\Ai\Application\Privacy\InputDisclosure::CONTEXT_PHOTO_VERSION => 'anthropic-messages/v9-frame-water-points',
             default => $this->revision(),
         };
     }
