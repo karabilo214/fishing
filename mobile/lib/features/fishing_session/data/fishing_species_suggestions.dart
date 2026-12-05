@@ -6,6 +6,7 @@ import 'package:fishtactix/features/bite_index/data/activity_weather_repository.
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart'
     show basinEligibilityPolicy, readFreshwaterAnglingFish;
+import 'package:fishtactix/features/bite_index/domain/activity_request.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
 import 'package:fishtactix/features/fishing_experience/domain/experience_context.dart';
@@ -20,6 +21,8 @@ import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+typedef _PreparedSuggestions = Future<FishingSpeciesSuggestions> Function();
 
 class FishingSpeciesSuggestion {
   const new({required this.scientificName, required this.assessment});
@@ -62,25 +65,36 @@ List<FishingSpeciesSuggestion> rankFishingSpecies(
   DateTime now,
   Map<String, Object?> facts,
 ) {
-  final byName = <String, FishingSpeciesSuggestion>{};
+  final assessments = <String, HybridAssessment>{};
   for (final fish in species) {
-    if (byName.containsKey(fish.name)) continue;
+    if (assessments.containsKey(fish.name)) continue;
     final assessment = bundle
         .modelFor(fish.name, family: fish.family)
         ?.assess(now, facts);
-    final index = assessment?.index;
-    if (assessment != null && index != null && index.isFinite) {
-      byName[fish.name] = FishingSpeciesSuggestion(
-        scientificName: fish.name,
-        assessment: assessment,
-      );
+    if (assessment != null && (assessment.index?.isFinite ?? false)) {
+      assessments[fish.name] = assessment;
     }
   }
-  final ranked = byName.values.toList()
-    ..sort((a, b) {
-      final order = b.index.compareTo(a.index);
-      return order == 0 ? a.scientificName.compareTo(b.scientificName) : order;
-    });
+  return _rankAssessments(assessments);
+}
+
+List<FishingSpeciesSuggestion> _rankAssessments(
+  Map<String, HybridAssessment> assessments,
+) {
+  final ranked =
+      [
+        for (final entry in assessments.entries)
+          if (entry.value.index case final double index when index.isFinite)
+            FishingSpeciesSuggestion(
+              scientificName: entry.key,
+              assessment: entry.value,
+            ),
+      ]..sort((a, b) {
+        final order = b.index.compareTo(a.index);
+        return order == 0
+            ? a.scientificName.compareTo(b.scientificName)
+            : order;
+      });
   return List.unmodifiable(ranked.take(5));
 }
 
@@ -380,7 +394,7 @@ class FishingSpeciesSuggestionsRepository {
     int captured,
     String? generation,
   ) async {
-    final result = await db.transaction(() async {
+    final prepare = await db.transaction<_PreparedSuggestions?>(() async {
       try {
         if (!await _allowed(owner, captured, generation)) return null;
         final row =
@@ -402,8 +416,8 @@ class FishingSpeciesSuggestionsRepository {
         final context = await _context(owner, id, session.input);
         final input = context.input;
         final body = input?.waterbodyId;
-        FishingSpeciesSuggestions unavailable(String reason) =>
-            FishingSpeciesSuggestions(
+        _PreparedSuggestions unavailable(String reason) =>
+            () async => FishingSpeciesSuggestions(
               assessedAt: now,
               waterbodyId: body,
               items: [],
@@ -534,38 +548,43 @@ class FishingSpeciesSuggestionsRepository {
           facts['_experience_history_kind'] = 'saved_forecast_intervals';
           facts['_experience_history_audit'] = {...derived}..remove('facts');
         }
-        final items = rankFishingSpecies(
-          bundle,
-          [
-            for (final fish in species)
-              (name: fish.scientificName, family: fish.family),
-          ],
-          now,
-          facts,
-        );
-        if (!await _allowed(owner, captured, generation)) return null;
-        return FishingSpeciesSuggestions(
-          assessedAt: now,
-          waterbodyId: body,
-          items: items,
-          regional: regional,
-          geographyScope: fish['geography'] is Map<String, Object?>
-              ? _object(fish['geography'])['scope'] as String?
-              : null,
-          contextName:
-              fish['geography'] is Map<String, Object?> &&
-                  _object(fish['geography'])['scope'] == 'river_context'
-              ? _object(fish['geography'])['river_name'] as String?
-              : fish['basin'] is Map<String, Object?>
-              ? _object(fish['basin'])['name'] as String?
-              : null,
-          unavailableReason: items.isEmpty ? 'index_unknown' : null,
-        );
+        final request = ActivityRequest(body, now, facts, [
+          for (final fish in species)
+            (name: fish.scientificName, family: fish.family),
+        ]);
+        return () async {
+          final items = _rankAssessments(await bundle.assess(request));
+          return FishingSpeciesSuggestions(
+            assessedAt: now,
+            waterbodyId: body,
+            items: items,
+            regional: regional,
+            geographyScope: fish['geography'] is Map<String, Object?>
+                ? _object(fish['geography'])['scope'] as String?
+                : null,
+            contextName:
+                fish['geography'] is Map<String, Object?> &&
+                    _object(fish['geography'])['scope'] == 'river_context'
+                ? _object(fish['geography'])['river_name'] as String?
+                : fish['basin'] is Map<String, Object?>
+                ? _object(fish['basin'])['name'] as String?
+                : null,
+            unavailableReason: items.isEmpty ? 'index_unknown' : null,
+          );
+        };
       } on Object {
         return null;
       }
     });
-    return await _allowed(owner, captured, generation) ? result : null;
+    if (prepare == null || !await _allowed(owner, captured, generation)) {
+      return null;
+    }
+    try {
+      final result = await prepare();
+      return await _allowed(owner, captured, generation) ? result : null;
+    } on Object {
+      return null;
+    }
   }
 }
 

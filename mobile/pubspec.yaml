@@ -25,6 +25,7 @@ dependencies:
   intl: ^0.20.3
   maplibre_gl: ^0.28.1
   material_ui: ^1.1.0
+  meta: ^1.19.0
   package_info_plus: ^10.2.2
   path_provider: 2.1.6
   sentry_flutter: ^10.7.0
@@ -53,5 +54,6 @@ flutter:
     - assets/fish/
     - assets/fish/species/
     - assets/google/
-    - assets/models/
+    - assets/models/activity_runtime.json
+    - assets/models/fishing_experience.json
     - assets/legal/

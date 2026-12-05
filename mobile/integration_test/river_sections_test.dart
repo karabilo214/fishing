@@ -34,17 +34,11 @@ void main() {
         db.weatherSnapshots,
       )..where((r) => r.kind.like('river-weather/%'))).go(),
     );
-    final bundle = await tester.runAsync(() async {
-      final files = await Future.wait([
-        rootBundle.loadString('assets/models/hybrid_activity.json'),
-        rootBundle.loadString('assets/models/fish_names.json'),
-      ]);
-      final labels = jsonDecode(files[1]) as Map<String, Object?>;
-      return HybridBundle(
-        files[0],
-        localizedNames: labels['names']! as Map<String, Object?>,
-      );
-    });
+    final bundle = await tester.runAsync(
+      () async => HybridBundle.runtime(
+        await rootBundle.loadString('assets/models/activity_runtime.json'),
+      ),
+    );
     final container = ProviderContainer(
       overrides: [
         appEnvironmentProvider.overrideWithValue(AppEnvironment.fromDefines()),

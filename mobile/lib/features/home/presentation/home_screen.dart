@@ -124,14 +124,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final suggestions = ref.watch(suggestionsProvider).value ?? const [];
     final localRanking = rankByActivity(suggestions, {
       for (final water in suggestions)
-        water.id: ref.watch(
-          waterbodyActivityProvider((
-            id: water.id,
-            latitude: water.latitude,
-            longitude: water.longitude,
-            meanDepthM: water.meanDepthM,
-          )),
-        ),
+        water.id: ref
+            .watch(
+              waterbodyActivityProvider((
+                id: water.id,
+                latitude: water.latitude,
+                longitude: water.longitude,
+                meanDepthM: water.meanDepthM,
+              )),
+            )
+            .asData
+            ?.value,
     });
     final candidates = localRanking.items;
     final owner = ref.watch(recommendationOwnerProvider);

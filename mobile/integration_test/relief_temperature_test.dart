@@ -282,8 +282,8 @@ void main() {
             );
       });
       final bundle = await tester.runAsync(
-        () async => HybridBundle(
-          await rootBundle.loadString('assets/models/hybrid_activity.json'),
+        () async => HybridBundle.runtime(
+          await rootBundle.loadString('assets/models/activity_runtime.json'),
         ),
       );
       final container = ProviderContainer(

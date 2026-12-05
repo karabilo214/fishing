@@ -84,7 +84,7 @@ void main() {
         await container.read(hybridBundleProvider.future);
         await container.read(waterbodyFishProvider(id).future);
         await container.read(activityClockProvider.future);
-        final activity = container.read(provider);
+        final activity = await container.read(provider.future);
         if (id == 'basin') {
           expect(activity?.species, 'Esox lucius');
           expect(activity?.regional, isTrue);

@@ -353,7 +353,9 @@ void main() {
         container.read(surfaceTemperatureProvider('pond').future),
         container.read(waterbodyFishProvider('pond').future),
       ]);
-      final result = container.read(waterbodyActivityProvider(location));
+      final result = await container.read(
+        waterbodyActivityProvider(location).future,
+      );
       final expected = bundle
           .modelFor('Perca fluviatilis')!
           .assess(

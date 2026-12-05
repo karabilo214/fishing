@@ -32,8 +32,8 @@ void main() {
       await db.close();
     });
     final bundle = await tester.runAsync(
-      () async => HybridBundle(
-        await rootBundle.loadString('assets/models/hybrid_activity.json'),
+      () async => HybridBundle.runtime(
+        await rootBundle.loadString('assets/models/activity_runtime.json'),
         experience: FishingExperienceEngine(
           await rootBundle.loadString('assets/models/fishing_experience.json'),
         ),

@@ -1,139 +1,58 @@
 import 'dart:convert';
 
-import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/features/bite_index/data/activity_worker.dart';
+import 'package:fishtactix/features/bite_index/domain/activity_request.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
-import 'package:fishtactix/features/fishing_experience/domain/fishing_experience_engine.dart';
+import 'package:fishtactix/features/bite_index/domain/hybrid_bundle.dart';
 import 'package:fishtactix/features/fishing_experience/domain/fishing_experience_model.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:uuid/uuid.dart';
 
-class HybridBundle {
-  new(String content, {this.localizedNames = const {}, this.experience})
-    : version = sha256
-          .convert(
-            utf8.encode(
-              experience == null ? content : '$content\n${experience.version}',
-            ),
-          )
-          .toString(),
-      baseVersion = sha256.convert(utf8.encode(content)).toString(),
-      json = jsonDecode(content) as Map<String, Object?> {
-    if (json['format'] != 'experimental-hybrid-mobile/v1' ||
-        json['experimental'] != true) {
-      throw const FormatException('Unsupported hybrid activity package');
-    }
-  }
-
-  final String version;
-  final String baseVersion;
-  final Map<String, Object?> json;
-  final FishingExperienceEngine? experience;
-  final Map<String, Object?> localizedNames;
-  List<HybridActivityModel> get models => (json['models']! as List<Object?>)
-      .map((m) => _model(m! as Map<String, Object?>))
-      .toList();
-  HybridActivityModel _model(Map<String, Object?> data, {String? family}) {
-    final engine = experience;
-    return engine == null
-        ? HybridActivityModel(data)
-        : FishingExperienceModel(
-            {...data, '_base_model_version': baseVersion},
-            engine,
-            family,
-          );
-  }
-
-  HybridActivityModel? modelFor(String name, {String? family}) {
-    final raw = json['shared_model'];
-    if (raw is! Map<String, Object?>) {
-      return models.where((m) => m.species == name).firstOrNull;
-    }
-    final taxa = json['taxa']! as Map<String, Object?>;
-    final taxon = taxa[name] as Map<String, Object?>?;
-    final context =
-        taxon?['context'] as Map<String, Object?>? ??
-        {'taxon_name': name, 'taxon_family': ?family};
-    final groups = raw['reference_groups']! as Map<String, Object?>;
-    final key = [
-      'species/$name',
-      'family/${context['taxon_family']}',
-      'order/${context['taxon_order']}',
-      'all',
-    ].firstWhere(groups.containsKey);
-    final profiles = raw['biology_profiles']! as Map<String, Object?>;
-    final support = raw['species_support']! as Map<String, Object?>;
-    return _model({
-      ...raw,
-      'scientific_name': name,
-      'fixed_features': context,
-      'references': groups[key],
-      'biology_definitions': profiles[name] ?? <String, Object?>{},
-      'cohort': 'shared/$name',
-      'direct_species_support': support[name] ?? 0,
-    }, family: context['taxon_family'] as String?);
-  }
-
-  String displayName(String name, String language) {
-    final locale = language.toLowerCase().split(RegExp('[-_]')).first;
-    final taxa = json['taxa'] as Map<String, Object?>?;
-    final taxon = taxa?[name] as Map<String, Object?>?;
-    final names = taxon?['names'] as Map<String, Object?>?;
-    final reviewed = localizedNames[name] as Map<String, Object?>?;
-    for (final value in [reviewed?[locale], names?[locale]]) {
-      if (value is! String || value.trim().isEmpty) continue;
-      final label = value.trim();
-      if ((locale == 'ru' || locale == 'uk') &&
-          (!RegExp('[А-Яа-яЁёІіЇїЄєҐґ]').hasMatch(label) ||
-              RegExp('[A-Za-z]').hasMatch(label))) {
-        continue;
-      }
-      return label[0].toUpperCase() + label.substring(1);
-    }
-    return name;
-  }
-
-  List<Map<String, Object?>> validation(String cohort) {
-    if (cohort.startsWith('shared/')) {
-      final all = json['shared_validation']! as Map<String, Object?>;
-      final bySpecies = all['by_species']! as Map<String, Object?>;
-      final specific = bySpecies[cohort.substring(7)] as Map<String, Object?>?;
-      return [
-        {
-          ...specific ?? all,
-          'scheme': 'future_time',
-          'transferred': specific == null,
-        },
-      ];
-    }
-    return (json['validation']! as List<Object?>)
-        .cast<Map<String, Object?>>()
-        .where((v) => v['cohort'] == cohort)
-        .toList();
-  }
-}
+export 'package:fishtactix/features/bite_index/domain/hybrid_bundle.dart';
 
 final hybridBundleProvider = FutureProvider<HybridBundle>((ref) async {
   final files = await Future.wait([
-    rootBundle.loadString('assets/models/hybrid_activity.json'),
-    rootBundle.loadString('assets/models/fish_names.json'),
-    rootBundle.loadString('assets/models/fishing_experience.json'),
+    rootBundle.loadString('assets/models/activity_runtime.json', cache: false),
+    rootBundle.loadString(
+      'assets/models/fishing_experience.json',
+      cache: false,
+    ),
   ]);
-  final labels = jsonDecode(files[1]) as Map<String, Object?>;
-  return HybridBundle(
-    files[0],
-    localizedNames: labels['names']! as Map<String, Object?>,
-    experience: FishingExperienceEngine(files[2]),
-  );
+  if (!ref.mounted) {
+    throw StateError('Activity bundle provider disposed');
+  }
+  final worker = ActivityWorker();
+  ref.onDispose(worker.close);
+  final bundle = await worker.start(files[0], files[1]);
+  return bundle..evaluateInBackground = worker.assess;
 });
 
-final activityClockProvider = StreamProvider<DateTime>((ref) async* {
-  yield DateTime.now();
-  yield* Stream.periodic(const Duration(minutes: 1), (_) => DateTime.now());
-});
+final FutureProviderFamily<
+  Map<String, HybridAssessment>,
+  (HybridBundle, ActivityRequest)
+>
+_activityAssessmentsProvider = FutureProvider.autoDispose
+    .family<Map<String, HybridAssessment>, (HybridBundle, ActivityRequest)>(
+      (ref, key) => key.$1.assess(key.$2),
+    );
+
+AsyncValue<Map<String, HybridAssessment>> watchActivityAssessments(
+  WidgetRef ref,
+  HybridBundle bundle,
+  ActivityRequest request,
+) => bundle.evaluateInBackground == null
+    ? AsyncData(bundle.assessLocally(request))
+    : ref.watch(_activityAssessmentsProvider((bundle, request)));
+
+final StreamProvider<DateTime> activityClockProvider =
+    StreamProvider.autoDispose<DateTime>((ref) async* {
+      yield DateTime.now();
+      yield* Stream.periodic(const Duration(minutes: 1), (_) => DateTime.now());
+    });
 
 /// Saves a forecast before its result; outcomes never change its inputs.
 class ActivityChecksRepository {

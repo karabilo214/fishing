@@ -24,8 +24,8 @@ void main() {
     final waterbody = 'integration-${const Uuid().v4()}';
     final now = DateTime.now();
     final bundle = await tester.runAsync(
-      () async => HybridBundle(
-        await rootBundle.loadString('assets/models/hybrid_activity.json'),
+      () async => HybridBundle.runtime(
+        await rootBundle.loadString('assets/models/activity_runtime.json'),
       ),
     );
     await tester.pumpWidget(

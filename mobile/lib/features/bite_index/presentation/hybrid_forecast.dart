@@ -8,6 +8,7 @@ import 'package:fishtactix/features/bite_index/data/activity_weather_repository.
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
+import 'package:fishtactix/features/bite_index/domain/activity_request.dart';
 import 'package:fishtactix/features/bite_index/domain/basin_species_filter.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/bite_index/presentation/activity_gauge.dart';
@@ -81,14 +82,17 @@ class HomeActivityIndex extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bundle = ref.watch(hybridBundleProvider).value;
-    final activity = ref.watch(
-      waterbodyActivityProvider((
-        id: waterbodyId,
-        latitude: latitude,
-        longitude: longitude,
-        meanDepthM: meanDepthM,
-      )),
-    );
+    final activity = ref
+        .watch(
+          waterbodyActivityProvider((
+            id: waterbodyId,
+            latitude: latitude,
+            longitude: longitude,
+            meanDepthM: meanDepthM,
+          )),
+        )
+        .asData
+        ?.value;
     final l10n = AppLocalizations.of(context);
     final value = activity?.index;
     final name = activity == null || bundle == null
@@ -194,7 +198,10 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
       );
     }
     final owner = ref.watch(favoritesOwnerProvider);
-    final now = ref.watch(activityClockProvider).value ?? DateTime.now();
+    final now = ref.watch(activityClockProvider).value;
+    if (now == null) {
+      return widget.afterIndex ?? const SizedBox.shrink();
+    }
     final longitude = widget.longitude;
     final latitude = widget.latitude;
     final temperature = longitude == null || latitude == null
@@ -273,32 +280,43 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
         if ((check.observedCount ?? 0) > 0)
           ?freshwaterAnglingName(check.species),
     };
-    final models = [for (final name in species) ?bundle.modelFor(name)];
-    final allBasinModels = [
+    final basin = [
       for (final fish in local.value?.basinSpecies ?? <LocalFish>[])
         if (!species.contains(fish.scientificName))
-          ?bundle.modelFor(fish.scientificName, family: fish.family),
+          (name: fish.scientificName, family: fish.family),
+    ];
+    final result = watchActivityAssessments(
+      ref,
+      bundle,
+      ActivityRequest(widget.waterbodyId, now, facts, [
+        for (final name in species) (name: name, family: null),
+        ...basin,
+      ]),
+    );
+    final assessments =
+        result.asData?.value ?? const <String, HybridAssessment>{};
+    final models = species.where(assessments.containsKey).toList();
+    final allBasinModels = [
+      for (final fish in basin)
+        if (assessments.containsKey(fish.name)) fish.name,
     ];
     final basinModels = filterBasinSpecies(
       allBasinModels,
-      (model) => model.assess(now, facts).index,
+      (name) => assessments[name]!.index,
     );
     final featured = [
-      for (final model in models.isNotEmpty ? models : allBasinModels)
-        (model, model.assess(now, facts)),
+      for (final name in models.isNotEmpty ? models : allBasinModels)
+        (name, assessments[name]!),
     ]..sort((a, b) => (b.$2.index ?? -1).compareTo(a.$2.index ?? -1));
     final best = featured.firstOrNull;
-    Future<void> saveForecast(
-      HybridActivityModel model,
-      HybridAssessment assessment,
-    ) async {
+    Future<void> saveForecast(String name, HybridAssessment assessment) async {
       if (owner == null) return;
       await ref
           .read(activityChecksRepositoryProvider)
           .save(
             owner: owner,
             waterbody: widget.waterbodyId,
-            species: model.species,
+            species: name,
             version: bundle.version,
             at: now,
             inputs: facts,
@@ -308,7 +326,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             environmentProvenance: activityWeatherProvenance(weather, now),
             prediction: assessment,
             presenceContext: {
-              'presence_scope': species.contains(model.species)
+              'presence_scope': species.contains(name)
                   ? 'waterbody_or_personal_evidence'
                   : local.value?.geographyScope == 'river_context'
                   ? 'river_context'
@@ -331,21 +349,21 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
     }
 
     final nameCounts = <String, int>{};
-    for (final model in [...models, ...basinModels]) {
-      final label = _displaySpecies(l10n, bundle, model.species).toLowerCase();
+    for (final name in [...models, ...basinModels]) {
+      final label = _displaySpecies(l10n, bundle, name).toLowerCase();
       nameCounts.update(label, (count) => count + 1, ifAbsent: () => 1);
     }
-    Widget speciesTile(HybridActivityModel model, {bool regional = false}) {
-      final assessment = model.assess(now, facts);
-      final label = _displaySpecies(l10n, bundle, model.species);
+    Widget speciesTile(String name, {bool regional = false}) {
+      final assessment = assessments[name]!;
+      final label = _displaySpecies(l10n, bundle, name);
       final subtitle = [
         if (regional) contextLabel,
-        if ((nameCounts[label.toLowerCase()] ?? 0) > 1) model.species,
+        if ((nameCounts[label.toLowerCase()] ?? 0) > 1) name,
         if (assessment.index == null && assessment.invalid.isNotEmpty)
           l10n.activityNoData,
       ].join('\n');
       return ExpansionTile(
-        key: ValueKey('activity-fish-${model.species}'),
+        key: ValueKey('activity-fish-$name'),
         minTileHeight: 0,
         dense: true,
         visualDensity: VisualDensity.compact,
@@ -355,7 +373,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
         title: ActivitySpeciesRow(
           label: label,
           index: assessment.index,
-          scientificName: model.species,
+          scientificName: name,
           subtitle: subtitle.isEmpty ? null : subtitle,
         ),
         showTrailingIcon: false,
@@ -364,7 +382,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
             TextButton.icon(
               icon: const Icon(Icons.bookmark_add_outlined),
               label: Text(l10n.activitySave),
-              onPressed: () => saveForecast(model, assessment),
+              onPressed: () => saveForecast(name, assessment),
             ),
         ],
       );
@@ -398,7 +416,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                 if (best != null) ...[
                   const SizedBox(height: 10),
                   Text(
-                    _displaySpecies(l10n, bundle, best.$1.species),
+                    _displaySpecies(l10n, bundle, best.$1),
                     style: theme.textTheme.titleSmall,
                   ),
                 ],
@@ -407,7 +425,9 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
           ),
         ),
         if (widget.afterIndex != null) widget.afterIndex!,
-        if (local.isLoading) const LinearProgressIndicator(),
+        if (local.isLoading || result.isLoading)
+          const LinearProgressIndicator(),
+        if (result.hasError) Text(l10n.activityModelFailed),
         for (final model in models) speciesTile(model),
         if (basinModels.isNotEmpty)
           ExpansionTile(
@@ -459,7 +479,7 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                   icon: const Icon(Icons.bookmark_add_outlined),
                   label: Text(
                     '${l10n.activitySave}: '
-                    '${_displaySpecies(l10n, bundle, best.$1.species)}',
+                    '${_displaySpecies(l10n, bundle, best.$1)}',
                   ),
                   onPressed: () => saveForecast(best.$1, best.$2),
                 ),
