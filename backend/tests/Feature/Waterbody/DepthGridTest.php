@@ -125,8 +125,33 @@ it('exports full geometries with source keys for the grid builder', function ():
 
 function computedResult(string $id = '123'): string
 {
-    return gridHeader(['id' => 'fused-nearshore-v1-' . str_replace('-', '', WaterbodyId::for('hydrolakes-v10', $id))]) . "\n" . gridTile($id) . "\n";
+    return gridHeader(['id' => 'fused-nearshore-v1-' . str_replace('-', '', WaterbodyId::for('hydrolakes-v10', $id))]) . "\n"
+        . gridTile($id, overrides: ['processing' => ['relief_version' => 1, 'relief_features' => []]]) . "\n";
 }
+
+it('keeps a legacy grid available while requeuing it and publishes relief with its replacement', function (): void {
+    $id = WaterbodyId::for('hydrolakes-v10', '123');
+    $url = "/api/v1/waterbodies/{$id}/depth-grid";
+    $importer = app(DepthGridImporter::class);
+    $importer->import([gridHeader(), gridTile()], str_repeat('a', 64));
+    DB::table('depth_grid_requests')->insert(['waterbody_id' => $id, 'status' => 'done', 'requested_at' => now(), 'finished_at' => now()]);
+    $this->getJson($url)->assertOk()->assertJsonPath('data.relief_current', false)->assertJsonPath('data.profile_relief', null);
+    $this->postJson("{$url}/request")->assertStatus(202)->assertJsonPath('data.status', 'pending');
+    $this->getJson($url)->assertOk()->assertJsonPath('data.status', 'available');
+
+    $relief = [
+        'type' => 'Feature', 'geometry' => ['type' => 'Point', 'coordinates' => [24.001, 61.001]],
+        'properties' => ['kind' => 'slope_break_candidate', 'internal' => 'discard'],
+    ];
+    $result = gridHeader() . "\n" . gridTile(overrides: ['processing' => ['relief_version' => 1, 'relief_features' => [$relief]]]) . "\n";
+    DB::table('depth_grid_requests')->where('waterbody_id', $id)->update([
+        'status' => 'computed', 'result' => $result, 'result_sha256' => hash('sha256', $result), 'finished_at' => now(),
+    ]);
+    expect(app(DepthGridRequests::class)->importComputed())->toBe(['imported' => 1, 'failed' => 0]);
+    $this->getJson($url)->assertOk()->assertJsonPath('data.relief_current', true)
+        ->assertJsonPath('data.profile_relief.features.0.properties', ['kind' => 'slope_break_candidate']);
+    $this->postJson("{$url}/request")->assertStatus(202)->assertJsonPath('data.status', 'available');
+});
 
 it('queues an uncomputed waterbody once and reports it as pending', function (): void {
     $id = WaterbodyId::for('hydrolakes-v10', '123');

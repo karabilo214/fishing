@@ -7290,6 +7290,33 @@
                         ],
                         "description": "Newest satellite image used, YYYY-MM-DD."
                     },
+                    "relief_current": {
+                        "type": "boolean",
+                        "description": "False for a previously generated grid without the relief algorithm."
+                    },
+                    "profile_relief": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Optional relief supported by the same grid and its depth intervals.",
+                        "properties": {
+                            "revision": {
+                                "type": "string"
+                            },
+                            "features": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "required": [
+                            "revision",
+                            "features"
+                        ]
+                    },
                     "encoding": {
                         "type": "object",
                         "properties": {
@@ -7377,6 +7404,8 @@
                     "attribution",
                     "built_at",
                     "latest_image_date",
+                    "relief_current",
+                    "profile_relief",
                     "encoding",
                     "tiles"
                 ],

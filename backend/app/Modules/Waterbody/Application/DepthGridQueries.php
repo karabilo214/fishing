@@ -37,6 +37,8 @@ final readonly class DepthGridQueries
         }
         $tiles = $this->db->select(<<<'SQL'
             SELECT g.part, g.build_id, b.attribution, b.built_at, g.image_dates,
+                g.processing->>'relief_version' AS relief_version,
+                (g.processing->'relief_features')::text AS relief_features,
                 ST_UpperLeftX(g.rast) AS origin_lon, ST_UpperLeftY(g.rast) AS origin_lat,
                 ST_ScaleX(g.rast) AS cell_lon, -ST_ScaleY(g.rast) AS cell_lat,
                 ST_Width(g.rast) AS width, ST_Height(g.rast) AS height,
@@ -52,6 +54,8 @@ final readonly class DepthGridQueries
         $dates = [];
         $attribution = null;
         $builtAt = null;
+        $profileRelief = null;
+        $reliefCurrent = false;
         foreach ($tiles as $tile) {
             if (! $tile instanceof stdClass) {
                 continue;
@@ -61,6 +65,13 @@ final readonly class DepthGridQueries
             $height = is_numeric($tile->height) ? (int) $tile->height : 0;
             if (count($bands) !== 3 || count($bands[0]) !== $width * $height) {
                 continue;
+            }
+            if (!$reliefCurrent && $tile->relief_version === (string) GridRelief::VERSION && is_string($tile->relief_features)) {
+                $reliefCurrent = true;
+                $features = GridRelief::validate(json_decode($tile->relief_features, true, 32, JSON_THROW_ON_ERROR));
+                if ($features !== []) {
+                    $profileRelief = ['revision' => hash('sha256', $tile->relief_features), 'features' => $features];
+                }
             }
             $out[] = [
                 'origin_lon' => self::float($tile->origin_lon),
@@ -83,7 +94,7 @@ final readonly class DepthGridQueries
         $dates = array_keys($dates);
         sort($dates);
 
-        return new DepthGrid($waterbody, $out === [] ? 'no_data' : 'available', $out, $attribution, $builtAt, $dates === [] ? null : end($dates));
+        return new DepthGrid($waterbody, $out === [] ? 'no_data' : 'available', $out, $attribution, $builtAt, $dates === [] ? null : end($dates), $profileRelief, $reliefCurrent);
     }
 
     private static function float(mixed $value): float

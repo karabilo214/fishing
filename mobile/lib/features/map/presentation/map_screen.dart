@@ -119,6 +119,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   /// Waterbody whose depth grid is on the map; guards late network answers.
   String? _gridFor;
+  ReliefMapView? _gridRelief;
+  bool _showingGridRelief = false;
+
+  ReliefMapView? _profileFor(String body) =>
+      _gridRelief?.body == body ? _gridRelief : null;
 
   /// The selected waterbody's grid is being computed on the server.
   bool _gridPending = false;
@@ -128,8 +133,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     check: (id) => ref.read(depthGridRepositoryProvider).refresh(id),
     onGrid: (id, grid) {
       if (!mounted || _gridFor != id) return;
-      setState(() => _gridPending = grid.isPending);
-      if (!grid.isPending) unawaited(_showGrid(grid));
+      setState(() => _gridPending = grid.status == DepthGrid.pending);
+      if (!grid.isPending || grid.hasCells) unawaited(_showGrid(grid));
     },
   );
 
@@ -503,10 +508,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       final selection = _selection;
       if (selection is! _Found ||
           selection.facts.summary.id != view.body ||
-          !selection.facts.depths.reliefSources.containsKey(view.dataset)) {
+          (view.profile
+              ? _profileFor(view.body)?.key != view.key
+              : !selection.facts.depths.reliefSources.containsKey(
+                  view.dataset,
+                ))) {
         return;
       }
     }
+    _showingGridRelief = view?.profile == true;
     await _reliefLayer?.update(
       view,
       ReliefMapStyle.fromTheme(Theme.of(context)),
@@ -577,12 +587,13 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       final fresh = await repo.refresh(waterbodyId);
       if (_gridFor != waterbodyId || !mounted) return;
       final pending = fresh?.isPending ?? false;
-      setState(() => _gridPending = pending);
+      setState(() => _gridPending = fresh?.status == DepthGrid.pending);
+      if (!pending || fresh?.hasCells == true) {
+        await _showGrid(fresh);
+      }
       if (pending) {
         // A saved grid, if any, stays on the map until the new one is ready.
         _gridPoller.watch(waterbodyId);
-      } else {
-        await _showGrid(fresh);
       }
     } on AppFailure {
       // Offline: the saved grid, if any, stays on the map.
@@ -590,6 +601,13 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   }
 
   Future<void> _showGrid(DepthGrid? grid) async {
+    if (grid != null && grid.waterbodyId != _gridFor) return;
+    if (mounted && _gridRelief?.key != grid?.profileRelief?.key) {
+      setState(() => _gridRelief = grid?.profileRelief);
+      if (_showingGridRelief && _gridRelief == null) {
+        await _renderRelief(null);
+      }
+    }
     final controller = _controller;
     if (controller == null || !_styleLoaded || !mounted) {
       return;
@@ -827,7 +845,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                   tiltGesturesEnabled: false,
                 ),
                 if (_selection case _Found(:final facts)
-                    when facts.depths.reliefSources.isNotEmpty)
+                    when facts.depths.reliefSources.isNotEmpty ||
+                        _profileFor(facts.summary.id) != null)
                   Positioned(
                     top: 8,
                     left: 8,
@@ -843,7 +862,12 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                         child: ReliefMapControl(
                           key: ValueKey('relief/${facts.summary.id}'),
                           body: facts.summary.id,
-                          sources: facts.depths.reliefSources,
+                          sources: {
+                            ...facts.depths.reliefSources,
+                            if (_profileFor(facts.summary.id) != null)
+                              ReliefMapView.profileDataset: l10n.depthEstimate,
+                          },
+                          profile: _profileFor(facts.summary.id),
                           styleEpoch: _reliefStyleEpoch,
                           onChanged: _renderRelief,
                         ),

@@ -29,6 +29,7 @@ class DepthGridRepository {
 
   /// Waterbodies queued during this app session; asked at most once each.
   final Set<String> _requested = {};
+  final Set<String> _reliefQueued = {};
 
   static Future<Directory> _defaultDirectory() async =>
       Directory('${(await getApplicationSupportDirectory()).path}/depth-grids');
@@ -79,6 +80,20 @@ class DepthGridRepository {
         await tmp.writeAsString(jsonEncode(data), flush: true);
         await tmp.rename(file.path);
         await _trim(file.parent);
+        if (grid.reliefCurrent) {
+          _reliefQueued.remove(waterbodyId);
+        } else {
+          try {
+            if (await _request(waterbodyId) == DepthGrid.pending) {
+              _reliefQueued.add(waterbodyId);
+            }
+          } on AppFailure {
+            // Keep the available depth grid if the relief request fails.
+          }
+          if (_reliefQueued.contains(waterbodyId)) {
+            return DepthGrid.fromJson(data, reliefPending: true);
+          }
+        }
       case DepthGrid.providerDisabled:
         // The source may no longer be shown: the saved copy goes too.
         if (file.existsSync()) await file.delete();

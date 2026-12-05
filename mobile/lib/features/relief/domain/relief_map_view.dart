@@ -14,6 +14,7 @@ class ReliefMapView {
     this.attributions = const [],
     this.surveyDates = const [],
     this.checkedAt,
+    this.profile = false,
   });
 
   factory empty(String body, String dataset) => ReliefMapView(
@@ -145,6 +146,66 @@ class ReliefMapView {
     );
   }
 
+  static const profileDataset = 'measured-profile';
+
+  /// The same public facts row as the cached waterbody depths.
+  static ReliefMapView? fromProfile(String body, Object? raw) {
+    if (raw
+        case {
+          'revision': final String revision,
+          'features': final List<Object?> features,
+        }
+        when RegExp(r'^[0-9a-f]{64}$').hasMatch(revision) &&
+            features.isNotEmpty &&
+            features.length <= 200) {
+      final projected = <Map<String, Object?>>[];
+      for (final feature in features) {
+        if (feature case {
+          'type': 'Feature',
+          'geometry': {
+            'type': final String type,
+            'coordinates': final List<Object?> coordinates,
+          },
+          'properties': {'kind': final String kind},
+        }) {
+          final points = type == 'Point' ? <Object?>[coordinates] : coordinates;
+          final reliefType = switch ((kind, type)) {
+            ('slope_break_candidate', 'Point' || 'LineString') =>
+              'profile-break',
+            ('channel_axis_candidate', 'LineString') => 'profile-channel',
+            _ => null,
+          };
+          if (reliefType == null ||
+              points.length < (type == 'Point' ? 1 : 2) ||
+              points.length > 512 ||
+              points.any((point) => !_profilePoint(point))) {
+            return null;
+          }
+          projected.add({
+            'type': 'Feature',
+            'geometry': {'type': type, 'coordinates': coordinates},
+            'properties': {'relief_type': reliefType},
+          });
+        } else {
+          return null;
+        }
+      }
+      return ReliefMapView(
+        body: body,
+        dataset: profileDataset,
+        key: '$body/$profileDataset/$revision',
+        collection: {'type': 'FeatureCollection', 'features': projected},
+        profile: true,
+      );
+    }
+    return null;
+  }
+
+  static bool _profilePoint(Object? raw) => switch (raw) {
+    [final num lon, final num lat] => lon.abs() <= 180 && lat.abs() <= 90,
+    _ => false,
+  };
+
   final String body;
   final String dataset;
   final String key;
@@ -154,5 +215,6 @@ class ReliefMapView {
   final List<String> attributions;
   final List<String> surveyDates;
   final DateTime? checkedAt;
+  final bool profile;
   bool get hasFeatures => (collection['features']! as List<Object?>).isNotEmpty;
 }

@@ -28,6 +28,7 @@ void main() {
     int epoch = 0,
     String bodyId = body,
     Stream<ReliefMapView>? stream,
+    ReliefMapView? profile,
   }) => ProviderScope(
     overrides: [
       reliefMapViewProvider(('another-body', dataset)).overrideWith(
@@ -58,6 +59,7 @@ void main() {
                 body: bodyId,
                 styleEpoch: epoch,
                 sources: sources,
+                profile: profile,
                 onChanged: (data) async {
                   if (fail && data != null) {
                     throw StateError('Style unavailable');
@@ -70,6 +72,36 @@ void main() {
         ),
       ),
     ),
+  );
+
+  testWidgets(
+    'shows reviewed geometry from the cached card without profile labels',
+    (tester) async {
+      final profile = ReliefMapView.fromProfile(body, {
+        'revision': 'a' * 64,
+        'features': [
+          {
+            'type': 'Feature',
+            'geometry': {
+              'type': 'Point',
+              'coordinates': [27, 62],
+            },
+            'properties': {'kind': 'slope_break_candidate'},
+          },
+        ],
+      })!;
+      await tester.pumpWidget(
+        app(
+          sources: const {ReliefMapView.profileDataset: 'Measured depths'},
+          profile: profile,
+        ),
+      );
+      await tester.tap(find.byType(FilterChip));
+      await tester.pumpAndSettle();
+      expect(drawn.last, profile);
+      expect(find.text('Possible depressions'), findsNothing);
+      expect(find.text('©swisstopo'), findsNothing);
+    },
   );
 
   testWidgets('toggles saved contours on and off in one tap', (tester) async {

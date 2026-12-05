@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io' show zlib;
 import 'dart:typed_data';
 
+import 'package:fishtactix/features/relief/domain/relief_map_view.dart';
+
 /// One ~10 m cell of the fused nearshore depth grid (ADR-0062).
 ///
 /// [maxM] is null when the bottom is not visible: the depth is deeper than
@@ -115,18 +117,28 @@ class DepthGrid {
     required this.tiles,
     this.attribution,
     this.latestImageDate,
+    this.profileRelief,
+    this.reliefCurrent = true,
+    this.reliefPending = false,
   });
 
-  factory fromJson(Map<String, Object?> json) => DepthGrid(
-    waterbodyId: json['waterbody_id']! as String,
-    status: json['status']! as String,
-    attribution: json['attribution'] as String?,
-    latestImageDate: json['latest_image_date'] as String?,
-    tiles: [
-      for (final tile in (json['tiles'] as List<Object?>? ?? const []))
-        DepthGridTile.fromJson(tile! as Map<String, Object?>),
-    ],
-  );
+  factory fromJson(Map<String, Object?> json, {bool reliefPending = false}) =>
+      DepthGrid(
+        waterbodyId: json['waterbody_id']! as String,
+        status: json['status']! as String,
+        attribution: json['attribution'] as String?,
+        latestImageDate: json['latest_image_date'] as String?,
+        profileRelief: ReliefMapView.fromProfile(
+          json['waterbody_id']! as String,
+          json['profile_relief'],
+        ),
+        reliefCurrent: json['relief_current'] != false,
+        reliefPending: reliefPending,
+        tiles: [
+          for (final tile in (json['tiles'] as List<Object?>? ?? const []))
+            DepthGridTile.fromJson(tile! as Map<String, Object?>),
+        ],
+      );
 
   static const available = 'available';
   static const notComputed = 'not_computed';
@@ -147,11 +159,14 @@ class DepthGrid {
   /// One general credit line for all sources (licences require it).
   final String? attribution;
   final String? latestImageDate;
+  final ReliefMapView? profileRelief;
+  final bool reliefCurrent;
+  final bool reliefPending;
 
   bool get hasCells => status == available && tiles.isNotEmpty;
 
   /// Queued or being computed: worth asking again a little later.
-  bool get isPending => status == pending;
+  bool get isPending => status == pending || reliefPending;
 
   /// The cell under a point, or null where there is no depth.
   DepthCell? at(double latitude, double longitude) {

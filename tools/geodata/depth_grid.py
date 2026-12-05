@@ -44,9 +44,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from tools.geodata import sdb
+from tools.geodata import grid_relief, sdb
 
-ALGORITHM_VERSION = "fused-nearshore-1.0.0"
+ALGORITHM_VERSION = "fused-nearshore-1.1.0"
 DATASET_ID = "fused-nearshore-v1"
 MODEL_FORMAT = "fused-nearshore-model-v1"
 TILE_PX = 256
@@ -516,11 +516,20 @@ def export_waterbody(feature, model_file, params, options, inputs, search, reade
     icesat2 = sdb.read_icesat2(inputs.get("icesat2", []))
     measured, _ = sdb.read_measured(inputs.get("measured", []), None)
     prep = sdb.prepare_waterbody(
-        header, _empty_truth(header), params, scenes, icesat2, measured, inputs.get("priors")
+        header,
+        _empty_truth(header),
+        params,
+        scenes,
+        icesat2,
+        measured,
+        inputs.get("priors"),
+        allow_no_scenes=measured is not None or icesat2 is not None or bool(inputs.get("priors")),
     )
     if prep["status"] != "ok":
         return [], meta | {"status": prep["status"]}
-    records, stacks = sdb.waterbody_stacks(prep, scenes, reader_factory, params)
+    records, stacks = (
+        sdb.waterbody_stacks(prep, scenes, reader_factory, params) if scenes else ([], {})
+    )
     used = [i for i, r in enumerate(records) if r["used"]]
     samples = prep["samples"]
     key = f"{model_file['composite']}/{model_file['ratio']}"
@@ -608,6 +617,25 @@ def export_waterbody(feature, model_file, params, options, inputs, search, reade
     bands[1, rows, cols] = dmax[has_data]
     bands[2, rows, cols] = quality[has_data]
     bands[3, rows, cols] = provenance[has_data]
+    mapped_surface = feature["geometry"]["type"] in ("Polygon", "MultiPolygon")
+    wet = None
+    if group == "river" and mapped_surface:
+        from rasterio.features import geometry_mask
+
+        wet = geometry_mask(
+            [prep["lake"]], out_shape=shape, transform=prep["transform"], invert=True
+        )
+    relief = (
+        grid_relief.extract(
+            bands,
+            prep["transform"],
+            prep["crs"],
+            wet=wet,
+            single_measured_dataset=measured is None or len(measured["headers"]) <= 1,
+        )
+        if mapped_surface
+        else []
+    )
     reprojected = to_wgs84(bands, prep["transform"], prep["crs"], options.resolution_m)
     if reprojected is None:
         return [], meta | {"status": "no_depth_cells"}
@@ -621,6 +649,15 @@ def export_waterbody(feature, model_file, params, options, inputs, search, reade
     lines = []
     for part, tile, tile_transform in split_tiles(data, transform, options.tile_px):
         tiff = geotiff_bytes(tile, tile_transform)
+        tile_processing = (
+            processing
+            if lines
+            else processing
+            | {
+                "relief_version": grid_relief.VERSION,
+                "relief_features": relief,
+            }
+        )
         lines.append(
             {
                 "waterbody": {"source": feature["source"], "source_id": str(feature["source_id"])},
@@ -629,7 +666,7 @@ def export_waterbody(feature, model_file, params, options, inputs, search, reade
                 "sha256": sha256_bytes(tiff),
                 "image_dates": dates,
                 "sources": source_shares(tile[3]),
-                "processing": processing,
+                "processing": tile_processing,
             }
         )
     exported = provenance[has_data]

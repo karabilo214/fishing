@@ -113,6 +113,7 @@ class MapLibreReliefSurface implements ReliefMapSurface {
     'measured-relief-boundaries',
     'measured-relief-deeper',
     'measured-relief-shallower',
+    'measured-relief-profile-points',
   ];
   static List<Object> filter(String type) => [
     '==',
@@ -147,11 +148,7 @@ class MapLibreReliefSurface implements ReliefMapSurface {
       ],
       fillOpacity: 0.14,
     ),
-    filter: [
-      '!=',
-      ['get', 'relief_type'],
-      'boundary',
-    ],
+    filter: ['any', filter('deeper'), filter('shallower')],
     enableInteraction: false,
   );
   @override
@@ -162,13 +159,28 @@ class MapLibreReliefSurface implements ReliefMapSurface {
     enableInteraction: false,
   );
   @override
-  Future<void> boundaries(ReliefMapStyle style) => controller.addLineLayer(
-    sourceId,
-    layerIds[2],
-    LineLayerProperties(lineColor: style.boundary, lineWidth: 1.8),
-    filter: filter('boundary'),
-    enableInteraction: false,
-  );
+  Future<void> boundaries(ReliefMapStyle style) async {
+    await controller.addLineLayer(
+      sourceId,
+      layerIds[2],
+      LineLayerProperties(lineColor: style.boundary, lineWidth: 1.8),
+      filter: ['any', filter('boundary'), filter('profile-break')],
+      enableInteraction: false,
+    );
+    await controller.addCircleLayer(
+      sourceId,
+      layerIds[5],
+      CircleLayerProperties(
+        circleColor: style.boundary,
+        circleRadius: 3,
+        circleStrokeColor: style.halo,
+        circleStrokeWidth: 1,
+      ),
+      filter: filter('profile-break'),
+      enableInteraction: false,
+    );
+  }
+
   @override
   Future<void> deeper(ReliefMapStyle style) => controller.addLineLayer(
     sourceId,
@@ -178,7 +190,7 @@ class MapLibreReliefSurface implements ReliefMapSurface {
       lineWidth: 2.5,
       lineDasharray: [3, 2],
     ),
-    filter: filter('deeper'),
+    filter: ['any', filter('deeper'), filter('profile-channel')],
     enableInteraction: false,
   );
   @override

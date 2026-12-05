@@ -24,12 +24,14 @@ class ReliefMapControl extends ConsumerStatefulWidget {
     required this.body,
     required this.sources,
     required this.onChanged,
+    this.profile,
     this.styleEpoch = 0,
     super.key,
   });
   final String body;
   final Map<String, String> sources;
   final Future<void> Function(ReliefMapView? view) onChanged;
+  final ReliefMapView? profile;
   final int styleEpoch;
   @override
   ConsumerState<ReliefMapControl> createState() => _ReliefMapControlState();
@@ -148,7 +150,7 @@ class _ReliefMapControlState extends ConsumerState<ReliefMapControl> {
                       });
                     },
                   ),
-                _Legend(style: style),
+                if (view?.profile != true) _Legend(style: style),
                 if (view == null || !view.hasFeatures) Text(l10n.noData),
                 if (view?.partial == true) Text(l10n.reliefPartial),
                 if (view?.scoped == true) Text(l10n.reliefScoped),
@@ -185,10 +187,13 @@ class _ReliefMapControlState extends ConsumerState<ReliefMapControl> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final source = _source;
-    final state = source == null
+    final profile = source == ReliefMapView.profileDataset
+        ? widget.profile
+        : null;
+    final state = source == null || source == ReliefMapView.profileDataset
         ? null
         : ref.watch(reliefMapViewProvider((widget.body, source)));
-    final view = state?.hasError == true ? null : state?.value;
+    final view = profile ?? (state?.hasError == true ? null : state?.value);
     final style = ReliefMapStyle.fromTheme(Theme.of(context));
     _sync(view, style);
     return Card(
@@ -236,7 +241,7 @@ class _ReliefMapControlState extends ConsumerState<ReliefMapControl> {
                 Text(l10n.reliefRenderFailed)
               else if (view?.hasFeatures != true)
                 Text(l10n.noData)
-              else
+              else if (view?.profile != true)
                 _Legend(style: style),
               if (view?.partial == true)
                 Text(

@@ -44,7 +44,11 @@ final readonly class DepthGridRequests
                 return null;
             }
             $row = $this->db->selectOne('SELECT status, finished_at, next_attempt_at FROM depth_grid_requests WHERE waterbody_id = ? FOR UPDATE', [$waterbody]);
-            $hasGrid = $this->db->selectOne('SELECT 1 AS found FROM waterbody_depth_grids WHERE waterbody_id = ? LIMIT 1', [$waterbody]) instanceof stdClass;
+            $grid = $this->db->selectOne(
+                'SELECT processing->>\'relief_version\' AS relief_version FROM waterbody_depth_grids WHERE waterbody_id = ? ORDER BY part LIMIT 1',
+                [$waterbody],
+            );
+            $hasGrid = $grid instanceof stdClass;
             if ($row instanceof stdClass) {
                 $status = is_string($row->status) ? $row->status : '';
                 if (in_array($status, ['queued', 'running', 'computed'], true)) {
@@ -52,6 +56,8 @@ final readonly class DepthGridRequests
                 }
                 $retry = match ($status) {
                     'failed' => $this->passed($row->next_attempt_at),
+                    'done' => ($grid instanceof stdClass && $grid->relief_version !== (string) GridRelief::VERSION)
+                        || $this->olderThanDays($row->finished_at, self::RECOMPUTE_AFTER_DAYS),
                     default => $this->olderThanDays($row->finished_at, self::RECOMPUTE_AFTER_DAYS),
                 };
                 if (! $retry) {

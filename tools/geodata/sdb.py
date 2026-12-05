@@ -2798,7 +2798,9 @@ def write_geotiff(path, samples, flat, model, key, transform, shape, crs, tags):
     tmp.replace(path)
 
 
-def prepare_waterbody(header, truth, params, scenes, icesat2, measured, model_priors):
+def prepare_waterbody(
+    header, truth, params, scenes, icesat2, measured, model_priors, *, allow_no_scenes=False
+):
     """Grid and sample pixels of one waterbody (tiles on one global grid in the scenes' UTM
     zone), with ground truth and fusion inputs sampled to it. Returns a dict with "status"
     ("ok", "no_scenes", "too_large", "no_water_pixels") and, when ok, the grid and Samples."""
@@ -2806,7 +2808,7 @@ def prepare_waterbody(header, truth, params, scenes, icesat2, measured, model_pr
     from rasterio.transform import Affine
     from shapely.geometry import shape as to_shape
 
-    if not scenes:
+    if not scenes and not allow_no_scenes:
         return {"status": "no_scenes"}
     lake_ll = shapely.make_valid(to_shape(header["geometry"]))
     epsg = Counter(s.epsg for s in scenes if s.epsg).most_common(1)

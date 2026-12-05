@@ -173,6 +173,12 @@ final readonly class DepthGridImporter
         if (! is_array($sources) || ! is_array($processing)) {
             throw new InvalidArgumentException("Line {$number}: sources and processing must be objects.");
         }
+        if (array_key_exists('relief_version', $processing) || array_key_exists('relief_features', $processing)) {
+            if (($processing['relief_version'] ?? null) !== GridRelief::VERSION) {
+                throw new InvalidArgumentException("Line {$number}: invalid grid relief version.");
+            }
+            $processing['relief_features'] = GridRelief::validate($processing['relief_features'] ?? null);
+        }
 
         return [
             'source' => $source, 'source_id' => $sourceId, 'part' => $part, 'geotiff' => $encoded, 'sha256' => $pin,

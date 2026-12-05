@@ -281,6 +281,8 @@ class ComputeTest(unittest.TestCase):
         header = lines[0]["dataset"]
         self.assertEqual(header["id"], worker.build_id(WATERBODY))
         self.assertIn("Lähde: SYKE", header["attribution"])
+        self.assertEqual(lines[1]["processing"]["relief_version"], 1)
+        self.assertIsInstance(lines[1]["processing"]["relief_features"], list)
         for line in lines[1:]:
             grid_tests.check_tile(self, line)
         import hashlib
@@ -296,10 +298,28 @@ class ComputeTest(unittest.TestCase):
         )
         self.assertEqual(again[2], digest)  # deterministic
 
-    def test_no_scenes_means_unavailable(self):
+    def test_measured_grid_is_computed_when_no_scenes_are_available(self):
         settings = worker.load_settings(self.model_path, profile="full")
-        status, reason, digest = worker.compute(
+        status, text, digest = worker.compute(
             FakeConn(database_answers()),
+            WATERBODY,
+            settings,
+            search_factory=lambda params: lambda bbox: [],
+            reader_factory=helpers.fake_reader,
+        )
+        self.assertEqual(status, "computed")
+        self.assertIsNotNone(digest)
+        lines = [json.loads(line) for line in text.splitlines()]
+        self.assertIn("Lähde: SYKE", lines[0]["dataset"]["attribution"])
+        self.assertEqual(lines[1]["processing"]["relief_version"], 1)
+
+    def test_no_scenes_or_other_sources_means_unavailable(self):
+        settings = worker.load_settings(self.model_path, profile="full")
+        data = database_answers()
+        data["FROM waterbody_depth_zones"] = []
+        data["FROM bathymetry_observations"] = []
+        status, reason, digest = worker.compute(
+            FakeConn(data),
             WATERBODY,
             settings,
             search_factory=lambda params: lambda bbox: [],

@@ -38,6 +38,10 @@ final class DepthGridResource extends JsonResource
             'built_at' => $g->builtAt,
             /** Newest satellite image used, YYYY-MM-DD. */
             'latest_image_date' => $g->latestImageDate,
+            /** False for a previously generated grid without the relief algorithm. */
+            'relief_current' => $g->reliefCurrent,
+            /** Optional relief supported by the same grid and its depth intervals. */
+            'profile_relief' => $g->profileRelief,
             'encoding' => [
                 /** Cells are row-major from the north-west corner of each tile. */
                 'order' => 'row_major_from_north_west',

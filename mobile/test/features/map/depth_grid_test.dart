@@ -90,6 +90,47 @@ Map<String, Object?> statusJson(String status) => {
 };
 
 void main() {
+  test(
+    'refreshes legacy relief in the background and saves its new revision',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('relief-grid-');
+      addTearDown(() => dir.delete(recursive: true));
+      final legacy = gridJson()..['relief_current'] = false;
+      final api = _FakeApi(legacy);
+      final repo = DepthGridRepository(api, directory: () async => dir);
+      final id = legacy['waterbody_id']! as String;
+      final pending = (await repo.refresh(id))!;
+      expect(pending.hasCells, isTrue);
+      expect(pending.isPending, isTrue);
+      expect(api.posts, hasLength(1));
+      expect((await repo.saved(id))!.hasCells, isTrue);
+
+      api.answer = gridJson()
+        ..['relief_current'] = true
+        ..['profile_relief'] = {
+          'revision': 'a' * 64,
+          'features': [
+            {
+              'type': 'Feature',
+              'geometry': {
+                'type': 'Point',
+                'coordinates': [24.001, 61.001],
+              },
+              'properties': {'kind': 'slope_break_candidate'},
+            },
+          ],
+        };
+      final fresh = (await repo.refresh(id))!;
+      expect(fresh.isPending, isFalse);
+      expect(fresh.profileRelief!.hasFeatures, isTrue);
+      api.answer = null;
+      expect(
+        (await repo.saved(id))!.profileRelief!.key,
+        fresh.profileRelief!.key,
+      );
+      expect(api.posts, hasLength(1));
+    },
+  );
   test('decodes ranges, deeper-than and no-data cells', () {
     final grid = DepthGrid.fromJson(gridJson());
 
