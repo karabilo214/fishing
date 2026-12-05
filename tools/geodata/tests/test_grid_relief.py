@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from rasterio.transform import from_origin
@@ -64,3 +65,11 @@ class GridReliefTest(unittest.TestCase):
         depths = np.tile([1, 2, 3, 2, 1, 0, 1], (12, 1)).astype(float)
         features = extract(self.bands(depths), self.transform, self.crs, wet=depths > 0)
         self.assertNotIn("channel_axis_candidate", {f["properties"]["kind"] for f in features})
+
+    def test_block_boundaries_preserve_breaks_and_output_order(self):
+        depths = np.tile(np.maximum(np.arange(24, dtype=float) - 9, 0) + 1, (17, 1))
+        bands = self.bands(depths)
+        expected = extract(bands, self.transform, self.crs)
+        self.assertTrue(expected)
+        with patch("tools.geodata.grid_relief.BLOCK_SIZE", 9):
+            self.assertEqual(extract(bands, self.transform, self.crs), expected)
