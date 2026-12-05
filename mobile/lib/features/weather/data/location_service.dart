@@ -1,4 +1,5 @@
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -61,11 +62,20 @@ class GeolocatorLocationService implements LocationService {
         ),
       );
     } on Exception {
-      try {
-        position = await Geolocator.getLastKnownPosition();
-      } on Exception {
-        // A fresh device can have neither a fix nor a working cached provider.
-        return null;
+      // Play Services and Android's LocationManager have separate caches.
+      // A missing Play Services fix must not hide an available system fix.
+      for (final forceNative in [
+        false,
+        if (defaultTargetPlatform == TargetPlatform.android) true,
+      ]) {
+        try {
+          position = await Geolocator.getLastKnownPosition(
+            forceAndroidLocationManager: forceNative,
+          ).timeout(const Duration(seconds: 3));
+          if (position != null) break;
+        } on Exception {
+          // Try the other permitted provider before reporting no position.
+        }
       }
     }
     return position == null
