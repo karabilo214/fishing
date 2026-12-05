@@ -3,8 +3,10 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:drift/native.dart';
+import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/core/network/public_http_client.dart';
 import 'package:fishtactix/core/sync/sync_queue.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
@@ -52,14 +54,20 @@ void main() {
   late AppDatabase db;
   late FakeAdapter http;
   late ApiClient api;
+  late PublicHttpClient publicHttp;
 
   setUp(() {
     directory = Directory.systemTemp.createTempSync('waterbody-names-test-');
     db = AppDatabase(NativeDatabase(File('${directory.path}/cache.sqlite')));
     http = FakeAdapter();
     api = ApiClient(Dio()..httpClientAdapter = http);
+    publicHttp = PublicHttpClient(
+      const AppEnvironment(env: AppEnv.dev, apiBaseUrl: 'http://test/api/v1'),
+      adapter: http,
+    );
   });
   tearDown(() async {
+    publicHttp.close();
     await db.close();
     directory.deleteSync(recursive: true);
   });
@@ -117,7 +125,12 @@ void main() {
     'relaunch reads names in every locale offline and keeps historical names',
     () async {
       serve(namedDetails());
-      final nearby = SuggestionsRepository(db, api, clock: () => now);
+      final nearby = SuggestionsRepository(
+        db,
+        api,
+        publicHttp,
+        clock: () => now,
+      );
       final map = MapRepository(db, api, clock: () => now);
       await nearby.refresh(point);
       await map.fetchAt(50, 20);
@@ -152,7 +165,12 @@ void main() {
       db = AppDatabase(NativeDatabase(File('${directory.path}/cache.sqlite')));
       http.requests.clear();
       http.routes.clear();
-      final restoredNearby = SuggestionsRepository(db, api, clock: () => now);
+      final restoredNearby = SuggestionsRepository(
+        db,
+        api,
+        publicHttp,
+        clock: () => now,
+      );
       final restoredMap = MapRepository(db, api, clock: () => now);
       final restoredFavorites = FavoritesRepository(db, SyncQueue(db), () {});
       final restoredSessions = FishingSessionRepository(
@@ -218,7 +236,7 @@ void main() {
           ),
         );
     serve(namedDetails(empty: true));
-    final repo = SuggestionsRepository(db, api, clock: () => now);
+    final repo = SuggestionsRepository(db, api, publicHttp, clock: () => now);
     await repo.refresh(point);
     expect(http.requests, hasLength(1));
     await repo.refresh(point);

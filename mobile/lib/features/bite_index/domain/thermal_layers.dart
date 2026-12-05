@@ -1,3 +1,5 @@
+import 'package:fishtactix/core/units/depth_range.dart';
+
 /// A known layer supplied by a measurement or hydrology/model adapter.
 class ActivityThermalLayer {
   const new(this.depthM, this.temperatureK, this.source, {this.oxygenKgM3});
@@ -11,6 +13,17 @@ List<ActivityThermalLayer> activityThermalLayers(
   Map<String, Object?> facts,
   DateTime target,
 ) {
+  final range = readDepthRange(facts['working_depth_m']);
+  final selected = facts['fishing_depth_m'];
+  final chosen = selected is num && selected.isFinite && selected >= 0
+      ? selected.toDouble()
+      : null;
+  if (chosen == null && range == null) return const [];
+  if (chosen != null &&
+      range != null &&
+      (chosen < range.minM || chosen > range.maxM)) {
+    return const [];
+  }
   final profile = facts['water_temperature_profile'];
   if (profile is! List<Object?>) return const [];
   final layers = <ActivityThermalLayer>[];
@@ -56,19 +69,23 @@ List<ActivityThermalLayer> activityThermalLayers(
     );
   }
   layers.sort((a, b) => a.depthM.compareTo(b.depthM));
-  final selected = facts['fishing_depth_m'];
-  if (selected is! num || !selected.isFinite) return layers;
+  if (chosen == null) {
+    return [
+      for (final layer in layers)
+        if (layer.depthM >= range!.minM && layer.depthM <= range.maxM) layer,
+    ];
+  }
   for (final layer in layers) {
-    if ((layer.depthM - selected).abs() < 1e-6) return [layer];
+    if ((layer.depthM - chosen).abs() < 1e-6) return [layer];
   }
   for (var i = 1; i < layers.length; i++) {
     final a = layers[i - 1];
     final b = layers[i];
-    if (a.depthM < selected && selected < b.depthM) {
-      final fraction = (selected - a.depthM) / (b.depthM - a.depthM);
+    if (a.depthM < chosen && chosen < b.depthM) {
+      final fraction = (chosen - a.depthM) / (b.depthM - a.depthM);
       return [
         ActivityThermalLayer(
-          selected.toDouble(),
+          chosen,
           a.temperatureK + fraction * (b.temperatureK - a.temperatureK),
           '${a.source}+${b.source}:interpolated',
         ),

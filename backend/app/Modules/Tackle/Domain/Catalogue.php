@@ -20,6 +20,12 @@ final class Catalogue
         ];
     }
 
+    /** @return array{key:string,type:string,required:bool,unit:string} */
+    public static function workingDepthField(): array
+    {
+        return ['key' => 'working_depth_m', 'type' => 'range', 'required' => false, 'unit' => 'm'];
+    }
+
     /** @return list<array{key:string,type:string,required:bool,unit?:string}> */
     public static function fields(): array
     {
@@ -28,6 +34,7 @@ final class Catalogue
             $fields[] = ['key' => $key, 'type' => 'text', 'required' => false];
         }
         $fields[] = ['key' => 'length_m', 'type' => 'number', 'required' => false, 'unit' => 'm'];
+        $fields[] = self::workingDepthField();
         $fields[] = ['key' => 'weight_kg', 'type' => 'number', 'required' => false, 'unit' => 'kg'];
         $fields[] = ['key' => 'quantity', 'type' => 'integer', 'required' => false];
         $fields[] = ['key' => 'available', 'type' => 'boolean', 'required' => false];

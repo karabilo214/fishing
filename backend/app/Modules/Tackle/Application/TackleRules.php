@@ -11,7 +11,7 @@ use Illuminate\Validation\ValidationException;
 
 final readonly class TackleRules
 {
-    public const array OPTIONAL = ['type', 'color', 'size', 'material', 'manufacturer', 'model', 'notes', 'length_m', 'weight_kg'];
+    public const array OPTIONAL = ['type', 'color', 'size', 'material', 'manufacturer', 'model', 'notes', 'length_m', 'weight_kg', 'working_depth_m'];
     public function __construct(private Factory $validator) {}
 
     /** @return array<string,list<string|Closure>> */
@@ -21,15 +21,22 @@ final readonly class TackleRules
             'name' => [$partial ? 'sometimes' : 'required', 'string', 'max:255'], 'quantity' => ['sometimes', 'integer', 'min:0', 'max:2147483647'],
             'available' => ['sometimes', 'boolean'], 'archived' => ['sometimes', 'boolean'], 'photo_ids' => ['sometimes', 'array', 'list'], 'photo_ids.*' => ['required', 'uuid', 'distinct:ignore_case']];
         foreach (self::OPTIONAL as $key) {
-            $rules[$key] = in_array($key, ['length_m', 'weight_kg'], true)
-                ? ['sometimes', 'nullable', static function (string $attribute, mixed $value, Closure $fail): void {
-                    if ((! is_int($value) && ! is_float($value)) || ! is_finite((float) $value) || $value < 0) {
-                        $fail('A finite nonnegative number in base units is required.');
-                    }
-                }]
-                : ['sometimes', 'nullable', 'string', $key === 'notes' ? 'max:10000' : 'max:255'];
+            $rules[$key] = match ($key) {
+                'length_m', 'weight_kg' => ['sometimes', 'nullable', self::measurement(...)],
+                'working_depth_m' => ['sometimes', 'nullable', 'array:min,max', 'required_array_keys:min,max'],
+                default => ['sometimes', 'nullable', 'string', $key === 'notes' ? 'max:10000' : 'max:255'],
+            };
         }
+        $rules['working_depth_m.min'] = ['sometimes', 'numeric', 'lte:working_depth_m.max', self::measurement(...)];
+        $rules['working_depth_m.max'] = ['sometimes', 'numeric', self::measurement(...)];
         return $rules;
+    }
+
+    private static function measurement(string $attribute, mixed $value, Closure $fail): void
+    {
+        if ((! is_int($value) && ! is_float($value)) || ! is_finite((float) $value) || $value < 0) {
+            $fail('A finite nonnegative number in base units is required.');
+        }
     }
 
     /**
@@ -55,6 +62,11 @@ final readonly class TackleRules
             if (isset($valid[$key]) && (is_int($valid[$key]) || is_float($valid[$key]))) {
                 $valid[$key] = (float) $valid[$key];
             }
+        }
+        if (isset($valid['working_depth_m'])) {
+            /** @var array{min:int|float,max:int|float} $range */
+            $range = $valid['working_depth_m'];
+            $valid['working_depth_m'] = ['min' => (float) $range['min'], 'max' => (float) $range['max']];
         }
         if (isset($valid['photo_ids'])) {
             /** @var list<string> $photos */

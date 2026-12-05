@@ -1150,5 +1150,9 @@
       }
     }
   },
-  "waterIcePossible": "Возможен лёд"
+  "waterIcePossible": "Возможен лёд",
+  "tackleWorkingDepthMin": "Минимальная рабочая глубина",
+  "tackleWorkingDepthMax": "Максимальная рабочая глубина",
+  "fishingRig": "Оснастка",
+  "fishingNoRig": "Без оснастки"
 }

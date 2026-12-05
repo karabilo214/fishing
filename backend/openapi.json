@@ -9694,6 +9694,25 @@
                             "null"
                         ]
                     },
+                    "working_depth_m": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "Working depth range in metres. Null clears the saved range.",
+                        "properties": {
+                            "min": {
+                                "type": "number"
+                            },
+                            "max": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "min",
+                            "max"
+                        ]
+                    },
                     "id": {
                         "type": "string",
                         "format": "uuid"
@@ -9743,6 +9762,24 @@
                         "type": [
                             "number",
                             "null"
+                        ]
+                    },
+                    "working_depth_m": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "min": {
+                                "type": "number"
+                            },
+                            "max": {
+                                "type": "number"
+                            }
+                        },
+                        "required": [
+                            "min",
+                            "max"
                         ]
                     },
                     "size": {
@@ -9806,6 +9843,7 @@
                     "color",
                     "length_m",
                     "weight_kg",
+                    "working_depth_m",
                     "size",
                     "material",
                     "manufacturer",

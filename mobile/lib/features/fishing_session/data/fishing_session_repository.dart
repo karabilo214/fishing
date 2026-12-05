@@ -195,6 +195,9 @@ class FishingSessionRepository with _FishingEventsRepository {
       await (db.update(db.fishingSessions)
             ..where((r) => r.ownerId.equals(owner) & r.id.equals(id)))
           .write(const FishingSessionsCompanion(status: Value('deleted')));
+      await (db.delete(
+        db.syncState,
+      )..where((row) => row.key.equals(fishingRigKey(owner, id)))).go();
       _cancelSessionFixes(owner, id);
       if (captured != epoch() ||
           generation != await _generation() ||

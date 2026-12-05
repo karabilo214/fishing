@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:fishtactix/core/session/guest_data.dart';
+import 'package:fishtactix/core/units/depth_range.dart';
 import 'package:fishtactix/core/units/display_units_provider.dart';
 import 'package:fishtactix/core/widgets/explanation_button.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
@@ -33,6 +34,12 @@ class TackleEditor extends ConsumerStatefulWidget {
 }
 
 class _TackleEditorState extends ConsumerState<TackleEditor> {
+  static const _depthControls = ['working-depth-min', 'working-depth-max'];
+  static const List<String> _measurementControls = [
+    'length_m',
+    'weight_kg',
+    ..._depthControls,
+  ];
   final controllers = <String, TextEditingController>{};
   final changed = <String>{};
   final _revisions = <String, int>{};
@@ -83,12 +90,16 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
     for (final key in [
       'name',
       ...TackleItem.optionalText,
-      'length_m',
-      'weight_kg',
+      ..._measurementControls,
       'quantity',
     ]) {
-      final value = existing?.data[key] ?? (key == 'quantity' ? 1 : null);
-      final converted = key == 'length_m' && value is num
+      final value = switch (key) {
+        'working-depth-min' => existing?.workingDepth?.minM,
+        'working-depth-max' => existing?.workingDepth?.maxM,
+        _ => existing?.data[key] ?? (key == 'quantity' ? 1 : null),
+      };
+      final converted =
+          (key == 'length_m' || _depthControls.contains(key)) && value is num
           ? value / (lengthUnit == 'ft' ? 0.3048 : 1)
           : key == 'weight_kg' && value is num
           ? value / (weightUnit == 'lb' ? 0.45359237 : 1)
@@ -130,7 +141,7 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
     final l = AppLocalizations.of(context);
     final values = <String, Object?>{};
     var valid = category != null && controllers['name']!.text.trim().isNotEmpty;
-    for (final key in ['length_m', 'weight_kg', 'quantity']) {
+    for (final key in [..._measurementControls, 'quantity']) {
       final text = controllers[key]!.text.trim().replaceAll(',', '.');
       final number = text.isEmpty && key != 'quantity'
           ? null
@@ -146,10 +157,19 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
           : number == null
           ? null
           : number *
-                (key == 'length_m'
+                ((key == 'length_m' || _depthControls.contains(key))
                     ? (lengthUnit == 'ft' ? 0.3048 : 1)
                     : (weightUnit == 'lb' ? 0.45359237 : 1));
     }
+    final depth = {
+      'min': values.remove(_depthControls[0]),
+      'max': values.remove(_depthControls[1]),
+    };
+    final range = readDepthRange(depth);
+    if (range == null && depth.values.any((value) => value != null)) {
+      valid = false;
+    }
+    values['working_depth_m'] = range == null ? null : depthRangeJson(range);
     if (!valid) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l.tackleInvalid)));
@@ -395,6 +415,8 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
       'notes': l.tackleNotes,
       'length_m': '${l.tackleLength} ($lengthUnit)',
       'weight_kg': '${l.tackleWeight} ($weightUnit)',
+      _depthControls[0]: '${l.tackleWorkingDepthMin} ($lengthUnit)',
+      _depthControls[1]: '${l.tackleWorkingDepthMax} ($lengthUnit)',
       'quantity': l.tackleQuantity,
     };
     return Scaffold(
@@ -445,7 +467,7 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
                 decoration: InputDecoration(labelText: entry.value),
                 maxLines: entry.key == 'notes' ? 3 : 1,
                 hintLocales:
-                    ['length_m', 'weight_kg', 'quantity'].contains(entry.key)
+                    [..._measurementControls, 'quantity'].contains(entry.key)
                     ? null
                     : [
                         Localizations.localeOf(context),
@@ -454,10 +476,14 @@ class _TackleEditorState extends ConsumerState<TackleEditor> {
                         ),
                       ],
                 keyboardType:
-                    ['length_m', 'weight_kg', 'quantity'].contains(entry.key)
+                    [..._measurementControls, 'quantity'].contains(entry.key)
                     ? const TextInputType.numberWithOptions(decimal: true)
                     : TextInputType.text,
-                onChanged: (_) => edited(entry.key),
+                onChanged: (_) => edited(
+                  _depthControls.contains(entry.key)
+                      ? 'working_depth_m'
+                      : entry.key,
+                ),
               ),
             ),
           SwitchListTile(

@@ -6,10 +6,10 @@ import 'package:fishtactix/features/bite_index/data/activity_weather_repository.
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart'
     show basinEligibilityPolicy, readFreshwaterAnglingFish;
+import 'package:fishtactix/features/bite_index/domain/activity_inputs.dart';
 import 'package:fishtactix/features/bite_index/domain/activity_request.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
-import 'package:fishtactix/features/fishing_experience/domain/experience_context.dart';
 import 'package:fishtactix/features/fishing_experience/domain/experience_events.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_snapshot_builder.dart';
@@ -17,10 +17,13 @@ import 'package:fishtactix/features/fishing_session/domain/fishing_event.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/features/hydrology/domain/surface_temperature.dart';
+import 'package:fishtactix/features/map/data/map_facts_providers.dart';
 import 'package:fishtactix/features/map/domain/map_models.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
+import 'package:fishtactix/features/tackle/domain/tackle_item.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 
 typedef _PreparedSuggestions = Future<FishingSpeciesSuggestions> Function();
 
@@ -117,6 +120,21 @@ final fishingSpeciesSuggestionsProvider = StreamProvider.autoDispose
       final bundle = ref.watch(hybridBundleProvider).value;
       final now = ref.watch(activityClockProvider).value;
       if (bundle == null || now == null) return Stream.value(null);
+      final context = ref
+          .watch(fishingForecastContextProvider(key))
+          .asData
+          ?.value;
+      final section = context?.input?.section;
+      if (context?.waterbodyId case final String id) {
+        ref.watch(
+          waterbodyFactsProvider((
+            id: id,
+            section: section == null
+                ? null
+                : (latitude: section.latitude, longitude: section.longitude),
+          )),
+        );
+      }
       return ref
           .watch(fishingSpeciesSuggestionsRepositoryProvider)
           .watch(key.owner, key.id, bundle, now);
@@ -130,6 +148,14 @@ final fishingForecastContextProvider = StreamProvider.autoDispose
       return ref
           .watch(fishingSpeciesSuggestionsRepositoryProvider)
           .watchContext(key.owner, key.id);
+    });
+
+final StreamProviderFamily<TackleItem?, FishingSessionKey> fishingRigProvider =
+    StreamProvider.autoDispose.family((ref, key) {
+      ref.watch(mediaOwnerContextProvider);
+      return ref
+          .watch(fishingSpeciesSuggestionsRepositoryProvider)
+          .watchRig(key.owner, key.id);
     });
 
 /// Source caches are read only; explicit forecast selection is local UI state.
@@ -305,6 +331,83 @@ class FishingSpeciesSuggestionsRepository {
         );
   }
 
+  Future<bool> selectRig(String owner, String id, String? rigId) async {
+    final captured = epoch();
+    final generation = await _generation();
+    try {
+      return await db.transaction(() async {
+        if (!await _allowed(owner, captured, generation) ||
+            await _active(owner, id) == null ||
+            (rigId != null && await _eligibleRig(owner, rigId) == null)) {
+          return false;
+        }
+        final key = fishingRigKey(owner, id);
+        if (rigId == null) {
+          await (db.delete(
+            db.syncState,
+          )..where((row) => row.key.equals(key))).go();
+        } else {
+          await db
+              .into(db.syncState)
+              .insertOnConflictUpdate(
+                SyncStateCompanion.insert(key: key, value: rigId),
+              );
+        }
+        if (!await _allowed(owner, captured, generation)) {
+          throw const FormatException('Fishing rig selection changed.');
+        }
+        return true;
+      });
+    } on Object {
+      return false;
+    }
+  }
+
+  Stream<TackleItem?> watchRig(String owner, String id) async* {
+    final captured = epoch();
+    final generation = await _generation();
+    yield* db
+        .customSelect(
+          'SELECT 1',
+          readsFrom: {db.fishingSessions, db.syncState, db.tackleItems},
+        )
+        .watch()
+        .asyncMap(
+          (_) => db.transaction(() async {
+            if (!await _allowed(owner, captured, generation) ||
+                await _active(owner, id) == null) {
+              return null;
+            }
+            final rig = await _selectedRig(owner, id);
+            return await _allowed(owner, captured, generation) ? rig : null;
+          }),
+        );
+  }
+
+  Future<TackleItem?> _selectedRig(String owner, String id) async {
+    final row =
+        await (db.select(db.syncState)
+              ..where((row) => row.key.equals(fishingRigKey(owner, id))))
+            .getSingleOrNull();
+    return row == null ? null : await _eligibleRig(owner, row.value);
+  }
+
+  Future<TackleItem?> _eligibleRig(String owner, String id) async {
+    final row =
+        await (db.select(db.tackleItems)
+              ..where((row) => row.ownerId.equals(owner) & row.id.equals(id)))
+            .getSingleOrNull();
+    if (row == null) return null;
+    try {
+      final item = TackleItem.fromJson(_object(jsonDecode(row.payload)));
+      return item.id == id && item.ownerId == owner && item.eligible
+          ? item
+          : null;
+    } on Object {
+      return null;
+    }
+  }
+
   Stream<FishingSpeciesSuggestions?> watch(
     String owner,
     String id,
@@ -329,6 +432,7 @@ class FishingSpeciesSuggestionsRepository {
             db.fishingSessions,
             db.fishingEvents,
             db.waterbodyFishSnapshots,
+            db.tackleItems,
             db.waterbodyCards,
             db.weatherSnapshots,
             db.syncState,
@@ -467,31 +571,34 @@ class FishingSpeciesSuggestionsRepository {
         if (species.isEmpty) return unavailable('local_species_unknown');
         final snapshot = await FishingSnapshotBuilder(db)
             .capture(owner, input, now.toUtc());
-        final rawForecast = snapshot.sections['weather']?.data?['forecast'];
-        var forecast = rawForecast is Map<String, Object?>
+        final savedWeather = snapshot.sections['weather'];
+        final rawForecast = savedWeather?.data?['forecast'];
+        final cachedAt = savedWeather?.cachedAt;
+        var forecast =
+            rawForecast is Map<String, Object?> &&
+                cachedAt != null &&
+                ActivityWeatherRepository.isFresh(cachedAt, now)
             ? ForecastFacts.fromJson(rawForecast)
             : null;
-        if (forecast == null) {
-          final weather =
-              await (db.select(db.weatherSnapshots)..where(
-                    (r) =>
-                        r.kind.equals(
-                          '${ActivityWeatherRepository.prefix}${point.latitude}/${point.longitude}',
-                        ) &
-                        r.latitude.equals(point.latitude) &
-                        r.longitude.equals(point.longitude),
-                  ))
-                  .getSingleOrNull();
-          if (weather != null &&
-              !weather.fetchedAt.isAfter(now) &&
-              now.difference(weather.fetchedAt) <= const Duration(hours: 1)) {
-            final raw = _object(jsonDecode(weather.payload));
-            final location = raw['location'];
-            if (location is Map<String, Object?> &&
-                location['latitude'] == point.latitude &&
-                location['longitude'] == point.longitude) {
-              forecast = ForecastFacts.fromJson(raw);
-            }
+        final weather =
+            await (db.select(db.weatherSnapshots)..where(
+                  (r) =>
+                      r.kind.equals(
+                        '${ActivityWeatherRepository.prefix}${point.latitude}/${point.longitude}',
+                      ) &
+                      r.latitude.equals(point.latitude) &
+                      r.longitude.equals(point.longitude),
+                ))
+                .getSingleOrNull();
+        if (weather != null &&
+            ActivityWeatherRepository.isFresh(weather.fetchedAt, now) &&
+            (forecast == null || weather.fetchedAt.isAfter(cachedAt!))) {
+          final raw = _object(jsonDecode(weather.payload));
+          final location = raw['location'];
+          if (location is Map<String, Object?> &&
+              location['latitude'] == point.latitude &&
+              location['longitude'] == point.longitude) {
+            forecast = ForecastFacts.fromJson(raw);
           }
         }
         final thermalKey = input.section == null
@@ -515,7 +622,8 @@ class FishingSpeciesSuggestionsRepository {
             DateTime.parse(raw['fetched_at']! as String),
           );
         }
-        final facts = currentActivityFacts(
+        final rig = await _selectedRig(owner, id);
+        final facts = activityForecastInputs(
           now,
           latitude: point.latitude,
           longitude: point.longitude,
@@ -524,11 +632,10 @@ class FishingSpeciesSuggestionsRepository {
               ? WaterbodyDepths.fromJson(_object(jsonDecode(card.depths)))
                     .meanDepthM
               : null,
-          environment: {
-            ...activityWeatherFacts(forecast, now),
-            'water_temperature_layer': temperature?.json['layer'],
-          },
-        )..addAll(experienceContext(now, point.latitude));
+          waterTemperatureLayer: temperature?.json['layer'] as String?,
+          forecast: forecast,
+          workingDepth: rig?.workingDepth,
+        );
         final engine = bundle.experience;
         final history =
             values[ExperienceHistoryRepository.key(

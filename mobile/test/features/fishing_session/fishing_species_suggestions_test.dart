@@ -102,6 +102,47 @@ void main() {
         );
   }
 
+  test('selects only an eligible rig owned by the active session', () async {
+    const rigId = '10000000-0000-4000-8000-000000000071';
+    final id = await start();
+    final payload = {
+      'id': rigId,
+      'owner_id': 'guest',
+      'category': 'rigs',
+      'name': 'Working rig',
+      'working_depth_m': {'min': 1.5, 'max': 4.25},
+      'created_at': now.toIso8601String(),
+      'updated_at': now.toIso8601String(),
+    };
+    Future<void> store(Map<String, Object?> data) => db
+        .into(db.tackleItems)
+        .insertOnConflictUpdate(
+          TackleItemsCompanion.insert(
+            ownerId: 'guest',
+            id: rigId,
+            payload: jsonEncode(data),
+            updatedAt: now,
+          ),
+        );
+    expect(await suggestions.selectRig('guest', id, rigId), isFalse);
+    await store(payload);
+    expect(await suggestions.selectRig('guest', id, rigId), isTrue);
+    expect((await suggestions.watchRig('guest', id).first)?.workingDepth, (
+      minM: 1.5,
+      maxM: 4.25,
+    ));
+    expect(await suggestions.selectRig('different-owner', id, rigId), isFalse);
+    expect(
+      await suggestions.selectRig('guest', 'different-session', rigId),
+      isFalse,
+    );
+    await store({...payload, 'archived': true});
+    expect(await suggestions.watchRig('guest', id).first, isNull);
+    expect(await suggestions.selectRig('guest', id, null), isTrue);
+    await store(payload);
+    expect(await suggestions.watchRig('guest', id).first, isNull);
+  });
+
   test(
     'photo-only fishing accepts a later explicit waterbody selection',
     () async {

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:fishtactix/core/units/depth_range.dart';
 import 'package:fishtactix/features/bite_index/domain/activity_domain.dart';
 import 'package:fishtactix/features/bite_index/domain/activity_solar_phase.dart';
 import 'package:fishtactix/features/bite_index/domain/biological_functions.dart';
@@ -23,6 +24,7 @@ class HybridActivityModel {
               layer.depthM,
               'known_temperature_profile',
               layer.source,
+              temperatureK: layer.temperatureK,
             );
         if (best == null || (result.index ?? -1) > (best.index ?? -1)) {
           best = result;
@@ -240,6 +242,7 @@ class HybridAssessment {
     this.invalid = const [],
     this.extrapolationFactor = 1,
     this.assessedDepthM,
+    this.assessedTemperatureK,
     this.thermalScope = 'layer_unspecified',
     this.thermalSource,
   });
@@ -253,14 +256,16 @@ class HybridAssessment {
   final List<String> invalid;
   final double extrapolationFactor;
   final double? assessedDepthM;
+  final double? assessedTemperatureK;
   final String thermalScope;
   final String? thermalSource;
 
   HybridAssessment withThermalLayer(
     double? depth,
     String scope,
-    String? source,
-  ) => HybridAssessment(
+    String? source, {
+    double? temperatureK,
+  }) => HybridAssessment(
     index: index,
     scores: scores,
     branchIndices: branchIndices,
@@ -271,6 +276,7 @@ class HybridAssessment {
     invalid: invalid,
     extrapolationFactor: extrapolationFactor,
     assessedDepthM: depth,
+    assessedTemperatureK: temperatureK,
     thermalScope: scope,
     thermalSource: source,
   );
@@ -384,6 +390,17 @@ Map<String, Object?> currentActivityFacts(
               (key == 'sea_level_pressure' ? value > 0 : value >= 0) &&
               (key != 'relative_humidity' || value <= 1))
         key: value.toDouble(),
+    // Provider facts retain their meanings even when the package has no weight.
+    for (final key in [
+      'air_temperature',
+      'wind_gust',
+      'wind_direction_deg',
+      'cloud_cover',
+      'thunder_probability',
+      for (final hours in [3, 6, 12, 24, 48]) 'pressure_change_${hours}h',
+    ])
+      if (environment[key] case final num value when value.isFinite)
+        key: value.toDouble(),
     for (final key in [
       'fishing_depth_m',
       'local_measured_water_depth_m',
@@ -403,6 +420,9 @@ Map<String, Object?> currentActivityFacts(
     for (final key in ['current_class', 'verified_solar_phase'])
       if (environment[key] case final String value when value.isNotEmpty)
         key: value,
+    if (readDepthRange(environment['working_depth_m'])
+        case final DepthRange range)
+      'working_depth_m': depthRangeJson(range),
     if (environment['water_temperature_profile']
         case final List<Object?> profile)
       'water_temperature_profile': profile,

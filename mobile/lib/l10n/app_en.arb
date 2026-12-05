@@ -1432,5 +1432,9 @@
       }
     }
   },
-  "waterIcePossible": "Ice possible"
+  "waterIcePossible": "Ice possible",
+  "tackleWorkingDepthMin": "Minimum working depth",
+  "tackleWorkingDepthMax": "Maximum working depth",
+  "fishingRig": "Fishing rig",
+  "fishingNoRig": "No rig selected"
 }

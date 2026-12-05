@@ -36,6 +36,9 @@ Map<String, Object?> _freeze(Map<String, Object?> value) =>
 final _uuid = RegExp(r'^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$');
 final _sha = RegExp(r'^[0-9a-f]{64}$');
 
+String fishingRigKey(String owner, String sessionId) =>
+    'fishing-forecast-rig/v1/$owner/$sessionId';
+
 class FishingStartInput {
   new({
     this.placeName,

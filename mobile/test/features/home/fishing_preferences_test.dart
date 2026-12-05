@@ -52,6 +52,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           homeFishingSessionProvider.overrideWithValue(session),
+          activeRigDepthProvider.overrideWithValue(null),
           hybridBundleProvider.overrideWith((ref) async => bundle),
           activityClockProvider.overrideWith((ref) => Stream.value(now)),
           activityWeatherProvider.overrideWith((ref, id) => Stream.value(null)),

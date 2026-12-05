@@ -109,3 +109,26 @@ it('collects only eligible owner inventory facts and rejects references after av
     expect(fn() => $references->input($context, $input, $snapshot))->toThrow(App\Shared\Contracts\Ai\AiResponseRejected::class);
     Http::assertNothingSent();
 });
+
+it('stores a complete working-depth range in metres and preserves legacy retries', function (): void {
+    $owner = User::factory()->create();
+    $this->withHeaders(bearer($this->postJson('/api/v1/auth/login', ['email' => $owner->email, 'password' => 'password', 'device' => device()])->json('data.access_token')));
+    $id = (string) Str::uuid();
+    $legacy = ['category' => 'rigs', 'name' => 'Rig', 'quantity' => 1, 'available' => true, 'archived' => false, 'photo_ids' => [],
+        'type' => null, 'color' => null, 'size' => null, 'material' => null, 'manufacturer' => null, 'model' => null, 'notes' => null, 'length_m' => null, 'weight_kg' => null];
+    $input = [...$legacy, 'id' => $id];
+    $saved = $this->postJson('/api/v1/tackle', $input)->assertCreated();
+    ksort($legacy);
+    expect(Illuminate\Support\Facades\DB::table('user_tackle')->where('id', $id)->value('create_sha256'))
+        ->toBe(hash('sha256', json_encode($legacy, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION)));
+    $endpoint = '/api/v1/tackle/' . $id;
+    foreach ([['min' => 5], ['min' => 5, 'max' => 4], ['min' => -1, 'max' => 2], ['min' => '0', 'max' => 3], ['min' => null, 'max' => 3]] as $bad) {
+        $this->patchJson($endpoint, ['base_version' => $saved->json('data.version'), 'working_depth_m' => $bad])->assertUnprocessable();
+    }
+    $edited = $this->patchJson($endpoint, ['base_version' => $saved->json('data.version'), 'working_depth_m' => ['max' => 4.5, 'min' => 1.25]])
+        ->assertOk()->assertJsonPath('data.working_depth_m.min', 1.25)->assertJsonPath('data.working_depth_m.max', 4.5);
+    $this->postJson('/api/v1/tackle', [...$input, 'working_depth_m' => null])
+        ->assertOk()->assertJsonPath('data.working_depth_m.max', 4.5);
+    $this->patchJson($endpoint, ['base_version' => $edited->json('data.version'), 'working_depth_m' => null])
+        ->assertOk()->assertJsonPath('data.working_depth_m', null);
+});

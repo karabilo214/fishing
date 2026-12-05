@@ -4,7 +4,7 @@
 library;
 
 import 'package:fishtactix/features/weather/domain/weather_alerts.dart';
-import 'package:flutter/foundation.dart' show immutable;
+import 'package:meta/meta.dart' show immutable;
 
 /// A point on the 0.01° grid (~1 km) that leaves the device.
 @immutable
@@ -45,6 +45,8 @@ class WeatherNow {
     required this.relativeHumidity,
     required this.symbol,
     this.precipitationM,
+    this.cloudCover,
+    this.thunderProbability,
     this.earlier = false,
   });
 
@@ -58,6 +60,8 @@ class WeatherNow {
     relativeHumidity: _number(json['relative_humidity']),
     symbol: json['symbol'] as String?,
     precipitationM: _number(json['precipitation_next_hour_m']),
+    cloudCover: _number(json['cloud_cover']),
+    thunderProbability: _number(json['thunder_probability']),
     earlier: json['kind'] == 'earlier_forecast',
   );
 
@@ -76,6 +80,8 @@ class WeatherNow {
 
   /// Precipitation in the hour starting at [time], metres.
   final double? precipitationM;
+  final double? cloudCover;
+  final double? thunderProbability;
 
   /// A past hour from an earlier forecast, not an observation.
   final bool earlier;
@@ -115,6 +121,7 @@ class ForecastFacts {
     required this.current,
     required this.pressureChange3hPa,
     this.hours = const [],
+    this.pressureChangesPa = const {},
   });
 
   factory fromJson(Map<String, Object?> json) {
@@ -125,7 +132,12 @@ class ForecastFacts {
       updatedAt: DateTime.parse(json['updated_at']! as String),
       attribution: provider['attribution']! as String,
       current: current == null ? null : WeatherNow.fromJson(current),
-      pressureChange3hPa: change == null ? null : _number(change['3h']),
+      pressureChange3hPa: _number(change?['3h']),
+      pressureChangesPa: {
+        for (final hours in [3, 6, 12, 24, 48])
+          if (_number(change?['${hours}h']) case final double value)
+            hours: value,
+      },
       hours: [
         if (json['hours'] case final List<Object?> hours)
           for (final hour in hours)
@@ -133,6 +145,8 @@ class ForecastFacts {
       ],
     );
   }
+
+  final Map<int, double> pressureChangesPa;
 
   /// Hourly forecast from the current hour on (hourly steps only).
   final List<WeatherNow> hours;

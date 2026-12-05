@@ -1,6 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/units/depth_range.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/species/domain/angling_species.dart';
@@ -15,6 +17,18 @@ final Provider<FishingSession?> homeFishingSessionProvider =
           ? null
           : ref.watch(activeFishingSessionProvider(owner)).asData?.value;
     });
+
+final Provider<DepthRange?> activeRigDepthProvider = Provider.autoDispose((
+  ref,
+) {
+  final session = ref.watch(homeFishingSessionProvider);
+  if (session == null) return null;
+  return ref
+      .watch(fishingRigProvider((owner: session.ownerId, id: session.id)))
+      .asData
+      ?.value
+      ?.workingDepth;
+});
 
 /// Personally observed combinations of waterbody, species, method and tackle
 /// that is still available in the same owner's box.

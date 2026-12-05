@@ -82,6 +82,7 @@ class ActivityChecksRepository {
             modelVersion: version,
             inputs: jsonEncode({
               'schema': 'activity-input-snapshot/v1',
+              'layer_selection': 'working-depth/v1',
               'local_date': at.toIso8601String().split('T').first,
               'recorded_at': at.toUtc().toIso8601String(),
               'facts': inputs,
@@ -109,6 +110,8 @@ class ActivityChecksRepository {
               'extrapolation_factor': prediction.extrapolationFactor,
               'thermal_scope': prediction.thermalScope,
               'assessed_depth_m': prediction.assessedDepthM,
+              if (prediction.assessedTemperatureK != null)
+                'assessed_temperature_k': prediction.assessedTemperatureK,
               'thermal_source': prediction.thermalSource,
               'biology_components': {
                 for (final entry in prediction.biology.entries)
@@ -188,6 +191,7 @@ Map<String, Object?> _conditionProvenance(String field) => {
     'rain_duration_hours' => 'h',
     'preceding_hot_days' || 'warming_duration_days' => 'day',
     'day_length' => 's',
+    'working_depth_m' ||
     'waterbody_mean_depth_m' ||
     'fishing_depth_m' ||
     'habitat_layer_depth_m' ||
@@ -210,6 +214,7 @@ Map<String, Object?> _conditionProvenance(String field) => {
     '_experience_history_audit' => 'fishing_experience_saved_forecast_history',
     'local_season' => 'extratropical_calendar_season',
     'waterbody_mean_depth_m' => 'waterbody_card_mean_depth',
+    'working_depth_m' => 'selected_tackle_working_depth',
     'time_sin' ||
     'time_cos' ||
     'season_sin' ||
@@ -217,6 +222,8 @@ Map<String, Object?> _conditionProvenance(String field) => {
     'calendar_month' ||
     'day_length' ||
     'solar_phase' ||
+    'verified_solar_phase' ||
+    'moon_illuminated_fraction' ||
     'moon_illumination' => 'calendar_noaa_solar_meeus_lunar_approximation',
     _ => 'source_not_provided',
   },

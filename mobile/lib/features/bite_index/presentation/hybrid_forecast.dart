@@ -8,6 +8,7 @@ import 'package:fishtactix/features/bite_index/data/activity_weather_repository.
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_activity_provider.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
+import 'package:fishtactix/features/bite_index/domain/activity_inputs.dart';
 import 'package:fishtactix/features/bite_index/domain/activity_request.dart';
 import 'package:fishtactix/features/bite_index/domain/basin_species_filter.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
@@ -15,7 +16,7 @@ import 'package:fishtactix/features/bite_index/presentation/activity_gauge.dart'
 import 'package:fishtactix/features/bite_index/presentation/bite_index_label.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
-import 'package:fishtactix/features/fishing_experience/domain/experience_context.dart';
+import 'package:fishtactix/features/fishing_session/data/active_fishing_preferences.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/features/species/domain/angling_species.dart';
 import 'package:fishtactix/features/species/presentation/species_portrait.dart';
@@ -241,22 +242,19 @@ class _HybridForecastPanelState extends ConsumerState<HybridForecastPanel> {
                   )
                   .value ??
               const <String, Object?>{};
-    final facts =
-        currentActivityFacts(
-            now,
-            latitude: widget.latitude,
-            longitude: widget.longitude ?? widget.astronomyLongitude,
-            waterTemperatureK:
-                widget.waterTemperatureK ?? estimatedWaterTemperature,
-            meanDepthM: widget.meanDepthM,
-            environment: {
-              ...activityWeatherFacts(weather, now),
-              if (widget.waterTemperatureK == null)
-                'water_temperature_layer': temperature?.json['layer'],
-            },
-          )
-          ..addAll(experienceContext(now, widget.latitude))
-          ..addAll(historyFacts);
+    final facts = activityForecastInputs(
+      now,
+      latitude: widget.latitude,
+      longitude: widget.longitude ?? widget.astronomyLongitude,
+      waterTemperatureK: widget.waterTemperatureK ?? estimatedWaterTemperature,
+      meanDepthM: widget.meanDepthM,
+      waterTemperatureLayer: widget.waterTemperatureK == null
+          ? temperature?.json['layer'] as String?
+          : null,
+      forecast: weather,
+      workingDepth: ref.watch(activeRigDepthProvider),
+      historyFacts: historyFacts,
+    );
     final history = owner == null
         ? const <ActivityCheck>[]
         : ref

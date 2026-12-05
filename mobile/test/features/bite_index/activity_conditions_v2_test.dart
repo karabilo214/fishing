@@ -88,7 +88,7 @@ void main() {
         'water_temperature': 303.15,
         'water_temperature_layer': 'surface_mixed',
       });
-      final layers = model.assess(now, {
+      final profileFacts = <String, Object?>{
         'water_temperature': 303.15,
         'water_temperature_layer': 'surface_mixed',
         'water_temperature_profile': [
@@ -107,9 +107,29 @@ void main() {
             'valid_at': now.toIso8601String(),
           },
         ],
+      };
+      final general = model.assess(now, profileFacts);
+      expect(general.index, surface.index);
+      expect(general.assessedDepthM, isNull);
+      final unavailable = model.assess(now, {
+        ...profileFacts,
+        'working_depth_m': {'min': 8, 'max': 10},
+      });
+      expect(unavailable.index, surface.index);
+      expect(unavailable.assessedDepthM, isNull);
+      final surfaceOnly = model.assess(now, {
+        ...profileFacts,
+        'working_depth_m': {'min': 0, 'max': 1},
+      });
+      expect(surfaceOnly.assessedDepthM, 0);
+      expect(surfaceOnly.index, closeTo(surface.index!, 1e-9));
+      final layers = model.assess(now, {
+        ...profileFacts,
+        'working_depth_m': {'min': 1, 'max': 5},
       });
       expect(layers.index, greaterThan(surface.index!));
       expect(layers.assessedDepthM, 4);
+      expect(layers.assessedTemperatureK, 285.15);
       expect(layers.thermalScope, 'known_temperature_profile');
       final unknown = model.assess(now, {
         'water_temperature': 303.15,

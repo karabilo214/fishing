@@ -7,11 +7,10 @@ class FishingExperienceModel extends HybridActivityModel {
   final FishingExperienceEngine engine;
   final String? family;
 
-  @override
-  HybridAssessment assess(DateTime date, Map<String, Object?> facts) {
-    final base = super.assess(date, facts);
-    final scope = family ?? engine.familyFor(species);
-    if (scope == null || base.index == null) return base;
+  Map<String, Object?> experienceFacts(
+    Map<String, Object?> facts,
+    HybridAssessment base,
+  ) {
     final fixed = json['fixed_features'] as Map<String, Object?>? ?? const {};
     final environments = [
       for (final pair in [
@@ -21,7 +20,7 @@ class FishingExperienceModel extends HybridActivityModel {
       ])
         if (fixed[pair.$1] == true || fixed[pair.$1] == 1) pair.$2,
     ];
-    final effective = <String, Object?>{
+    return <String, Object?>{
       ...facts,
       if (engine.json['species_environments'] is Map<String, Object?>)
         'taxon_environments':
@@ -30,10 +29,17 @@ class FishingExperienceModel extends HybridActivityModel {
             (environments.isEmpty ? null : environments),
       if (facts['verified_solar_phase'] != null)
         'diel_phase': facts['verified_solar_phase'],
-      if (facts['water_temperature'] != null &&
-          base.thermalScope != 'temperature_unknown_at_selected_depth')
-        'water_temperature_k': facts['water_temperature'],
+      if (base.thermalScope != 'temperature_unknown_at_selected_depth')
+        'water_temperature_k':
+            ?(base.assessedTemperatureK ?? facts['water_temperature']),
     };
+  }
+
+  @override
+  HybridAssessment assess(DateTime date, Map<String, Object?> facts) {
+    final base = super.assess(date, facts);
+    final scope = family ?? engine.familyFor(species);
+    if (scope == null || base.index == null) return base;
     final occupied = <String>{
       // Keep the existing thermal suitability and depth policy authoritative.
       if (base.known.contains('water_temperature') ||
@@ -47,7 +53,7 @@ class FishingExperienceModel extends HybridActivityModel {
       ...engine.evaluate(
         family: scope,
         species: species,
-        facts: effective,
+        facts: experienceFacts(facts, base),
         occupiedGroups: occupied,
       ),
       if (facts['_experience_history_audit'] is Map<String, Object?>)
@@ -136,6 +142,7 @@ class ExperienceAssessment extends HybridAssessment {
         invalid: base.invalid,
         extrapolationFactor: base.extrapolationFactor,
         assessedDepthM: base.assessedDepthM,
+        assessedTemperatureK: base.assessedTemperatureK,
         thermalScope: base.thermalScope,
         thermalSource: base.thermalSource,
       );

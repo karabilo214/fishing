@@ -261,6 +261,10 @@ final readonly class TackleStore implements OwnedTackle
     /** @param array<string,mixed> $input */
     public static function fingerprint(array $input): string
     {
+        // Preserve idempotent retries of creates recorded before this field existed.
+        if (($input['working_depth_m'] ?? null) === null) {
+            unset($input['working_depth_m']);
+        }
         ksort($input);
         return hash('sha256', json_encode($input, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION));
     }

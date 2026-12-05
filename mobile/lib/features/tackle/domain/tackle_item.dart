@@ -1,3 +1,4 @@
+import 'package:fishtactix/core/units/depth_range.dart';
 import 'package:flutter/foundation.dart';
 
 enum TackleCategory { rods, reels, lines, lures, hooks, rigs, other }
@@ -34,6 +35,7 @@ class TackleItem {
   bool get available => data['available']! as bool;
   bool get archived => data['archived']! as bool;
   bool get eligible => quantity > 0 && available && !archived;
+  DepthRange? get workingDepth => readDepthRange(data['working_depth_m']);
   List<String> get photoIds =>
       List.unmodifiable((data['photo_ids']! as List).cast<String>());
   DateTime get updatedAt => DateTime.parse(data['updated_at']! as String);
@@ -74,6 +76,10 @@ class TackleItem {
         throw const FormatException('Invalid tackle measurement.');
       }
     }
+    final range = readDepthRange(input['working_depth_m']);
+    if (input['working_depth_m'] != null && range == null) {
+      throw const FormatException('Invalid tackle working depth.');
+    }
     final photos = input['photo_ids'] ?? <String>[];
     final uuid = RegExp(
       r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
@@ -100,6 +106,9 @@ class TackleItem {
       for (final key in optionalText) key: input[key],
       'length_m': input['length_m'],
       'weight_kg': input['weight_kg'],
+      'working_depth_m': range == null
+          ? null
+          : Map<String, double>.unmodifiable(depthRangeJson(range)),
       'quantity': quantity,
       'available': input['available'] ?? true,
       'archived': input['archived'] ?? false,

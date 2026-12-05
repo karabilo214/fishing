@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert' as convert;
 
 import 'package:dio/dio.dart';
@@ -81,6 +82,102 @@ void main() {
       expect(await repo.watch('unknown').first, isNull);
     },
   );
+  test(
+    'an open forecast refreshes and expires with no database changes',
+    () async {
+      var now = DateTime.utc(2026, 11, 30, 13);
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      await db
+          .into(db.weatherSnapshots)
+          .insert(
+            WeatherSnapshotsCompanion.insert(
+              kind: 'nearby_waterbodies',
+              latitude: 61,
+              longitude: 24,
+              payload: convert.jsonEncode({
+                'items': [
+                  {
+                    'id': 'lake',
+                    'centroid': {'latitude': 61, 'longitude': 24},
+                  },
+                ],
+              }),
+              fetchedAt: now,
+            ),
+          );
+      var offline = false;
+      final offlineAttempt = Completer<void>();
+      final adapter = FakeAdapter()
+        ..on('GET', '/weather/forecast', (_) {
+          if (offline) {
+            offlineAttempt.complete();
+            return json(503, {});
+          }
+          return json(200, {
+            'data': {...forecastData(), 'updated_at': now.toIso8601String()},
+          });
+        });
+      final ticks = StreamController<void>();
+      addTearDown(ticks.close);
+      final repo = ActivityWeatherRepository(
+        db,
+        ApiClient(Dio()..httpClientAdapter = adapter),
+        clock: () => now,
+        ticks: () => ticks.stream,
+      );
+      await repo.refresh(const GridPoint(61, 24));
+      final watch = StreamIterator(repo.watch('lake'));
+      addTearDown(watch.cancel);
+      expect(await watch.moveNext(), isTrue);
+      expect(watch.current!.updatedAt, now);
+
+      now = now.add(const Duration(minutes: 30));
+      final refreshed = watch.moveNext();
+      ticks.add(null);
+      expect(await refreshed, isTrue);
+      expect(watch.current!.updatedAt, now);
+      expect(adapter.requests.length, 2);
+      await repo.refresh(const GridPoint(61, 24));
+
+      offline = true;
+      now = now.add(const Duration(hours: 1));
+      final expired = watch.moveNext();
+      ticks.add(null);
+      expect(await expired, isTrue);
+      expect(watch.current, isNull);
+      await offlineAttempt.future;
+      expect(adapter.requests.length, 3);
+    },
+  );
+
+  test('pressure changes belong only to the current forecast hour', () {
+    final raw = forecastData();
+    raw['pressure_change_pa'] = {'3h': -300, '6h': 200};
+    final current =
+        (raw['current']! as Map<String, Object?>)['time']! as String;
+    final now = DateTime.parse(current);
+    raw['hours'] = [
+      {
+        ...raw['current']! as Map<String, Object?>,
+        'time': now.add(const Duration(hours: 1)).toIso8601String(),
+      },
+    ];
+    final forecast = ForecastFacts.fromJson(raw);
+    expect(
+      activityWeatherFacts(forecast, now),
+      containsPair('pressure_change_3h', -300),
+    );
+    expect(
+      activityWeatherFacts(forecast, now),
+      containsPair('pressure_change_6h', 200),
+    );
+    expect(
+      activityWeatherFacts(forecast, now.add(const Duration(hours: 1))),
+      isNot(contains('pressure_change_3h')),
+    );
+  });
+
   test(
     'missing precipitation and hours outside the target are not zero rain',
     () {

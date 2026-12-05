@@ -1150,5 +1150,9 @@
       }
     }
   },
-  "waterIcePossible": "Eis möglich"
+  "waterIcePossible": "Eis möglich",
+  "tackleWorkingDepthMin": "Minimale Lauftiefe",
+  "tackleWorkingDepthMax": "Maximale Lauftiefe",
+  "fishingRig": "Montage",
+  "fishingNoRig": "Keine Montage ausgewählt"
 }

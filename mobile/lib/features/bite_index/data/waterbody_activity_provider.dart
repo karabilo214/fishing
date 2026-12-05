@@ -1,11 +1,11 @@
 import 'package:fishtactix/features/bite_index/data/activity_weather_repository.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/data/waterbody_fish_repository.dart';
+import 'package:fishtactix/features/bite_index/domain/activity_inputs.dart';
 import 'package:fishtactix/features/bite_index/domain/activity_request.dart';
 import 'package:fishtactix/features/bite_index/domain/hybrid_activity.dart';
 import 'package:fishtactix/features/bite_index/domain/waterbody_activity.dart';
 import 'package:fishtactix/features/fishing_experience/data/experience_history_repository.dart';
-import 'package:fishtactix/features/fishing_experience/domain/experience_context.dart';
 import 'package:fishtactix/features/fishing_session/data/active_fishing_preferences.dart';
 import 'package:fishtactix/features/hydrology/data/surface_temperature_repository.dart';
 import 'package:fishtactix/features/species/domain/angling_species.dart';
@@ -65,20 +65,17 @@ waterbodyActivityProvider = FutureProvider.autoDispose
                     .value ??
                 const <String, Object?>{};
       final weatherInputs = activityWeatherFacts(weather, now);
-      final facts =
-          currentActivityFacts(
-              now,
-              latitude: location.latitude,
-              longitude: location.longitude,
-              meanDepthM: location.meanDepthM,
-              waterTemperatureK: temperature?.valueAt(now),
-              environment: {
-                ...weatherInputs,
-                'water_temperature_layer': temperature?.json['layer'],
-              },
-            )
-            ..addAll(experienceContext(now, location.latitude))
-            ..addAll(historyFacts);
+      final facts = activityForecastInputs(
+        now,
+        latitude: location.latitude,
+        longitude: location.longitude,
+        meanDepthM: location.meanDepthM,
+        waterTemperatureK: temperature?.valueAt(now),
+        waterTemperatureLayer: temperature?.json['layer'] as String?,
+        forecast: weather,
+        workingDepth: ref.watch(activeRigDepthProvider),
+        historyFacts: historyFacts,
+      );
       final local = fish.species.where(
         (species) => target == null || species.scientificName == target,
       );

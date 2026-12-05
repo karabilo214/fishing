@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:fishtactix/core/theme/app_colors.dart';
 import 'package:fishtactix/core/units/measurement_formatter.dart';
 import 'package:fishtactix/core/widgets/available_text.dart';
+import 'package:fishtactix/features/bite_index/data/activity_weather_repository.dart';
 import 'package:fishtactix/features/bite_index/data/hybrid_repository.dart';
 import 'package:fishtactix/features/bite_index/presentation/hybrid_forecast.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
@@ -429,7 +430,14 @@ class WaterbodyCard extends ConsumerWidget {
                   astronomyLongitude: details?.centroidLongitude,
                   meanDepthM: depths.meanDepthM,
                   waterTemperatureK: waterTemperatureK,
-                  weather: weather,
+                  weather:
+                      weatherSavedAt == null ||
+                          ActivityWeatherRepository.isFresh(
+                            weatherSavedAt!,
+                            now,
+                          )
+                      ? weather
+                      : null,
                   showHistory: expanded,
                   afterIndex: expanded ? sessionActions : null,
                 ),

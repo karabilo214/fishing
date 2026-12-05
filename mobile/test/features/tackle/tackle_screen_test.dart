@@ -164,9 +164,25 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Rods').last);
     await tester.pumpAndSettle();
+    final scrollable = find
+        .descendant(
+          of: find.byKey(const ValueKey('tackle-form-list')),
+          matching: find.byType(Scrollable),
+        )
+        .first;
+    for (final field in [('min', '1,25'), ('max', '4.5')]) {
+      final input = find.byKey(ValueKey('tackle-working-depth-${field.$1}'));
+      await tester.scrollUntilVisible(input, 240, scrollable: scrollable);
+      await tester.enterText(input, field.$2);
+    }
     await save(tester);
     expect(find.text('Offline rod'), findsOneWidget);
-    expect((await db.select(db.tackleItems).get()).single.ownerId, 'guest');
+    final row = (await db.select(db.tackleItems).get()).single;
+    expect(row.ownerId, 'guest');
+    expect(container.read(tackleRepositoryProvider).decode(row)?.workingDepth, (
+      minM: 1.25,
+      maxM: 4.5,
+    ));
     expect(await db.select(db.outbox).get(), isEmpty);
   });
   testWidgets('editing one field preserves a newer independent field', (

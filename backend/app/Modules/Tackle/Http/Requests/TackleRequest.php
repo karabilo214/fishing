@@ -6,9 +6,11 @@ namespace App\Modules\Tackle\Http\Requests;
 
 use App\Modules\Tackle\Application\TackleRules;
 use Closure;
+use Dedoc\Scramble\Attributes\BodyParameter;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\ValidationException;
 
+#[BodyParameter('working_depth_m', description: 'Working depth range in metres. Null clears the saved range.', type: 'array{min:float,max:float}|null')]
 final class TackleRequest extends FormRequest
 {
     /** @return array<string,list<string|Closure>> */
