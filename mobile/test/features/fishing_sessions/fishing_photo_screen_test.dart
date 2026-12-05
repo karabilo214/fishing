@@ -4,8 +4,11 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:drift/native.dart';
+import 'package:fishtactix/core/auth/token_store.dart';
 import 'package:fishtactix/core/db/app_database.dart';
+import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/theme/app_theme.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_camera_capture.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_place_photo_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
@@ -48,6 +51,7 @@ class _CaptureRepository extends FishingPlacePhotoRepository {
     String owner, {
     Future<CameraMediaReceipt?> Function()? capture,
     FishingStartInput? input,
+    Future<FishingCameraCapture?> Function()? nativeCapture,
   }) {
     calls++;
     return this.capture();
@@ -86,6 +90,7 @@ void fishingPhotoWidgetTests() {
     container = ProviderContainer(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
+        tokenStoreProvider.overrideWithValue(MemoryTokenStore()),
         mediaOwnerContextProvider.overrideWith((_) => access),
         fishingOwnerProvider.overrideWith((ref) {
           return ref.watch(mediaOwnerContextProvider).ownerId;
