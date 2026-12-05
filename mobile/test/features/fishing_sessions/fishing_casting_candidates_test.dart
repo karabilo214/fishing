@@ -63,16 +63,52 @@ void main() {
       expect(zone.depthMinM, 0.9);
       expect(zone.depthMaxM, 3.1);
       expect(zone.depthQuality, 40);
+      expect(zone.partialDepthCoverage, isFalse);
       expect(zone.frame, hasLength(4));
       expect(zone.corners.first, (eastM: -5.0, northM: 2.5));
     },
   );
 
   test('overlapping cell coverage cannot make up for a missing strip', () {
-    expect(candidates([tile(-5, 6), tile(-3, 6)]), isEmpty);
     expect(
-      candidates([tile(-5, 5), tile(0, 5, lowerCm: DepthGrid.noData)]),
-      isEmpty,
+      candidates([tile(-5, 6), tile(-3, 6)]).single.partialDepthCoverage,
+      isTrue,
+    );
+    final zone = candidates([
+      tile(-5, 5),
+      tile(0, 5, lowerCm: DepthGrid.noData, upperCm: 900),
+    ]).single;
+    expect(zone.partialDepthCoverage, isTrue);
+    expect(zone.depthMaxM, 2.2);
+    expect(candidates([tile(-5, 5, lowerCm: DepthGrid.noData)]), isEmpty);
+  });
+
+  test('depth alternatives survive in the same part of the frame', () {
+    FishingCastingCandidate sample(double depth, int quality) =>
+        FishingCastingCandidate(
+          corners: const [],
+          frame: const [
+            (x: .4, y: .4),
+            (x: .6, y: .4),
+            (x: .6, y: .6),
+            (x: .4, y: .6),
+          ],
+          nearM: 10,
+          farM: 20,
+          depthMinM: depth,
+          depthMaxM: depth + 1,
+          depthQuality: quality,
+          partialDepthCoverage: quality == 25,
+        );
+    final shallow = sample(1, 100);
+    final deep = sample(8, 25);
+    expect(
+      shortlistFishingCastingCandidates(
+        [shallow, sample(1.1, 99), sample(.9, 98), deep],
+        range: fishingCastingRange('spinning')!,
+        limit: 2,
+      ),
+      [shallow, deep],
     );
   });
 

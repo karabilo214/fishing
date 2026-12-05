@@ -6,7 +6,6 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_camera_pose.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_casting_candidates.dart';
-import 'package:fishtactix/features/fishing_session/domain/fishing_photo_projection.dart';
 import 'package:fishtactix/features/map/data/depth_grid_repository.dart';
 import 'package:fishtactix/features/map/domain/depth_area.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
@@ -67,27 +66,25 @@ fishingCastingPhotoInputProvider = FutureProvider.autoDispose
         longitude: pose.longitude,
         range: range,
         projection: pose.projection,
-        cameraHeightM: FishingPhotoProjection.standingBankHeightM,
-      )..sort((a, b) => b.depthQuality.compareTo(a.depthQuality));
-      final zones = <(int, int), CastingPhotoZone>{};
+        cameraHeightM: pose.cameraHeightM,
+      );
+      final zones = <FishingCastingCandidate, CastingPhotoZone>{};
       for (final candidate in candidates) {
         final zone = _zone(candidate, pose);
-        if (zone == null) continue;
-        final points = candidate.frame;
-        final centerX = points.map((p) => p.x).reduce((a, b) => a + b) / 4;
-        final centerY = points.map((p) => p.y).reduce((a, b) => a + b) / 4;
-        zones.putIfAbsent((
-          (centerX * 4).floor(),
-          (centerY * 4).floor(),
-        ), () => zone);
-        if (zones.length == CastingPhotoInput.limit) break;
+        if (zone != null) zones[candidate] = zone;
       }
       return zones.isEmpty
           ? null
           : CastingPhotoInput(
               method: method,
               targetSpecies: CastingPhotoInput.validTarget(key.targetSpecies),
-              candidates: List.unmodifiable(zones.values),
+              candidates: List.unmodifiable(
+                shortlistFishingCastingCandidates(
+                  zones.keys,
+                  range: range,
+                  limit: CastingPhotoInput.limit,
+                ).map((candidate) => zones[candidate]!),
+              ),
             );
     });
 
@@ -106,7 +103,7 @@ CastingPhotoZone? _zone(
   for (final point in candidate.corners) {
     final bounds = pose.projection.bounds(
       point,
-      cameraHeightM: FishingPhotoProjection.standingBankHeightM,
+      cameraHeightM: pose.cameraHeightM,
       positionErrorM: pose.positionErrorM,
       attitudeErrorRadians: pose.attitudeErrorRadians,
     );
@@ -130,5 +127,6 @@ CastingPhotoZone? _zone(
     depthMinM: candidate.depthMinM,
     depthMaxM: candidate.depthMaxM,
     quality: candidate.depthQuality,
+    partialDepthCoverage: candidate.partialDepthCoverage,
   );
 }

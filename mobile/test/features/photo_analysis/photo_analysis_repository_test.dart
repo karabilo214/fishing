@@ -41,6 +41,7 @@ void photoAnalysisRepositoryTests() {
               depthMinM: 1,
               depthMaxM: 3,
               quality: 50,
+              partialDepthCoverage: true,
             ),
           ],
         );
@@ -63,6 +64,7 @@ void photoAnalysisRepositoryTests() {
         final request = f.postedBodies.single! as Map<String, Object?>;
         expect(request['casting'], casting.toJson());
         if (selection == 'zone_1') {
+          expect(saved.answer?.selectedZone?.partialDepthCoverage, isTrue);
           expect(
             saved.answer?.selectedZone?.polygon,
             casting.candidates.single.polygon,

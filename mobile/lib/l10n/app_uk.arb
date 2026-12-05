@@ -1085,6 +1085,8 @@
     }
   },
   "fishingPlaceTitle": "Ваше місце риболовлі",
+  "fishingCameraHeight": "Висота телефона над водою",
+  "fishingCastingPartialEstimate": "Зона закидання (оцінка) · {distance} · Глибина {depth} для частини зони",
   "fishingCastingEstimate": "Зона закидання (оцінка) · {distance} · Глибина {depth}",
   "fishingPlaceCapture": "Сфотографувати місце",
   "fishingStageGrid": "Сітка",

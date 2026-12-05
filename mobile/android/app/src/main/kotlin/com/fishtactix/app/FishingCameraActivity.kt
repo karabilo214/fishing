@@ -38,6 +38,9 @@ import android.view.Surface
 import android.view.TextureView
 import android.widget.FrameLayout
 import android.widget.ImageButton
+import android.widget.LinearLayout
+import android.widget.SeekBar
+import android.widget.TextView
 import java.io.File
 import kotlin.math.PI
 import kotlin.math.abs
@@ -60,6 +63,7 @@ class FishingCameraActivity : Activity(), SensorEventListener, LocationListener 
     private val locationManager by lazy { getSystemService(LocationManager::class.java) }
     private lateinit var preview: TextureView
     private lateinit var captureButton: ImageButton
+    private lateinit var heightSlider: SeekBar
     private lateinit var deviceOrientation: OrientationEventListener
     private var angle: Int? = null
     private var characteristics: CameraCharacteristics? = null
@@ -88,13 +92,51 @@ class FishingCameraActivity : Activity(), SensorEventListener, LocationListener 
             isEnabled = false
             setOnClickListener { takePhoto() }
         }
-        val buttonSize = (64 * resources.displayMetrics.density).roundToInt()
+        val density = resources.displayMetrics.density
+        val buttonSize = (64 * density).roundToInt()
+        val padding = (12 * density).roundToInt()
+        val heightLabel = intent.getStringExtra("height_label") ?: "Phone height above water"
+        val heightValues = intent.getStringArrayListExtra("height_values")
+        val heightText = TextView(this).apply {
+            setTextColor(Color.WHITE)
+            textSize = 16f
+            gravity = Gravity.CENTER
+            importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        heightSlider = SeekBar(this).apply {
+            max = 9
+            progress = savedInstanceState?.getInt("height_step", 3) ?: 3
+            minimumHeight = (48 * density).roundToInt()
+            fun update(step: Int) {
+                val value = heightValues?.getOrNull(step) ?: "${(step + 1) * 0.5} m"
+                val label = "$heightLabel · $value"
+                heightText.text = label
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    contentDescription = heightLabel
+                    stateDescription = value
+                } else {
+                    contentDescription = label
+                }
+            }
+            update(progress)
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(view: SeekBar, step: Int, fromUser: Boolean) = update(step)
+                override fun onStartTrackingTouch(view: SeekBar) = Unit
+                override fun onStopTrackingTouch(view: SeekBar) = Unit
+            })
+        }
         setContentView(FrameLayout(this).apply {
             setBackgroundColor(Color.BLACK)
             addView(preview, FrameLayout.LayoutParams(-1, -1, Gravity.CENTER))
-            addView(captureButton, FrameLayout.LayoutParams(
-                buttonSize, buttonSize, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL,
-            ).apply { bottomMargin = buttonSize / 2 })
+            addView(LinearLayout(this@FishingCameraActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                setPadding(padding, padding, padding, padding)
+                setBackgroundColor(0xCC000000.toInt())
+                addView(heightText, LinearLayout.LayoutParams(-1, -2))
+                addView(heightSlider, LinearLayout.LayoutParams(-1, -2))
+                addView(captureButton, LinearLayout.LayoutParams(buttonSize, buttonSize))
+            }, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
         })
         preview.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
             override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) =
@@ -117,6 +159,11 @@ class FishingCameraActivity : Activity(), SensorEventListener, LocationListener 
         } else {
             requestLocationPermission()
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt("height_step", heightSlider.progress)
+        super.onSaveInstanceState(outState)
     }
 
     override fun onResume() {
@@ -342,6 +389,8 @@ class FishingCameraActivity : Activity(), SensorEventListener, LocationListener 
         val output = reader ?: return
         val info = characteristics ?: return
         captureButton.isEnabled = false
+        heightSlider.isEnabled = false
+        val cameraHeightM = (heightSlider.progress + 1) * 0.5
         val orientation = angle
         val jpegOrientation = ((info.get(CameraCharacteristics.SENSOR_ORIENTATION) ?: 0) +
             (orientation ?: 0)) % 360
@@ -355,7 +404,9 @@ class FishingCameraActivity : Activity(), SensorEventListener, LocationListener 
                 override fun onCaptureCompleted(value: CameraCaptureSession, request: CaptureRequest, result: TotalCaptureResult) {
                     val timestamp = result.get(CaptureResult.SENSOR_TIMESTAMP) ?: return
                     captured = timestamp to orientation?.let {
-                        pose(info, result, output, timestamp, jpegOrientation, it)
+                        pose(info, result, output, timestamp, jpegOrientation, it)?.apply {
+                            putDouble("camera_height_m", cameraHeightM)
+                        }
                     }
                     completeIfReady()
                 }

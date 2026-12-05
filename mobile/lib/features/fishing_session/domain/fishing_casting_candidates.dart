@@ -15,6 +15,7 @@ class FishingCastingCandidate {
     required this.depthMinM,
     required this.depthMaxM,
     required this.depthQuality,
+    required this.partialDepthCoverage,
   });
 
   final List<WaterPoint> corners;
@@ -24,6 +25,7 @@ class FishingCastingCandidate {
   final double depthMinM;
   final double? depthMaxM;
   final int depthQuality;
+  final bool partialDepthCoverage;
 }
 
 CastingRange? fishingCastingRange(String method) => switch (method) {
@@ -35,7 +37,7 @@ CastingRange? fishingCastingRange(String method) => switch (method) {
   _ => null,
 };
 
-/// Builds fully covered squares from the saved depth grid. Each square is
+/// Builds squares intersecting known depths in the saved grid. Each square is
 /// projected at the water surface and rejected if any corner is out of view.
 /// A square is a candidate for analysis, regardless of its depth quality.
 List<FishingCastingCandidate> fishingCastingCandidates({
@@ -168,7 +170,8 @@ List<FishingCastingCandidate> fishingCastingCandidates({
                   entry.north - row * entry.cellHeight,
                 ),
               );
-              if (patch.west >= patch.east || patch.south >= patch.north) {
+              if (patch.east - patch.west <= _coverageToleranceM ||
+                  patch.north - patch.south <= _coverageToleranceM) {
                 continue;
               }
               patches.add(patch);
@@ -179,7 +182,7 @@ List<FishingCastingCandidate> fishingCastingCandidates({
             }
           }
         }
-        if (_coversSquare(square, patches)) {
+        if (patches.isNotEmpty) {
           result.add(
             FishingCastingCandidate(
               corners: corners,
@@ -189,6 +192,7 @@ List<FishingCastingCandidate> fishingCastingCandidates({
               depthMinM: depthMin,
               depthMaxM: hasLowerBoundOnly ? null : depthMax,
               depthQuality: quality,
+              partialDepthCoverage: !_coversSquare(square, patches),
             ),
           );
         }
@@ -198,11 +202,78 @@ List<FishingCastingCandidate> fishingCastingCandidates({
   return result;
 }
 
+/// Samples different parts of the frame, casting distances and observed depth
+/// ranges before the model assesses suitability for the species and method.
+List<FishingCastingCandidate> shortlistFishingCastingCandidates(
+  Iterable<FishingCastingCandidate> candidates, {
+  required CastingRange range,
+  required int limit,
+}) {
+  final options = [
+    for (final candidate in candidates)
+      (
+        candidate: candidate,
+        x: candidate.frame.map((p) => p.x).reduce((a, b) => a + b) / 4,
+        y: candidate.frame.map((p) => p.y).reduce((a, b) => a + b) / 4,
+        distance:
+            (candidate.nearM + candidate.farM - 2 * range.minM) /
+            (2 * math.max(1, range.maxM - range.minM)),
+        shallow: _scaledDepth(candidate.depthMinM),
+        deep: _scaledDepth(candidate.depthMaxM ?? candidate.depthMinM),
+      ),
+  ];
+  final nearest = List.filled(options.length, double.infinity);
+  final chosen = <FishingCastingCandidate>[];
+  while (chosen.length < limit && chosen.length < options.length) {
+    var best = -1;
+    var bestSpread = double.negativeInfinity;
+    for (var i = 0; i < options.length; i++) {
+      if (nearest[i] < 0) continue;
+      final option = options[i];
+      final spread = chosen.isEmpty
+          ? -(_square(option.x - .5) + _square(option.y - .5))
+          : nearest[i];
+      if (spread > bestSpread ||
+          spread == bestSpread &&
+              option.candidate.depthQuality >
+                  options[best].candidate.depthQuality) {
+        best = i;
+        bestSpread = spread;
+      }
+    }
+    final picked = options[best];
+    chosen.add(picked.candidate);
+    nearest[best] = -1;
+    for (var i = 0; i < options.length; i++) {
+      if (nearest[i] < 0) continue;
+      final option = options[i];
+      nearest[i] = math.min(
+        nearest[i],
+        _square(option.x - picked.x) +
+            _square(option.y - picked.y) +
+            _square(option.distance - picked.distance) +
+            (_square(option.shallow - picked.shallow) +
+                    _square(option.deep - picked.deep)) /
+                2,
+      );
+    }
+  }
+  return chosen;
+}
+
+double _square(double value) => value * value;
+
+// Compress the depth axis so one very deep cell does not flatten the
+// differences among shallow candidates. These are sampling coordinates.
+double _scaledDepth(double depth) => depth / (depth + 5);
+
 double _axisDistance(double lower, double upper) {
   if (lower <= 0 && upper >= 0) return 0;
   final nearest = math.min(lower.abs(), upper.abs());
   return nearest * nearest;
 }
+
+const _coverageToleranceM = 1e-6;
 
 bool _coversSquare(_Patch square, List<_Patch> patches) {
   // Check the vertical coverage on every strip between neighbouring cell
@@ -212,9 +283,8 @@ bool _coversSquare(_Patch square, List<_Patch> patches) {
     square.east,
     for (final patch in patches) ...[patch.west, patch.east],
   }.toList()..sort();
-  const arithmeticToleranceM = 1e-6;
   for (var i = 0; i + 1 < edges.length; i++) {
-    if (edges[i + 1] - edges[i] <= arithmeticToleranceM) continue;
+    if (edges[i + 1] - edges[i] <= _coverageToleranceM) continue;
     final center = (edges[i] + edges[i + 1]) / 2;
     final covering =
         patches
@@ -223,10 +293,10 @@ bool _coversSquare(_Patch square, List<_Patch> patches) {
           ..sort((a, b) => a.south.compareTo(b.south));
     var end = square.south;
     for (final patch in covering) {
-      if (patch.south > end + arithmeticToleranceM) break;
+      if (patch.south > end + _coverageToleranceM) break;
       end = math.max(end, patch.north);
     }
-    if (end < square.north - arithmeticToleranceM) return false;
+    if (end < square.north - _coverageToleranceM) return false;
   }
   return true;
 }

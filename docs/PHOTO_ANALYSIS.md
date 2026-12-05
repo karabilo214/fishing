@@ -54,6 +54,16 @@ image-запроса не запускает автоматический пла
 Пара контрактов v2 задаётся в конфигурации задачи PHOTO_ANALYSIS.
 Настройка `PHOTO_ANALYSIS_ENABLED` по умолчанию выключена.
 
+По ADR-0094 входной контракт `ai-place-photo-analysis-input/v3` принимает
+для кандидата необязательный логический признак `partial_depth_coverage`.
+Когда он установлен, диапазон глубин относится только к покрытой части.
+Выходной контракт остаётся `ai-place-photo-analysis-output/v2`.
+Для обработки таких кандидатов PHOTO_ANALYSIS настраивается на эту пару
+с инструкцией `fishtactix/place-casting-photo-analysis-v3-candidate`
+из `app/Modules/Ai/Resources/instructions/place-casting-photo.v3.json`.
+При прежней конфигурации запрос с этим признаком получает отказ до
+запуска операции. Высота телефона хранится с локальной калибровкой фото.
+
 Отдельные закреплённые схемы ai-place-photo-analysis-input/v1 и
 ai-place-photo-analysis-output/v1 не заменяют прежние контракты других задач.
 Ответ содержит findings с kind observation/assumption, cells A1–C3,

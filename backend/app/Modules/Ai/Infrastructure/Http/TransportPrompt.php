@@ -19,6 +19,7 @@ final class TransportPrompt
         InputDisclosure::FISH_VISION_VERSION,
         InputDisclosure::PLACE_PHOTO_VERSION,
         InputDisclosure::CASTING_PHOTO_VERSION,
+        InputDisclosure::COVERAGE_PHOTO_VERSION,
     ];
 
     public static function instruction(#[SensitiveParameter] AiModelCall $call, string $provider): string
@@ -52,7 +53,7 @@ final class TransportPrompt
                 throw new AiCallFailure(allowFallback: false, dispatched: false);
             }
             $allowed = ['schema_version','task_type','language','photos'];
-            if (in_array($input->schema_version, [InputDisclosure::PLACE_PHOTO_VERSION, InputDisclosure::CASTING_PHOTO_VERSION], true)) {
+            if (in_array($input->schema_version, [InputDisclosure::PLACE_PHOTO_VERSION, InputDisclosure::CASTING_PHOTO_VERSION, InputDisclosure::COVERAGE_PHOTO_VERSION], true)) {
                 $allowed[] = 'grid';
                 $allowed[] = 'facts';
                 if (($input->grid ?? null) !== 'frame-grid-3x3/v1' || ! ($input->facts ?? null) instanceof stdClass) {
@@ -60,7 +61,7 @@ final class TransportPrompt
                 }
                 self::photoFacts($input->facts);
             }
-            if ($input->schema_version === InputDisclosure::CASTING_PHOTO_VERSION) {
+            if (in_array($input->schema_version, [InputDisclosure::CASTING_PHOTO_VERSION, InputDisclosure::COVERAGE_PHOTO_VERSION], true)) {
                 $allowed = [...$allowed, 'casting_method', 'target_species', 'casting_candidates'];
                 self::castingFacts($input);
             }
@@ -167,7 +168,15 @@ final class TransportPrompt
             }
             $keys = array_keys(get_object_vars($candidate));
             sort($keys);
-            if ($keys !== ['depth_max_m', 'depth_min_m', 'distance_max_m', 'distance_min_m', 'id', 'polygon', 'quality']
+            $fields = ['depth_max_m', 'depth_min_m', 'distance_max_m', 'distance_min_m', 'id'];
+            if ($input->schema_version === InputDisclosure::COVERAGE_PHOTO_VERSION
+                && property_exists($candidate, 'partial_depth_coverage')) {
+                if (! is_bool($candidate->partial_depth_coverage)) {
+                    throw new AiCallFailure(allowFallback: false, dispatched: false);
+                }
+                $fields[] = 'partial_depth_coverage';
+            }
+            if ($keys !== [...$fields, 'polygon', 'quality']
                 || ! is_array($candidate->polygon) || count($candidate->polygon) !== 4) {
                 throw new AiCallFailure(allowFallback: false, dispatched: false);
             }

@@ -1085,6 +1085,8 @@
     }
   },
   "fishingPlaceTitle": "Ваше место рыбалки",
+  "fishingCameraHeight": "Высота телефона над водой",
+  "fishingCastingPartialEstimate": "Зона заброса (оценка) · {distance} · Глубина {depth} по части зоны",
   "fishingCastingEstimate": "Зона заброса (оценка) · {distance} · Глубина {depth}",
   "fishingPlaceCapture": "Сфотографировать место",
   "fishingStageGrid": "Сетка",

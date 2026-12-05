@@ -23,7 +23,7 @@ use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\QueryException;
 
 /**
- * @phpstan-type CastingCandidate array{distance_min_m:int|float,distance_max_m:int|float,depth_min_m:int|float,depth_max_m:int|float|null,quality:int,polygon:list<list<int|float>>}
+ * @phpstan-type CastingCandidate array{distance_min_m:int|float,distance_max_m:int|float,depth_min_m:int|float,depth_max_m:int|float|null,quality:int,partial_depth_coverage?:bool,polygon:list<list<int|float>>}
  * @phpstan-type CastingInput array{method:string,target_species?:string|null,candidates:list<CastingCandidate>}
  */
 final readonly class PhotoAnalysisRequests
@@ -69,8 +69,16 @@ final readonly class PhotoAnalysisRequests
             throw new AiUnavailable();
         }
         $contract = $this->contract($this->plan->configurations(AiTaskType::PhotoAnalysis));
-        if ($casting !== null && $contract !== PhotoAnalysisHandler::CASTING_INPUT_CONTRACT) {
+        $supportsCasting = $contract !== PhotoAnalysisHandler::INPUT_CONTRACT;
+        if ($casting !== null && ! $supportsCasting) {
             throw new AiUnavailable();
+        }
+        if ($contract !== PhotoAnalysisHandler::COVERAGE_INPUT_CONTRACT) {
+            foreach ($casting['candidates'] ?? [] as $candidate) {
+                if (isset($candidate['partial_depth_coverage'])) {
+                    throw new AiUnavailable();
+                }
+            }
         }
         $projection = $this->photos->project($owner, $media);
         $payload = [
@@ -81,12 +89,12 @@ final readonly class PhotoAnalysisRequests
             'projection_sha256' => $projection->sha256,
             'projection_revision' => $projection->revision,
         ];
-        if ($contract === PhotoAnalysisHandler::CASTING_INPUT_CONTRACT) {
+        if ($supportsCasting) {
             $payload['input_contract'] = $contract;
             $payload['casting_sha256'] = $castingSha;
         }
         $candidateFacts = [];
-        if ($contract === PhotoAnalysisHandler::CASTING_INPUT_CONTRACT) {
+        if ($supportsCasting) {
             $candidates = [];
             foreach ($casting['candidates'] ?? [] as $i => $candidate) {
                 $candidates[] = ['id' => 'zone_' . ($i + 1), ...$candidate];

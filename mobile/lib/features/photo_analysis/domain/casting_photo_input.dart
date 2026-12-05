@@ -8,6 +8,7 @@ class CastingPhotoZone {
     required this.depthMinM,
     required this.depthMaxM,
     required this.quality,
+    this.partialDepthCoverage = false,
   });
 
   factory fromJson(Map<String, Object?> data) {
@@ -31,6 +32,7 @@ class CastingPhotoZone {
           ? null
           : _number(data['depth_max_m'], 655.33),
       quality: data['quality']! as int,
+      partialDepthCoverage: data['partial_depth_coverage'] as bool? ?? false,
     );
     if (zone.distanceMaxM <= zone.distanceMinM ||
         (zone.depthMaxM != null && zone.depthMaxM! < zone.depthMinM) ||
@@ -47,6 +49,7 @@ class CastingPhotoZone {
   final double depthMinM;
   final double? depthMaxM;
   final int quality;
+  final bool partialDepthCoverage;
 
   static double _number(Object? value, double max) {
     if (value is! num || !value.isFinite || value < 0 || value > max) {
@@ -64,6 +67,7 @@ class CastingPhotoZone {
     'depth_min_m': depthMinM,
     'depth_max_m': depthMaxM,
     'quality': quality,
+    if (partialDepthCoverage) 'partial_depth_coverage': true,
   };
 }
 

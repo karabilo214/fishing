@@ -46,7 +46,9 @@ class FishingCastingOverlay extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 child: Text(
-                  l10n.fishingCastingEstimate(range, depth),
+                  zone.partialDepthCoverage
+                      ? l10n.fishingCastingPartialEstimate(range, depth)
+                      : l10n.fishingCastingEstimate(range, depth),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.labelMedium,
                 ),

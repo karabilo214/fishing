@@ -27,13 +27,14 @@ final readonly class PhotoAnalysisHandler implements QuotaResultAccounting, Conf
     public const string INPUT_CONTRACT = 'ai-place-photo-analysis-input/v1';
     public const string OUTPUT_CONTRACT = 'ai-place-photo-analysis-output/v1';
     public const string CASTING_INPUT_CONTRACT = 'ai-place-photo-analysis-input/v2';
+    public const string COVERAGE_INPUT_CONTRACT = 'ai-place-photo-analysis-input/v3';
     public const string CASTING_OUTPUT_CONTRACT = 'ai-place-photo-analysis-output/v2';
 
     public static function outputContract(string $input): string
     {
         return match ($input) {
             self::INPUT_CONTRACT => self::OUTPUT_CONTRACT,
-            self::CASTING_INPUT_CONTRACT => self::CASTING_OUTPUT_CONTRACT,
+            self::CASTING_INPUT_CONTRACT, self::COVERAGE_INPUT_CONTRACT => self::CASTING_OUTPUT_CONTRACT,
             default => throw new AiUnavailable(),
         };
     }
@@ -121,7 +122,7 @@ final readonly class PhotoAnalysisHandler implements QuotaResultAccounting, Conf
             'task_version' => $result['task_version'] ?? null,
             'answer' => json_encode($result['analysis'], JSON_THROW_ON_ERROR),
         ]);
-        if (($context->payload['input_contract'] ?? null) === self::CASTING_INPUT_CONTRACT
+        if (in_array($context->payload['input_contract'] ?? null, [self::CASTING_INPUT_CONTRACT, self::COVERAGE_INPUT_CONTRACT], true)
             && ($context->payload['casting_sha256'] ?? null) === null) {
             /** @var array<string, mixed> $analysis */
             $analysis = $result['analysis'];

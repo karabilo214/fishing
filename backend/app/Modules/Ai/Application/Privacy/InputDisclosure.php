@@ -17,6 +17,7 @@ final readonly class InputDisclosure
     public const string HISTORY_VERSION = \App\Shared\Contracts\FishingHistory\PersonalHistory::DISCLOSURE_VERSION;
     public const string PLACE_PHOTO_VERSION = 'ai-place-photo-disclosure/v1';
     public const string CASTING_PHOTO_VERSION = 'ai-place-photo-disclosure/v2';
+    public const string COVERAGE_PHOTO_VERSION = 'ai-place-photo-disclosure/v3';
     public const string FISH_VISION_VERSION = 'ai-fish-recognition-disclosure/v1';
     public const string VISION_VERSION = 'ai-tackle-recognition-disclosure/v1';
     public const string VERSION = 'ai-disclosure/v2';
@@ -67,8 +68,14 @@ final readonly class InputDisclosure
             }
             return new Disclosure(json_encode($profile, JSON_THROW_ON_ERROR), [], new stdClass());
         }
-        $castingPhoto = ($input->schema_version ?? null) === 'ai-place-photo-analysis-input/v2';
-        $placePhoto = $castingPhoto || ($input->schema_version ?? null) === 'ai-place-photo-analysis-input/v1';
+        $photoVersion = match ($input->schema_version ?? null) {
+            'ai-place-photo-analysis-input/v1' => self::PLACE_PHOTO_VERSION,
+            'ai-place-photo-analysis-input/v2' => self::CASTING_PHOTO_VERSION,
+            'ai-place-photo-analysis-input/v3' => self::COVERAGE_PHOTO_VERSION,
+            default => null,
+        };
+        $placePhoto = $photoVersion !== null;
+        $castingPhoto = $placePhoto && $photoVersion !== self::PLACE_PHOTO_VERSION;
         if ($placePhoto && (($input->task_type ?? null) !== 'PHOTO_ANALYSIS' || ($input->grid ?? null) !== 'frame-grid-3x3/v1' || !is_array($input->photos ?? null) || count($input->photos) !== 1 || !$input->photos[0] instanceof stdClass || !in_array($input->photos[0]->media_type ?? null, ['image/jpeg','image/webp'], true))) {
             throw new AiDisclosureUnavailable();
         }
@@ -153,7 +160,7 @@ final readonly class InputDisclosure
                 $facts['location_role'] = 'selected_fishing_point';
             }
         }
-        $document = ['schema_version' => $noBite ? self::NO_BITE_VERSION : ($placePhoto ? ($castingPhoto ? self::CASTING_PHOTO_VERSION : self::PLACE_PHOTO_VERSION) : ($history ? self::HISTORY_VERSION : ($ranking ? self::RANKING_VERSION : self::VERSION))), 'task_type' => $input->task_type,
+        $document = ['schema_version' => $noBite ? self::NO_BITE_VERSION : ($photoVersion ?? ($history ? self::HISTORY_VERSION : ($ranking ? self::RANKING_VERSION : self::VERSION))), 'task_type' => $input->task_type,
             'language' => $language, 'facts' => $facts];
         if ($ranking) {
             if (! is_array($input->candidates)) {
@@ -175,7 +182,7 @@ final readonly class InputDisclosure
         if ($castingPhoto) {
             $document['casting_method'] = $this->select($input->casting_method ?? null, '=float,fly,spinning,feeder,carp');
             $document['target_species'] = $this->select($input->target_species ?? null, 'species');
-            $document['casting_candidates'] = $this->castingCandidates($input->casting_candidates ?? null);
+            $document['casting_candidates'] = $this->castingCandidates($input->casting_candidates ?? null, $photoVersion === self::COVERAGE_PHOTO_VERSION);
         }
         if ($history) {
             $document['relevant_history'] = $this->history($input->relevant_history);
@@ -202,7 +209,7 @@ final readonly class InputDisclosure
     }
 
     /** @return list<array<string,mixed>> */
-    private function castingCandidates(mixed $candidates): array
+    private function castingCandidates(mixed $candidates, bool $supportsCoverage): array
     {
         if (! is_array($candidates) || ! array_is_list($candidates) || count($candidates) > 16) {
             throw new AiDisclosureUnavailable();
@@ -216,6 +223,7 @@ final readonly class InputDisclosure
                 'distance_min_m' => 'number', 'distance_max_m' => 'number',
                 'depth_min_m' => 'number', 'depth_max_m' => 'number', 'quality' => 'number',
                 'polygon' => ['*' => ['*' => 'number']],
+                ...($supportsCoverage ? ['partial_depth_coverage' => 'bool'] : []),
             ]);
             if (! $selected instanceof stdClass) {
                 throw new AiDisclosureUnavailable();

@@ -12,9 +12,15 @@ class FishingCameraCapture {
   final XFile image;
   final FishingCameraPose? pose;
 
-  static Future<FishingCameraCapture?> take(String label) async {
+  static Future<FishingCameraCapture?> take({
+    required String captureLabel,
+    required String heightLabel,
+    required List<String> heightValues,
+  }) async {
     final result = await _channel.invokeMapMethod<String, Object?>('capture', {
-      'capture_label': label,
+      'capture_label': captureLabel,
+      'height_label': heightLabel,
+      'height_values': heightValues,
     });
     if (result == null) return null;
     final image = XFile(result['path']! as String, mimeType: 'image/jpeg');

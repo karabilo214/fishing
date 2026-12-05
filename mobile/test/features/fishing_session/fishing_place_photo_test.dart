@@ -249,6 +249,7 @@ void main() {
         'longitude': 24.765432,
         'position_error_m': 3.0,
         'attitude_error_rad': .02,
+        'camera_height_m': 4.5,
         'right': [1, 0, 0],
         'up': [0, 0, 1],
         'forward': [0, 1, 0],
@@ -269,8 +270,31 @@ void main() {
       final payload = jsonDecode(row.payload) as Map<String, Object?>;
       expect(payload['photo_sha256'], photo.localProcessedSha256);
       expect(FishingCameraPose.fromJson(payload).latitude, pose.latitude);
+      expect(FishingCameraPose.fromJson(payload).cameraHeightM, 4.5);
+      expect(
+        FishingCameraPose.fromJson({...payload}..remove('camera_height_m'))
+            .cameraHeightM,
+        1.8,
+      );
+      for (final height in [.5, 5.0]) {
+        expect(
+          FishingCameraPose.fromJson({...payload, 'camera_height_m': height})
+              .cameraHeightM,
+          height,
+        );
+      }
+      for (final height in [0, 5.5, 1.8, double.nan]) {
+        expect(
+          () => FishingCameraPose.fromJson({
+            ...payload,
+            'camera_height_m': height,
+          }),
+          throwsFormatException,
+        );
+      }
       final link = (await db.select(db.fishingPlacePhotos).get()).single;
       expect(link.payload, isNot(contains('61.234567')));
+      expect(link.payload, isNot(contains('camera_height_m')));
       expect(
         (await db.select(db.fishingSyncRecords).get())
             .map((r) => r.payload)

@@ -13,6 +13,9 @@ class FishingCameraPose {
       longitude = _number(data['longitude']),
       positionErrorM = _number(data['position_error_m']),
       attitudeErrorRadians = _number(data['attitude_error_rad']),
+      cameraHeightM = data.containsKey('camera_height_m')
+          ? _height(data['camera_height_m'])
+          : FishingPhotoProjection.standingBankHeightM,
       projection = FishingPhotoProjection(
         right: _vector(data['right']),
         up: _vector(data['up']),
@@ -36,6 +39,15 @@ class FishingCameraPose {
   final double positionErrorM;
   final double attitudeErrorRadians;
   final FishingPhotoProjection projection;
+  final double cameraHeightM;
+
+  static double _height(Object? value) {
+    final height = _number(value);
+    if (height < .5 || height > 5 || (height * 2) % 1 != 0) {
+      throw const FormatException('Invalid capture height.');
+    }
+    return height;
+  }
 
   static double _number(Object? value) {
     if (value is! num || !value.isFinite) {
@@ -63,6 +75,8 @@ class FishingCameraPose {
     'longitude': longitude,
     'position_error_m': positionErrorM,
     'attitude_error_rad': attitudeErrorRadians,
+    if (cameraHeightM != FishingPhotoProjection.standingBankHeightM)
+      'camera_height_m': cameraHeightM,
     'right': _components(projection.right),
     'up': _components(projection.up),
     'forward': _components(projection.forward),

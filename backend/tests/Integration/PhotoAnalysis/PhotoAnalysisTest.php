@@ -185,7 +185,7 @@ it('keeps the first sourced snapshot private and does not turn a catalogue centr
     Http::assertSentCount(1);
 });
 
-it('chooses only an admitted casting alias in the photo operation and charges once', function (bool $invented): void {
+it('chooses only an admitted casting alias in the photo operation and charges once', function (bool $invented, bool $partial): void {
     app(WaterbodyImporter::class)->import([json_encode([
         'type' => 'Feature',
         'geometry' => ['type' => 'Polygon', 'coordinates' => [[[26, 58], [26.01, 58], [26.01, 58.01], [26, 58.01], [26, 58]]]],
@@ -208,7 +208,9 @@ it('chooses only an admitted casting alias in the photo operation and charges on
     foreach ($manifest['tasks'] as &$task) {
         $task['version'] = str_replace('/v1', '/v2', $task['version']);
         $task['instruction_version'] = 'casting-fixture/v2';
-        $task['input_contract_version'] = PhotoAnalysisHandler::CASTING_INPUT_CONTRACT;
+        $task['input_contract_version'] = $partial
+            ? PhotoAnalysisHandler::COVERAGE_INPUT_CONTRACT
+            : PhotoAnalysisHandler::CASTING_INPUT_CONTRACT;
         $task['output_contract_version'] = PhotoAnalysisHandler::CASTING_OUTPUT_CONTRACT;
     }
     unset($task);
@@ -228,12 +230,21 @@ it('chooses only an admitted casting alias in the photo operation and charges on
         'casting' => ['method' => 'spinning', 'target_species' => 'Esox lucius', 'candidates' => [[
             'distance_min_m' => 10, 'distance_max_m' => 20, 'depth_min_m' => 1.5,
             'depth_max_m' => 2.5, 'quality' => 50,
+            ...($partial ? ['partial_depth_coverage' => true] : []),
             'polygon' => [[0.2, 0.4], [0.3, 0.4], [0.3, 0.6], [0.2, 0.6]],
         ]]],
     ];
     $forged = $request;
     $forged['casting']['candidates'][0]['latitude'] = 58.005;
     $this->postJson('/api/v1/photo-analysis', $forged)->assertUnprocessable();
+    $invalidCoverage = $request;
+    $invalidCoverage['casting']['candidates'][0]['partial_depth_coverage'] = 1;
+    $this->postJson('/api/v1/photo-analysis', $invalidCoverage)->assertUnprocessable();
+    if (! $partial) {
+        $unsupportedCoverage = $request;
+        $unsupportedCoverage['casting']['candidates'][0]['partial_depth_coverage'] = true;
+        $this->postJson('/api/v1/photo-analysis', $unsupportedCoverage)->assertServiceUnavailable();
+    }
     $this->postJson('/api/v1/photo-analysis', [...$request, 'casting' => []])->assertUnprocessable();
     $id = $this->postJson('/api/v1/photo-analysis', $request)->assertAccepted()->json('data.id');
     (new RunOperation($id))->handle(app(OperationService::class));
@@ -252,6 +263,11 @@ it('chooses only an admitted casting alias in the photo operation and charges on
     }
     $projected = json_decode($wire, true, flags: JSON_THROW_ON_ERROR);
     expect($projected['casting_candidates'][0]['id'])->toBe('zone_1');
+    if ($partial) {
+        expect($projected['casting_candidates'][0]['partial_depth_coverage'])->toBeTrue();
+    } else {
+        expect($projected['casting_candidates'][0])->not->toHaveKey('partial_depth_coverage');
+    }
     expect($wire)->not->toContain($lake, $this->photo, 'latitude', 'longitude');
     expect(app(QuotaService::class)->balancesFor($this->owner->id)[0]->consumedUnits)->toBe($invented ? 0 : 1);
     Http::assertSentCount(1);
@@ -266,7 +282,11 @@ it('chooses only an admitted casting alias in the photo operation and charges on
             ->assertJsonMissingPath('data.result.analysis.selected_casting_candidate');
         Http::assertSentCount(2);
     }
-})->with([false, true]);
+})->with([
+    'full coverage' => [false, false],
+    'partial coverage' => [false, true],
+    'invented alias with partial coverage' => [true, true],
+]);
 
 it('does not start or reserve for guests unverified accounts disabled analysis foreign media or scope mismatch', function (string $mode): void {
     $request = ['media_id' => $this->photo, 'language' => 'en'];

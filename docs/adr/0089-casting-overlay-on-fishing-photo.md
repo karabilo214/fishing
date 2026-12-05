@@ -48,3 +48,6 @@ ADR-0021, ADR-0062 и ADR-0071.
 зарегистрировать инструкцию из
 `backend/app/Modules/Ai/Resources/instructions/place-casting-photo.v2.json`.
 Реальные вызовы и тарифные лимиты управляются серверной конфигурацией.
+
+Выбор высоты на камере и допуск квадратов с частичным покрытием описаны
+в [ADR-0094](0094-camera-height-and-partial-casting-depth.md).

@@ -1085,6 +1085,8 @@
     }
   },
   "fishingPlaceTitle": "Dein Angelplatz",
+  "fishingCameraHeight": "Handyhöhe über dem Wasser",
+  "fishingCastingPartialEstimate": "Geschätzte Wurfzone · {distance} · Tiefe {depth} für einen Teil der Zone",
   "fishingCastingEstimate": "Geschätzte Wurfzone · {distance} · Tiefe {depth}",
   "fishingPlaceCapture": "Angelplatz fotografieren",
   "fishingStageGrid": "Raster",

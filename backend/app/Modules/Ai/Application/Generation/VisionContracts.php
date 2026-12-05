@@ -14,16 +14,18 @@ final class VisionContracts
 {
     public static function disclosure(AiTaskConfiguration $configuration): ?string
     {
-        foreach (['v1' => InputDisclosure::PLACE_PHOTO_VERSION, 'v2' => InputDisclosure::CASTING_PHOTO_VERSION] as $version => $disclosure) {
-            $input = 'ai-place-photo-analysis-input/' . $version;
-            $output = 'ai-place-photo-analysis-output/' . $version;
-            if ($configuration->inputContractVersion === $input || $configuration->outputContractVersion === $output) {
-                if ($configuration->task !== AiTaskType::PhotoAnalysis || $configuration->inputContractVersion !== $input
-                    || $configuration->outputContractVersion !== $output) {
-                    throw new AiUnavailable();
-                }
-                return $disclosure;
+        $photoPair = match ($configuration->inputContractVersion) {
+            'ai-place-photo-analysis-input/v1' => ['ai-place-photo-analysis-output/v1', InputDisclosure::PLACE_PHOTO_VERSION],
+            'ai-place-photo-analysis-input/v2' => ['ai-place-photo-analysis-output/v2', InputDisclosure::CASTING_PHOTO_VERSION],
+            'ai-place-photo-analysis-input/v3' => ['ai-place-photo-analysis-output/v2', InputDisclosure::COVERAGE_PHOTO_VERSION],
+            default => null,
+        };
+        if ($photoPair !== null || str_starts_with($configuration->outputContractVersion, 'ai-place-photo-analysis-output/')) {
+            if ($configuration->task !== AiTaskType::PhotoAnalysis || $photoPair === null
+                || $configuration->outputContractVersion !== $photoPair[0]) {
+                throw new AiUnavailable();
             }
+            return $photoPair[1];
         }
         foreach (['tackle' => AiTaskType::TackleRecognition,'fish' => AiTaskType::FishRecognition] as $kind => $task) {
             $input = 'ai-' . $kind . '-recognition-input/v1';

@@ -51,9 +51,11 @@ final readonly class AnswerValidator implements AiAnswerValidation
         $this->references->check($context, $input, $output, $facts, $now, $zoneIds);
         if (str_starts_with($configuration->outputContractVersion, 'ai-place-photo-analysis-output/')) {
             $casting = $configuration->outputContractVersion === 'ai-place-photo-analysis-output/v2';
-            $expectedInput = 'ai-place-photo-analysis-input/' . ($casting ? 'v2' : 'v1');
+            $expectedInputs = $casting
+                ? ['ai-place-photo-analysis-input/v2', 'ai-place-photo-analysis-input/v3']
+                : ['ai-place-photo-analysis-input/v1'];
             if ($configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::PhotoAnalysis
-                || $configuration->inputContractVersion !== $expectedInput || $output->valid_until !== null
+                || ! in_array($configuration->inputContractVersion, $expectedInputs, true) || $output->valid_until !== null
                 || ($output->status === 'unavailable' && ($output->recommendations !== [] || $output->findings !== []))
                 || ($output->status === 'ok' && $output->missing_data !== [])
                 || ($output->data_quality === 'complete' && $output->missing_data !== [])) {

@@ -28,6 +28,7 @@ import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The short on-water flow. The detailed session editor remains on More.
@@ -63,7 +64,7 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
     if (!current || busy) return;
     clearNotice();
     setState(() => busy = true);
-    final label = AppLocalizations.of(context).fishingPlaceCapture;
+    final l = AppLocalizations.of(context);
     try {
       final result = await ref
           .read(fishingPlacePhotoRepositoryProvider)
@@ -71,7 +72,17 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
             access.ownerId!,
             input: widget.initialInput,
             nativeCapture: Platform.isAndroid
-                ? () => FishingCameraCapture.take(label)
+                ? () {
+                    final number = NumberFormat('0.#', l.localeName);
+                    return FishingCameraCapture.take(
+                      captureLabel: l.fishingPlaceCapture,
+                      heightLabel: l.fishingCameraHeight,
+                      heightValues: [
+                        for (var step = 1; step <= 10; step++)
+                          '${number.format(step / 2)} ${l.unitM}',
+                      ],
+                    );
+                  }
                 : null,
           );
       if (!current || result.status == FishingPlacePhotoStatus.cancelled) {

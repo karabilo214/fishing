@@ -34,6 +34,7 @@ final readonly class AnthropicMessagesAdapter implements \App\Shared\Contracts\A
         return match (\App\Modules\Ai\Application\Generation\VisionContracts::disclosure($configuration)) {
             \App\Modules\Ai\Application\Privacy\InputDisclosure::PLACE_PHOTO_VERSION => 'anthropic-messages/v3-place-photo',
             \App\Modules\Ai\Application\Privacy\InputDisclosure::CASTING_PHOTO_VERSION => 'anthropic-messages/v5-casting-photo',
+            \App\Modules\Ai\Application\Privacy\InputDisclosure::COVERAGE_PHOTO_VERSION => 'anthropic-messages/v6-casting-coverage',
             default => $this->revision(),
         };
     }

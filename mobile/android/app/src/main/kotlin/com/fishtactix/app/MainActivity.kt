@@ -41,6 +41,10 @@ class MainActivity : FlutterActivity() {
                     @Suppress("DEPRECATION")
                     startActivityForResult(Intent(this, FishingCameraActivity::class.java).apply {
                         putExtra("capture_label", call.argument<String>("capture_label"))
+                        putExtra("height_label", call.argument<String>("height_label"))
+                        call.argument<List<String>>("height_values")?.let {
+                            putStringArrayListExtra("height_values", ArrayList(it))
+                        }
                     }, FISHING_CAMERA)
                 }
             }

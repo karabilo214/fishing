@@ -1366,6 +1366,9 @@
     }
   },
   "fishingPlaceTitle": "Your fishing spot",
+  "fishingCameraHeight": "Phone height above water",
+  "fishingCastingPartialEstimate": "Estimated casting zone · {distance} · Depth {depth} for part of the zone",
+  "@fishingCastingPartialEstimate": {"placeholders": {"distance": {"type": "String"}, "depth": {"type": "String"}}},
   "fishingCastingEstimate": "Estimated casting zone · {distance} · Depth {depth}",
   "@fishingCastingEstimate": {"placeholders": {"distance": {"type": "String"}, "depth": {"type": "String"}}},
   "fishingPlaceCapture": "Take a place photo",
