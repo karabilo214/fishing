@@ -28,7 +28,7 @@ final readonly class AnswerValidator implements AiAnswerValidation
         if (($configuration->inputContractVersion === 'ai-ranking-input/v1') !== ($configuration->outputContractVersion === 'ai-ranking-output/v1')) {
             throw new AiResponseRejected(AiRejectionReason::Structure);
         }
-        if (! in_array($configuration->outputContractVersion, ['ai-output/v2', 'ai-ranking-output/v1', 'ai-tackle-recognition-output/v1','ai-fish-recognition-output/v1','ai-place-photo-analysis-output/v1'], true)) {
+        if (! in_array($configuration->outputContractVersion, ['ai-output/v2', 'ai-ranking-output/v1', 'ai-tackle-recognition-output/v1','ai-fish-recognition-output/v1','ai-place-photo-analysis-output/v1','ai-place-photo-analysis-output/v2'], true)) {
             throw new AiResponseRejected(AiRejectionReason::Structure);
         }
         try {
@@ -49,18 +49,35 @@ final readonly class AnswerValidator implements AiAnswerValidation
         }
         $facts = new FactSnapshot($input->facts, $now);
         $this->references->check($context, $input, $output, $facts, $now, $zoneIds);
-        if ($configuration->outputContractVersion === 'ai-place-photo-analysis-output/v1') {
+        if (str_starts_with($configuration->outputContractVersion, 'ai-place-photo-analysis-output/')) {
+            $casting = $configuration->outputContractVersion === 'ai-place-photo-analysis-output/v2';
+            $expectedInput = 'ai-place-photo-analysis-input/' . ($casting ? 'v2' : 'v1');
             if ($configuration->task !== \App\Shared\Contracts\Ai\AiTaskType::PhotoAnalysis
-                || $configuration->inputContractVersion !== 'ai-place-photo-analysis-input/v1' || $output->valid_until !== null
+                || $configuration->inputContractVersion !== $expectedInput || $output->valid_until !== null
                 || ($output->status === 'unavailable' && ($output->recommendations !== [] || $output->findings !== []))
                 || ($output->status === 'ok' && $output->missing_data !== [])
                 || ($output->data_quality === 'complete' && $output->missing_data !== [])) {
                 throw new AiResponseRejected(AiRejectionReason::Facts);
             }
-            $this->claims->check($output, $facts, $now, AiRegulationDecision::Unknown);
+            $decision = $casting ? $this->rules->decision($context, $inputJson, $now) : AiRegulationDecision::Unknown;
+            if ($casting && $decision === AiRegulationDecision::Prohibited
+                && ($output->selected_casting_candidate !== null || $output->recommendations !== [])) {
+                throw new AiResponseRejected(AiRejectionReason::Rules);
+            }
+            if ($casting && $output->selected_casting_candidate !== null) {
+                $candidateIds = array_map(
+                    static fn(stdClass $candidate): string => ValidationValues::text($candidate->id),
+                    ValidationValues::objects($input->casting_candidates),
+                );
+                if ($output->status === 'unavailable'
+                    || ! in_array($output->selected_casting_candidate, $candidateIds, true)) {
+                    throw new AiResponseRejected(AiRejectionReason::ObjectAccess);
+                }
+            }
+            $this->claims->check($output, $facts, $now, $decision);
             return new CheckedAiAnswer(
                 json_encode($output, JSON_THROW_ON_ERROR),
-                AiRegulationDecision::Unknown,
+                $decision,
                 ['ai_interpretation_not_guaranteed', 'photo_grid_not_geographic', 'depths_not_inferred_from_photo', 'legality_unconfirmed'],
                 $now->format(DATE_ATOM),
                 hash('sha256', $inputJson),

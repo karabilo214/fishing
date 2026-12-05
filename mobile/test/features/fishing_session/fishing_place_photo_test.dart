@@ -11,9 +11,11 @@ import 'package:drift/native.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_camera_capture.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_guest_data.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_place_photo_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_camera_pose.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/media/data/local_media_references.dart';
@@ -237,6 +239,48 @@ void main() {
     expect(await db.select(db.fishingSessions).get(), isEmpty);
     expect(await db.select(db.fishingPlacePhotos).get(), isEmpty);
   });
+  test(
+    'a calibrated photo keeps the exposure private and bound to its image',
+    () async {
+      final source = File(picker.file!.path);
+      final pose = FishingCameraPose.fromJson({
+        'exposure_ms': now.millisecondsSinceEpoch,
+        'latitude': 61.234567,
+        'longitude': 24.765432,
+        'position_error_m': 3.0,
+        'attitude_error_rad': .02,
+        'right': [1, 0, 0],
+        'up': [0, 0, 1],
+        'forward': [0, 1, 0],
+        'focal_x': .8,
+        'focal_y': 1.0,
+        'center_x': .5,
+        'center_y': .5,
+      });
+      final capture = await photos.captureAndStart(
+        'guest',
+        nativeCapture: () async =>
+            FishingCameraCapture(image: picker.file!, pose: pose),
+      );
+      expect(capture.status, FishingPlacePhotoStatus.captured);
+      final photo = capture.photo!;
+      final row = (await db.select(db.fishingCameraPoses).get()).single;
+      expect(row.photoId, photo.id);
+      final payload = jsonDecode(row.payload) as Map<String, Object?>;
+      expect(payload['photo_sha256'], photo.localProcessedSha256);
+      expect(FishingCameraPose.fromJson(payload).latitude, pose.latitude);
+      final link = (await db.select(db.fishingPlacePhotos).get()).single;
+      expect(link.payload, isNot(contains('61.234567')));
+      expect(
+        (await db.select(db.fishingSyncRecords).get())
+            .map((r) => r.payload)
+            .join(),
+        isNot(contains('61.234567')),
+      );
+      expect(source.existsSync(), isFalse);
+      expect(network, 0);
+    },
+  );
   test('late camera owner or epoch change cannot start or attach', () async {
     picker
       ..entered = Completer<void>()

@@ -16,6 +16,7 @@ final readonly class InputDisclosure
     public const string NO_BITE_VERSION = \App\Shared\Contracts\FishingHistory\ActiveFishingAdvice::DISCLOSURE;
     public const string HISTORY_VERSION = \App\Shared\Contracts\FishingHistory\PersonalHistory::DISCLOSURE_VERSION;
     public const string PLACE_PHOTO_VERSION = 'ai-place-photo-disclosure/v1';
+    public const string CASTING_PHOTO_VERSION = 'ai-place-photo-disclosure/v2';
     public const string FISH_VISION_VERSION = 'ai-fish-recognition-disclosure/v1';
     public const string VISION_VERSION = 'ai-tackle-recognition-disclosure/v1';
     public const string VERSION = 'ai-disclosure/v2';
@@ -66,7 +67,8 @@ final readonly class InputDisclosure
             }
             return new Disclosure(json_encode($profile, JSON_THROW_ON_ERROR), [], new stdClass());
         }
-        $placePhoto = ($input->schema_version ?? null) === 'ai-place-photo-analysis-input/v1';
+        $castingPhoto = ($input->schema_version ?? null) === 'ai-place-photo-analysis-input/v2';
+        $placePhoto = $castingPhoto || ($input->schema_version ?? null) === 'ai-place-photo-analysis-input/v1';
         if ($placePhoto && (($input->task_type ?? null) !== 'PHOTO_ANALYSIS' || ($input->grid ?? null) !== 'frame-grid-3x3/v1' || !is_array($input->photos ?? null) || count($input->photos) !== 1 || !$input->photos[0] instanceof stdClass || !in_array($input->photos[0]->media_type ?? null, ['image/jpeg','image/webp'], true))) {
             throw new AiDisclosureUnavailable();
         }
@@ -151,7 +153,7 @@ final readonly class InputDisclosure
                 $facts['location_role'] = 'selected_fishing_point';
             }
         }
-        $document = ['schema_version' => $noBite ? self::NO_BITE_VERSION : ($placePhoto ? self::PLACE_PHOTO_VERSION : ($history ? self::HISTORY_VERSION : ($ranking ? self::RANKING_VERSION : self::VERSION))), 'task_type' => $input->task_type,
+        $document = ['schema_version' => $noBite ? self::NO_BITE_VERSION : ($placePhoto ? ($castingPhoto ? self::CASTING_PHOTO_VERSION : self::PLACE_PHOTO_VERSION) : ($history ? self::HISTORY_VERSION : ($ranking ? self::RANKING_VERSION : self::VERSION))), 'task_type' => $input->task_type,
             'language' => $language, 'facts' => $facts];
         if ($ranking) {
             if (! is_array($input->candidates)) {
@@ -169,6 +171,11 @@ final readonly class InputDisclosure
         if ($placePhoto) {
             $document['photos'] = [['id' => 'photo_1','media_type' => $input->photos[0]->media_type]];
             $document['grid'] = 'frame-grid-3x3/v1';
+        }
+        if ($castingPhoto) {
+            $document['casting_method'] = $this->select($input->casting_method ?? null, '=float,fly,spinning,feeder,carp');
+            $document['target_species'] = $this->select($input->target_species ?? null, 'species');
+            $document['casting_candidates'] = $this->castingCandidates($input->casting_candidates ?? null);
         }
         if ($history) {
             $document['relevant_history'] = $this->history($input->relevant_history);
@@ -192,6 +199,32 @@ final readonly class InputDisclosure
             }
         }
         return new Disclosure(json_encode($document, JSON_THROW_ON_ERROR), $sources, $sections, $tackleAliases);
+    }
+
+    /** @return list<array<string,mixed>> */
+    private function castingCandidates(mixed $candidates): array
+    {
+        if (! is_array($candidates) || ! array_is_list($candidates) || count($candidates) > 16) {
+            throw new AiDisclosureUnavailable();
+        }
+        $out = [];
+        foreach ($candidates as $i => $candidate) {
+            if (! $candidate instanceof stdClass || ($candidate->id ?? null) !== 'zone_' . ($i + 1)) {
+                throw new AiDisclosureUnavailable();
+            }
+            $selected = $this->select($candidate, [
+                'distance_min_m' => 'number', 'distance_max_m' => 'number',
+                'depth_min_m' => 'number', 'depth_max_m' => 'number', 'quality' => 'number',
+                'polygon' => ['*' => ['*' => 'number']],
+            ]);
+            if (! $selected instanceof stdClass) {
+                throw new AiDisclosureUnavailable();
+            }
+            /** @var array<string, mixed> $fields */
+            $fields = get_object_vars($selected);
+            $out[] = ['id' => $candidate->id, ...$fields];
+        }
+        return $out;
     }
 
     /** @return list<array<string,mixed>> */

@@ -6,6 +6,7 @@ import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/photo_analysis/data/photo_analysis_repository.dart';
+import 'package:fishtactix/features/photo_analysis/domain/casting_photo_input.dart';
 import 'package:fishtactix/features/photo_analysis/domain/photo_analysis.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -20,6 +21,61 @@ void photoAnalysisRepositoryTests() {
     await f.prepare();
   });
   tearDown(() async => await f.close());
+  for (final selection in ['zone_1', 'zone_2']) {
+    test(
+      'casting selection $selection is bound to the saved candidate list',
+      () async {
+        const casting = CastingPhotoInput(
+          method: 'spinning',
+          targetSpecies: 'Esox lucius',
+          candidates: [
+            CastingPhotoZone(
+              polygon: [
+                (x: .2, y: .3),
+                (x: .4, y: .3),
+                (x: .4, y: .6),
+                (x: .2, y: .6),
+              ],
+              distanceMinM: 10,
+              distanceMaxM: 20,
+              depthMinM: 1,
+              depthMaxM: 3,
+              quality: 50,
+            ),
+          ],
+        );
+        f.transform = (result) => {
+          ...result,
+          'analysis': {
+            ...result['analysis']! as Map<String, Object?>,
+            'schema_version': 'ai-place-photo-analysis-output/v2',
+            'selected_casting_candidate': selection,
+          },
+        };
+        final id = (await f.analysis.start(
+          f.photo,
+          'en',
+          casting: casting,
+          waterbodyId: '69b9b93d-a75c-4c21-afd0-4a6f3a0b56c0',
+        ))!;
+        await f.analysis.poll(photoOwner, id);
+        final saved = (await f.analysis.read(photoOwner, id))!;
+        final request = f.postedBodies.single! as Map<String, Object?>;
+        expect(request['casting'], casting.toJson());
+        if (selection == 'zone_1') {
+          expect(
+            saved.answer?.selectedZone?.polygon,
+            casting.candidates.single.polygon,
+          );
+        } else {
+          expect(saved.phase, 'failed');
+          expect(saved.errorCode, 'response_invalid');
+          expect(saved.answer, isNull);
+        }
+        expect(f.postedKeys, [id]);
+      },
+    );
+  }
   test(
     'explicit request binds photo and free GET persists observations offline',
     () async {

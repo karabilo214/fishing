@@ -1,11 +1,16 @@
+import 'dart:io';
+
 import 'package:fishtactix/app/router.dart';
 import 'package:fishtactix/core/widgets/available_text.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_auto_coordinator.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_camera_capture.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_casting_photo_input.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_place_photo_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_species_suggestions.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
+import 'package:fishtactix/features/fishing_session/presentation/fishing_casting_overlay.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_events_panel.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_photo_stage.dart';
 import 'package:fishtactix/features/fishing_session/presentation/fishing_screen.dart';
@@ -16,6 +21,8 @@ import 'package:fishtactix/features/map/presentation/map_focus.dart';
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/no_bite/presentation/no_bite_panel.dart';
+import 'package:fishtactix/features/photo_analysis/data/photo_analysis_repository.dart';
+import 'package:fishtactix/features/photo_analysis/domain/casting_photo_input.dart';
 import 'package:fishtactix/features/photo_analysis/presentation/photo_analysis_panel.dart';
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -56,10 +63,17 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
     if (!current || busy) return;
     clearNotice();
     setState(() => busy = true);
+    final label = AppLocalizations.of(context).fishingPlaceCapture;
     try {
       final result = await ref
           .read(fishingPlacePhotoRepositoryProvider)
-          .captureAndStart(access.ownerId!, input: widget.initialInput);
+          .captureAndStart(
+            access.ownerId!,
+            input: widget.initialInput,
+            nativeCapture: Platform.isAndroid
+                ? () => FishingCameraCapture.take(label)
+                : null,
+          );
       if (!current || result.status == FishingPlacePhotoStatus.cancelled) {
         return;
       }
@@ -96,13 +110,24 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
 
   void depths(GridPoint? point) {
     if (!current || busy) return;
-    if (point == null) return;
     clearNotice();
-    ref.read(mapFocusProvider.notifier).request = MapFocus(
-      point.latitude,
-      point.longitude,
-    );
+    if (point != null) {
+      ref.read(mapFocusProvider.notifier).request = MapFocus(
+        point.latitude,
+        point.longitude,
+      );
+    }
     context.go(AppRoutes.map);
+  }
+
+  Future<CastingPhotoInput?> _castingInput(CastingPhotoKey key) async {
+    final provider = fishingCastingPhotoInputProvider(key);
+    final subscription = ref.listenManual(provider, (_, _) {});
+    try {
+      return await ref.read(provider.future);
+    } finally {
+      subscription.close();
+    }
   }
 
   @override
@@ -213,6 +238,26 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
     final waterbodyId = forecast == null
         ? session?.input.waterbodyId ?? widget.initialInput?.waterbodyId
         : forecast.waterbodyId;
+    final language = l.localeName.split('_').first;
+    final zone = bytes == null || photo == null || !access.cloudAllowed
+        ? null
+        : ref
+              .watch(photoAnalysesProvider(owner))
+              .asData
+              ?.value
+              .where(
+                (analysis) =>
+                    analysis.photoLinkId == photo.id &&
+                    analysis.photoLinkVersion == photo.version &&
+                    analysis.sessionId == photo.sessionId &&
+                    analysis.localSha256 == photo.localProcessedSha256 &&
+                    analysis.mediaId == photo.mediaId &&
+                    analysis.waterbodyId == waterbodyId &&
+                    analysis.language == language,
+              )
+              .firstOrNull
+              ?.answer
+              ?.selectedZone;
     final details = waterbodyId == null
         ? null
         : ref
@@ -253,6 +298,9 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
                     ),
               hasPhoto: bytes != null,
               photoAspectRatio: aspect,
+              castingOverlay: zone == null
+                  ? null
+                  : FishingCastingOverlay(zone: zone),
               showGrid: grid,
               title: photo == null
                   ? l.fishingPlaceTitle
@@ -263,7 +311,7 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
               moreLabel: l.navMore,
               onCapture: busy || active.isLoading ? null : capture,
               onGrid: busy ? null : () => setState(() => grid = !grid),
-              onDepth: point == null || busy ? null : () => depths(point),
+              onDepth: busy ? null : () => depths(point),
               onMore: busy ? null : more,
             ),
             if (busy) const LinearProgressIndicator(),
@@ -276,6 +324,14 @@ class _FishingPhotoScreenState extends ConsumerState<FishingPhotoScreen> {
                 ),
                 photo: photo,
                 waterbodyId: waterbodyId,
+                casting: () => _castingInput((
+                  owner: owner,
+                  photoId: photo.id,
+                  photoSha256: photo.localProcessedSha256,
+                  waterbodyId: waterbodyId,
+                  method: session?.input.method,
+                  targetSpecies: session?.input.targetSpecies?.scientificName,
+                )),
               ),
               const SizedBox(height: 16),
             ],

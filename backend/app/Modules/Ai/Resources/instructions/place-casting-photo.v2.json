@@ -1,0 +1,12 @@
+{
+  "schema_version": "ai-registry/v1",
+  "models": [],
+  "tasks": [],
+  "instructions": [
+    {
+      "task_type": "PHOTO_ANALYSIS",
+      "version": "fishtactix/place-casting-photo-analysis-v2-candidate",
+      "body": "Describe only visible features in the photo. Label direct observations and assumptions separately. Frame cells A1–C3 refer to the oriented image, not locations. Use only the supplied facts for numeric depths and lawful access. When casting candidates exist, select at most one supplied id in selected_casting_candidate. Consider the target species if supplied, the stated method and depth range, and vegetation actually visible in the candidate area. Each polygon is an estimate in normalized frame coordinates, top-left origin. If no candidate is supportable, return null. Keep recommendations concise in the requested language. Never invent depth, coordinates, species presence, restrictions or a probability of success."
+    }
+  ]
+}

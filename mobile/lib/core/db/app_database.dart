@@ -48,6 +48,7 @@ part 'app_database.g.dart';
     FishingAutoCandidates,
     FishingCompletionEvidence,
     FishingPlacePhotos,
+    FishingCameraPoses,
     PhotoAnalyses,
     FishingSyncRecords,
     FishingSyncInbox,
@@ -66,7 +67,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 26;
+  int get schemaVersion => 27;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -84,6 +85,7 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) => m.createTable(schema.cachedImages),
       from6To7: (m, schema) => m.createTable(schema.activityChecks),
       from8To9: (m, schema) => m.createTable(schema.waterbodyFishSnapshots),
+      from26To27: (m, schema) => m.createTable(schema.fishingCameraPoses),
       from25To26: (m, schema) => m.alterTable(
         TableMigration(
           schema.reliefSnapshotCaches,
@@ -188,6 +190,7 @@ class AppDatabase extends _$AppDatabase {
         'fishing_auto_candidates',
         'fishing_completion_evidence',
         'fishing_place_photos',
+        'fishing_camera_poses',
       }.contains(table.actualTableName)) {
         continue;
       }

@@ -1356,6 +1356,8 @@
     }
   },
   "fishingPlaceTitle": "Your fishing spot",
+  "fishingCastingEstimate": "Estimated casting zone · {distance} · Depth {depth}",
+  "@fishingCastingEstimate": {"placeholders": {"distance": {"type": "String"}, "depth": {"type": "String"}}},
   "fishingPlaceCapture": "Take a place photo",
   "fishingStageGrid": "Grid",
   "fishingStageGridNotice": "A1–C3 are parts of the photo, not distances.",
@@ -1370,7 +1372,7 @@
   "fishingSuggestedChooseWaterbody": "Select a waterbody for a forecast",
   "fishingSuggestedUnavailable": "No local forecast is available yet.",
   "photoAnalysisGate": "Sign in and verify your account to analyse this place. Taking photos and recording your fishing stay available offline.",
-  "photoAnalysisDisclosure": "Your private prepared photo (up to 1024 pixels on its longest side) and available waterbody and depth facts are sent to the configured AI provider. Coordinates and your fishing history are not included. Visible observations and assumptions are kept separate.",
+  "photoAnalysisDisclosure": "Your private prepared photo (up to 1024 pixels on its longest side) and available waterbody and depth facts are sent to the configured AI provider. Coordinates and your fishing history are not included. Visible observations and assumptions are kept separate. When available, the provider also receives estimated zones in the frame, distance and depth ranges, the fishing method and the target fish.",
   "photoAnalysisFrameNotice": "A1–C3 refer to this photo frame only. They are not coordinates, distances or measured depths.",
   "photoAnalysisObservations": "Visible observations",
   "photoAnalysisAssumptions": "AI assumptions",

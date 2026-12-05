@@ -11,6 +11,7 @@ import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.d
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/data/media_repository.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
+import 'package:fishtactix/features/photo_analysis/domain/casting_photo_input.dart';
 import 'package:fishtactix/features/photo_analysis/domain/photo_analysis.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -238,6 +239,7 @@ class PhotoAnalysisRepository {
     FishingPlacePhoto photo,
     String language, {
     String? waterbodyId,
+    CastingPhotoInput? casting,
   }) async {
     final access = context();
     final owner = access.ownerId;
@@ -283,6 +285,7 @@ class PhotoAnalysisRepository {
             photoLinkVersion: photo.version,
             sessionId: photo.sessionId,
             waterbodyId: waterbodyId,
+            casting: casting,
           );
       if (!await sourceCurrent(saved) ||
           !valid(owner, access.sessionEpoch, generation)) {
@@ -345,6 +348,8 @@ class PhotoAnalysisRepository {
                 'media_id': saved.mediaId,
                 'language': saved.language,
                 'waterbody_id': saved.waterbodyId,
+                if (saved.casting case final CastingPhotoInput casting)
+                  'casting': casting.toJson(),
               },
               options: options,
               cancelToken: token,
@@ -394,6 +399,7 @@ class PhotoAnalysisRepository {
           result,
           mediaId: saved.mediaId,
           sourceSha256: saved.sourceSha256,
+          casting: saved.casting,
         );
       }
       final error = data['error'];

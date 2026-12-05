@@ -274,6 +274,14 @@ class FishingSessionsGuestData implements GuestDataHandler {
                 ),
           );
     }
+    final cameraPoses = await (db.select(
+      db.fishingCameraPoses,
+    )..where((r) => r.ownerId.equals(guestUserId))).get();
+    for (final row in cameraPoses) {
+      await db
+          .into(db.fishingCameraPoses)
+          .insert(row.toCompanion(true).copyWith(ownerId: Value(userId)));
+    }
     final completions = await (db.select(
       db.fishingCompletionEvidence,
     )..where((r) => r.ownerId.equals(guestUserId))).get();

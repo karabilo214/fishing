@@ -31,9 +31,11 @@ final readonly class AnthropicMessagesAdapter implements \App\Shared\Contracts\A
         if ($configuration->inputContractVersion === \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION) {
             return 'anthropic-messages/v3-history';
         }
-        return \App\Modules\Ai\Application\Generation\VisionContracts::disclosure($configuration)
-            === \App\Modules\Ai\Application\Privacy\InputDisclosure::PLACE_PHOTO_VERSION
-            ? 'anthropic-messages/v3-place-photo' : $this->revision();
+        return match (\App\Modules\Ai\Application\Generation\VisionContracts::disclosure($configuration)) {
+            \App\Modules\Ai\Application\Privacy\InputDisclosure::PLACE_PHOTO_VERSION => 'anthropic-messages/v3-place-photo',
+            \App\Modules\Ai\Application\Privacy\InputDisclosure::CASTING_PHOTO_VERSION => 'anthropic-messages/v5-casting-photo',
+            default => $this->revision(),
+        };
     }
     public function available(): bool
     {

@@ -1,0 +1,92 @@
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'package:fishtactix/features/fishing_session/domain/fishing_casting_candidates.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_photo_projection.dart';
+import 'package:fishtactix/features/map/domain/depth_grid.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  const degreeM = math.pi * 6371008.8 / 180;
+  final projection = FishingPhotoProjection(
+    right: (east: 1, north: 0, up: 0),
+    up: (east: 0, north: 0, up: 1),
+    forward: (east: 0, north: 1, up: 0),
+    focalX: 0.24,
+    focalY: 0.5,
+    center: (x: 0.5, y: 0.5),
+  );
+
+  DepthGridTile tile(
+    double westM,
+    double widthM, {
+    double southM = 2.5,
+    double northM = 12.5,
+    int lowerCm = 125,
+    int upperCm = 220,
+    int quality = 52,
+  }) => DepthGridTile(
+    originLon: westM / degreeM,
+    originLat: northM / degreeM,
+    cellLon: widthM / degreeM,
+    cellLat: (northM - southM) / degreeM,
+    width: 1,
+    height: 1,
+    minCm: Uint16List.fromList([lowerCm]),
+    maxCm: Uint16List.fromList([upperCm]),
+    quality: Uint8List.fromList([quality]),
+  );
+
+  List<FishingCastingCandidate> candidates(List<DepthGridTile> tiles) =>
+      fishingCastingCandidates(
+        grid: DepthGrid(
+          waterbodyId: 'lake',
+          status: DepthGrid.available,
+          tiles: tiles,
+        ),
+        latitude: 0,
+        longitude: 0,
+        range: fishingCastingRange('float')!,
+        projection: projection,
+        cameraHeightM: FishingPhotoProjection.standingBankHeightM,
+      );
+
+  test(
+    'a 10 metre float square combines the covered patches across a tile seam',
+    () {
+      final result = candidates([
+        tile(-5, 5, lowerCm: 90),
+        tile(0, 5, upperCm: 310, quality: 40),
+      ]);
+      expect(result, hasLength(1));
+      final zone = result.single;
+      expect(zone.depthMinM, 0.9);
+      expect(zone.depthMaxM, 3.1);
+      expect(zone.depthQuality, 40);
+      expect(zone.frame, hasLength(4));
+      expect(zone.corners.first, (eastM: -5.0, northM: 2.5));
+    },
+  );
+
+  test('overlapping cell coverage cannot make up for a missing strip', () {
+    expect(candidates([tile(-5, 6), tile(-3, 6)]), isEmpty);
+    expect(
+      candidates([tile(-5, 5), tile(0, 5, lowerCm: DepthGrid.noData)]),
+      isEmpty,
+    );
+  });
+
+  test(
+    'an open upper depth stays open and points behind the camera are skipped',
+    () {
+      final result = candidates([
+        tile(-5, 5),
+        tile(0, 5, upperCm: DepthGrid.deeperThanCode),
+        tile(-5, 10, southM: -12.5, northM: -2.5),
+      ]);
+      expect(result, hasLength(1));
+      expect(result.single.depthMaxM, isNull);
+      expect(fishingCastingRange('trolling'), isNull);
+    },
+  );
+}

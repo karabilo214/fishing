@@ -185,6 +185,89 @@ it('keeps the first sourced snapshot private and does not turn a catalogue centr
     Http::assertSentCount(1);
 });
 
+it('chooses only an admitted casting alias in the photo operation and charges once', function (bool $invented): void {
+    app(WaterbodyImporter::class)->import([json_encode([
+        'type' => 'Feature',
+        'geometry' => ['type' => 'Polygon', 'coordinates' => [[[26, 58], [26.01, 58], [26.01, 58.01], [26, 58.01], [26, 58]]]],
+        'properties' => ['source' => 'hydrolakes-v10', 'source_id' => 'casting-photo', 'kind' => 'lake', 'name' => 'Synthetic waterbody', 'area_m2' => 650000],
+    ], JSON_THROW_ON_ERROR)]);
+    $lake = WaterbodyId::for('hydrolakes-v10', 'casting-photo');
+    app()->instance(RecommendationWaterbodies::class, new class implements RecommendationWaterbodies {
+        public function find(string $id): ?RecommendationWaterbody
+        {
+            return new RecommendationWaterbody(new GeoPoint(58.005, 26.005), [
+                'waterbody' => FactSection::known(['kind' => 'lake', 'area_m2' => 650000], [['id' => 'casting-waterbody-source']]),
+                'depths' => FactSection::known(['mean_depth_m' => 2.0], [['id' => 'casting-depth-source']]),
+            ]);
+        }
+    });
+    $manifest = AiGatewayFixture::manifest(AiTaskType::PhotoAnalysis);
+    $manifest['models'][0]['provider'] = 'openai';
+    $manifest['models'][1]['provider'] = 'anthropic';
+    $manifest['instructions'][0]['version'] = 'casting-fixture/v2';
+    foreach ($manifest['tasks'] as &$task) {
+        $task['version'] = str_replace('/v1', '/v2', $task['version']);
+        $task['instruction_version'] = 'casting-fixture/v2';
+        $task['input_contract_version'] = PhotoAnalysisHandler::CASTING_INPUT_CONTRACT;
+        $task['output_contract_version'] = PhotoAnalysisHandler::CASTING_OUTPUT_CONTRACT;
+    }
+    unset($task);
+    AiGatewayFixture::register($manifest);
+    config(['ai.routes.PHOTO_ANALYSIS.primary_version' => 'primary/v2']);
+
+    $answer = placePhotoAnswer([]);
+    $answer['schema_version'] = PhotoAnalysisHandler::CASTING_OUTPUT_CONTRACT;
+    $answer['selected_casting_candidate'] = $invented ? 'zone_2' : 'zone_1';
+    $wire = '';
+    Http::fake(['api.openai.com/*' => function ($request) use (&$wire, &$answer) {
+        $wire = $request->data()['input'][1]['content'][0]['text'];
+        return Http::response(placePhotoOpenAi($answer));
+    }]);
+    $request = [
+        'media_id' => $this->photo, 'language' => 'en', 'waterbody_id' => $lake,
+        'casting' => ['method' => 'spinning', 'target_species' => 'Esox lucius', 'candidates' => [[
+            'distance_min_m' => 10, 'distance_max_m' => 20, 'depth_min_m' => 1.5,
+            'depth_max_m' => 2.5, 'quality' => 50,
+            'polygon' => [[0.2, 0.4], [0.3, 0.4], [0.3, 0.6], [0.2, 0.6]],
+        ]]],
+    ];
+    $forged = $request;
+    $forged['casting']['candidates'][0]['latitude'] = 58.005;
+    $this->postJson('/api/v1/photo-analysis', $forged)->assertUnprocessable();
+    $this->postJson('/api/v1/photo-analysis', [...$request, 'casting' => []])->assertUnprocessable();
+    $id = $this->postJson('/api/v1/photo-analysis', $request)->assertAccepted()->json('data.id');
+    (new RunOperation($id))->handle(app(OperationService::class));
+    $this->postJson('/api/v1/photo-analysis', $request)->assertAccepted()->assertJsonPath('data.id', $id);
+    $changed = $request;
+    $changed['casting']['candidates'][0]['depth_min_m'] = 1.6;
+    $this->postJson('/api/v1/photo-analysis', $changed)->assertUnprocessable()->assertJsonPath('code', 'idempotency_key_reused');
+
+    if ($invented) {
+        expect(Operation::findOrFail($id)->status)->toBe(OperationStatus::Failed);
+    } else {
+        expect(Operation::findOrFail($id)->status)->toBe(OperationStatus::Succeeded);
+        $this->getJson('/api/v1/operations/' . $id)->assertOk()
+            ->assertJsonPath('data.result.analysis.selected_casting_candidate', 'zone_1')
+            ->assertJsonPath('data.result.quota_units', 1);
+    }
+    $projected = json_decode($wire, true, flags: JSON_THROW_ON_ERROR);
+    expect($projected['casting_candidates'][0]['id'])->toBe('zone_1');
+    expect($wire)->not->toContain($lake, $this->photo, 'latitude', 'longitude');
+    expect(app(QuotaService::class)->balancesFor($this->owner->id)[0]->consumedUnits)->toBe($invented ? 0 : 1);
+    Http::assertSentCount(1);
+    if (! $invented) {
+        $answer['selected_casting_candidate'] = null;
+        unset($request['casting']);
+        $this->withHeader('Idempotency-Key', 'legacy-photo-with-v2-config');
+        $legacy = $this->postJson('/api/v1/photo-analysis', $request)->assertAccepted()->json('data.id');
+        (new RunOperation($legacy))->handle(app(OperationService::class));
+        $this->getJson('/api/v1/operations/' . $legacy)->assertOk()
+            ->assertJsonPath('data.result.analysis.schema_version', PhotoAnalysisHandler::OUTPUT_CONTRACT)
+            ->assertJsonMissingPath('data.result.analysis.selected_casting_candidate');
+        Http::assertSentCount(2);
+    }
+})->with([false, true]);
+
 it('does not start or reserve for guests unverified accounts disabled analysis foreign media or scope mismatch', function (string $mode): void {
     $request = ['media_id' => $this->photo, 'language' => 'en'];
     $status = match ($mode) {

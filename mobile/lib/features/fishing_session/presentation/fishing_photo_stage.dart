@@ -18,11 +18,13 @@ class FishingPhotoStage extends StatelessWidget {
     required this.onDepth,
     required this.onMore,
     this.photoAspectRatio = 1,
+    this.castingOverlay,
     super.key,
   });
 
   final Widget? photo;
   final double photoAspectRatio;
+  final Widget? castingOverlay;
   final bool hasPhoto;
   final bool showGrid;
   final String title;
@@ -61,6 +63,8 @@ class FishingPhotoStage extends StatelessWidget {
                       children: [
                         ?photo,
                         if (showGrid) const IgnorePointer(child: _FrameGrid()),
+                        if (castingOverlay != null)
+                          IgnorePointer(child: castingOverlay),
                       ],
                     ),
                   ),

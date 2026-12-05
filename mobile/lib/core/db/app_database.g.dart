@@ -14438,6 +14438,277 @@ class FishingPlacePhotosCompanion
   }
 }
 
+class $FishingCameraPosesTable extends FishingCameraPoses
+    with TableInfo<$FishingCameraPosesTable, FishingCameraPoseRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FishingCameraPosesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _ownerIdMeta = const VerificationMeta(
+    'ownerId',
+  );
+  @override
+  late final GeneratedColumn<String> ownerId = GeneratedColumn<String>(
+    'owner_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _photoIdMeta = const VerificationMeta(
+    'photoId',
+  );
+  @override
+  late final GeneratedColumn<String> photoId = GeneratedColumn<String>(
+    'photo_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadMeta = const VerificationMeta(
+    'payload',
+  );
+  @override
+  late final GeneratedColumn<String> payload = GeneratedColumn<String>(
+    'payload',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [ownerId, photoId, payload];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fishing_camera_poses';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FishingCameraPoseRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('owner_id')) {
+      context.handle(
+        _ownerIdMeta,
+        ownerId.isAcceptableOrUnknown(data['owner_id']!, _ownerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ownerIdMeta);
+    }
+    if (data.containsKey('photo_id')) {
+      context.handle(
+        _photoIdMeta,
+        photoId.isAcceptableOrUnknown(data['photo_id']!, _photoIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_photoIdMeta);
+    }
+    if (data.containsKey('payload')) {
+      context.handle(
+        _payloadMeta,
+        payload.isAcceptableOrUnknown(data['payload']!, _payloadMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {ownerId, photoId};
+  @override
+  FishingCameraPoseRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FishingCameraPoseRow(
+      ownerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_id'],
+      )!,
+      photoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}photo_id'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+    );
+  }
+
+  @override
+  $FishingCameraPosesTable createAlias(String alias) {
+    return $FishingCameraPosesTable(attachedDatabase, alias);
+  }
+}
+
+class FishingCameraPoseRow extends DataClass
+    implements Insertable<FishingCameraPoseRow> {
+  final String ownerId;
+  final String photoId;
+  final String payload;
+  const FishingCameraPoseRow({
+    required this.ownerId,
+    required this.photoId,
+    required this.payload,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['owner_id'] = Variable<String>(ownerId);
+    map['photo_id'] = Variable<String>(photoId);
+    map['payload'] = Variable<String>(payload);
+    return map;
+  }
+
+  FishingCameraPosesCompanion toCompanion(bool nullToAbsent) {
+    return FishingCameraPosesCompanion(
+      ownerId: Value(ownerId),
+      photoId: Value(photoId),
+      payload: Value(payload),
+    );
+  }
+
+  factory FishingCameraPoseRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return FishingCameraPoseRow(
+      ownerId: serializer.fromJson<String>(json['ownerId']),
+      photoId: serializer.fromJson<String>(json['photoId']),
+      payload: serializer.fromJson<String>(json['payload']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'ownerId': serializer.toJson<String>(ownerId),
+      'photoId': serializer.toJson<String>(photoId),
+      'payload': serializer.toJson<String>(payload),
+    };
+  }
+
+  FishingCameraPoseRow copyWith({
+    String? ownerId,
+    String? photoId,
+    String? payload,
+  }) => FishingCameraPoseRow(
+    ownerId: ownerId ?? this.ownerId,
+    photoId: photoId ?? this.photoId,
+    payload: payload ?? this.payload,
+  );
+  FishingCameraPoseRow copyWithCompanion(FishingCameraPosesCompanion data) {
+    return FishingCameraPoseRow(
+      ownerId: data.ownerId.present ? data.ownerId.value : this.ownerId,
+      photoId: data.photoId.present ? data.photoId.value : this.photoId,
+      payload: data.payload.present ? data.payload.value : this.payload,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingCameraPoseRow(')
+          ..write('ownerId: $ownerId, ')
+          ..write('photoId: $photoId, ')
+          ..write('payload: $payload')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(ownerId, photoId, payload);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is FishingCameraPoseRow &&
+          other.ownerId == this.ownerId &&
+          other.photoId == this.photoId &&
+          other.payload == this.payload);
+}
+
+class FishingCameraPosesCompanion
+    extends UpdateCompanion<FishingCameraPoseRow> {
+  final Value<String> ownerId;
+  final Value<String> photoId;
+  final Value<String> payload;
+  final Value<int> rowid;
+  const FishingCameraPosesCompanion({
+    this.ownerId = const Value.absent(),
+    this.photoId = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  FishingCameraPosesCompanion.insert({
+    required String ownerId,
+    required String photoId,
+    required String payload,
+    this.rowid = const Value.absent(),
+  }) : ownerId = Value(ownerId),
+       photoId = Value(photoId),
+       payload = Value(payload);
+  static Insertable<FishingCameraPoseRow> custom({
+    Expression<String>? ownerId,
+    Expression<String>? photoId,
+    Expression<String>? payload,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (ownerId != null) 'owner_id': ownerId,
+      if (photoId != null) 'photo_id': photoId,
+      if (payload != null) 'payload': payload,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  FishingCameraPosesCompanion copyWith({
+    Value<String>? ownerId,
+    Value<String>? photoId,
+    Value<String>? payload,
+    Value<int>? rowid,
+  }) {
+    return FishingCameraPosesCompanion(
+      ownerId: ownerId ?? this.ownerId,
+      photoId: photoId ?? this.photoId,
+      payload: payload ?? this.payload,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (ownerId.present) {
+      map['owner_id'] = Variable<String>(ownerId.value);
+    }
+    if (photoId.present) {
+      map['photo_id'] = Variable<String>(photoId.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FishingCameraPosesCompanion(')
+          ..write('ownerId: $ownerId, ')
+          ..write('photoId: $photoId, ')
+          ..write('payload: $payload, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $PhotoAnalysesTable extends PhotoAnalyses
     with TableInfo<$PhotoAnalysesTable, PhotoAnalysisRow> {
   @override
@@ -16186,6 +16457,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $FishingCompletionEvidenceTable(this);
   late final $FishingPlacePhotosTable fishingPlacePhotos =
       $FishingPlacePhotosTable(this);
+  late final $FishingCameraPosesTable fishingCameraPoses =
+      $FishingCameraPosesTable(this);
   late final $PhotoAnalysesTable photoAnalyses = $PhotoAnalysesTable(this);
   late final $FishingSyncRecordsTable fishingSyncRecords =
       $FishingSyncRecordsTable(this);
@@ -16246,6 +16519,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     fishingAutoCandidates,
     fishingCompletionEvidence,
     fishingPlacePhotos,
+    fishingCameraPoses,
     photoAnalyses,
     fishingSyncRecords,
     fishingSyncInbox,
@@ -24583,6 +24857,192 @@ typedef $$FishingPlacePhotosTableProcessedTableManager =
       FishingPlacePhotoRow,
       PrefetchHooks Function()
     >;
+typedef $$FishingCameraPosesTableCreateCompanionBuilder =
+    FishingCameraPosesCompanion Function({
+      required String ownerId,
+      required String photoId,
+      required String payload,
+      Value<int> rowid,
+    });
+typedef $$FishingCameraPosesTableUpdateCompanionBuilder =
+    FishingCameraPosesCompanion Function({
+      Value<String> ownerId,
+      Value<String> photoId,
+      Value<String> payload,
+      Value<int> rowid,
+    });
+
+class $$FishingCameraPosesTableFilterComposer
+    extends Composer<_$AppDatabase, $FishingCameraPosesTable> {
+  $$FishingCameraPosesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get photoId => $composableBuilder(
+    column: $table.photoId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FishingCameraPosesTableOrderingComposer
+    extends Composer<_$AppDatabase, $FishingCameraPosesTable> {
+  $$FishingCameraPosesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get ownerId => $composableBuilder(
+    column: $table.ownerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get photoId => $composableBuilder(
+    column: $table.photoId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payload => $composableBuilder(
+    column: $table.payload,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FishingCameraPosesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FishingCameraPosesTable> {
+  $$FishingCameraPosesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get ownerId =>
+      $composableBuilder(column: $table.ownerId, builder: (column) => column);
+
+  GeneratedColumn<String> get photoId =>
+      $composableBuilder(column: $table.photoId, builder: (column) => column);
+
+  GeneratedColumn<String> get payload =>
+      $composableBuilder(column: $table.payload, builder: (column) => column);
+}
+
+class $$FishingCameraPosesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FishingCameraPosesTable,
+          FishingCameraPoseRow,
+          $$FishingCameraPosesTableFilterComposer,
+          $$FishingCameraPosesTableOrderingComposer,
+          $$FishingCameraPosesTableAnnotationComposer,
+          $$FishingCameraPosesTableCreateCompanionBuilder,
+          $$FishingCameraPosesTableUpdateCompanionBuilder,
+          (
+            FishingCameraPoseRow,
+            BaseReferences<
+              _$AppDatabase,
+              $FishingCameraPosesTable,
+              FishingCameraPoseRow
+            >,
+          ),
+          FishingCameraPoseRow,
+          PrefetchHooks Function()
+        > {
+  $$FishingCameraPosesTableTableManager(
+    _$AppDatabase db,
+    $FishingCameraPosesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$FishingCameraPosesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$FishingCameraPosesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$FishingCameraPosesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> ownerId = const Value.absent(),
+                Value<String> photoId = const Value.absent(),
+                Value<String> payload = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => FishingCameraPosesCompanion(
+                ownerId: ownerId,
+                photoId: photoId,
+                payload: payload,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String ownerId,
+                required String photoId,
+                required String payload,
+                Value<int> rowid = const Value.absent(),
+              }) => FishingCameraPosesCompanion.insert(
+                ownerId: ownerId,
+                photoId: photoId,
+                payload: payload,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$FishingCameraPosesTable, FishingCameraPoseRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $FishingCameraPosesTable,
+                    FishingCameraPoseRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FishingCameraPosesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FishingCameraPosesTable,
+      FishingCameraPoseRow,
+      $$FishingCameraPosesTableFilterComposer,
+      $$FishingCameraPosesTableOrderingComposer,
+      $$FishingCameraPosesTableAnnotationComposer,
+      $$FishingCameraPosesTableCreateCompanionBuilder,
+      $$FishingCameraPosesTableUpdateCompanionBuilder,
+      (
+        FishingCameraPoseRow,
+        BaseReferences<
+          _$AppDatabase,
+          $FishingCameraPosesTable,
+          FishingCameraPoseRow
+        >,
+      ),
+      FishingCameraPoseRow,
+      PrefetchHooks Function()
+    >;
 typedef $$PhotoAnalysesTableCreateCompanionBuilder =
     PhotoAnalysesCompanion Function({
       required String ownerId,
@@ -25655,6 +26115,8 @@ class $AppDatabaseManager {
       );
   $$FishingPlacePhotosTableTableManager get fishingPlacePhotos =>
       $$FishingPlacePhotosTableTableManager(_db, _db.fishingPlacePhotos);
+  $$FishingCameraPosesTableTableManager get fishingCameraPoses =>
+      $$FishingCameraPosesTableTableManager(_db, _db.fishingCameraPoses);
   $$PhotoAnalysesTableTableManager get photoAnalyses =>
       $$PhotoAnalysesTableTableManager(_db, _db.photoAnalyses);
   $$FishingSyncRecordsTableTableManager get fishingSyncRecords =>

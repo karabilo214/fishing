@@ -5,6 +5,7 @@ import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.d
 import 'package:fishtactix/features/media/data/media_providers.dart';
 import 'package:fishtactix/features/media/domain/media_contracts.dart';
 import 'package:fishtactix/features/photo_analysis/data/photo_analysis_repository.dart';
+import 'package:fishtactix/features/photo_analysis/domain/casting_photo_input.dart';
 import 'package:fishtactix/features/photo_analysis/domain/photo_analysis.dart';
 import 'package:fishtactix/features/recommendations/presentation/recommendation_feedback_control.dart';
 import 'package:fishtactix/l10n/generated/app_localizations.dart';
@@ -15,9 +16,10 @@ import 'package:material_ui/material_ui.dart';
 
 /// Results are read from SQLite. Paid requests require explicit consent.
 class PhotoAnalysisPanel extends ConsumerStatefulWidget {
-  const new({required this.photo, this.waterbodyId, super.key});
+  const new({required this.photo, this.waterbodyId, this.casting, super.key});
   final FishingPlacePhoto photo;
   final String? waterbodyId;
+  final Future<CastingPhotoInput?> Function()? casting;
   @override
   ConsumerState<PhotoAnalysisPanel> createState() => _PhotoAnalysisPanelState();
 }
@@ -206,10 +208,20 @@ class _PhotoAnalysisPanelState extends ConsumerState<PhotoAnalysisPanel> {
               : () async {
                   if (await consent() && current) {
                     await action(() async {
+                      final photo = widget.photo;
+                      final waterbody = widget.waterbodyId;
+                      final casting = await widget.casting?.call();
+                      if (!current ||
+                          widget.photo.id != photo.id ||
+                          widget.photo.version != photo.version ||
+                          widget.waterbodyId != waterbody) {
+                        return;
+                      }
                       await repo.start(
-                        widget.photo,
+                        photo,
                         l.localeName.split('_').first,
-                        waterbodyId: widget.waterbodyId,
+                        waterbodyId: waterbody,
+                        casting: casting,
                       );
                     });
                   }

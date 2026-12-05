@@ -37,6 +37,7 @@ class PhotoAnalysisFixture {
     sessionEpoch: 1,
   );
   final postedKeys = <String>[];
+  final postedBodies = <Object?>[];
   int gets = 0;
   bool uncertain = false;
   bool disabled = false;
@@ -55,6 +56,7 @@ class PhotoAnalysisFixture {
         onRequest: (request, handler) async {
           if (request.path == '/photo-analysis') {
             postedKeys.add(request.headers['Idempotency-Key']! as String);
+            postedBodies.add(request.data);
             postEntered?.complete();
             await postWait?.future;
             if (uncertain) {

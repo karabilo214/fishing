@@ -22,6 +22,10 @@ use Illuminate\Contracts\Encryption\Encrypter;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\QueryException;
 
+/**
+ * @phpstan-type CastingCandidate array{distance_min_m:int|float,distance_max_m:int|float,depth_min_m:int|float,depth_max_m:int|float|null,quality:int,polygon:list<list<int|float>>}
+ * @phpstan-type CastingInput array{method:string,target_species?:string|null,candidates:list<CastingCandidate>}
+ */
 final readonly class PhotoAnalysisRequests
 {
     public function __construct(
@@ -35,7 +39,8 @@ final readonly class PhotoAnalysisRequests
         private RecommendationWaterbodies $waterbodies,
     ) {}
 
-    public function start(string $owner, string $media, string $language, string $key, ?string $waterbodyId = null): Operation
+    /** @param CastingInput|null $casting */
+    public function start(string $owner, string $media, string $language, string $key, ?string $waterbodyId = null, ?array $casting = null): Operation
     {
         $media = strtolower($media);
         $waterbodyId = $waterbodyId === null ? null : strtolower($waterbodyId);
@@ -49,10 +54,12 @@ final readonly class PhotoAnalysisRequests
         if (! $account->emailVerified || $account->blockedAt !== null || $account->deletionScheduledFor !== null) {
             throw ApiException::of(ErrorCode::Forbidden);
         }
+        $castingSha = $casting === null ? null : hash('sha256', json_encode($casting, JSON_THROW_ON_ERROR));
         if ($existing = $this->operations->findRequest($owner, PhotoAnalysisHandler::TYPE, $key)) {
             if (($existing->payload['media_id'] ?? null) !== $media
                 || ($existing->payload['language'] ?? null) !== $language
-                || ($existing->payload['waterbody_id'] ?? null) !== $waterbodyId) {
+                || ($existing->payload['waterbody_id'] ?? null) !== $waterbodyId
+                || ($existing->payload['casting_sha256'] ?? null) !== $castingSha) {
                 throw ApiException::of(ErrorCode::IdempotencyKeyReused);
             }
 
@@ -61,7 +68,10 @@ final readonly class PhotoAnalysisRequests
         if ($this->config->get('photo_analysis.enabled') !== true) {
             throw new AiUnavailable();
         }
-        $this->assertConfigurations($this->plan->configurations(AiTaskType::PhotoAnalysis));
+        $contract = $this->contract($this->plan->configurations(AiTaskType::PhotoAnalysis));
+        if ($casting !== null && $contract !== PhotoAnalysisHandler::CASTING_INPUT_CONTRACT) {
+            throw new AiUnavailable();
+        }
         $projection = $this->photos->project($owner, $media);
         $payload = [
             'waterbody_id' => $waterbodyId,
@@ -71,9 +81,25 @@ final readonly class PhotoAnalysisRequests
             'projection_sha256' => $projection->sha256,
             'projection_revision' => $projection->revision,
         ];
+        if ($contract === PhotoAnalysisHandler::CASTING_INPUT_CONTRACT) {
+            $payload['input_contract'] = $contract;
+            $payload['casting_sha256'] = $castingSha;
+        }
+        $candidateFacts = [];
+        if ($contract === PhotoAnalysisHandler::CASTING_INPUT_CONTRACT) {
+            $candidates = [];
+            foreach ($casting['candidates'] ?? [] as $i => $candidate) {
+                $candidates[] = ['id' => 'zone_' . ($i + 1), ...$candidate];
+            }
+            $candidateFacts = [
+                'casting_method' => $casting['method'] ?? null,
+                'target_species' => $casting['target_species'] ?? null,
+                'casting_candidates' => $candidates,
+            ];
+        }
         $at = now('UTC')->toDateTimeImmutable();
         $input = json_encode([
-            'schema_version' => PhotoAnalysisHandler::INPUT_CONTRACT,
+            'schema_version' => $contract,
             'task_type' => AiTaskType::PhotoAnalysis->value,
             'grid' => PhotoAnalysisHandler::GRID,
             'language' => $language,
@@ -82,6 +108,7 @@ final readonly class PhotoAnalysisRequests
             'tackle' => [],
             'constraints' => [],
             'photos' => [['id' => $media, 'media_type' => $projection->mime, 'sha256' => $projection->sourceSha256]],
+            ...$candidateFacts,
         ], JSON_THROW_ON_ERROR);
 
         try {
@@ -106,20 +133,22 @@ final readonly class PhotoAnalysisRequests
     }
 
     /** @param iterable<AiTaskConfiguration> $configurations */
-    private function assertConfigurations(iterable $configurations): void
+    private function contract(iterable $configurations): string
     {
-        $configured = false;
+        $contract = null;
         foreach ($configurations as $configuration) {
+            $input = $configuration->inputContractVersion;
             if (! $configuration->acceptsImages
-                || $configuration->inputContractVersion !== PhotoAnalysisHandler::INPUT_CONTRACT
-                || $configuration->outputContractVersion !== PhotoAnalysisHandler::OUTPUT_CONTRACT) {
+                || $configuration->outputContractVersion !== PhotoAnalysisHandler::outputContract($input)
+                || ($contract !== null && $input !== $contract)) {
                 throw new AiUnavailable();
             }
-            $configured = true;
+            $contract = $input;
         }
-        if (! $configured) {
+        if ($contract === null) {
             throw new AiUnavailable();
         }
+        return $contract;
     }
 
     /** @return array<string, mixed> */

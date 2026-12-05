@@ -257,15 +257,16 @@ class MediaRepository implements MediaLifecycle {
     return await _readTrusted(owner, id) == null ? null : id;
   }
 
-  Future<CameraMediaReceipt?> captureWaterbodyPhoto() async {
+  Future<CameraMediaReceipt?> captureWaterbodyPhoto({
+    XFile? cameraImage,
+  }) async {
     final owner = context().ownerId;
     if (owner == null) return null;
     final generation = _generation;
     final epoch = context().sessionEpoch;
-    final id = await pickForAttachment(
-      MediaPurpose.waterbody,
-      ImageSource.camera,
-    );
+    final id = cameraImage == null
+        ? await pickForAttachment(MediaPurpose.waterbody, ImageSource.camera)
+        : await importPicked(owner, MediaPurpose.waterbody, cameraImage);
     if (id == null || !_valid(owner, generation, epoch)) return null;
     final asset = await read(owner, id);
     if (!_valid(owner, generation, epoch)) return null;

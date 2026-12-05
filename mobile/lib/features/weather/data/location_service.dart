@@ -1,5 +1,6 @@
 import 'package:fishtactix/features/weather/domain/weather_facts.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -26,6 +27,7 @@ abstract interface class LocationService {
 
 class GeolocatorLocationService implements LocationService {
   const new();
+  static const _androidLocation = MethodChannel('com.fishtactix.app/location');
 
   @override
   Future<LocationAccess> access() async {
@@ -42,6 +44,15 @@ class GeolocatorLocationService implements LocationService {
   Future<LocationAccess> request() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       return LocationAccess.serviceDisabled;
+    }
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return switch (await _androidLocation.invokeMethod<String>(
+        'requestApproximate',
+      )) {
+        'granted' => LocationAccess.granted,
+        'deniedForever' => LocationAccess.deniedForever,
+        _ => LocationAccess.denied,
+      };
     }
     return _map(await Geolocator.requestPermission());
   }

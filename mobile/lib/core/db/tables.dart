@@ -509,6 +509,22 @@ class FishingPlacePhotos extends Table {
   ];
 }
 
+/// Private calibration never synchronized with the photo link.
+@DataClassName('FishingCameraPoseRow')
+class FishingCameraPoses extends Table {
+  TextColumn get ownerId => text()();
+  TextColumn get photoId => text()();
+  TextColumn get payload => text()();
+  @override
+  Set<Column<Object>> get primaryKey => {ownerId, photoId};
+  @override
+  List<String> get customConstraints => [
+    // The composite foreign key must remain one SQL constraint.
+    // ignore: lines_longer_than_80_chars
+    'FOREIGN KEY (owner_id, photo_id) REFERENCES fishing_place_photos (owner_id, id) ON DELETE CASCADE',
+  ];
+}
+
 /// Owner-scoped explicit place-photo analyses and validated cached results.
 @DataClassName('PhotoAnalysisRow')
 class PhotoAnalyses extends Table {

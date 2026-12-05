@@ -12,6 +12,7 @@ use Dedoc\Scramble\Attributes\HeaderParameter;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Http\JsonResponse;
 
+/** @phpstan-import-type CastingInput from PhotoAnalysisRequests */
 final readonly class PhotoAnalysisController
 {
     public function __construct(private PhotoAnalysisRequests $analysis) {}
@@ -24,7 +25,7 @@ final readonly class PhotoAnalysisController
         if (! $user instanceof Authenticatable) {
             throw new \Illuminate\Auth\AuthenticationException();
         }
-        /** @var array{media_id:string,language:string,waterbody_id?:string|null} $input */
+        /** @var array{media_id:string,language:string,waterbody_id?:string|null,casting?:CastingInput} $input */
         $input = $request->validated();
 
         return OperationResource::accepted($this->analysis->start(
@@ -33,6 +34,7 @@ final readonly class PhotoAnalysisController
             $input['language'],
             $request->header('Idempotency-Key', ''),
             $input['waterbody_id'] ?? null,
+            $input['casting'] ?? null,
         ));
     }
 }

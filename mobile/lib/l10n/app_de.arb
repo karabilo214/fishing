@@ -1075,6 +1075,7 @@
     }
   },
   "fishingPlaceTitle": "Dein Angelplatz",
+  "fishingCastingEstimate": "Geschätzte Wurfzone · {distance} · Tiefe {depth}",
   "fishingPlaceCapture": "Angelplatz fotografieren",
   "fishingStageGrid": "Raster",
   "fishingStageGridNotice": "A1–C3 sind Bildbereiche, keine Entfernungen.",
@@ -1089,7 +1090,7 @@
   "fishingSuggestedChooseWaterbody": "Gewässer für die Prognose wählen",
   "fishingSuggestedUnavailable": "Noch keine lokale Prognose verfügbar.",
   "photoAnalysisGate": "Melde dich an und bestätige dein Konto, um diesen Angelplatz zu analysieren. Fotos und Angelaufzeichnungen bleiben offline verfügbar.",
-  "photoAnalysisDisclosure": "Dein vorbereitetes privates Foto (höchstens 1024 Pixel an der längsten Seite) und verfügbare Gewässer- und Tiefenangaben werden an den konfigurierten KI-Anbieter gesendet. Koordinaten und dein Angelverlauf werden nicht übermittelt. Sichtbare Beobachtungen und Annahmen werden getrennt angezeigt.",
+  "photoAnalysisDisclosure": "Dein vorbereitetes privates Foto (höchstens 1024 Pixel an der längsten Seite) und verfügbare Gewässer- und Tiefenangaben werden an den konfigurierten KI-Anbieter gesendet. Koordinaten und dein Angelverlauf werden nicht übermittelt. Sichtbare Beobachtungen und Annahmen werden getrennt angezeigt. Wenn verfügbar, erhält der Anbieter auch geschätzte Wurfzonen im Bild, Entfernungs- und Tiefenbereiche, die Angelmethode und die Zielart.",
   "photoAnalysisFrameNotice": "A1–C3 bezeichnen nur Teile dieses Bildes. Sie sind keine Koordinaten, Entfernungen oder gemessenen Tiefen.",
   "photoAnalysisObservations": "Sichtbare Beobachtungen",
   "photoAnalysisAssumptions": "KI-Annahmen",

@@ -1038,6 +1038,12 @@ Future<bool> installFishingWire(
   final previous = await (db.select(
     db.fishingPlacePhotos,
   )..where((r) => r.ownerId.equals(owner) & r.id.equals(id))).getSingleOrNull();
+  if (value['deleted'] == true ||
+      (previous != null && previous.mediaId != value['media_id'])) {
+    await (db.delete(
+      db.fishingCameraPoses,
+    )..where((row) => row.ownerId.equals(owner) & row.photoId.equals(id))).go();
+  }
   bumpFishingLocalRevision(value, previous?.payload);
   await db
       .into(db.fishingPlacePhotos)

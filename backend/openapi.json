@@ -6978,11 +6978,95 @@
                             "null"
                         ],
                         "format": "uuid"
+                    },
+                    "casting": {
+                        "type": "object",
+                        "properties": {
+                            "method": {
+                                "type": "string",
+                                "enum": [
+                                    "float",
+                                    "fly",
+                                    "spinning",
+                                    "feeder",
+                                    "carp"
+                                ]
+                            },
+                            "target_species": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ],
+                                "pattern": "^[A-Z][a-z]{1,40} [a-z]{1,40}$"
+                            },
+                            "candidates": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "distance_min_m": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 200
+                                        },
+                                        "distance_max_m": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 200
+                                        },
+                                        "depth_min_m": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 655.33
+                                        },
+                                        "depth_max_m": {
+                                            "type": [
+                                                "number",
+                                                "null"
+                                            ],
+                                            "minimum": 0,
+                                            "maximum": 655.33
+                                        },
+                                        "quality": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100
+                                        },
+                                        "polygon": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "number",
+                                                    "minimum": 0,
+                                                    "maximum": 1
+                                                },
+                                                "minItems": 2,
+                                                "maxItems": 2
+                                            },
+                                            "minItems": 4,
+                                            "maxItems": 4
+                                        }
+                                    },
+                                    "required": [
+                                        "distance_min_m",
+                                        "distance_max_m",
+                                        "depth_min_m",
+                                        "depth_max_m",
+                                        "quality",
+                                        "polygon"
+                                    ]
+                                },
+                                "minItems": 1,
+                                "maxItems": 16
+                            }
+                        }
                     }
                 },
                 "required": [
                     "media_id",
-                    "language"
+                    "language",
+                    "casting"
                 ],
                 "title": "AnalyzePlacePhotoRequest"
             },

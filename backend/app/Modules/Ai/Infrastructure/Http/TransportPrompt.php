@@ -14,6 +14,13 @@ use stdClass;
 /** Wire-format wrapper only. Changing this wrapper requires new adapter revisions. */
 final class TransportPrompt
 {
+    private const array IMAGE_VERSIONS = [
+        InputDisclosure::VISION_VERSION,
+        InputDisclosure::FISH_VISION_VERSION,
+        InputDisclosure::PLACE_PHOTO_VERSION,
+        InputDisclosure::CASTING_PHOTO_VERSION,
+    ];
+
     public static function instruction(#[SensitiveParameter] AiModelCall $call, string $provider): string
     {
         if ($call->configuration->provider !== $provider || $call->configuration->remoteModel === ''
@@ -30,11 +37,11 @@ final class TransportPrompt
         } catch (JsonException) {
             throw new AiCallFailure(allowFallback: false);
         }
-        if (! $input instanceof stdClass || ! in_array(($input->schema_version ?? null), [InputDisclosure::NO_BITE_VERSION, InputDisclosure::HISTORY_VERSION, InputDisclosure::VERSION, InputDisclosure::RANKING_VERSION, InputDisclosure::VISION_VERSION, InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true)
+        if (! $input instanceof stdClass || ! in_array(($input->schema_version ?? null), [InputDisclosure::NO_BITE_VERSION, InputDisclosure::HISTORY_VERSION, InputDisclosure::VERSION, InputDisclosure::RANKING_VERSION, ...self::IMAGE_VERSIONS], true)
             || ($input->task_type ?? null) !== $call->configuration->task->value || ! $schema instanceof stdClass) {
             throw new AiCallFailure(allowFallback: false);
         }
-        if (in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true)) {
+        if (in_array($input->schema_version, self::IMAGE_VERSIONS, true)) {
             try {
                 $expected = \App\Modules\Ai\Application\Generation\VisionContracts::disclosure($call->configuration);
             } catch (\App\Shared\Contracts\Ai\AiUnavailable) {
@@ -45,13 +52,17 @@ final class TransportPrompt
                 throw new AiCallFailure(allowFallback: false);
             }
             $allowed = ['schema_version','task_type','language','photos'];
-            if ($input->schema_version === InputDisclosure::PLACE_PHOTO_VERSION) {
+            if (in_array($input->schema_version, [InputDisclosure::PLACE_PHOTO_VERSION, InputDisclosure::CASTING_PHOTO_VERSION], true)) {
                 $allowed[] = 'grid';
                 $allowed[] = 'facts';
                 if (($input->grid ?? null) !== 'frame-grid-3x3/v1' || ! ($input->facts ?? null) instanceof stdClass) {
                     throw new AiCallFailure(allowFallback: false);
                 }
                 self::photoFacts($input->facts);
+            }
+            if ($input->schema_version === InputDisclosure::CASTING_PHOTO_VERSION) {
+                $allowed = [...$allowed, 'casting_method', 'target_species', 'casting_candidates'];
+                self::castingFacts($input);
             }
             if ($input->schema_version === InputDisclosure::FISH_VISION_VERSION) {
                 $allowed[] = 'reference';
@@ -91,7 +102,7 @@ final class TransportPrompt
             }
         }
         if ($call->images !== []) {
-            if (!in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true) || ! $call->configuration->acceptsImages) {
+            if (!in_array($input->schema_version, self::IMAGE_VERSIONS, true) || ! $call->configuration->acceptsImages) {
                 throw new AiCallFailure(allowFallback: false);
             }
             foreach ($call->images as $image) {
@@ -104,7 +115,7 @@ final class TransportPrompt
                     throw new AiCallFailure(allowFallback: false);
                 }
             }
-        } elseif (in_array($input->schema_version, [InputDisclosure::VISION_VERSION,InputDisclosure::FISH_VISION_VERSION, InputDisclosure::PLACE_PHOTO_VERSION], true)) {
+        } elseif (in_array($input->schema_version, self::IMAGE_VERSIONS, true)) {
             throw new AiCallFailure(allowFallback: false);
         }
         if (($call->configuration->inputContractVersion === \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION) !== ($input->schema_version === InputDisclosure::HISTORY_VERSION)) {
@@ -137,6 +148,44 @@ final class TransportPrompt
                 . 'Avoid blindly repeating negatively associated tactics; do not claim causation or guaranteed success.';
         }
         return $call->configuration->instruction . $historyInstruction . $noBiteInstruction . "\n\nReturn exactly one JSON object conforming to the following JSON Schema. Do not use Markdown fences.\n" . $call->outputSchema;
+    }
+
+    private static function castingFacts(stdClass $input): void
+    {
+        $candidates = $input->casting_candidates ?? null;
+        $target = $input->target_species ?? null;
+        $method = $input->casting_method ?? null;
+        if (! is_array($candidates) || count($candidates) > 16
+            || ($target !== null && (! is_string($target) || preg_match('/^[A-Z][a-z]{1,40} [a-z]{1,40}$/D', $target) !== 1))
+            || ($candidates !== [] && ! in_array($method, ['float', 'fly', 'spinning', 'feeder', 'carp'], true))
+            || ($candidates === [] && ($target !== null || $method !== null))) {
+            throw new AiCallFailure(allowFallback: false);
+        }
+        foreach ($candidates as $i => $candidate) {
+            if (! $candidate instanceof stdClass || ($candidate->id ?? null) !== 'zone_' . ($i + 1)) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            $keys = array_keys(get_object_vars($candidate));
+            sort($keys);
+            if ($keys !== ['depth_max_m', 'depth_min_m', 'distance_max_m', 'distance_min_m', 'id', 'polygon', 'quality']
+                || ! is_array($candidate->polygon) || count($candidate->polygon) !== 4) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            foreach (['depth_min_m', 'distance_max_m', 'distance_min_m', 'quality'] as $field) {
+                if (!is_int($candidate->{$field}) && !is_float($candidate->{$field})) {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+            }
+            if ($candidate->depth_max_m !== null && ! is_int($candidate->depth_max_m) && ! is_float($candidate->depth_max_m)) {
+                throw new AiCallFailure(allowFallback: false);
+            }
+            foreach ($candidate->polygon as $point) {
+                if (! is_array($point) || count($point) !== 2 || array_filter($point, static fn(mixed $coordinate): bool
+                    => (!is_int($coordinate) && !is_float($coordinate)) || $coordinate < 0 || $coordinate > 1) !== []) {
+                    throw new AiCallFailure(allowFallback: false);
+                }
+            }
+        }
     }
     private static function photoFacts(stdClass $facts): void
     {

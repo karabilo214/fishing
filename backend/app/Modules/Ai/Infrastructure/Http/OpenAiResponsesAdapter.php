@@ -30,9 +30,11 @@ final readonly class OpenAiResponsesAdapter implements \App\Shared\Contracts\Ai\
         if ($configuration->inputContractVersion === \App\Shared\Contracts\FishingHistory\PersonalHistory::INPUT_VERSION) {
             return 'openai-responses/v3-history';
         }
-        return \App\Modules\Ai\Application\Generation\VisionContracts::disclosure($configuration)
-            === \App\Modules\Ai\Application\Privacy\InputDisclosure::PLACE_PHOTO_VERSION
-            ? 'openai-responses/v3-place-photo' : $this->revision();
+        return match (\App\Modules\Ai\Application\Generation\VisionContracts::disclosure($configuration)) {
+            \App\Modules\Ai\Application\Privacy\InputDisclosure::PLACE_PHOTO_VERSION => 'openai-responses/v3-place-photo',
+            \App\Modules\Ai\Application\Privacy\InputDisclosure::CASTING_PHOTO_VERSION => 'openai-responses/v5-casting-photo',
+            default => $this->revision(),
+        };
     }
     public function available(): bool
     {

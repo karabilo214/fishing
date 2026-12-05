@@ -5,8 +5,10 @@ import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/features/catches/domain/catch_details.dart';
+import 'package:fishtactix/features/fishing_session/data/fishing_camera_capture.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_session_repository.dart';
 import 'package:fishtactix/features/fishing_session/data/fishing_sync_store.dart';
+import 'package:fishtactix/features/fishing_session/domain/fishing_camera_pose.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_place_photo.dart';
 import 'package:fishtactix/features/fishing_session/domain/fishing_session.dart';
 import 'package:fishtactix/features/media/data/local_media_references.dart';
@@ -277,6 +279,14 @@ class FishingPlacePhotoRepository {
             payload: jsonEncode(photo.toJson()),
           ),
         );
+    if (photo.deleted) {
+      await (db.delete(db.fishingCameraPoses)..where(
+            (row) =>
+                row.ownerId.equals(photo.ownerId) &
+                row.photoId.equals(photo.id),
+          ))
+          .go();
+    }
     await FishingSyncStore(db).photo(photo.ownerId, photo.id);
   }
 
@@ -355,6 +365,7 @@ class FishingPlacePhotoRepository {
   Future<FishingPlaceCaptureResult> captureAndStart(
     String owner, {
     Future<CameraMediaReceipt?> Function()? capture,
+    Future<FishingCameraCapture?> Function()? nativeCapture,
     FishingStartInput? input,
   }) async {
     final captured = epoch();
@@ -371,8 +382,18 @@ class FishingPlacePhotoRepository {
     }
     final repository = media();
     CameraMediaReceipt? receipt;
+    FishingCameraCapture? native;
     try {
-      receipt = await (capture ?? repository.captureWaterbodyPhoto)();
+      if (nativeCapture == null) {
+        receipt = await (capture ?? repository.captureWaterbodyPhoto)();
+      } else {
+        native = await nativeCapture();
+        if (native != null && await _allowed(owner, captured, generation)) {
+          receipt = await repository.captureWaterbodyPhoto(
+            cameraImage: native.image,
+          );
+        }
+      }
       if (!await _allowed(owner, captured, generation)) {
         return const FishingPlaceCaptureResult(
           FishingPlacePhotoStatus.unavailable,
@@ -438,6 +459,20 @@ class FishingPlacePhotoRepository {
               source: 'camera',
             );
             await _write(photo);
+            if (native?.pose case final FishingCameraPose pose) {
+              await db
+                  .into(db.fishingCameraPoses)
+                  .insert(
+                    FishingCameraPosesCompanion.insert(
+                      ownerId: owner,
+                      photoId: photo.id,
+                      payload: jsonEncode({
+                        'photo_sha256': photo.localProcessedSha256,
+                        ...pose.toJson(),
+                      }),
+                    ),
+                  );
+            }
             linked = photo;
           },
         );
@@ -466,6 +501,8 @@ class FishingPlacePhotoRepository {
       return const FishingPlaceCaptureResult(
         FishingPlacePhotoStatus.unavailable,
       );
+    } finally {
+      await native?.removeTemporaryFile();
     }
   }
 

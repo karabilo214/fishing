@@ -26,6 +26,17 @@ final readonly class PhotoAnalysisHandler implements QuotaResultAccounting, Conf
     public const string GRID = 'frame-grid-3x3/v1';
     public const string INPUT_CONTRACT = 'ai-place-photo-analysis-input/v1';
     public const string OUTPUT_CONTRACT = 'ai-place-photo-analysis-output/v1';
+    public const string CASTING_INPUT_CONTRACT = 'ai-place-photo-analysis-input/v2';
+    public const string CASTING_OUTPUT_CONTRACT = 'ai-place-photo-analysis-output/v2';
+
+    public static function outputContract(string $input): string
+    {
+        return match ($input) {
+            self::INPUT_CONTRACT => self::OUTPUT_CONTRACT,
+            self::CASTING_INPUT_CONTRACT => self::CASTING_OUTPUT_CONTRACT,
+            default => throw new AiUnavailable(),
+        };
+    }
 
     public function __construct(
         private \App\Shared\Contracts\Recommendation\RecommendationFeedbackTargets $feedback,
@@ -75,7 +86,9 @@ final readonly class PhotoAnalysisHandler implements QuotaResultAccounting, Conf
             throw new AiUnavailable();
         }
         $configuration = $this->registry->resolve(AiTaskType::PhotoAnalysis, $version);
-        if ($configuration->inputContractVersion !== self::INPUT_CONTRACT || $configuration->outputContractVersion !== self::OUTPUT_CONTRACT) {
+        $inputContract = $context->payload['input_contract'] ?? self::INPUT_CONTRACT;
+        if (! is_string($inputContract) || $configuration->inputContractVersion !== $inputContract
+            || $configuration->outputContractVersion !== self::outputContract($inputContract)) {
             throw new AiUnavailable();
         }
         $checked = $this->validation->validate($configuration, $context, $this->input($context), $answer);
@@ -104,10 +117,20 @@ final readonly class PhotoAnalysisHandler implements QuotaResultAccounting, Conf
             throw new AiUnavailable();
         }
 
-        return $this->validateResult($context, [
+        $result = $this->validateResult($context, [
             'task_version' => $result['task_version'] ?? null,
             'answer' => json_encode($result['analysis'], JSON_THROW_ON_ERROR),
         ]);
+        if (($context->payload['input_contract'] ?? null) === self::CASTING_INPUT_CONTRACT
+            && ($context->payload['casting_sha256'] ?? null) === null) {
+            /** @var array<string, mixed> $analysis */
+            $analysis = $result['analysis'];
+            $analysis['schema_version'] = self::OUTPUT_CONTRACT;
+            unset($analysis['selected_casting_candidate']);
+            $result['analysis'] = $analysis;
+        }
+
+        return $result;
     }
 
     private function input(OperationContext $context): string
@@ -128,7 +151,7 @@ final readonly class PhotoAnalysisHandler implements QuotaResultAccounting, Conf
         $photo = is_array($photos) ? ($photos[0] ?? null) : null;
         if (! is_string($input) || ! is_array($decoded)
             || ! is_array($facts) || ! is_array($photo)
-            || ($decoded['schema_version'] ?? null) !== self::INPUT_CONTRACT
+            || ($decoded['schema_version'] ?? null) !== ($context->payload['input_contract'] ?? self::INPUT_CONTRACT)
             || ($decoded['task_type'] ?? null) !== AiTaskType::PhotoAnalysis->value
             || ($decoded['grid'] ?? null) !== self::GRID
             || ($decoded['language'] ?? null) !== ($context->payload['language'] ?? null)

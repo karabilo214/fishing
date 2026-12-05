@@ -1,3 +1,4 @@
+import 'package:fishtactix/features/photo_analysis/domain/casting_photo_input.dart';
 import 'package:fishtactix/features/recommendations/domain/recommendation_feedback.dart'
     show feedbackIds;
 
@@ -23,15 +24,19 @@ class PlacePhotoAnswer {
     required this.checkedAt,
     required this.status,
     this.feedbackTargets = const [],
+    this.selectedZone,
   });
   factory fromJson(
     Map<String, Object?> result, {
     required String mediaId,
     required String sourceSha256,
+    CastingPhotoInput? casting,
   }) {
     final raw = result['analysis'];
+    final version = raw is Map<String, Object?> ? raw['schema_version'] : null;
+    final castingVersion = version == 'ai-place-photo-analysis-output/v2';
     if (raw is! Map<String, Object?> ||
-        raw['schema_version'] != 'ai-place-photo-analysis-output/v1' ||
+        !castingVersion && version != 'ai-place-photo-analysis-output/v1' ||
         raw['task_type'] != 'PHOTO_ANALYSIS' ||
         result['media_id'] != mediaId ||
         result['source_sha256'] != sourceSha256 ||
@@ -54,7 +59,7 @@ class PlacePhotoAnswer {
     if (checked == null || !checked.isUtc) {
       throw const FormatException('Invalid analysis time.');
     }
-    keys(raw, const [
+    keys(raw, [
       'schema_version',
       'task_type',
       'status',
@@ -64,7 +69,20 @@ class PlacePhotoAnswer {
       'valid_until',
       'fact_claims',
       'findings',
+      if (castingVersion) 'selected_casting_candidate',
     ]);
+    final chosen = raw['selected_casting_candidate'];
+    CastingPhotoZone? selectedZone;
+    if (chosen != null) {
+      final id = chosen is String
+          ? RegExp(r'^zone_([1-9][0-9]?)$').firstMatch(chosen)
+          : null;
+      final index = id == null ? null : int.parse(id[1]!) - 1;
+      selectedZone = casting?.selected(index);
+      if (selectedZone == null || raw['status'] == 'unavailable') {
+        throw const FormatException('Invalid casting zone selection.');
+      }
+    }
     final findings = raw['findings'];
     final advice = raw['recommendations'];
     if (findings is! List<Object?> ||
@@ -167,10 +185,12 @@ class PlacePhotoAnswer {
       checkedAt: checked,
       status: raw['status']! as String,
       feedbackTargets: feedbackIds(result, advice.length),
+      selectedZone: selectedZone,
     );
   }
 
   final List<String?> feedbackTargets;
+  final CastingPhotoZone? selectedZone;
   final List<PlacePhotoFinding> findings;
   final List<({String title, String reason, List<String> warnings})> advice;
   final List<String> missing;
@@ -227,6 +247,7 @@ class SavedPlacePhotoAnalysis {
     this.operationId,
     this.errorCode,
     this.result,
+    this.casting,
   });
   factory fromJson(String id, String owner, Map<String, Object?> data) {
     final uuid = RegExp(r'^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$');
@@ -282,6 +303,11 @@ class SavedPlacePhotoAnalysis {
       operationId: operation as String?,
       errorCode: data['error_code'] as String?,
       result: data['result'] as Map<String, Object?>?,
+      casting: data['casting'] == null
+          ? null
+          : CastingPhotoInput.fromJson(
+              data['casting']! as Map<String, Object?>,
+            ),
     );
     if (value.result != null) value.answer;
     return value;
@@ -300,6 +326,7 @@ class SavedPlacePhotoAnalysis {
   final String? operationId;
   final String? errorCode;
   final Map<String, Object?>? result;
+  final CastingPhotoInput? casting;
   bool get pending =>
       const ['waiting', 'uncertain', 'pending', 'running'].contains(phase);
   PlacePhotoAnswer? get answer => result == null
@@ -308,6 +335,7 @@ class SavedPlacePhotoAnalysis {
           result!,
           mediaId: mediaId,
           sourceSha256: sourceSha256,
+          casting: casting,
         );
   SavedPlacePhotoAnalysis update({
     required String phase,
@@ -329,6 +357,7 @@ class SavedPlacePhotoAnalysis {
     operationId: operationId ?? this.operationId,
     errorCode: errorCode,
     result: result,
+    casting: casting,
   );
   Map<String, Object?> toJson() => {
     'media_id': mediaId,
@@ -343,5 +372,6 @@ class SavedPlacePhotoAnalysis {
     'operation_id': operationId,
     'error_code': errorCode,
     'result': result,
+    if (casting != null) 'casting': casting!.toJson(),
   };
 }

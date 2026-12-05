@@ -19,6 +19,8 @@ final readonly class ContractSchemas
         'ai-place-photo-analysis-output/v1' => ['output', 'ai-place-photo-analysis-output.v1.json', '4e260be712cdaef67789136f77e1aa225e194210c77f5a7fdc5e97e0f8c4c059'],
 
         'ai-place-photo-analysis-input/v1' => ['input', 'ai-place-photo-analysis-input.v1.json', 'dd1830f6c718cbdbe99d1840581d7d4740f68b7103e0076bedfbb80d6b4ea556'],
+        'ai-place-photo-analysis-input/v2' => ['input', 'ai-place-photo-analysis-input.v2.json', 'd70e085a35ee2f954b67f773d358466740fab09cb25ad9b88a2b4a9c8882951e'],
+        'ai-place-photo-analysis-output/v2' => ['output', 'ai-place-photo-analysis-output.v2.json', 'c4945ab8db78725c43a55833b7089c97d79b0d833c23448b8465e3f6cfc08eb3'],
 
         'ai-fish-recognition-output/v1' => ['output', 'ai-fish-recognition-output.v1.json', '049203002726d834bee46e356ab3347b40dc2e27bb6b661ae655745501f96ef5'],
         'ai-fish-recognition-input/v1' => ['input', 'ai-fish-recognition-input.v1.json', 'c76efa940d07303dc8e21be6b9ab664420b4f3b153f83e889c0a5ab0369e7486'],
