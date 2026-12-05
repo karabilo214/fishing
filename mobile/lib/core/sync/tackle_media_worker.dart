@@ -159,7 +159,7 @@ class TackleMediaWorker {
     _requestCancel = cancel;
     try {
       if (_stopped || !await _current(captured) || cancel.isCancelled) return;
-      final response = await media.api.dio.delete<Object?>(
+      final response = await media.api.media.delete<Object?>(
         '/tackle/${intent.tackleId}',
         data: {
           'base_version': version,

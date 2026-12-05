@@ -1,9 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
-typedef Responder = ResponseBody Function(RequestOptions options);
+typedef Responder = FutureOr<ResponseBody> Function(RequestOptions options);
 
 /// Scriptable HTTP adapter: routes "METHOD /path" to a responder and records
 /// every request.
@@ -28,8 +29,9 @@ class FakeAdapter implements HttpClientAdapter {
         reason: 'no route',
       );
     }
+    await requestStream?.drain<void>();
     await Future<void>.delayed(Duration.zero);
-    return responder(options);
+    return await responder(options);
   }
 
   @override

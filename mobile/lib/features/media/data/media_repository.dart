@@ -691,7 +691,7 @@ class MediaRepository implements MediaLifecycle {
 
   Future<Map<String, Object?>?> _getMetadata(String owner, String id) async {
     try {
-      final response = await api.dio.get<Map<String, dynamic>>(
+      final response = await api.media.get<Map<String, dynamic>>(
         '/media/$id',
         options: Options(
           followRedirects: false,
@@ -801,7 +801,7 @@ class MediaRepository implements MediaLifecycle {
             cancel.isCancelled) {
           return;
         }
-        final response = await api.dio.post<Map<String, dynamic>>(
+        final response = await api.media.post<Map<String, dynamic>>(
           '/media/upload',
           data: data,
           cancelToken: cancel,
@@ -1074,7 +1074,7 @@ class MediaRepository implements MediaLifecycle {
             cancel.isCancelled) {
           return;
         }
-        final response = await api.dio.get<ResponseBody>(
+        final response = await api.media.get<ResponseBody>(
           '/media/$id/variants/$role',
           cancelToken: cancel,
           options: Options(
@@ -1211,7 +1211,7 @@ class MediaRepository implements MediaLifecycle {
       if (remote != null) {
         _validateRemote(id, job, remote);
         if (!await _canNetwork(owner, generation, epoch)) return;
-        await api.dio.delete<Object?>(
+        await api.media.delete<Object?>(
           '/media/$id',
           data: {'base_version': remote['version']},
           options: Options(

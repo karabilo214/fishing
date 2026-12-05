@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:fishtactix/core/auth/session_tokens.dart';
 import 'package:fishtactix/core/auth/token_store.dart';
@@ -18,32 +20,74 @@ class AuthInterceptor extends QueuedInterceptor {
     required this._refreshClient,
     required this._onSessionExpired,
     this._clock = DateTime.now,
+    this._sessionEpoch,
   });
 
   static const refreshPath = '/auth/token/refresh';
   static const _retriedKey = 'auth_retried';
+  static const _epochKey = 'auth_epoch';
+  static const _deviceKey = 'auth_device';
 
   final TokenStore _store;
   final Dio _refreshClient;
   final SessionExpiredCallback _onSessionExpired;
   final DateTime Function() _clock;
+  final int Function()? _sessionEpoch;
+  final _refreshes = <String, Future<SessionTokens?>>{};
+
+  /// Capture the epoch before this request waits in the auth queue.
+  void captureSession(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) {
+    options.extra[_epochKey] = _sessionEpoch?.call();
+    handler.next(options);
+  }
+
+  bool _sameEpoch(RequestOptions options) =>
+      options.extra[_epochKey] == _sessionEpoch?.call();
+
+  DioException _stale(RequestOptions options) => DioException(
+    requestOptions: options,
+    type: DioExceptionType.cancel,
+    message: 'Authentication session changed.',
+  );
 
   @override
   Future<void> onRequest(
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    var tokens = await _store.read();
-
-    if (tokens != null && tokens.accessExpiresSoon(_clock())) {
-      tokens = await _refresh(tokens);
+    try {
+      var tokens = await _store.read();
+      if (!_sameEpoch(options)) {
+        handler.reject(_stale(options));
+        return;
+      }
+      if (tokens != null && tokens.accessExpiresSoon(_clock())) {
+        final device = tokens.deviceId;
+        final refreshed = await _refreshOnce(tokens);
+        tokens = await _store.read();
+        if (!_sameEpoch(options) ||
+            refreshed == null ||
+            tokens?.deviceId != device) {
+          handler.reject(_stale(options));
+          return;
+        }
+      }
+      options.headers.removeWhere(
+        (name, _) => name.toLowerCase() == 'authorization',
+      );
+      options.extra[_deviceKey] = tokens?.deviceId;
+      if (tokens != null) {
+        options.headers['Authorization'] = 'Bearer ${tokens.accessToken}';
+      }
+      handler.next(options);
+    } on Object catch (error, stack) {
+      handler.reject(
+        DioException(requestOptions: options, error: error, stackTrace: stack),
+      );
     }
-
-    if (tokens != null) {
-      options.headers['Authorization'] = 'Bearer ${tokens.accessToken}';
-    }
-
-    handler.next(options);
   }
 
   @override
@@ -52,38 +96,68 @@ class AuthInterceptor extends QueuedInterceptor {
     ErrorInterceptorHandler handler,
   ) async {
     final options = err.requestOptions;
-    final sentAuth = options.headers['Authorization'] as String?;
+    final sentAuth = options.headers['Authorization'];
+    final device = options.extra[_deviceKey];
 
     if (err.response?.statusCode != 401 ||
-        sentAuth == null ||
-        options.extra[_retriedKey] == true) {
+        sentAuth is! String ||
+        device is! String ||
+        options.extra[_retriedKey] == true ||
+        !_sameEpoch(options) ||
+        options.cancelToken?.isCancelled == true ||
+        options.data is Stream<Object?>) {
       handler.next(err);
       return;
     }
-
-    var tokens = await _store.read();
-
-    // Another queued request may have refreshed already: only refresh if the
-    // failed request used the current token.
-    if (tokens != null && sentAuth == 'Bearer ${tokens.accessToken}') {
-      tokens = await _refresh(tokens);
-    }
-
-    if (tokens == null) {
-      handler.next(err);
-      return;
-    }
-
-    options
-      ..headers['Authorization'] = 'Bearer ${tokens.accessToken}'
-      ..extra[_retriedKey] = true;
 
     try {
-      handler.resolve(await _refreshClient.fetch<dynamic>(options));
+      var tokens = await _store.read();
+      if (tokens == null || tokens.deviceId != device || !_sameEpoch(options)) {
+        handler.next(err);
+        return;
+      }
+      // A rotation can replace credentials without changing the device session.
+      if (sentAuth == 'Bearer ${tokens.accessToken}') {
+        if (await _refreshOnce(tokens) == null) {
+          handler.next(err);
+          return;
+        }
+        tokens = await _store.read();
+      }
+      if (tokens == null ||
+          tokens.deviceId != device ||
+          sentAuth == 'Bearer ${tokens.accessToken}' ||
+          !_sameEpoch(options) ||
+          options.cancelToken?.isCancelled == true) {
+        handler.next(err);
+        return;
+      }
+      final body = options.data;
+      final retry = options.copyWith(
+        headers: {
+          ...options.headers,
+          'Authorization': 'Bearer ${tokens.accessToken}',
+        },
+        extra: {...options.extra, _retriedKey: true},
+        data: body is FormData ? body.clone() : body,
+      );
+      handler.resolve(await _refreshClient.fetch<dynamic>(retry));
     } on DioException catch (retryError) {
       handler.next(retryError);
+    } on Object catch (error, stack) {
+      handler.next(
+        DioException(requestOptions: options, error: error, stackTrace: stack),
+      );
     }
   }
+
+  Future<SessionTokens?> _refreshOnce(SessionTokens current) =>
+      _refreshes.putIfAbsent(
+        current.refreshToken,
+        () => _refresh(current).whenComplete(() {
+          unawaited(_refreshes.remove(current.refreshToken));
+        }),
+      );
 
   Future<bool> _replace(
     SessionTokens expected,
@@ -120,6 +194,7 @@ class AuthInterceptor extends QueuedInterceptor {
       final tokens = SessionTokens.fromJson(
         response.data!['data'] as Map<String, Object?>,
       );
+      if (tokens.deviceId != current.deviceId) return null;
       return await _replace(current, tokens) ? tokens : null;
     } on DioException catch (e) {
       final failure = toAppFailure(e);

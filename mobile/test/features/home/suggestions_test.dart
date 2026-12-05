@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
+import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/core/network/public_http_client.dart';
 import 'package:fishtactix/features/bite_index/domain/waterbody_activity.dart';
 import 'package:fishtactix/features/home/data/suggestions_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
@@ -171,7 +173,17 @@ void main() {
       final dio = Dio(BaseOptions(baseUrl: 'http://test/api/v1'))
         ..httpClientAdapter = adapter;
       now = DateTime(2026, 12, 1, 9);
-      repo = SuggestionsRepository(db, ApiClient(dio), clock: () => now);
+      final publicHttp = PublicHttpClient(
+        const AppEnvironment(env: AppEnv.dev, apiBaseUrl: 'http://test/api/v1'),
+        adapter: adapter,
+      );
+      addTearDown(publicHttp.close);
+      repo = SuggestionsRepository(
+        db,
+        ApiClient(dio),
+        publicHttp,
+        clock: () => now,
+      );
     });
 
     tearDown(() => db.close());

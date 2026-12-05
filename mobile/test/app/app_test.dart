@@ -9,6 +9,7 @@ import 'package:fishtactix/core/auth/token_store.dart';
 import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
+import 'package:fishtactix/core/network/public_http_client.dart';
 import 'package:fishtactix/core/session/account.dart';
 import 'package:fishtactix/core/session/guest_data.dart';
 import 'package:fishtactix/core/session/session_controller.dart';
@@ -120,6 +121,14 @@ void main() {
               adapter: adapter,
             ),
           ),
+          publicHttpClientProvider.overrideWith((ref) {
+            final client = PublicHttpClient(
+              ref.watch(appEnvironmentProvider),
+              adapter: adapter,
+            );
+            ref.onDispose(client.close);
+            return client;
+          }),
         ],
         child: const FishTactixApp(),
       );

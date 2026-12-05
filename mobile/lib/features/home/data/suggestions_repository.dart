@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:fishtactix/core/db/app_database.dart';
 import 'package:fishtactix/core/network/api_client.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
+import 'package:fishtactix/core/network/public_http_client.dart';
 import 'package:fishtactix/features/favorites/data/favorites_repository.dart';
 import 'package:fishtactix/features/home/domain/suggested_waterbody.dart';
 import 'package:fishtactix/features/map/data/cached_waterbody_names.dart';
@@ -16,11 +17,12 @@ import 'package:flutter_riverpod/misc.dart';
 /// the local copy). The nearest ones are kept with the weather snapshot of
 /// the same grid point, so they go away with it on sign-out.
 class SuggestionsRepository {
-  const new(this._db, this._api, {DateTime Function()? clock})
+  const new(this._db, this._api, this._publicHttp, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
 
   final AppDatabase _db;
   final ApiClient _api;
+  final PublicHttpClient _publicHttp;
   final DateTime Function() _clock;
 
   static const kind = 'nearby_waterbodies';
@@ -111,7 +113,7 @@ class SuggestionsRepository {
     };
     for (final url in urls.difference(cached)) {
       try {
-        final bytes = await _api.getBytes(url);
+        final bytes = await _publicHttp.getBytes(url);
         if (bytes.isEmpty) {
           continue;
         }
@@ -197,6 +199,7 @@ final suggestionsRepositoryProvider = Provider<SuggestionsRepository>(
   (ref) => SuggestionsRepository(
     ref.watch(appDatabaseProvider),
     ref.watch(apiClientProvider),
+    ref.watch(publicHttpClientProvider),
   ),
 );
 

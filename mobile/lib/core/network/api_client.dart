@@ -7,14 +7,18 @@ import 'package:fishtactix/core/config/app_environment.dart';
 import 'package:fishtactix/core/network/app_failure.dart';
 import 'package:fishtactix/core/network/auth_interceptor.dart';
 import 'package:fishtactix/core/network/problem_details.dart';
+import 'package:fishtactix/core/network/request_destination.dart';
+import 'package:fishtactix/core/session/session_epoch.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 /// Typed wrapper over Dio: every error becomes an [AppFailure].
 class ApiClient {
-  const new(this.dio);
+  const new(this.dio, {this._media});
 
   final Dio dio;
+  final Dio? _media;
+  Dio get media => _media ?? dio;
 
   Future<Map<String, dynamic>> get(
     String path, {
@@ -45,29 +49,22 @@ class ApiClient {
     String path, {
     Object? data,
     String? idempotencyKey,
+    String? accountId,
   }) => _send(
     () => dio.patch<Map<String, dynamic>>(
       path,
       data: data,
-      options: _idempotency(idempotencyKey),
+      options: _options(idempotencyKey, accountId),
     ),
   );
 
-  Future<Map<String, dynamic>> delete(String path) =>
-      _send(() => dio.delete<Map<String, dynamic>>(path));
-
-  /// A file such as a picture, as bytes.
-  Future<List<int>> getBytes(String path) async {
-    try {
-      final response = await dio.get<List<int>>(
-        path,
-        options: Options(responseType: ResponseType.bytes),
+  Future<Map<String, dynamic>> delete(String path, {String? accountId}) =>
+      _send(
+        () => dio.delete<Map<String, dynamic>>(
+          path,
+          options: _options(null, accountId),
+        ),
       );
-      return response.data ?? const [];
-    } on Object catch (e) {
-      throw toAppFailure(e);
-    }
-  }
 
   /// The server rejects a token that belongs to a different expected account.
   Options? _options(String? key, String? accountId) =>
@@ -82,9 +79,6 @@ class ApiClient {
                   .toString(),
           },
         );
-
-  Options? _idempotency(String? key) =>
-      key == null ? null : Options(headers: {'Idempotency-Key': key});
 
   Future<Map<String, dynamic>> _send(
     Future<Response<Map<String, dynamic>>> Function() request,
@@ -123,27 +117,36 @@ ApiClient buildApiClient({
   required TokenStore store,
   required SessionExpiredCallback onSessionExpired,
   HttpClientAdapter? adapter,
+  int Function()? sessionEpoch,
 }) {
   Dio create() {
     final dio = Dio(apiBaseOptions(environment));
     if (adapter != null) {
       dio.httpClientAdapter = adapter;
     }
-    dio.interceptors.add(const RequestIdInterceptor());
+    dio.interceptors
+      ..add(
+        RequestDestination(
+          environment.apiBaseUrl,
+          allowHttp: environment.env == AppEnv.dev,
+        ),
+      )
+      ..add(const RequestIdInterceptor());
     return dio;
   }
 
   final refreshClient = create();
-  final dio = create()
-    ..interceptors.add(
-      AuthInterceptor(
-        store: store,
-        refreshClient: refreshClient,
-        onSessionExpired: onSessionExpired,
-      ),
-    );
+  final auth = AuthInterceptor(
+    store: store,
+    refreshClient: refreshClient,
+    onSessionExpired: onSessionExpired,
+    sessionEpoch: sessionEpoch,
+  );
+  Dio authenticated() => create()
+    ..interceptors.add(InterceptorsWrapper(onRequest: auth.captureSession))
+    ..interceptors.add(auth);
 
-  return ApiClient(dio);
+  return ApiClient(authenticated(), media: authenticated());
 }
 
 final tokenStoreProvider = Provider<TokenStore>(
@@ -167,6 +170,7 @@ final apiClientProvider = Provider<ApiClient>((ref) {
   return buildApiClient(
     environment: ref.watch(appEnvironmentProvider),
     store: ref.watch(tokenStoreProvider),
+    sessionEpoch: () => ref.read(sessionEpochProvider).value,
     onSessionExpired: () async =>
         ref.read(sessionExpiredProvider.notifier).fire(),
   );
