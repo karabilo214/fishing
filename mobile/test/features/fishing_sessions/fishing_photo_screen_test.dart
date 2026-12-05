@@ -28,6 +28,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../support/wait_for_widget.dart';
 import '../media/media_fixture.dart';
 
 class _CaptureRepository extends FishingPlacePhotoRepository {
@@ -190,13 +191,11 @@ void fishingPhotoWidgetTests() {
       final suggestions = find.byKey(
         const ValueKey('fishing-suggested-species'),
       );
+      final pike = find.byKey(const ValueKey('fishing-suggested-Esox lucius'));
       await tester.scrollUntilVisible(suggestions, 200);
-      await tester.pumpAndSettle();
+      await waitForWidget(tester, pike);
       expect(find.text('Select a waterbody for a forecast'), findsNothing);
-      expect(
-        find.byKey(const ValueKey('fishing-suggested-Esox lucius')),
-        findsOneWidget,
-      );
+      expect(pike, findsOneWidget);
 
       await tester.runAsync(
         () => sessions.changePoint(
@@ -222,12 +221,9 @@ void fishingPhotoWidgetTests() {
       await tester.pumpAndSettle();
       await mount(tester);
       await tester.scrollUntilVisible(suggestions, 200);
-      await tester.pumpAndSettle();
+      await waitForWidget(tester, pike);
       expect((await tester.runAsync(current))!.waterbodyId, bodyId);
-      expect(
-        find.byKey(const ValueKey('fishing-suggested-Esox lucius')),
-        findsOneWidget,
-      );
+      expect(pike, findsOneWidget);
       final original = await tester.runAsync(
         () => sessions.watchById('guest', active.id).first,
       );
