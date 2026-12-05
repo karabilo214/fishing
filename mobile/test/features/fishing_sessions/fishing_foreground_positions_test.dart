@@ -10,6 +10,7 @@ import 'package:geolocator/geolocator.dart';
 class FakeFishingGeolocator extends GeolocatorPlatform {
   bool serviceEnabled = true;
   LocationPermission permission = LocationPermission.whileInUse;
+  LocationAccuracyStatus accuracyStatus = LocationAccuracyStatus.precise;
   final positions = StreamController<Position>.broadcast();
   int permissionRequests = 0;
   int currentRequests = 0;
@@ -20,6 +21,8 @@ class FakeFishingGeolocator extends GeolocatorPlatform {
   Future<bool> isLocationServiceEnabled() async => serviceEnabled;
   @override
   Future<LocationPermission> checkPermission() async => permission;
+  @override
+  Future<LocationAccuracyStatus> getLocationAccuracy() async => accuracyStatus;
   @override
   Future<LocationPermission> requestPermission() async {
     permissionRequests++;
@@ -112,7 +115,7 @@ void fishingForegroundPositionsTests() {
       expect(received.single.observedAt, observed);
       expect(received.single.receivedAt, now);
       final settings = platform.settings! as AndroidSettings;
-      expect(settings.accuracy, LocationAccuracy.low);
+      expect(settings.accuracy, LocationAccuracy.high);
       expect(settings.maxUpdateAge, Duration.zero);
       expect(settings.intervalDuration, isNull);
       expect(settings.timeLimit, isNull);
@@ -124,6 +127,27 @@ void fishingForegroundPositionsTests() {
       expect(platform.positions.hasListener, isFalse);
     },
   );
+
+  for (final accuracy in [
+    LocationAccuracyStatus.reduced,
+    LocationAccuracyStatus.unknown,
+  ]) {
+    test(
+      'foreground stream respects the granted accuracy: $accuracy',
+      () async {
+        platform.accuracyStatus = accuracy;
+        final subscription = source.watch().listen((_) {});
+        while (!platform.positions.hasListener) {
+          await Future<void>.delayed(Duration.zero);
+        }
+        expect(platform.settings?.accuracy, LocationAccuracy.low);
+        expect(platform.permissionRequests, 0);
+        expect(platform.lastKnownRequests, 0);
+        await subscription.cancel();
+        expect(platform.positions.hasListener, isFalse);
+      },
+    );
+  }
   test(
     'an absent native accuracy stays unknown rather than becoming perfect',
     () async {

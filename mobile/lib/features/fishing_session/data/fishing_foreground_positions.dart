@@ -37,6 +37,18 @@ class GeolocatorFishingPositions implements FishingForegroundPositions {
     };
   }
 
+  Future<LocationAccuracy> _grantedAccuracy() async {
+    try {
+      if (await platform.getLocationAccuracy() ==
+          LocationAccuracyStatus.precise) {
+        return LocationAccuracy.high;
+      }
+    } on Exception {
+      // Keep observing with coarse accuracy if the platform cannot report it.
+    }
+    return LocationAccuracy.low;
+  }
+
   @override
   Stream<AutoFishingFix> watch() => Stream.multi((output) {
     StreamSubscription<Position>? subscription;
@@ -54,12 +66,11 @@ class GeolocatorFishingPositions implements FishingForegroundPositions {
         if (permission != LocationAccess.granted) {
           throw const FishingPositionUnavailable();
         }
+        final accuracy = await _grantedAccuracy();
+        if (cancelled) return;
         final settings = targetPlatform == TargetPlatform.android
-            ? AndroidSettings(
-                accuracy: LocationAccuracy.low,
-                maxUpdateAge: Duration.zero,
-              )
-            : const LocationSettings(accuracy: LocationAccuracy.low);
+            ? AndroidSettings(accuracy: accuracy, maxUpdateAge: Duration.zero)
+            : LocationSettings(accuracy: accuracy);
         subscription = platform
             .getPositionStream(locationSettings: settings)
             .listen(

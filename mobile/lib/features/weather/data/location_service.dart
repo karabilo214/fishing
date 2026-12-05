@@ -26,8 +26,10 @@ abstract interface class LocationService {
 }
 
 class GeolocatorLocationService implements LocationService {
-  const new();
+  const new({this._clock = DateTime.now});
   static const _androidLocation = MethodChannel('com.fishtactix.app/location');
+  static const _maxFixAge = Duration(minutes: 5);
+  final DateTime Function() _clock;
 
   @override
   Future<LocationAccess> access() async {
@@ -62,36 +64,48 @@ class GeolocatorLocationService implements LocationService {
     if (!await Geolocator.isLocationServiceEnabled()) {
       return null;
     }
-    Position? position;
     try {
       // With approximate permission Android serves Wi-Fi/cell positions
       // (higher priorities are downgraded), which is enough for the grid.
-      position = await Geolocator.getCurrentPosition(
+      final position = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.low,
           timeLimit: Duration(seconds: 15),
         ),
       );
+      final point = _recentGridPoint(position);
+      if (point != null) return point;
     } on Exception {
-      // Play Services and Android's LocationManager have separate caches.
-      // A missing Play Services fix must not hide an available system fix.
-      for (final forceNative in [
-        false,
-        if (defaultTargetPlatform == TargetPlatform.android) true,
-      ]) {
-        try {
-          position = await Geolocator.getLastKnownPosition(
-            forceAndroidLocationManager: forceNative,
-          ).timeout(const Duration(seconds: 3));
-          if (position != null) break;
-        } on Exception {
-          // Try the other permitted provider before reporting no position.
-        }
+      // Check the separate caches when the live provider fails.
+    }
+    for (final forceNative in [
+      false,
+      if (defaultTargetPlatform == TargetPlatform.android) true,
+    ]) {
+      try {
+        final position = await Geolocator.getLastKnownPosition(
+          forceAndroidLocationManager: forceNative,
+        ).timeout(const Duration(seconds: 3));
+        final point = _recentGridPoint(position);
+        if (point != null) return point;
+      } on Exception {
+        // Try the other permitted provider before reporting no position.
       }
     }
-    return position == null
-        ? null
-        : GridPoint.rounded(position.latitude, position.longitude);
+    return null;
+  }
+
+  GridPoint? _recentGridPoint(Position? position) {
+    if (position == null ||
+        !position.latitude.isFinite ||
+        !position.longitude.isFinite ||
+        position.latitude.abs() > 90 ||
+        position.longitude.abs() > 180) {
+      return null;
+    }
+    final age = _clock().difference(position.timestamp);
+    if (age.isNegative || age > _maxFixAge) return null;
+    return GridPoint.rounded(position.latitude, position.longitude);
   }
 
   @override

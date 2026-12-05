@@ -26,6 +26,7 @@ import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
 import android.media.ImageReader
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -182,10 +183,19 @@ class FishingCameraActivity : Activity(), SensorEventListener, LocationListener 
     }
 
     override fun onLocationChanged(location: Location) {
-        if (location.hasAccuracy() && location.accuracy.isFinite() && location.accuracy > 0) {
-            locations.addLast(Location(location))
-            while (locations.size > 16) locations.removeFirst()
+        @Suppress("DEPRECATION")
+        val mocked = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            location.isMock
+        } else {
+            location.isFromMockProvider
         }
+        if (!active || mocked || !location.hasAccuracy() ||
+            !location.accuracy.isFinite() || location.accuracy <= 0 ||
+            !location.latitude.isFinite() || abs(location.latitude) > 90 ||
+            !location.longitude.isFinite() || abs(location.longitude) > 180
+        ) return
+        locations.addLast(Location(location))
+        while (locations.size > 16) locations.removeFirst()
     }
 
     override fun onSensorChanged(event: SensorEvent) {
@@ -373,9 +383,12 @@ class FishingCameraActivity : Activity(), SensorEventListener, LocationListener 
         ) return null
         val attitude = attitudes.minByOrNull { abs(it.timestamp - timestamp) } ?: return null
         if (abs(attitude.timestamp - timestamp) > 100_000_000L) return null
-        val location = locations.lastOrNull {
-            it.elapsedRealtimeNanos <= timestamp && timestamp - it.elapsedRealtimeNanos <= 2_000_000_000L
-        } ?: return null
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return null
+        }
+        val location = locations.asSequence()
+            .filter { timestamp - it.elapsedRealtimeNanos in 0L..2_000_000_000L }
+            .maxByOrNull { it.elapsedRealtimeNanos } ?: return null
         val array = info.get(CameraCharacteristics.SENSOR_INFO_PRE_CORRECTION_ACTIVE_ARRAY_SIZE) ?: return null
         val crop = result.get(CaptureResult.SCALER_CROP_REGION) ?: return null
         if (crop != info.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE)) return null
