@@ -12,12 +12,16 @@ void main() {
   test('only licensed photos of listed fish are bundled', () async {
     final photos = await SpeciesPhotos.load(rootBundle);
     final approved = AnglingWater.values.expand(anglingSpecies).toSet();
-    expect(photos, isNotEmpty);
+    expect(photos.keys, unorderedEquals(approved));
+    expect(
+      photos.values.map((photo) => photo.asset).toSet(),
+      hasLength(approved.length),
+    );
     for (final photo in photos.values) {
       expect(approved, contains(photo.scientificName));
       expect(photo.source.scheme, 'https');
       expect(photo.credit, isNotEmpty);
-      expect(photo.license, isIn(['CC0 1.0', 'Public domain']));
+      expect(photo.licenseUrl.host, 'creativecommons.org');
       expect(
         (await rootBundle.load(photo.asset)).lengthInBytes,
         greaterThan(0),

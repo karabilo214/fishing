@@ -162,7 +162,19 @@ class _SourcesLicensesScreenState extends State<SourcesLicensesScreen> {
                         for (final photo in photos.values)
                           ListTile(
                             title: Text(photo.scientificName),
-                            subtitle: Text(photo.credit),
+                            subtitle: Text(
+                              [
+                                if (photo.requiresAttribution &&
+                                    photo.title != photo.scientificName)
+                                  photo.title,
+                                photo.credit,
+                                if (photo.requiresAttribution)
+                                  strings.photoChanges,
+                                if (photo.requiresAttribution &&
+                                    photo.orientationAdjusted)
+                                  strings.photoOrientation,
+                              ].join('\n'),
+                            ),
                             onTap: () => _open(photo.source),
                             trailing: TextButton(
                               onPressed: () => _open(photo.licenseUrl),
@@ -182,27 +194,41 @@ class _SourcesLicensesScreenState extends State<SourcesLicensesScreen> {
   }
 }
 
-typedef _Strings = ({String updated, String loadFailed, String linkFailed});
+typedef _Strings = ({
+  String updated,
+  String loadFailed,
+  String linkFailed,
+  String photoChanges,
+  String photoOrientation,
+});
 
 _Strings _strings(String language) => switch (language) {
   'ru' => (
     updated: 'Обновлено',
     loadFailed: 'Не удалось прочитать встроенный список источников.',
     linkFailed: 'Не удалось открыть ссылку.',
+    photoChanges: 'Кадр обрезан, фон удалён.',
+    photoOrientation: 'Ориентация изменена.',
   ),
   'uk' => (
     updated: 'Оновлено',
     loadFailed: 'Не вдалося прочитати вбудований список джерел.',
     linkFailed: 'Не вдалося відкрити посилання.',
+    photoChanges: 'Кадр обрізано, тло видалено.',
+    photoOrientation: 'Орієнтацію змінено.',
   ),
   'de' => (
     updated: 'Aktualisiert',
     loadFailed: 'Die integrierte Quellenliste konnte nicht geladen werden.',
     linkFailed: 'Der Link konnte nicht geöffnet werden.',
+    photoChanges: 'Bild zugeschnitten und Hintergrund entfernt.',
+    photoOrientation: 'Ausrichtung geändert.',
   ),
   _ => (
     updated: 'Updated',
     loadFailed: 'The bundled source list could not be loaded.',
     linkFailed: 'The link could not be opened.',
+    photoChanges: 'Cropped and background removed.',
+    photoOrientation: 'Orientation adjusted.',
   ),
 };

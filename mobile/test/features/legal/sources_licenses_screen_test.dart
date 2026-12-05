@@ -26,10 +26,12 @@ class SourcesBundle extends CachingAssetBundle {
 [{
   "scientific_name":"Ballerus ballerus",
   "file":"ballerus_ballerus.png",
+  "title":"Zope in profile",
   "credit":"Daderot",
   "source":"https://example.org/photo",
-  "license":"CC0 1.0",
-  "license_url":"https://creativecommons.org/publicdomain/zero/1.0/"
+  "license":"CC BY-SA 4.0",
+  "license_url":"https://creativecommons.org/licenses/by-sa/4.0/",
+  "orientation_adjusted": true
 }]
 ''',
       _ => throw StateError('Unexpected asset'),
@@ -231,14 +233,20 @@ void main() {
     await tester.scrollUntilVisible(section, 150);
     await tester.tap(section);
     await tester.pumpAndSettle();
-    expect(find.text('Daderot'), findsOneWidget);
+    expect(
+      find.text(
+        'Zope in profile\nDaderot\nCropped and background removed.\n'
+        'Orientation adjusted.',
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Ballerus ballerus'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('CC0 1.0'));
+    await tester.tap(find.text('CC BY-SA 4.0'));
     await tester.pumpAndSettle();
     expect(opened.map((uri) => uri.toString()), [
       'https://example.org/photo',
-      'https://creativecommons.org/publicdomain/zero/1.0/',
+      'https://creativecommons.org/licenses/by-sa/4.0/',
     ]);
   });
 

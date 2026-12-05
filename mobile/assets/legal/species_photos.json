@@ -36,6 +36,24 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
+    "scientific_name": "Ballerus sapa",
+    "file": "ballerus_sapa.png",
+    "title": "Ballerus sapa.JPG",
+    "credit": "Vladimir Yu. Arkhipov, Arkhivov",
+    "source": "https://commons.wikimedia.org/wiki/File:Ballerus_sapa.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "scientific_name": "Barbus barbus",
+    "file": "barbus_barbus.png",
+    "title": "Barbus barbus.jpg",
+    "credit": "Christian Baum",
+    "source": "https://commons.wikimedia.org/wiki/File:Barbus_barbus.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "scientific_name": "Belone belone",
     "file": "belone_belone.png",
     "title": "Belone belone",
@@ -45,6 +63,15 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
+    "scientific_name": "Blicca bjoerkna",
+    "file": "blicca_bjoerkna.png",
+    "title": "Kolblei.JPG",
+    "credit": "Piet Spaans",
+    "source": "https://commons.wikimedia.org/wiki/File:Kolblei.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
     "scientific_name": "Carassius carassius",
     "file": "carassius_carassius.png",
     "title": "Carassius carassius - Swedish Museum of Natural History - Stockholm, Sweden - DSC00594.JPG",
@@ -52,6 +79,15 @@
     "source": "https://commons.wikimedia.org/wiki/File:Carassius_carassius_-_Swedish_Museum_of_Natural_History_-_Stockholm,_Sweden_-_DSC00594.JPG",
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "scientific_name": "Carassius gibelio",
+    "file": "carassius_gibelio.png",
+    "title": "Carassius gibelio dark 2009 G1 (cropped).jpg",
+    "credit": "George Chernilevsky",
+    "source": "https://commons.wikimedia.org/wiki/File:Carassius_gibelio_dark_2009_G1_(cropped).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   },
   {
     "scientific_name": "Chondrostoma nasus",
@@ -72,6 +108,53 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
+    "scientific_name": "Conger conger",
+    "file": "conger_conger.png",
+    "title": "Conger conger",
+    "credit": "Julien Tchilinguirian",
+    "source": "https://www.inaturalist.org/photos/224708428",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "orientation_adjusted": true
+  },
+  {
+    "scientific_name": "Coregonus albula",
+    "file": "coregonus_albula.png",
+    "title": "Muikku2.jpg",
+    "credit": "Motopark",
+    "source": "https://commons.wikimedia.org/wiki/File:Muikku2.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scientific_name": "Coregonus lavaretus",
+    "file": "coregonus_lavaretus.png",
+    "title": "Coregonus lavaretus — KV.1553",
+    "credit": "Laurila, Jaana; Ovaskainen, Outi / Luomus",
+    "source": "https://www.gbif.org/occurrence/3880650302",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "orientation_adjusted": true
+  },
+  {
+    "scientific_name": "Coregonus peled",
+    "file": "coregonus_peled.png",
+    "title": "Peled Coregonus peled from Kapchagai reservoir (Fig. 2a)",
+    "credit": "N. Sh. Mamilov, T. G. Konysbaeva, I. N. Magda & E. D. Vasil’eva",
+    "source": "https://link.springer.com/article/10.1134/S0032945221030061/figures/2",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "scientific_name": "Coris julis",
+    "file": "coris_julis.png",
+    "title": "Coris julis 24-05-07 male.jpg",
+    "credit": "Etrusko25",
+    "source": "https://commons.wikimedia.org/wiki/File:Coris_julis_24-05-07_male.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
     "scientific_name": "Ctenopharyngodon idella",
     "file": "ctenopharyngodon_idella.png",
     "title": "Grass Carp (Ctenopharyngodon idella) (52209716029).jpg",
@@ -90,6 +173,44 @@
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   },
   {
+    "scientific_name": "Dicentrarchus labrax",
+    "file": "dicentrarchus_labrax.png",
+    "title": "Dicentrarchus labrax",
+    "credit": "Claude Kolwelter",
+    "source": "https://www.inaturalist.org/photos/396226103",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "orientation_adjusted": true
+  },
+  {
+    "scientific_name": "Diplodus annularis",
+    "file": "diplodus_annularis.png",
+    "title": "Diplodus annularis",
+    "credit": "Donald Davesne",
+    "source": "https://www.inaturalist.org/photos/267427342",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "orientation_adjusted": true
+  },
+  {
+    "scientific_name": "Diplodus sargus",
+    "file": "diplodus_sargus.png",
+    "title": "Sargo del Mediterráneo.jpg",
+    "credit": "Paco Digitalización",
+    "source": "https://commons.wikimedia.org/wiki/File:Sargo_del_Mediterr%C3%A1neo.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "scientific_name": "Diplodus vulgaris",
+    "file": "diplodus_vulgaris.png",
+    "title": "Diplodus vulgaris",
+    "credit": "no rights reserved",
+    "source": "https://www.inaturalist.org/photos/514546743",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
     "scientific_name": "Esox lucius",
     "file": "esox_lucius.png",
     "title": "Northern pike (51240618613).jpg",
@@ -104,6 +225,15 @@
     "title": "Gadus morhua",
     "credit": "NOAA / NMFS / NEFSC",
     "source": "https://repository.library.noaa.gov/view/noaa/4158/noaa_4158_DS1.pdf#page=19",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scientific_name": "Gobio gobio",
+    "file": "gobio_gobio.png",
+    "title": "Gobio gobio Prague Vltava 2.jpg",
+    "credit": "Karelj",
+    "source": "https://commons.wikimedia.org/wiki/File:Gobio_gobio_Prague_Vltava_2.jpg",
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   },
@@ -153,6 +283,15 @@
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   },
   {
+    "scientific_name": "Labrus bergylta",
+    "file": "labrus_bergylta.png",
+    "title": "Labrus bergylta.jpg",
+    "credit": "Jonmp at English Wikipedia",
+    "source": "https://commons.wikimedia.org/wiki/File:Labrus_bergylta.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
     "scientific_name": "Lepomis gibbosus",
     "file": "lepomis_gibbosus.png",
     "title": "Lepomis gibbosus",
@@ -180,11 +319,29 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
+    "scientific_name": "Leuciscus leuciscus",
+    "file": "leuciscus_leuciscus.png",
+    "title": "Leuciscus leuciscus01.jpg",
+    "credit": "Michal Maňas",
+    "source": "https://commons.wikimedia.org/wiki/File:Leuciscus_leuciscus01.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
     "scientific_name": "Limanda limanda",
     "file": "limanda_limanda.png",
     "title": "Limanda limanda (Pleuronectes limanda) - Swedish Museum of Natural History - Stockholm, Sweden - DSC00589.JPG",
     "credit": "Daderot",
     "source": "https://commons.wikimedia.org/wiki/File:Limanda_limanda_(Pleuronectes_limanda)_-_Swedish_Museum_of_Natural_History_-_Stockholm,_Sweden_-_DSC00589.JPG",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "scientific_name": "Lithognathus mormyrus",
+    "file": "lithognathus_mormyrus.png",
+    "title": "Lithognathus mormyrus",
+    "credit": "no rights reserved",
+    "source": "https://www.inaturalist.org/photos/712532737",
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
@@ -196,6 +353,15 @@
     "source": "https://www.fws.gov/media/lota-lota-0",
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scientific_name": "Merlangius merlangus",
+    "file": "merlangius_merlangus.png",
+    "title": "Merlangius merlangus",
+    "credit": "no rights reserved",
+    "source": "https://www.inaturalist.org/photos/445407030",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
     "scientific_name": "Micropterus nigricans",
@@ -216,6 +382,15 @@
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   },
   {
+    "scientific_name": "Neogobius fluviatilis",
+    "file": "neogobius_fluviatilis.png",
+    "title": "Neogobius fluviatilis - 1.jpg",
+    "credit": "Yuriy Kvach",
+    "source": "https://commons.wikimedia.org/wiki/File:Neogobius_fluviatilis_-_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
     "scientific_name": "Neogobius melanostomus",
     "file": "neogobius_melanostomus.png",
     "title": "Neogobius melanostomus",
@@ -234,6 +409,25 @@
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   },
   {
+    "scientific_name": "Osmerus eperlanus",
+    "file": "osmerus_eperlanus.png",
+    "title": "Osmerus eperlanus 214346016.jpg",
+    "credit": "Nasser Halaweh",
+    "source": "https://commons.wikimedia.org/wiki/File:Osmerus_eperlanus_214346016.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "orientation_adjusted": true
+  },
+  {
+    "scientific_name": "Pelecus cultratus",
+    "file": "pelecus_cultratus.png",
+    "title": "Pelecus cultratus",
+    "credit": "Paulius Rupšas",
+    "source": "https://www.inaturalist.org/photos/464985613",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
     "scientific_name": "Perca fluviatilis",
     "file": "perca_fluviatilis.png",
     "title": "Perca fluviatilis",
@@ -241,6 +435,15 @@
     "source": "https://www.inaturalist.org/photos/215510661",
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "scientific_name": "Perccottus glenii",
+    "file": "perccottus_glenii.png",
+    "title": "Percottus glenii 2009 G2.jpg",
+    "credit": "George Chernilevsky",
+    "source": "https://commons.wikimedia.org/wiki/File:Percottus_glenii_2009_G2.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   },
   {
     "scientific_name": "Phoxinus phoxinus",
@@ -297,6 +500,16 @@
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
   },
   {
+    "scientific_name": "Ponticola kessleri",
+    "file": "ponticola_kessleri.png",
+    "title": "Ponticola kessleri with ruler, Dniester Estuary.jpg",
+    "credit": "Yuriy Kvach",
+    "source": "https://commons.wikimedia.org/wiki/File:Ponticola_kessleri_with_ruler,_Dniester_Estuary.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "orientation_adjusted": true
+  },
+  {
     "scientific_name": "Rutilus rutilus",
     "file": "rutilus_rutilus.png",
     "title": "Rutilus rutilus",
@@ -351,6 +564,15 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
+    "scientific_name": "Sander volgensis",
+    "file": "sander_volgensis.png",
+    "title": "Sander volgensis",
+    "credit": "Вячеслав Юсупов",
+    "source": "https://www.inaturalist.org/photos/59386958",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
     "scientific_name": "Sarda sarda",
     "file": "sarda_sarda.png",
     "title": "Sarda sarda",
@@ -358,6 +580,16 @@
     "source": "https://repository.library.noaa.gov/view/noaa/4158/noaa_4158_DS1.pdf#page=34",
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scientific_name": "Sarpa salpa",
+    "file": "sarpa_salpa.png",
+    "title": "Sarpa salpa",
+    "credit": "Donald Davesne",
+    "source": "https://www.inaturalist.org/photos/458297398",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "orientation_adjusted": true
   },
   {
     "scientific_name": "Scardinius erythrophthalmus",
@@ -376,6 +608,24 @@
     "source": "https://repository.library.noaa.gov/view/noaa/4158/noaa_4158_DS1.pdf#page=32",
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scientific_name": "Serranus cabrilla",
+    "file": "serranus_cabrilla.png",
+    "title": "Serranus cabrilla",
+    "credit": "no rights reserved",
+    "source": "https://www.inaturalist.org/photos/694800711",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "scientific_name": "Serranus scriba",
+    "file": "serranus_scriba.png",
+    "title": "Serranus scriba",
+    "credit": "no rights reserved",
+    "source": "https://www.inaturalist.org/photos/198524820",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
     "scientific_name": "Silurus glanis",
@@ -405,6 +655,15 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
+    "scientific_name": "Spondyliosoma cantharus",
+    "file": "spondyliosoma_cantharus.png",
+    "title": "Spondyliosoma cantharus",
+    "credit": "Donald Davesne",
+    "source": "https://www.inaturalist.org/photos/269026761",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
     "scientific_name": "Squalius cephalus",
     "file": "squalius_cephalus.png",
     "title": "Squalius cephalus",
@@ -414,11 +673,56 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   {
+    "scientific_name": "Thunnus thynnus",
+    "file": "thunnus_thynnus.png",
+    "title": "Thunnus thynnus",
+    "credit": "Naturalis Biodiversity Center",
+    "source": "https://www.gbif.org/occurrence/2432824322",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
     "scientific_name": "Thymallus thymallus",
     "file": "thymallus_thymallus.png",
     "title": "Thymallus thymallus",
     "credit": "no rights reserved",
     "source": "https://www.inaturalist.org/photos/155914347",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "scientific_name": "Tinca tinca",
+    "file": "tinca_tinca.png",
+    "title": "Tinca tinca on linen.jpg",
+    "credit": "Opalaisen at fi.wikipedia",
+    "source": "https://commons.wikimedia.org/wiki/File:Tinca_tinca_on_linen.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "scientific_name": "Trachurus mediterraneus",
+    "file": "trachurus_mediterraneus.png",
+    "title": "Trachurus mediterraneus 2.jpg",
+    "credit": "Foundling",
+    "source": "https://commons.wikimedia.org/wiki/File:Trachurus_mediterraneus_2.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "scientific_name": "Trachurus trachurus",
+    "file": "trachurus_trachurus.png",
+    "title": "Trachurus trachurus",
+    "credit": "Xavier Mas",
+    "source": "https://www.inaturalist.org/photos/647889050",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "scientific_name": "Trisopterus luscus",
+    "file": "trisopterus_luscus.png",
+    "title": "Trisopterus luscus",
+    "credit": "no rights reserved",
+    "source": "https://www.inaturalist.org/photos/241770171",
     "license": "CC0 1.0",
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
